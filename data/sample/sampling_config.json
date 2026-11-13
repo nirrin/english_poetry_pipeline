@@ -1,0 +1,42 @@
+{
+  "pipeline_stage": "06_sample.py",
+  "algorithm": "stratified_simple_random_without_replacement_v2",
+  "source": "data/dedup/v2/analysis_ready_B.csv",
+  "source_sha256": "1ddbbb0077bcc0e1f2fd9dd5638f157004fb73435c50ee75b59114481b51bd03",
+  "year_range": [
+    1798,
+    1929
+  ],
+  "requested_n": 5000,
+  "eligible_population_n": 9767,
+  "sampling_frame_n": 9767,
+  "selected_n": 5000,
+  "sample_file": "sample_5000.csv",
+  "seed": 1798,
+  "mode": "partially-balanced",
+  "balance_share_effective": 0.5,
+  "min_per_stratum": 1,
+  "early_period": "separate",
+  "max_poems_per_author": 0,
+  "author_cap_excluded_n": 0,
+  "weights_target": "eligible_population",
+  "concentration_threshold": 0.2,
+  "period_quotas": {
+    "1798-1799": 30,
+    "1800-1809": 111,
+    "1810-1819": 20,
+    "1820-1829": 368,
+    "1830-1839": 119,
+    "1840-1849": 305,
+    "1850-1859": 398,
+    "1860-1869": 306,
+    "1870-1879": 560,
+    "1880-1889": 309,
+    "1890-1899": 537,
+    "1900-1909": 376,
+    "1910-1919": 1051,
+    "1920-1929": 510
+  },
+  "python": "3.12.16",
+  "pandas": "2.3.3"
+}

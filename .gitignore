@@ -1,0 +1,29 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Large raw & intermediate processing caches (reproducible via scripts 01-04)
+data/raw/
+data/prepared/
+data/parsed_cache/
+data/extracted_poems.csv
+data/dedup/v1/
+data/dedup/v2/poem_occurrences_all.csv
+data/dedup/v2/analysis_candidates_*.csv
+data/sample/eligible_population.csv
+data/sample/sampling_frame.csv
+data/topics/bertopic_model/
+data/topics/embeddings.npy
+data/topics/*_scores_long.csv
+
+# System and logs
+.DS_Store
+Thumbs.db
+*.log

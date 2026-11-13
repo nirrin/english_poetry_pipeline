@@ -1,0 +1,4 @@
+-r requirements-base.txt
+bertopic>=0.16
+sentence-transformers>=3
+scikit-learn>=1.4

@@ -1,0 +1,5 @@
+pg_id,start_line,end_line,poem_title,poet,author_id,country,composition_year,sequence_id,source_type,boundary_verified,is_complete,genre,is_translation,first_publication_year,date_verified,source_edition_year,date_evidence,reviewer,boundary_notes
+1001,3,6,The River,Example Poet,example_poet,Exampleland,,,poetry_collection,true,true,poetry,false,1850,true,1850,Invented test case,TEST,synthetic
+1001,9,12,The City,Example Poet,example_poet,Exampleland,,,poetry_collection,true,true,poetry,false,1851,true,1851,Invented test case,TEST,synthetic
+2002,3,6,The River,Example Poet,example_poet,Exampleland,,,poetry_collection,true,true,poetry,false,1850,true,1880,Invented test case,TEST,punctuation variant
+2002,9,12,The Woods,Example Poet,example_poet,Exampleland,,,poetry_collection,true,true,poetry,false,1852,true,1880,Invented test case,TEST,synthetic

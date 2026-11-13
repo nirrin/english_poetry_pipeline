@@ -1,0 +1,8 @@
+{
+  "embedding_model": "all-MiniLM-L6-v2",
+  "llm_backend": "ollama",
+  "llm_model": "llama3",
+  "seed": 1798,
+  "input_count": 5000,
+  "score_type": "approximate_distribution; not calibrated probability"
+}

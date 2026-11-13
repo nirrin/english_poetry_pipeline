@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Extract ONLY manually approved poem spans (1-indexed inclusive body lines).
+
+This script does not infer that headings or stanza breaks mark poem boundaries.
+It does not certify dates or the literary genre; those flags come from reviewers.
+"""
+from __future__ import annotations
+import argparse, csv, hashlib, re
+from pathlib import Path
+
+REQUIRED=['pg_id','start_line','end_line','poem_title','poet','boundary_verified',
+          'is_complete','genre','is_translation','first_publication_year','date_verified']
+OUTPUT=['occurrence_id','gutenberg_id','poet','author_id','country','poem_title','poem_text',
+        'first_publication_year','composition_year','sequence_id','source_edition_year','is_complete','date_verified',
+        'extraction_verified','is_translation','genre','source_type','raw_sha256',
+        'start_line','end_line','reviewer','date_evidence','boundary_notes']
+
+def truth(v): return str(v).strip().casefold() in ('true','yes','1','y')
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--bodies',required=True)
+    p.add_argument('--spans',required=True);p.add_argument('--out',required=True)
+    a=p.parse_args(); bodies=Path(a.bodies); rows=[]; errors=[]; seen=set(); occupancy={}
+    with open(a.spans,encoding='utf-8-sig',newline='') as f:
+        r=csv.DictReader(f)
+        absent=set(REQUIRED)-set(r.fieldnames or [])
+        if absent:raise SystemExit(f'Missing span fields: {sorted(absent)}')
+        spans=list(r)
+    for lineno,s in enumerate(spans,start=2):
+        pg=s.get('pg_id','').strip()
+        if not pg or not pg.isdigit(): errors.append(f'row {lineno}: missing numeric pg_id');continue
+        if not truth(s.get('boundary_verified','')):
+            # Skip draft rows safely; only verified candidates are extracted.
+            continue
+        path=bodies/f'pg{pg}.txt'
+        if not path.exists(): errors.append(f'row {lineno}: missing prepared source {path}');continue
+        try: start,end=int(s['start_line']),int(s['end_line'])
+        except ValueError:errors.append(f'row {lineno}: invalid line limits');continue
+        lines=path.read_text(encoding='utf-8').split('\n')
+        if not 1<=start<=end<=len(lines):
+            errors.append(f'row {lineno}: lines {start}-{end} outside 1..{len(lines)}');continue
+        if (pg,start,end) in seen:
+            errors.append(f'row {lineno}: repeated span {pg}:{start}-{end}');continue
+        seen.add((pg,start,end))
+        overlap=any(not(end<x or start>y) for x,y in occupancy.get(pg,[]))
+        if overlap:
+            errors.append(f'row {lineno}: overlapping span {pg}:{start}-{end}');continue
+        occupancy.setdefault(pg,[]).append((start,end))
+        content='\n'.join(lines[start-1:end]).strip('\n')
+        title=s.get('poem_title','').strip()
+        poet=s.get('poet','').strip()
+        if not content.strip() or not poet or not title:
+            errors.append(f'row {lineno}: blank poem/title/poet');continue
+        year=s.get('first_publication_year','').strip()
+        if year and (not re.fullmatch(r'\d{4}',year) or not 1700<=int(year)<=2100):
+            errors.append(f'row {lineno}: invalid first year {year}');continue
+        oid=f'PG{pg}-{start:06d}-{end:06d}'
+        rows.append(dict(occurrence_id=oid,gutenberg_id=pg,poet=poet,
+            author_id=s.get('author_id','').strip(),country=s.get('country','').strip(), poem_title=title,poem_text=content,
+            first_publication_year=year,composition_year=s.get('composition_year','').strip(),
+            sequence_id=s.get('sequence_id','').strip(),source_edition_year=s.get('source_edition_year','').strip(),
+            is_complete=str(truth(s.get('is_complete',''))).lower(),
+            date_verified=str(truth(s.get('date_verified',''))).lower(),
+            extraction_verified='true',
+            is_translation=(str(truth(s['is_translation'])).lower() if s.get('is_translation','').strip().lower() in ('true','false','yes','no','1','0','y','n') else 'unknown'),
+            genre=s.get('genre','poetry'),source_type=s.get('source_type',''),
+            raw_sha256=hashlib.sha256(content.encode()).hexdigest(),
+            start_line=start,end_line=end,reviewer=s.get('reviewer',''),
+            date_evidence=s.get('date_evidence',''),boundary_notes=s.get('boundary_notes','')))
+    if errors:
+        for err in errors[:50]:print('ERROR:',err)
+        raise SystemExit(f'{len(errors)} extraction errors; nothing written. Fix spans and rerun.')
+    out=Path(a.out);out.parent.mkdir(parents=True,exist_ok=True)
+    with out.open('w',encoding='utf-8-sig',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=OUTPUT);w.writeheader();w.writerows(rows)
+    print(f'Wrote {len(rows)} reviewed poem occurrences from {len({r["gutenberg_id"] for r in rows})} source books')
+
+if __name__=='__main__':main()

@@ -1,0 +1,4 @@
+pandas>=2.0,<3
+rapidfuzz>=3.0,<4
+datasketch>=1.6,<3
+numpy>=1.24,<3

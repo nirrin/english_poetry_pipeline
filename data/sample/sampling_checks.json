@@ -1,0 +1,26 @@
+{
+  "population_canonical_ids_unique": true,
+  "sample_canonical_ids_unique": true,
+  "sample_subset_of_sampling_frame": true,
+  "stratum_quotas_met": true,
+  "counts_conserved": true,
+  "all_dates_in_range": true,
+  "all_sampled_strata_covered": true,
+  "conditional_weights_reconstruct_frame": true,
+  "unconditional_weights_available": true,
+  "warnings": [
+    "In 1798-1799, top author 'william_wordsworth' contributes 100.0% of sampled poems (threshold 20.0%)",
+    "In 1800-1809, top author 'mary_robinson' contributes 82.9% of sampled poems (threshold 20.0%)",
+    "In 1810-1819, top author 'john_keats' contributes 80.0% of sampled poems (threshold 20.0%)",
+    "In 1820-1829, top author 'felicia_hemans' contributes 82.6% of sampled poems (threshold 20.0%)",
+    "In 1830-1839, top author 'joseph_rodman_drake' contributes 58.0% of sampled poems (threshold 20.0%)",
+    "In 1840-1849, top author 'robert_browning' contributes 48.9% of sampled poems (threshold 20.0%)",
+    "In 1850-1859, top author 'walt_whitman' contributes 48.0% of sampled poems (threshold 20.0%)",
+    "In 1860-1869, top author 'christina_rossetti' contributes 39.2% of sampled poems (threshold 20.0%)",
+    "In 1870-1879, top author 'thomas_hood' contributes 64.8% of sampled poems (threshold 20.0%)",
+    "In 1880-1889, top author 'isabella_valancy_crawford' contributes 38.2% of sampled poems (threshold 20.0%)",
+    "In 1890-1899, top author 'emily_dickinson' contributes 40.6% of sampled poems (threshold 20.0%)",
+    "In 1900-1909, top author 'thomas_hardy' contributes 29.5% of sampled poems (threshold 20.0%)",
+    "In 1910-1919, top author 'george_meredith' contributes 27.2% of sampled poems (threshold 20.0%)"
+  ]
+}
