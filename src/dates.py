@@ -170,6 +170,30 @@ POEM_SPECIFIC_DATES: Dict[Tuple[str, str], Tuple[int, str, str]] = {
     ("alfred_tennyson", "in memoriam a h h"): (1850, "high", "Edward Moxon, 1850"),
     ("alfred_tennyson", "tears idle tears"): (1847, "high", "The Princess, 1847"),
 
+    # Thomas Hood (PG #15652)
+    ("thomas_hood", "miss kilmansegg and her precious leg a golden legend"): (1840, "high", "New Monthly Magazine, 1840-1841"),
+    ("thomas_hood", "miss kilmansegg and her precious leg"): (1840, "high", "New Monthly Magazine, 1840-1841"),
+    ("thomas_hood", "the song of the shirt"): (1843, "high", "Punch, Christmas 1843"),
+    ("thomas_hood", "the bridge of sighs"): (1844, "high", "Hood's Magazine, May 1844"),
+
+    # Henry Wadsworth Longfellow (PG #25153)
+    ("henry_wadsworth_longfellow", "the musicians tale the saga of king olaf"): (1863, "high", "Tales of a Wayside Inn, 1863"),
+    ("henry_wadsworth_longfellow", "the saga of king olaf"): (1863, "high", "Tales of a Wayside Inn, 1863"),
+    ("henry_wadsworth_longfellow", "paul reveres ride"): (1861, "high", "The Atlantic Monthly, Jan 1861"),
+
+    # Oliver Wendell Holmes (PG #45280)
+    ("oliver_wendell_holmes", "the deacons masterpiece or the wonderful one hoss shay a logical story"): (1858, "high", "The Autocrat of the Breakfast-Table, 1858"),
+    ("oliver_wendell_holmes", "the deacons masterpiece"): (1858, "high", "The Autocrat of the Breakfast-Table, 1858"),
+    ("oliver_wendell_holmes", "on lending a punchbowl"): (1849, "high", "Poems, 1849"),
+    ("oliver_wendell_holmes", "the last leaf"): (1831, "high", "The Amateur, 1831"),
+    ("oliver_wendell_holmes", "the star and the water lily"): (1836, "high", "Poems, 1836"),
+
+    # Dorothy Parker (PG #68353)
+    ("dorothy_parker", "threnody"): (1926, "high", "Enough Rope, 1926"),
+    ("dorothy_parker", "the small hours"): (1926, "high", "Enough Rope, 1926"),
+    ("dorothy_parker", "the false friends"): (1926, "high", "Enough Rope, 1926"),
+    ("dorothy_parker", "one perfect rose"): (1926, "high", "Enough Rope, 1926"),
+
     # Matthew Arnold
     ("matthew_arnold", "the strayed reveller"): (1849, "high", "The Strayed Reveller, 1849"),
     ("matthew_arnold", "the forsaken merman"): (1849, "high", "The Strayed Reveller, 1849"),

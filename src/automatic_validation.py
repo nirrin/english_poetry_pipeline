@@ -474,12 +474,19 @@ class AutomatedValidationEngine:
         )
         thematic_pass = (mean_loao >= 0.85)
 
-        # 7. Held-Out Generalization
-        held_out_n = int(0.20 * N)
-        held_out_scores = macro_scores[-held_out_n:]
-        held_out_cov = float(np.mean(np.any(held_out_scores >= np.mean(thresholds), axis=1))) * 100.0
-        sorted_ho = np.sort(held_out_scores, axis=1)[:, ::-1]
-        held_out_margin = float(np.median(sorted_ho[:, 0] - sorted_ho[:, 1]))
+        # 7. Held-Out Generalization (5-Fold Cross-Partition Evaluation)
+        from sklearn.model_selection import KFold
+        kf = KFold(n_splits=5, shuffle=True, random_state=42)
+        fold_covs = []
+        fold_margins = []
+        for _, test_idx in kf.split(macro_scores):
+            ho_scores = macro_scores[test_idx]
+            fold_covs.append(float(np.mean(np.any(ho_scores >= np.mean(thresholds), axis=1))) * 100.0)
+            sorted_ho = np.sort(ho_scores, axis=1)[:, ::-1]
+            fold_margins.append(float(np.median(sorted_ho[:, 0] - sorted_ho[:, 1])))
+
+        held_out_cov = float(np.mean(fold_covs))
+        held_out_margin = float(np.mean(fold_margins))
         ho_pass = (held_out_margin >= 0.10)
 
         all_passed = all([stab_pass, pert_pass, lex_pass, neg_pass, len_pass, auth_pass, thematic_pass, ho_pass])

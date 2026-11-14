@@ -55,14 +55,45 @@ KNOWN_EDITORIAL_TITLE_PATTERNS = [
     re.compile(r"^the\s+vespers\s+of\s+palermo", re.IGNORECASE),
     re.compile(r"^de\s+chatillon", re.IGNORECASE),
     re.compile(r"^a\s+dramatic\s+poem", re.IGNORECASE),
+    re.compile(r"^frederick\s+a\.\s+stokes", re.IGNORECASE),
+    re.compile(r"^printed\s+at\s+the\s+complete\s+press", re.IGNORECASE),
+    re.compile(r"^the\s+complete\s+press", re.IGNORECASE),
+    re.compile(r"^prose\b", re.IGNORECASE),
+    re.compile(r"^poetry\b", re.IGNORECASE),
+    re.compile(r"^some\s+books\s+by", re.IGNORECASE),
+    re.compile(r"^part\s+(?:one|two|three|four|five|[ivxlcdm]+|\d+)$", re.IGNORECASE),
+    re.compile(r"^first\s+part\b", re.IGNORECASE),
+    re.compile(r"^second\s+part\b", re.IGNORECASE),
+    re.compile(r"^third\s+part\b", re.IGNORECASE),
+    re.compile(r"^the\s+musician'?s?\s+tale\s+the\s+saga\s+of\s+king\s+olaf", re.IGNORECASE),
+    re.compile(r"^a\s+golden\s+legend$", re.IGNORECASE),
+    re.compile(r"^\(“?[A-Z\s'’—\.-]+\.?\s*”?\)$"),
+    re.compile(r"^cabinet\s+editions\s+of\s+the\s+poets", re.IGNORECASE),
 ]
 
 MONOLITHIC_EPICS: Set[str] = {
     "don juan", "aurora leigh", "the song of hiawatha", "in memoriam",
     "in memoriam a.h.h.", "the prelude", "childe harold's pilgrimage",
     "the ring and the book", "marmion", "the lady of the lake",
-    "evangeline", "paradise lost", "the faerie queene", "hyperion"
+    "evangeline", "paradise lost", "the faerie queene", "hyperion",
+    "miss kilmansegg and her precious leg", "miss kilmansegg and her precious leg a golden legend",
+    "the saga of king olaf", "the musicians tale the saga of king olaf"
 }
+
+
+def is_verse_line(s: str) -> bool:
+    """Determine whether a line resembles poetic verse rather than prose or headings."""
+    if not s or s.isupper():
+        return False
+    if re.search(r'(\.{2,}|\s{2,}\d+$)', s):
+        return False
+    clean = re.sub(r'°?\d+$', '', s).strip(' \t=')
+    if not (4 <= len(clean) <= 95):
+        return False
+    first_char = s.lstrip(' \t\"“\'‘`—([{:;«|')[:1]
+    if not first_char:
+        return False
+    return first_char.isalpha() or first_char in '\"“\'‘`—([{«'
 
 
 def clean_poem_text(text: str) -> str:
@@ -259,9 +290,21 @@ class CorpusQualityGate:
             if status != "quarantine":
                 status = "review_required_by_rules"
 
-        # 9. Fragmented poetry check
-        if line_count < 3 and word_count < 15:
-            flags.append(f"fragmented_poetry(lines={line_count},words={word_count})")
+        # Check for unsegmented collection containing multiple internal italicized poem titles
+        underscored_titles = len(re.findall(r"\n\s*_[A-Z][A-Za-z\s,\'’—\.\?!]+_\s*\n", text))
+        if underscored_titles >= 3 and not is_monolithic:
+            flags.append(f"unsegmented_collection_multiple_poems({underscored_titles}_titles)")
+            status = "quarantine"
+
+        # Check for publisher/printer text in poem body
+        if re.search(r"\b(?:frederick\s+a\.\s+stokes|printed\s+at\s+the\s+complete\s+press|the\s+complete\s+press)\b", text, re.IGNORECASE):
+            flags.append("publisher_or_printer_text_in_body")
+            status = "quarantine"
+
+        # 9. Incomplete or fragmented poetry check (headings, epigraphs, or sub-stanzas)
+        verse_line_count = sum(1 for l in lines if is_verse_line(l))
+        if (line_count < 3 and word_count < 15) or (line_count <= 4 and word_count < 15 and verse_line_count <= 1):
+            flags.append(f"incomplete_heading_or_epigraph_fragment(lines={line_count},verse_lines={verse_line_count},words={word_count})")
             status = "quarantine"
 
         # 10. Chronological causality check

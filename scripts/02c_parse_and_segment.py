@@ -55,7 +55,7 @@ DISCARD_HEADINGS = {
     'NOTE (1845)', 'PISA, JUNE 22, 1821.', 'PISA, JUNE 22, 1821', 'THE SIEGE OF VALENCIA',
     'THE SIEGE OF VALENCIA. A DRAMATIC POEM.', 'THE VESPERS OF PALERMO', 'DE CHATILLON',
     'DE CHATILLON; OR, THE CRUSADERS.', 'ABBREVIATIONS USED IN THE NOTES.', 'NOTES.',
-    'BEATRICE', 'LUCRETIA', 'CAMILLO', 'ORSINO', 'PANTHEA', 'CHORUS',
+    'BEATRICE', 'LUCRETIA', 'CAMILLO', 'ORSINO', 'CHORUS',
     'PROMETHEUS', 'MERCURY', 'HERCULES', 'GIACOMO', 'BERNARDO', 'MARZIO',
     'OLIMPIO', 'SAVELLA', 'CARDINAL CAMILLO', 'FIRST GUEST', 'SECOND GUEST',
     'THIRD GUEST', 'THE CENCI', 'DRAMATIS PERSONAE', 'DRAMATIS PERSONÆ',
@@ -83,7 +83,14 @@ DISCARD_HEADINGS = {
     'TENNYSON’S POEMS', 'TENNYSONS POEMS', 'A LIST OF BOOKS', 'MISCELLANEOUS',
     'PERCY B. SHELLEY', 'PERCY B. SHELLEY.', 'INTRODUCTORY NOTE', 'INTRODUCTORY NOTE.',
     'PREFACE TO THE CENCI', 'CANCELLED FRAGMENTS OF JULIAN AND MADDALO', 'CANCELLED FRAGMENTS',
-    'SCITUATE, JUNE, 1895', 'GERARD M. HOPKINS JULY 24, 1866', 'NOTE ON THE TEXT', 'NOTES ON THE TEXT'
+    'SCITUATE, JUNE, 1895', 'GERARD M. HOPKINS JULY 24, 1866', 'NOTE ON THE TEXT', 'NOTES ON THE TEXT',
+    # Publisher & printer paratext, bibliographies & collection section dividers
+    'FREDERICK A. STOKES COMPANY', 'PRINTED AT THE COMPLETE PRESS', 'THE COMPLETE PRESS',
+    'PROSE', 'POETRY', 'SOME BOOKS BY AMY LOWELL', 'SOME BOOKS', 'CHATTO & WINDUS',
+    'WRITTEN AT THE LYCEUM THEATRE', 'PART ONE', 'PART TWO', 'PART THREE', 'PART FOUR', 'PART FIVE',
+    'BOOK ONE', 'BOOK TWO', 'BOOK THREE', 'BOOK FOUR', 'BOOK FIVE',
+    'FIRST PART', 'SECOND PART', 'THIRD PART', 'SECTION ONE', 'SECTION TWO',
+    'CABINET EDITIONS OF THE POETS'
 }
 
 START_LINE_OVERRIDES: Dict[str, int] = {
@@ -105,6 +112,9 @@ START_LINE_OVERRIDES: Dict[str, int] = {
     '30652': 76,     # W. B. Yeats: In the Seven Woods starts line 76 (skips title page, ads, Macmillan copyright lines 1-75)
     '74745': 14,     # Langston Hughes: The Weary Blues starts line 14 (skips front transcriber's note lines 1-13)
     '3011': 108,     # Walter Scott: The Lady of the Lake starts line 108 CANTO FIRST (skips Rolfe 1883 preface lines 1-107)
+    '45280': 39,     # Oliver Wendell Holmes: One-Hoss Shay starts line 39 The Deacon's Masterpiece (skips Stokes publisher imprint)
+    '25153': 148,    # Longfellow: Tales of a Wayside Inn starts line 148 Prelude (skips 145-line TOC)
+    '68353': 156,    # Dorothy Parker: Enough Rope starts line 156 (skips title/dedication/TOC; unrolls Part One/Two into poems)
 }
 
 END_LINE_OVERRIDES: Dict[str, int] = {
@@ -124,6 +134,14 @@ END_LINE_OVERRIDES: Dict[str, int] = {
     '74745': 1686,   # Langston Hughes: cuts off back transcriber's notes lines 1687-1720
     '3011': 6003,    # Walter Scott: The Lady of the Lake ends line 6003 (skips Rolfe 1883-1884 notes apparatus lines 6004-12555)
     '66785': 71720,  # Felicia Hemans: cuts off trailing General Index lines 71721-75211
+    '23394': 3378,   # D. H. Lawrence: Look! We Have Come Through! cuts off Complete Press colophon lines 3379-3404
+    '841': 6650,     # Amy Lowell: Men, Women and Ghosts cuts off Some Books by Amy Lowell & Prose bibliography lines 6651-6682
+    '25153': 4284,   # Longfellow: Tales of a Wayside Inn cuts off Ticknor and Fields 1330-line publisher catalog lines 4285-5621
+}
+
+EMBEDDED_LONG_POEMS: Dict[str, List[Tuple[int, int, str]]] = {
+    '15652': [(8642, 12446, 'Miss Kilmansegg and Her Precious Leg: A Golden Legend')],
+    '25153': [(1448, 3292, "The Musician's Tale: The Saga of King Olaf")],
 }
 
 MONOLITHIC_TITLES = {
@@ -161,6 +179,8 @@ def is_discard_heading(c: str) -> bool:
     c_upper = c.upper()
     if c_upper in DISCARD_HEADINGS:
         return True
+    if re.match(r'^(?:PART|BOOK|SECTION)\s+(?:ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|TEN|[IVXLCDM]+|\d+)$', c_upper):
+        return True
     if any(c_upper.startswith(prefix) for prefix in (
         'NOTES ON', 'NOTE ON', 'COPYRIGHT', 'BY ', 'CHORUS',
         'INDEX ', 'ERRATA', 'ADVERTISEMENT', 'PREFACE', 'MEMOIR', 'LIFE OF',
@@ -186,27 +206,45 @@ def clean_heading_text(s: str) -> str:
 
 def is_heading_style(raw_s: str) -> bool:
     s = raw_s.strip()
-    if not s or s.endswith(':'):
+    if not s:
         return False
     indent = len(raw_s) - len(raw_s.lstrip(' \t'))
     clean = clean_heading_text(s)
     if not clean or len(clean.split()) > 16:
         return False
+    # Reject captions or parentheticals
+    if (s.startswith('(') and s.endswith(')')) or (s.startswith('（') and s.endswith('）')):
+        return False
+    if (s.startswith(('“', '"')) and s.endswith(('”', '"')) and len(s.split()) <= 10):
+        # Captions like “WHEN HE GOT UP AND STARED AROUND.”
+        return False
+    # Dedications indented 10+ spaces (e.g. "                              TO ELLEN TERRY")
+    if indent >= 10 and re.match(r'^(?:TO\s+[A-Z]|DEDICATED\s+TO|INSCRIBED\s+TO)', clean, re.I):
+        return False
+    # Dramatic speaker prefix like 'ALICE:' or 'SIR PETER:' (permit colons in long poem titles like THE DEACON'S MASTERPIECE:)
+    if s.endswith(':') and len(s.split()) <= 2 and not any(w in s.upper() for w in ('DEACON', 'TALE', 'STORY', 'SONNET', 'PART', 'BOOK', 'CANTO')):
+        return False
     clean_no_apos = re.sub(r"['’]s\b", '', clean, flags=re.I)
     is_all_caps = clean_no_apos.isupper() and any(ch.isalpha() for ch in clean_no_apos)
+    is_underscored_title = bool(re.match(r'^[_\*][A-Za-z0-9\s,\'’"—\.\?!]+[_\*]$', s))
 
-    # Indentation rule: deeply indented lines (>= 6 spaces) cannot be headings unless ALL CAPS
-    if indent >= 6 and not is_all_caps:
-        return False
+    # Indentation rule: deeply indented lines (>= 6 spaces) cannot be headings unless ALL CAPS or underscored or centered title-cased
+    if indent >= 6 and not is_all_caps and not is_underscored_title:
+        # Check if it is a centered title-cased heading (e.g. 6-25 spaces indent, 1-6 words, title case)
+        if not (clean.istitle() and len(clean.split()) <= 6):
+            return False
+
     # Punctuation rule: verse lines often end with punctuation; headings do not (allow comma if part of a title like 'Title, A Tale')
-    if s.endswith((';', ':', '—', '--')) and not is_all_caps:
+    if s.endswith((';', '—', '--')) and not is_all_caps:
         return False
     if s.endswith((',',)) and not (is_all_caps or re.search(r'^[_\*].+[_\*],?$', s)):
         return False
-    if s.endswith(('!', '?')) and indent >= 2:
+    if s.endswith(('!', '?')) and indent >= 2 and not is_underscored_title:
         return False
 
     if is_all_caps:
+        return True
+    if is_underscored_title:
         return True
     if clean.istitle():
         return True
@@ -218,16 +256,19 @@ def is_heading_style(raw_s: str) -> bool:
 def is_verse_line(s: str) -> bool:
     if not s or s.isupper():
         return False
-    clean = re.sub(r'°?\d+$', '', s).strip()
+    # Reject table of contents lines with dot leaders or page numbers: e.g. "THE SAGA OF KING OLAF           71"
+    if re.search(r'(\.{2,}|\s{2,}\d+$)', s):
+        return False
+    clean = re.sub(r'°?\d+$', '', s).strip(' \t=')
     if not (4 <= len(clean) <= 95):
         return False
-    first_char = s.lstrip(' \t\"“\'‘—([{:;«')[:1]
+    first_char = s.lstrip(' \t\"“\'‘`—([{:;«|')[:1]
     if not first_char:
         return False
-    return first_char.isalpha() or first_char in '\"“\'‘—([{«'
+    return first_char.isalpha() or first_char in '\"“\'‘`—([{«'
 
 def skip_prose_or_blank(idx: int, lines: List[str], max_idx: int) -> int:
-    """Advance index past blank lines and bracketed prose notes/arguments."""
+    """Advance index past blank lines, bracketed notes, and dedications."""
     while idx < max_idx:
         raw = lines[idx]
         s = raw.strip()
@@ -239,7 +280,12 @@ def skip_prose_or_blank(idx: int, lines: List[str], max_idx: int) -> int:
                 idx += 1
             idx += 1
             continue
+        # Dedication lines following a title: e.g. "TO ELLEN TERRY", "(To my mother)", "Inscribed to..."
+        if re.match(r'^[_\*# \t\"\'“”‘’\(\[]*(?:TO\s+[A-Z]|DEDICATED\s+TO|INSCRIBED\s+TO)', s, re.I):
+            idx += 1
+            continue
         break
+    return idx
     return idx
 
 def parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, int, str]]:
@@ -348,7 +394,7 @@ def parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, 
             continue
 
         c = clean_heading_text(s).upper()
-        prev_b = (i == 0 or not body_lines[i-1].strip())
+        prev_b = (i == 0 or not body_lines[i-1].strip() or bool(ROMAN_RE.match(clean_heading_text(body_lines[i-1]))))
 
         # Special case: Edward Lear (pg13646) limericks preceded by [Illustration]
         if pg_id == '13646' and re.search(r'\[Illustration\]', s, re.I):
@@ -406,7 +452,7 @@ def parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, 
         if re.match(r'^(?!FRAGMENT\b)(?:[A-Z\s]{2,20})\s*:\s*[A-Z]', s):
             i += 1
             continue
-        if s.endswith(':') and not re.match(r'^FRAGMENT\b', s, re.I):
+        if s.endswith(':') and len(s.split()) <= 2 and not any(w in s.upper() for w in ('DEACON', 'TALE', 'STORY', 'SONNET', 'PART', 'BOOK', 'CANTO')):
             i += 1
             continue
 
@@ -416,20 +462,25 @@ def parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, 
                 if is_heading_style(raw_s):
                     step = 1
                     raw_heading_parts = [clean_heading_text(s)]
-                    nxt = i + 1
-                    while nxt < end_body_idx and not body_lines[nxt].strip():
-                        nxt += 1
-                    if nxt < end_body_idx:
+                    curr_idx = i
+                    while True:
+                        nxt = curr_idx + 1
+                        while nxt < end_body_idx and not body_lines[nxt].strip():
+                            nxt += 1
+                        if nxt >= end_body_idx:
+                            break
                         raw_nxt = body_lines[nxt]
                         s_nxt = raw_nxt.strip()
                         c_nxt = clean_heading_text(s_nxt).upper()
-                        if is_heading_style(raw_nxt) and not ROMAN_RE.match(c_nxt):
-                            if not is_discard_heading(c_nxt) and not re.match(r'^(?:PART|CANTO|STANZA|BOOK)\s+[IVXLCDM0-9]+$', c_nxt):
-                                v_chk = skip_prose_or_blank(nxt + 1, body_lines, end_body_idx)
-                                verses = [body_lines[k].strip() for k in range(v_chk, min(end_body_idx, v_chk + 6)) if body_lines[k].strip()]
-                                if len(verses) >= 3 and sum(1 for v in verses if is_verse_line(v)) >= 2:
-                                    step = nxt - i + 1
-                                    raw_heading_parts.append(clean_heading_text(s_nxt))
+                        if is_heading_style(raw_nxt) and not ROMAN_RE.match(c_nxt) and not is_discard_heading(c_nxt):
+                            v_chk = skip_prose_or_blank(nxt + 1, body_lines, end_body_idx)
+                            verses = [body_lines[k].strip() for k in range(v_chk, min(end_body_idx, v_chk + 8)) if body_lines[k].strip()]
+                            if any(is_verse_line(v) for v in verses) or (v_chk < end_body_idx and is_heading_style(body_lines[v_chk])):
+                                step = nxt - i + 1
+                                raw_heading_parts.append(clean_heading_text(s_nxt))
+                                curr_idx = nxt
+                                continue
+                        break
 
                     title_name = " ".join(raw_heading_parts).strip()
                     c_title = clean_heading_text(title_name).upper()
@@ -441,9 +492,16 @@ def parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, 
                     verses = [body_lines[k].strip() for k in range(v_start, min(end_body_idx, v_start + 8)) if body_lines[k].strip()]
                     if len(verses) >= 3 and sum(1 for v in verses if is_verse_line(v)) >= 2:
                         headings.append((i, title_name))
-                        i += step
+                        i = v_start
                         continue
         i += 1
+
+    # Inject embedded long poems
+    if pg_id in EMBEDDED_LONG_POEMS:
+        for el_start, el_end, el_title in EMBEDDED_LONG_POEMS[pg_id]:
+            headings = [h for h in headings if not (el_start <= h[0] <= el_end)]
+            headings.append((el_start - 1, el_title))
+        headings.sort(key=lambda x: x[0])
 
     if len(headings) >= 2:
         results = []
@@ -458,19 +516,19 @@ def parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, 
                     break
                 # Truncate before trailing NOTES: / TEXTUAL NOTES: / line variant apparatus
                 if line_j.upper() in ('NOTES:', 'NOTE:', 'TEXTUAL NOTES:', 'NOTES ON THE TEXT:', "EDITOR'S NOTES:", 'EDITORS NOTES:'):
-                    nxt_lines = [body_lines[nj].strip() for nj in range(j + 1, min(j + 6, len(body_lines))) if body_lines[nj].strip()]
-                    if nxt_lines and any(re.match(r'^_?\d+\s+.*[\];]', nl) for nl in nxt_lines):
-                        p_end = j
-                        break
+                    p_end = j
+                    break
             while p_start <= p_end and not body_lines[p_start - 1].strip():
                 p_start += 1
             while p_end >= p_start and not body_lines[p_end - 1].strip():
                 p_end -= 1
             non_empty_lines = [body_lines[j].strip() for j in range(p_start - 1, p_end) if body_lines[j].strip()]
-            if len(non_empty_lines) >= 3:
-                clean_t = raw_t.title() if (raw_t.isupper() or any(w.isupper() for w in raw_t.split())) and len(raw_t.split()) <= 8 else raw_t
-                clean_t = re.sub(r"(['’])S\b", r"\1s", clean_t)
-                results.append((p_start, p_end, clean_t))
+            verse_lines = [l for l in non_empty_lines if is_verse_line(l)]
+            if len(verse_lines) < 3 or len(" ".join(non_empty_lines).split()) < 15:
+                continue
+            clean_t = raw_t.title() if (raw_t.isupper() or any(w.isupper() for w in raw_t.split())) and len(raw_t.split()) <= 8 else raw_t
+            clean_t = re.sub(r"(['’])S\b", r"\1s", clean_t)
+            results.append((p_start, p_end, clean_t))
 
         filtered_results = []
         for p_start, p_end, clean_t in results:
@@ -478,8 +536,12 @@ def parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, 
             if t_clean_lower in (
                 'percy b. shelley', 'introductory note', 'scituate, june, 1895',
                 'gerard m. hopkins july 24, 1866', 'preface to the cenci', 'note (1845)',
-                'pisa, june 22, 1821', 'pisa, june 22, 1821.', 'pisa, november 1, 1821', 'pisa, november 1, 1821.'
+                'pisa, june 22, 1821', 'pisa, june 22, 1821.', 'pisa, november 1, 1821', 'pisa, november 1, 1821.',
+                'frederick a. stokes company', 'printed at the complete press', 'the complete press',
+                'prose', 'poetry', 'some books by amy lowell', 'some books', 'cabinet editions of the poets'
             ):
+                continue
+            if re.match(r'^(?:part|book|section)\s+(?:one|two|three|four|five|[ivxlcdm]+|\d+)$', t_clean_lower):
                 continue
             if re.search(r'\b(?:note|notes|preface|advertisement|postscript|introduction|dedication|epilogue|prologue)\s*(?:\(\d+\)|\d+)?$', t_clean_lower):
                 continue

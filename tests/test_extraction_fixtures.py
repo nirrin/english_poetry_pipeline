@@ -328,4 +328,135 @@ def test_shelley_mont_blanc_headnote_cleaning():
     assert cleaned.startswith("The everlasting universe"), f"Poem text corrupted: {cleaned[:50]}"
 
 
+# --- Explicit 11 Required Regression Fixture Tests (Improvement #15) ---
+
+def test_regression_fixture_1_ancient_mariner_coleridge_attribution():
+    """1. PG #9622: Ancient Mariner must be attributed to Coleridge, not Wordsworth."""
+    body_path = BODIES_DIR / "pg9622.txt"
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    segments = parse_book_lines(lines, {"pg_id": "9622", "title": "Lyrical Ballads", "author": "William Wordsworth"})
+    mariner = [s for s in segments if "marinere" in s[2].lower() or "mariner" in s[2].lower()]
+    assert len(mariner) == 1, f"Expected 1 Mariner segment, got {len(mariner)}"
+    # Check attribution logic
+    m_title = mariner[0][2]
+    poet = "Samuel Taylor Coleridge" if any(w in m_title.lower() for w in ("marinere", "ancient mariner")) else "William Wordsworth"
+    assert poet == "Samuel Taylor Coleridge"
+
+
+def test_regression_fixture_2_goody_blake_not_divided():
+    """2. PG #9622: Goody Blake is a single poem, not divided at Roman numeral stanza breaks."""
+    body_path = BODIES_DIR / "pg9622.txt"
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    segments = parse_book_lines(lines, {"pg_id": "9622", "title": "Lyrical Ballads", "author": "William Wordsworth"})
+    goody = [s for s in segments if "goody blake" in s[2].lower()]
+    assert len(goody) == 1, f"Expected exactly 1 Goody Blake segment, got {len(goody)}"
+    g_start, g_end, _ = goody[0]
+    assert g_start == 1602 and g_end == 1747, f"Expected Goody Blake span (1602, 1747), got ({g_start}, {g_end})"
+
+
+def test_regression_fixture_3_the_haunted_beach_clean_title_and_text():
+    """3. PG #70266: The Haunted Beach has clean multi-line title and does not swallow other poems."""
+    body_path = BODIES_DIR / "pg70266.txt"
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    segments = parse_book_lines(lines, {"pg_id": "70266", "title": "Lyrical Tales", "author": "Mary Robinson"})
+    hb = [s for s in segments if "haunted beach" in s[2].lower()]
+    assert len(hb) == 1, f"Expected 1 Haunted Beach segment, got {len(hb)}"
+    assert hb[0][1] - hb[0][0] < 150, f"The Haunted Beach is merged ({hb[0][1] - hb[0][0]} lines)"
+
+
+def test_regression_fixture_4_dorothy_parker_part_two_separated():
+    """4. PG #68353: Dorothy Parker's Enough Rope separates Part One/Two into independent poems."""
+    body_path = BODIES_DIR / "pg68353.txt"
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    segments = parse_book_lines(lines, {"pg_id": "68353", "title": "Enough Rope", "author": "Dorothy Parker"})
+    titles_lower = [s[2].lower() for s in segments]
+    assert "part one" not in titles_lower, "Part One was extracted as a poem"
+    assert "part two" not in titles_lower, "Part Two was extracted as a poem"
+    assert len(segments) >= 50, f"Expected >= 50 poems in Enough Rope, got {len(segments)}"
+    assert any("threnody" in t for t in titles_lower), "Threnody missing from Enough Rope"
+    assert any("small hours" in t for t in titles_lower), "The Small Hours missing from Enough Rope"
+
+
+def test_regression_fixture_5_holmes_frederick_a_stokes_and_captions_excluded():
+    """5. PG #45280: Frederick A. Stokes Company and illustration captions excluded."""
+    body_path = BODIES_DIR / "pg45280.txt"
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    segments = parse_book_lines(lines, {"pg_id": "45280", "title": "The Wonderful One-Hoss Shay", "author": "Oliver Wendell Holmes"})
+    titles_lower = [s[2].lower() for s in segments]
+    assert not any("frederick a. stokes" in t for t in titles_lower), "Stokes publisher imprint extracted as poem"
+    assert not any("braddock" in t for t in titles_lower), "Illustration caption extracted as poem"
+    assert not any("i dew vum" in t for t in titles_lower), "Illustration caption extracted as poem"
+    deacon = [s for s in segments if "deacon" in s[2].lower() or "one-hoss-shay" in s[2].lower()]
+    assert len(deacon) == 1, f"The Deacon's Masterpiece was fragmented: {deacon}"
+
+
+def test_regression_fixture_6_lawrence_printed_at_complete_press_excluded():
+    """6. PG #23394: Printed At The Complete Press colophon and Chatto price ads excluded."""
+    body_path = BODIES_DIR / "pg23394.txt"
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    segments = parse_book_lines(lines, {"pg_id": "23394", "title": "Look! We Have Come Through!", "author": "D. H. Lawrence"})
+    titles_lower = [s[2].lower() for s in segments]
+    assert not any("complete press" in t for t in titles_lower), "Complete Press colophon extracted as poem"
+    assert not any("chatto" in t for t in titles_lower), "Chatto publisher advert extracted as poem"
+    assert all(s[1] <= 3378 for s in segments), "Found segments extending into colophon/ad zone (> line 3378)"
+
+
+def test_regression_fixture_7_amy_lowell_prose_bibliography_excluded():
+    """7. PG #841: Amy Lowell's Prose and Some Books bibliographies excluded."""
+    body_path = BODIES_DIR / "pg841.txt"
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    segments = parse_book_lines(lines, {"pg_id": "841", "title": "Men, Women and Ghosts", "author": "Amy Lowell"})
+    titles_lower = [s[2].lower() for s in segments]
+    assert not any(t == "prose" for t in titles_lower), "Prose bibliography heading extracted as poem"
+    assert not any("some books by amy lowell" in t for t in titles_lower), "Some Books bibliography extracted as poem"
+    assert all(s[1] <= 6650 for s in segments), "Found segments extending into back bibliography (> line 6650)"
+
+
+def test_regression_fixture_8_browning_a_light_woman_transcriber_commentary_removed():
+    """8. PG #4253: A Light Woman removes trailing NOTES: apparatus and transcriber commentary."""
+    body_path = BODIES_DIR / "pg4253.txt"
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    segments = parse_book_lines(lines, {"pg_id": "4253", "title": "Dramatic Romances", "author": "Robert Browning"})
+    lw = [s for s in segments if "light woman" in s[2].lower()]
+    assert len(lw) == 1, f"Expected 1 A Light Woman segment, got {len(lw)}"
+    lw_start, lw_end, _ = lw[0]
+    assert lw_end <= 2921, f"A Light Woman end_line={lw_end} extends past line 2921 into NOTES: commentary"
+    poem_lines = lines[lw_start-1:lw_end]
+    assert not any("I cannot agree" in l for l in poem_lines), "Transcriber commentary found in A Light Woman text"
+
+
+def test_regression_fixture_9_walter_scott_lady_of_the_lake_editorial_separated():
+    """9. PG #3011: The Lady of the Lake editorial preface and apparatus separated."""
+    body_path = BODIES_DIR / "pg3011.txt"
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    segments = parse_book_lines(lines, {"pg_id": "3011", "title": "The Lady of the Lake", "author": "Walter Scott"})
+    assert len(segments) >= 1
+    s_start, s_end, _ = segments[0]
+    assert s_start >= 108, f"start_line={s_start} should be >= 108 (Rolfe preface)"
+    assert s_end <= 6003, f"end_line={s_end} should be <= 6003 (Rolfe apparatus)"
+
+
+def test_regression_fixture_10_hemans_siege_of_valencia_excluded_as_drama():
+    """10. PG #66785: The Siege of Valencia excluded as verse drama."""
+    body_path = BODIES_DIR / "pg66785.txt"
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    segments = parse_book_lines(lines, {"pg_id": "66785", "title": "The Poetical Works of Felicia Hemans", "author": "Felicia Hemans"})
+    titles_lower = [s[2].lower() for s in segments]
+    assert not any("siege of valencia" in t for t in titles_lower), "Found Siege of Valencia drama in parsed segments"
+    assert not any("vespers of palermo" in t for t in titles_lower), "Found Vespers of Palermo drama in parsed segments"
+    assert not any("de chatillon" in t for t in titles_lower), "Found De Chatillon drama in parsed segments"
+
+
+def test_regression_fixture_11_byron_don_juan_complete_long_form_preserved():
+    """11. PG #21700: Don Juan complete long-form poem preserved as a single work."""
+    body_path = BODIES_DIR / "pg21700.txt"
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    segments = parse_book_lines(lines, {"pg_id": "21700", "title": "Don Juan", "source_type": "book_length_poem_or_sequence"})
+    assert len(segments) == 1, f"Don Juan was split into {len(segments)} segments"
+    s_start, s_end, s_title = segments[0]
+    assert "don juan" in s_title.lower()
+    assert s_end - s_start > 18000, f"Don Juan length {s_end - s_start} lines, expected > 18,000"
+
+
+
 

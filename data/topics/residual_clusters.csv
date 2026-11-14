@@ -1,482 +1,533 @@
 canonical_poem_id,residual_cluster_id,poet,poem_title,cluster_keywords,admission_status
-P-d3da208d-9ee,0,William Wordsworth,Fidelity,"sun, dark, face, red, eagle",rejected_cohesion
-P-e14af323-22d,0,Christina Rossetti,"The Lambs Of Grasmere, 1860","sun, dark, face, red, eagle",rejected_cohesion
-P-2a9b38b3-d33,0,Robert W. Service,The Call of the Wild,"sun, dark, face, red, eagle",rejected_cohesion
-P-8619af18-319,0,D. H. Lawrence,Mountain Lion,"sun, dark, face, red, eagle",rejected_cohesion
-P-ee8904d0-d7b,0,D. H. Lawrence,The Red Wolf,"sun, dark, face, red, eagle",rejected_cohesion
-P-535f7257-74e,0,D. H. Lawrence,Eagle In New Mexico,"sun, dark, face, red, eagle",rejected_cohesion
-P-e65921c0-b5e,0,E. Pauline Johnson,The Train Dogs,"sun, dark, face, red, eagle",rejected_cohesion
-P-a2ce2bc8-936,0,E. Pauline Johnson,The Vagabonds,"sun, dark, face, red, eagle",rejected_cohesion
-P-05804526-122,1,Thomas Hood,Work--work--work,"ooh, ooh ooh, work, night, god",rejected_author_concentration
-P-2be0a5be-9d1,1,Robert W. Service,The Spell of the Yukon,"ooh, ooh ooh, work, night, god",rejected_author_concentration
-P-b82fe24f-167,1,Robert W. Service,The Cremation of Sam McGee,"ooh, ooh ooh, work, night, god",rejected_author_concentration
-P-b05923bf-ecd,1,Robert W. Service,The Low-Down White,"ooh, ooh ooh, work, night, god",rejected_author_concentration
-P-090b9f14-dff,1,Robert W. Service,The Parson's Son,"ooh, ooh ooh, work, night, god",rejected_author_concentration
-P-998ae506-24b,1,Countee Cullen,Heritage (_For Harold Jackman_),"ooh, ooh ooh, work, night, god",rejected_author_concentration
-P-723ce849-1d8,1,Wallace Stevens,The Weeping Burgher,"ooh, ooh ooh, work, night, god",rejected_author_concentration
-P-31a93ccc-bec,1,Bliss Carman,The Night-Washers,"ooh, ooh ooh, work, night, god",rejected_author_concentration
-P-b8c55098-9a9,1,W. B. Yeats,ON A PICTURE OF A BLACK CENTAUR BY EDMOND DULAC,"ooh, ooh ooh, work, night, god",rejected_author_concentration
-P-59485963-1ce,2,Walt Whitman,A Promise To California,"land, sea, home, north, water",rejected_cohesion
-P-d6152e76-99f,2,Walt Whitman,Facing West from California’s Shores,"land, sea, home, north, water",rejected_cohesion
-P-f37226c9-750,2,Frances Ellen Watkins Harper,"Home, Sweet Home","land, sea, home, north, water",rejected_cohesion
-P-95911a05-bce,2,E. Pauline Johnson,"C.P.R. ""No. 2,"" Eastbound","land, sea, home, north, water",rejected_cohesion
-P-56db6081-e25,2,Isaac Rosenberg,Home-Thoughts From France,"land, sea, home, north, water",rejected_cohesion
-P-805ced36-93c,2,Langston Hughes,Our Land Our Land                                   99,"land, sea, home, north, water",rejected_cohesion
-P-17cd3315-623,2,Langston Hughes,♦Water Front Streets ♦Water Front Streets,"land, sea, home, north, water",rejected_cohesion
-P-8934cdf2-aa5,2,Lola Ridge,North Wind,"land, sea, home, north, water",rejected_cohesion
-P-6e5db44e-cd9,3,Sara Teasdale,Driftwood,"peace, akbar, truth, place, salim",rejected_cohesion
-P-f2111ea3-818,3,Vachel Lindsay,The Hearth Eternal,"peace, akbar, truth, place, salim",rejected_cohesion
-P-d4e570f3-010,3,Vachel Lindsay,Xiv.  Aladdin And The Jinn,"peace, akbar, truth, place, salim",rejected_cohesion
-P-7432f3ed-a03,3,Edwin Arlington Robinson,Discovery,"peace, akbar, truth, place, salim",rejected_cohesion
-P-c28083a6-f4e,3,Lola Ridge,The Fire,"peace, akbar, truth, place, salim",rejected_cohesion
-P-936998aa-d97,3,W. B. Yeats,Solomon And The Witch,"peace, akbar, truth, place, salim",rejected_cohesion
-P-e9ce6edb-cda,3,Bliss Carman,The Gate of Peace,"peace, akbar, truth, place, salim",rejected_cohesion
-P-b8fe4829-5d9,3,Edwin Arlington Robinson,The Altar,"peace, akbar, truth, place, salim",rejected_cohesion
-P-f2add527-b46,3,Isaac Rosenberg,The Burning Of The Temple,"peace, akbar, truth, place, salim",rejected_cohesion
-P-3860fe33-56c,4,John Keats,Robin Hood To A Friend,"bird, birds, young, love, wild",rejected_cohesion
-P-05fc1978-ce4,4,Edward Lear,"There was a Young Lady of Welling,","bird, birds, young, love, wild",rejected_cohesion
-P-ced8a0f7-ab4,4,Anne Brontë,The Captive Dove,"bird, birds, young, love, wild",rejected_cohesion
-P-946c0954-c87,4,Henry Wadsworth Longfellow,The Poet's Tale The Birds Of Killingworth,"bird, birds, young, love, wild",rejected_cohesion
-P-1b3db6c6-f22,4,Julia C. R. Dorr,The Blind Bird’s Nest,"bird, birds, young, love, wild",rejected_cohesion
-P-2a34a863-a73,4,John Greenleaf Whittier,How The Robin Came An Algonquin Legend,"bird, birds, young, love, wild",rejected_cohesion
-P-76d194d1-fd6,4,Ella Wheeler Wilcox,Illogical,"bird, birds, young, love, wild",rejected_cohesion
-P-bbdd5a5e-1ea,4,Ella Wheeler Wilcox,A Fable,"bird, birds, young, love, wild",rejected_cohesion
-P-9c2293f5-63a,4,Frances Ellen Watkins Harper,The Sparrow's Fall,"bird, birds, young, love, wild",rejected_cohesion
-P-40ac1baa-2cb,4,Thomas Hardy,The Bullfinches,"bird, birds, young, love, wild",rejected_cohesion
-P-1b9a62dd-d39,4,W. B. Yeats,Baile And Aillinn,"bird, birds, young, love, wild",rejected_cohesion
-P-d048e8b9-0ca,4,Edna St. Vincent Millay,Doubt No More That Oberon,"bird, birds, young, love, wild",rejected_cohesion
-P-62a9374c-6fb,4,Isaac Rosenberg,On A Lady Singing,"bird, birds, young, love, wild",rejected_cohesion
-P-7357a346-bde,4,George Meredith,The Two Blackbirds,"bird, birds, young, love, wild",rejected_cohesion
-P-1ac7a86b-25b,5,William Wordsworth,"LINES LEFT UPON A SEAT IN A YEW-TREE WHICH STANDS NEAR THE LAKE OF ESTHWAITE, ON A DESOLATE PART OF THE SHORE, YET COMMANDING A","llewellyn, end, left, eye, pride",rejected_author_concentration
-P-132989d0-93f,5,Mary Robinson,The Fugitive,"llewellyn, end, left, eye, pride",rejected_author_concentration
-P-cbe455fe-fbe,5,Frances Ellen Watkins Harper,42 Nothing And Something Nothing And Something,"llewellyn, end, left, eye, pride",rejected_author_concentration
-P-215c2ffc-f34,5,Edna St. Vincent Millay,To S. M,"llewellyn, end, left, eye, pride",rejected_author_concentration
-P-0f7b1530-c2c,5,Edwin Arlington Robinson,Tact,"llewellyn, end, left, eye, pride",rejected_author_concentration
-P-398d8c3f-6be,5,Edwin Arlington Robinson,The Unforgiven,"llewellyn, end, left, eye, pride",rejected_author_concentration
-P-84e1af5a-a97,5,Edwin Arlington Robinson,Late Summer (Alcaics),"llewellyn, end, left, eye, pride",rejected_author_concentration
-P-720ef310-4d4,5,Edwin Arlington Robinson,The Burning Book,"llewellyn, end, left, eye, pride",rejected_author_concentration
-P-ecca1c39-f8d,5,Edwin Arlington Robinson,Hillcrest,"llewellyn, end, left, eye, pride",rejected_author_concentration
-P-cbfd1297-95c,5,Edwin Arlington Robinson,The Story of the Ashes and the Flame,"llewellyn, end, left, eye, pride",rejected_author_concentration
-P-e246f792-ed1,5,Edwin Arlington Robinson,Llewellyn and the Tree,"llewellyn, end, left, eye, pride",rejected_author_concentration
-P-7a518f3a-932,5,Thomas Hardy,The Cheval-Glass,"llewellyn, end, left, eye, pride",rejected_author_concentration
-P-7bb7503b-3b8,6,Robert Browning,Through The Metidja To Abd-El-Kadr,"ride, ride ride, shadow, valley, valley shadow",rejected_author_concentration
-P-b3955ef0-1cc,6,Lewis Carroll,The Third Voice,"ride, ride ride, shadow, valley, valley shadow",rejected_author_concentration
-P-68aa0d7a-eef,6,Ezra Pound,Masks,"ride, ride ride, shadow, valley, valley shadow",rejected_author_concentration
-P-06a6356d-e5d,6,Thomas Hardy,"Feb._ 2, 1899 Memory And I","ride, ride ride, shadow, valley, valley shadow",rejected_author_concentration
-P-698e342c-4e5,6,Edwin Arlington Robinson,Another Dark Lady,"ride, ride ride, shadow, valley, valley shadow",rejected_author_concentration
-P-6575da91-4e2,6,Thomas Hardy,Lyrics And Reveries In Front Of The Landscape,"ride, ride ride, shadow, valley, valley shadow",rejected_author_concentration
-P-2074e8cb-49a,6,Wilfred Owen,Mental Cases,"ride, ride ride, shadow, valley, valley shadow",rejected_author_concentration
-P-3ab25e86-50b,6,Thomas Hardy,The Phantom Horsewoman,"ride, ride ride, shadow, valley, valley shadow",rejected_author_concentration
-P-803dfc95-9a9,6,Edwin Arlington Robinson,Neighbors,"ride, ride ride, shadow, valley, valley shadow",rejected_author_concentration
-P-8b645770-a56,6,Thomas Hardy,The Re-Enactment,"ride, ride ride, shadow, valley, valley shadow",rejected_author_concentration
-P-9cb40e38-d27,6,Robert Frost,The Black Cottage,"ride, ride ride, shadow, valley, valley shadow",rejected_author_concentration
-P-2753bf31-506,6,Thomas Hardy,Wessex Heights (1896),"ride, ride ride, shadow, valley, valley shadow",rejected_author_concentration
-P-bb8d5d9a-6d5,6,Edwin Arlington Robinson,The Valley of the Shadow,"ride, ride ride, shadow, valley, valley shadow",rejected_author_concentration
-P-bcf8b35a-feb,6,Thomas Hardy,A Meeting With Despair,"ride, ride ride, shadow, valley, valley shadow",rejected_author_concentration
-P-4d36dfd9-ddb,6,Thomas Hardy,A Sign-Seeker,"ride, ride ride, shadow, valley, valley shadow",rejected_author_concentration
-P-321e22dd-690,6,Thomas Hardy,My Spirit Will Not Haunt The Mound,"ride, ride ride, shadow, valley, valley shadow",rejected_author_concentration
-P-93b5fdf3-ba2,7,Edgar Allan Poe,The Bells,"bells, bells bells, dead, dong, ding dong",rejected_cohesion
-P-4805b7ef-d0b,7,William Morris,The Blue Closet,"bells, bells bells, dead, dong, ding dong",rejected_cohesion
-P-f0d8d57b-839,7,Thomas Hood,Those Evening Bells,"bells, bells bells, dead, dong, ding dong",rejected_cohesion
-P-c82abf48-f6a,7,Henry David Thoreau,The Funeral Bell,"bells, bells bells, dead, dong, ding dong",rejected_cohesion
-P-352e8e8c-502,7,Adelaide Crapsey,Chimes,"bells, bells bells, dead, dong, ding dong",rejected_cohesion
-P-abd9fb8b-19c,7,Duncan Campbell Scott,Dirge For A Violet,"bells, bells bells, dead, dong, ding dong",rejected_cohesion
-P-073e622b-579,8,Percy Bysshe Shelley,MONT BLANC LINES WRITTEN IN THE VALE OF CHAMOUNI,"dead, house, death, dark, voice",rejected_cohesion
-P-f04f6578-48d,8,Percy Bysshe Shelley,The Tower Of Famine,"dead, house, death, dark, voice",rejected_cohesion
-P-6a70bd39-7a6,8,William Cullen Bryant,Rizpah,"dead, house, death, dark, voice",rejected_cohesion
-P-a059879a-521,8,Walt Whitman,Warble for Lilac-Time,"dead, house, death, dark, voice",rejected_cohesion
-P-f5f21d6c-40e,8,Walt Whitman,The City Dead-House,"dead, house, death, dark, voice",rejected_cohesion
-P-589dfcbc-d06,8,"Alfred, Lord Tennyson",In The Valley Of Cauteretz,"dead, house, death, dark, voice",rejected_cohesion
-P-abc75af6-fce,8,Walt Whitman,"Spirit Whose Work Is Done (_Washington City, 1865._)","dead, house, death, dark, voice",rejected_cohesion
-P-d9a51855-b3b,8,Thomas Hood,Midnight,"dead, house, death, dark, voice",rejected_cohesion
-P-30c62cb3-b71,8,John Greenleaf Whittier,The New Exodus,"dead, house, death, dark, voice",rejected_cohesion
-P-f56d04d3-d59,8,Archibald Lampman,An Impression,"dead, house, death, dark, voice",rejected_cohesion
-P-bbcfdecc-a34,8,Edwin Arlington Robinson,The Dead Village,"dead, house, death, dark, voice",rejected_cohesion
-P-5a2a367e-e0b,8,Thomas Hardy,The Dead Drummer,"dead, house, death, dark, voice",rejected_cohesion
-P-f48024e8-49f,8,Edgar Lee Masters,Wallace Ferguson,"dead, house, death, dark, voice",rejected_cohesion
-P-b93e004b-ffc,8,Alfred Noyes,"The Old Meeting House (_New Jersey, 1918_)","dead, house, death, dark, voice",rejected_cohesion
-P-299675ca-335,8,Claude McKay,"Alfonso, Dressing To Wait At Table","dead, house, death, dark, voice",rejected_cohesion
-P-0df96138-674,8,Isaac Rosenberg,In War,"dead, house, death, dark, voice",rejected_cohesion
-P-452a607e-bfe,8,Countee Cullen,In Memory of Col. Charles Young,"dead, house, death, dark, voice",rejected_cohesion
-P-39c417b8-514,8,D. H. Lawrence,Crucifixion,"dead, house, death, dark, voice",rejected_cohesion
-P-d7c29ff4-708,8,Alfred Noyes,Beethoven In Central Park,"dead, house, death, dark, voice",rejected_cohesion
-P-710573f3-a08,8,Frances Ellen Watkins Harper,The Night Of Death,"dead, house, death, dark, voice",rejected_cohesion
-P-4fc56be5-bcf,8,Edwin Arlington Robinson,Stafford's Cabin,"dead, house, death, dark, voice",rejected_cohesion
-P-93a59abb-684,8,Siegfried Sassoon,Dead Musicians,"dead, house, death, dark, voice",rejected_cohesion
-P-dc3eecec-0c9,8,Rupert Brooke,Clouds,"dead, house, death, dark, voice",rejected_cohesion
-P-25d3f9ad-539,9,William Morris,Father John's War-Song,"father, corn, john, father john, amabel",rejected_cohesion
-P-591e2b39-52a,9,Walt Whitman,Child,"father, corn, john, father john, amabel",rejected_cohesion
-P-7782dcfa-6a3,9,Isaac Rosenberg,Lilith,"father, corn, john, father john, amabel",rejected_cohesion
-P-63bbd8fc-48c,9,Thomas Hardy,Amabel,"father, corn, john, father john, amabel",rejected_cohesion
-P-bd1c7bd9-12e,9,James Weldon Johnson,Omar,"father, corn, john, father john, amabel",rejected_cohesion
-P-9564b6dc-995,9,Adelaide Crapsey,(_She_),"father, corn, john, father john, amabel",rejected_cohesion
-P-857052b1-369,10,William Wordsworth,Star Gazers,"love, night, friendship, worth, friend",rejected_cohesion
-P-3e622427-477,10,Lewis Carroll,A Valentine,"love, night, friendship, worth, friend",rejected_cohesion
-P-129252ef-b44,10,Ella Wheeler Wilcox,Upon The Sand,"love, night, friendship, worth, friend",rejected_cohesion
-P-4aa206c7-54d,10,Dante Gabriel Rossetti,Known In Vain,"love, night, friendship, worth, friend",rejected_cohesion
-P-684a7f5b-1a2,10,Paul Laurence Dunbar,To A Dead Friend,"love, night, friendship, worth, friend",rejected_cohesion
-P-fb712a23-705,10,Thomas Hardy,Long Plighted,"love, night, friendship, worth, friend",rejected_cohesion
-P-2d07265b-8ae,10,Ezra Pound,Fifine Answers,"love, night, friendship, worth, friend",rejected_cohesion
-P-e2201c3f-14b,10,Edgar Lee Masters,Harlan Sewall,"love, night, friendship, worth, friend",rejected_cohesion
-P-dd1e0adc-450,10,Countee Cullen,To My Friends,"love, night, friendship, worth, friend",rejected_cohesion
-P-1583194a-411,10,Robert Frost,Revelation,"love, night, friendship, worth, friend",rejected_cohesion
-P-f59ac326-8bf,10,Thomas Hardy,"To Meet, Or Otherwise","love, night, friendship, worth, friend",rejected_cohesion
-P-3156ef28-d74,10,Henry David Thoreau,"Friendship Friends, Romans, Countrymen, And Lovers","love, night, friendship, worth, friend",rejected_cohesion
-P-8e55a20e-fc7,10,Edwin Arlington Robinson,On the Night of a Friend's Wedding,"love, night, friendship, worth, friend",rejected_cohesion
-P-1738d74f-2e5,11,Algernon Charles Swinburne,Hesperia,"love, night, wind, let, lips",rejected_cohesion
-P-56cfc621-45a,11,Rupert Brooke,The South Seas Tiare Tahiti,"love, night, wind, let, lips",rejected_cohesion
-P-00edbc1d-5f9,11,Claude McKay,Baptism,"love, night, wind, let, lips",rejected_cohesion
-P-0919a743-c9c,11,Robert Frost,Bond And Free,"love, night, wind, let, lips",rejected_cohesion
-P-a2cef2cf-5f5,11,Rupert Brooke,Mutability,"love, night, wind, let, lips",rejected_cohesion
-P-a3cec29c-717,11,E. Pauline Johnson,Penseroso,"love, night, wind, let, lips",rejected_cohesion
-P-3d514492-4d6,12,Emily Brontë,Death,"death, times, snow, winter, night",rejected_cohesion
-P-fb894b59-5b7,12,Thomas Hardy,De Profundis,"death, times, snow, winter, night",rejected_cohesion
-P-a6f8a23c-72a,12,Edna St. Vincent Millay,Elegy Before Death,"death, times, snow, winter, night",rejected_cohesion
-P-074c7036-846,12,Sara Teasdale,Gramercy Park For W. P,"death, times, snow, winter, night",rejected_cohesion
-P-9c595e49-fb2,12,Bliss Carman,The Ghost-yard of the Goldenrod,"death, times, snow, winter, night",rejected_cohesion
-P-f0f5b03c-39b,12,Robert Frost,The Onset,"death, times, snow, winter, night",rejected_cohesion
-P-c63c01a9-dcd,13,Edgar Allan Poe,Bridal Ballad,"dead, happy, love, death, bridal",rejected_cohesion
-P-8fddba5b-d67,13,Edgar Allan Poe,A Pæan,"dead, happy, love, death, bridal",rejected_cohesion
-P-0e0d15c5-7f6,13,Emily Dickinson,Resurrection,"dead, happy, love, death, bridal",rejected_cohesion
-P-a060b247-53e,13,Adelaide Crapsey,For Lucas Cranach's _Eve,"dead, happy, love, death, bridal",rejected_cohesion
-P-913b69c6-9b5,13,Edna St. Vincent Millay,Passer Mortuus Est,"dead, happy, love, death, bridal",rejected_cohesion
-P-c8747bfb-be9,13,Edna St. Vincent Millay,The Shroud,"dead, happy, love, death, bridal",rejected_cohesion
-P-7c772e8f-94d,14,Edgar Allan Poe,Eldorado,"golden, sea, dark, night, red",rejected_cohesion
-P-cae845b1-da3,14,John Greenleaf Whittier,Ii. The Bashaba,"golden, sea, dark, night, red",rejected_cohesion
-P-77c829f2-67e,14,Dante Gabriel Rossetti,Nuptial Sleep,"golden, sea, dark, night, red",rejected_cohesion
-P-0e61b68e-cff,14,Oscar Wilde,Katakolo The Grave Of Shelley,"golden, sea, dark, night, red",rejected_cohesion
-P-e47b7c6f-2af,14,William Ernest Henley,Scherzando,"golden, sea, dark, night, red",rejected_cohesion
-P-3b5eb0ec-808,14,Rupert Brooke,Waikiki,"golden, sea, dark, night, red",rejected_cohesion
-P-34b7a5ca-41b,14,Wallace Stevens,Anecdote of the Prince of Peacocks,"golden, sea, dark, night, red",rejected_cohesion
-P-c60cfe19-5e7,14,Wallace Stevens,Concerning the Thunderstorms of Yucatan,"golden, sea, dark, night, red",rejected_cohesion
-P-7a12a532-883,14,Sara Teasdale,Nahant,"golden, sea, dark, night, red",rejected_cohesion
-P-0792548d-e54,14,Sara Teasdale,"For the Anniversary of John Keats' Death (February 23, 1821)","golden, sea, dark, night, red",rejected_cohesion
-P-5ff653ac-842,15,Christina Rossetti,Up-Hill,"going, grantchester, night, town, hill",rejected_cohesion
-P-78d1e8da-709,15,Matthew Arnold,West London,"going, grantchester, night, town, hill",rejected_cohesion
-P-417fbf33-f37,15,Bliss Carman,Three Of A Kind,"going, grantchester, night, town, hill",rejected_cohesion
-P-51deff3a-4cd,15,Charlotte Mew,On The Asylum Road,"going, grantchester, night, town, hill",rejected_cohesion
-P-59d79d3b-80b,15,Edna St. Vincent Millay,Tavern,"going, grantchester, night, town, hill",rejected_cohesion
-P-62cea8f8-ef3,15,Rupert Brooke,"Grantchester The Old Vicarage, Grantchester","going, grantchester, night, town, hill",rejected_cohesion
-P-1b0c14e1-12a,15,Edwin Arlington Robinson,The House on the Hill,"going, grantchester, night, town, hill",rejected_cohesion
-P-ffd75272-729,15,Edwin Arlington Robinson,John Evereldown,"going, grantchester, night, town, hill",rejected_cohesion
-P-0813c4e0-641,15,A. E. Housman,The New Mistress,"going, grantchester, night, town, hill",rejected_cohesion
-P-32db9e31-68c,16,William Cullen Bryant,Hymn Of The Waldenses,"evangeline, village, love, night, stood",rejected_cohesion
-P-7da415fc-8f9,16,Henry Wadsworth Longfellow,Evangeline: A Tale of Acadie,"evangeline, village, love, night, stood",rejected_cohesion
-P-0010f479-a23,16,Julia C. R. Dorr,Resurgamus,"evangeline, village, love, night, stood",rejected_cohesion
-P-208e5b24-4b4,16,Julia C. R. Dorr,The Mountain Road,"evangeline, village, love, night, stood",rejected_cohesion
-P-a8024204-13b,16,John Greenleaf Whittier,The Fountain,"evangeline, village, love, night, stood",rejected_cohesion
-P-7ab8fac0-f63,16,Lionel Johnson,To A Traveller,"evangeline, village, love, night, stood",rejected_cohesion
-P-4b049b43-2fd,16,E. Pauline Johnson,The Pilot Of The Plains,"evangeline, village, love, night, stood",rejected_cohesion
-P-8321cec6-749,17,Edgar Allan Poe,A Dream,"dream, dreams, light, love, lamp",rejected_cohesion
-P-04259616-96e,17,Edgar Allan Poe,A Dream Within A Dream,"dream, dreams, light, love, lamp",rejected_cohesion
-P-9c330947-c3a,17,Archibald Lampman,Envoi,"dream, dreams, light, love, lamp",rejected_cohesion
-P-fb99a1cd-ca3,17,Archibald Lampman,A Forecast,"dream, dreams, light, love, lamp",rejected_cohesion
-P-224907a3-27c,17,Dante Gabriel Rossetti,Hero's Lamp,"dream, dreams, light, love, lamp",rejected_cohesion
-P-0f67dcb5-100,17,Frances Ellen Watkins Harper,Renewal Of Strength. 33,"dream, dreams, light, love, lamp",rejected_cohesion
-P-2097d8d9-3ca,17,Ezra Pound,Song,"dream, dreams, light, love, lamp",rejected_cohesion
-P-b61868b1-c7a,17,Countee Cullen,Epitaphs For a Poet,"dream, dreams, light, love, lamp",rejected_cohesion
-P-c685fe18-cf0,17,D. H. Lawrence,Dreams Old And Nascent Nascent,"dream, dreams, light, love, lamp",rejected_cohesion
-P-10874f51-e34,17,John McCrae,The Warrior,"dream, dreams, light, love, lamp",rejected_cohesion
-P-919fa58e-bc6,17,Lola Ridge,Spires,"dream, dreams, light, love, lamp",rejected_cohesion
-P-72efca35-31d,18,Oliver Wendell Holmes Sr.,(“Its Broken Walls.”),"built, holds, frank, walls, room",rejected_author_concentration
-P-343dd9a0-34e,18,Isabella Valancy Crawford,The Hidden Room,"built, holds, frank, walls, room",rejected_author_concentration
-P-cca504e2-223,18,William Ernest Henley,House-Surgeon,"built, holds, frank, walls, room",rejected_author_concentration
-P-321ec6d5-d6e,18,William Ernest Henley,Operation,"built, holds, frank, walls, room",rejected_author_concentration
-P-21bcb42b-989,18,Edna St. Vincent Millay,Second Fig,"built, holds, frank, walls, room",rejected_author_concentration
-P-f1bebe2d-4f0,18,William Ernest Henley,Casualty,"built, holds, frank, walls, room",rejected_author_concentration
-P-1c7c0d8e-4eb,18,Lionel Johnson,The Roman Stage To Hugh Orange,"built, holds, frank, walls, room",rejected_author_concentration
-P-d5e34009-120,19,William Wordsworth,The Complaint Of A Forsaken Indian Woman,"die, body, dead, look, pain",rejected_cohesion
-P-d2002946-b8c,19,Emily Brontë,Parting,"die, body, dead, look, pain",rejected_cohesion
-P-4ea77bfd-530,19,Emily Brontë,Sympathy,"die, body, dead, look, pain",rejected_cohesion
-P-55d7208d-2a2,19,Christina Rossetti,Memory,"die, body, dead, look, pain",rejected_cohesion
-P-9c1d072e-f92,19,Paul Laurence Dunbar,At Sunset Time,"die, body, dead, look, pain",rejected_cohesion
-P-64340f0c-814,19,Thomas Hardy,I Look Into My Glass,"die, body, dead, look, pain",rejected_cohesion
-P-b9970e68-e1b,19,D. H. Lawrence,Reproach,"die, body, dead, look, pain",rejected_cohesion
-P-e82fb5f4-802,19,Claude McKay,Tormented,"die, body, dead, look, pain",rejected_cohesion
-P-d4fe932e-fc0,20,William Wordsworth,The Female Vagrant,"love, father, home, morrow, house",rejected_cohesion
-P-fe78b147-eeb,20,Charlotte Brontë,Regret,"love, father, home, morrow, house",rejected_cohesion
-P-43e3d813-ef3,20,Walt Whitman,Good-Bye My Fancy,"love, father, home, morrow, house",rejected_cohesion
-P-dda4bfc2-8ff,20,Christina Rossetti,At Home,"love, father, home, morrow, house",rejected_cohesion
-P-9b2d3afb-57f,20,Edwin Arlington Robinson,The Wilderness,"love, father, home, morrow, house",rejected_cohesion
-P-fcd7637d-79d,20,Thomas Hardy,A Spot,"love, father, home, morrow, house",rejected_cohesion
-P-18eb458d-8e3,20,Edgar Lee Masters,Edith Conant,"love, father, home, morrow, house",rejected_cohesion
-P-9f6fe883-82d,20,Thomas Hardy,At An Inn,"love, father, home, morrow, house",rejected_cohesion
-P-808b0baf-8aa,20,Edna St. Vincent Millay,Ashes of Life,"love, father, home, morrow, house",rejected_cohesion
-P-9a4de2eb-491,21,Algernon Charles Swinburne,Harhas,"queen, strength, yea, death, took",rejected_author_concentration
-P-b2d0d80b-7e8,21,Algernon Charles Swinburne,Ahinoam,"queen, strength, yea, death, took",rejected_author_concentration
-P-01190346-000,21,Algernon Charles Swinburne,Abihail,"queen, strength, yea, death, took",rejected_author_concentration
-P-b385fef6-533,21,Algernon Charles Swinburne,Thomyris,"queen, strength, yea, death, took",rejected_author_concentration
-P-9e4100ce-c96,21,Emily Dickinson,The Duel,"queen, strength, yea, death, took",rejected_author_concentration
-P-85213f1f-f32,21,Edgar Lee Masters,Elmer Karr,"queen, strength, yea, death, took",rejected_author_concentration
-P-8acb234a-bec,22,Ella Wheeler Wilcox,Gracia,"love, bear, figs, lilith, nay",rejected_author_concentration
-P-9ab435e0-049,22,Dante Gabriel Rossetti,Venus Victrix,"love, bear, figs, lilith, nay",rejected_author_concentration
-P-42c2129e-416,22,Isaac Rosenberg,Lilith,"love, bear, figs, lilith, nay",rejected_author_concentration
-P-1b056a97-c2f,22,Isaac Rosenberg,Lilith,"love, bear, figs, lilith, nay",rejected_author_concentration
-P-90bd5958-e04,22,Isaac Rosenberg,The Nun,"love, bear, figs, lilith, nay",rejected_author_concentration
-P-c191d220-e12,22,Isaac Rosenberg,Lilith,"love, bear, figs, lilith, nay",rejected_author_concentration
-P-98b55964-28e,23,Edward Lear,"There was a Young Lady of Turkey,","maude clare, maude, clare, nell, ruined",rejected_author_concentration
-P-2d516539-009,23,Christina Rossetti,Maude Clare,"maude clare, maude, clare, nell, ruined",rejected_author_concentration
-P-b4476aff-44e,23,Lewis Carroll,Melancholetta,"maude clare, maude, clare, nell, ruined",rejected_author_concentration
-P-7aaeeaea-93a,23,Thomas Hardy,The Ruined Maid,"maude clare, maude, clare, nell, ruined",rejected_author_concentration
-P-cc61e395-8de,23,Thomas Hardy,In The Days Of Crinoline,"maude clare, maude, clare, nell, ruined",rejected_author_concentration
-P-a1598c5e-f1e,23,Thomas Hardy,Lament,"maude clare, maude, clare, nell, ruined",rejected_author_concentration
-P-3cf2b923-c68,24,Edgar Allan Poe,An Enigma,"sonnet, love, wings, poet, gems",rejected_cohesion
-P-ab1b003c-979,24,Edgar Allan Poe,Sonnet—To Science,"sonnet, love, wings, poet, gems",rejected_cohesion
-P-511638fd-0c0,24,Alice Meynell,Sonnet In February,"sonnet, love, wings, poet, gems",rejected_cohesion
-P-be9ddd73-229,24,Thomas Hood,Sonnet On Receiving A Gift,"sonnet, love, wings, poet, gems",rejected_cohesion
-P-75d0b07c-34c,24,Alice Meynell,Sonnet The Love Of Narcissus,"sonnet, love, wings, poet, gems",rejected_cohesion
-P-64651204-cc3,24,E. Pauline Johnson,"Easter April 1, 1888","sonnet, love, wings, poet, gems",rejected_cohesion
-P-b0bd2b72-02c,24,Edwin Arlington Robinson,Sonnet,"sonnet, love, wings, poet, gems",rejected_cohesion
-P-305d1710-c91,24,Edwin Arlington Robinson,Sonnet,"sonnet, love, wings, poet, gems",rejected_cohesion
-P-18c93df4-7d5,25,Percy Bysshe Shelley,Fragment: Satan Broken Loose,"god, angel, lord, love, john",rejected_cohesion
-P-f2642d0a-072,25,Anne Brontë,Music On Christmas Morning,"god, angel, lord, love, john",rejected_cohesion
-P-cc037d78-560,25,Robert Browning,The Boy And The Angel,"god, angel, lord, love, john",rejected_cohesion
-P-bdb5769e-7f6,25,Robert Browning,Preadmonisheth The Abbot Deodaet,"god, angel, lord, love, john",rejected_cohesion
-P-6d1c1f3d-c82,25,Robert Browning,"This Easter Day, the Pope at Rome","god, angel, lord, love, john",rejected_cohesion
-P-bcd2ab65-658,25,Robert Browning,Transcendentalism: A Poem In Twelve Books,"god, angel, lord, love, john",rejected_cohesion
-P-77e220fe-116,25,Henry Wadsworth Longfellow,Interlude,"god, angel, lord, love, john",rejected_cohesion
-P-90f2b985-57d,25,Algernon Charles Swinburne,Seventh Antiphone,"god, angel, lord, love, john",rejected_cohesion
-P-2389f747-c5b,25,Christina Rossetti,The Devil,"god, angel, lord, love, john",rejected_cohesion
-P-b29f643e-737,25,Henry Wadsworth Longfellow,THE SPANISH JEW's TALE THE LEGEND OF RABBI BEN LEVI,"god, angel, lord, love, john",rejected_cohesion
-P-618c054a-e32,25,Julia C. R. Dorr,Entering In,"god, angel, lord, love, john",rejected_cohesion
-P-f4c3a67f-03b,25,Julia C. R. Dorr,Friar Anselmo And Other Poems Friar Anselmo,"god, angel, lord, love, john",rejected_cohesion
-P-dafa11de-6cc,25,Julia C. R. Dorr,"In A Gallery (Antwerp, 1891)","god, angel, lord, love, john",rejected_cohesion
-P-dfe452be-0c0,25,John Hay,Sinai And Calvary,"god, angel, lord, love, john",rejected_cohesion
-P-0fe836b7-3d0,25,John Hay,Mount Tabor,"god, angel, lord, love, john",rejected_cohesion
-P-bde7df14-561,25,Ella Wheeler Wilcox,Angel Or Demon,"god, angel, lord, love, john",rejected_cohesion
-P-8c6f460b-08c,25,Dante Gabriel Rossetti,OLD AND NEW ART I. ST. LUKE THE PAINTER,"god, angel, lord, love, john",rejected_cohesion
-P-719fed40-9f4,25,Bliss Carman,To Raphael,"god, angel, lord, love, john",rejected_cohesion
-P-f961eeee-575,25,William Ernest Henley,Praise The Generous Gods For,"god, angel, lord, love, john",rejected_cohesion
-P-16875ad5-147,25,Edgar Lee Masters,Perry Zoll,"god, angel, lord, love, john",rejected_cohesion
-P-51231e98-857,25,W. B. Yeats,Hunchback,"god, angel, lord, love, john",rejected_cohesion
-P-c924f354-308,25,Marianne Moore,"Feed Me, Also, River God","god, angel, lord, love, john",rejected_cohesion
-P-5b054613-759,25,Edna St. Vincent Millay,"Iv-Xvi Lord Archer, Death","god, angel, lord, love, john",rejected_cohesion
-P-4385bab5-a50,25,James Weldon Johnson,Before A Painting,"god, angel, lord, love, john",rejected_cohesion
-P-aefc9ed5-cd7,25,W. B. Yeats,The Friends of His Youth,"god, angel, lord, love, john",rejected_cohesion
-P-4511ba14-e6f,25,Marianne Moore,To William Butler Yeats On Tagore,"god, angel, lord, love, john",rejected_cohesion
-P-b5504534-778,25,Henry David Thoreau,True Kindness,"god, angel, lord, love, john",rejected_cohesion
-P-c97cfaaf-1b4,25,James Weldon Johnson,The Reward,"god, angel, lord, love, john",rejected_cohesion
-P-f03ab0d1-07c,26,William Wordsworth,We Are Seven,"mother, foster mother, seven, boy, foster",rejected_cohesion
-P-b76c09fd-80f,26,Samuel Taylor Coleridge,"The Foster-Mother’s Tale, A Dramatic Fragment","mother, foster mother, seven, boy, foster",rejected_cohesion
-P-b9e7d277-bd7,26,Christina Rossetti,The World,"mother, foster mother, seven, boy, foster",rejected_cohesion
-P-08563e06-1e7,26,Alice Meynell,San Lorenzo Giustiniani’s Mother,"mother, foster mother, seven, boy, foster",rejected_cohesion
-P-3e7410d7-de9,26,Henry Timrod,Dramatic Fragment,"mother, foster mother, seven, boy, foster",rejected_cohesion
-P-f8bed140-6e5,26,Sara Teasdale,A Boy,"mother, foster mother, seven, boy, foster",rejected_cohesion
-P-6408d598-3d6,27,Robert Browning,A Light Woman,"love, night, let, hand, past",rejected_author_concentration
-P-c8772e92-919,27,Robert Browning,Mesmerism,"love, night, let, hand, past",rejected_author_concentration
-P-7e94de5f-f10,27,Robert Browning,Time's Revenges,"love, night, let, hand, past",rejected_author_concentration
-P-094826f3-cd7,27,Robert Browning,The Statue And The Bust,"love, night, let, hand, past",rejected_author_concentration
-P-44943198-076,27,Robert Browning,"Andrea Del Sarto (Called ""The Faultless Painter"")","love, night, let, hand, past",rejected_author_concentration
-P-0b1fe81b-f05,27,Christina Rossetti,The Queen Of Hearts,"love, night, let, hand, past",rejected_author_concentration
-P-32e5ff64-1a3,27,Bliss Carman,Karlene,"love, night, let, hand, past",rejected_author_concentration
-P-9bd7b17b-64c,27,Frances Ellen Watkins Harper,A Double Standard. 13,"love, night, let, hand, past",rejected_author_concentration
-P-70e40e3f-9b4,27,D. H. Lawrence,Rabbit Snared In The Night,"love, night, let, hand, past",rejected_author_concentration
-P-73443318-e55,27,Robert Browning,The Italian In England,"love, night, let, hand, past",rejected_author_concentration
-P-3cfea4ef-0b4,27,Robert Browning,In A Gondola,"love, night, let, hand, past",rejected_author_concentration
-P-446925d0-1b1,28,Edward Lear,"There was an Old Man of Bohemia,","father, child, hand, head, night",rejected_cohesion
-P-b4a14deb-3e2,28,Walt Whitman,Reversals,"father, child, hand, head, night",rejected_cohesion
-P-e89b889b-be5,28,Christina Rossetti,A Royal Princess,"father, child, hand, head, night",rejected_cohesion
-P-df258def-9be,28,Eugene Field,To A Usurper,"father, child, hand, head, night",rejected_cohesion
-P-4b3a184b-d4d,28,Edgar Lee Masters,Isa Nutter,"father, child, hand, head, night",rejected_cohesion
-P-cb44a74a-5db,28,William Ernest Henley,As Like The Woman As,"father, child, hand, head, night",rejected_cohesion
-P-c74527c3-f84,28,Edgar Lee Masters,Mrs. Meyers,"father, child, hand, head, night",rejected_cohesion
-P-0a06263b-568,28,James Weldon Johnson,The Black Mammy,"father, child, hand, head, night",rejected_cohesion
-P-f221ced2-407,28,Thomas Hardy,At A Bridal To,"father, child, hand, head, night",rejected_cohesion
-P-a2cde186-55f,28,Sara Teasdale,Crowned,"father, child, hand, head, night",rejected_cohesion
-P-3d52c19f-ef7,28,Eugene Field,Bambino,"father, child, hand, head, night",rejected_cohesion
-P-36aab6ee-7a5,28,Thomas Hardy,Her Death And After,"father, child, hand, head, night",rejected_cohesion
-P-930060f7-b51,28,Thomas Hardy,A KING’s SOLILOQUY ON THE NIGHT OF HIS FUNERAL,"father, child, hand, head, night",rejected_cohesion
-P-36597c43-95b,28,W. B. Yeats,Under Saturn,"father, child, hand, head, night",rejected_cohesion
-P-75dc9f3b-d45,28,Alice Meynell,A Father Of Women Ad Sororem E. B,"father, child, hand, head, night",rejected_cohesion
-P-1e54c8e5-7dc,28,Thomas Hardy,"WITH THOUGHTS OF SERGEANT M— (PENSIONER), WHO DIED 185","father, child, hand, head, night",rejected_cohesion
-P-73d6ac2b-06a,29,William Wordsworth,"LINES WRITTEN AT A SMALL DISTANCE FROM MY HOUSE, AND SENT BY MY LITTLE BOY TO THE PERSON TO WHOM THEY ARE ADDRESSED","rest, peace, hour, round, joy",rejected_cohesion
-P-e4788139-00a,29,Percy Bysshe Shelley,Mutability,"rest, peace, hour, round, joy",rejected_cohesion
-P-296aac17-49d,29,Emily Brontë,Winter Stores,"rest, peace, hour, round, joy",rejected_cohesion
-P-4dd390bd-89f,29,Charlotte Brontë,The Wood,"rest, peace, hour, round, joy",rejected_cohesion
-P-e22912ff-dc9,29,Walt Whitman,An Evening Lull,"rest, peace, hour, round, joy",rejected_cohesion
-P-a8f2c493-190,29,Henry Wadsworth Longfellow,Weariness,"rest, peace, hour, round, joy",rejected_cohesion
-P-4fe218f6-1f2,29,Matthew Arnold,Lines Written In Kensington Gardens,"rest, peace, hour, round, joy",rejected_cohesion
-P-239cc98a-abc,29,Matthew Arnold,Consolation,"rest, peace, hour, round, joy",rejected_cohesion
-P-f6203f80-dbc,29,Matthew Arnold,Youth's Agitations,"rest, peace, hour, round, joy",rejected_cohesion
-P-4f47223e-b19,29,Alice Meynell,Meditation,"rest, peace, hour, round, joy",rejected_cohesion
-P-c3c2a688-198,29,W. B. Yeats,The Moods,"rest, peace, hour, round, joy",rejected_cohesion
-P-ad1ab456-b95,29,Claude McKay,Adolescence,"rest, peace, hour, round, joy",rejected_cohesion
-P-9522200e-a1f,29,Amy Lowell,Leisure,"rest, peace, hour, round, joy",rejected_cohesion
-P-1a468b37-4cb,30,William Wordsworth,Lines Written In Early Spring,"golden, sun, trees, things, flowers",rejected_cohesion
-P-0d3b6034-76b,30,William Wordsworth,"THE TABLES TURNED; AN EVENING SCENE, ON THE SAME SUBJECT","golden, sun, trees, things, flowers",rejected_cohesion
-P-b4ee9797-dd7,30,Alice Meynell,Builders Of Ruins,"golden, sun, trees, things, flowers",rejected_cohesion
-P-98ca72ad-490,30,Henry Timrod,Address Delivered at the Opening of the New Theatre at Richmond A Prize Poem,"golden, sun, trees, things, flowers",rejected_cohesion
-P-06456b61-cfa,30,Lionel Johnson,Bagley Wood To Percy Addleshaw,"golden, sun, trees, things, flowers",rejected_cohesion
-P-37edf6f5-65d,30,Bliss Carman,Te Deum,"golden, sun, trees, things, flowers",rejected_cohesion
-P-330e5587-95b,30,Josephine Preston Peabody,The Trees,"golden, sun, trees, things, flowers",rejected_cohesion
-P-84475972-8ca,31,John Keats,Britannia's Pastorals.--Browne To George Felton Mathew,"light, flowers, round, happy, clear",rejected_author_concentration
-P-85d5c9af-216,31,John Keats,"November 18, 1816","light, flowers, round, happy, clear",rejected_author_concentration
-P-53b81d45-b1f,31,John Keats,"November, 1815 To My Brother George","light, flowers, round, happy, clear",rejected_author_concentration
-P-688e0ffc-109,31,John Keats,"February, 1815 Imitation Of Spenser","light, flowers, round, happy, clear",rejected_author_concentration
-P-6abb8d8f-926,31,John Keats,Ii. To,"light, flowers, round, happy, clear",rejected_author_concentration
-P-6adb43ce-301,31,John Keats,Chaucer,"light, flowers, round, happy, clear",rejected_author_concentration
-P-141478e3-dda,31,John Keats,To Some Ladies,"light, flowers, round, happy, clear",rejected_author_concentration
-P-4fff7562-0f5,31,John Keats,Lines On,"light, flowers, round, happy, clear",rejected_author_concentration
-P-159864d2-56a,31,Lewis Carroll,Four Riddles,"light, flowers, round, happy, clear",rejected_author_concentration
-P-fbad3199-833,31,Lewis Carroll,Tèma Con Variaziòni,"light, flowers, round, happy, clear",rejected_author_concentration
-P-a533cb09-ba3,31,Ella Wheeler Wilcox,Old And New,"light, flowers, round, happy, clear",rejected_author_concentration
-P-b56569df-7e3,31,Archibald Lampman,What Do Poets Want With Gold,"light, flowers, round, happy, clear",rejected_author_concentration
-P-a40ebccf-a24,31,Ezra Pound,And Thus in Nineveh,"light, flowers, round, happy, clear",rejected_author_concentration
-P-b0ecbf11-3c2,32,John Keats,Viii. To My Brothers,"need, sun, song, music, year",rejected_cohesion
-P-194b96d2-ac0,32,John Keats,Xiv. Addressed To The Same,"need, sun, song, music, year",rejected_cohesion
-P-50b112ce-9b0,32,Julia C. R. Dorr,What Need,"need, sun, song, music, year",rejected_cohesion
-P-7502cd07-dd3,32,Julia C. R. Dorr,Over And Over,"need, sun, song, music, year",rejected_cohesion
-P-d1ecfed1-bab,32,Ella Wheeler Wilcox,The City,"need, sun, song, music, year",rejected_cohesion
-P-440508d2-624,32,Claude McKay,To A Poet,"need, sun, song, music, year",rejected_cohesion
-P-623d46e0-31a,32,Wallace Stevens,Of the Manner of Addressing Clouds,"need, sun, song, music, year",rejected_cohesion
-P-ca2ca521-106,32,W. B. Yeats,The Everlasting Voices,"need, sun, song, music, year",rejected_cohesion
-P-dd8e563d-108,33,Anne Brontë,The Wanderer From The Fold,"night, sea, light, wave, land",rejected_cohesion
-P-36767988-c5d,33,Matthew Arnold,The Sea of Faith,"night, sea, light, wave, land",rejected_cohesion
-P-50d27e43-f8f,33,Lionel Johnson,In Falmouth Harbour To Frank Mathew,"night, sea, light, wave, land",rejected_cohesion
-P-08bcc7d2-d12,33,Bliss Carman,Francis Thompson,"night, sea, light, wave, land",rejected_cohesion
-P-0e4288b4-68f,33,W. B. Yeats,"To My Heart, Bidding It Have No Fear","night, sea, light, wave, land",rejected_cohesion
-P-c7352af1-eec,33,Edwin Arlington Robinson,Envoy,"night, sea, light, wave, land",rejected_cohesion
-P-19e65d30-5b4,34,Joseph Rodman Drake,"LINES TO A LADY, ON HEARING HER SING ""CUSHLAMACHREE","night, wampum, dawendine, shore, death",rejected_cohesion
-P-2f31686d-6db,34,Anne Brontë,The Lady To Her Guitar,"night, wampum, dawendine, shore, death",rejected_cohesion
-P-4fa37b66-727,34,Emily Brontë,Song,"night, wampum, dawendine, shore, death",rejected_cohesion
-P-06c28b4b-2d3,34,Oscar Wilde,The New Remorse,"night, wampum, dawendine, shore, death",rejected_cohesion
-P-a1577d41-c19,34,Ezra Pound,From The Saddle D'Aubigne To Diane,"night, wampum, dawendine, shore, death",rejected_cohesion
-P-8fe2f7a9-631,34,E. Pauline Johnson,Dawendine,"night, wampum, dawendine, shore, death",rejected_cohesion
-P-fe6be03d-764,35,W. B. Yeats,AEDH THINKS OF THOSE WHO HAVE SPOKEN EVIL OF HIS BELOVED,"aedh, beloved, wind, song, rest",rejected_author_concentration
-P-40d2d157-ee6,35,Lionel Johnson,Brontë To Hubert Crackanthorpe,"aedh, beloved, wind, song, rest",rejected_author_concentration
-P-390a119e-da4,35,W. B. Yeats,Produced by Meredith Bach and the Online Distributed,"aedh, beloved, wind, song, rest",rejected_author_concentration
-P-b2d17b8b-f73,35,W. B. Yeats,Aedh Laments The Loss Of Love,"aedh, beloved, wind, song, rest",rejected_author_concentration
-P-423d5bdc-547,35,Edwin Arlington Robinson,For Some Poems by Matthew Arnold,"aedh, beloved, wind, song, rest",rejected_author_concentration
-P-97c1b11e-332,35,W. B. Yeats,Aedh Gives His Beloved Certain Rhymes,"aedh, beloved, wind, song, rest",rejected_author_concentration
-P-f925f362-686,35,Lionel Johnson,To Olivier Georges Destrée,"aedh, beloved, wind, song, rest",rejected_author_concentration
-P-20edba66-43b,36,William Wordsworth,She Was A Phantom Of Delight,"night, light, eye, moon, love",rejected_cohesion
-P-4a81e9bf-5ce,36,John Keats,I. To My Brother George,"night, light, eye, moon, love",rejected_cohesion
-P-31a01a73-9aa,36,Felicia Hemans,Il Marchese Cornelio Bentivoglio,"night, light, eye, moon, love",rejected_cohesion
-P-cac455e9-ca5,36,Percy Bysshe Shelley,Another Fragment (B),"night, light, eye, moon, love",rejected_cohesion
-P-f44e17f6-d0a,36,Edgar Allan Poe,Evening Star,"night, light, eye, moon, love",rejected_cohesion
-P-b28c9245-b28,36,Edgar Allan Poe,The Sleeper,"night, light, eye, moon, love",rejected_cohesion
-P-4baa9bbb-b72,36,Joseph Rodman Drake,Extracts From,"night, light, eye, moon, love",rejected_cohesion
-P-b1ed9d1e-1e7,36,Joseph Rodman Drake,To Eva,"night, light, eye, moon, love",rejected_cohesion
-P-d6f2ef28-2d5,36,Edgar Allan Poe,Ulalume,"night, light, eye, moon, love",rejected_cohesion
-P-c1c6242c-a7a,36,Edgar Allan Poe,Eulalie,"night, light, eye, moon, love",rejected_cohesion
-P-30ecc30e-1b4,36,Henry Timrod,The Summer Bower,"night, light, eye, moon, love",rejected_cohesion
-P-f72ba022-b19,36,Dante Gabriel Rossetti,Gracious Moonlight,"night, light, eye, moon, love",rejected_cohesion
-P-0d11df81-a7d,36,Emily Dickinson,At Home,"night, light, eye, moon, love",rejected_cohesion
-P-bd4867ed-f03,36,Edwin Arlington Robinson,Luke Havergal,"night, light, eye, moon, love",rejected_cohesion
-P-7ed1a4ca-c37,36,W. B. Yeats,Under The Moon,"night, light, eye, moon, love",rejected_cohesion
-P-07ee6b74-346,36,George Meredith,The Star Sirius,"night, light, eye, moon, love",rejected_cohesion
-P-dd4e359f-758,36,D. H. Lawrence,Brother And Sister,"night, light, eye, moon, love",rejected_cohesion
-P-2c8bf57a-3da,36,Alfred Noyes,The Companions,"night, light, eye, moon, love",rejected_cohesion
-P-6f420ff3-2f2,36,Robert Frost,Waiting Afield at Dusk,"night, light, eye, moon, love",rejected_cohesion
-P-a7be6af7-353,36,Alice Meynell,Nurse Edith Cavell,"night, light, eye, moon, love",rejected_cohesion
-P-416f65e5-7d6,36,Henry David Thoreau,Stanzas,"night, light, eye, moon, love",rejected_cohesion
-P-24ac241a-c2f,36,Robert Frost,Mowing,"night, light, eye, moon, love",rejected_cohesion
-P-e8160247-871,37,Felicia Hemans,The Bell At Sea,"sea, jessie, home, heard, cameron",accepted_pending_integration
-P-93b06aba-dd3,37,Christina Rossetti,Jessie Cameron,"sea, jessie, home, heard, cameron",accepted_pending_integration
-P-d7f8f91b-a93,37,"Alfred, Lord Tennyson",The Sailor Boy,"sea, jessie, home, heard, cameron",accepted_pending_integration
-P-ae403b19-bb3,37,Charlotte Mew,Sea Love,"sea, jessie, home, heard, cameron",accepted_pending_integration
-P-6bd33f99-dc2,37,Langston Hughes,Death Of An Old Seaman,"sea, jessie, home, heard, cameron",accepted_pending_integration
-P-18426890-159,37,John McCrae,The Song of the Derelict,"sea, jessie, home, heard, cameron",accepted_pending_integration
-P-8549a518-714,38,Lewis Carroll,A Sea Dirge,"sea, sailor, bread, ships, sail",rejected_cohesion
-P-54117343-697,38,Oscar Wilde,Impression De Voyage,"sea, sailor, bread, ships, sail",rejected_cohesion
-P-5ea686d8-11c,38,Paul Laurence Dunbar,After Many Days,"sea, sailor, bread, ships, sail",rejected_cohesion
-P-a173d2e1-8d5,38,Sara Teasdale,Understanding,"sea, sailor, bread, ships, sail",rejected_cohesion
-P-afea32a1-ac3,38,Claude McKay,On A Primitive Canoe,"sea, sailor, bread, ships, sail",rejected_cohesion
-P-dc247601-4ed,38,Langston Hughes,Young Sailor,"sea, sailor, bread, ships, sail",rejected_cohesion
-P-1b1f4ec2-68a,38,Bliss Carman,The Ships of Yule,"sea, sailor, bread, ships, sail",rejected_cohesion
-P-ab39527b-4cb,38,A. A. Milne,The Third Chair,"sea, sailor, bread, ships, sail",rejected_cohesion
-P-376bc012-991,39,Mary Robinson,The Widow’s Home,"love, flower, hills, summer, nature",rejected_cohesion
-P-043cc107-502,39,Felicia Hemans,The Flower Of The Desert,"love, flower, hills, summer, nature",rejected_cohesion
-P-1748987d-a1f,39,Felicia Hemans,The Ruin And Its Flowers,"love, flower, hills, summer, nature",rejected_cohesion
-P-ba038261-043,39,Felicia Hemans,On The Datura Arborea,"love, flower, hills, summer, nature",rejected_cohesion
-P-df48aa54-ddf,39,William Cullen Bryant,From The Spanish Of Bartolome Leonardo De Argensola,"love, flower, hills, summer, nature",rejected_cohesion
-P-5e75c349-32e,39,Joseph Rodman Drake,To A Friend,"love, flower, hills, summer, nature",rejected_cohesion
-P-0d982528-9a8,39,Edgar Allan Poe,To Zante,"love, flower, hills, summer, nature",rejected_cohesion
-P-614b3d8b-b42,39,Anne Brontë,Memory,"love, flower, hills, summer, nature",rejected_cohesion
-P-cbcefa54-926,39,John Hay,"Illinois, 1858 Centennial","love, flower, hills, summer, nature",rejected_cohesion
-P-8be5c037-8b0,39,John Hay,Northward,"love, flower, hills, summer, nature",rejected_cohesion
-P-49db44f3-12b,39,Oscar Wilde,Athanasia,"love, flower, hills, summer, nature",rejected_cohesion
-P-1c6b0cab-226,39,John Greenleaf Whittier,Prelude,"love, flower, hills, summer, nature",rejected_cohesion
-P-0af591a0-8ea,39,Paul Laurence Dunbar,Farewell To Arcady,"love, flower, hills, summer, nature",rejected_cohesion
-P-a9b29b8a-a53,39,Frances Ellen Watkins Harper,64 Going East,"love, flower, hills, summer, nature",rejected_cohesion
-P-3d3003a1-ab7,39,Robert W. Service,The Younger Son,"love, flower, hills, summer, nature",rejected_cohesion
-P-d2629112-1ad,39,George Meredith,London By Lamplight,"love, flower, hills, summer, nature",rejected_cohesion
-P-54d0a9eb-b7a,39,Thomas Hardy,Where The Picnic Was,"love, flower, hills, summer, nature",rejected_cohesion
-P-d4781ad2-f34,40,Oscar Wilde,The Harlot’s House,"feet, house, mercedes, hand, dead",rejected_cohesion
-P-f8f0bc81-bcf,40,Thomas Hardy,The Self-Unseeing,"feet, house, mercedes, hand, dead",rejected_cohesion
-P-d3ed2269-a11,40,Langston Hughes,TO THE DARK MERCEDES OF “EL PALACIO DE AMOR,"feet, house, mercedes, hand, dead",rejected_cohesion
-P-c5c4a813-31b,40,Isaac Rosenberg,Marching (As Seen From The Left File),"feet, house, mercedes, hand, dead",rejected_cohesion
-P-50d2c9fb-5aa,40,Edna St. Vincent Millay,Iv-Xxi How Healthily Their Feet,"feet, house, mercedes, hand, dead",rejected_cohesion
-P-a4830b03-bfa,40,Amy Lowell,Nightmare:  A Tale for an Autumn Evening The Paper Windmill,"feet, house, mercedes, hand, dead",rejected_cohesion
-P-d2d40299-802,40,Amy Lowell,The Matrix,"feet, house, mercedes, hand, dead",rejected_cohesion
-P-345ce63a-e5d,41,Julia C. R. Dorr,Santa Claus,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-6ac3f904-c03,41,Oscar Wilde,Fantaisies Décoratives,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-3727cd18-d4f,41,Oscar Wilde,Le Jardin Des Tuileries,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-422571c0-dbe,41,Emily Dickinson,From The Chrysalis,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-7585703d-557,41,Emily Dickinson,The Bee,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-0fcd852c-d73,41,Adelaide Crapsey,Fate Defied,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-9a67db07-f11,41,E. Pauline Johnson,Lady Icicle,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-555d1db3-3ab,41,Amy Lowell,An Opera House,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-e6b200e4-091,41,Bliss Carman,A Waif,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-c2f4bae2-ea5,41,Alfred Noyes,Lines For A Sun-Dial,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-60b25ce1-0e6,41,A. A. Milne,O Timothy Tim,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-99b2d121-e61,41,Amy Lowell,The Blue Scarf,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-fe9f475d-7be,41,Lola Ridge,The Woman With Jewels,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-674afad4-8e5,41,Lola Ridge,Manhattan Lights Manhattan,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-52d47756-7f9,41,Isaac Rosenberg,In Piccadilly,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-ae9238c1-0fa,41,Marianne Moore,Those Various Scalpels Those,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-18052d35-3c3,41,Wallace Stevens,Last Looks at the Lilacs,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-6b3cf3ce-e58,41,Lola Ridge,Flotsam,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-a84a7cbc-54d,41,H. D. (Hilda Doolittle),Sea Violet,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-45b01e1e-033,41,Duncan Campbell Scott,The Dame Regnant,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-ecf8f21d-656,41,Marianne Moore,To A Steam Roller,"gold, blue, icicle, north, lady icicle",rejected_cohesion
-P-6f906aba-0f0,42,William Wordsworth,Louisa,"home, hill, half, lily, rose",rejected_cohesion
-P-c53f6707-747,42,Charlotte Brontë,Presentiment,"home, hill, half, lily, rose",rejected_cohesion
-P-d8bfb3d5-951,42,Anne Brontë,Selections From Poems By Ellis Bell,"home, hill, half, lily, rose",rejected_cohesion
-P-3a384ee1-d6e,42,Oliver Wendell Holmes Sr.,(“By The Crier On His Round.”),"home, hill, half, lily, rose",rejected_cohesion
-P-49338429-c44,42,Christina Rossetti,Maiden-Song,"home, hill, half, lily, rose",rejected_cohesion
-P-ad9a1391-1d2,42,"Alfred, Lord Tennyson",Requiescat,"home, hill, half, lily, rose",rejected_cohesion
-P-e1debd28-0e5,42,Dante Gabriel Rossetti,Without Her,"home, hill, half, lily, rose",rejected_cohesion
-P-6cedd554-988,42,William Ernest Henley,In Fisherrow,"home, hill, half, lily, rose",rejected_cohesion
-P-f2858e81-bd1,42,Henry David Thoreau,Lines,"home, hill, half, lily, rose",rejected_cohesion
-P-74a73af8-85c,42,Vachel Lindsay,To Mary Pickford Moving-picture Actress,"home, hill, half, lily, rose",rejected_cohesion
-P-91648040-de7,43,Walt Whitman,You Lingering Sparse Leaves of Me,"tree, leaves, spring, garden, fields",rejected_cohesion
-P-cc6dd12b-30a,43,Oliver Wendell Holmes Sr.,(“With Those That In The Mayflower Came.”),"tree, leaves, spring, garden, fields",rejected_cohesion
-P-ab3f2f2c-87b,43,"Alfred, Lord Tennyson",The Flower,"tree, leaves, spring, garden, fields",rejected_cohesion
-P-6a18d64e-44b,43,Bliss Carman,Daisies,"tree, leaves, spring, garden, fields",rejected_cohesion
-P-ae391c2e-753,43,John McCrae,In Flanders Fields,"tree, leaves, spring, garden, fields",rejected_cohesion
-P-4de3cd82-3e5,43,Bliss Carman,Roadside Flowers,"tree, leaves, spring, garden, fields",rejected_cohesion
-P-1af15b38-69a,43,Edna St. Vincent Millay,Song Of A Second April,"tree, leaves, spring, garden, fields",rejected_cohesion
-P-ccb0be06-0c5,43,Edna St. Vincent Millay,Pastoral,"tree, leaves, spring, garden, fields",rejected_cohesion
-P-263eec52-cd0,43,Robert Frost,Gathering Leaves,"tree, leaves, spring, garden, fields",rejected_cohesion
-P-d5bcad4c-f2f,43,John McCrae,In Due Season,"tree, leaves, spring, garden, fields",rejected_cohesion
-P-495b7d6b-47d,43,Robert Frost,Plowmen,"tree, leaves, spring, garden, fields",rejected_cohesion
-P-664e7b49-048,43,Edna St. Vincent Millay,Three Songs of Shattering,"tree, leaves, spring, garden, fields",rejected_cohesion
-P-645ba987-e40,43,Lola Ridge,Palestine,"tree, leaves, spring, garden, fields",rejected_cohesion
-P-ec94ea96-585,44,Alice Meynell,An Unmarked Festival,"iron, red, blossom, sun, tree",rejected_cohesion
-P-257fb086-ca2,44,Archibald Lampman,Autumn Maples,"iron, red, blossom, sun, tree",rejected_cohesion
-P-b63b6594-3b1,44,Bliss Carman,A Vagabond Song,"iron, red, blossom, sun, tree",rejected_cohesion
-P-c44ef031-23c,44,Amy Lowell,The Tree of Scarlet Berries,"iron, red, blossom, sun, tree",rejected_cohesion
-P-d125cf4d-e50,44,Sara Teasdale,Paris in Spring,"iron, red, blossom, sun, tree",rejected_cohesion
-P-098e095c-21b,44,Sara Teasdale,Late October,"iron, red, blossom, sun, tree",rejected_cohesion
-P-2cbe6137-4fc,44,Claude McKay,Flame-Heart,"iron, red, blossom, sun, tree",rejected_cohesion
-P-7b6bb40d-fec,44,D. H. Lawrence,Flowers Almond Blossom,"iron, red, blossom, sun, tree",rejected_cohesion
-P-fc178f74-35b,44,Langston Hughes,Poème D’Automne,"iron, red, blossom, sun, tree",rejected_cohesion
-P-44d3d9f7-738,44,H. D. (Hilda Doolittle),Night,"iron, red, blossom, sun, tree",rejected_cohesion
-P-9af288e2-a3b,44,Bliss Carman,In St. Germain Street,"iron, red, blossom, sun, tree",rejected_cohesion
-P-b32d7fe2-e8e,44,Bliss Carman,Autumn,"iron, red, blossom, sun, tree",rejected_cohesion
-P-87c7b648-242,44,Langston Hughes,Mexican Market Woman,"iron, red, blossom, sun, tree",rejected_cohesion
-P-b040b583-bbf,44,H. D. (Hilda Doolittle),Dryads,"iron, red, blossom, sun, tree",rejected_cohesion
-P-44eaf88c-ee5,45,Christina Rossetti,Symbols,"tree, bottle, fruit, rose, bottle tree",rejected_cohesion
-P-05dafb8c-3f8,45,Emily Dickinson,Forbidden Fruit,"tree, bottle, fruit, rose, bottle tree",rejected_cohesion
-P-bd35ae3b-36a,45,William Ernest Henley,"For Tree, Old Tree of the Triple Beam","tree, bottle, fruit, rose, bottle tree",rejected_cohesion
-P-20862c88-8b7,45,Robert Frost,Rose Pogonias,"tree, bottle, fruit, rose, bottle tree",rejected_cohesion
-P-0b53ffc4-3b4,45,W. B. Yeats,The Rose Tree,"tree, bottle, fruit, rose, bottle tree",rejected_cohesion
-P-75c5bc93-298,45,Bliss Carman,The Tree of Heaven,"tree, bottle, fruit, rose, bottle tree",rejected_cohesion
-P-a723343a-788,45,Countee Cullen,For One Who Gayly Sowed His Oats,"tree, bottle, fruit, rose, bottle tree",rejected_cohesion
-P-8c5246f0-9de,45,Eugene Field,The Bottle Tree,"tree, bottle, fruit, rose, bottle tree",rejected_cohesion
-P-df43d9fd-dbb,45,Wallace Stevens,Metaphors of a Magnifico,"tree, bottle, fruit, rose, bottle tree",rejected_cohesion
-P-367d0e05-1ab,45,Bliss Carman,The Garden of Saint Rose,"tree, bottle, fruit, rose, bottle tree",rejected_cohesion
-P-e5c26149-821,45,H. D. (Hilda Doolittle),Orchard,"tree, bottle, fruit, rose, bottle tree",rejected_cohesion
-P-1fbf1243-df4,45,Vachel Lindsay,The Traveller-heart,"tree, bottle, fruit, rose, bottle tree",rejected_cohesion
-P-160127da-c3b,45,H. D. (Hilda Doolittle),Pear Tree,"tree, bottle, fruit, rose, bottle tree",rejected_cohesion
+P-84fe2b2c-417,0,Algernon Charles Swinburne,Phaedra,"love, beauty, mouth, joy, triumph",rejected_cohesion
+P-9c735c66-bab,0,Emily Dickinson,A Book,"love, beauty, mouth, joy, triumph",rejected_cohesion
+P-a3ad51c0-139,0,Bliss Carman,The Enchanted Traveller,"love, beauty, mouth, joy, triumph",rejected_cohesion
+P-e6582542-9d8,0,Frances Ellen Watkins Harper,The Refiner's Gold,"love, beauty, mouth, joy, triumph",rejected_cohesion
+P-3f3cf736-7ef,0,Lionel Johnson,A Friend To H. B. Irving,"love, beauty, mouth, joy, triumph",rejected_cohesion
+P-71916eab-05d,0,Edwin Arlington Robinson,Charles Carville's Eyes,"love, beauty, mouth, joy, triumph",rejected_cohesion
+P-f7e4adaa-bd2,0,Siegfried Sassoon,The Triumph,"love, beauty, mouth, joy, triumph",rejected_cohesion
+P-aef7f186-94d,1,Henry Wadsworth Longfellow,Enceladus,"spring, warm, sun, corn cob, enceladus",rejected_cohesion
+P-345ce63a-e5d,1,Julia C. R. Dorr,Santa Claus,"spring, warm, sun, corn cob, enceladus",rejected_cohesion
+P-7a7755e6-864,1,Oscar Wilde,Désespoir,"spring, warm, sun, corn cob, enceladus",rejected_cohesion
+P-f9cb0506-62c,1,William Ernest Henley,Anterotics,"spring, warm, sun, corn cob, enceladus",rejected_cohesion
+P-af974b59-37b,1,Paul Laurence Dunbar,My Corn-Cob Pipe,"spring, warm, sun, corn cob, enceladus",rejected_cohesion
+P-e6b200e4-091,1,Bliss Carman,A Waif,"spring, warm, sun, corn cob, enceladus",rejected_cohesion
+P-647d801e-e9f,1,Ezra Pound,Occidit,"spring, warm, sun, corn cob, enceladus",rejected_cohesion
+P-9ec43764-19e,1,Robert Frost,October,"spring, warm, sun, corn cob, enceladus",rejected_cohesion
+P-fb5691e2-b9e,1,D. H. Lawrence,December Night,"spring, warm, sun, corn cob, enceladus",rejected_cohesion
+P-dab70e13-2ab,1,James Weldon Johnson,Teestay,"spring, warm, sun, corn cob, enceladus",rejected_cohesion
+P-fc178f74-35b,1,Langston Hughes,Poème D’Automne,"spring, warm, sun, corn cob, enceladus",rejected_cohesion
+P-7ad72e04-a98,1,James Weldon Johnson,The Seasons,"spring, warm, sun, corn cob, enceladus",rejected_cohesion
+P-8eabf14c-faf,2,Felicia Hemans,Miscellaneous Poems Song Founded On An Arabian Anecdote,"tree, air, night, thyrsis, gone",rejected_cohesion
+P-a6d61d55-f75,2,Edgar Allan Poe,Silence,"tree, air, night, thyrsis, gone",rejected_cohesion
+P-f480697c-b1c,2,Anne Brontë,The Visionary,"tree, air, night, thyrsis, gone",rejected_cohesion
+P-26ae7ca7-e40,2,Matthew Arnold,Philomela,"tree, air, night, thyrsis, gone",rejected_cohesion
+P-8bff83df-44b,2,Matthew Arnold,"THYRSIS A MONODY, TO COMMEMORATE THE AUTHOR's FRIEND ARTHUR HUGH CLOUGH, WHO DIED AT FLORENCE, 1861","tree, air, night, thyrsis, gone",rejected_cohesion
+P-82d5772e-786,2,George Meredith,Antigone,"tree, air, night, thyrsis, gone",rejected_cohesion
+P-6a70bd39-7a6,3,William Cullen Bryant,Rizpah,"mary, lazarus, martha, let, afraid",rejected_cohesion
+P-5a40a09e-08e,3,Christina Rossetti,Eve,"mary, lazarus, martha, let, afraid",rejected_cohesion
+P-132600c6-803,3,"Alfred, Lord Tennyson",Sea Dreams Sea Dreams,"mary, lazarus, martha, let, afraid",rejected_cohesion
+P-980278d4-1c4,3,Frances Ellen Watkins Harper,56 Mother's Treasures,"mary, lazarus, martha, let, afraid",rejected_cohesion
+P-68a83024-2b2,3,Frances Ellen Watkins Harper,The Night Of Death. 55,"mary, lazarus, martha, let, afraid",rejected_cohesion
+P-ecb7bc34-f52,3,Countee Cullen,Revelation,"mary, lazarus, martha, let, afraid",rejected_cohesion
+P-215c2ffc-f34,3,Edna St. Vincent Millay,To S. M,"mary, lazarus, martha, let, afraid",rejected_cohesion
+P-84e1af5a-a97,3,Edwin Arlington Robinson,Late Summer,"mary, lazarus, martha, let, afraid",rejected_cohesion
+P-815d097a-bee,3,Edwin Arlington Robinson,Lazarus,"mary, lazarus, martha, let, afraid",rejected_cohesion
+P-0432e3e6-b0c,3,W. B. Yeats,His Memories,"mary, lazarus, martha, let, afraid",rejected_cohesion
+P-df24e924-630,4,William Wordsworth,ANECDOTE FOR FATHERS SHEWING HOW THE ART OF LYING MAY BE TAUGHT,"boy, nino, love, child, mother",rejected_cohesion
+P-b76c09fd-80f,4,Samuel Taylor Coleridge,"The Foster-Mother’s Tale, A Dramatic Fragment","boy, nino, love, child, mother",rejected_cohesion
+P-07dfa42c-dd4,4,William Wordsworth,THE BLIND HIGHLAND BOY; WITH _OTHER POEMS THE BLIND HIGHLAND BOY,"boy, nino, love, child, mother",rejected_cohesion
+P-27dfca3d-85c,4,William Wordsworth,The Sailor's Mother,"boy, nino, love, child, mother",rejected_cohesion
+P-6c4ab306-81a,4,"Alfred, Lord Tennyson",The Grandmother The Grandmother,"boy, nino, love, child, mother",rejected_cohesion
+P-70dccfef-e02,4,Henry Wadsworth Longfellow,The Student's Tale The Falcon Of Ser Federigo,"boy, nino, love, child, mother",rejected_cohesion
+P-eb31b5cb-4b6,4,Archibald Lampman,The Monk,"boy, nino, love, child, mother",rejected_cohesion
+P-e049bd60-c41,4,Edgar Lee Masters,Elizabeth Childers,"boy, nino, love, child, mother",rejected_cohesion
+P-cb3fe2e7-1b8,4,D. H. Lawrence,"Ah, Lot's Wife, Lot's Wife","boy, nino, love, child, mother",rejected_cohesion
+P-0d3b6034-76b,5,William Wordsworth,"THE TABLES TURNED; AN EVENING SCENE, ON THE SAME SUBJECT","green, love, wood, death, sun",rejected_cohesion
+P-f749035e-d65,5,William Cullen Bryant,The Future Life,"green, love, wood, death, sun",rejected_cohesion
+P-b13eadfd-67c,5,Joseph Rodman Drake,Bronx,"green, love, wood, death, sun",rejected_cohesion
+P-4dd390bd-89f,5,Charlotte Brontë,The Wood,"green, love, wood, death, sun",rejected_cohesion
+P-87ff19b9-df5,5,Dante Gabriel Rossetti,The Trees Of The Garden,"green, love, wood, death, sun",rejected_cohesion
+P-8d7a1020-d86,5,Bliss Carman,The God of the Wood,"green, love, wood, death, sun",rejected_cohesion
+P-598f5df7-06e,5,Isaac Rosenberg,Wedded,"green, love, wood, death, sun",rejected_cohesion
+P-71a1e147-e7d,5,George Meredith,Woodland Peace,"green, love, wood, death, sun",rejected_cohesion
+P-a99c031f-c88,5,Thomas Hardy,Nature’s Questioning,"green, love, wood, death, sun",rejected_cohesion
+P-9d69d1ce-249,5,Wallace Stevens,Sunday Morning,"green, love, wood, death, sun",rejected_cohesion
+P-cb6f8b37-850,5,Thomas Hardy,In A Wood See “The Woodlanders,"green, love, wood, death, sun",rejected_cohesion
+P-cd578f40-faf,6,Edgar Allan Poe,The Valley Of Unrest,"snow, air, love, winter, spring",rejected_cohesion
+P-980617e4-6a1,6,Henry Wadsworth Longfellow,Snow-Flakes,"snow, air, love, winter, spring",rejected_cohesion
+P-f4695311-548,6,Thomas Hood,To A Cold Beauty,"snow, air, love, winter, spring",rejected_cohesion
+P-2b351dbc-b71,6,Emily Dickinson,The Hemlock,"snow, air, love, winter, spring",rejected_cohesion
+P-d43fe14c-e87,6,Bliss Carman,Before the Snow,"snow, air, love, winter, spring",rejected_cohesion
+P-23d3c405-a08,6,Isaac Rosenberg,On Receiving The First News Of The War,"snow, air, love, winter, spring",rejected_cohesion
+P-44f047f2-e89,6,Sara Teasdale,Spring In War Time,"snow, air, love, winter, spring",rejected_cohesion
+P-0d38939f-0cc,6,Wilfred Owen,Spring Offensive,"snow, air, love, winter, spring",rejected_cohesion
+P-4414a99f-faf,6,Wilfred Owen,Exposure,"snow, air, love, winter, spring",rejected_cohesion
+P-1fa446d3-463,6,Robert Frost,The Onset,"snow, air, love, winter, spring",rejected_cohesion
+P-3e4b89a4-618,7,William Cullen Bryant,The Old Man's Funeral,"strange, dawn, love, memory, blood",rejected_cohesion
+P-02a0fed6-964,7,Anne Brontë,The Elder's Rebuke,"strange, dawn, love, memory, blood",rejected_cohesion
+P-406bbab8-dff,7,Ezra Pound,In Tempore Senectutis,"strange, dawn, love, memory, blood",rejected_cohesion
+P-8e6ea22c-ae6,7,Thomas Hardy,His Immortality,"strange, dawn, love, memory, blood",rejected_cohesion
+P-06a6356d-e5d,7,Thomas Hardy,"Feb._ 2, 1899 Memory And I","strange, dawn, love, memory, blood",rejected_cohesion
+P-1e432a05-17f,7,Ezra Pound,In the Old Age of the Soul,"strange, dawn, love, memory, blood",rejected_cohesion
+P-1866f47d-282,7,Isaac Rosenberg,Girl To Soldier On Leave,"strange, dawn, love, memory, blood",rejected_cohesion
+P-2a3e9b4a-f1c,7,Alice Meynell,¶To The Early Dead In Battle,"strange, dawn, love, memory, blood",rejected_cohesion
+P-a0c85a65-712,7,Wilfred Owen,Insensibility,"strange, dawn, love, memory, blood",rejected_cohesion
+P-5bf986f8-ac2,7,Wilfred Owen,Strange Meeting,"strange, dawn, love, memory, blood",rejected_cohesion
+P-73d6ac2b-06a,8,William Wordsworth,"LINES WRITTEN AT A SMALL DISTANCE FROM MY HOUSE, AND SENT BY MY LITTLE BOY TO THE PERSON TO WHOM THEY ARE ADDRESSED","wait, year, march, years, love",rejected_cohesion
+P-a8f2c493-190,8,Henry Wadsworth Longfellow,Weariness,"wait, year, march, years, love",rejected_cohesion
+P-431b93f3-c75,8,Julia C. R. Dorr,Five,"wait, year, march, years, love",rejected_cohesion
+P-0c388bb9-e7f,8,Ella Wheeler Wilcox,The Year Outgrows The Spring,"wait, year, march, years, love",rejected_cohesion
+P-8bb59db9-6e4,8,Ella Wheeler Wilcox,Impatience,"wait, year, march, years, love",rejected_cohesion
+P-007932ab-995,8,Emily Dickinson,To March,"wait, year, march, years, love",rejected_cohesion
+P-c3c2a688-198,8,W. B. Yeats,The Moods,"wait, year, march, years, love",rejected_cohesion
+P-25fde96b-b45,9,William Wordsworth,The Last Of The Flock,"year, flock, night, sheep, children",rejected_cohesion
+P-fbc7613a-172,9,Frances Ellen Watkins Harper,82 Only A Word,"year, flock, night, sheep, children",rejected_cohesion
+P-dbfa4302-c44,9,W. B. Yeats,Goatherd,"year, flock, night, sheep, children",rejected_cohesion
+P-ba12b35c-5c2,9,Dorothy Parker,The White Lady,"year, flock, night, sheep, children",rejected_cohesion
+P-d0965ee8-d5a,9,Frances Ellen Watkins Harper,72 An Appeal To My Countrywomen,"year, flock, night, sheep, children",rejected_cohesion
+P-41321d7a-f9a,9,Edna St. Vincent Millay,When the Year Grows Old,"year, flock, night, sheep, children",rejected_cohesion
+P-18f4d280-0c5,9,Dorothy Parker,Recurrence,"year, flock, night, sheep, children",rejected_cohesion
+P-cf7ae7b2-d3b,9,Edna St. Vincent Millay,Nuit Blanche,"year, flock, night, sheep, children",rejected_cohesion
+P-3cbe586f-1f5,9,Charlotte Mew,The Quiet House,"year, flock, night, sheep, children",rejected_cohesion
+P-96defa14-ce8,10,William Wordsworth,Sonnet,"bird, caged, caged bird, wood, hear",rejected_cohesion
+P-ced8a0f7-ab4,10,Anne Brontë,The Captive Dove,"bird, caged, caged bird, wood, hear",rejected_cohesion
+P-a63940cc-d18,10,Henry Timrod,To a Captive Owl,"bird, caged, caged bird, wood, hear",rejected_cohesion
+P-fa6738c2-fe5,10,Bliss Carman,The Mocking-Bird Hear! Hear! Hear,"bird, caged, caged bird, wood, hear",rejected_cohesion
+P-64840e74-62a,10,Paul Laurence Dunbar,Sympathy,"bird, caged, caged bird, wood, hear",rejected_cohesion
+P-3a114f3d-f37,10,George Meredith,The Poetry Of Southey,"bird, caged, caged bird, wood, hear",rejected_cohesion
+P-71d121b0-cd7,10,Henry David Thoreau,The Crow,"bird, caged, caged bird, wood, hear",rejected_cohesion
+P-1a468b37-4cb,11,William Wordsworth,Lines Written In Early Spring,"thoughts, night, think, make, god",rejected_cohesion
+P-8305fd64-cc0,11,Robert Browning,Mesmerism,"thoughts, night, think, make, god",rejected_cohesion
+P-15406936-f51,11,Robert Browning,Time's Revenges,"thoughts, night, think, make, god",rejected_cohesion
+P-e4a9df72-636,11,Ella Wheeler Wilcox,Secret Thoughts,"thoughts, night, think, make, god",rejected_cohesion
+P-b0e378d5-107,11,D. H. Lawrence,Mutilation,"thoughts, night, think, make, god",rejected_cohesion
+P-70e40e3f-9b4,11,D. H. Lawrence,Rabbit Snared In The Night,"thoughts, night, think, make, god",rejected_cohesion
+P-7e8ce63a-259,11,Langston Hughes,Would,"thoughts, night, think, make, god",rejected_cohesion
+P-9cdb373a-522,11,Dorothy Parker,The Dark Girl's Rhyme,"thoughts, night, think, make, god",rejected_cohesion
+P-8795f4a9-d33,12,Walt Whitman,To a Pupil,"love, woman, unfolded, thought, praise",rejected_cohesion
+P-59583462-e75,12,Walt Whitman,This Moment Yearning and Thoughtful,"love, woman, unfolded, thought, praise",rejected_cohesion
+P-0aa38006-396,12,Algernon Charles Swinburne,Hippolytus,"love, woman, unfolded, thought, praise",rejected_cohesion
+P-95cae5ca-41e,12,Dante Gabriel Rossetti,The Birth-Bond,"love, woman, unfolded, thought, praise",rejected_cohesion
+P-6aefb0f8-b21,12,W. B. Yeats,Her Praise,"love, woman, unfolded, thought, praise",rejected_cohesion
+P-4e48e986-3ec,12,Edgar Lee Masters,Robert Southey Burke,"love, woman, unfolded, thought, praise",rejected_cohesion
+P-6b55b8fa-68a,12,W. B. Yeats,Against Unworthy Praise,"love, woman, unfolded, thought, praise",rejected_cohesion
+P-642dc7bd-316,12,Isaac Rosenberg,Tess,"love, woman, unfolded, thought, praise",rejected_cohesion
+P-94ccf509-c99,12,Henry David Thoreau,Free Love,"love, woman, unfolded, thought, praise",rejected_cohesion
+P-0919a743-c9c,12,Robert Frost,Bond And Free,"love, woman, unfolded, thought, praise",rejected_cohesion
+P-91aa84bf-fc1,12,Countee Cullen,For a Wanton,"love, woman, unfolded, thought, praise",rejected_cohesion
+P-98c77f05-2a5,12,Ezra Pound,Canzon,"love, woman, unfolded, thought, praise",rejected_cohesion
+P-06e893c2-ac7,13,Robert Browning,Porphyria's Lover,"rain, hair, sea, city, love",rejected_cohesion
+P-a4352ee4-f83,13,Robert Browning,The Pied Piper Of Hamelin A Child's Story,"rain, hair, sea, city, love",rejected_cohesion
+P-0d6b63f7-71c,13,"Alfred, Lord Tennyson",The Daisy Written At Edinburgh,"rain, hair, sea, city, love",rejected_cohesion
+P-2470e12e-2ae,13,D. H. Lawrence,Sicilian Cyclamens,"rain, hair, sea, city, love",rejected_cohesion
+P-c613b2a1-9e4,13,Sara Teasdale,Naples,"rain, hair, sea, city, love",rejected_cohesion
+P-c53a37e3-2c7,13,T. S. Eliot,Le Directeur,"rain, hair, sea, city, love",rejected_cohesion
+P-9c285bbb-e08,13,Bliss Carman,On the Plaza,"rain, hair, sea, city, love",rejected_cohesion
+P-dcb36db3-20a,13,D. H. Lawrence,Whereas at Venice,"rain, hair, sea, city, love",rejected_cohesion
+P-f8f4abfc-f46,13,Ezra Pound,The Seventh Canto,"rain, hair, sea, city, love",rejected_cohesion
+P-0972540e-937,13,Edwin Arlington Robinson,Boston,"rain, hair, sea, city, love",rejected_cohesion
+P-af6a2265-db9,13,Claude McKay,The City’s Love,"rain, hair, sea, city, love",rejected_cohesion
+P-6c477378-298,14,Robert Browning,Protus,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-e79aca3a-05f,14,Emily Dickinson,Cobwebs,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-c11a3c2d-3a6,14,Thomas Hardy,The Supplanter A Tale,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-d6be7e01-998,14,Edgar Lee Masters,Percival Sharp,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-3cd00354-372,14,D. H. Lawrence,"Tortoise Shell The Cross, The Cross","crispin, sea, eye, cross, hand",rejected_cohesion
+P-835072df-d4b,14,T. S. Eliot,Mr. Eliot's Sunday Morning Service,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-5a86c412-b85,14,Wallace Stevens,The Comedian As The Letter C,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-edb7521c-81e,14,Wallace Stevens,The Worms at Heaven’s Gate,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-7caa5bc4-ec8,14,Marianne Moore,Authentically,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-d2d0d1a9-cf3,14,Marianne Moore,In The Days Of Prismatic Color,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-ecf8f21d-656,14,Marianne Moore,To A Steam Roller,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-bab2bf2b-e4b,14,Wallace Stevens,The Idea of a Colony,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-aad2b3d1-ac2,14,T. S. Eliot,Polyphiloprogenitive,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-1a3e0c42-6c4,14,Ezra Pound,Moeurs Contemporaines,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-a441846d-f29,14,Marianne Moore,My Apish Cousins,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-3bfb00b4-9aa,14,Ezra Pound,Vide Poem Ii. Page 54,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-052a414e-9a6,14,Robert Louis Stevenson,My Treasures,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-ae9238c1-0fa,14,Marianne Moore,Those Various Scalpels Those,"crispin, sea, eye, cross, hand",rejected_cohesion
+P-24423c75-e60,15,Sara Teasdale,Song Making,"love, wind, child, young, mad",rejected_author_concentration
+P-09242985-545,15,Sara Teasdale,The Return,"love, wind, child, young, mad",rejected_author_concentration
+P-13afae1b-85f,15,Sara Teasdale,The Treasure,"love, wind, child, young, mad",rejected_author_concentration
+P-3035f589-c66,15,William Ernest Henley,Of Them Within the Gate,"love, wind, child, young, mad",rejected_author_concentration
+P-d12a802c-638,15,W. B. Yeats,Owen Ahern And His Dancers,"love, wind, child, young, mad",rejected_author_concentration
+P-cfcec2d3-fb4,15,Dorothy Parker,A Very Short Song,"love, wind, child, young, mad",rejected_author_concentration
+P-e670ef2b-ebb,16,Robert Browning,The Patriot An Old Story,"work, god, work work, song, feet",rejected_cohesion
+P-05804526-122,16,Thomas Hood,Work--work--work,"work, god, work work, song, feet",rejected_cohesion
+P-e379a9cd-3c0,16,Paul Laurence Dunbar,Differences,"work, god, work work, song, feet",rejected_cohesion
+P-46504277-a1e,16,Paul Laurence Dunbar,A Prayer,"work, god, work work, song, feet",rejected_cohesion
+P-1f9efd65-c4e,16,Robert W. Service,Comfort,"work, god, work work, song, feet",rejected_cohesion
+P-4fab62b8-74d,16,Robert W. Service,The Song of the Wage-Slave,"work, god, work work, song, feet",rejected_cohesion
+P-51438b06-d06,16,Josephine Preston Peabody,The Golden Shoes,"work, god, work work, song, feet",rejected_cohesion
+P-e276975c-14d,16,Sara Teasdale,Love Songs Song,"work, god, work work, song, feet",rejected_cohesion
+P-a4fdb731-2ca,16,Sara Teasdale,The Giver,"work, god, work work, song, feet",rejected_cohesion
+P-9ef0c3ce-66f,16,D. H. Lawrence,New Year's Night,"work, god, work work, song, feet",rejected_cohesion
+P-6dc0dbdb-4fa,16,Adelaide Crapsey,Vendor's Song,"work, god, work work, song, feet",rejected_cohesion
+P-28d2840b-bfd,16,Isaac Rosenberg,"Lady, You Are My God","work, god, work work, song, feet",rejected_cohesion
+P-dd44756c-0ea,16,E. Pauline Johnson,Brier Good Friday,"work, god, work work, song, feet",rejected_cohesion
+P-6aa723a8-5b9,16,Thomas Hood,The Song Of The Shirt,"work, god, work work, song, feet",rejected_cohesion
+P-e7689b9e-693,16,Rudyard Kipling,To T. A,"work, god, work work, song, feet",rejected_cohesion
+P-de959608-9d5,16,Dorothy Parker,Song of Perfect Propriety,"work, god, work work, song, feet",rejected_cohesion
+P-7c75d9d6-cbd,17,Ella Wheeler Wilcox,The Law,"pay, love, law, god, pride",rejected_cohesion
+P-fcf90f0f-fd6,17,Paul Laurence Dunbar,Resignation,"pay, love, law, god, pride",rejected_cohesion
+P-8d86faff-291,17,Robert W. Service,The Reckoning,"pay, love, law, god, pride",rejected_cohesion
+P-2d376f4d-587,17,Countee Cullen,The Law That Changeth Not,"pay, love, law, god, pride",rejected_cohesion
+P-4511ba14-e6f,17,Marianne Moore,To William Butler Yeats On Tagore,"pay, love, law, god, pride",rejected_cohesion
+P-b4dac947-0a4,17,Sara Teasdale,Debtor,"pay, love, law, god, pride",rejected_cohesion
+P-67176407-566,17,Countee Cullen,Mood,"pay, love, law, god, pride",rejected_cohesion
+P-857052b1-369,18,William Wordsworth,Star Gazers,"love, let, friends, hour, true",rejected_cohesion
+P-d9eb6036-291,18,Emily Brontë,Honour's Martyr,"love, let, friends, hour, true",rejected_cohesion
+P-d365d632-154,18,Charlotte Brontë,Preference,"love, let, friends, hour, true",rejected_cohesion
+P-2bd65425-2e3,18,Charlotte Brontë,Passion,"love, let, friends, hour, true",rejected_cohesion
+P-60655d34-297,18,Christina Rossetti,"No, Thank You, John","love, let, friends, hour, true",rejected_cohesion
+P-1a72cf3c-86f,18,Julia C. R. Dorr,Quietness,"love, let, friends, hour, true",rejected_cohesion
+P-dd1e0adc-450,18,Countee Cullen,To My Friends,"love, let, friends, hour, true",rejected_cohesion
+P-3156ef28-d74,18,Henry David Thoreau,"Friendship Friends, Romans, Countrymen, And Lovers","love, let, friends, hour, true",rejected_cohesion
+P-aa17f7a2-6f3,19,Eugene Field,With Trumpet And Drum,"mary, way, joseph, drum, trumpet",rejected_cohesion
+P-0c80a631-199,19,E. Pauline Johnson,The Homing Bee,"mary, way, joseph, drum, trumpet",rejected_cohesion
+P-74a73af8-85c,19,Vachel Lindsay,To Mary Pickford Moving-picture Actress,"mary, way, joseph, drum, trumpet",rejected_cohesion
+P-53f5334b-d7a,19,W. B. Yeats,A Cradle Song,"mary, way, joseph, drum, trumpet",rejected_cohesion
+P-a27c4efc-950,19,Eugene Field,The Cunnin’ Little Thing,"mary, way, joseph, drum, trumpet",rejected_cohesion
+P-9126d7f7-aa4,19,Adelaide Crapsey,Cradle-Song,"mary, way, joseph, drum, trumpet",rejected_cohesion
+P-e6e01492-2ef,20,Paul Laurence Dunbar,A Roadway,"wild, trail, land, lone, god",rejected_author_concentration
+P-a7a566eb-db1,20,Robert W. Service,The Lone Trail,"wild, trail, land, lone, god",rejected_author_concentration
+P-7dd2a0f1-6f0,20,Robert W. Service,L'Envoi,"wild, trail, land, lone, god",rejected_author_concentration
+P-2a9b38b3-d33,20,Robert W. Service,The Call of the Wild,"wild, trail, land, lone, god",rejected_author_concentration
+P-bf40dd91-76f,20,Robert W. Service,The Rhyme of the Remittance Man,"wild, trail, land, lone, god",rejected_author_concentration
+P-084f40d3-7f6,20,Robert W. Service,The Law of the Yukon,"wild, trail, land, lone, god",rejected_author_concentration
+P-a89d3530-64e,20,Robert W. Service,The Heart of the Sourdough,"wild, trail, land, lone, god",rejected_author_concentration
+P-090b9f14-dff,20,Robert W. Service,The Parson's Son,"wild, trail, land, lone, god",rejected_author_concentration
+P-524ebcfa-5a2,20,Dorothy Parker,Paths,"wild, trail, land, lone, god",rejected_author_concentration
+P-02b2b3ea-442,20,Claude McKay,Wild May,"wild, trail, land, lone, god",rejected_author_concentration
+P-adeadfc2-214,20,A. E. Housman,The Merry Guide,"wild, trail, land, lone, god",rejected_author_concentration
+P-76f5943f-6ae,20,E. Pauline Johnson,"Prairie Greyhounds C.P.R. ""No. 1,"" Westbound","wild, trail, land, lone, god",rejected_author_concentration
+P-95911a05-bce,20,E. Pauline Johnson,"C.P.R. ""No. 2,"" Eastbound","wild, trail, land, lone, god",rejected_author_concentration
+P-ccb51c70-7b6,20,Alfred Noyes,The Little Roads,"wild, trail, land, lone, god",rejected_author_concentration
+P-c1c6242c-a7a,21,Edgar Allan Poe,Eulalie,"eulalie, queen, sea, god, white",rejected_author_concentration
+P-5e24899d-3d4,21,Algernon Charles Swinburne,Alaciel,"eulalie, queen, sea, god, white",rejected_author_concentration
+P-c1bb7286-625,21,Algernon Charles Swinburne,Ephrath,"eulalie, queen, sea, god, white",rejected_author_concentration
+P-5fb8fb18-0d9,21,Algernon Charles Swinburne,King David,"eulalie, queen, sea, god, white",rejected_author_concentration
+P-437b8d2b-ff1,21,Algernon Charles Swinburne,Azubah,"eulalie, queen, sea, god, white",rejected_author_concentration
+P-1332be0f-5bf,21,Algernon Charles Swinburne,Myrrha,"eulalie, queen, sea, god, white",rejected_author_concentration
+P-649431de-95f,21,Algernon Charles Swinburne,Atarah,"eulalie, queen, sea, god, white",rejected_author_concentration
+P-6e46850a-e5e,21,Walt Whitman,Ethiopia Saluting The Colours,"eulalie, queen, sea, god, white",rejected_author_concentration
+P-af85b198-9ef,21,Ella Wheeler Wilcox,The South,"eulalie, queen, sea, god, white",rejected_author_concentration
+P-bbc533b9-b9c,21,Frances Ellen Watkins Harper,Vashti,"eulalie, queen, sea, god, white",rejected_author_concentration
+P-712605b7-b2d,21,Countee Cullen,For a Lovely Lady,"eulalie, queen, sea, god, white",rejected_author_concentration
+P-b4d33368-16d,22,William Wordsworth,Sonnet Sonnet Sonnet Sonnet to Thomas Clarkson,"sonnet, things, summer, song, friend",rejected_cohesion
+P-7c68f879-26a,22,William Wordsworth,Prefatory Sonnet,"sonnet, things, summer, song, friend",rejected_cohesion
+P-6abb8d8f-926,22,John Keats,Ii. To,"sonnet, things, summer, song, friend",rejected_cohesion
+P-bc945ea3-c92,22,John Keats,"August, 1816 To Charles Cowden Clarke","sonnet, things, summer, song, friend",rejected_cohesion
+P-3cf2b923-c68,22,Edgar Allan Poe,An Enigma,"sonnet, things, summer, song, friend",rejected_cohesion
+P-ab1b003c-979,22,Edgar Allan Poe,Sonnet—To Science,"sonnet, things, summer, song, friend",rejected_cohesion
+P-dc7f9c70-d3c,22,Thomas Hood,Sonnet Written In A Volume Of Shakspeare,"sonnet, things, summer, song, friend",rejected_cohesion
+P-0d31a7de-946,22,Alice Meynell,Sonnet The Poet To Nature,"sonnet, things, summer, song, friend",rejected_cohesion
+P-bce2f726-f70,22,Alice Meynell,Sonnet,"sonnet, things, summer, song, friend",rejected_cohesion
+P-511638fd-0c0,22,Alice Meynell,Sonnet In February,"sonnet, things, summer, song, friend",rejected_cohesion
+P-dd0dd810-4c9,22,Edna St. Vincent Millay,SONNETS FROM AN UNGRAFTED TREE V-I SO SHE CAME BACK,"sonnet, things, summer, song, friend",rejected_cohesion
+P-3404054a-1a6,23,Percy Bysshe Shelley,Lines,"poems, poetry, book, poem, published",rejected_cohesion
+P-ca41d0e1-2c6,23,Percy Bysshe Shelley,Ozymandias,"poems, poetry, book, poem, published",rejected_cohesion
+P-a99ecc45-2c2,23,Percy Bysshe Shelley,Lines,"poems, poetry, book, poem, published",rejected_cohesion
+P-5b1e98db-fd8,23,Percy Bysshe Shelley,Fragment: Home,"poems, poetry, book, poem, published",rejected_cohesion
+P-14d26256-c2c,23,Percy Bysshe Shelley,Fragment: “Amor Aeternus,"poems, poetry, book, poem, published",rejected_cohesion
+P-e57ab25e-a19,23,Felicia Hemans,Extracts From Contemporary Reviews,"poems, poetry, book, poem, published",rejected_cohesion
+P-5f154ae7-fdb,23,Percy Bysshe Shelley,Peter Bell The Third,"poems, poetry, book, poem, published",rejected_cohesion
+P-a03dd8d0-65d,23,John Greenleaf Whittier,Among The Hills,"poems, poetry, book, poem, published",rejected_cohesion
+P-d8495cbd-3fc,23,John Greenleaf Whittier,Narrative And Legendary Poems The Vaudois Teacher,"poems, poetry, book, poem, published",rejected_cohesion
+P-01426e95-a71,23,Frances Ellen Watkins Harper,Dedication Poem,"poems, poetry, book, poem, published",rejected_cohesion
+P-594ec5e3-adb,23,Bliss Carman,The Mother Of Poets. To H. F. H,"poems, poetry, book, poem, published",rejected_cohesion
+P-a103e490-36c,23,Ezra Pound,Some Early Reviews,"poems, poetry, book, poem, published",rejected_cohesion
+P-6d24b1dd-c21,23,Edgar Lee Masters,The Spooniad,"poems, poetry, book, poem, published",rejected_cohesion
+P-f7046226-38b,23,Robert Frost,Grace Hazard Conkling's Wilderness Songs Walter De La Mare's,"poems, poetry, book, poem, published",rejected_cohesion
+P-587a0c08-ca1,23,Marianne Moore,Radical Tapering,"poems, poetry, book, poem, published",rejected_cohesion
+P-40249205-f53,23,George Meredith,The Point Of Taste,"poems, poetry, book, poem, published",rejected_cohesion
+P-a1a830fb-6e9,23,William Ernest Henley,Crosses And Troubles A-Many Have,"poems, poetry, book, poem, published",rejected_cohesion
+P-0d0ab2fb-4a0,23,Robert Frost,Carl Sandburg's Cornhuskers Chicago Poems Lew Sarrett's Many Many Moons Louis Untermeyer's These Times,"poems, poetry, book, poem, published",rejected_cohesion
+P-7003c90b-f91,23,W. B. Yeats,Produced by Meredith Bach and the Online Distributed,"poems, poetry, book, poem, published",rejected_cohesion
+P-e392e0d6-05c,23,Marianne Moore,Picking And Choosing,"poems, poetry, book, poem, published",rejected_cohesion
+P-f4dae1e3-cc7,23,Sara Teasdale,Sara Teasdale (1884-1933),"poems, poetry, book, poem, published",rejected_cohesion
+P-08a95431-02c,23,Robert Frost,The Home Book Of Verse,"poems, poetry, book, poem, published",rejected_cohesion
+P-e4c5923b-4eb,23,Charlotte Mew,Printed in England at,"poems, poetry, book, poem, published",rejected_cohesion
+P-cc5d52b4-3ba,23,Gerard Manley Hopkins,Poems 1876-1889,"poems, poetry, book, poem, published",rejected_cohesion
+P-e2050af8-9e8,24,William Wordsworth,THE BLIND HIGHLAND BOY The Blind Highland Boy The Green Linnet,"fox, fox murmured, rein, bane, murmured",rejected_cohesion
+P-143f5a7d-cfb,24,William Morris,Near Avalon,"fox, fox murmured, rein, bane, murmured",rejected_cohesion
+P-514f5550-22b,24,W. B. Yeats,The Rider From The North,"fox, fox murmured, rein, bane, murmured",rejected_cohesion
+P-6cbc7802-8a5,24,W. B. Yeats,Robartes,"fox, fox murmured, rein, bane, murmured",rejected_cohesion
+P-96db1257-806,24,Countee Cullen,Tableau For Donald Duff,"fox, fox murmured, rein, bane, murmured",rejected_cohesion
+P-6a36497c-897,24,D. H. Lawrence,He-Goat,"fox, fox murmured, rein, bane, murmured",rejected_cohesion
+P-df508561-a67,24,D. H. Lawrence,St Luke,"fox, fox murmured, rein, bane, murmured",rejected_cohesion
+P-37656874-ad4,24,Robert Louis Stevenson,The Child Alone I   The Unseen Playmate II   My Ship and I III   My Kingdom IV   Picture-Books in Winter V   My Treasures VI   Block City VII   The Land of Story-Books VIII   Armies in the Fire IX   The Little Land Garden Days,"fox, fox murmured, rein, bane, murmured",rejected_cohesion
+P-669bc8f9-84a,25,William Wordsworth,"OLD MAN TRAVELLING; ANIMAL TRANQUILLITY AND DECAY, A SKETCH","hamilton, burr, god, tell, way",rejected_cohesion
+P-132989d0-93f,25,Mary Robinson,The Fugitive,"hamilton, burr, god, tell, way",rejected_cohesion
+P-10687e49-60b,25,Robert Browning,A GRAMMARIAN's FUNERAL SHORTLY AFTER THE REVIVAL OF LEARNING IN EUROPE,"hamilton, burr, god, tell, way",rejected_cohesion
+P-3852c594-26b,25,Robert Louis Stevenson,The Dumb Soldier,"hamilton, burr, god, tell, way",rejected_cohesion
+P-f7ce4b55-289,25,Emily Dickinson,Thirst,"hamilton, burr, god, tell, way",rejected_cohesion
+P-f4ea3221-ad4,25,Emily Dickinson,Immortality,"hamilton, burr, god, tell, way",rejected_cohesion
+P-8bca07ed-b5d,25,Robert W. Service,Quatrains,"hamilton, burr, god, tell, way",rejected_cohesion
+P-0774d542-59e,25,Vachel Lindsay,Xv.  The Strength Of The Lonely,"hamilton, burr, god, tell, way",rejected_cohesion
+P-f5b076a3-844,25,Edwin Arlington Robinson,On the Way,"hamilton, burr, god, tell, way",rejected_cohesion
+P-0bc96405-62a,25,D. H. Lawrence,Tortoise Family Connections,"hamilton, burr, god, tell, way",rejected_cohesion
+P-4e222038-a74,25,Robert Frost,An Empty Threat,"hamilton, burr, god, tell, way",rejected_cohesion
+P-1757be37-e0e,25,Sara Teasdale,Roundel,"hamilton, burr, god, tell, way",rejected_cohesion
+P-6993c14d-735,25,W. B. Yeats,Mongan Thinks Of His Past Greatness,"hamilton, burr, god, tell, way",rejected_cohesion
+P-d7289835-802,25,Edwin Arlington Robinson,Bewick Finzer,"hamilton, burr, god, tell, way",rejected_cohesion
+P-042e5bcf-47b,25,Dorothy Parker,The Immortals,"hamilton, burr, god, tell, way",rejected_cohesion
+P-cc0fe374-f2b,25,Amy Lowell,Before Dawn,"hamilton, burr, god, tell, way",rejected_cohesion
+P-0113c457-b3d,25,D. H. Lawrence,"So out, out you brute","hamilton, burr, god, tell, way",rejected_cohesion
+P-b1f86be6-5c3,25,Edwin Arlington Robinson,James Wetherell,"hamilton, burr, god, tell, way",rejected_cohesion
+P-67a995ca-f45,25,Robert Frost,An Encounter,"hamilton, burr, god, tell, way",rejected_cohesion
+P-ecca1c39-f8d,25,Edwin Arlington Robinson,Hillcrest,"hamilton, burr, god, tell, way",rejected_cohesion
+P-dfac1506-4d7,25,Edwin Arlington Robinson,Paraphrase,"hamilton, burr, god, tell, way",rejected_cohesion
+P-3a5774de-d09,25,W. B. Yeats,MONGAN LAMENTS THE CHANGE THAT HAS COME UPON HIM AND HIS BELOVED,"hamilton, burr, god, tell, way",rejected_cohesion
+P-056b6d5c-327,26,Henry Timrod,Our Willie,"evangeline, love, village, house, stood",rejected_cohesion
+P-8684c92e-e00,26,W. B. Yeats,"August, 1902 The Old Age Of Queen Maeve","evangeline, love, village, house, stood",rejected_cohesion
+P-1b9a62dd-d39,26,W. B. Yeats,Baile And Aillinn,"evangeline, love, village, house, stood",rejected_cohesion
+P-a0e9b7e3-da1,26,Edgar Lee Masters,Caroline Branson,"evangeline, love, village, house, stood",rejected_cohesion
+P-7da415fc-8f9,26,Henry Wadsworth Longfellow,Evangeline: A Tale of Acadie,"evangeline, love, village, house, stood",rejected_cohesion
+P-f1a3fda2-84e,26,Robert Frost,The Need Of Being Versed In Country Things,"evangeline, love, village, house, stood",rejected_cohesion
+P-f17dfb52-42e,27,Percy Bysshe Shelley,Homer’s Hymn To The Sun,"beauty, love, white, witch, lady",rejected_cohesion
+P-b1ed9d1e-1e7,27,Joseph Rodman Drake,To Eva,"beauty, love, white, witch, lady",rejected_cohesion
+P-0ad5839b-24f,27,Edgar Allan Poe,A Valentine,"beauty, love, white, witch, lady",rejected_cohesion
+P-f0765465-af2,27,Archibald Lampman,A Ballade Of Waiting,"beauty, love, white, witch, lady",rejected_cohesion
+P-7ecbaa3f-fa7,27,Dante Gabriel Rossetti,Her Gifts,"beauty, love, white, witch, lady",rejected_cohesion
+P-e0dffbf1-c55,27,Dante Gabriel Rossetti,Genius In Beauty,"beauty, love, white, witch, lady",rejected_cohesion
+P-16584ec6-3c4,27,W. B. Yeats,The Arrow,"beauty, love, white, witch, lady",rejected_cohesion
+P-860589e2-1e0,27,E. Pauline Johnson,The Art Of Alma-Tadema,"beauty, love, white, witch, lady",rejected_cohesion
+P-560294ae-df7,27,Bliss Carman,Arnoldus Villanova,"beauty, love, white, witch, lady",rejected_cohesion
+P-9203ce3f-eda,27,D. H. Lawrence,PURPLE ANEMONES Who gave us flowers Heaven? The white God,"beauty, love, white, witch, lady",rejected_cohesion
+P-7f99c994-cec,27,James Weldon Johnson,The White Witch,"beauty, love, white, witch, lady",rejected_cohesion
+P-97191dd7-950,28,Ella Wheeler Wilcox,Keep Out Of The Past,"house, things, place, past, thought",rejected_cohesion
+P-c26c90b6-497,28,Bliss Carman,The Mendicants,"house, things, place, past, thought",rejected_cohesion
+P-4ed31bf0-966,28,Thomas Hardy,The Tenant-For-Life,"house, things, place, past, thought",rejected_cohesion
+P-1ba57462-641,28,Ezra Pound,Plotinus,"house, things, place, past, thought",rejected_cohesion
+P-b4f889dd-6e8,28,Thomas Hardy,Retrospect,"house, things, place, past, thought",rejected_cohesion
+P-c260d9d4-636,28,W. B. Yeats,My House,"house, things, place, past, thought",rejected_cohesion
+P-f2e20249-af3,28,T. S. Eliot,Gerontion,"house, things, place, past, thought",rejected_cohesion
+P-c497d6b9-632,28,Amy Lowell,The Boston Athenaeum The Boston Athenaeum,"house, things, place, past, thought",rejected_cohesion
+P-247aae6b-e3b,28,Thomas Hardy,December_ 1912 His Visitor,"house, things, place, past, thought",rejected_cohesion
+P-b8c55098-9a9,28,W. B. Yeats,ON A PICTURE OF A BLACK CENTAUR BY EDMOND DULAC,"house, things, place, past, thought",rejected_cohesion
+P-8a74e41b-1b7,28,W. B. Yeats,The Tower,"house, things, place, past, thought",rejected_cohesion
+P-8b645770-a56,28,Thomas Hardy,The Re-Enactment,"house, things, place, past, thought",rejected_cohesion
+P-6b86c5ff-685,28,Edwin Arlington Robinson,The New Tenants,"house, things, place, past, thought",rejected_cohesion
+P-64e1990d-28d,28,Edwin Arlington Robinson,The Old King's New Jester,"house, things, place, past, thought",rejected_cohesion
+P-5fb7c3f7-391,29,Christina Rossetti,Amor Mundi,"hills, hound, bound, bound hound, hound hills",rejected_cohesion
+P-3d3003a1-ab7,29,Robert W. Service,The Younger Son,"hills, hound, bound, bound hound, hound hills",rejected_cohesion
+P-c77d46e9-9dd,29,Eugene Field,Over The Hills And Far Away,"hills, hound, bound, bound hound, hound hills",rejected_cohesion
+P-4c1b76c5-6a4,29,Edna St. Vincent Millay,The Little Hill,"hills, hound, bound, bound hound, hound hills",rejected_cohesion
+P-c7c4e3c5-d86,29,George Meredith,Over The Hills,"hills, hound, bound, bound hound, hound hills",rejected_cohesion
+P-78e588b8-d50,29,Dorothy Parker,Hearthside,"hills, hound, bound, bound hound, hound hills",rejected_cohesion
+P-12d38600-c80,30,Charlotte Brontë,Mementos,"love, light, house, body, years",rejected_author_concentration
+P-5f1ff22c-823,30,Thomas Hardy,The Dame Of Athelhall,"love, light, house, body, years",rejected_author_concentration
+P-9f89bd43-aee,30,W. B. Yeats,A Man Young And Old First Love,"love, light, house, body, years",rejected_author_concentration
+P-200b7ec4-d44,30,W. B. Yeats,My Table,"love, light, house, body, years",rejected_author_concentration
+P-7c253f76-e86,30,W. B. Yeats,The Gift Of Harun Al-Rashid,"love, light, house, body, years",rejected_author_concentration
+P-5174dbe7-cd4,30,W. B. Yeats,Among School Children,"love, light, house, body, years",rejected_author_concentration
+P-3adae827-06d,30,Thomas Hardy,Thoughts Of Phena At News Of Her Death,"love, light, house, body, years",rejected_author_concentration
+P-29dfcc40-6c9,30,Thomas Hardy,Heiress And Architect For A. W. B,"love, light, house, body, years",rejected_author_concentration
+P-f071da40-18a,31,William Wordsworth,3. _Stepping Westward,"voice, hear, rain, voices, way",rejected_cohesion
+P-9233a9df-d8d,31,Christina Rossetti,Ghost,"voice, hear, rain, voices, way",rejected_cohesion
+P-589dfcbc-d06,31,"Alfred, Lord Tennyson",In The Valley Of Cauteretz,"voice, hear, rain, voices, way",rejected_cohesion
+P-6d5f8860-880,31,Robert Louis Stevenson,Envoys,"voice, hear, rain, voices, way",rejected_cohesion
+P-46b2ad2b-837,31,Emily Dickinson,The Spirit,"voice, hear, rain, voices, way",rejected_cohesion
+P-743d4801-a75,31,Edgar Lee Masters,A Far Voice,"voice, hear, rain, voices, way",rejected_cohesion
+P-70e50076-f32,31,Thomas Hardy,The Voice,"voice, hear, rain, voices, way",rejected_cohesion
+P-d19b83fc-8f6,31,Wallace Stevens,To the Roaring Wind,"voice, hear, rain, voices, way",rejected_cohesion
+P-e25ee79c-20b,31,Robert Frost,The Generations of Men,"voice, hear, rain, voices, way",rejected_cohesion
+P-86e847aa-0e8,31,Adelaide Crapsey,SAYING OF IL HABOUL Guardian of the Treasure of Solomon And Keeper of the Prophet's Armour,"voice, hear, rain, voices, way",rejected_cohesion
+P-c23effc7-1e9,32,Joseph Rodman Drake,The Culprit Fay To a Friend Leon Niagara Song Song,"song, night, white, drops, love",rejected_cohesion
+P-18a0b664-606,32,Walt Whitman,After the Dazzle of Day,"song, night, white, drops, love",rejected_cohesion
+P-bca57175-ea0,32,Walt Whitman,Trickle Drops,"song, night, white, drops, love",rejected_cohesion
+P-00f221d7-e24,32,Henry Wadsworth Longfellow,Interlude,"song, night, white, drops, love",rejected_cohesion
+P-62bfa306-593,32,Henry Wadsworth Longfellow,A Spanish Jew From Alicant,"song, night, white, drops, love",rejected_cohesion
+P-a4480501-e97,32,Bliss Carman,A Song For Marna,"song, night, white, drops, love",rejected_cohesion
+P-4f963f10-290,32,Charlotte Mew,The Shade-Catchers,"song, night, white, drops, love",rejected_cohesion
+P-9bad3f53-852,32,Sara Teasdale,Jewels,"song, night, white, drops, love",rejected_cohesion
+P-ed827c08-83e,32,E. Pauline Johnson,The Overture,"song, night, white, drops, love",rejected_cohesion
+P-997957b2-0e4,32,Alfred Noyes,The Matin-Song Of Friar Tuck,"song, night, white, drops, love",rejected_cohesion
+P-5e4c3671-0d6,32,Edgar Lee Masters,Webster Ford,"song, night, white, drops, love",rejected_cohesion
+P-ec443d11-d3a,32,Edna St. Vincent Millay,Daphne,"song, night, white, drops, love",rejected_cohesion
+P-339810a5-b04,32,Sara Teasdale,August Moonrise,"song, night, white, drops, love",rejected_cohesion
+P-2e0fcf10-51a,32,John McCrae,The Dead Master,"song, night, white, drops, love",rejected_cohesion
+P-08e24cae-eef,32,D. H. Lawrence,Mystery,"song, night, white, drops, love",rejected_cohesion
+P-6c49fb1d-b56,32,E. Pauline Johnson,Finale,"song, night, white, drops, love",rejected_cohesion
+P-5b6a4d84-1f5,32,Amy Lowell,Absence,"song, night, white, drops, love",rejected_cohesion
+P-43d3f32a-952,32,Claude McKay,La Paloma In London,"song, night, white, drops, love",rejected_cohesion
+P-e3ec6391-7f3,32,Langston Hughes,Jazzonia,"song, night, white, drops, love",rejected_cohesion
+P-21b991e6-5c2,32,Henry David Thoreau,Rumors From An Æolian Harp,"song, night, white, drops, love",rejected_cohesion
+P-ea6ddeb0-d4c,32,Wallace Stevens,The Apostrophe to Vincentine,"song, night, white, drops, love",rejected_cohesion
+P-43774574-a75,32,Isabella Valancy Crawford,Two Songs Of Spain,"song, night, white, drops, love",rejected_cohesion
+P-fce13cc0-86e,33,Edgar Allan Poe,The Conqueror Worm,"sea, night, wind, moon, face",rejected_cohesion
+P-b524d392-71e,33,Christina Rossetti,The Bourne,"sea, night, wind, moon, face",rejected_cohesion
+P-00363260-09b,33,Christina Rossetti,Somewhere Or Other,"sea, night, wind, moon, face",rejected_cohesion
+P-fb32bdf2-840,33,Matthew Arnold,A Summer Night,"sea, night, wind, moon, face",rejected_cohesion
+P-6c3eb38a-2e6,33,Dante Gabriel Rossetti,The Monochord,"sea, night, wind, moon, face",rejected_cohesion
+P-28f99c7c-0bb,33,Ella Wheeler Wilcox,Beyond,"sea, night, wind, moon, face",rejected_cohesion
+P-f583c6a2-30e,33,Archibald Lampman,Aspiration,"sea, night, wind, moon, face",rejected_cohesion
+P-bc05ac61-c0f,33,William Ernest Henley,Space And Dread And The,"sea, night, wind, moon, face",rejected_cohesion
+P-a3e91bc5-915,33,Emily Dickinson,Apocalypse,"sea, night, wind, moon, face",rejected_cohesion
+P-ca466b69-460,33,Sara Teasdale,At Sea,"sea, night, wind, moon, face",rejected_cohesion
+P-db0bef9e-c47,33,Sara Teasdale,The Sanctuary,"sea, night, wind, moon, face",rejected_cohesion
+P-8937f0c1-aa3,33,Amy Lowell,The Last Quarter of the Moon,"sea, night, wind, moon, face",rejected_cohesion
+P-c60373c0-bcd,33,Lola Ridge,Submerged,"sea, night, wind, moon, face",rejected_cohesion
+P-0838f65b-1d2,34,Walt Whitman,"Earth, My Likeness","dancer, broken, music, songs, quadrille",rejected_cohesion
+P-37ca006a-955,34,Ella Wheeler Wilcox,A Waltz-Quadrille,"dancer, broken, music, songs, quadrille",rejected_cohesion
+P-5dcae455-d08,34,Amy Lowell,Storm-Racked,"dancer, broken, music, songs, quadrille",rejected_cohesion
+P-c55e48f0-0b7,34,Edwin Arlington Robinson,Ballade of Broken Flutes,"dancer, broken, music, songs, quadrille",rejected_cohesion
+P-196d7a70-530,34,Vachel Lindsay,How a Little Girl Danced Dedicated to Lucy Bates,"dancer, broken, music, songs, quadrille",rejected_cohesion
+P-c2dd7620-f73,34,Langston Hughes,Fantasy In Purple,"dancer, broken, music, songs, quadrille",rejected_cohesion
+P-aacd22a0-380,35,Edgar Allan Poe,Romance,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-93b5fdf3-ba2,35,Edgar Allan Poe,The Bells,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-c7c024f0-f12,35,William Morris,The Blue Closet,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-fab56d1a-3cb,35,Walt Whitman,Pennant,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-75ca9c6b-106,35,Walt Whitman,Song Of The Banner At Daybreak Poet,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-83f8e999-b4c,35,John Hay,Student-Song,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-aedb7d3a-97e,35,Alice Meynell,A Tryst That Failed,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-5bc16a39-714,35,Robert Louis Stevenson,The Wind,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-e1d0a454-baa,35,Emily Dickinson,The Wind's Visit,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-2b907684-fc5,35,William Ernest Henley,"O, Falmouth Is A Fine","bells, bells bells, wind, song, swing",rejected_cohesion
+P-87cab986-7e8,35,Eugene Field,Swing High And Swing Low,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-1feb91af-296,35,Bliss Carman,A Windflower,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-03e39273-c6b,35,Dorothy Parker,A Well-Worn Story,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-fbcc9193-7e7,35,Sara Teasdale,The Tune,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-11253030-724,35,Gerard Manley Hopkins,53,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-55e5066e-790,35,Isaac Rosenberg,Killed In Action,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-ab87162f-1be,35,Wilfred Owen,Anthem for Doomed Youth,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-6765c6ca-f2d,35,Robert Frost,The Aim Was Song,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-cf1bdf59-b13,35,Robert Louis Stevenson,The Unseen Playmate,"bells, bells bells, wind, song, swing",rejected_cohesion
+P-628e85a2-747,36,William Wordsworth,Foresight,"flower, hibiscus, flowers, red, salvia",rejected_cohesion
+P-ab3f2f2c-87b,36,"Alfred, Lord Tennyson",The Flower,"flower, hibiscus, flowers, red, salvia",rejected_cohesion
+P-bb8cdf62-442,36,Oscar Wilde,Le Jardin,"flower, hibiscus, flowers, red, salvia",rejected_cohesion
+P-b3337e60-9b5,36,Edgar Lee Masters,Calvin Campbell,"flower, hibiscus, flowers, red, salvia",rejected_cohesion
+P-b040b583-bbf,36,H. D. (Hilda Doolittle),Dryads,"flower, hibiscus, flowers, red, salvia",rejected_cohesion
+P-16f6c237-740,36,Sara Teasdale,Blue Squills,"flower, hibiscus, flowers, red, salvia",rejected_cohesion
+P-ab11c0d3-8a9,36,Wallace Stevens,Ploughing on Sunday,"flower, hibiscus, flowers, red, salvia",rejected_cohesion
+P-98b2e9f0-4f5,36,Adelaide Crapsey,Grain Field,"flower, hibiscus, flowers, red, salvia",rejected_cohesion
+P-92b4424a-7ef,36,Countee Cullen,Varia Suicide Chant,"flower, hibiscus, flowers, red, salvia",rejected_cohesion
+P-d2790d8b-863,36,D. H. Lawrence,Hark! Hark The dogs do bark,"flower, hibiscus, flowers, red, salvia",rejected_cohesion
+P-8aca6639-af6,36,Robert Frost,Pan with Us,"flower, hibiscus, flowers, red, salvia",rejected_cohesion
+P-2666a172-d02,36,Edna St. Vincent Millay,Weeds,"flower, hibiscus, flowers, red, salvia",rejected_cohesion
+P-e3bbd06c-857,36,H. D. (Hilda Doolittle),Acon,"flower, hibiscus, flowers, red, salvia",rejected_cohesion
+P-39645320-36d,36,Amy Lowell,Poppy Seed,"flower, hibiscus, flowers, red, salvia",rejected_cohesion
+P-5ca0e70a-efb,36,Robert Louis Stevenson,The Gardener,"flower, hibiscus, flowers, red, salvia",rejected_cohesion
+P-ae391c2e-753,36,John McCrae,In Flanders Fields,"flower, hibiscus, flowers, red, salvia",rejected_cohesion
+P-d44dff44-8d3,37,Robert Browning,The Englishman In Italy,"wall, round, fruit, garden, tree",rejected_cohesion
+P-f721a1ba-657,37,Julia C. R. Dorr,The Apple-Tree,"wall, round, fruit, garden, tree",rejected_cohesion
+P-bd35ae3b-36a,37,William Ernest Henley,"For Tree, Old Tree of the Triple Beam","wall, round, fruit, garden, tree",rejected_cohesion
+P-50546da8-4a3,37,D. H. Lawrence,Peach,"wall, round, fruit, garden, tree",rejected_cohesion
+P-a909e82f-9c7,37,H. D. (Hilda Doolittle),Sheltered Garden,"wall, round, fruit, garden, tree",rejected_cohesion
+P-256142bb-af6,37,Eugene Field,Shuffle-Shoon And Amber-Locks Shuffle-Shoon And Amber-Locks,"wall, round, fruit, garden, tree",rejected_cohesion
+P-df43d9fd-dbb,37,Wallace Stevens,Metaphors of a Magnifico,"wall, round, fruit, garden, tree",rejected_cohesion
+P-5475fbad-09e,38,Percy Bysshe Shelley,13. Song To,"love, death, sang, chimes, singing",rejected_cohesion
+P-e38a9035-a76,38,Dante Gabriel Rossetti,Death's Songsters,"love, death, sang, chimes, singing",rejected_cohesion
+P-06c28b4b-2d3,38,Oscar Wilde,The New Remorse,"love, death, sang, chimes, singing",rejected_cohesion
+P-e9ecacce-831,38,Dante Gabriel Rossetti,Willowwood,"love, death, sang, chimes, singing",rejected_cohesion
+P-0c21f41e-6d3,38,Sara Teasdale,On the Death of Swinburne,"love, death, sang, chimes, singing",rejected_cohesion
+P-53924afd-7ed,38,Frances Ellen Watkins Harper,86 The Lost Bells,"love, death, sang, chimes, singing",rejected_cohesion
+P-7a6c231d-143,39,Julia C. R. Dorr,Questioning A Rose,"rose, roses, red, forgotten, year",rejected_cohesion
+P-ec94ea96-585,39,Alice Meynell,An Unmarked Festival,"rose, roses, red, forgotten, year",rejected_cohesion
+P-af242c77-ef2,39,Emily Dickinson,Gone,"rose, roses, red, forgotten, year",rejected_cohesion
+P-2cbe6137-4fc,39,Claude McKay,Flame-Heart,"rose, roses, red, forgotten, year",rejected_cohesion
+P-bab5290d-7c4,39,Edna St. Vincent Millay,Epitaph,"rose, roses, red, forgotten, year",rejected_cohesion
+P-15392a47-93b,39,D. H. Lawrence,Fruits Pomegranate,"rose, roses, red, forgotten, year",rejected_cohesion
+P-20862c88-8b7,39,Robert Frost,Rose Pogonias,"rose, roses, red, forgotten, year",rejected_cohesion
+P-7ebcaea0-a7e,40,Henry Timrod,A Bouquet,"rose, tree, leaves, white, red",rejected_cohesion
+P-e2377f9b-eb2,40,Henry Timrod,To Rosa----:  Acrostic,"rose, tree, leaves, white, red",rejected_cohesion
+P-be00ccc4-460,40,Oscar Wilde,Chanson,"rose, tree, leaves, white, red",rejected_cohesion
+P-a189eca2-0f1,40,Oscar Wilde,Le Panneau,"rose, tree, leaves, white, red",rejected_cohesion
+P-0b53ffc4-3b4,40,W. B. Yeats,The Rose Tree,"rose, tree, leaves, white, red",rejected_cohesion
+P-66e30100-ad7,40,Sara Teasdale,Dooryard Roses,"rose, tree, leaves, white, red",rejected_cohesion
+P-8321cec6-749,41,Edgar Allan Poe,A Dream,"night, going, town, light, ghosts",rejected_cohesion
+P-7c772e8f-94d,41,Edgar Allan Poe,Eldorado,"night, going, town, light, ghosts",rejected_cohesion
+P-695bab3d-d50,41,Henry Wadsworth Longfellow,The Landlord's Tale Paul Revere's Ride,"night, going, town, light, ghosts",rejected_cohesion
+P-faaac6ba-689,41,Archibald Lampman,The Railway Station,"night, going, town, light, ghosts",rejected_cohesion
+P-b2cdf83e-147,41,John Greenleaf Whittier,Birchbrook Mill,"night, going, town, light, ghosts",rejected_cohesion
+P-9f19b6f9-376,41,Edgar Lee Masters,Frank Drummer,"night, going, town, light, ghosts",rejected_cohesion
+P-341184c2-87c,41,Vachel Lindsay,The Soul of the City Receives the Gift of the Holy Spirit,"night, going, town, light, ghosts",rejected_cohesion
+P-3a5d028a-410,41,Sara Teasdale,At Midnight,"night, going, town, light, ghosts",rejected_cohesion
+P-c57e8c0c-247,41,Alice Meynell,George Meredith ¶In Sleep,"night, going, town, light, ghosts",rejected_cohesion
+P-f56d04d3-d59,41,Archibald Lampman,An Impression,"night, going, town, light, ghosts",rejected_cohesion
+P-710573f3-a08,41,Frances Ellen Watkins Harper,The Night Of Death,"night, going, town, light, ghosts",rejected_cohesion
+P-576732d3-c85,41,W. B. Yeats,The Tower. Part Ii,"night, going, town, light, ghosts",rejected_cohesion
+P-d7c29ff4-708,41,Alfred Noyes,Beethoven In Central Park,"night, going, town, light, ghosts",rejected_cohesion
+P-d2871d52-0b0,41,Alfred Noyes,Ghosts Of The New World,"night, going, town, light, ghosts",rejected_cohesion
+P-ffd75272-729,41,Edwin Arlington Robinson,John Evereldown,"night, going, town, light, ghosts",rejected_cohesion
+P-ff79033e-7e7,41,Lola Ridge,Dreams,"night, going, town, light, ghosts",rejected_cohesion
+P-4f6046c9-814,41,Alfred Noyes,The Vindictive,"night, going, town, light, ghosts",rejected_cohesion
+P-7d98991c-ef5,42,Felicia Hemans,Funeral Hymn,"dead, death, died, love, young",rejected_cohesion
+P-c63c01a9-dcd,42,Edgar Allan Poe,Bridal Ballad,"dead, death, died, love, young",rejected_cohesion
+P-46080b28-42b,42,Edgar Allan Poe,Lenore,"dead, death, died, love, young",rejected_cohesion
+P-8fddba5b-d67,42,Edgar Allan Poe,A Pæan,"dead, death, died, love, young",rejected_cohesion
+P-fcf4c554-5f0,42,Walt Whitman,Old Ireland,"dead, death, died, love, young",rejected_cohesion
+P-0209f7c4-766,42,Dante Gabriel Rossetti,Newborn Death,"dead, death, died, love, young",rejected_cohesion
+P-b0005108-567,42,Emily Dickinson,Ending,"dead, death, died, love, young",rejected_cohesion
+P-c8747bfb-be9,42,Edna St. Vincent Millay,The Shroud,"dead, death, died, love, young",rejected_cohesion
+P-881ea116-d4b,42,Thomas Hardy,On The Death-Bed,"dead, death, died, love, young",rejected_cohesion
+P-fe9e561f-237,43,William Wordsworth,Sonnet To Thomas Clarkson,"mother, left, stone, love, weep",rejected_cohesion
+P-8f46f97f-a15,43,Mary Robinson,All Alone,"mother, left, stone, love, weep",rejected_cohesion
+P-d704f393-11c,43,Joseph Rodman Drake,Song,"mother, left, stone, love, weep",rejected_cohesion
+P-da577f64-871,43,Thomas Hood,To A Child Embracing His Mother,"mother, left, stone, love, weep",rejected_cohesion
+P-39d06d1d-e3b,43,Henry Timrod,Hymn Sung at an Anniversary of the Asylum of Orphans at Charleston,"mother, left, stone, love, weep",rejected_cohesion
+P-8907b5b5-d01,43,Dante Gabriel Rossetti,Hope Overtaken,"mother, left, stone, love, weep",rejected_cohesion
+P-302e9b38-0af,43,Eugene Field,Stork,"mother, left, stone, love, weep",rejected_cohesion
+P-c598bf82-4f7,43,Thomas Hardy,The Subalterns,"mother, left, stone, love, weep",rejected_cohesion
+P-9a5d27e3-6fb,43,Adelaide Crapsey,Cry Of The Nymph To Eros,"mother, left, stone, love, weep",rejected_cohesion
+P-1a38ab76-b26,44,Percy Bysshe Shelley,Queen Mab,"night, light, sea, fairy, spirit",rejected_cohesion
+P-4a81e9bf-5ce,44,John Keats,I. To My Brother George,"night, light, sea, fairy, spirit",rejected_cohesion
+P-073e622b-579,44,Percy Bysshe Shelley,MONT BLANC LINES WRITTEN IN THE VALE OF CHAMOUNI,"night, light, sea, fairy, spirit",rejected_cohesion
+P-0a0e3a9e-6b9,44,Percy Bysshe Shelley,Fragment 5,"night, light, sea, fairy, spirit",rejected_cohesion
+P-d6f2ef28-2d5,44,Edgar Allan Poe,Ulalume,"night, light, sea, fairy, spirit",rejected_cohesion
+P-f1fd47aa-044,44,Emily Brontë,Stars,"night, light, sea, fairy, spirit",rejected_cohesion
+P-e723eddf-a16,44,Thomas Hood,To Fancy,"night, light, sea, fairy, spirit",rejected_cohesion
+P-201e8d04-8a2,44,William Ernest Henley,Midsummer Midnight Skies,"night, light, sea, fairy, spirit",rejected_cohesion
+P-14bf90c4-02d,44,George Meredith,Lucifer In Starlight,"night, light, sea, fairy, spirit",rejected_cohesion
+P-cc4db679-85c,44,Thomas Hardy,The Place On The Map,"night, light, sea, fairy, spirit",rejected_cohesion
+P-68362074-248,44,Sara Teasdale,Midsummer Nights Twilight,"night, light, sea, fairy, spirit",rejected_cohesion
+P-e4adfe07-ae6,44,Lola Ridge,The Edge,"night, light, sea, fairy, spirit",rejected_cohesion
+P-8c1d6878-7dd,44,Lola Ridge,Dawn,"night, light, sea, fairy, spirit",rejected_cohesion
+P-1c54d7ba-c2a,45,Edgar Allan Poe,The City In The Sea,"night, light, king, dreams, air",rejected_cohesion
+P-212f1fe2-6e5,45,Julia C. R. Dorr,The King’s Touch,"night, light, king, dreams, air",rejected_cohesion
+P-98ca72ad-490,45,Henry Timrod,Address Delivered at the Opening of the New Theatre at Richmond A Prize Poem,"night, light, king, dreams, air",rejected_cohesion
+P-abb7f073-18f,45,John Greenleaf Whittier,The Knight Of St. John,"night, light, king, dreams, air",rejected_cohesion
+P-46d7f179-741,45,A. E. Housman,The Isle Of Portland,"night, light, king, dreams, air",rejected_cohesion
+P-0f1a9842-500,45,Sara Teasdale,The India Wharf,"night, light, king, dreams, air",rejected_cohesion
+P-88416588-e91,45,William Ernest Henley,Andante con moto,"night, light, king, dreams, air",rejected_cohesion
+P-d153f70b-9a9,45,Alice Meynell,"¶A Day Of, Clear Weather In England","night, light, king, dreams, air",rejected_cohesion
+P-0f508e67-4ac,45,William Ernest Henley,Grave,"night, light, king, dreams, air",rejected_cohesion
+P-e8bfb7b5-34a,45,D. H. Lawrence,Dreams Old And Nascent Old,"night, light, king, dreams, air",rejected_cohesion
+P-e04b3a15-1f3,46,John Keats,Ode On A Grecian Urn,"love, happy, stone, let, lay",rejected_cohesion
+P-82abf35b-bbf,46,Percy Bysshe Shelley,Song To The Men Of England,"love, happy, stone, let, lay",rejected_cohesion
+P-015adbf3-8f2,46,Anne Brontë,Warning And Reply,"love, happy, stone, let, lay",rejected_cohesion
+P-a1b77360-401,46,Matthew Arnold,Geist's Grave,"love, happy, stone, let, lay",rejected_cohesion
+P-65a3f2d8-1b1,46,Lionel Johnson,In Memory Of M. B,"love, happy, stone, let, lay",rejected_cohesion
+P-03259f55-ee5,46,Thomas Hardy,Friends Beyond,"love, happy, stone, let, lay",rejected_cohesion
+P-f5bd9811-65f,47,Matthew Arnold,The Forsaken Merman,"sea, children, jessie, way, home",rejected_cohesion
+P-93b06aba-dd3,47,Christina Rossetti,Jessie Cameron,"sea, children, jessie, way, home",rejected_cohesion
+P-8afb7251-af5,47,Bliss Carman,A Sea Child,"sea, children, jessie, way, home",rejected_cohesion
+P-ae403b19-bb3,47,Charlotte Mew,Sea Love,"sea, children, jessie, way, home",rejected_cohesion
+P-0cb028bc-fe9,47,Thomas Hardy,"Jan._ 31, 1913","sea, children, jessie, way, home",rejected_cohesion
+P-259631c1-9b7,47,Sara Teasdale,Rivers To The Sea,"sea, children, jessie, way, home",rejected_cohesion
+P-dc247601-4ed,47,Langston Hughes,Young Sailor,"sea, children, jessie, way, home",rejected_cohesion
+P-4982d196-c7f,48,Matthew Arnold,Dover Beach,"sea, violets, wind, sand, comrades",rejected_cohesion
+P-5f8e66dd-eaf,48,Matthew Arnold,Isolation To Marguerite,"sea, violets, wind, sand, comrades",rejected_cohesion
+P-d920b86b-690,48,Bliss Carman,The Last Watch,"sea, violets, wind, sand, comrades",rejected_cohesion
+P-b93af7d5-832,48,E. Pauline Johnson,My English Letter,"sea, violets, wind, sand, comrades",rejected_cohesion
+P-998d2e31-394,48,William Ernest Henley,"Bring Her Again, O Western","sea, violets, wind, sand, comrades",rejected_cohesion
+P-236e3962-6da,48,H. D. (Hilda Doolittle),The Shrine,"sea, violets, wind, sand, comrades",rejected_cohesion
+P-90e34db5-924,48,Sara Teasdale,Sand Drift,"sea, violets, wind, sand, comrades",rejected_cohesion
+P-24ed11cf-c3f,48,H. D. (Hilda Doolittle),Sea Gods,"sea, violets, wind, sand, comrades",rejected_cohesion
+P-e2809d4d-6c9,49,William Wordsworth,The Convict,"death, sorrow, grief, rest, weep",rejected_cohesion
+P-0791c53d-e42,49,Percy Bysshe Shelley,"December, 1809 12. Song To","death, sorrow, grief, rest, weep",rejected_cohesion
+P-012cccc6-4f7,49,Felicia Hemans,From Psalm Cxxxvii,"death, sorrow, grief, rest, weep",rejected_cohesion
+P-cf20431f-363,49,Percy Bysshe Shelley,FRAGMENT OF THE ELEGY ON THE DEATH OF BION FROM THE GREEK OF MOSCHUS,"death, sorrow, grief, rest, weep",rejected_cohesion
+P-0640485b-023,49,Emily Brontë,Self-Interogation,"death, sorrow, grief, rest, weep",rejected_cohesion
+P-d2002946-b8c,49,Emily Brontë,Parting,"death, sorrow, grief, rest, weep",rejected_cohesion
+P-cd1ef57c-90b,49,William Ernest Henley,R. G. C. B,"death, sorrow, grief, rest, weep",rejected_cohesion
+P-e12bf75b-086,49,Archibald Lampman,Comfort,"death, sorrow, grief, rest, weep",rejected_cohesion
+P-92688d2e-dfc,49,Emily Brontë,Stanzas To,"death, sorrow, grief, rest, weep",rejected_cohesion
+P-3f02da02-51d,49,Lionel Johnson,To the Rev. Dr.  William Barry,"death, sorrow, grief, rest, weep",rejected_cohesion
+P-8d23a0cd-487,50,William Wordsworth,"LINES WRITTEN NEAR RICHMOND, UPON THE THAMES, AT EVENING","years, love, round, mother, poet",rejected_cohesion
+P-a824f5c0-51d,50,Percy Bysshe Shelley,To Wordsworth,"years, love, round, mother, poet",rejected_cohesion
+P-c79f9073-ffe,50,Julia C. R. Dorr,Shakespeare,"years, love, round, mother, poet",rejected_cohesion
+P-05ccf1e7-35a,50,Dante Gabriel Rossetti,The Song-Throe,"years, love, round, mother, poet",rejected_cohesion
+P-3876e8f6-937,50,Alice Meynell,"THE TWO SHAKESPEARE TERCENTENARIES OF BIRTH, 1864: OF DEATH, 1916","years, love, round, mother, poet",rejected_cohesion
+P-703ef5d4-f10,50,Lionel Johnson,Winchester,"years, love, round, mother, poet",rejected_cohesion
