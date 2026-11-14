@@ -1,0 +1,47 @@
+revision_id,base_taxonomy_version,proposed_taxonomy_version,candidate_type,action,justification,keywords,support_poems
+REV-0.5.2-RES-0,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.231 < 0.35),"sun, dark, face, red, eagle, blood, wolf, white",8
+REV-0.5.2-RES-1,0.5.2,0.5.3,residual_discovery,reject,Author Robert W. Service holds 44.4% > 40% max share (N_eff=3.86),"ooh, ooh ooh, work, night, god, cold, gold, land",9
+REV-0.5.2-RES-2,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.224 < 0.35),"land, sea, home, north, water, replaced, western, california",8
+REV-0.5.2-RES-3,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.160 < 0.35),"peace, akbar, truth, place, salim, beauty, light, rose",9
+REV-0.5.2-RES-4,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.210 < 0.35),"bird, birds, young, love, wild, baile, light, land",14
+REV-0.5.2-RES-5,0.5.2,0.5.3,residual_discovery,reject,Author Edwin Arlington Robinson holds 58.3% > 40% max share (N_eff=2.67),"llewellyn, end, left, eye, pride, priscilla, truth, told",12
+REV-0.5.2-RES-6,0.5.2,0.5.3,residual_discovery,reject,Author Thomas Hardy holds 50.0% > 40% max share (N_eff=3.28),"ride, ride ride, shadow, valley, valley shadow, things, night, thought",16
+REV-0.5.2-RES-7,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.270 < 0.35),"bells, bells bells, dead, dong, ding dong, ding, bell, dong ding",6
+REV-0.5.2-RES-8,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.147 < 0.35),"dead, house, death, dark, voice, years, night, sound",23
+REV-0.5.2-RES-9,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.165 < 0.35),"father, corn, john, father john, amabel, mary, roland, son",6
+REV-0.5.2-RES-10,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.146 < 0.35),"love, night, friendship, worth, friend, meet, make, friends",13
+REV-0.5.2-RES-11,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.240 < 0.35),"love, night, wind, let, lips, mouth, sea, hair",6
+REV-0.5.2-RES-12,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.192 < 0.35),"death, times, snow, winter, night, leaves, year, white",6
+REV-0.5.2-RES-13,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.181 < 0.35),"dead, happy, love, death, bridal, heaven, shroud, gown",6
+REV-0.5.2-RES-14,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.198 < 0.35),"golden, sea, dark, night, red, shadow, sleep, lay",10
+REV-0.5.2-RES-15,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.219 < 0.35),"going, grantchester, night, town, hill, road, land, john evereldown",9
+REV-0.5.2-RES-16,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.256 < 0.35),"evangeline, village, love, night, stood, forest, father, children",7
+REV-0.5.2-RES-17,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.187 < 0.35),"dream, dreams, light, love, lamp, night, flesh, thing",11
+REV-0.5.2-RES-18,0.5.2,0.5.3,residual_discovery,reject,Author William Ernest Henley holds 42.9% > 40% max share (N_eff=3.77),"built, holds, frank, walls, room, touch, throne, fast",7
+REV-0.5.2-RES-19,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.260 < 0.35),"die, body, dead, look, pain, northern, grieve, friends",8
+REV-0.5.2-RES-20,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.232 < 0.35),"love, father, home, morrow, house, loved, tears, fancy",9
+REV-0.5.2-RES-21,0.5.2,0.5.3,residual_discovery,reject,Author Algernon Charles Swinburne holds 66.7% > 40% max share (N_eff=2.00),"queen, strength, yea, death, took, hair, shining, breath",6
+REV-0.5.2-RES-22,0.5.2,0.5.3,residual_discovery,reject,Author Isaac Rosenberg holds 66.7% > 40% max share (N_eff=2.00),"love, bear, figs, lilith, nay, spirit, venus, goddess",6
+REV-0.5.2-RES-23,0.5.2,0.5.3,residual_discovery,reject,Author Thomas Hardy holds 50.0% > 40% max share (N_eff=3.00),"maude clare, maude, clare, nell, ruined, lady, pale, shut",6
+REV-0.5.2-RES-24,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.256 < 0.35),"sonnet, love, wings, poet, gems, lent, easter, things",8
+REV-0.5.2-RES-25,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.142 < 0.35),"god, angel, lord, love, john, voice, christ, face",28
+REV-0.5.2-RES-26,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.180 < 0.35),"mother, foster mother, seven, boy, foster, maid, church, church yard",6
+REV-0.5.2-RES-27,0.5.2,0.5.3,residual_discovery,reject,Author Robert Browning holds 63.6% > 40% max share (N_eff=2.28),"love, night, let, hand, past, face, friend, just",11
+REV-0.5.2-RES-28,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.121 < 0.35),"father, child, hand, head, night, let, heard, love",16
+REV-0.5.2-RES-29,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.184 < 0.35),"rest, peace, hour, round, joy, summer, happy, sun",13
+REV-0.5.2-RES-30,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.256 < 0.35),"golden, sun, trees, things, flowers, tree, air, wind",7
+REV-0.5.2-RES-31,0.5.2,0.5.3,residual_discovery,reject,Author John Keats holds 61.5% > 40% max share (N_eff=2.38),"light, flowers, round, happy, clear, air, let, rose",13
+REV-0.5.2-RES-32,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.235 < 0.35),"need, sun, song, music, year, hear, voices, grow",8
+REV-0.5.2-RES-33,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.293 < 0.35),"night, sea, light, wave, land, wind, love, peace",6
+REV-0.5.2-RES-34,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.245 < 0.35),"night, wampum, dawendine, shore, death, love, spirit, wampum white",6
+REV-0.5.2-RES-35,0.5.2,0.5.3,residual_discovery,reject,Author W. B. Yeats holds 57.1% > 40% max share (N_eff=2.33),"aedh, beloved, wind, song, rest, children, hair, laments",7
+REV-0.5.2-RES-36,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.158 < 0.35),"night, light, eye, moon, love, sky, dim, heaven",22
+REV-0.5.2-RES-37,0.5.2,0.5.3,residual_discovery,accept_pending_integration,"Passed all stability, distinctness, cohesion, and author-diversity gates (staged for subsequent frozen release)","sea, jessie, home, heard, cameron, death, jessie cameron, tide",6
+REV-0.5.2-RES-38,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.261 < 0.35),"sea, sailor, bread, ships, sail, things, thoughts, cold",8
+REV-0.5.2-RES-39,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.183 < 0.35),"love, flower, hills, summer, nature, beauty, night, flowers",17
+REV-0.5.2-RES-40,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.161 < 0.35),"feet, house, mercedes, hand, dead, death, red, violin",7
+REV-0.5.2-RES-41,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.165 < 0.35),"gold, blue, icicle, north, lady icicle, lady, land, leaves",21
+REV-0.5.2-RES-42,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.222 < 0.35),"home, hill, half, lily, rose, jane, love, rest",10
+REV-0.5.2-RES-43,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.177 < 0.35),"tree, leaves, spring, garden, fields, wood, flanders fields, flower",13
+REV-0.5.2-RES-44,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.248 < 0.35),"iron, red, blossom, sun, tree, snow, blood, paris",14
+REV-0.5.2-RES-45,0.5.2,0.5.3,residual_discovery,reject,Low intra-cluster cohesion (0.234 < 0.35),"tree, bottle, fruit, rose, bottle tree, cuddle, white, heigh",13

@@ -1,0 +1,11 @@
+pillar_id,title,tau_tentative,tau_confident,threshold_basis,separation_margin,tentative_floor,confident_floor,background_mean,background_std,background_p50,background_p85,background_p95,background_n
+0,Celestial Musings,0.42,0.5182,empirical_p95,0.3373,0.42,0.47,0.181,0.174,0.1436,0.3865,0.5182,2219
+1,Romantic Flux,0.42,0.47,floor_constrained_0.47,0.2875,0.42,0.47,0.1825,0.1202,0.171,0.3056,0.4012,2452
+2,Domestic Intimacy,0.42,0.47,floor_constrained_0.47,0.2886,0.42,0.47,0.1814,0.1553,0.1599,0.3518,0.4674,2277
+3,Celestial Longing,0.4506,0.6079,empirical_p95,0.3756,0.42,0.47,0.2323,0.1948,0.192,0.4506,0.6079,2309
+4,Cosmic Pursuit,0.42,0.47,floor_constrained_0.47,0.2836,0.42,0.47,0.1864,0.1484,0.1691,0.3542,0.4535,2433
+5,Patriotic Imperative,0.42,0.47,floor_constrained_0.47,0.2785,0.42,0.47,0.1915,0.1449,0.1731,0.3411,0.4562,2388
+6,Scottish Romance & Highland Chivalry,0.42,0.48,empirical_p95,0.2742,0.42,0.47,0.2058,0.1513,0.1934,0.3691,0.48,2426
+7,Norse Sagas and Legend,0.42,0.4893,empirical_p95,0.2732,0.42,0.47,0.2161,0.1536,0.1961,0.3846,0.4893,2435
+8,Playful Narrative & Folkloric Whimsy,0.42,0.493,empirical_p95,0.3118,0.42,0.47,0.1812,0.1701,0.1524,0.3695,0.493,2348
+9,Medieval Chivalry,0.42,0.47,floor_constrained_0.47,0.2819,0.42,0.47,0.1881,0.1386,0.1742,0.3353,0.4325,2463

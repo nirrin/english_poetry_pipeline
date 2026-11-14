@@ -1,0 +1,876 @@
+{
+  "0": {
+    "pillar_id": 0,
+    "title": "Celestial Musings",
+    "cluster_type": "literary_theme",
+    "title_rationale": "The cluster's focus on avian joy, maritime odyssey, and seasonal meditations, as well as the prevalence of keywords like 'sing', 'song', and 'skylark', suggests a thematic concern with the beauty and transcendence of nature, which is reflected in the title 'Celestial Musings'.",
+    "description": "This cluster explores the intersection of nature, mortality, and the human experience, as seen in the representative poems that evoke a sense of wonder, awe, and introspection. The themes of avian joy, birds of immortality, and seasonal meditations suggest a poetic concern with the fleeting nature of life and the importance of appreciating the beauty of the world around us.",
+    "facet_count": 10,
+    "child_facets": [
+      "Avian Joy",
+      "Birds Of Immortality",
+      "Maritime Odyssey",
+      "Nature S Blessing",
+      "Eldorado Quest",
+      "Celestial Variations",
+      "Dreamscapes",
+      "Rural Wanderings",
+      "Seasonal Meditations",
+      "Springtime Reverie"
+    ],
+    "top_keywords": [
+      "hey",
+      "sing song",
+      "sing",
+      "skylark",
+      "blues",
+      "wing",
+      "song sing",
+      "song",
+      "alfonso",
+      "watermelon"
+    ],
+    "author_distribution": "Bliss Carman (4.3%), E. Pauline Johnson (3.9%), Claude McKay (3.9%), W. B. Yeats (3.9%)",
+    "top_authors": [
+      {
+        "author": "Bliss Carman",
+        "count": 12,
+        "share": 0.043
+      },
+      {
+        "author": "E. Pauline Johnson",
+        "count": 11,
+        "share": 0.039
+      },
+      {
+        "author": "Claude McKay",
+        "count": 11,
+        "share": 0.039
+      },
+      {
+        "author": "W. B. Yeats",
+        "count": 11,
+        "share": 0.039
+      },
+      {
+        "author": "Sara Teasdale",
+        "count": 10,
+        "share": 0.036
+      }
+    ],
+    "representative_poems": [
+      {
+        "title": "LINES WRITTEN A FEW MILES ABOVE TINTERN ABBEY, ON REVISITING THE BANKS",
+        "author": "William Wordsworth",
+        "year": "1798",
+        "excerpt": "LINES WRITTEN A FEW MILES ABOVE TINTERN ABBEY, ON REVISITING THE BANKS / OF THE WYE DURING A TOUR..."
+      },
+      {
+        "title": "Lines Written In Early Spring",
+        "author": "William Wordsworth",
+        "year": "1798",
+        "excerpt": "LINES WRITTEN IN EARLY SPRING. / I heard a thousand blended notes,"
+      },
+      {
+        "title": "Sleep And Poetry",
+        "author": "John Keats",
+        "year": "1817",
+        "excerpt": "SLEEP AND POETRY / \"As I lay in my bed slepe full unmete"
+      },
+      {
+        "title": "Xiv. Addressed To The Same",
+        "author": "John Keats",
+        "year": "1817",
+        "excerpt": "XIV. ADDRESSED TO THE SAME. / Great spirits now on earth are sojourning;"
+      },
+      {
+        "title": "The Bell At Sea",
+        "author": "Felicia Hemans",
+        "year": "1828",
+        "excerpt": "THE BELL AT SEA. / [The dangerous islet called the Bell Rock, on the coast of"
+      }
+    ],
+    "synthesis_source": "llm_isolated"
+  },
+  "1": {
+    "pillar_id": 1,
+    "title": "Romantic Flux",
+    "cluster_type": "literary_theme",
+    "title_rationale": "The cluster's focus on American Ode and Romantic Mutability, as well as the presence of Shelley's 'Mutability' and 'Love' poems, suggests a thematic concern with the fluidity and instability of life, love, and art.",
+    "description": "This cluster explores the Romantic notion of mutability, where the fleeting nature of life, love, and art is celebrated and lamented. The poems within this cluster, including Shelley's 'Mutability' and 'Love', as well as Poe's 'A Valentine' and Whitman's 'The Unexpress'd' and 'When the Full-Grown Poet Came', allude to the ephemeral and ever-changing nature of human experience, highlighting the tension between creative expression and the impermanence of life.",
+    "facet_count": 2,
+    "child_facets": [
+      "American Ode",
+      "Romantic Mutability"
+    ],
+    "top_keywords": [
+      "ode",
+      "sonnet",
+      "poetry",
+      "american",
+      "dunbar",
+      "poet",
+      "negro",
+      "poems",
+      "literary",
+      "shelley"
+    ],
+    "author_distribution": "Percy Bysshe Shelley (31.2%), Thomas Hardy (8.3%), Oscar Wilde (6.2%), Oliver Wendell Holmes Sr. (4.2%)",
+    "top_authors": [
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 15,
+        "share": 0.312
+      },
+      {
+        "author": "Thomas Hardy",
+        "count": 4,
+        "share": 0.083
+      },
+      {
+        "author": "Oscar Wilde",
+        "count": 3,
+        "share": 0.062
+      },
+      {
+        "author": "Oliver Wendell Holmes Sr.",
+        "count": 2,
+        "share": 0.042
+      },
+      {
+        "author": "Thomas Hood",
+        "count": 2,
+        "share": 0.042
+      }
+    ],
+    "representative_poems": [
+      {
+        "title": "Mutability",
+        "author": "Percy Bysshe Shelley",
+        "year": "1816",
+        "excerpt": "MUTABILITY. / [Published by Mrs. Shelley, \u201cPosthumous Poems\u201d, 1824."
+      },
+      {
+        "title": "Love",
+        "author": "Percy Bysshe Shelley",
+        "year": "1819",
+        "excerpt": "LOVE. / [Published (without title) by Hogg, \u201cLife of Shelley\u201d, 1858; dated 1811."
+      },
+      {
+        "title": "A Valentine",
+        "author": "Edgar Allan Poe",
+        "year": "1846",
+        "excerpt": "A VALENTINE / For her this rhyme is penned, whose luminous eyes,"
+      },
+      {
+        "title": "The Unexpress\u2019d",
+        "author": "Walt Whitman",
+        "year": "1855",
+        "excerpt": "The Unexpress\u2019d / How dare one say it?"
+      },
+      {
+        "title": "When the Full-Grown Poet Came",
+        "author": "Walt Whitman",
+        "year": "1855",
+        "excerpt": "When the Full-Grown Poet Came / When the full-grown poet came,"
+      }
+    ],
+    "synthesis_source": "llm_isolated"
+  },
+  "2": {
+    "pillar_id": 2,
+    "title": "Domestic Intimacy",
+    "cluster_type": "literary_theme",
+    "title_rationale": "This cluster revolves around the themes of domestic life, maternal love, and the search for intimacy, which are reflected in the sub-topics and representative poems.",
+    "description": "This cluster explores the complexities of domestic relationships, the role of women, and the quest for emotional connection. It features poems that delve into the inner lives of mothers, the fragility of human connection, and the longing for closeness.",
+    "facet_count": 7,
+    "child_facets": [
+      "Victorian Domesticity",
+      "Folk Lottery",
+      "Maternal Frenzy",
+      "Floral Symbolism",
+      "Nocturnal Reflections",
+      "Erosian Devotion",
+      "Intimacy"
+    ],
+    "top_keywords": [
+      "leigh",
+      "marian",
+      "cousin",
+      "aurora",
+      "woman",
+      "book",
+      "work",
+      "child",
+      "write",
+      "wife"
+    ],
+    "author_distribution": "Sara Teasdale (8.5%), Robert Browning (4.5%), W. B. Yeats (4.5%), D. H. Lawrence (4.5%)",
+    "top_authors": [
+      {
+        "author": "Sara Teasdale",
+        "count": 19,
+        "share": 0.085
+      },
+      {
+        "author": "Robert Browning",
+        "count": 10,
+        "share": 0.045
+      },
+      {
+        "author": "W. B. Yeats",
+        "count": 10,
+        "share": 0.045
+      },
+      {
+        "author": "D. H. Lawrence",
+        "count": 10,
+        "share": 0.045
+      },
+      {
+        "author": "Thomas Hardy",
+        "count": 9,
+        "share": 0.04
+      }
+    ],
+    "representative_poems": [
+      {
+        "title": "The Mad Mother",
+        "author": "William Wordsworth",
+        "year": "1798",
+        "excerpt": "THE MAD MOTHER. / Her eyes are wild, her head is bare,"
+      },
+      {
+        "title": "The Last Of The Flock",
+        "author": "William Wordsworth",
+        "year": "1798",
+        "excerpt": "THE LAST OF THE FLOCK. / In distant countries I have been,"
+      },
+      {
+        "title": "The Foster-Mother\u2019s Tale, A Dramatic Fragment",
+        "author": "Samuel Taylor Coleridge",
+        "year": "1798",
+        "excerpt": "THE FOSTER-MOTHER\u2019S TALE, A DRAMATIC FRAGMENT. / FOSTER-MOTHER."
+      },
+      {
+        "title": "SONGS OF A GUARDIAN SPIRIT NEAR THEE, STILL NEAR THEE",
+        "author": "Felicia Hemans",
+        "year": "1828",
+        "excerpt": "SONGS OF A GUARDIAN SPIRIT. / NEAR THEE, STILL NEAR THEE![408]"
+      },
+      {
+        "title": "Innocent Child And Snow-White Flower",
+        "author": "William Cullen Bryant",
+        "year": "1832",
+        "excerpt": "\"INNOCENT CHILD AND SNOW-WHITE FLOWER.\" / Innocent child and snow-white flower!"
+      }
+    ],
+    "synthesis_source": "llm_isolated"
+  },
+  "3": {
+    "pillar_id": 3,
+    "title": "Celestial Longing",
+    "cluster_type": "literary_theme",
+    "title_rationale": "The pillar's focus on divine gift, veneration, and solace, as well as the presence of sonnets and elegies, suggests a theme of celestial longing, which is a recurring poetic motif across multiple authors.",
+    "description": "This cluster explores the human desire for transcendence, connection with the divine, and the search for spiritual solace. Representative poems like 'The Dungeon' and 'Hymn To Intellectual Beauty' illustrate the poets' attempts to bridge the gap between the earthly and the celestial, while poems like 'The Female Vagrant' and 'The Convict' express a sense of longing and yearning for a higher realm.",
+    "facet_count": 8,
+    "child_facets": [
+      "Italian Sonnetry",
+      "Celestial Elegy",
+      "Divine Gift",
+      "Divine Veneration",
+      "Spiritual Solace",
+      "Prison Lamentations",
+      "Ethereal Praise",
+      "Emotive Resonance"
+    ],
+    "top_keywords": [
+      "sonnet",
+      "dante",
+      "poet",
+      "guido",
+      "dante alighieri",
+      "alighieri",
+      "gems",
+      "plus",
+      "loin",
+      "che"
+    ],
+    "author_distribution": "Emily Bront\u00eb (7.3%), Anne Bront\u00eb (7.3%), Felicia Hemans (5.8%), Edwin Arlington Robinson (5.8%)",
+    "top_authors": [
+      {
+        "author": "Emily Bront\u00eb",
+        "count": 14,
+        "share": 0.073
+      },
+      {
+        "author": "Anne Bront\u00eb",
+        "count": 14,
+        "share": 0.073
+      },
+      {
+        "author": "Felicia Hemans",
+        "count": 11,
+        "share": 0.058
+      },
+      {
+        "author": "Edwin Arlington Robinson",
+        "count": 11,
+        "share": 0.058
+      },
+      {
+        "author": "Thomas Hardy",
+        "count": 11,
+        "share": 0.058
+      }
+    ],
+    "representative_poems": [
+      {
+        "title": "The Dungeon",
+        "author": "Samuel Taylor Coleridge",
+        "year": "1798",
+        "excerpt": "THE DUNGEON. / And this place our forefathers made for man!"
+      },
+      {
+        "title": "The Female Vagrant",
+        "author": "William Wordsworth",
+        "year": "1798",
+        "excerpt": "THE FEMALE VAGRANT. / By Derwent\u2019s side my Father\u2019s cottage stood,"
+      },
+      {
+        "title": "The Convict",
+        "author": "William Wordsworth",
+        "year": "1798",
+        "excerpt": "THE CONVICT. / The glory of evening was spread through the west;"
+      },
+      {
+        "title": "The Widow\u2019s Home",
+        "author": "Mary Robinson",
+        "year": "1800",
+        "excerpt": "THE / _WIDOW\u2019s HOME_."
+      },
+      {
+        "title": "Hymn To Intellectual Beauty",
+        "author": "Percy Bysshe Shelley",
+        "year": "1817",
+        "excerpt": "HYMN TO INTELLECTUAL BEAUTY. / [Composed, probably, in Switzerland, in the summer of 1816. Published"
+      }
+    ],
+    "synthesis_source": "llm_isolated"
+  },
+  "4": {
+    "pillar_id": 4,
+    "title": "Cosmic Pursuit",
+    "cluster_type": "literary_theme",
+    "title_rationale": "The theme of cosmic pursuit is evident in the representative poems, which explore the human desire to understand and connect with the universe.",
+    "description": "This cluster explores the human quest for meaning and connection with the cosmos, as seen in the poems that discuss the relationship between the individual and the universe, the search for truth and understanding, and the role of machines and technology in this pursuit.",
+    "facet_count": 2,
+    "child_facets": [
+      "American Industrialism",
+      "Cosmic Pursuit"
+    ],
+    "top_keywords": [
+      "work work",
+      "hear",
+      "make believe",
+      "machines",
+      "work",
+      "walt whitman",
+      "whitman",
+      "president",
+      "walt",
+      "america"
+    ],
+    "author_distribution": "Walt Whitman (11.9%), W. B. Yeats (10.4%), Edwin Arlington Robinson (10.4%), Emily Dickinson (7.5%)",
+    "top_authors": [
+      {
+        "author": "Walt Whitman",
+        "count": 8,
+        "share": 0.119
+      },
+      {
+        "author": "W. B. Yeats",
+        "count": 7,
+        "share": 0.104
+      },
+      {
+        "author": "Edwin Arlington Robinson",
+        "count": 7,
+        "share": 0.104
+      },
+      {
+        "author": "Emily Dickinson",
+        "count": 5,
+        "share": 0.075
+      },
+      {
+        "author": "Matthew Arnold",
+        "count": 4,
+        "share": 0.06
+      }
+    ],
+    "representative_poems": [
+      {
+        "title": "Expostulation And Reply",
+        "author": "William Wordsworth",
+        "year": "1798",
+        "excerpt": "EXPOSTULATION AND REPLY. / \u201cWhy William, on that old grey stone,"
+      },
+      {
+        "title": "Star Gazers",
+        "author": "William Wordsworth",
+        "year": "1807",
+        "excerpt": "_STAR GAZERS_. / What crowd is this? what have we here! we must not pass it by;"
+      },
+      {
+        "title": "The Fugitive",
+        "author": "Mary Robinson",
+        "year": "1800",
+        "excerpt": "THE / _FUGITIVE_."
+      },
+      {
+        "title": "4.\u2014Circumstance From The Greek",
+        "author": "Percy Bysshe Shelley",
+        "year": "1820",
+        "excerpt": "4.\u2014CIRCUMSTANCE. / FROM THE GREEK."
+      },
+      {
+        "title": "Thought",
+        "author": "Walt Whitman",
+        "year": "1855",
+        "excerpt": "Thought / Of justice--as If could be any thing but the same ample law,"
+      }
+    ],
+    "synthesis_source": "llm_isolated"
+  },
+  "5": {
+    "pillar_id": 5,
+    "title": "Patriotic Imperative",
+    "cluster_type": "literary_theme",
+    "title_rationale": "This cluster revolves around the themes of American patriotism, English warfare, and martial heroism, which are reflected in the representative poems and keywords.",
+    "description": "This cluster explores the tensions between national identity, freedom, and the human cost of war, as seen in the poems that celebrate the union, honor, and nation, while also acknowledging the shame and slavery that have marred American and English history.",
+    "facet_count": 3,
+    "child_facets": [
+      "American Patriotism",
+      "English Warfare",
+      "Martial Heroism"
+    ],
+    "top_keywords": [
+      "carolina",
+      "freedom",
+      "slavery",
+      "union",
+      "honour",
+      "nation",
+      "shame",
+      "statesman",
+      "sons",
+      "state"
+    ],
+    "author_distribution": "John Greenleaf Whittier (8.0%), William Morris (6.2%), William Wordsworth (5.4%), Siegfried Sassoon (5.4%)",
+    "top_authors": [
+      {
+        "author": "John Greenleaf Whittier",
+        "count": 9,
+        "share": 0.08
+      },
+      {
+        "author": "William Morris",
+        "count": 7,
+        "share": 0.062
+      },
+      {
+        "author": "William Wordsworth",
+        "count": 6,
+        "share": 0.054
+      },
+      {
+        "author": "Siegfried Sassoon",
+        "count": 6,
+        "share": 0.054
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 5,
+        "share": 0.045
+      }
+    ],
+    "representative_poems": [
+      {
+        "title": "Dedicated _To Liberty",
+        "author": "William Wordsworth",
+        "year": "1807",
+        "excerpt": "DEDICATED _TO LIBERTY_. / 1. COMPOSED BY THE  _SEA-SIDE, near CALAIS_,"
+      },
+      {
+        "title": "Character Of The Happy Warrior",
+        "author": "William Wordsworth",
+        "year": "1807",
+        "excerpt": "CHARACTER of the HAPPY WARRIOR. / Who is the happy Warrior? Who is he"
+      },
+      {
+        "title": "The Battle-Field",
+        "author": "Felicia Hemans",
+        "year": "1828",
+        "excerpt": "THE BATTLE-FIELD. / I look\u2019d on the field where the battle was spread,"
+      },
+      {
+        "title": "A Farewell To Abbotsford",
+        "author": "Felicia Hemans",
+        "year": "1828",
+        "excerpt": "A FAREWELL TO ABBOTSFORD. / [These lines were given to Sir Walter Scott, at the gate of"
+      },
+      {
+        "title": "Stanza From A Translation Of The Marseillaise Hymn",
+        "author": "Percy Bysshe Shelley",
+        "year": "1820",
+        "excerpt": "STANZA FROM A TRANSLATION OF THE MARSEILLAISE HYMN. / [Published by Forman, \u201cPoetical Works of P...."
+      }
+    ],
+    "synthesis_source": "llm_isolated"
+  },
+  "6": {
+    "pillar_id": 6,
+    "title": "Scottish Romance & Highland Chivalry",
+    "cluster_type": "literary_theme",
+    "title_rationale": "Romantic narrative verse depicting Scottish highland clan conflicts, border chivalry, and landscape.",
+    "description": "Narrative and lyrical romance celebrating Scottish highland history and chivalric conflict.",
+    "facet_count": 2,
+    "child_facets": [
+      "Scottish Epic",
+      "Arcadian Idyll"
+    ],
+    "top_keywords": [
+      "douglas",
+      "lord",
+      "roderick",
+      "greek",
+      "attila",
+      "small",
+      "james",
+      "saint",
+      "eye",
+      "war"
+    ],
+    "author_distribution": "Ezra Pound (13.5%), Matthew Arnold (9.5%), Oscar Wilde (6.8%), Thomas Babington Macaulay (6.8%)",
+    "top_authors": [
+      {
+        "author": "Ezra Pound",
+        "count": 10,
+        "share": 0.135
+      },
+      {
+        "author": "Matthew Arnold",
+        "count": 7,
+        "share": 0.095
+      },
+      {
+        "author": "Oscar Wilde",
+        "count": 5,
+        "share": 0.068
+      },
+      {
+        "author": "Thomas Babington Macaulay",
+        "count": 5,
+        "share": 0.068
+      },
+      {
+        "author": "Robert Browning",
+        "count": 4,
+        "share": 0.054
+      }
+    ],
+    "representative_poems": [
+      {
+        "title": "Marmion: A Tale of Flodden Field",
+        "author": "Walter Scott",
+        "year": "1808",
+        "excerpt": "INTRODUCTION TO CANTO FIRST. / TO WILLIAM STEWART ROSE, ESQ."
+      },
+      {
+        "title": "The Lady of the Lake",
+        "author": "Walter Scott",
+        "year": "1810",
+        "excerpt": "THE LADY OF THE LAKE. / CANTO FIRST."
+      },
+      {
+        "title": "Don Juan",
+        "author": "Lord Byron",
+        "year": "1819",
+        "excerpt": "CANTO THE SEVENTEENTH. / DEDICATION"
+      },
+      {
+        "title": "Xiii. Addressed To Haydon",
+        "author": "John Keats",
+        "year": "1817",
+        "excerpt": "XIII. ADDRESSED TO HAYDON. / Highmindedness, a jealousy for good,"
+      },
+      {
+        "title": "Bernardo Del Carpio",
+        "author": "Felicia Hemans",
+        "year": "1828",
+        "excerpt": "BERNARDO DEL CARPIO. / [The celebrated Spanish champion, Bernardo del Carpio, having made"
+      }
+    ],
+    "synthesis_source": "llm_isolated"
+  },
+  "7": {
+    "pillar_id": 7,
+    "title": "Norse Sagas and Legend",
+    "cluster_type": "literary_theme",
+    "title_rationale": "The cluster's focus on Norse Epic, Spartan Lament, and Medieval Legend, as well as the presence of characters like Olaf, King, and Thor, suggests a thematic connection to Norse mythology and legend.",
+    "description": "This cluster explores the intersection of Norse mythology and legend with literary themes, featuring poems that draw on these sources to explore ideas of heroism, honor, and the human condition.",
+    "facet_count": 3,
+    "child_facets": [
+      "Norse Epic",
+      "Spartan Lament",
+      "Medieval Legend"
+    ],
+    "top_keywords": [
+      "olaf",
+      "king",
+      "scald",
+      "eric",
+      "thor",
+      "olaf king",
+      "earl",
+      "sails",
+      "sigurd",
+      "norway"
+    ],
+    "author_distribution": "Henry Wadsworth Longfellow (23.1%), Mary Robinson (20.0%), William Morris (12.3%), Algernon Charles Swinburne (9.2%)",
+    "top_authors": [
+      {
+        "author": "Henry Wadsworth Longfellow",
+        "count": 15,
+        "share": 0.231
+      },
+      {
+        "author": "Mary Robinson",
+        "count": 13,
+        "share": 0.2
+      },
+      {
+        "author": "William Morris",
+        "count": 8,
+        "share": 0.123
+      },
+      {
+        "author": "Algernon Charles Swinburne",
+        "count": 6,
+        "share": 0.092
+      },
+      {
+        "author": "Isabella Valancy Crawford",
+        "count": 5,
+        "share": 0.077
+      }
+    ],
+    "representative_poems": [
+      {
+        "title": "Part Second",
+        "author": "Mary Robinson",
+        "year": "1800",
+        "excerpt": "_PART SECOND._ / I."
+      },
+      {
+        "title": "Edmund\u2019s Wedding",
+        "author": "Mary Robinson",
+        "year": "1800",
+        "excerpt": "_EDMUND\u2019S WEDDING._ / By the side of the brook, where the willow is waving"
+      },
+      {
+        "title": "The Eve Of St. Agnes",
+        "author": "John Keats",
+        "year": "1820",
+        "excerpt": "THE / EVE OF ST. AGNES."
+      },
+      {
+        "title": "A Northern Legend From The German Of Uhland",
+        "author": "William Cullen Bryant",
+        "year": "1832",
+        "excerpt": "A NORTHERN LEGEND. / FROM THE GERMAN OF UHLAND."
+      },
+      {
+        "title": "Count Gismond Aix En Provence",
+        "author": "Robert Browning",
+        "year": "1845",
+        "excerpt": "COUNT GISMOND / AIX EN PROVENCE"
+      }
+    ],
+    "synthesis_source": "llm_isolated"
+  },
+  "8": {
+    "pillar_id": 8,
+    "title": "Playful Narrative & Folkloric Whimsy",
+    "cluster_type": "poetic_form",
+    "title_rationale": "Humorous, nonsense, and whimsical verses depicting anthropomorphic animals and folkloric characters.",
+    "description": "Lighthearted, humorous, and nonsense verse celebrating playfulness and imaginative folklore.",
+    "facet_count": 7,
+    "child_facets": [
+      "Gothic Desolation",
+      "Goblin Fantasy",
+      "Funeral Rites",
+      "Idiotic Ride",
+      "Whimsical Nonsense",
+      "Folkloric Portraits",
+      "Cosmic Musings"
+    ],
+    "top_keywords": [
+      "tap",
+      "tap tap",
+      "valley shadow",
+      "coffins",
+      "ghetto",
+      "lights",
+      "valley",
+      "triton",
+      "heighten",
+      "shadow"
+    ],
+    "author_distribution": "Edward Lear (8.6%), Edwin Arlington Robinson (8.6%), Robert Frost (7.9%), D. H. Lawrence (5.9%)",
+    "top_authors": [
+      {
+        "author": "Edward Lear",
+        "count": 13,
+        "share": 0.086
+      },
+      {
+        "author": "Edwin Arlington Robinson",
+        "count": 13,
+        "share": 0.086
+      },
+      {
+        "author": "Robert Frost",
+        "count": 12,
+        "share": 0.079
+      },
+      {
+        "author": "D. H. Lawrence",
+        "count": 9,
+        "share": 0.059
+      },
+      {
+        "author": "A. A. Milne",
+        "count": 8,
+        "share": 0.053
+      }
+    ],
+    "representative_poems": [
+      {
+        "title": "SIMON LEE, THE OLD HUNTSMAN, WITH AN INCIDENT IN WHICH HE WAS CONCERNED",
+        "author": "William Wordsworth",
+        "year": "1798",
+        "excerpt": "SIMON LEE, THE OLD HUNTSMAN, WITH AN INCIDENT IN WHICH HE WAS CONCERNED. / In the sweet shire of ..."
+      },
+      {
+        "title": "The Idiot Boy",
+        "author": "William Wordsworth",
+        "year": "1798",
+        "excerpt": "THE IDIOT BOY. / Tis eight o\u2019clock,--a clear March night,"
+      },
+      {
+        "title": "There was an Old Man of Bohemia,",
+        "author": "Edward Lear",
+        "year": "1846",
+        "excerpt": "There was an Old Man of Bohemia, / Whose daughter was christened Euphemia;"
+      },
+      {
+        "title": "There was an Old Man of Vienna,",
+        "author": "Edward Lear",
+        "year": "1846",
+        "excerpt": "There was an Old Man of Vienna, / Who lived upon Tincture of Senna;"
+      },
+      {
+        "title": "Instans Tyrannus",
+        "author": "Robert Browning",
+        "year": "1845",
+        "excerpt": "INSTANS TYRANNUS / I"
+      }
+    ],
+    "synthesis_source": "llm_isolated"
+  },
+  "9": {
+    "pillar_id": 9,
+    "title": "Medieval Chivalry",
+    "cluster_type": "literary_theme",
+    "title_rationale": "The cluster's focus on 'Carpette Knyghte' and the presence of keywords like 'git', 'hit', 'herd', and 'ladye' suggest a thematic exploration of medieval chivalry and its ideals.",
+    "description": "This cluster explores the ideals and values of medieval chivalry, as seen in the representative poems that feature knights, ladies, and courtly love. The poems' use of archaic language and poetic forms adds to the sense of nostalgia and romanticism, highlighting the enduring appeal of this literary theme.",
+    "facet_count": 1,
+    "child_facets": [
+      "Carpette Knyghte"
+    ],
+    "top_keywords": [
+      "git",
+      "hit",
+      "herd",
+      "jes",
+      "fur",
+      "ladye",
+      "ole",
+      "gin",
+      "kin"
+    ],
+    "author_distribution": "Rudyard Kipling (27.0%), Paul Laurence Dunbar (21.6%), James Weldon Johnson (13.5%), Eugene Field (10.8%)",
+    "top_authors": [
+      {
+        "author": "Rudyard Kipling",
+        "count": 10,
+        "share": 0.27
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 8,
+        "share": 0.216
+      },
+      {
+        "author": "James Weldon Johnson",
+        "count": 5,
+        "share": 0.135
+      },
+      {
+        "author": "Eugene Field",
+        "count": 4,
+        "share": 0.108
+      },
+      {
+        "author": "Isabella Valancy Crawford",
+        "count": 2,
+        "share": 0.054
+      }
+    ],
+    "representative_poems": [
+      {
+        "title": "(\u201cBraddock's Army Was Done So Brown.\u201d)",
+        "author": "Oliver Wendell Holmes Sr.",
+        "year": "1858",
+        "excerpt": "(\u201cBRADDOCK'S ARMY WAS DONE SO BROWN.\u201d) / It was on the terrible Earthquake-day"
+      },
+      {
+        "title": "Ye Carpette Knyghte",
+        "author": "Lewis Carroll",
+        "year": "1869",
+        "excerpt": "Ye Carpette Knyghte / I have a horse\u2014a ryghte good horse\u2014"
+      },
+      {
+        "title": "Northern Farmer Northern Farmer",
+        "author": "Alfred, Lord Tennyson",
+        "year": "1864",
+        "excerpt": "NORTHERN FARMER. / NORTHERN FARMER."
+      },
+      {
+        "title": "The Lang Coortin",
+        "author": "Lewis Carroll",
+        "year": "1869",
+        "excerpt": "THE LANG COORTIN\u2019 / The ladye she stood at her lattice high,"
+      },
+      {
+        "title": "My Ain Bonnie Lass O' The Glen",
+        "author": "Isabella Valancy Crawford",
+        "year": "1884",
+        "excerpt": "\"MY AIN BONNIE LASS O' THE GLEN.\" / Ae blink o' the bonnie new mune,"
+      }
+    ],
+    "synthesis_source": "llm_isolated"
+  }
+}

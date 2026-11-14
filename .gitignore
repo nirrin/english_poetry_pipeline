@@ -19,11 +19,13 @@ data/dedup/v2/poem_occurrences_all.csv
 data/dedup/v2/analysis_candidates_*.csv
 data/sample/eligible_population.csv
 data/sample/sampling_frame.csv
+data/sample/sample_4*.csv
 data/topics/bertopic_model/
 data/topics/embeddings.npy
 data/topics/*_scores_long.csv
 
 # System and logs
+*.egg-info/
 .DS_Store
 Thumbs.db
 *.log

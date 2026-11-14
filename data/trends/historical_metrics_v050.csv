@@ -1,0 +1,141 @@
+decade,macro_pillar_id,macro_pillar_title,sample_size,confident_prevalence_pct,tentative_prevalence_pct,mean_affinity_continuous,author_balanced_prevalence_pct,unclassified_share_pct,secondary_co_occurrence_pct
+1790,0,Celestial Musings,22,4.55,13.64,0.1675,16.67,27.27,9.09
+1790,1,Romantic Flux,22,4.55,9.09,0.1969,16.67,27.27,9.09
+1790,2,Domestic Intimacy,22,4.55,9.09,0.2245,2.63,27.27,9.09
+1790,3,Celestial Longing,22,18.18,40.91,0.3882,24.56,27.27,9.09
+1790,4,Cosmic Pursuit,22,4.55,9.09,0.1863,2.63,27.27,9.09
+1790,5,Patriotic Imperative,22,0.0,0.0,0.1301,0.0,27.27,9.09
+1790,6,Scottish Romance & Highland Chivalry,22,0.0,0.0,0.1593,0.0,27.27,9.09
+1790,7,Norse Sagas and Legend,22,4.55,9.09,0.2341,2.63,27.27,9.09
+1790,8,Playful Narrative & Folkloric Whimsy,22,13.64,18.18,0.2141,7.89,27.27,9.09
+1790,9,Medieval Chivalry,22,4.55,4.55,0.1694,2.63,27.27,9.09
+1800,0,Celestial Musings,42,2.38,4.76,0.1301,1.33,7.14,16.67
+1800,1,Romantic Flux,42,0.0,2.38,0.1851,0.0,7.14,16.67
+1800,2,Domestic Intimacy,42,7.14,7.14,0.1375,4.0,7.14,16.67
+1800,3,Celestial Longing,42,9.52,23.81,0.318,5.33,7.14,16.67
+1800,4,Cosmic Pursuit,42,4.76,7.14,0.116,2.67,7.14,16.67
+1800,5,Patriotic Imperative,42,16.67,21.43,0.25,41.33,7.14,16.67
+1800,6,Scottish Romance & Highland Chivalry,42,11.9,30.95,0.3178,38.67,7.14,16.67
+1800,7,Norse Sagas and Legend,42,38.1,47.62,0.4349,63.83,7.14,16.67
+1800,8,Playful Narrative & Folkloric Whimsy,42,0.0,4.76,0.1463,0.0,7.14,16.67
+1800,9,Medieval Chivalry,42,0.0,4.76,0.2258,0.0,7.14,16.67
+1810,0,Celestial Musings,34,5.88,26.47,0.2706,3.46,8.82,8.82
+1810,1,Romantic Flux,34,20.59,26.47,0.3377,14.83,8.82,8.82
+1810,2,Domestic Intimacy,34,0.0,2.94,0.167,0.0,8.82,8.82
+1810,3,Celestial Longing,34,17.65,47.06,0.4421,10.39,8.82,8.82
+1810,4,Cosmic Pursuit,34,0.0,0.0,0.1219,0.0,8.82,8.82
+1810,5,Patriotic Imperative,34,2.94,8.82,0.1489,25.0,8.82,8.82
+1810,6,Scottish Romance & Highland Chivalry,34,14.71,26.47,0.3371,54.65,8.82,8.82
+1810,7,Norse Sagas and Legend,34,11.76,17.65,0.2837,28.57,8.82,8.82
+1810,8,Playful Narrative & Folkloric Whimsy,34,0.0,0.0,0.0604,0.0,8.82,8.82
+1810,9,Medieval Chivalry,34,0.0,2.94,0.1149,0.0,8.82,8.82
+1820,0,Celestial Musings,62,11.29,27.42,0.2621,16.14,9.68,14.52
+1820,1,Romantic Flux,62,22.58,27.42,0.3433,14.0,9.68,14.52
+1820,2,Domestic Intimacy,62,0.0,1.61,0.1774,0.0,9.68,14.52
+1820,3,Celestial Longing,62,27.42,48.39,0.4387,28.71,9.68,14.52
+1820,4,Cosmic Pursuit,62,1.61,3.23,0.1291,1.0,9.68,14.52
+1820,5,Patriotic Imperative,62,9.68,11.29,0.186,6.0,9.68,14.52
+1820,6,Scottish Romance & Highland Chivalry,62,12.9,24.19,0.3065,8.0,9.68,14.52
+1820,7,Norse Sagas and Legend,62,9.68,16.13,0.2595,10.0,9.68,14.52
+1820,8,Playful Narrative & Folkloric Whimsy,62,0.0,0.0,0.0712,0.0,9.68,14.52
+1820,9,Medieval Chivalry,62,0.0,1.61,0.107,0.0,9.68,14.52
+1830,0,Celestial Musings,57,10.53,22.81,0.2698,6.32,7.02,15.79
+1830,1,Romantic Flux,57,5.26,7.02,0.1926,18.75,7.02,15.79
+1830,2,Domestic Intimacy,57,15.79,21.05,0.2179,12.99,7.02,15.79
+1830,3,Celestial Longing,57,17.54,47.37,0.4284,21.53,7.02,15.79
+1830,4,Cosmic Pursuit,57,1.75,1.75,0.1028,1.0,7.02,15.79
+1830,5,Patriotic Imperative,57,12.28,12.28,0.2179,12.88,7.02,15.79
+1830,6,Scottish Romance & Highland Chivalry,57,15.79,21.05,0.2574,19.58,7.02,15.79
+1830,7,Norse Sagas and Legend,57,8.77,19.3,0.2755,7.09,7.02,15.79
+1830,8,Playful Narrative & Folkloric Whimsy,57,0.0,1.75,0.0774,0.0,7.02,15.79
+1830,9,Medieval Chivalry,57,0.0,1.75,0.1433,0.0,7.02,15.79
+1840,0,Celestial Musings,145,4.83,11.03,0.1677,3.44,10.34,13.79
+1840,1,Romantic Flux,145,0.69,2.07,0.1676,0.44,10.34,13.79
+1840,2,Domestic Intimacy,145,6.21,13.1,0.2218,4.39,10.34,13.79
+1840,3,Celestial Longing,145,28.28,47.59,0.4159,20.3,10.34,13.79
+1840,4,Cosmic Pursuit,145,2.76,5.52,0.1869,1.83,10.34,13.79
+1840,5,Patriotic Imperative,145,4.83,11.72,0.1921,7.06,10.34,13.79
+1840,6,Scottish Romance & Highland Chivalry,145,8.97,14.48,0.2423,20.01,10.34,13.79
+1840,7,Norse Sagas and Legend,145,6.21,11.72,0.2537,21.41,10.34,13.79
+1840,8,Playful Narrative & Folkloric Whimsy,145,17.93,20.69,0.2047,11.97,10.34,13.79
+1840,9,Medieval Chivalry,145,1.38,2.76,0.148,0.89,10.34,13.79
+1850,0,Celestial Musings,92,1.09,3.26,0.1086,0.5,6.52,21.74
+1850,1,Romantic Flux,92,5.43,10.87,0.1981,3.17,6.52,21.74
+1850,2,Domestic Intimacy,92,5.43,11.96,0.1778,14.5,6.52,21.74
+1850,3,Celestial Longing,92,3.26,11.96,0.2028,3.91,6.52,21.74
+1850,4,Cosmic Pursuit,92,15.22,20.65,0.2365,7.84,6.52,21.74
+1850,5,Patriotic Imperative,92,10.87,20.65,0.2788,9.03,6.52,21.74
+1850,6,Scottish Romance & Highland Chivalry,92,19.57,22.83,0.3126,27.55,6.52,21.74
+1850,7,Norse Sagas and Legend,92,25.0,38.04,0.317,26.52,6.52,21.74
+1850,8,Playful Narrative & Folkloric Whimsy,92,10.87,20.65,0.2489,8.18,6.52,21.74
+1850,9,Medieval Chivalry,92,5.43,11.96,0.2635,3.68,6.52,21.74
+1860,0,Celestial Musings,143,6.99,11.89,0.17,6.48,13.99,17.48
+1860,1,Romantic Flux,143,2.1,3.5,0.178,2.04,13.99,17.48
+1860,2,Domestic Intimacy,143,9.79,15.38,0.1973,9.62,13.99,17.48
+1860,3,Celestial Longing,143,8.39,18.88,0.2574,7.48,13.99,17.48
+1860,4,Cosmic Pursuit,143,5.59,9.79,0.1921,5.33,13.99,17.48
+1860,5,Patriotic Imperative,143,11.19,11.89,0.2416,13.37,13.99,17.48
+1860,6,Scottish Romance & Highland Chivalry,143,14.69,23.78,0.2911,14.32,13.99,17.48
+1860,7,Norse Sagas and Legend,143,16.78,27.27,0.3147,15.92,13.99,17.48
+1860,8,Playful Narrative & Folkloric Whimsy,143,1.4,8.39,0.1856,1.46,13.99,17.48
+1860,9,Medieval Chivalry,143,4.2,9.79,0.2382,5.63,13.99,17.48
+1870,0,Celestial Musings,125,8.8,16.8,0.2236,6.53,8.8,19.2
+1870,1,Romantic Flux,125,4.8,6.4,0.2088,17.19,8.8,19.2
+1870,2,Domestic Intimacy,125,23.2,26.4,0.2852,16.72,8.8,19.2
+1870,3,Celestial Longing,125,18.4,41.6,0.3893,13.69,8.8,19.2
+1870,4,Cosmic Pursuit,125,1.6,3.2,0.1628,1.14,8.8,19.2
+1870,5,Patriotic Imperative,125,8.8,10.4,0.2024,6.29,8.8,19.2
+1870,6,Scottish Romance & Highland Chivalry,125,6.4,13.6,0.2208,4.57,8.8,19.2
+1870,7,Norse Sagas and Legend,125,5.6,11.2,0.22,4.0,8.8,19.2
+1870,8,Playful Narrative & Folkloric Whimsy,125,8.0,8.8,0.1238,19.43,8.8,19.2
+1870,9,Medieval Chivalry,125,6.4,8.8,0.1617,18.29,8.8,19.2
+1880,0,Celestial Musings,147,13.61,22.45,0.2311,13.52,8.84,19.73
+1880,1,Romantic Flux,147,1.36,3.4,0.178,1.33,8.84,19.73
+1880,2,Domestic Intimacy,147,17.69,23.13,0.236,17.61,8.84,19.73
+1880,3,Celestial Longing,147,10.88,29.93,0.3377,10.67,8.84,19.73
+1880,4,Cosmic Pursuit,147,9.52,11.56,0.1786,9.33,8.84,19.73
+1880,5,Patriotic Imperative,147,9.52,10.2,0.217,9.42,8.84,19.73
+1880,6,Scottish Romance & Highland Chivalry,147,13.61,17.01,0.2528,13.7,8.84,19.73
+1880,7,Norse Sagas and Legend,147,14.97,21.09,0.2617,16.12,8.84,19.73
+1880,8,Playful Narrative & Folkloric Whimsy,147,0.68,3.4,0.1158,0.76,8.84,19.73
+1880,9,Medieval Chivalry,147,4.08,4.76,0.1598,4.36,8.84,19.73
+1890,0,Celestial Musings,292,11.99,18.15,0.2259,11.07,18.49,12.67
+1890,1,Romantic Flux,292,3.08,6.16,0.1889,2.28,18.49,12.67
+1890,2,Domestic Intimacy,292,8.9,13.36,0.2071,7.21,18.49,12.67
+1890,3,Celestial Longing,292,4.45,14.38,0.2328,3.25,18.49,12.67
+1890,4,Cosmic Pursuit,292,6.51,10.27,0.2001,5.11,18.49,12.67
+1890,5,Patriotic Imperative,292,10.27,13.36,0.2442,11.15,18.49,12.67
+1890,6,Scottish Romance & Highland Chivalry,292,4.11,8.56,0.2074,9.26,18.49,12.67
+1890,7,Norse Sagas and Legend,292,6.16,11.3,0.2264,11.0,18.49,12.67
+1890,8,Playful Narrative & Folkloric Whimsy,292,5.14,9.59,0.1934,4.24,18.49,12.67
+1890,9,Medieval Chivalry,292,11.99,15.41,0.2489,12.57,18.49,12.67
+1900,0,Celestial Musings,88,11.36,21.59,0.2202,10.6,15.91,13.64
+1900,1,Romantic Flux,88,4.55,7.95,0.1902,3.2,15.91,13.64
+1900,2,Domestic Intimacy,88,12.5,17.05,0.1966,30.6,15.91,13.64
+1900,3,Celestial Longing,88,5.68,15.91,0.2466,23.2,15.91,13.64
+1900,4,Cosmic Pursuit,88,10.23,13.64,0.206,7.2,15.91,13.64
+1900,5,Patriotic Imperative,88,10.23,12.5,0.224,8.07,15.91,13.64
+1900,6,Scottish Romance & Highland Chivalry,88,11.36,17.05,0.2438,8.0,15.91,13.64
+1900,7,Norse Sagas and Legend,88,6.82,13.64,0.2343,5.67,15.91,13.64
+1900,8,Playful Narrative & Folkloric Whimsy,88,4.55,10.23,0.1954,4.93,15.91,13.64
+1900,9,Medieval Chivalry,88,2.27,3.41,0.2279,1.6,15.91,13.64
+1910,0,Celestial Musings,413,15.98,26.88,0.2713,13.11,14.04,12.11
+1910,1,Romantic Flux,413,3.87,5.81,0.1837,4.55,14.04,12.11
+1910,2,Domestic Intimacy,413,12.83,18.16,0.2297,9.51,14.04,12.11
+1910,3,Celestial Longing,413,2.91,9.44,0.1984,5.77,14.04,12.11
+1910,4,Cosmic Pursuit,413,9.69,15.5,0.23,6.89,14.04,12.11
+1910,5,Patriotic Imperative,413,7.75,10.65,0.1987,7.24,14.04,12.11
+1910,6,Scottish Romance & Highland Chivalry,413,2.91,6.05,0.1729,3.25,14.04,12.11
+1910,7,Norse Sagas and Legend,413,2.18,8.47,0.1907,1.44,14.04,12.11
+1910,8,Playful Narrative & Folkloric Whimsy,413,12.59,20.82,0.2593,13.9,14.04,12.11
+1910,9,Medieval Chivalry,413,5.08,7.99,0.1996,3.89,14.04,12.11
+1920,0,Celestial Musings,338,11.54,23.08,0.2537,10.09,15.98,9.76
+1920,1,Romantic Flux,338,4.44,5.92,0.1936,5.23,15.98,9.76
+1920,2,Domestic Intimacy,338,13.91,18.34,0.2312,12.16,15.98,9.76
+1920,3,Celestial Longing,338,1.78,6.21,0.1589,1.41,15.98,9.76
+1920,4,Cosmic Pursuit,338,4.73,8.28,0.2306,5.19,15.98,9.76
+1920,5,Patriotic Imperative,338,4.44,7.1,0.1823,4.8,15.98,9.76
+1920,6,Scottish Romance & Highland Chivalry,338,5.33,6.8,0.1697,8.77,15.98,9.76
+1920,7,Norse Sagas and Legend,338,1.78,3.25,0.1741,1.41,15.98,9.76
+1920,8,Playful Narrative & Folkloric Whimsy,338,19.82,33.43,0.3141,21.85,15.98,9.76
+1920,9,Medieval Chivalry,338,3.85,6.21,0.1992,3.61,15.98,9.76

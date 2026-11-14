@@ -5,15 +5,17 @@ This script does not infer that headings or stanza breaks mark poem boundaries.
 It does not certify dates or the literary genre; those flags come from reviewers.
 """
 from __future__ import annotations
-import argparse, csv, hashlib, re
+import argparse, csv, hashlib, re, sys
 from pathlib import Path
+
+csv.field_size_limit(sys.maxsize)
 
 REQUIRED=['pg_id','start_line','end_line','poem_title','poet','boundary_verified',
           'is_complete','genre','is_translation','first_publication_year','date_verified']
 OUTPUT=['occurrence_id','gutenberg_id','poet','author_id','country','poem_title','poem_text',
         'first_publication_year','composition_year','sequence_id','source_edition_year','is_complete','date_verified',
         'extraction_verified','is_translation','genre','source_type','raw_sha256',
-        'start_line','end_line','reviewer','date_evidence','boundary_notes']
+        'start_line','end_line','reviewer','date_evidence','date_confidence','boundary_notes']
 
 def truth(v): return str(v).strip().casefold() in ('true','yes','1','y')
 
@@ -47,6 +49,10 @@ def main():
             errors.append(f'row {lineno}: overlapping span {pg}:{start}-{end}');continue
         occupancy.setdefault(pg,[]).append((start,end))
         content='\n'.join(lines[start-1:end]).strip('\n')
+        content = re.sub(r'\[Illustration(?::[^\]]*)?\]', '', content, flags=re.I).strip('\n')
+        from src.quality_gate import clean_poem_text
+        content = clean_poem_text(content)
+        content = re.sub(r'\n{3,}', '\n\n', content)
         title=s.get('poem_title','').strip()
         poet=s.get('poet','').strip()
         if not content.strip() or not poet or not title:
@@ -66,7 +72,7 @@ def main():
             genre=s.get('genre','poetry'),source_type=s.get('source_type',''),
             raw_sha256=hashlib.sha256(content.encode()).hexdigest(),
             start_line=start,end_line=end,reviewer=s.get('reviewer',''),
-            date_evidence=s.get('date_evidence',''),boundary_notes=s.get('boundary_notes','')))
+            date_evidence=s.get('date_evidence',''),date_confidence=s.get('date_confidence','medium'),boundary_notes=s.get('boundary_notes','')))
     if errors:
         for err in errors[:50]:print('ERROR:',err)
         raise SystemExit(f'{len(errors)} extraction errors; nothing written. Fix spans and rerun.')

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "poetry-pipeline"
+version = "0.2.0"
+description = "Hybrid NLI-LLM Poetry Topic Extraction Pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "transformers",
+    "scikit-learn",
+    "pandas",
+    "numpy",
+    "ollama",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["poetry_pipeline*", "src*"]

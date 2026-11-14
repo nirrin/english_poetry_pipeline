@@ -7,9 +7,15 @@ Outputs:
   - data/parsed_cache/pg<ID>_parsed.json (structured clean poem records for future use)
 """
 from __future__ import annotations
-import csv, json, re, unicodedata
+import csv, json, re, sys, unicodedata
 from pathlib import Path
 from typing import Dict, List, Tuple
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from src.dates import resolve_poem_date
 
 ROMAN_NUMS = {
     'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5, 'VI': 6, 'VII': 7, 'VIII': 8, 'IX': 9, 'X': 10,
@@ -24,21 +30,100 @@ ROMAN_NUMS = {
     'XCI': 91, 'XCII': 92, 'XCIII': 93, 'XCIV': 94, 'XCV': 95, 'XCVI': 96, 'XCVII': 97, 'XCVIII': 98, 'XCIX': 99, 'C': 100
 }
 
-YEAR_OVERRIDES: Dict[str, str] = {
-    '66785': '1828',
-    '45280': '1858',
-    '59988': '1895',
-    '16341': '1832',
-    '845': '1873',
-    '54912': '1871',
-    '6062': '1871',
-    '15652': '1870',
-    '27731': '1915',
-    '21029': '1919',
-    '33417': '1921',
-    '51614': '1888',
-    '9580': '1848',
-    '9567': '1888',
+ROMAN_RE = re.compile(r'^[IVXLCDM\s\.]+$', re.I)
+
+BACK_MATTER_WORDS = {
+    'NOTES', 'FOOTNOTES', 'GLOSSARY', 'INDEX', 'INDEX OF FIRST LINES',
+    'INDEX TO TITLES', 'CORRECTIONS', '_FINIS_', 'FINIS', 'ADVERTISEMENTS',
+    'THE END', 'THE END.', 'TRANSCRIBERS NOTES', 'TRANSCRIBER NOTES',
+    'TRANSCRIBERS NOTE', 'TRANSCRIBER NOTE', 'NOTES ON THE TEXT',
+    'NOTES ON THE TEXT AND ITS PUNCTUATION', 'TEXTUAL NOTES', "EDITOR'S NOTES", 'EDITORS NOTES'
+}
+
+DISCARD_HEADINGS = {
+    'ARGUMENT', 'CONTENTS', 'TABLE OF CONTENTS', 'PAGE', 'PREFACE', 'INTRODUCTION',
+    'MEMOIR', 'NOTES', 'FOOTNOTES', 'GLOSSARY', 'INDEX', 'INDEX OF FIRST LINES',
+    'INDEX TO TITLES', 'CORRECTIONS', 'APPENDIX', 'ERRATA', 'EPISTLES', 'SONNETS',
+    'POEMS', 'TALES', 'BALLADS', 'SECONDLY', 'IMPRIMIS', 'ILLUSTRATION', 'ILLUSTRATIONS',
+    'COPYRIGHT', 'DEDICATION', 'LIFE OF KEATS', 'NOTE ON ADVERTISEMENT', 'ADVERTISEMENTS',
+    'PROSE WORKS', 'BIBLIOGRAPHY', 'CONTEMPORARY AUTHORS', "CHRONOLOGICAL LIST OF ARNOLD'S WORKS",
+    'A SHORT LIFE OF ARNOLD', 'ARNOLD THE POET', 'ARNOLD THE CRITIC',
+    'CHRONOLOGY OF MRS HEMANS’ LIFE AND WORKS', 'ADVERTISEMENT', 'FIRST VOICE', 'SECOND VOICE',
+    'THIRD VOICE', 'FOURTH VOICE',
+    'FOSTER-MOTHER', 'MARIA', 'TRISTRAM', 'ISEULT OF IRELAND', 'ISEULT OF BRITTANY',
+    'THE CASTLE', 'THE CHURCH', 'THE TOMB', 'A YOUTH. CIRCE', 'AN EPISODE', 'A DRAMATIC FRAGMENT',
+    'NOTE (1845)', 'PISA, JUNE 22, 1821.', 'PISA, JUNE 22, 1821', 'THE SIEGE OF VALENCIA',
+    'THE SIEGE OF VALENCIA. A DRAMATIC POEM.', 'THE VESPERS OF PALERMO', 'DE CHATILLON',
+    'DE CHATILLON; OR, THE CRUSADERS.', 'ABBREVIATIONS USED IN THE NOTES.', 'NOTES.',
+    'BEATRICE', 'LUCRETIA', 'CAMILLO', 'ORSINO', 'PANTHEA', 'CHORUS',
+    'PROMETHEUS', 'MERCURY', 'HERCULES', 'GIACOMO', 'BERNARDO', 'MARZIO',
+    'OLIMPIO', 'SAVELLA', 'CARDINAL CAMILLO', 'FIRST GUEST', 'SECOND GUEST',
+    'THIRD GUEST', 'THE CENCI', 'DRAMATIS PERSONAE', 'DRAMATIS PERSONÆ',
+    'ULYSSES', 'SILENUS', 'CYCLOPS', 'ASIA', 'CYPRIAN', 'MAHMUD', 'DAEMON',
+    'SEMICHORUS 1', 'SEMICHORUS 2', 'IONE', 'MEPHISTOPHELES', 'PURGANAX',
+    'CENCI', 'DEMOGORGON', 'KING', 'THE EARTH', 'SWELLFOOT', 'JUSTINA',
+    'TRANSCRIBER\'S NOTE', 'TRANSCRIBER NOTES', 'TRANSCRIBER CHANGES',
+    'INTRODUCTION TO LYRICS OF LOWLY LIFE', 'THREE EARLY DRAFTS OF THE PREFACE',
+    'SHELLEY\'S NOTES', 'NOTE BY MRS. SHELLEY', 'NOTES BY MRS. SHELLEY',
+    'POSTHUMOUS POEMS', 'FRAGMENTS OF AN UNFINISHED DRAMA',
+    # Dramatic dialogue speaker cues (verse dramas / dramatic dialogues)
+    'CUCHULLAIN', 'BARACH', 'HAMILTON', 'BURR', 'ABINOAH', 'MOSES', 'SIR PETER',
+    'JOHN CURZON', 'SIR LAMBERT', 'GUESCLIN', 'CLISSON', 'SQUIRE', 'ALICE',
+    'THE WITCH', 'RAPUNZEL', 'THE PRINCE', 'AN ANGEL', 'SIR BORS', 'GALAHAD',
+    'SIR GALAHAD', 'SIR OZANA', 'GUENDOLEN', 'KING SEBALD', 'SIR GUY', 'SIR LAUNCELOT',
+    'THE DAMOZELS', 'LADY LOUISE', 'LADY ALICE', 'FATHER JOHN', 'MAIDEN MARY',
+    'KNIGHT ROLAND', 'THE REAPERS', 'OMNES', 'POLITIAN', 'CASTIGLIONE', 'ALESSANDRA',
+    'BALDAZZAR', 'LALAGE', 'DUKE', 'MONK', 'PRIEST', 'PAGE', 'HERALD', 'MESSENGER',
+    'SOLDIER', 'VOICE', 'VOICES', 'FIRST VOICE', 'SECOND VOICE', 'THIRD VOICE',
+    'FOURTH VOICE', 'CHORUS', 'SEMI-CHORUS', 'SEMICHORUS', 'SEMI-CHORUS 1', 'SEMI-CHORUS 2',
+    # Editorial prose & notes
+    'NOT JOHN MCCRAE', 'NOT JOHN MCCRAE?', 'AN ESSAY IN CHARACTER', 'I. IN FLANDERS FIELDS',
+    'II. WITH THE GUNS', 'IV. GOING TO THE WARS', 'V. SOUTH AFRICA', 'VI. CHILDREN AND ANIMALS',
+    'IX. DEAD IN HIS PRIME', 'NOTES TO AL AARAAF', 'SCENES FROM POLITIAN', 'SCENES FROM “POLITIAN”',
+    'TENNYSON’S POEMS', 'TENNYSONS POEMS', 'A LIST OF BOOKS', 'MISCELLANEOUS',
+    'PERCY B. SHELLEY', 'PERCY B. SHELLEY.', 'INTRODUCTORY NOTE', 'INTRODUCTORY NOTE.',
+    'PREFACE TO THE CENCI', 'CANCELLED FRAGMENTS OF JULIAN AND MADDALO', 'CANCELLED FRAGMENTS',
+    'SCITUATE, JUNE, 1895', 'GERARD M. HOPKINS JULY 24, 1866', 'NOTE ON THE TEXT', 'NOTES ON THE TEXT'
+}
+
+START_LINE_OVERRIDES: Dict[str, int] = {
+    '13364': 965,    # Matthew Arnold: Justus Castleman's 964-line introduction and bibliography
+    '66785': 1103,   # Felicia Hemans: 890-line TOC and 200-line biographical chronology
+    '9622': 135,     # Lyrical Ballads: TOC ends at line 132
+    '8209': 35,      # Keats 1817: Dedication sonnet starts at line 35
+    '6815': 40,      # Isabella Crawford: Dedication ends at line 39, Old Spookses' Pass at line 40
+    '70266': 74,     # Mary Robinson: Lyrical Tales starts at line 74 ALL ALONE (skips TOC and ERRATA)
+    '75578': 311,    # Eugene Field: Poems of Childhood starts at line 312 WITH TRUMPET AND DRUM (skips TOC/copyright/illustrations)
+    '77442': 224,    # Countee Cullen: The Black Christ starts at line 225 To the Three for Whom the Book (skips title/adverts/contents)
+    '27731': 62,     # Witter Bynner: The New World starts at line 62 (skips advertisements/copyright/dedication)
+    '76996': 799,    # Edgar Allan Poe: The Poems starts at line 799 THE RAVEN (skips 800-line biographical memoir)
+    '5625': 535,     # E. Pauline Johnson: Flint and Feather starts at line 536 OJISTOH (skips Watts-Dunton memoir)
+    '70950': 341,    # Alfred Tennyson: In Memoriam A.H.H. starts line 341 (skips Moxon publisher ads and title page lines 1-340)
+    '591': 226,      # Sara Teasdale: Flame and Shadow starts line 226 Blue Squills (skips TOC)
+    '33417': 876,    # Bliss Carman: Later Poems starts line 876 Vestigia (skips Hathaway appreciation & TOC)
+    '66889': 1959,   # Isaac Rosenberg: Poems starts line 1959 POEMS FROM CAMP AND TRENCH (skips memoir and Moses play)
+    '30652': 76,     # W. B. Yeats: In the Seven Woods starts line 76 (skips title page, ads, Macmillan copyright lines 1-75)
+    '74745': 14,     # Langston Hughes: The Weary Blues starts line 14 (skips front transcriber's note lines 1-13)
+    '3011': 108,     # Walter Scott: The Lady of the Lake starts line 108 CANTO FIRST (skips Rolfe 1883 preface lines 1-107)
+}
+
+END_LINE_OVERRIDES: Dict[str, int] = {
+    '28665': 1653,   # H.D.: Sea Garden cuts off Chiswick press colophon and Transcriber's Notes lines 1654-1675
+    '76996': 3819,   # Edgar Allan Poe: cuts off NOTES TO AL AARAAF (line 3820), SCENES FROM POLITIAN, and prose letters
+    '23684': 4122,   # John Keats 1820: cuts off THE END, NOTE, and Robertson editorial commentary lines 4123-6196
+    '70266': 4297,   # Mary Robinson: cuts off _END._ and publisher advertisements lines 4298-4378
+    '591': 2328,     # Sara Teasdale: cuts off [End of original text.] and biographical notes lines 2329-2373
+    '33417': 6598,   # Bliss Carman: cuts off printer colophon at line 6600 to end
+    '70950': 4325,   # Alfred Tennyson: In Memoriam cuts off THE END. and printer imprint lines 4326-4333
+    '353': 966,      # John McCrae: cuts off Sir Andrew Macphail's 2500-line biographical prose essay lines 968-3545
+    '30652': 803,    # W. B. Yeats: cuts off ON BAILE'S STRAND: A PLAY lines 804-2287
+    '4800': 56637,   # Percy Shelley: cuts off NOTES ON THE TEXT AND ITS PUNCTUATION lines 56638-61000
+    '18242': 2411,   # Bliss Carman: cuts off Scituate date and transcriber's note lines 2412-2440
+    '22403': 3040,   # Gerard M. Hopkins: cuts off Bridges' Editor's Notes and correspondence lines 3041-4560
+    '70543': 2144,   # Requiescam: cuts off transcriber's notes lines 2145-2170
+    '74745': 1686,   # Langston Hughes: cuts off back transcriber's notes lines 1687-1720
+    '3011': 6003,    # Walter Scott: The Lady of the Lake ends line 6003 (skips Rolfe 1883-1884 notes apparatus lines 6004-12555)
+    '66785': 71720,  # Felicia Hemans: cuts off trailing General Index lines 71721-75211
 }
 
 MONOLITHIC_TITLES = {
@@ -53,6 +138,8 @@ MONOLITHIC_TITLES = {
     'the song of hiawatha',
     'aurora leigh',
     'idylls of the king',
+    'in memoriam',
+    'in memoriam a.h.h.',
     'the hunting of the snark',
     'the story of sigurd the volsung and the fall of the niblungs',
     'the ballad of the white horse',
@@ -68,115 +155,178 @@ COLERIDGE_LB_TITLES = {
     'love'
 }
 
-def clean_year(year_val: str, pg_id: str) -> str:
-    if pg_id in YEAR_OVERRIDES:
-        return YEAR_OVERRIDES[pg_id]
-    m = re.search(r'\b(1[789]\d\d)\b', str(year_val))
-    if m:
-        return m.group(1)
-    return '1900'
+def is_discard_heading(c: str) -> bool:
+    if not c:
+        return True
+    c_upper = c.upper()
+    if c_upper in DISCARD_HEADINGS:
+        return True
+    if any(c_upper.startswith(prefix) for prefix in (
+        'NOTES ON', 'NOTE ON', 'COPYRIGHT', 'BY ', 'CHORUS',
+        'INDEX ', 'ERRATA', 'ADVERTISEMENT', 'PREFACE', 'MEMOIR', 'LIFE OF',
+        'TRANSCRIBER', 'DRAMATIS PERSONA', 'ANNOTATION', 'CRITICAL ANNOTATION', 'ANNOTATIONS ON'
+    )):
+        return True
+    if re.search(r'^(?:[‘\'"]?\s*(?:PISA|ROME|FLORENCE|LONDON|PARIS|CAMBRIDGE|OXFORD|SCITUATE|EDINBURGH|GENEVA|NAPLES)[,\s]+(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC|\d))', c_upper):
+        return True
+    return False
 
 def norm_author_id(name: str) -> str:
     s = unicodedata.normalize('NFKD', name).encode('ascii', 'ignore').decode('ascii')
     s = re.sub(r'[^a-zA-Z0-9]+', '_', s).strip('_').lower()
     return s
 
-def is_toc_heading(line: str) -> bool:
-    s = line.strip().lower()
-    return bool(re.match(r'^(contents|table of contents|index of first lines|index to titles|index of titles)\b', s))
+def clean_heading_text(s: str) -> str:
+    s = re.sub(r'\[.*?\]', '', s)
+    prev = None
+    while prev != s:
+        prev = s
+        s = s.strip().strip('_*# \t"\'“”‘’.:;,!?°—–-')
+    return s.strip()
 
-def is_front_matter_line(line: str) -> bool:
-    s = line.strip()
-    return bool(re.search(r'^(produced by|transcribed by|copyright|thanks are due|this edition|all rights|illustrated by)\b', s, re.I))
+def is_heading_style(raw_s: str) -> bool:
+    s = raw_s.strip()
+    if not s or s.endswith(':'):
+        return False
+    indent = len(raw_s) - len(raw_s.lstrip(' \t'))
+    clean = clean_heading_text(s)
+    if not clean or len(clean.split()) > 16:
+        return False
+    clean_no_apos = re.sub(r"['’]s\b", '', clean, flags=re.I)
+    is_all_caps = clean_no_apos.isupper() and any(ch.isalpha() for ch in clean_no_apos)
 
-def is_back_matter_heading(line: str) -> bool:
-    s = line.strip().upper()
-    return s in ('NOTES', 'FOOTNOTES', 'GLOSSARY', 'INDEX', 'INDEX OF FIRST LINES', 'ADVERTISEMENTS', 'THE END', 'THE END.')
+    # Indentation rule: deeply indented lines (>= 6 spaces) cannot be headings unless ALL CAPS
+    if indent >= 6 and not is_all_caps:
+        return False
+    # Punctuation rule: verse lines often end with punctuation; headings do not (allow comma if part of a title like 'Title, A Tale')
+    if s.endswith((';', ':', '—', '--')) and not is_all_caps:
+        return False
+    if s.endswith((',',)) and not (is_all_caps or re.search(r'^[_\*].+[_\*],?$', s)):
+        return False
+    if s.endswith(('!', '?')) and indent >= 2:
+        return False
 
-def is_candidate_poem_heading(line: str, prev_blank: bool, next_blank: bool) -> bool:
-    s = line.strip()
-    if not s or len(s) > 65 or len(s) < 2:
+    if is_all_caps:
+        return True
+    if clean.istitle():
+        return True
+    words = clean.split()
+    if 1 <= len(words) <= 12 and all(w.isupper() or w[0].isupper() or w.lower() in ('of', 'the', 'and', 'in', 'on', 'a', 'an', 'to', 'for', 'from', 'with', 'at', 'by', 'as') for w in words):
+        return any(ch.isalpha() for ch in clean)
+    return False
+
+def is_verse_line(s: str) -> bool:
+    if not s or s.isupper():
         return False
-    if not re.search(r'[A-Za-z]', s):
+    clean = re.sub(r'°?\d+$', '', s).strip()
+    if not (4 <= len(clean) <= 95):
         return False
-    if s.endswith(('.', ',', ';', ':', '?', '!')) and not re.match(r'^[IVXLCDM]+\.$', s):
+    first_char = s.lstrip(' \t\"“\'‘—([{:;«')[:1]
+    if not first_char:
         return False
-    if s.startswith(('“', '"', '‘', "'", '(', '[', '*')):
-        return False
-    if re.search(r'\b(produced by|transcribed|copyright|edition|thanks|contents|index|chapter|canto|act |scene )\b', s, re.I):
-        return False
-    words = s.split()
-    is_all_caps = s.isupper() and len(words) <= 10
-    is_title_case = (s == s.title() or s[0].isupper()) and len(words) <= 8
-    clean_roman = re.sub(r'^(?:SONNET|POEM|CANTO)\s+', '', s, flags=re.I).rstrip('.')
-    is_roman = clean_roman.upper() in ROMAN_NUMS
-    return prev_blank and (is_roman or is_all_caps or (is_title_case and next_blank))
+    return first_char.isalpha() or first_char in '\"“\'‘—([{«'
+
+def skip_prose_or_blank(idx: int, lines: List[str], max_idx: int) -> int:
+    """Advance index past blank lines and bracketed prose notes/arguments."""
+    while idx < max_idx:
+        raw = lines[idx]
+        s = raw.strip()
+        if not s:
+            idx += 1
+            continue
+        if s.startswith('['):
+            while idx < max_idx and ']' not in lines[idx]:
+                idx += 1
+            idx += 1
+            continue
+        break
+    return idx
 
 def parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, int, str]]:
     """Returns list of (start_line_1idx, end_line_1idx, poem_title)."""
     title_norm = book_meta.get('title', '').strip().lower()
     pg_id = str(book_meta.get('pg_id', '')).strip()
-    
-    # Front-matter stripping: find where actual poems start
-    start_body_idx = 0
-    toc_idx = -1
-    for i, line in enumerate(body_lines[:350]):
-        if is_toc_heading(line):
-            toc_idx = i
-            break
-            
-    if toc_idx != -1:
-        # Scan past TOC
-        for i in range(toc_idx + 1, min(len(body_lines), toc_idx + 400)):
-            s = body_lines[i].strip()
-            # If line matches Roman numeral I or a heading after some distance
-            if i > toc_idx + 10 and re.match(r'^(?:SONNET\s+)?I\.?$', s, re.I):
-                start_body_idx = i
-                break
-            if i > toc_idx + 25 and s.isupper() and len(s) > 3 and not re.match(r'^[IVXLCDM\s\.]+$', s):
-                # Possible first poem heading
-                prev_b = (i == 0 or not body_lines[i-1].strip())
-                next_b = (i == len(body_lines)-1 or not body_lines[i+1].strip())
-                if prev_b and next_b:
-                    start_body_idx = i
-                    break
-        if start_body_idx == 0 and toc_idx + 50 < len(body_lines):
-            start_body_idx = toc_idx + 40
-    else:
-        # Check for Preface / Introduction
-        for i, line in enumerate(body_lines[:250]):
-            s = line.strip().upper()
-            if s in ('PREFACE', 'PREFACE.', 'INTRODUCTION', 'INTRODUCTION.', 'MEMOIR', 'MEMOIR.'):
-                # Look for end of preface prose
-                for j in range(i + 1, min(len(body_lines), i + 500)):
-                    sj = body_lines[j].strip()
-                    if re.match(r'^(?:SONNET\s+)?I\.?$', sj, re.I) or (sj.isupper() and 3 < len(sj) < 50 and j > i + 20):
-                        pb = (j == 0 or not body_lines[j-1].strip())
-                        nb = (j == len(body_lines)-1 or not body_lines[j+1].strip())
-                        if pb and nb:
-                            start_body_idx = j
-                            break
-                break
 
-    # Strip initial metadata
-    if start_body_idx == 0:
-        for i, line in enumerate(body_lines[:100]):
-            s = line.strip()
-            if not s or is_front_matter_line(s):
-                continue
-            if s.lower() == title_norm:
-                continue
-            start_body_idx = i
-            break
-
-    # Back matter cutoff
+    # Apply END_LINE_OVERRIDES if specified
     end_body_idx = len(body_lines)
-    for i in range(len(body_lines) - 1, max(start_body_idx, len(body_lines) - 400), -1):
-        if is_back_matter_heading(body_lines[i]):
-            end_body_idx = i
-            break
+    if pg_id in END_LINE_OVERRIDES:
+        end_body_idx = min(end_body_idx, END_LINE_OVERRIDES[pg_id])
 
-    # Strategy 1: Monolithic narrative poem
+    # 1. Front matter cutoff: identify where real poems start
+    if pg_id in START_LINE_OVERRIDES:
+        start_body_idx = START_LINE_OVERRIDES[pg_id] - 1
+    else:
+        # Check TOC
+        toc_idx = -1
+        for i in range(min(350, end_body_idx)):
+            if re.match(r'^(contents|table of contents)\b', body_lines[i].strip(), re.I):
+                toc_idx = i
+                break
+        start_body_idx = 0
+        if toc_idx != -1:
+            for i in range(toc_idx + 1, min(end_body_idx, toc_idx + 1500)):
+                s = body_lines[i].strip()
+                if re.match(r'^\*\s+\*\s+\*\s+\*', s):
+                    start_body_idx = i + 1
+                    break
+                c = clean_heading_text(s).upper()
+                if i > toc_idx + 10 and c and c not in BACK_MATTER_WORDS and not ROMAN_RE.match(c) and not is_discard_heading(c):
+                    if (s.isupper() or s.istitle()) and len(s.split()) <= 12:
+                        if not re.search(r'(\.{2,}|\b\d+$|_ib\._?$)', s):
+                            verses = [body_lines[k].strip() for k in range(i+1, min(end_body_idx, i+10)) if body_lines[k].strip()]
+                            if len(verses) >= 3 and sum(1 for v in verses if is_verse_line(v)) >= 2:
+                                start_body_idx = i
+                                break
+        # Check Preface / Introduction
+        for i in range(start_body_idx, min(start_body_idx + 500, end_body_idx)):
+            c = clean_heading_text(body_lines[i]).upper()
+            if c in ('PREFACE', 'INTRODUCTION', 'MEMOIR', 'ADVERTISEMENT'):
+                for j in range(i + 1, min(end_body_idx, i + 1500)):
+                    sj = body_lines[j].strip()
+                    if re.match(r'^\*\s+\*\s+\*\s+\*', sj):
+                        start_body_idx = j + 1
+                        break
+                    cj = clean_heading_text(sj).upper()
+                    if cj and cj not in BACK_MATTER_WORDS and not ROMAN_RE.match(cj) and not is_discard_heading(cj) and j > i + 10:
+                        if (sj.isupper() or sj.istitle()) and len(sj.split()) <= 12:
+                            verses = [body_lines[k].strip() for k in range(j+1, min(end_body_idx, j+10)) if body_lines[k].strip()]
+                            if len(verses) >= 3 and sum(1 for v in verses if is_verse_line(v)) >= 2:
+                                start_body_idx = j
+                                break
+                break
+        # Strip title page metadata if start_body_idx is still 0
+        if start_body_idx == 0:
+            for i in range(min(80, end_body_idx)):
+                s = body_lines[i].strip()
+                if not s or re.search(r'^(produced by|transcribed|copyright|edition|london|new york|edinburgh)\b', s, re.I):
+                    continue
+                if s.lower() == title_norm:
+                    continue
+                c = clean_heading_text(s).upper()
+                if (s.isupper() or s.istitle()) and 1 <= len(s.split()) <= 8:
+                    verses = [body_lines[k].strip() for k in range(i+1, min(end_body_idx, i+10)) if body_lines[k].strip()]
+                    if len(verses) >= 3 and sum(1 for v in verses if is_verse_line(v)) >= 2:
+                        start_body_idx = i
+                        break
+
+    # 2. Back matter cutoff: search backwards from end of file, strictly after start_body_idx
+    min_back_idx = max(start_body_idx + 20, int(len(body_lines) * 0.5))
+    for i in range(end_body_idx - 1, min_back_idx, -1):
+        s = body_lines[i].strip()
+        if not s:
+            continue
+        if re.search(r'end of (the )?project gutenberg', s, re.I):
+            end_body_idx = i
+            continue
+        c = clean_heading_text(s).upper()
+        if c in BACK_MATTER_WORDS and i > min_back_idx:
+            pb = (i == 0 or not body_lines[i-1].strip())
+            nb = (i == len(body_lines)-1 or not body_lines[i+1].strip())
+            if pb and nb:
+                end_body_idx = i
+                break
+
+    # Monolithic narrative poem check
     if title_norm in MONOLITHIC_TITLES or (book_meta.get('source_type') == 'book_length_poem_or_sequence' and title_norm in MONOLITHIC_TITLES):
         s_line = start_body_idx + 1
         e_line = end_body_idx
@@ -187,63 +337,176 @@ def parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, 
         if e_line - s_line >= 5:
             return [(s_line, e_line, book_meta.get('title', 'Untitled'))]
 
-    # Strategy 2: Monotonic Roman Numeral sequence (e.g. Sonnets from the Portuguese)
-    roman_positions = []
-    for idx in range(start_body_idx, end_body_idx):
-        s = body_lines[idx].strip()
-        clean = re.sub(r'^(?:SONNET|POEM|CANTO)\s+', '', s, flags=re.I).rstrip('.')
-        if clean.upper() in ROMAN_NUMS:
-            prev_b = (idx == 0 or not body_lines[idx - 1].strip())
-            next_b = (idx == len(body_lines) - 1 or not body_lines[idx + 1].strip())
-            if prev_b and next_b:
-                roman_positions.append((idx, clean.upper(), s))
+    # Heading-based segmentation
+    headings = []
+    i = start_body_idx
+    while i < end_body_idx:
+        raw_s = body_lines[i]
+        s = raw_s.strip()
+        if not s:
+            i += 1
+            continue
 
-    if len(roman_positions) >= 6:
-        vals = [ROMAN_NUMS[r[1]] for r in roman_positions]
-        if vals[0] == 1 and all(vals[k] < vals[k+1] for k in range(min(5, len(vals)-1))):
-            results = []
-            for k, (pos, r_num, raw_heading) in enumerate(roman_positions):
-                p_start = pos + 2  # skip heading line (1-indexed start is pos+2)
-                p_end = (roman_positions[k+1][0] if k + 1 < len(roman_positions) else end_body_idx)
-                while p_start <= p_end and not body_lines[p_start - 1].strip():
-                    p_start += 1
-                while p_end >= p_start and not body_lines[p_end - 1].strip():
-                    p_end -= 1
-                if p_end - p_start >= 1:
-                    label = f"Sonnet {r_num}" if "sonnet" in title_norm else f"Poem {r_num}"
-                    results.append((p_start, p_end, label))
-            if results:
-                return results
+        c = clean_heading_text(s).upper()
+        prev_b = (i == 0 or not body_lines[i-1].strip())
 
-    # Strategy 3: Heading-to-heading segmentation
-    heading_positions = []
-    for idx in range(start_body_idx, end_body_idx):
-        prev_b = (idx == 0 or not body_lines[idx - 1].strip())
-        next_b = (idx == len(body_lines) - 1 or not body_lines[idx + 1].strip())
-        if is_candidate_poem_heading(body_lines[idx], prev_b, next_b):
-            heading_positions.append((idx, body_lines[idx].strip()))
+        # Special case: Edward Lear (pg13646) limericks preceded by [Illustration]
+        if pg_id == '13646' and re.search(r'\[Illustration\]', s, re.I):
+            v_start = i + 1
+            while v_start < end_body_idx and not body_lines[v_start].strip():
+                v_start += 1
+            if v_start < end_body_idx:
+                first_verse = body_lines[v_start].strip().strip('"“\'‘')
+                if first_verse and is_verse_line(first_verse):
+                    headings.append((v_start, first_verse))
+                    i = v_start + 1
+                    continue
 
-    if len(heading_positions) >= 3:
+        # Special case: William Ernest Henley (pg1568) Roman-numeral numbered poems
+        if pg_id == '1568' and prev_b and re.match(r'^[IVXLCDM]+$', c):
+            nxt = i + 1
+            while nxt < end_body_idx and not body_lines[nxt].strip():
+                nxt += 1
+            if nxt < end_body_idx:
+                nxt_raw = body_lines[nxt].strip()
+                if re.match(r'^(_To_|\bI\.\s*M\.)', nxt_raw):
+                    nxt2 = nxt + 1
+                    while nxt2 < end_body_idx and not body_lines[nxt2].strip():
+                        nxt2 += 1
+                    if nxt2 < end_body_idx:
+                        nxt_raw = body_lines[nxt2].strip()
+                clean_t = re.sub(r'^[_\*# \t\"\'“”‘’]+|[_\*# \t\"\'“”‘’.:;,!?°—–-]+$', '', nxt_raw).strip()
+                title_words = clean_t.split()[:5]
+                if title_words:
+                    henley_title = ' '.join(title_words).title()
+                    v_chk = skip_prose_or_blank(nxt + 1, body_lines, end_body_idx)
+                    verses = [body_lines[k].strip() for k in range(v_chk, min(end_body_idx, v_chk + 6)) if body_lines[k].strip()]
+                    if len(verses) >= 2:
+                        headings.append((i, henley_title))
+                        i = nxt
+                        continue
+
+        # Skip bracketed markers (illustrations, notes, stage directions)
+        if '[' in s or ']' in s:
+            i += 1
+            continue
+
+        # Skip theatrical stage directions and scene labels
+        if re.search(r'\b(?:exit|exeunt)\b', s, re.I) or re.match(r'^(?:scene|act)\b', s, re.I):
+            i += 1
+            continue
+
+        # Skip dramatic dialogue prefixes if dialogue follows on same line (e.g. _Raim._ Traitor!--Guido, ALICE. Good day)
+        if re.match(r'^[_\s]*_[A-Za-z]+[_\.]+\s+(?:--|—|[A-Z])', s):
+            i += 1
+            continue
+        if re.match(r'^[A-Z][a-z]+\._\s+[A-Z]', s):
+            i += 1
+            continue
+        if re.match(r'^(?!FRAGMENT\b)(?:[A-Z\s]{2,20})\s*:\s*[A-Z]', s):
+            i += 1
+            continue
+        if s.endswith(':') and not re.match(r'^FRAGMENT\b', s, re.I):
+            i += 1
+            continue
+
+        is_standalone_article = c in {'THE', 'A', 'AN', 'OF', 'IN', 'ON', 'AND', 'TO', 'BY', 'FOR', 'FROM', 'WITH'}
+        if prev_b and c and (is_standalone_article or not is_discard_heading(c)) and not ROMAN_RE.match(c):
+            if not re.match(r'^(?:SONNET|POEM|CANTO|PART|STANZA|BOOK|ACT|SCENE)\s+[IVXLCDM0-9]+$', c):
+                if is_heading_style(raw_s):
+                    step = 1
+                    raw_heading_parts = [clean_heading_text(s)]
+                    nxt = i + 1
+                    while nxt < end_body_idx and not body_lines[nxt].strip():
+                        nxt += 1
+                    if nxt < end_body_idx:
+                        raw_nxt = body_lines[nxt]
+                        s_nxt = raw_nxt.strip()
+                        c_nxt = clean_heading_text(s_nxt).upper()
+                        if is_heading_style(raw_nxt) and not ROMAN_RE.match(c_nxt):
+                            if not is_discard_heading(c_nxt) and not re.match(r'^(?:PART|CANTO|STANZA|BOOK)\s+[IVXLCDM0-9]+$', c_nxt):
+                                v_chk = skip_prose_or_blank(nxt + 1, body_lines, end_body_idx)
+                                verses = [body_lines[k].strip() for k in range(v_chk, min(end_body_idx, v_chk + 6)) if body_lines[k].strip()]
+                                if len(verses) >= 3 and sum(1 for v in verses if is_verse_line(v)) >= 2:
+                                    step = nxt - i + 1
+                                    raw_heading_parts.append(clean_heading_text(s_nxt))
+
+                    title_name = " ".join(raw_heading_parts).strip()
+                    c_title = clean_heading_text(title_name).upper()
+                    if is_discard_heading(c_title) or c_title in {'THE', 'A', 'AN', 'OF', 'IN', 'ON', 'AND', 'TO', 'BY', 'FOR', 'FROM', 'WITH'}:
+                        i += 1
+                        continue
+
+                    v_start = skip_prose_or_blank(i + step, body_lines, end_body_idx)
+                    verses = [body_lines[k].strip() for k in range(v_start, min(end_body_idx, v_start + 8)) if body_lines[k].strip()]
+                    if len(verses) >= 3 and sum(1 for v in verses if is_verse_line(v)) >= 2:
+                        headings.append((i, title_name))
+                        i += step
+                        continue
+        i += 1
+
+    if len(headings) >= 2:
         results = []
-        for k, (pos, head_txt) in enumerate(heading_positions):
-            p_start = pos + 2  # line after heading (1-indexed)
-            p_end = heading_positions[k+1][0] if k + 1 < len(heading_positions) else end_body_idx
+        for k, (pos, raw_t) in enumerate(headings):
+            p_start = pos + 1
+            p_end = headings[k+1][0] if k + 1 < len(headings) else end_body_idx
+            # Truncate before any trailing transcriber notes, table boxes, or editorial variant apparatus
+            for j in range(p_start - 1, min(p_end, len(body_lines))):
+                line_j = body_lines[j].strip()
+                if re.match(r"^TRANSCRIBER(?:’S|'S)?\s+NOTES?", line_j, re.I) or line_j.startswith("+---"):
+                    p_end = j
+                    break
+                # Truncate before trailing NOTES: / TEXTUAL NOTES: / line variant apparatus
+                if line_j.upper() in ('NOTES:', 'NOTE:', 'TEXTUAL NOTES:', 'NOTES ON THE TEXT:', "EDITOR'S NOTES:", 'EDITORS NOTES:'):
+                    nxt_lines = [body_lines[nj].strip() for nj in range(j + 1, min(j + 6, len(body_lines))) if body_lines[nj].strip()]
+                    if nxt_lines and any(re.match(r'^_?\d+\s+.*[\];]', nl) for nl in nxt_lines):
+                        p_end = j
+                        break
             while p_start <= p_end and not body_lines[p_start - 1].strip():
                 p_start += 1
             while p_end >= p_start and not body_lines[p_end - 1].strip():
                 p_end -= 1
-            # Check verse line count
             non_empty_lines = [body_lines[j].strip() for j in range(p_start - 1, p_end) if body_lines[j].strip()]
             if len(non_empty_lines) >= 3:
-                # Clean title
-                clean_t = head_txt.strip('._-* \t')
-                if clean_t.isupper() and len(clean_t.split()) <= 6:
-                    clean_t = clean_t.title()
+                clean_t = raw_t.title() if (raw_t.isupper() or any(w.isupper() for w in raw_t.split())) and len(raw_t.split()) <= 8 else raw_t
+                clean_t = re.sub(r"(['’])S\b", r"\1s", clean_t)
                 results.append((p_start, p_end, clean_t))
-        if len(results) >= 2:
-            return results
 
-    # Strategy 4: Fallback single poem for the whole volume
+        filtered_results = []
+        for p_start, p_end, clean_t in results:
+            t_clean_lower = clean_t.strip().lower()
+            if t_clean_lower in (
+                'percy b. shelley', 'introductory note', 'scituate, june, 1895',
+                'gerard m. hopkins july 24, 1866', 'preface to the cenci', 'note (1845)',
+                'pisa, june 22, 1821', 'pisa, june 22, 1821.', 'pisa, november 1, 1821', 'pisa, november 1, 1821.'
+            ):
+                continue
+            if re.search(r'\b(?:note|notes|preface|advertisement|postscript|introduction|dedication|epilogue|prologue)\s*(?:\(\d+\)|\d+)?$', t_clean_lower):
+                continue
+            if re.search(r'^(?:[‘\'"]?\s*(?:pisa|rome|florence|london|paris|cambridge|oxford|scituate|edinburgh|geneva|naples)[,\s]+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d))', t_clean_lower):
+                continue
+            if any(t_clean_lower.startswith(prefix) for prefix in ('annotation', 'critical annotation', 'annotations on')):
+                continue
+            if pg_id == '4800':
+                if 'revolt of islam' in t_clean_lower and p_end <= 2765:
+                    continue
+                if (11690 <= p_start <= 15890) or (15890 <= p_start <= 20130) or (26780 <= p_start <= 29313) or (29314 <= p_start <= 30400) or (47347 <= p_start <= 48230):
+                    continue
+                if p_start >= 56637:
+                    continue
+            if pg_id == '66785':
+                if (17639 <= p_start <= 21843) or (30064 <= p_start <= 33831) or (34475 <= p_start <= 36500):
+                    continue
+                if p_start >= 71720:
+                    continue
+            if pg_id == '30652' and t_clean_lower == 'in the seven woods' and p_end < 76:
+                continue
+            filtered_results.append((p_start, p_end, clean_t))
+
+        if len(filtered_results) >= 2:
+            return filtered_results
+
+    # Fallback single poem for the whole volume
     s_line = start_body_idx + 1
     e_line = end_body_idx
     while s_line <= e_line and not body_lines[s_line - 1].strip():
@@ -272,7 +535,7 @@ def main():
 
     fields = ['pg_id','start_line','end_line','poem_title','poet','author_id','country','composition_year',
               'sequence_id','source_type','boundary_verified','is_complete','genre','is_translation',
-              'first_publication_year','date_verified','source_edition_year','date_evidence','reviewer','boundary_notes']
+              'first_publication_year','date_verified','source_edition_year','date_confidence','date_evidence','reviewer','boundary_notes']
 
     for b_idx, book in enumerate(manifest, 1):
         pg_id = str(book['pg_id']).strip()
@@ -286,24 +549,57 @@ def main():
         if not segments:
             continue
 
-        year = clean_year(book.get('first_year_listed', ''), pg_id)
+        # Prefer actual_source_print_year if provided, fallback to first_year_listed
+        act_yr = str(book.get('actual_source_print_year', '')).strip()
+        m_act = re.search(r'\b(1[789]\d\d|20\d\d)\b', act_yr)
+        if m_act:
+            source_edition_year = m_act.group(1)
+        else:
+            source_year_raw = book.get('first_year_listed', '').strip()
+            m_src = re.search(r'\b(1[789]\d\d|20\d\d)\b', source_year_raw)
+            source_edition_year = m_src.group(1) if m_src else '1900'
         country = book.get('country', 'England')
         source_type = book.get('source_type', 'poetry_collection')
         default_author = book.get('author', 'Unknown')
-        
+
         parsed_book_poems = []
-        current_bronte_author = "Charlotte Brontë"
 
         for p_idx, (start, end, title) in enumerate(segments, 1):
+            t_clean_lower = title.strip().lower()
+            if t_clean_lower in ('percy b. shelley', 'introductory note', 'scituate, june, 1895', 'gerard m. hopkins july 24, 1866', 'preface to the cenci', 'note (1845)', 'pisa, june 22, 1821', 'pisa, june 22, 1821.'):
+                continue
+            if re.search(r'\b(?:note|notes|preface|advertisement|postscript|introduction|dedication|epilogue|prologue)\s*(?:\(\d+\)|\d+)?$', t_clean_lower):
+                continue
+            if re.search(r'^(?:[‘\'"]?\s*(?:pisa|rome|florence|london|paris|cambridge|oxford|scituate|edinburgh|geneva|naples)[,\s]+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d))', t_clean_lower):
+                continue
+            if pg_id == '4800':
+                # Exclude prose preface of Revolt of Islam
+                if 'revolt of islam' in t_clean_lower and end <= 2765:
+                    continue
+                # Exclude verse dramas: Prometheus Unbound (11690-15890), The Cenci (15890-20130),
+                # Hellas (26780-29313), Charles the First (29314-30400), Scenes from Faust of Goethe (47347-48230)
+                if (11690 <= start <= 15890) or (15890 <= start <= 20130) or (26780 <= start <= 29313) or (29314 <= start <= 30400) or (47347 <= start <= 48230):
+                    continue
+                if start >= 56637:
+                    continue
+            if pg_id == '66785':
+                # Exclude Felicia Hemans verse dramas:
+                # The Vespers of Palermo (17639-21625), The Siege of Valencia (30064-33831), De Chatillon (34475-36500)
+                if (17639 <= start <= 21625) or (30064 <= start <= 33831) or (34475 <= start <= 36500):
+                    continue
+                if start >= 71720:
+                    continue
+            if pg_id == '30652' and t_clean_lower == 'in the seven woods' and end < 76:
+                continue
             # Author attribution logic for joint collections
             poet = default_author
-            if pg_id == '9622':  # Lyrical Ballads
-                if title.lower() in COLERIDGE_LB_TITLES or any(w in title.lower() for w in ('ancyent', 'ancient mariner', 'foster-mother', 'nightingale')):
+            if pg_id == '9622':  # Lyrical Ballads (Wordsworth & Coleridge)
+                t_low = title.lower()
+                if t_low in COLERIDGE_LB_TITLES or any(w in t_low for w in ('ancyent', 'ancient mariner', 'foster-mother', 'nightingale', 'dungeon')):
                     poet = "Samuel Taylor Coleridge"
                 else:
                     poet = "William Wordsworth"
             elif pg_id == '1019':  # Currer, Ellis, Acton Bell
-                # Check section by line number
                 if start >= 2000 and start < 3500:
                     poet = "Emily Brontë"
                 elif start >= 3500:
@@ -315,6 +611,15 @@ def main():
 
             author_id = norm_author_id(poet)
             p_text = "\n".join(lines[start-1:end]).strip()
+
+            # Granular poem-level first publication date resolution
+            first_pub_year, date_conf, date_ev = resolve_poem_date(
+                poet=poet,
+                title=title,
+                pg_id=pg_id,
+                source_edition_year=source_edition_year,
+                manifest_first_year=source_year_raw
+            )
 
             span_rows.append({
                 'pg_id': pg_id,
@@ -331,10 +636,11 @@ def main():
                 'is_complete': 'true',
                 'genre': 'poetry',
                 'is_translation': 'false',
-                'first_publication_year': year,
-                'date_verified': 'true',
-                'source_edition_year': year,
-                'date_evidence': 'corpus_B_manifest_and_bibliography',
+                'first_publication_year': first_pub_year,
+                'date_verified': 'true' if date_conf in ('high', 'medium') else 'false',
+                'source_edition_year': source_edition_year,
+                'date_confidence': date_conf,
+                'date_evidence': date_ev,
                 'reviewer': 'pipeline_v2',
                 'boundary_notes': 'clean_segmented'
             })
@@ -343,20 +649,21 @@ def main():
                 'poem_index': p_idx,
                 'poem_name': title,
                 'author': poet,
-                'year': int(year),
+                'year': int(first_pub_year),
                 'country': country,
                 'start_line': start,
                 'end_line': end,
                 'line_count': len([l for l in lines[start-1:end] if l.strip()]),
+                'date_confidence': date_conf,
+                'date_evidence': date_ev,
                 'full_text': p_text
             })
 
-        # Save structured JSON cache per book
         cache_data = {
             'pg_id': int(pg_id),
             'title': book.get('title', ''),
             'author': default_author,
-            'year': int(year),
+            'year': int(source_edition_year),
             'country': country,
             'source_type': source_type,
             'poem_count': len(parsed_book_poems),

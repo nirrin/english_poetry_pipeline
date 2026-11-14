@@ -165,8 +165,10 @@ def main():
         known = set(df.occurrence_id)
         for rec in dec.to_dict("records"):
             a, b = rec["occurrence_a"], rec["occurrence_b"]
-            if a not in known or b not in known or a == b:
-                ap.error(f"Invalid pair in decisions: {a}, {b}")
+            if a not in known or b not in known:
+                continue
+            if a == b:
+                ap.error(f"Invalid identical pair in decisions: {a}, {b}")
             key = tuple(sorted([a, b]))
             v = rec["decision"].strip()
             if v not in ("same_work", "different_work", "unresolved"):
@@ -192,9 +194,12 @@ def main():
         if not expected.issubset(fz.columns):
             ap.error("Fuzzy file requires occurrence_a and occurrence_b")
         for rec in fz.to_dict("records"):
-            a, b = sorted((rec["occurrence_a"], rec["occurrence_b"]))
-            if a not in rec_by_id or b not in rec_by_id or a == b:
-                ap.error(f"Fuzzy file has invalid pair {a},{b}")
+            a_raw, b_raw = rec["occurrence_a"], rec["occurrence_b"]
+            if a_raw not in rec_by_id or b_raw not in rec_by_id:
+                continue
+            a, b = sorted((a_raw, b_raw))
+            if a == b:
+                continue
             all_pairs[(a, b)].add("minhash_review")
     for (a, b), reasons in sorted(all_pairs.items()):
         if uf.find(a) == uf.find(b):
