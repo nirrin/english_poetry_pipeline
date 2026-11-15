@@ -86,11 +86,18 @@ DISCARD_HEADINGS = {
     'SCITUATE, JUNE, 1895', 'GERARD M. HOPKINS JULY 24, 1866', 'NOTE ON THE TEXT', 'NOTES ON THE TEXT',
     # Publisher & printer paratext, bibliographies & collection section dividers
     'FREDERICK A. STOKES COMPANY', 'PRINTED AT THE COMPLETE PRESS', 'THE COMPLETE PRESS',
+    'PRINTED IN ENGLAND AT', 'PRINTED IN ENGLAND', 'PRINTED BY',
     'PROSE', 'POETRY', 'SOME BOOKS BY AMY LOWELL', 'SOME BOOKS', 'CHATTO & WINDUS',
     'WRITTEN AT THE LYCEUM THEATRE', 'PART ONE', 'PART TWO', 'PART THREE', 'PART FOUR', 'PART FIVE',
     'BOOK ONE', 'BOOK TWO', 'BOOK THREE', 'BOOK FOUR', 'BOOK FIVE',
     'FIRST PART', 'SECOND PART', 'THIRD PART', 'SECTION ONE', 'SECTION TWO',
-    'CABINET EDITIONS OF THE POETS'
+    'CABINET EDITIONS OF THE POETS',
+    # Dramatic titles and character dialogue speech cues
+    'FIRST PUPIL', 'SECOND PUPIL', 'THIRD PUPIL', 'FOURTH PUPIL', 'FIFTH PUPIL',
+    'WISE MAN', 'TEIGUE', 'BRIDGET', 'ANGEL', 'THE PERSONS OF THE PLAY', 'THE HOUR-GLASS',
+    'A BOAR', 'SECOND BOAR', 'THE SWINE', 'IONA TAURINA', 'MAMMON', 'DAKRY', 'LAOCTONOS',
+    'ST. WINEFRED\'S WELL', 'SEBASTIAN OF PORTUGAL', 'SCENES FROM THE MAGICO PRODIGIOSO',
+    'SCENES FROM THE “MAGICO PRODIGIOSO”', 'SCENES FROM THE FAUST OF GOETHE', 'SCENES FROM TASSO'
 }
 
 START_LINE_OVERRIDES: Dict[str, int] = {
@@ -127,6 +134,7 @@ END_LINE_OVERRIDES: Dict[str, int] = {
     '70950': 4325,   # Alfred Tennyson: In Memoriam cuts off THE END. and printer imprint lines 4326-4333
     '353': 966,      # John McCrae: cuts off Sir Andrew Macphail's 2500-line biographical prose essay lines 968-3545
     '30652': 803,    # W. B. Yeats: cuts off ON BAILE'S STRAND: A PLAY lines 804-2287
+    '36865': 1930,   # W. B. Yeats: Responsibilities cuts off THE HOUR-GLASS: A PLAY lines 1938-3260 and subsequent notes
     '4800': 56637,   # Percy Shelley: cuts off NOTES ON THE TEXT AND ITS PUNCTUATION lines 56638-61000
     '18242': 2411,   # Bliss Carman: cuts off Scituate date and transcriber's note lines 2412-2440
     '22403': 3040,   # Gerard M. Hopkins: cuts off Bridges' Editor's Notes and correspondence lines 3041-4560
@@ -223,6 +231,17 @@ def is_heading_style(raw_s: str) -> bool:
         return False
     # Dramatic speaker prefix like 'ALICE:' or 'SIR PETER:' (permit colons in long poem titles like THE DEACON'S MASTERPIECE:)
     if s.endswith(':') and len(s.split()) <= 2 and not any(w in s.upper() for w in ('DEACON', 'TALE', 'STORY', 'SONNET', 'PART', 'BOOK', 'CANTO')):
+        return False
+    # Reject theatrical dialogue speaker cues and stage directions
+    if re.match(r'^(?:[A-Z][A-Z\s\.\-]{1,25}:|[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?\s*:)\s*$', s):
+        return False
+    if re.match(r'^(?:FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH)\s+(?:PUPIL|BOAR|CITIZEN|VOICE|PRIEST|SWINE)\b', clean, re.I):
+        return False
+    if re.match(r'^(?:IONA TAURINA|PURGANAX|SWELLFOOT|MAMMON|DAKRY|LAOCTONOS|WISE MAN|TEIGUE|BRIDGET)\b', clean, re.I):
+        return False
+    if re.match(r'^(?:ENTER|EXIT|EXEUNT)\b', clean, re.I):
+        return False
+    if re.match(r'^(?:DRAMATIS PERSON|THE PERSONS OF THE PLAY|CHARACTERS OF THE PLAY)\b', clean, re.I):
         return False
     clean_no_apos = re.sub(r"['’]s\b", '', clean, flags=re.I)
     is_all_caps = clean_no_apos.isupper() and any(ch.isalpha() for ch in clean_no_apos)
@@ -526,6 +545,13 @@ def parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, 
             verse_lines = [l for l in non_empty_lines if is_verse_line(l)]
             if len(verse_lines) < 3 or len(" ".join(non_empty_lines).split()) < 15:
                 continue
+
+            # Reject dramatic dialogue speech turns and theatrical stage directions
+            speaker_colons = sum(1 for line in non_empty_lines if re.match(r'^[A-Z][A-Z\s\.\-]{1,25}:', line))
+            stage_dirs = sum(1 for line in non_empty_lines if re.search(r'\[(?:Enter|Exit|Exeunt|Aside|Re-enter|To\s+[A-Z]+)[^\]]*\]', line, re.I) or re.search(r'_(?:Enter|Exit|Exeunt|Pupils|The pupils)[^_]*_', line, re.I))
+            if speaker_colons >= 2 or stage_dirs >= 2 or (speaker_colons >= 1 and stage_dirs >= 1):
+                continue
+
             clean_t = raw_t.title() if (raw_t.isupper() or any(w.isupper() for w in raw_t.split())) and len(raw_t.split()) <= 8 else raw_t
             clean_t = re.sub(r"(['’])S\b", r"\1s", clean_t)
             results.append((p_start, p_end, clean_t))
@@ -549,19 +575,35 @@ def parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, 
                 continue
             if any(t_clean_lower.startswith(prefix) for prefix in ('annotation', 'critical annotation', 'annotations on')):
                 continue
+            # Dramatic speaker names or stage directions in titles
+            if re.search(r'\b(enter|exit|exeunt|pupil|boar|dramatis|personae|personæ|act\s+[ivxlcdm\d]+|scene\s+[ivxlcdm\d]+|iona\s+taurina|purganax|swellfoot|wise\s+man)\b', t_clean_lower):
+                continue
+            # Publisher paratext
+            span_text = " ".join([body_lines[j].strip() for j in range(p_start - 1, p_end) if body_lines[j].strip()])
+            if re.search(r'\b(?:printed\s+(?:in\s+england\s+at|at\s+the\s+complete\s+press|by\s+chatto\s+&\s+windus)|frederick\s+a\.\s+stokes)\b', span_text, re.I):
+                continue
+
             if pg_id == '4800':
                 if 'revolt of islam' in t_clean_lower and p_end <= 2765:
                     continue
-                if (11690 <= p_start <= 15890) or (15890 <= p_start <= 20130) or (26780 <= p_start <= 29313) or (29314 <= p_start <= 30400) or (47347 <= p_start <= 48230):
+                # Exclude Shelley verse dramas: Prometheus Unbound, The Cenci, Swellfoot, Hellas, Charles I, Tasso, Magico Prodigioso, Faust
+                if (11690 <= p_start <= 15890) or (15890 <= p_start <= 20130) or (23590 <= p_start <= 25150) or (26780 <= p_start <= 29313) or (29314 <= p_start <= 30400) or (34410 <= p_start <= 34510) or (46140 <= p_start <= 47350) or (47351 <= p_start <= 48230):
                     continue
                 if p_start >= 56637:
                     continue
             if pg_id == '66785':
-                if (17639 <= p_start <= 21843) or (30064 <= p_start <= 33831) or (34475 <= p_start <= 36500):
+                # Exclude Hemans verse dramas: Vespers of Palermo, Sebastian of Portugal, Siege of Valencia, De Chatillon
+                if (17639 <= p_start <= 21843) or (29360 <= p_start <= 30105) or (30064 <= p_start <= 33831) or (34475 <= p_start <= 36500):
                     continue
                 if p_start >= 71720:
                     continue
+            if pg_id == '22403':
+                # Exclude Hopkins dramatic fragment St. Winefred's Well
+                if 2535 <= p_start <= 2743:
+                    continue
             if pg_id == '30652' and t_clean_lower == 'in the seven woods' and p_end < 76:
+                continue
+            if pg_id == '36865' and p_start >= 1930:
                 continue
             filtered_results.append((p_start, p_end, clean_t))
 
@@ -680,7 +722,8 @@ def main():
                 title=title,
                 pg_id=pg_id,
                 source_edition_year=source_edition_year,
-                manifest_first_year=source_year_raw
+                manifest_first_year=source_year_raw,
+                poem_text=p_text
             )
 
             span_rows.append({

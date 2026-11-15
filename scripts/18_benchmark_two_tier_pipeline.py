@@ -372,6 +372,38 @@ def main():
             f"| **Pillar {p_id+1}** | **{pillar.title}** | `{p_type}` | {p_auth} | {p_rat} |"
         )
 
+    if output.pillar_audit_df is not None and not output.pillar_audit_df.empty:
+        report_lines.extend([
+            "",
+            "## 5b. Gate A: Multi-Level Author Diversity Accounting",
+            "",
+            "| Pillar ID | Pillar Title | Typology | Hard $N$ | Hard Dominant Poet | Hard $N_{\\text{eff}}$ | Scored $N$ | Scored Dominant Poet | Scored $N_{\\text{eff}}$ | LOAO $r$ | Screen | Status |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|",
+        ])
+        for _, r in output.pillar_audit_df.iterrows():
+            report_lines.append(
+                f"| {r['pillar_id']} | **{r['pillar_title']}** | `{r['cluster_interpretation_type']}` | "
+                f"{r['hard_cluster_poems']} | {r['hard_cluster_dominant_author']} ({r['pillar_cluster_author_max_share']*100:.1f}%) | {r['pillar_effective_authors']:.1f} | "
+                f"{r['scored_confident_poems']} | {r['scored_dominant_author']} ({r['pillar_scored_author_max_share']*100:.1f}%) | {r['scored_effective_authors']:.1f} | "
+                f"**{r['leave_one_author_out_stability']:.3f}** | `{r['diagnostic_warning']}` | **{r['author_diversity_status']}** |"
+            )
+
+    if output.thematic_admission_df is not None and not output.thematic_admission_df.empty:
+        report_lines.extend([
+            "",
+            "## 5c. Gate B: Thematic Evidence Validation & Admission Scorecard",
+            "",
+            "| Pillar ID | Pillar Title | Typology | Direct Verse Evidence | Author Diversity | Cross-Author Generalization | Semantic Distinctiveness | Hierarchical Coherence | Corpus Integrity | Admission Decision |",
+            "|---|---|---|---|---|---|---|---|---|---|",
+        ])
+        for _, r in output.thematic_admission_df.iterrows():
+            report_lines.append(
+                f"| {r['pillar_id']} | **{r['proposed_title']}** | `{r['cluster_interpretation_type']}` | "
+                f"`{r['evidence_status']}` | `{r['author_diversity_status']}` | `{r['cross_author_generalization']}` | "
+                f"`{r['semantic_distinctiveness']}` | `{r['hierarchical_coherence']}` | `{r['text_integrity_status']}` | "
+                f"**`{r['admission_decision']}`** |"
+            )
+
     if val_m:
         report_lines.extend([
             "",

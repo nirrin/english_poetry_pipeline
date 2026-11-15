@@ -36,10 +36,12 @@ DISCARD_FACET_KEYWORDS = {
 ALLOWED_CLUSTER_TYPES = {
     "literary_theme",
     "subject_matter",
+    "subject_motif",
     "poetic_form",
     "stylistic_convention",
     "author_specific",
     "editorial_artifact",
+    "unresolved",
 }
 
 
@@ -244,10 +246,38 @@ class InductiveTopicSynthesizer:
                     t = str(r.get(title_col, "Untitled"))
                     y = str(r.get(year_col, "N/A"))
                     txt = str(r.get("poem_text", ""))
-                    lines = [ln.strip() for ln in txt.splitlines() if ln.strip()]
-                    excerpt = " / ".join(lines[:2])
-                    if len(excerpt) > 100:
-                        excerpt = excerpt[:97] + "..."
+                    raw_lines = [ln.strip() for ln in txt.splitlines() if ln.strip()]
+
+                    # Extract substantive verse lines: skip titles, subtitles, Roman numerals, bracketed notes, and prose introductions
+                    verse_lines = []
+                    for ln in raw_lines:
+                        clean_ln = ln.strip("_*\"' \t")
+                        if ln.startswith("[") or ln.startswith("(") or ln.endswith("]") or ln.endswith(")"):
+                            continue
+                        if re.match(r"^(?:[IVXLCDM]+|\d+)[\.\)]?$", clean_ln):
+                            continue
+                        if re.match(r"^(?:CANTO|STANZA|PART|BOOK|SECTION|ACT|SCENE)\b", clean_ln, re.I):
+                            continue
+                        if re.match(r"^(?:TO\s+[A-Z]|INSCRIBED\s+TO|DEDICATED\s+TO)", clean_ln, re.I):
+                            continue
+                        if (ln.startswith("_") and ln.endswith("_")) or (ln.startswith("*") and ln.endswith("*")):
+                            continue
+                        if clean_ln.isupper() and len(clean_ln) < 60 and not clean_ln.endswith((".", "!", "?", ",", ";", ":")):
+                            continue
+                        if re.match(r"^(?:Published|Printed|Written|Translated|Fontevraud|In the year|See note|From the|This poem)\b", clean_ln, re.I):
+                            continue
+                        if re.match(r"^[A-Z\s]{2,25}(?:,\s*_[^_]+_)?\s*:", ln) or (ln.startswith("SIR ") and "_" in ln):
+                            continue
+                        if clean_ln.upper() in (t.upper(), "MUTABILITY", "THE THORN", "NOTES", "NOTES:"):
+                            continue
+                        if len(clean_ln.split()) >= 3:
+                            verse_lines.append(clean_ln)
+                        if len(verse_lines) >= 3:
+                            break
+
+                    excerpt = " / ".join(verse_lines[:2]) if verse_lines else (" / ".join(raw_lines[:2]) if raw_lines else "...")
+                    if len(excerpt) > 120:
+                        excerpt = excerpt[:117] + "..."
                     rep_poems_metadata.append({
                         "title": t,
                         "author": auth,
@@ -302,17 +332,20 @@ class InductiveTopicSynthesizer:
                     f"Author Distribution: {author_dist_str}\n"
                     f"Representative Poems:\n{poems_text}\n\n"
                     "Classify this cluster into exactly one of these cluster types:\n"
-                    "- 'literary_theme': Coherent recurring poetic motif or philosophical concern across multiple authors (e.g., Nature & Landscape, Elegiac Mourning, Romantic Devotion, Martial Conflict, Spiritual Doubt, Playful Narrative & Folkloric Whimsy).\n"
-                    "- 'subject_matter': Direct topical focus (e.g., military life, birds/animals, classical mythology, Northern sagas).\n"
-                    "- 'poetic_form': Formal or structural category rather than a theme (e.g., nonsense verse, sonnet sequence, ballad meter, dramatic monologue).\n"
-                    "- 'stylistic_convention': Distinctive rhetorical or linguistic style (e.g., dialect poetry, ornate archaism).\n"
-                    "- 'author_specific': Dominated by a single author's idiosyncratic idiolect or subject matter (ONLY permitted if a single author holds >= 40% of the poems in this pillar).\n"
-                    "- 'editorial_artifact': Cluster resulting from editorial front/back matter, notes, or segmentation noise.\n\n"
+                    "- 'literary_theme': Coherent recurring poetic motif or philosophical concern across multiple independent authors with no single author dominating (e.g., Nature's Solace, Elegiac Mourning, Romantic Devotion, Spiritual Doubt, Mortality & Transience).\n"
+                    "- 'subject_motif': Specialized topical motif, legendary figure, or thematic subject (e.g., Arthurian Legend, Golden & Bridal Imagery, Northern Sagas, Classical Mythology, Birds & Flora).\n"
+                    "- 'poetic_form': Formal or structural category rather than a theme (e.g., nonsense verse, limericks, sonnet sequences, ballad meter, dramatic monologues).\n"
+                    "- 'stylistic_convention': Distinctive rhetorical or linguistic style (e.g., dialect poetry, vernacular ballads, ornate archaism).\n"
+                    "- 'author_specific': Dominated by a single author's idiosyncratic corpus (MANDATORY if top author share is >= 40%, e.g., William Morris Arthurian Romance, Mary Robinson Sentimental Lyricism).\n"
+                    "- 'editorial_artifact': Cluster resulting from editorial front/back matter, notes, or segmentation noise.\n"
+                    "- 'unresolved': Heterogeneous collection of disparate sub-topics without a single unifying concept.\n\n"
                     "RULES FOR TITLE AND CLASSIFICATION:\n"
-                    "1. If no single author holds >= 40% of the poems (current top author share: "
-                    f"{max_share*100:.1f}%), you MUST classify as 'literary_theme', 'subject_matter', or 'poetic_form', and you MUST NOT name the pillar after any individual author or family (e.g., NEVER name it 'Brontë Poetry' or 'Wordsworthian Verse' if share is under 40%).\n"
-                    "2. Provide a concise, overarching scholarly title (2 to 4 words). Do NOT append repetitive generic phrases like 'and the Human Condition' or 'and the Self'.\n"
-                    "3. Ensure the title accurately matches the actual content of the sub-topics and representative poems.\n\n"
+                    "1. If a single author holds >= 40% of the poems in this pillar (current top author share: "
+                    f"{max_share*100:.1f}%), you MUST NOT classify it as 'literary_theme'! You MUST classify it as 'author_specific' or 'subject_motif'.\n"
+                    "2. If the cluster centers on dialect, ballads, or formal meter, classify as 'poetic_form' or 'stylistic_convention'.\n"
+                    "3. Only classify as 'literary_theme' if the theme recurs across multiple independent authors with no single author dominating (< 40% share).\n"
+                    "4. Provide a concise, overarching scholarly title (2 to 4 words). Do NOT append repetitive generic phrases like 'and the Human Condition' or 'and the Self'.\n"
+                    "5. Ensure the title accurately matches the representative poems and sub-topics.\n\n"
                     "Respond ONLY with a JSON object with these keys:\n"
                     '{"cluster_type": "...", "title": "...", "title_rationale": "...", "description": "..."}'
                 )
@@ -347,9 +380,32 @@ class InductiveTopicSynthesizer:
             desc = res.get("description", "").strip() if isinstance(res, dict) else ""
             source = "llm_isolated" if title else "heuristic_fallback"
 
-            # Domain Guardrail 1: Enforce Author Concentration Constraint
-            poet_names = ["brontë", "bronte", "wordsworth", "shelley", "keats", "byron", "tennyson", "browning", "poe", "longfellow", "scott", "clough", "arnold"]
-            if max_share < 0.40:
+            # Domain Guardrail 1: Enforce Author Concentration & Typology Constraint
+            poet_names = ["brontë", "bronte", "wordsworth", "shelley", "keats", "byron", "tennyson", "browning", "poe", "longfellow", "scott", "clough", "arnold", "morris", "yeats", "robinson"]
+            child_text = " ".join([c.lower() for c in child_titles])
+            kw_text = " ".join([k.lower() for k in substantive_kws])
+
+            if max_share >= 0.40:
+                # Clusters with >= 40% single-author concentration CANNOT be universal literary_theme
+                if cluster_type in ("literary_theme", ""):
+                    top_poet = top_authors[0]["author"] if top_authors else "Author"
+                    if any(w in child_text for w in ["arthurian", "guenevere", "lancelot"]):
+                        cluster_type = "subject_motif"
+                        title = "Arthurian Romance & Chivalry"
+                        rationale = f"Cluster dominated by {top_poet} ({max_share*100:.1f}%), revolving around Arthurian legend, Queen Guenevere, and chivalric romance."
+                    elif any(w in child_text for w in ["golden", "ring", "bridal"]):
+                        cluster_type = "subject_motif"
+                        title = "Golden & Bridal Symbolism"
+                        rationale = f"Cluster dominated by {top_poet} ({max_share*100:.1f}%), focusing on bridal, golden, and domestic ring imagery."
+                    elif any(w in child_text for w in ["satirical", "whimsy"]):
+                        cluster_type = "subject_motif"
+                        title = "Satirical & Occasional Verse"
+                        rationale = f"Cluster dominated by {top_poet} ({max_share*100:.1f}%), featuring satirical critiques and playful occasional poems."
+                    else:
+                        cluster_type = "author_specific"
+                        title = f"{top_poet} Idiolect & Themes"
+                        rationale = f"Cluster dominated by {top_poet} ({max_share*100:.1f}%), reflecting the poet's idiosyncratic style and subject matter."
+            else:
                 if cluster_type == "author_specific":
                     cluster_type = "literary_theme"
                 if any(p_name in title.lower() for p_name in poet_names):
@@ -363,14 +419,27 @@ class InductiveTopicSynthesizer:
                         cluster_type = "literary_theme"
 
             # Domain Guardrail 2: Semantic consistency between keywords, child facets, and titles
-            kw_text = " ".join([k.lower() for k in substantive_kws])
-            child_text = " ".join([c.lower() for c in child_titles])
+            # Vernacular / Dialect check
+            if any(w in child_text for w in ["vernacular", "dialect"]) or any(k in kw_text for k in ["dat", "dey", "wid", "gwine", "aint"]):
+                if not any(w in title.lower() for w in ["dialect", "vernacular"]):
+                    title = "Dialect Balladry & Vernacular Verse"
+                    cluster_type = "stylistic_convention"
+                    rationale = "Folkloric and dialect poetry featuring regional vernacular and vernacular ballad traditions."
+                    desc = "Dialect and vernacular verse reflecting regional speech and folk ballads."
+
+            # Solitary reflection & imprisonment check (Wordsworth & Coleridge The Dungeon, The Convict)
+            elif any(w in kw_text for w in ["dungeon", "convict", "prison", "prisoner", "cell"]):
+                if any(w in title.lower() for w in ["cosmic", "celestial", "stars"]):
+                    title = "Solitary Confinement & Human Suffering"
+                    cluster_type = "literary_theme"
+                    rationale = "Poetic reflections on imprisonment, societal alienation, solitude, and compassion."
+                    desc = "Reflections on social alienation, solitary confinement, and human suffering."
 
             # Norse / Northern Sagas check
-            if any(k in kw_text for k in ["olaf", "sigurd", "drontheim", "norway", "scald", "viking"]):
+            elif any(k in kw_text for k in ["olaf", "sigurd", "drontheim", "norway", "scald", "viking"]):
                 if not any(w in title.lower() for w in ["saga", "norse", "legend", "heroic", "northern"]):
                     title = "Heroic Legend & Northern Sagas"
-                    cluster_type = "subject_matter"
+                    cluster_type = "subject_motif"
                     rationale = "Narrative poems and historical romances recounting Norse sagas, legends of King Olaf, and heroic lore."
                     desc = "Heroic narratives, Scandinavian legends, and mythic history."
 
@@ -378,7 +447,7 @@ class InductiveTopicSynthesizer:
             elif any(k in kw_text for k in ["clan", "douglas", "roderick", "loch", "heather", "clansman", "highland"]):
                 if not any(w in title.lower() for w in ["scottish", "highland", "chivalry", "clan", "border"]):
                     title = "Scottish Romance & Highland Chivalry"
-                    cluster_type = "literary_theme"
+                    cluster_type = "subject_motif"
                     rationale = "Romantic narrative verse depicting Scottish highland clan conflicts, border chivalry, and landscape."
                     desc = "Narrative and lyrical romance celebrating Scottish highland history and chivalric conflict."
 
@@ -392,7 +461,7 @@ class InductiveTopicSynthesizer:
 
             # General fallbacks
             if not cluster_type:
-                if max_share >= 0.50:
+                if max_share >= 0.40:
                     cluster_type = "author_specific"
                 elif any("nonsense" in t.lower() or "limerick" in t.lower() for t in child_titles):
                     cluster_type = "poetic_form"

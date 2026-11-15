@@ -261,3 +261,64 @@ def test_leave_one_author_out_thematic_validity():
     assert -1.0 <= mean_loao <= 1.0
     assert -1.0 <= min_loao <= 1.0
 
+
+def test_residual_topic_integration_workflow():
+    """Verify end-to-end integration of an admitted candidate:
+    Taxonomy expands K -> K+1, score vectors expand (N, K) -> (N, K+1),
+    and empirical background thresholds are recalibrated.
+    """
+    from src.residual_discovery import ResidualTopicCandidate
+    rng = np.random.RandomState(42)
+    N, K, D = 50, 10, 384
+
+    # 10 initial centroids & titles
+    existing_centroids = rng.randn(K, D).astype(np.float32)
+    existing_centroids /= np.linalg.norm(existing_centroids, axis=1, keepdims=True)
+    existing_titles = [f"Macro_Pillar_{i+1}" for i in range(K)]
+
+    embs = rng.randn(N, D).astype(np.float32)
+    embs /= np.linalg.norm(embs, axis=1, keepdims=True)
+
+    # Create an admitted candidate
+    cand_centroid = rng.randn(D).astype(np.float32)
+    cand_centroid /= np.linalg.norm(cand_centroid)
+    candidate = ResidualTopicCandidate(
+        candidate_id=99,
+        poem_count=25,
+        poet_count=8,
+        top_keywords=["sorrow", "solitude", "mourning", "prison"],
+        centroid=cand_centroid,
+        intra_cohesion=0.55,
+        dist_to_nearest_existing_pillar=0.42,
+        nearest_existing_pillar_title="Macro_Pillar_1",
+        effective_authors=5.2,
+        max_author_share=0.20,
+        dominant_author="Lord Byron",
+        stability_score=0.85,
+        admission_status="accepted_pending_integration",
+    )
+
+    engine = ResidualTopicDiscoveryEngine()
+    new_centroids, new_titles, new_scores, new_thresholds = engine.integrate_candidate(
+        candidate=candidate,
+        candidate_title="Elegiac Mourning & Prison Solitude",
+        existing_macro_centroids=existing_centroids,
+        existing_macro_titles=existing_titles,
+        embeddings=embs,
+    )
+
+    # Assert taxonomy expansion K -> K+1 (10 -> 11)
+    assert new_centroids.shape == (11, D)
+    assert len(new_titles) == 11
+    assert new_titles[-1] == "Elegiac Mourning & Prison Solitude"
+
+    # Assert score vector expansion (N, K) -> (N, K+1)
+    assert new_scores.shape == (N, 11)
+    assert np.all(new_scores >= -1.0) and np.all(new_scores <= 1.0)
+
+    # Assert threshold recalculation
+    assert len(new_thresholds) == 11
+    assert new_thresholds[-1].title == "Elegiac Mourning & Prison Solitude"
+    assert new_thresholds[-1].tau_confident > new_thresholds[-1].tau_tentative
+
+

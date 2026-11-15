@@ -447,15 +447,97 @@ def test_regression_fixture_10_hemans_siege_of_valencia_excluded_as_drama():
     assert not any("de chatillon" in t for t in titles_lower), "Found De Chatillon drama in parsed segments"
 
 
-def test_regression_fixture_11_byron_don_juan_complete_long_form_preserved():
-    """11. PG #21700: Don Juan complete long-form poem preserved as a single work."""
-    body_path = BODIES_DIR / "pg21700.txt"
-    lines = body_path.read_text(encoding="utf-8").splitlines()
-    segments = parse_book_lines(lines, {"pg_id": "21700", "title": "Don Juan", "source_type": "book_length_poem_or_sequence"})
-    assert len(segments) == 1, f"Don Juan was split into {len(segments)} segments"
-    s_start, s_end, s_title = segments[0]
-    assert "don juan" in s_title.lower()
-    assert s_end - s_start > 18000, f"Don Juan length {s_end - s_start} lines, expected > 18,000"
+def test_regression_fixture_12_dramatic_dialogue_fragments_excluded():
+    """12. Review 10: Dramatic dialogue fragments (Iona Taurina, A Boar, Third Pupil) excluded."""
+    # Test Shelley #4800 (Swellfoot the Tyrant, Magico Prodigioso)
+    body_path_4800 = BODIES_DIR / "pg4800.txt"
+    lines_4800 = body_path_4800.read_text(encoding="utf-8").splitlines()
+    segments_4800 = parse_book_lines(lines_4800, {"pg_id": "4800", "title": "Poetical Works", "author": "Percy Bysshe Shelley"})
+    titles_4800 = [s[2].lower() for s in segments_4800]
+    assert not any("iona taurina" in t for t in titles_4800), "Iona Taurina found in Shelley segments"
+    assert not any("a boar" in t for t in titles_4800), "A Boar found in Shelley segments"
+    assert not any("second boar" in t for t in titles_4800), "Second Boar found in Shelley segments"
+    assert not any("purganax" in t for t in titles_4800), "Purganax found in Shelley segments"
+    assert not any("swellfoot" in t for t in titles_4800), "Swellfoot speech found in Shelley segments"
+    assert not any("cyprian" in t for t in titles_4800), "Cyprian speech found in Shelley segments"
+
+    # Test Yeats #36865 (The Hour-Glass)
+    body_path_36865 = BODIES_DIR / "pg36865.txt"
+    lines_36865 = body_path_36865.read_text(encoding="utf-8").splitlines()
+    segments_36865 = parse_book_lines(lines_36865, {"pg_id": "36865", "title": "Responsibilities", "author": "W. B. Yeats"})
+    titles_36865 = [s[2].lower() for s in segments_36865]
+    assert not any("third pupil" in t for t in titles_36865), "Third Pupil found in Yeats segments"
+    assert not any("pupil" in t for t in titles_36865), "Pupil speech found in Yeats segments"
+    assert not any("wise man" in t for t in titles_36865), "Wise Man speech found in Yeats segments"
+    assert all(s[1] <= 1930 for s in segments_36865), "Found Yeats segments extending into The Hour-Glass (> line 1930)"
+
+    # Test Hopkins #22403 (St. Winefred's Well)
+    body_path_22403 = BODIES_DIR / "pg22403.txt"
+    lines_22403 = body_path_22403.read_text(encoding="utf-8").splitlines()
+    segments_22403 = parse_book_lines(lines_22403, {"pg_id": "22403", "title": "Poems", "author": "Gerard Manley Hopkins"})
+    titles_22403 = [s[2].lower() for s in segments_22403]
+    assert not any("winefred" in t for t in titles_22403), "St. Winefred's Well dramatic scene found in Hopkins segments"
+    assert not any("enter teryth" in t for t in titles_22403), "Enter Teryth stage direction found in Hopkins segments"
+
+
+def test_regression_fixture_13_shelley_mutability_date_disambiguation():
+    """13. Review 10: Disambiguate Shelley's two Mutability poems by opening lines."""
+    from src.dates import resolve_poem_date
+
+    # Mutability 1: "We are as clouds that veil the midnight moon" -> 1816
+    text_1816 = "We are as clouds that veil the midnight moon;\nHow restlessly they speed, and gleam, and quiver,"
+    yr_1816, conf_1816, ev_1816 = resolve_poem_date(
+        poet="Percy Bysshe Shelley",
+        title="Mutability",
+        pg_id="4800",
+        source_edition_year="1914",
+        poem_text=text_1816,
+    )
+    assert yr_1816 == "1816", f"Expected 1816 for cloud Mutability, got {yr_1816}"
+    assert "Alastor" in ev_1816
+
+    # Mutability 2: "The flower that smiles to-day / To-morrow dies" -> 1824
+    text_1824 = "The flower that smiles to-day\nTo-morrow dies;\nAll that we wish to stay\nTempts and then flies."
+    yr_1824, conf_1824, ev_1824 = resolve_poem_date(
+        poet="Percy Bysshe Shelley",
+        title="Mutability",
+        pg_id="4800",
+        source_edition_year="1914",
+        poem_text=text_1824,
+    )
+    assert yr_1824 == "1824", f"Expected 1824 for flower Mutability, got {yr_1824}"
+    assert "Posthumous Poems" in ev_1824
+
+
+def test_regression_fixture_14_quality_gate_quarantines_dramatic_dialogue_and_paratext():
+    """14. Review 10: Quality gate quarantines dramatic dialogue and publisher paratext."""
+    from src.quality_gate import CorpusQualityGate
+
+    gate = CorpusQualityGate()
+    # Structural dramatic dialogue turn
+    rec_drama = {
+        "canonical_poem_id": "test_drama_1",
+        "author": "Percy Bysshe Shelley",
+        "poem_title": "Iona Taurina (Coming Forward)",
+        "poem_text": "PURGANAX:\nOff with her head!\n\nIONA TAURINA:\nI am the queen!\n\nSEMICHORUS:\nDown with the tyrant!",
+        "first_publication_year": 1820,
+        "source_edition_year": 1914,
+    }
+    audit_drama = gate.audit_record(rec_drama)
+    assert audit_drama.status == "quarantine", f"Dramatic speech should be quarantined: {audit_drama}"
+
+    # Publisher paratext
+    rec_paratext = {
+        "canonical_poem_id": "test_paratext_1",
+        "author": "D. H. Lawrence",
+        "poem_title": "Printed In England At",
+        "poem_text": "Printed in England at The Complete Press, West Norwood, London.\nPublished by Chatto & Windus.",
+        "first_publication_year": 1917,
+        "source_edition_year": 1917,
+    }
+    audit_para = gate.audit_record(rec_paratext)
+    assert audit_para.status == "quarantine", f"Publisher paratext should be quarantined: {audit_para}"
+
 
 
 

@@ -18,6 +18,7 @@ from sklearn.metrics.pairwise import cosine_distances, cosine_similarity
 from umap import UMAP
 
 from src.config import PipelineConfig
+from src.scoring import EmpiricalThresholdCalibrator, PillarThreshold
 
 
 @dataclass
@@ -289,3 +290,44 @@ class ResidualTopicDiscoveryEngine:
             candidates_df=candidates_df,
             revision_log_df=revision_log_df,
         )
+
+    def integrate_candidate(
+        self,
+        candidate: ResidualTopicCandidate,
+        candidate_title: str,
+        existing_macro_centroids: np.ndarray,
+        existing_macro_titles: List[str],
+        embeddings: np.ndarray,
+        calibrator: Optional[EmpiricalThresholdCalibrator] = None,
+    ) -> Tuple[np.ndarray, List[str], np.ndarray, List[PillarThreshold]]:
+        """Integrate an admitted candidate into the active taxonomy:
+        expands macro centroids from K to K+1, expands score vectors from (N, K) to (N, K+1),
+        and recalibrates empirical background thresholds.
+        """
+        assert candidate.admission_status == "accepted_pending_integration", "Only admitted candidates can be integrated"
+
+        K, D = existing_macro_centroids.shape
+        cand_norm = candidate.centroid.copy()
+        c_norm_val = np.linalg.norm(cand_norm)
+        if c_norm_val > 1e-9:
+            cand_norm /= c_norm_val
+
+        new_centroids = np.vstack([existing_macro_centroids, cand_norm.reshape(1, -1)])
+        new_centroids /= np.linalg.norm(new_centroids, axis=1, keepdims=True)
+        new_titles = list(existing_macro_titles) + [candidate_title]
+
+        # Calculate expanded score matrix (N, K+1)
+        new_scores = cosine_similarity(embeddings, new_centroids)
+
+        # Recalibrate thresholds for all K+1 pillars
+        calib = calibrator or EmpiricalThresholdCalibrator()
+        top_clusters = np.argmax(new_scores, axis=1)
+        f2m = {k: k for k in range(K + 1)}
+        new_thresholds = calib.calibrate_thresholds(
+            macro_scores=new_scores,
+            macro_titles=new_titles,
+            cluster_assignments=top_clusters.tolist(),
+            facet_to_macro=f2m,
+            is_outlier=[False] * len(embeddings),
+        )
+        return new_centroids, new_titles, new_scores, new_thresholds

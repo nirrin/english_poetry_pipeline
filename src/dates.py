@@ -17,6 +17,50 @@ def norm_str(s: str) -> str:
 
 
 # Specific individual canonical poem dates verified against primary bibliographies
+POEM_FINGERPRINT_DATES: List[Tuple[str, str, re.Pattern, int, str, str]] = [
+    # Percy Bysshe Shelley - Disambiguation of identical titles by opening verse
+    (
+        "percy_bysshe_shelley",
+        "mutability",
+        re.compile(r"flower\s+that\s+smiles|to\s*morrow\s+dies", re.I),
+        1824,
+        "high",
+        "Posthumous Poems, 1824 (opening: The flower that smiles to-day)",
+    ),
+    (
+        "percy_bysshe_shelley",
+        "mutability",
+        re.compile(r"clouds\s+that\s+veil|midnight\s+moon", re.I),
+        1816,
+        "high",
+        "Alastor volume, 1816 (opening: We are as clouds that veil the midnight moon)",
+    ),
+    (
+        "percy_bysshe_shelley",
+        "to",
+        re.compile(r"music\s*,\s*when\s+soft\s+voices\s+die", re.I),
+        1824,
+        "high",
+        "Posthumous Poems, 1824 ('Music, when soft voices die')",
+    ),
+    (
+        "percy_bysshe_shelley",
+        "to",
+        re.compile(r"one\s+word\s+is\s+too\s+often\s+profaned", re.I),
+        1824,
+        "high",
+        "Posthumous Poems, 1824 ('One word is too often profaned')",
+    ),
+    (
+        "percy_bysshe_shelley",
+        "to",
+        re.compile(r"yet\s+look\s+on\s+me", re.I),
+        1839,
+        "high",
+        "Mary Shelley 1839 edition (written 1814: 'Yet look on me')",
+    ),
+]
+
 POEM_SPECIFIC_DATES: Dict[Tuple[str, str], Tuple[int, str, str]] = {
     # Edgar Allan Poe (PG #76996 - 1900 reprint volume; poems published 1827-1849)
     ("edgar_allan_poe", "the raven"): (1845, "high", "The Evening Mirror, Jan 1845"),
@@ -250,7 +294,8 @@ def resolve_poem_date(
     title: str,
     pg_id: str,
     source_edition_year: str,
-    manifest_first_year: str = ""
+    manifest_first_year: str = "",
+    poem_text: str = "",
 ) -> Tuple[str, str, str]:
     """Resolve poem-level first-publication year, confidence tier, and evidence string.
 
@@ -268,6 +313,13 @@ def resolve_poem_date(
             if pub_y > src_y and src_y > 0:
                 return str(src_y), conf, f"{ev} (capped at source edition year {src_y})"
         return yr_str, conf, ev
+
+    # 0. Text-fingerprint and opening-passage disambiguation
+    if poem_text:
+        for (a_slug, t_slug, pattern, yr, conf, ev) in POEM_FINGERPRINT_DATES:
+            if a_slug == author_slug and (t_slug == norm_t or norm_t.startswith(t_slug) or t_slug.startswith(norm_t)):
+                if pattern.search(poem_text):
+                    return enforce_edition_bound(str(yr), conf, ev)
 
     # 1. Direct match in verified poem-specific dictionary
     key = (author_slug, norm_t)

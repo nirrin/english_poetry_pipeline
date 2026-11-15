@@ -69,6 +69,10 @@ KNOWN_EDITORIAL_TITLE_PATTERNS = [
     re.compile(r"^a\s+golden\s+legend$", re.IGNORECASE),
     re.compile(r"^\(“?[A-Z\s'’—\.-]+\.?\s*”?\)$"),
     re.compile(r"^cabinet\s+editions\s+of\s+the\s+poets", re.IGNORECASE),
+    re.compile(r"\b(?:iona\s+taurina|a\s+boar|second\s+boar|pupil|wise\s+man|purganax|swellfoot|cyprian)\b", re.IGNORECASE),
+    re.compile(r"^(?:enter\s+|exit\b|exeunt\b|act\s+[ivxlcdm\d]+|scene\s+[ivxlcdm\d]+)", re.IGNORECASE),
+    re.compile(r"\b(?:dramatis\s+person|the\s+persons\s+of\s+the\s+play|the\s+hour-glass)\b", re.IGNORECASE),
+    re.compile(r"^printed\s+(?:in\s+england|at\s+the|by\b)", re.IGNORECASE),
 ]
 
 MONOLITHIC_EPICS: Set[str] = {
@@ -224,10 +228,11 @@ class CorpusQualityGate:
                 flags.append(f"verse_drama_dialogue_fragment({title})")
                 status = "quarantine"
 
-            # Check for dramatic dialogue speaker turns in text (e.g. RAPHAEL: ..., MEPHISTOPHELES: ...)
-            drama_cues = len(re.findall(r"\b(?:RAPHAEL|MEPHISTOPHELES|FAUST|GABRIEL|MICHAEL|THE LORD|PROCTO-PHANTASMIST|RAPUNZEL|HAMLET|HORATIO|MACBETH|BEATRICE)\s*:", text))
-            if drama_cues >= 2 or re.search(r"\b(?:ENTER\s+THREE\s+ARCHANGELS|\[EXEUNT\])\b", text, re.IGNORECASE) or (re.search(r"\b(?:SCENE\s+\d+|ACT\s+[IVXLCDM\d]+)\b", text, re.IGNORECASE) and word_count < 3000):
-                flags.append(f"dramatic_dialogue_or_scene({title})")
+            # Check for structural dramatic dialogue: multiple character speech turns and stage directions
+            speaker_turns = len(re.findall(r"^[A-Z][A-Z\s\.\-]{1,25}:", text, flags=re.MULTILINE))
+            stage_dirs = len(re.findall(r"\[(?:Enter|Exit|Exeunt|Aside|Re-enter|To\s+[A-Z]+|A loud|He dies)[^\]]*\]", text, re.IGNORECASE)) + len(re.findall(r"_(?:Enter|Exit|Exeunt|Pupils|The pupils)[^_]*_", text, re.IGNORECASE))
+            if speaker_turns >= 2 or stage_dirs >= 2 or (speaker_turns >= 1 and stage_dirs >= 1) or (re.search(r"\b(?:SCENE\s+[IVXLCDM\d]+|ACT\s+[IVXLCDM\d]+)\b", text, re.IGNORECASE) and word_count < 3000):
+                flags.append(f"structural_dramatic_dialogue({title})")
                 status = "quarantine"
 
         # 3. Editorial contamination in title
@@ -297,7 +302,7 @@ class CorpusQualityGate:
             status = "quarantine"
 
         # Check for publisher/printer text in poem body
-        if re.search(r"\b(?:frederick\s+a\.\s+stokes|printed\s+at\s+the\s+complete\s+press|the\s+complete\s+press)\b", text, re.IGNORECASE):
+        if re.search(r"\b(?:frederick\s+a\.\s+stokes|printed\s+at\s+the\s+complete\s+press|the\s+complete\s+press|printed\s+in\s+england\s+at|by\s+chatto\s+&\s+windus)\b", text, re.IGNORECASE):
             flags.append("publisher_or_printer_text_in_body")
             status = "quarantine"
 

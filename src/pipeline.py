@@ -24,6 +24,7 @@ from src.reflection import DiagnosticReflectionEngine, ReflectionAuditReport
 from src.residual_discovery import ResidualDiscoveryResult, ResidualTopicDiscoveryEngine
 from src.scoring import EmpiricalThresholdCalibrator, PillarThreshold, rank_and_classify_poems
 from src.synthesis import InductiveTopicSynthesizer
+from src.thematic_validation import ThematicEvidenceValidator
 
 
 @dataclass
@@ -55,6 +56,11 @@ class TwoTierPipelineOutput:
     historical_metrics_df: pd.DataFrame
     residual_result: Optional[ResidualDiscoveryResult] = None
     validation_metrics: Optional[ValidationMetrics] = None
+    pillar_audit_df: Optional[pd.DataFrame] = None
+    facet_audit_df: Optional[pd.DataFrame] = None
+    thematic_admission_df: Optional[pd.DataFrame] = None
+    substantive_theme_trends_df: Optional[pd.DataFrame] = None
+    subject_motif_and_style_trends_df: Optional[pd.DataFrame] = None
 
 
 class TwoTierReflectivePipeline:
@@ -70,6 +76,7 @@ class TwoTierReflectivePipeline:
         self.threshold_calibrator = EmpiricalThresholdCalibrator()
         self.residual_engine = ResidualTopicDiscoveryEngine(self.config)
         self.validation_engine = AutomatedValidationEngine()
+        self.thematic_validator = ThematicEvidenceValidator()
 
     def run(
         self,
@@ -268,6 +275,25 @@ class TwoTierReflectivePipeline:
             )
         stage_latencies["8_residual_discovery"] = time.perf_counter() - t0
 
+        # 8b. Thematic Evidence Validation & Multi-Level Author Diversity Accounting (Gate A & B)
+        t0 = time.perf_counter()
+        pillar_audit_df, facet_audit_df, loao_scores = self.thematic_validator.audit_author_diversity(
+            df=assignments_df,
+            discovery=discovery,
+            taxonomy=taxonomy,
+            macro_scores=macro_scores,
+            thresholds=thresholds,
+            embeddings=embeddings,
+        )
+        thematic_admission_df = self.thematic_validator.evaluate_thematic_admission(
+            taxonomy=taxonomy,
+            pillar_audit_df=pillar_audit_df,
+            loao_scores=loao_scores,
+            macro_scores=macro_scores,
+            taxonomy_version=effective_config.taxonomy_version,
+        )
+        stage_latencies["8b_thematic_evidence_validation"] = time.perf_counter() - t0
+
         # 9. Fully Automated Validation (No Human Annotations)
         t0 = time.perf_counter()
         val_metrics: Optional[ValidationMetrics] = None
@@ -287,16 +313,32 @@ class TwoTierReflectivePipeline:
                 corpus_mu=corpus_mu,
                 thresholds=[t.tau_confident for t in thresholds],
                 out_report=val_report_path,
+                pillar_audit_df=pillar_audit_df,
+                thematic_admission_df=thematic_admission_df,
             )
         stage_latencies["9_automated_validation"] = time.perf_counter() - t0
 
         # 10. Historical Aggregation & Trends
         t0 = time.perf_counter()
         decadal_trends_df = pd.DataFrame()
+        substantive_theme_trends_df = pd.DataFrame()
+        subject_motif_and_style_trends_df = pd.DataFrame()
         hist_records = []
 
         if "decade" in assignments_df.columns and assignments_df["decade"].notna().any():
             trend_records = []
+            theme_trend_records = []
+            motif_trend_records = []
+
+            theme_titles = [
+                taxonomy.macro_pillars[m].title for m in macro_ids
+                if taxonomy.macro_pillars[m].evidence_dossier.get("admission_decision") == "admitted_literary_theme"
+            ]
+            motif_titles = [
+                taxonomy.macro_pillars[m].title for m in macro_ids
+                if taxonomy.macro_pillars[m].evidence_dossier.get("admission_decision") != "admitted_literary_theme"
+            ]
+
             for dec, d_df in assignments_df.groupby("decade"):
                 row_dict = {"decade": dec, "sample_size": len(d_df)}
                 for m_id, m_title in enumerate(macro_titles):
@@ -308,7 +350,28 @@ class TwoTierReflectivePipeline:
                     pct = (sum(col_active) / len(d_df)) * 100.0 if len(d_df) > 0 else 0.0
                     row_dict[m_title] = round(pct, 2)
                 trend_records.append(row_dict)
+
+                t_row = {"decade": dec, "sample_size": len(d_df)}
+                for m_title in theme_titles:
+                    m_id = macro_titles.index(m_title)
+                    tau_conf = thresholds[m_id].tau_confident
+                    col_active = [json.loads(s).get(m_title, 0.0) >= tau_conf for s in d_df["all_macro_scores_json"]]
+                    t_row[m_title] = round((sum(col_active) / len(d_df)) * 100.0, 2) if len(d_df) > 0 else 0.0
+                theme_trend_records.append(t_row)
+
+                m_row = {"decade": dec, "sample_size": len(d_df)}
+                for m_title in motif_titles:
+                    m_id = macro_titles.index(m_title)
+                    tau_conf = thresholds[m_id].tau_confident
+                    col_active = [json.loads(s).get(m_title, 0.0) >= tau_conf for s in d_df["all_macro_scores_json"]]
+                    m_row[m_title] = round((sum(col_active) / len(d_df)) * 100.0, 2) if len(d_df) > 0 else 0.0
+                motif_trend_records.append(m_row)
+
             decadal_trends_df = pd.DataFrame(trend_records).set_index("decade")
+            if theme_trend_records:
+                substantive_theme_trends_df = pd.DataFrame(theme_trend_records).set_index("decade")
+            if motif_trend_records:
+                subject_motif_and_style_trends_df = pd.DataFrame(motif_trend_records).set_index("decade")
 
             # 7 Complementary Historical Measurements per Decade
             for dec, d_df in assignments_df.groupby("decade"):
@@ -340,8 +403,9 @@ class TwoTierReflectivePipeline:
                         poet_shares.append(sum(s >= tau_conf for s in p_scores) / len(p_scores))
                     author_bal_pct = float(np.mean(poet_shares) * 100.0) if poet_shares else 0.0
 
-                    # 5. Unclassified share in decade
-                    unclass_share = float(np.mean(d_df["theme_assignment_status"] == "unassigned") * 100.0)
+                    # 5. Unassigned & Outlier shares in decade
+                    unassigned_share = float(np.mean(d_df["theme_assignment_status"] == "unassigned") * 100.0)
+                    outlier_share = float(np.mean(d_df["is_outlier"]) * 100.0) if "is_outlier" in d_df.columns else 0.0
 
                     # 6. Secondary theme co-occurrence rate
                     multi_share = float(np.mean(d_df["active_theme_count"] >= 2) * 100.0)
@@ -355,7 +419,9 @@ class TwoTierReflectivePipeline:
                         "tentative_prevalence_pct": round(tent_pct, 2),
                         "mean_affinity_continuous": round(mean_aff, 4),
                         "author_balanced_prevalence_pct": round(author_bal_pct, 2),
-                        "unclassified_share_pct": round(unclass_share, 2),
+                        "theme_unassigned_share_pct": round(unassigned_share, 2),
+                        "unclassified_share_pct": round(unassigned_share, 2),  # backward compatibility
+                        "hdbscan_outlier_share_pct": round(outlier_share, 2),
                         "secondary_co_occurrence_pct": round(multi_share, 2),
                     })
 
@@ -380,9 +446,20 @@ class TwoTierReflectivePipeline:
             out_p.mkdir(parents=True, exist_ok=True)
             quality_dir = out_p.parent / "quality" if out_p.name in ("topics", "trends") else out_p / "quality"
             quality_dir.mkdir(parents=True, exist_ok=True)
+            trends_dir = out_p.parent / "trends" if out_p.name in ("topics", "quality") else out_p / "trends"
+            trends_dir.mkdir(parents=True, exist_ok=True)
 
             assignments_df.to_csv(out_p / f"two_tier_assignments_{n_poems}.csv", index=False)
             decadal_trends_df.to_csv(out_p / f"two_tier_trends_{n_poems}.csv")
+            decadal_trends_df.to_csv(trends_dir / f"two_tier_trends_{n_poems}.csv")
+
+            if not substantive_theme_trends_df.empty:
+                substantive_theme_trends_df.to_csv(out_p / f"substantive_theme_trends_{n_poems}.csv")
+                substantive_theme_trends_df.to_csv(trends_dir / f"substantive_theme_trends_{n_poems}.csv")
+            if not subject_motif_and_style_trends_df.empty:
+                subject_motif_and_style_trends_df.to_csv(out_p / f"subject_motif_and_style_trends_{n_poems}.csv")
+                subject_motif_and_style_trends_df.to_csv(trends_dir / f"subject_motif_and_style_trends_{n_poems}.csv")
+
             thresholds_df.to_csv(out_p / "theme_thresholds.csv", index=False)
             sensitivity_df.to_csv(out_p / "threshold_sensitivity.csv", index=False)
             background_diagnostics_df.to_csv(out_p / "background_score_diagnostics.csv", index=False)
@@ -393,6 +470,11 @@ class TwoTierReflectivePipeline:
             if len(review_df) > 0 or not (quality_dir / "review_queue.csv").exists():
                 review_df.to_csv(quality_dir / "review_queue.csv", index=False)
             historical_metrics_df.to_csv(out_p / "historical_metrics_v050.csv", index=False)
+
+            pillar_audit_df.to_csv(out_p / "author_diversity_audit.csv", index=False)
+            facet_audit_df.to_csv(out_p / "facet_author_diversity_audit.csv", index=False)
+            thematic_admission_df.to_csv(out_p / "thematic_admission_audit.csv", index=False)
+
             try:
                 chunk_scoring_res.chunk_evidence_df.to_parquet(out_p / "chunk_theme_evidence.parquet", index=False)
             except Exception:
@@ -422,4 +504,9 @@ class TwoTierReflectivePipeline:
             historical_metrics_df=historical_metrics_df,
             residual_result=residual_result,
             validation_metrics=val_metrics,
+            pillar_audit_df=pillar_audit_df,
+            facet_audit_df=facet_audit_df,
+            thematic_admission_df=thematic_admission_df,
+            substantive_theme_trends_df=substantive_theme_trends_df,
+            subject_motif_and_style_trends_df=subject_motif_and_style_trends_df,
         )
