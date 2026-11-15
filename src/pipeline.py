@@ -25,6 +25,8 @@ from src.residual_discovery import ResidualDiscoveryResult, ResidualTopicDiscove
 from src.scoring import EmpiricalThresholdCalibrator, PillarThreshold, rank_and_classify_poems
 from src.synthesis import InductiveTopicSynthesizer
 from src.thematic_validation import ThematicEvidenceValidator
+from src.run_registry import write_manifest, seal_artifacts, content_id
+from src.embedding import affinities
 
 
 @dataclass
@@ -61,6 +63,10 @@ class TwoTierPipelineOutput:
     thematic_admission_df: Optional[pd.DataFrame] = None
     substantive_theme_trends_df: Optional[pd.DataFrame] = None
     subject_motif_and_style_trends_df: Optional[pd.DataFrame] = None
+    admitted_literary_theme_trends_df: Optional[pd.DataFrame] = None
+    provisional_theme_trends_df: Optional[pd.DataFrame] = None
+    motif_form_style_trends_df: Optional[pd.DataFrame] = None
+    thresholds: List[PillarThreshold] = field(default_factory=list)
 
 
 class TwoTierReflectivePipeline:
@@ -68,7 +74,7 @@ class TwoTierReflectivePipeline:
 
     def __init__(self, config: Optional[PipelineConfig] = None):
         self.config = config or PipelineConfig()
-        self.quality_gate = CorpusQualityGate()
+        self.quality_gate = CorpusQualityGate(require_provenance=self.config.require_source_provenance, bodies_dir=self.config.bodies_dir)
         self.discovery_engine = TopicDiscoveryEngine(self.config)
         self.hierarchy_engine = HierarchicalTopicAgglomerator(self.config)
         self.reflection_engine = DiagnosticReflectionEngine(self.config)
@@ -85,10 +91,29 @@ class TwoTierReflectivePipeline:
         use_llm: bool = True,
         target_macro_pillars: Optional[int] = None,
         output_dir: Optional[Path | str] = None,
+        proposition_dossiers: Optional[dict] = None,
     ) -> TwoTierPipelineOutput:
         """Execute full Two-Tier Topic Discovery v0.5.0 on input poetry DataFrame."""
         stage_latencies: Dict[str, float] = {}
         total_start = time.perf_counter()
+        df = df.copy().reset_index(drop=True)
+        if "poet" not in df and "author" in df:
+            df["poet"] = df["author"]
+        required = {"canonical_poem_id", "poem_text", "poet"}
+        if required - set(df.columns) or df.empty:
+            raise ValueError("A nonempty corpus with canonical_poem_id, poem_text, and poet/author is required")
+        if df['canonical_poem_id'].duplicated().any():
+            raise ValueError("Canonical poem IDs must be unique")
+        if embeddings is not None and (embeddings.ndim != 2 or len(embeddings) != len(df) or not np.isfinite(embeddings).all()):
+            raise ValueError("Embeddings must be finite and aligned with input rows")
+        if embeddings is not None and self.config.use_chunk_thematic_scoring:
+            raise ValueError("External poem embeddings lack fitted chunk transforms; disable chunk scoring or fit from text")
+        input_records = df.to_dict('records')
+        if output_dir:
+            output_dir = Path(output_dir)
+            output_dir.mkdir(parents=True, exist_ok=False)
+            (output_dir / 'input_snapshot.json').write_text(json.dumps(input_records, default=str, ensure_ascii=False))
+
 
         # 0. Corpus Quality Gate Audit
         t0 = time.perf_counter()
@@ -109,6 +134,16 @@ class TwoTierReflectivePipeline:
                 embeddings = embeddings[clean_mask]
 
         n_poems = len(df)
+        if n_poems < 3:
+            if output_dir:
+                quality_audit_df.to_csv(output_dir / 'corpus_quality_audit.csv', index=False)
+                review_df.to_csv(output_dir / 'review_queue.csv', index=False)
+                quarantined_df.to_csv(output_dir / 'quarantined_records.csv', index=False)
+                (output_dir / 'run_status.json').write_text(json.dumps(dict(status='INSUFFICIENT_DATA',eligible=n_poems,
+                    reason='Source/completeness gates leave fewer than three eligible poems; no model fitted.')))
+                seal_artifacts(output_dir)
+            raise ValueError(f"Only {n_poems} eligible poems after source/completeness gates; review queue must be resolved")
+
         docs = df["poem_text"].tolist()
         cid_list = [str(r.get("canonical_poem_id", f"P-{i}")) for i, r in df.iterrows()]
 
@@ -130,6 +165,12 @@ class TwoTierReflectivePipeline:
         t0 = time.perf_counter()
         discovery = self.discovery_engine.discover_facets(docs, embeddings=embeddings)
         stage_latencies["2_granular_clustering"] = time.perf_counter() - t0
+
+        if not discovery.topic_ids:
+            if output_dir:
+                (output_dir / 'run_status.json').write_text(json.dumps(dict(status='INSUFFICIENT_DATA',
+                    reason='Density discovery found no facets; no taxonomy or historical claims generated.')))
+            raise ValueError('Density discovery found no facets; inspect cohort size and structure')
 
         # 3. Hierarchical Agglomeration (Tier 1 Macro Pillars)
         t0 = time.perf_counter()
@@ -173,22 +214,23 @@ class TwoTierReflectivePipeline:
 
         # 6. Chunk-Level Thematic Scoring & Aggregation
         t0 = time.perf_counter()
-        chunk_scorer = ChunkThematicScorer(
-            embedder=self.discovery_engine._get_embedder(),
-            chunk_max_words=effective_config.chunk_max_tokens,
-            chunk_overlap=effective_config.chunk_overlap,
-            quantile_weight=effective_config.chunk_quantile_weight,
-            chunk_support_threshold=effective_config.chunk_support_threshold,
-        )
-
-        chunk_scoring_res = chunk_scorer.score_chunks_and_aggregate(
-            docs=docs,
-            poem_ids=cid_list,
-            poem_embeddings=embeddings,
-            macro_centroids=macro_centroids,
-            macro_titles=macro_titles,
-            corpus_mu=corpus_mu,
-        )
+        chunk_scorer = None
+        if effective_config.use_chunk_thematic_scoring:
+            chunk_scorer = ChunkThematicScorer(
+                embedder=self.discovery_engine._get_embedder(),
+                chunk_max_words=effective_config.chunk_max_tokens,
+                chunk_overlap=effective_config.chunk_overlap,
+                quantile_weight=effective_config.chunk_quantile_weight,
+                chunk_support_threshold=effective_config.chunk_support_threshold,
+                chunk_mean=self.discovery_engine.chunk_mean_,
+                encoded_chunks=self.discovery_engine.encoded_chunks_,
+            )
+            chunk_scoring_res = chunk_scorer.score_chunks_and_aggregate(
+                docs=docs,poem_ids=cid_list,poem_embeddings=embeddings,
+                macro_centroids=macro_centroids,macro_titles=macro_titles,corpus_mu=corpus_mu)
+        else:
+            chunk_scoring_res = ChunkScoringResult(
+                affinities(embeddings,macro_centroids,corpus_mu),pd.DataFrame(),[{} for _ in docs])
         macro_scores = chunk_scoring_res.aggregated_scores
         stage_latencies["6_chunk_thematic_scoring"] = time.perf_counter() - t0
 
@@ -285,14 +327,63 @@ class TwoTierReflectivePipeline:
             thresholds=thresholds,
             embeddings=embeddings,
         )
+        for pillar in taxonomy.macro_pillars.values():
+            candidate_id = content_id(dict(facets=pillar.facet_ids,centroid=pillar.centroid,
+                title=pillar.title,description=pillar.description,cluster_type=pillar.cluster_type,
+                members=sorted((cid_list[i],content_id(docs[i])) for i,f in enumerate(discovery.doc_assignments) if f in pillar.facet_ids),
+                facet_centroids={fid:discovery.centroids[fid] for fid in pillar.facet_ids}))
+            pillar.evidence_dossier['candidate_pillar_id'] = candidate_id
+            if proposition_dossiers and candidate_id in proposition_dossiers:
+                dossier = proposition_dossiers[candidate_id]
+                if dossier.get('candidate_pillar_id') != candidate_id:
+                    raise ValueError('Independent dossier belongs to a different pillar definition')
+                if set(cid_list) & {o['poem_id'] for o in dossier.get('observations', [])}:
+                    raise ValueError('Independent judgments overlap discovery/labeling observations')
+                pillar.evidence_dossier['independent_proposition_dossier'] = dossier
+            pillar.evidence_dossier['source_integrity_status'] = 'PASS' if self.config.require_source_provenance else 'NOT_CHECKED'
         thematic_admission_df = self.thematic_validator.evaluate_thematic_admission(
             taxonomy=taxonomy,
             pillar_audit_df=pillar_audit_df,
             loao_scores=loao_scores,
             macro_scores=macro_scores,
             taxonomy_version=effective_config.taxonomy_version,
+            bodies_dir=effective_config.bodies_dir,
         )
         stage_latencies["8b_thematic_evidence_validation"] = time.perf_counter() - t0
+
+        manifest = None
+        if output_dir:
+            np.savez_compressed(output_dir / 'fitted_arrays.npz',embeddings=embeddings,
+                macro_centroids=macro_centroids,facet_centroids=facet_centroids,corpus_mean=corpus_mu,
+                chunk_mean=self.discovery_engine.chunk_mean_ if self.discovery_engine.chunk_mean_ is not None else np.empty((0,)))
+            (output_dir / 'embedding_model.json').write_text(json.dumps(dict(name=effective_config.embedding_model,
+                requested_revision=effective_config.embedding_revision,resolved_revision=getattr(self.discovery_engine,'model_revision_',None))))
+            manifest = write_manifest(output_dir, effective_config, input_records, taxonomy, discovery,
+                                      thematic_admission_df, thresholds)
+        else:
+            from src.run_registry import taxonomy_snapshot
+            revision = content_id(taxonomy_snapshot(taxonomy, discovery, thematic_admission_df))
+        taxonomy_revision = manifest['taxonomy_revision'] if manifest else revision
+        for pillar in taxonomy.macro_pillars.values():
+            pillar.evidence_dossier['taxonomy_version'] = taxonomy_revision
+            pillar.evidence_dossier['taxonomy_revision'] = taxonomy_revision
+        assignments_df['taxonomy_version'] = taxonomy_revision
+        assignments_df['taxonomy_revision'] = taxonomy_revision
+        thematic_admission_df['taxonomy_version'] = taxonomy_revision
+        for name in ('corpus_snapshot_id','embedding_run_id','clustering_run_id','labeling_run_id','scoring_configuration_id','run_id'):
+            if manifest:
+                assignments_df[name] = manifest[name]
+        def score_texts(texts):
+            saved_mean = self.discovery_engine.chunk_mean_.copy()
+            vectors = self.discovery_engine.compute_embeddings(texts, fit=False)
+            if effective_config.use_chunk_thematic_scoring:
+                scorer = ChunkThematicScorer(self.discovery_engine._get_embedder(),
+                    effective_config.chunk_max_tokens,effective_config.chunk_overlap,
+                    effective_config.chunk_quantile_weight,effective_config.chunk_support_threshold,
+                    chunk_mean=saved_mean,encoded_chunks=self.discovery_engine.encoded_chunks_)
+                return scorer.score_chunks_and_aggregate(texts,[str(i) for i in range(len(texts))],vectors,
+                    macro_centroids,macro_titles,corpus_mu).aggregated_scores
+            return affinities(vectors,macro_centroids,corpus_mu)
 
         # 9. Fully Automated Validation (No Human Annotations)
         t0 = time.perf_counter()
@@ -302,7 +393,7 @@ class TwoTierReflectivePipeline:
             val_report_path = None
             if output_dir:
                 out_p = Path(output_dir)
-                val_report_path = out_p.parent / "reports/automated_validation_report.md" if out_p.name in ("topics", "trends", "quality") else out_p / "automated_validation_report.md"
+                val_report_path = out_p / "automated_validation_report.md"
             val_metrics = self.validation_engine.run_full_validation(
                 df=assignments_df,
                 embeddings=embeddings,
@@ -315,117 +406,16 @@ class TwoTierReflectivePipeline:
                 out_report=val_report_path,
                 pillar_audit_df=pillar_audit_df,
                 thematic_admission_df=thematic_admission_df,
+                score_texts=score_texts if self.discovery_engine.chunk_mean_ is not None else None,
             )
         stage_latencies["9_automated_validation"] = time.perf_counter() - t0
 
         # 10. Historical Aggregation & Trends
         t0 = time.perf_counter()
-        decadal_trends_df = pd.DataFrame()
-        substantive_theme_trends_df = pd.DataFrame()
-        subject_motif_and_style_trends_df = pd.DataFrame()
-        hist_records = []
-
-        if "decade" in assignments_df.columns and assignments_df["decade"].notna().any():
-            trend_records = []
-            theme_trend_records = []
-            motif_trend_records = []
-
-            theme_titles = [
-                taxonomy.macro_pillars[m].title for m in macro_ids
-                if taxonomy.macro_pillars[m].evidence_dossier.get("admission_decision") == "admitted_literary_theme"
-            ]
-            motif_titles = [
-                taxonomy.macro_pillars[m].title for m in macro_ids
-                if taxonomy.macro_pillars[m].evidence_dossier.get("admission_decision") != "admitted_literary_theme"
-            ]
-
-            for dec, d_df in assignments_df.groupby("decade"):
-                row_dict = {"decade": dec, "sample_size": len(d_df)}
-                for m_id, m_title in enumerate(macro_titles):
-                    tau_conf = thresholds[m_id].tau_confident
-                    col_active = [
-                        json.loads(s).get(m_title, 0.0) >= tau_conf
-                        for s in d_df["all_macro_scores_json"]
-                    ]
-                    pct = (sum(col_active) / len(d_df)) * 100.0 if len(d_df) > 0 else 0.0
-                    row_dict[m_title] = round(pct, 2)
-                trend_records.append(row_dict)
-
-                t_row = {"decade": dec, "sample_size": len(d_df)}
-                for m_title in theme_titles:
-                    m_id = macro_titles.index(m_title)
-                    tau_conf = thresholds[m_id].tau_confident
-                    col_active = [json.loads(s).get(m_title, 0.0) >= tau_conf for s in d_df["all_macro_scores_json"]]
-                    t_row[m_title] = round((sum(col_active) / len(d_df)) * 100.0, 2) if len(d_df) > 0 else 0.0
-                theme_trend_records.append(t_row)
-
-                m_row = {"decade": dec, "sample_size": len(d_df)}
-                for m_title in motif_titles:
-                    m_id = macro_titles.index(m_title)
-                    tau_conf = thresholds[m_id].tau_confident
-                    col_active = [json.loads(s).get(m_title, 0.0) >= tau_conf for s in d_df["all_macro_scores_json"]]
-                    m_row[m_title] = round((sum(col_active) / len(d_df)) * 100.0, 2) if len(d_df) > 0 else 0.0
-                motif_trend_records.append(m_row)
-
-            decadal_trends_df = pd.DataFrame(trend_records).set_index("decade")
-            if theme_trend_records:
-                substantive_theme_trends_df = pd.DataFrame(theme_trend_records).set_index("decade")
-            if motif_trend_records:
-                subject_motif_and_style_trends_df = pd.DataFrame(motif_trend_records).set_index("decade")
-
-            # 7 Complementary Historical Measurements per Decade
-            for dec, d_df in assignments_df.groupby("decade"):
-                d_n = len(d_df)
-                for m_id, m_title in enumerate(macro_titles):
-                    tau_conf = thresholds[m_id].tau_confident
-                    tau_tent = thresholds[m_id].tau_tentative
-
-                    scores_in_dec = [
-                        json.loads(s).get(m_title, 0.0)
-                        for s in d_df["all_macro_scores_json"]
-                    ]
-
-                    # 1. Confident prevalence
-                    conf_count = sum(s >= tau_conf for s in scores_in_dec)
-                    conf_pct = (conf_count / d_n) * 100.0 if d_n > 0 else 0.0
-
-                    # 2. Tentative prevalence
-                    tent_count = sum(s >= tau_tent for s in scores_in_dec)
-                    tent_pct = (tent_count / d_n) * 100.0 if d_n > 0 else 0.0
-
-                    # 3. Continuous mean affinity
-                    mean_aff = float(np.mean(scores_in_dec)) if scores_in_dec else 0.0
-
-                    # 4. Author-balanced prevalence
-                    poet_shares = []
-                    for poet, p_df in d_df.groupby("author"):
-                        p_scores = [json.loads(s).get(m_title, 0.0) for s in p_df["all_macro_scores_json"]]
-                        poet_shares.append(sum(s >= tau_conf for s in p_scores) / len(p_scores))
-                    author_bal_pct = float(np.mean(poet_shares) * 100.0) if poet_shares else 0.0
-
-                    # 5. Unassigned & Outlier shares in decade
-                    unassigned_share = float(np.mean(d_df["theme_assignment_status"] == "unassigned") * 100.0)
-                    outlier_share = float(np.mean(d_df["is_outlier"]) * 100.0) if "is_outlier" in d_df.columns else 0.0
-
-                    # 6. Secondary theme co-occurrence rate
-                    multi_share = float(np.mean(d_df["active_theme_count"] >= 2) * 100.0)
-
-                    hist_records.append({
-                        "decade": dec,
-                        "macro_pillar_id": m_id,
-                        "macro_pillar_title": m_title,
-                        "sample_size": d_n,
-                        "confident_prevalence_pct": round(conf_pct, 2),
-                        "tentative_prevalence_pct": round(tent_pct, 2),
-                        "mean_affinity_continuous": round(mean_aff, 4),
-                        "author_balanced_prevalence_pct": round(author_bal_pct, 2),
-                        "theme_unassigned_share_pct": round(unassigned_share, 2),
-                        "unclassified_share_pct": round(unassigned_share, 2),  # backward compatibility
-                        "hdbscan_outlier_share_pct": round(outlier_share, 2),
-                        "secondary_co_occurrence_pct": round(multi_share, 2),
-                    })
-
-        historical_metrics_df = pd.DataFrame(hist_records)
+        from src.aggregation import aggregate_pattern_trends
+        (decadal_trends_df, substantive_theme_trends_df, subject_motif_and_style_trends_df,
+         admitted_theme_trends_df, provisional_theme_trends_df, motif_form_style_trends_df,
+         historical_metrics_df) = aggregate_pattern_trends(assignments_df,taxonomy,thresholds,macro_ids,macro_titles)
         stage_latencies["10_historical_aggregation"] = time.perf_counter() - t0
 
         total_elapsed = time.perf_counter() - total_start
@@ -444,21 +434,32 @@ class TwoTierReflectivePipeline:
         if output_dir:
             out_p = Path(output_dir)
             out_p.mkdir(parents=True, exist_ok=True)
-            quality_dir = out_p.parent / "quality" if out_p.name in ("topics", "trends") else out_p / "quality"
+            quality_dir = out_p / "quality"
             quality_dir.mkdir(parents=True, exist_ok=True)
-            trends_dir = out_p.parent / "trends" if out_p.name in ("topics", "quality") else out_p / "trends"
+            trends_dir = out_p / "trends"
             trends_dir.mkdir(parents=True, exist_ok=True)
 
             assignments_df.to_csv(out_p / f"two_tier_assignments_{n_poems}.csv", index=False)
             decadal_trends_df.to_csv(out_p / f"two_tier_trends_{n_poems}.csv")
             decadal_trends_df.to_csv(trends_dir / f"two_tier_trends_{n_poems}.csv")
 
-            if not substantive_theme_trends_df.empty:
-                substantive_theme_trends_df.to_csv(out_p / f"substantive_theme_trends_{n_poems}.csv")
-                substantive_theme_trends_df.to_csv(trends_dir / f"substantive_theme_trends_{n_poems}.csv")
-            if not subject_motif_and_style_trends_df.empty:
-                subject_motif_and_style_trends_df.to_csv(out_p / f"subject_motif_and_style_trends_{n_poems}.csv")
-                subject_motif_and_style_trends_df.to_csv(trends_dir / f"subject_motif_and_style_trends_{n_poems}.csv")
+            if not admitted_theme_trends_df.empty:
+                admitted_theme_trends_df.to_csv(out_p / f"admitted_literary_theme_trends_{n_poems}.csv")
+                admitted_theme_trends_df.to_csv(trends_dir / f"admitted_literary_theme_trends_{n_poems}.csv")
+                # Legacy alias
+                admitted_theme_trends_df.to_csv(out_p / f"substantive_theme_trends_{n_poems}.csv")
+                admitted_theme_trends_df.to_csv(trends_dir / f"substantive_theme_trends_{n_poems}.csv")
+
+            if not provisional_theme_trends_df.empty:
+                provisional_theme_trends_df.to_csv(out_p / f"provisional_theme_trends_{n_poems}.csv")
+                provisional_theme_trends_df.to_csv(trends_dir / f"provisional_theme_trends_{n_poems}.csv")
+
+            if not motif_form_style_trends_df.empty:
+                motif_form_style_trends_df.to_csv(out_p / f"motif_form_style_trends_{n_poems}.csv")
+                motif_form_style_trends_df.to_csv(trends_dir / f"motif_form_style_trends_{n_poems}.csv")
+                # Legacy alias
+                motif_form_style_trends_df.to_csv(out_p / f"subject_motif_and_style_trends_{n_poems}.csv")
+                motif_form_style_trends_df.to_csv(trends_dir / f"subject_motif_and_style_trends_{n_poems}.csv")
 
             thresholds_df.to_csv(out_p / "theme_thresholds.csv", index=False)
             sensitivity_df.to_csv(out_p / "threshold_sensitivity.csv", index=False)
@@ -488,6 +489,22 @@ class TwoTierReflectivePipeline:
 
             from src.synthesis import export_evidence_dossiers
             export_evidence_dossiers(taxonomy, out_p / "pillar_evidence_dossiers.json")
+            from src.historical import historical_summary
+            hist, hist_scope = historical_summary(assignments_df,[t.tau_confident for t in thresholds],
+                [int(r['pillar_id']) for r in thematic_admission_df.to_dict('records') if r['admission_decision']=='admitted_literary_theme'])
+            hist.to_csv(out_p / 'historical_estimates_and_sensitivity.csv',index=False)
+            (out_p / 'historical_scope.json').write_text(json.dumps(hist_scope,indent=2))
+            # Explicitly export empty admission families as well; absence is not a missing artifact.
+            for family, frame in (("admitted_literary_theme", admitted_theme_trends_df),
+                                  ("provisional_theme", provisional_theme_trends_df),
+                                  ("motif_form_style", motif_form_style_trends_df)):
+                if frame.empty:
+                    pd.DataFrame(columns=['decade','sample_size']).to_csv(out_p / f"{family}_trends_{n_poems}.csv", index=False)
+            (out_p / 'run_status.json').write_text(json.dumps(dict(status='EXPLORATORY',
+                publication_allowed=False,taxonomy_revision=taxonomy_revision,
+                reason='Independent source and relational evidence gates govern publication.')))
+            (out_p / "labeling_requests.json").write_text(json.dumps(self.synthesis_engine.request_log,indent=2))
+            seal_artifacts(out_p)
 
         return TwoTierPipelineOutput(
             taxonomy=taxonomy,
@@ -497,6 +514,7 @@ class TwoTierReflectivePipeline:
             assignments_df=assignments_df,
             decadal_trends_df=decadal_trends_df,
             thresholds_df=thresholds_df,
+            thresholds=thresholds,
             sensitivity_df=sensitivity_df,
             background_diagnostics_df=background_diagnostics_df,
             chunk_evidence_df=chunk_scoring_res.chunk_evidence_df,
@@ -509,4 +527,7 @@ class TwoTierReflectivePipeline:
             thematic_admission_df=thematic_admission_df,
             substantive_theme_trends_df=substantive_theme_trends_df,
             subject_motif_and_style_trends_df=subject_motif_and_style_trends_df,
+            admitted_literary_theme_trends_df=admitted_theme_trends_df,
+            provisional_theme_trends_df=provisional_theme_trends_df,
+            motif_form_style_trends_df=motif_form_style_trends_df,
         )

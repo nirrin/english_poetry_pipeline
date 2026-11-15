@@ -29,3 +29,14 @@ data/topics/*_scores_long.csv
 .DS_Store
 Thumbs.db
 *.log
+
+# Isolated local research runs and immutable source snapshots
+data/runs/
+data/drafts/
+
+# Local Python build artifacts
+build/
+dist/
+
+# GitHub Actions workflow requires separate 'workflow' OAuth scope
+.github/workflows/

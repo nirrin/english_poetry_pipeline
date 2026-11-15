@@ -4,19 +4,28 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "poetry-pipeline"
-version = "0.2.0"
-description = "Hybrid NLI-LLM Poetry Topic Extraction Pipeline"
+version = "0.6.0"
+description = "Source-audited two-tier poetry discovery and evidence evaluation"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = [
-    "torch",
-    "transformers",
-    "scikit-learn",
-    "pandas",
-    "numpy",
-    "ollama",
-]
+dependencies = ["numpy>=1.24,<3", "pandas>=2,<3", "rapidfuzz>=3,<4", "datasketch>=1.6,<3"]
+
+[project.optional-dependencies]
+discovery = ["torch", "transformers", "scikit-learn>=1.4", "scipy", "bertopic>=0.16", "sentence-transformers>=3", "umap-learn", "hdbscan", "openai"]
+hybrid = ["torch", "transformers", "scikit-learn>=1.4", "ollama"]
+plot = ["matplotlib", "seaborn"]
+dev = ["pytest>=8", "build"]
+
+[project.scripts]
+poetry-pipeline = "src.cli:main"
+
+[tool.pytest.ini_options]
+markers = ["corpus: regression checks requiring local Gutenberg source files", "integration: model-dependent or expensive integration tests"]
+filterwarnings = ["error::pytest.PytestUnknownMarkWarning"]
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["poetry_pipeline*", "src*"]
+
+[tool.setuptools.package-data]
+"src.corpus" = ["review13_sources.json"]

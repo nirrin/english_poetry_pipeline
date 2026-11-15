@@ -1,3 +1,5 @@
+> Historical detailed guide: consult [README.md](README.md) for the supported v0.6 workflow. Automatic parser output is now unverified; strict provenance/completeness and independent thematic-evidence gates supersede older certification and validation claims below.
+
 # English Poetry 1798–1929: reproducible corpus construction and canonical poem deduplication
 
 **Status:** executable **workflow and code**, not a claim that 100/150 books have been downloaded or that their poems have already been independently certified. Book manifests are candidates and contain unresolved edition/date checks. Human verification is intentionally required to produce publication-date-qualified analytical data.

@@ -1,0 +1,17 @@
+{
+  "status": "DRAFT_NOT_PREREGISTERED",
+  "instructions": "Choose thresholds/minimum sample sizes on calibration data; freeze protocol before evaluation. Add independently reviewed source-grounded observations. Never infer T1/T2/T3 from M1 alone.",
+  "proposed_title": "Sea-Faring Reverie",
+  "protocol": {
+    "propositions": {
+      "M1": "Water or maritime imagery recurs materially.",
+      "T1": "Aquatic environments lead to sustained reflection or imaginative absorption.",
+      "T2": "Aquatic environments express desire for something absent or unattainable.",
+      "T3": "Aquatic environments express isolation, doubt or human vulnerability."
+    },
+    "target_propositions": [
+      "T1"
+    ]
+  },
+  "observations": []
+}

@@ -1,1 +1,1 @@
-pg_id,start_line,end_line,poem_title,poet,author_id,country,composition_year,sequence_id,source_type,boundary_verified,is_complete,genre,is_translation,first_publication_year,date_verified,source_edition_year,date_evidence,reviewer,boundary_notes
+pg_id,start_line,end_line,poem_title,poet,author_id,country,composition_year,sequence_id,source_type,boundary_verified,is_complete,genre,is_translation,first_publication_year,date_verified,source_edition_year,date_evidence,reviewer,boundary_notes,verification_method,boundary_evidence,prepared_sha256

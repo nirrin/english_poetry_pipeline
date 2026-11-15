@@ -1,8 +1,8 @@
 """Pipeline configuration and domain stopwords for Two-Tier Topic Discovery."""
 
 from __future__ import annotations
-from dataclasses import dataclass, field
-from typing import List
+from dataclasses import dataclass, field, replace
+from typing import List, Dict, Any
 from sklearn.feature_extraction import text
 
 POETIC_STOPWORDS: List[str] = [
@@ -35,10 +35,14 @@ POETIC_STOPWORDS: List[str] = [
 class PipelineConfig:
     """Configuration hyperparameters for Two-Tier Topic Discovery (v0.5.0)."""
 
-    version: str = "0.5.2"
-    scoring_version: str = "v0.5.2-two-tier-calibrated"
-    threshold_version: str = "v0.5.2-empirical-null"
-    taxonomy_version: str = "0.5.2"
+    version: str = "0.6.0"
+    scoring_version: str = "v0.6.0-shared-token-chunks"
+    threshold_version: str = "v0.6.0-background-constrained"
+    taxonomy_version: str = "0.6.0"
+
+    require_source_provenance: bool = True
+    bodies_dir: str = "data/prepared/bodies"
+    embedding_revision: str | None = None
 
     # Embedding settings
     embedding_model: str = "all-MiniLM-L6-v2"  # 6-layer MiniLM, 384 dimensions
@@ -116,48 +120,13 @@ class PipelineConfig:
 
     def adapt_for_sample_size(self, n_docs: int) -> PipelineConfig:
         """Dynamically adapt cluster thresholds for small test/benchmark cohorts."""
-        adapted = PipelineConfig(
-            version=self.version,
-            embedding_model=self.embedding_model,
-            device=self.device,
-            batch_size=self.batch_size,
-            embedding_strategy=self.embedding_strategy,
-            chunk_max_tokens=self.chunk_max_tokens,
-            chunk_overlap=self.chunk_overlap,
-            umap_n_neighbors=min(self.umap_n_neighbors, max(3, n_docs // 15)),
-            umap_n_components=min(self.umap_n_components, max(3, n_docs // 20)),
-            umap_min_dist=self.umap_min_dist,
-            umap_metric=self.umap_metric,
-            random_state=self.random_state,
-            hdbscan_min_cluster_size=max(5, min(self.hdbscan_min_cluster_size, max(6, n_docs // 40))),
-            hdbscan_min_samples=max(1, min(self.hdbscan_min_samples, max(2, n_docs // 100))),
-            hdbscan_cluster_selection_method=self.hdbscan_cluster_selection_method,
-            preserve_outliers=self.preserve_outliers,
-            outlier_reassignment_threshold=self.outlier_reassignment_threshold,
-            target_nr_facets=min(self.target_nr_facets, max(4, n_docs // 12)),
-            target_nr_macro_pillars=min(self.target_nr_macro_pillars, max(2, n_docs // 40)),
-            author_capture_threshold=self.author_capture_threshold,
-            min_effective_authors=self.min_effective_authors,
-            redundancy_cosine_threshold=self.redundancy_cosine_threshold,
-            temporal_monopoly_threshold=self.temporal_monopoly_threshold,
-            temporal_enrichment_threshold=self.temporal_enrichment_threshold,
-            multi_label_threshold=self.multi_label_threshold,
-            theme_abstention_threshold=self.theme_abstention_threshold,
-            top_k_multi_labels=self.top_k_multi_labels,
-            umap_param_candidates=self.umap_param_candidates,
-            hdbscan_param_candidates=self.hdbscan_param_candidates,
-            llm_backend=self.llm_backend,
-            llm_model=self.llm_model,
-            llm_base_url=self.llm_base_url,
-            llm_api_key=self.llm_api_key,
-            custom_stopwords=self.custom_stopwords,
-            scoring_version=self.scoring_version,
-            threshold_version=self.threshold_version,
-            taxonomy_version=self.taxonomy_version,
-            use_chunk_thematic_scoring=self.use_chunk_thematic_scoring,
-            chunk_quantile_weight=self.chunk_quantile_weight,
-            chunk_support_threshold=self.chunk_support_threshold,
-            run_residual_discovery=self.run_residual_discovery,
-            run_automated_validation=self.run_automated_validation,
+        if n_docs < 3:
+            raise ValueError("At least three eligible observations are required for discovery")
+        return replace(self,
+            umap_n_neighbors=min(self.umap_n_neighbors, n_docs-1),
+            umap_n_components=min(self.umap_n_components, max(1,n_docs-2)),
+            hdbscan_min_cluster_size=min(self.hdbscan_min_cluster_size,max(2,n_docs//4)),
+            hdbscan_min_samples=min(self.hdbscan_min_samples,max(1,n_docs//5)),
+            target_nr_facets=min(self.target_nr_facets,max(2,n_docs//12)),
+            target_nr_macro_pillars=min(self.target_nr_macro_pillars,max(2,n_docs//40)),
         )
-        return adapted

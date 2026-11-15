@@ -1,11 +1,11 @@
 pillar_id,title,tau_tentative,tau_confident,threshold_basis,separation_margin,tentative_floor,confident_floor,background_mean,background_std,background_p50,background_p85,background_p95,background_n
-0,Whimsical Folkloric Narrative,0.42,0.4807,empirical_p95,0.2968,0.42,0.47,0.1839,0.1626,0.1591,0.3722,0.4807,2368
-1,Warrior's Idealism,0.42,0.47,floor_constrained_0.47,0.2862,0.42,0.47,0.1838,0.1522,0.1633,0.3593,0.4664,2397
-2,Arthurian Echoes,0.42,0.4843,empirical_p95,0.2634,0.42,0.47,0.2209,0.1452,0.2076,0.3789,0.4843,2484
-3,Golden Symbolism,0.42,0.5244,empirical_p95,0.2915,0.42,0.47,0.2329,0.1623,0.2176,0.4112,0.5244,2473
-4,Romantic Doubt,0.42,0.4763,empirical_p95,0.2886,0.42,0.47,0.1878,0.1534,0.1663,0.3557,0.4763,2398
-5,Cosmic Longing,0.42,0.5113,empirical_p95,0.308,0.42,0.47,0.2033,0.1646,0.1779,0.3818,0.5113,2421
-6,Satirical Whimsy,0.42,0.47,floor_constrained_0.47,0.2827,0.42,0.47,0.1873,0.1334,0.1762,0.3373,0.4234,2483
-7,Whimsical Wanderlust,0.42,0.485,empirical_p95,0.308,0.42,0.47,0.177,0.1651,0.1447,0.3624,0.485,2301
-8,Nature's Melodic Solace,0.4283,0.5634,empirical_p95,0.3463,0.42,0.47,0.2171,0.1852,0.1745,0.4283,0.5634,2296
-9,Echoes of Mortality,0.42,0.5283,empirical_p95,0.3352,0.42,0.47,0.1931,0.1742,0.1503,0.3962,0.5283,2182
+0,Folkloric Whimsy,0.42,0.4905,empirical_p95,0.3051,0.42,0.47,0.1854,0.1678,0.161,0.371,0.4905,2394
+1,Medieval Revival,0.42,0.4784,empirical_p95,0.2756,0.42,0.47,0.2028,0.1513,0.1815,0.3756,0.4784,2430
+2,Arthurian Chivalry,0.42,0.4986,empirical_p95,0.2706,0.42,0.47,0.228,0.1575,0.2157,0.4053,0.4986,2479
+3,Celtic Twilight,0.42,0.5052,empirical_p95,0.3126,0.42,0.47,0.1926,0.1664,0.1752,0.3737,0.5052,2432
+4,Elegiac Intimacies,0.42,0.5039,empirical_p95,0.3109,0.42,0.47,0.1931,0.1655,0.1671,0.3836,0.5039,2362
+5,Sea-Faring Reverie,0.42,0.5071,empirical_p95,0.3286,0.42,0.47,0.1785,0.1704,0.1435,0.3748,0.5071,2190
+6,Mortal Longing and Grief,0.4302,0.5787,empirical_p95,0.3573,0.42,0.47,0.2214,0.1857,0.1858,0.4302,0.5787,2295
+7,Warrior's Ideal,0.42,0.47,floor_constrained_0.47,0.2877,0.42,0.47,0.1823,0.1424,0.1656,0.3356,0.4409,2396
+8,Mystical Longing,0.42,0.47,floor_constrained_0.47,0.2884,0.42,0.47,0.1816,0.1543,0.162,0.3636,0.4602,2367
+9,Dialect Balladry & Vernacular Verse,0.42,0.4816,empirical_p95,0.2834,0.42,0.47,0.1982,0.1524,0.1731,0.3697,0.4816,2443

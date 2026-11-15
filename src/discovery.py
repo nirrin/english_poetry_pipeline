@@ -5,6 +5,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 import numpy as np
+import json
+from src.embedding import split_chunks, normalize
+from src.run_registry import content_id
 import torch
 from bertopic import BERTopic
 from bertopic.vectorizers import ClassTfidfTransformer
@@ -40,120 +43,64 @@ class TopicDiscoveryEngine:
     def __init__(self, config: Optional[PipelineConfig] = None):
         self.config = config or PipelineConfig()
         self._embedder: Optional[SentenceTransformer] = None
+        self.chunk_mean_ = None
+        self.encoded_chunks_ = None
+        self.chunk_layout_ = None
 
     def _get_embedder(self) -> SentenceTransformer:
         if self._embedder is None:
-            device = "cuda" if torch.cuda.is_available() else "cpu"
-            self._embedder = SentenceTransformer(self.config.embedding_model, device=device)
+            device = self.config.device
+            if device == "cuda" and not torch.cuda.is_available():
+                device = "cpu"
+            self._embedder = SentenceTransformer(self.config.embedding_model, device=device, revision=self.config.embedding_revision)
         return self._embedder
 
     def _chunk_text(self, text: str, max_words: int = 150, overlap_words: int = 25) -> List[str]:
-        """Split text into stanza-aware or sliding-window chunks to avoid silent truncation."""
-        words = text.split()
-        if len(words) <= max_words:
-            return [text]
+        embedder=self._get_embedder()
+        return [c.text for c in split_chunks(text,embedder.tokenizer,max_words,overlap_words,embedder.max_seq_length)]
 
-        stanzas = [s.strip() for s in text.split("\n\n") if s.strip()]
-        chunks: List[str] = []
-        current_chunk: List[str] = []
-        current_len = 0
-
-        for stanza in stanzas:
-            s_words = stanza.split()
-            if current_len + len(s_words) <= max_words:
-                current_chunk.append(stanza)
-                current_len += len(s_words)
-            else:
-                if current_chunk:
-                    chunks.append("\n\n".join(current_chunk))
-                if len(s_words) > max_words:
-                    # Stanza itself is long; split sliding window
-                    step = max_words - overlap_words
-                    for i in range(0, len(s_words), step):
-                        sub = " ".join(s_words[i : i + max_words])
-                        if sub:
-                            chunks.append(sub)
-                    current_chunk = []
-                    current_len = 0
-                else:
-                    current_chunk = [stanza]
-                    current_len = len(s_words)
-
-        if current_chunk:
-            chunks.append("\n\n".join(current_chunk))
-
-        return chunks if chunks else [text]
-
-    def compute_embeddings(
-        self,
-        docs: List[str],
-        cache_path: Optional[Path | str] = None,
-        show_progress_bar: bool = False,
-    ) -> np.ndarray:
-        """Compute normalized dense embeddings with hierarchical chunk-mean pooling for long poems."""
-        if cache_path:
-            p = Path(cache_path)
-            if p.exists():
-                return np.load(p)
-
-        embedder = self._get_embedder()
-
-        if self.config.embedding_strategy == "chunk_mean":
-            # Hierarchical chunk-mean embedding
-            all_chunks: List[str] = []
-            doc_to_chunk_indices: List[List[int]] = []
-
-            for doc in docs:
-                chunks = self._chunk_text(
-                    doc,
-                    max_words=self.config.chunk_max_tokens,
-                    overlap_words=self.config.chunk_overlap,
-                )
-                start_idx = len(all_chunks)
-                all_chunks.extend(chunks)
-                end_idx = len(all_chunks)
-                doc_to_chunk_indices.append(list(range(start_idx, end_idx)))
-
-            chunk_embs = embedder.encode(
-                all_chunks,
-                batch_size=self.config.batch_size,
-                show_progress_bar=show_progress_bar,
-                normalize_embeddings=True,
-            )
-            chunk_embs = np.asarray(chunk_embs, dtype=np.float32)
-
-            # Isotropic baseline correction on chunks (Mu & Viswanath 2018):
-            # Subtract global chunk mean before averaging to decouple poem length from theme activation
-            chunk_mu = np.mean(chunk_embs, axis=0, keepdims=True)
-            chunk_embs_c = chunk_embs - chunk_mu
-            chunk_embs_c /= np.maximum(1e-9, np.linalg.norm(chunk_embs_c, axis=1, keepdims=True))
-
-            poem_embeddings = np.zeros((len(docs), chunk_embs.shape[1]), dtype=np.float32)
-            for doc_idx, chunk_indices in enumerate(doc_to_chunk_indices):
-                if chunk_indices:
-                    mean_vec = np.mean(chunk_embs_c[chunk_indices], axis=0)
-                    norm = np.linalg.norm(mean_vec)
-                    poem_embeddings[doc_idx] = mean_vec / (norm + 1e-9)
-                else:
-                    poem_embeddings[doc_idx] = np.zeros(chunk_embs.shape[1], dtype=np.float32)
-
-            embeddings = poem_embeddings
-        else:
-            # Baseline truncation embedding
-            raw_embs = embedder.encode(
-                docs,
-                batch_size=self.config.batch_size,
-                show_progress_bar=show_progress_bar,
-                normalize_embeddings=True,
-            )
-            embeddings = np.asarray(raw_embs, dtype=np.float32)
-
-        if cache_path:
-            p = Path(cache_path)
-            p.parent.mkdir(parents=True, exist_ok=True)
-            np.save(p, embeddings)
-
-        return embeddings
+    def compute_embeddings(self, docs, cache_path=None, show_progress_bar=False, *, fit=True):
+        if not docs or any(not isinstance(d,str) or not d.strip() for d in docs):
+            raise ValueError("Embedding inputs must be nonempty texts")
+        if self.config.embedding_strategy != "chunk_mean":
+            raise ValueError("Supported strategy is chunk_mean; legacy truncation belongs to baseline scripts")
+        embedder=self._get_embedder()
+        revision=getattr(embedder[0].auto_model.config,"_commit_hash",None)
+        self.model_revision_ = revision
+        key=content_id(dict(docs=docs,model=self.config.embedding_model,revision=revision,
+            requested_revision=self.config.embedding_revision,strategy=self.config.embedding_strategy,
+            window=self.config.chunk_max_tokens,overlap=self.config.chunk_overlap,
+            limit=embedder.max_seq_length,transform="centered_normalized_chunk_pool_v3"))
+        p=Path(cache_path) if cache_path else None
+        if p and p.exists() and p.with_suffix(p.suffix+".json").exists():
+            meta=json.loads(p.with_suffix(p.suffix+".json").read_text())
+            if meta.get("key")==key and fit:
+                values=np.load(p,allow_pickle=False)
+                if values.shape==(len(docs),embedder.get_sentence_embedding_dimension()) and np.isfinite(values).all() and content_id(values)==meta.get("array_id"):
+                    self.chunk_mean_=np.asarray(meta["chunk_mean"],dtype=np.float32)
+                    self.encoded_chunks_=None
+                    return values
+        layout=[split_chunks(d,embedder.tokenizer,self.config.chunk_max_tokens,
+                    self.config.chunk_overlap,embedder.max_seq_length) for d in docs]
+        raw=np.asarray(embedder.encode([c.text for cs in layout for c in cs],
+            batch_size=self.config.batch_size,show_progress_bar=show_progress_bar,
+            normalize_embeddings=True),dtype=np.float32)
+        if fit:
+            self.chunk_mean_=raw.mean(axis=0,keepdims=True)
+        elif self.chunk_mean_ is None:
+            raise ValueError("Fit chunk centering on training data before transforming held-out poems")
+        centered=normalize(raw-self.chunk_mean_)
+        result=[];start=0
+        for cs in layout:
+            result.append(centered[start:start+len(cs)].mean(axis=0));start+=len(cs)
+        result=normalize(np.asarray(result,dtype=np.float32))
+        self.encoded_chunks_=normalize(centered)
+        self.chunk_layout_=layout
+        if p and fit:
+            p.parent.mkdir(parents=True,exist_ok=True)
+            with p.open('wb') as f: np.save(f,result,allow_pickle=False)
+            p.with_suffix(p.suffix+".json").write_text(json.dumps(dict(key=key,array_id=content_id(result),chunk_mean=self.chunk_mean_.tolist())))
+        return result
 
     def discover_facets(
         self,
@@ -163,6 +110,9 @@ class TopicDiscoveryEngine:
         """Run UMAP manifold projection, HDBSCAN leaf clustering, c-TF-IDF, and outlier auditing."""
         if embeddings is None:
             embeddings = self.compute_embeddings(docs)
+
+        if len(docs) < 3 or embeddings.shape[0] != len(docs) or not np.isfinite(embeddings).all():
+            raise ValueError("Invalid discovery cohort or embeddings")
 
         # Token length audit
         word_counts = [len(d.split()) for d in docs]
@@ -235,8 +185,8 @@ class TopicDiscoveryEngine:
                     ctfidf_model=ctfidf_model,
                 )
                 final_topics = new_topics
-            except Exception:
-                pass
+            except Exception as exc:
+                raise RuntimeError("Outlier reassignment failed") from exc
 
         # 4. Extract active topics & top keywords
         raw_cluster_keys = [t for t in topic_model.get_topics().keys() if t != -1]

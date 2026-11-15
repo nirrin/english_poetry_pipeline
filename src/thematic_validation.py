@@ -132,16 +132,23 @@ class ThematicEvidenceValidator:
                         orig_centroid = orig_centroid / orig_norm
                     loao_sim = float(np.dot(orig_centroid, rem_centroid))
                 else:
-                    loao_sim = 0.50
+                    loao_sim = float("nan")
             else:
-                loao_sim = 1.0
+                loao_sim = float("nan")
             loao_scores[p_id] = round(loao_sim, 4)
 
             hard_warn = bool(h_max_share > self.screen_threshold and hard_n >= 5)
             # Final validation status requires scored share <= 35% AND LOAO r >= 0.85
             auth_pass = (s_max_share <= 0.35 and loao_sim >= self.loao_threshold)
 
+            primary_poets = pd.Series([poets[i] for i in assigned_k_indices], dtype=str).value_counts()
             pillar_records.append({
+                "primary_ranked_poems": len(assigned_k_indices),
+                "primary_dominant_author": str(primary_poets.index[0]) if len(primary_poets) else "None",
+                "primary_dominant_count": int(primary_poets.iloc[0]) if len(primary_poets) else 0,
+                "primary_max_author_share": float(primary_poets.iloc[0]/len(assigned_k_indices)) if len(primary_poets) else 0.,
+                "confident_dominant_count": int(s_vc.iloc[0]) if len(s_vc) else 0,
+                "confident_threshold": tau_conf,
                 "pillar_id": p_id,
                 "pillar_title": pillar.title,
                 "cluster_interpretation_type": pillar.cluster_type,
@@ -158,7 +165,7 @@ class ThematicEvidenceValidator:
                 "scored_effective_authors": round(s_n_eff, 2),
                 "leave_one_author_out_stability": round(loao_sim, 4),
                 "diagnostic_warning": "WARNING" if hard_warn else "PASS",
-                "author_diversity_status": "PASS" if auth_pass else "FAIL",
+                "author_diversity_status": ("INSUFFICIENT_DATA" if not np.isfinite(loao_sim) else "PASS" if auth_pass else "FAIL"),
             })
 
         pillar_audit_df = pd.DataFrame(pillar_records)
@@ -171,6 +178,7 @@ class ThematicEvidenceValidator:
         loao_scores: Dict[int, float],
         macro_scores: np.ndarray,
         taxonomy_version: str = "0.5.2",
+        bodies_dir=None,
     ) -> pd.DataFrame:
         """Gate B: Evaluates the 5 thematic evidence checks and decides admission outcome."""
         K = len(taxonomy.macro_pillars)
@@ -185,78 +193,33 @@ class ThematicEvidenceValidator:
             h_top = str(row["hard_cluster_dominant_author"])
             s_share = float(row["pillar_scored_author_max_share"])
             s_top = str(row["scored_dominant_author"])
-            loao_r = loao_scores.get(p_id, 1.0)
+            loao_r = loao_scores.get(p_id, float("nan"))
             c_type = pillar.cluster_type
 
-            # Check 1: Direct textual evidence
-            # Evaluated on substantive verse lines and absence of paratext
-            rep_poems = pillar.evidence_dossier.get("representative_poems", [])
-            has_substantive_verse = all(len(p.get("excerpt", "").split()) >= 4 for p in rep_poems) if rep_poems else False
-            evidence_status = "directly_supported" if has_substantive_verse else "partially_supported"
-
-            # Check 2: Cross-author generalization
-            if loao_r >= self.loao_threshold and s_share <= 0.35:
-                cross_author_gen = "cross_author_supported"
-            else:
-                cross_author_gen = "author_specific_dominant"
-
-            # Check 3: Semantic distinctiveness
+            # Neither generated excerpts nor centroid coherence establish a relationship.
+            from src.relational_evidence import evaluate_dossier
+            dossier = pillar.evidence_dossier.get("independent_proposition_dossier", {})
+            evaluation = evaluate_dossier(dossier, bodies_dir=bodies_dir)
+            evidence_status = "independently_supported" if evaluation['admission_allowed'] else evaluation['status'].lower()
+            cross_author_gen = "cross_author_supported" if loao_r >= self.loao_threshold and s_share <= .35 else "not_demonstrated"
             min_dist = float(np.min(dists[p_id]))
-            nearest_p = int(np.argmin(dists[p_id]))
-            nearest_title = taxonomy.macro_pillars[nearest_p].title
-            distinctness_status = "distinct" if min_dist >= 0.15 else "overlapping_caution"
-
-            # Check 4: Hierarchical coherence
-            cohesion = float(pillar.cohesion_score)
-            coherence_status = "hierarchically_coherent" if (cohesion >= 0.40 or len(pillar.facet_ids) <= 1) else "heterogeneous_grouping"
-
-            # Check 5: Corpus integrity
-            corpus_integrity = "clean_verified_corpus"
-
-            # Author diversity status
+            distinctness_status = "distinct" if min_dist >= .15 else "overlapping_caution"
+            coherence_status = ("not_applicable_single_facet" if len(pillar.facet_ids)<=1 else
+                "hierarchically_coherent" if pillar.cohesion_score>=.4 else "heterogeneous_grouping")
+            corpus_integrity = pillar.evidence_dossier.get("source_integrity_status", "not_demonstrated")
             auth_div_status = "diagnostic_warning_flagged" if h_share > self.screen_threshold else "pass_screen"
-
-            # Determine Admission Decision & Typology
             if c_type == "literary_theme":
-                if h_share < 0.40 and cross_author_gen == "cross_author_supported" and distinctness_status == "distinct":
-                    admission_decision = "admitted_literary_theme"
-                    rationale = (
-                        f"Fully validated as transferable literary theme. Cross-author generalization confirmed across "
-                        f"{row['scored_distinct_authors']} poets (LOAO r = {loao_r:.3f} >= {self.loao_threshold}). Scored top author "
-                        f"({s_top}) share is {s_share*100:.1f}% <= 35%."
-                    )
-                else:
-                    # If hard share >= 40% or specialized topical subject, reclassify as subject_motif
-                    c_type = "subject_motif"
-                    pillar.cluster_type = "subject_motif"
-                    admission_decision = "admitted_subject_motif"
-                    rationale = (
-                        f"Reclassified as specialized subject/motif due to discovery cluster concentration "
-                        f"({h_top} holds {h_share*100:.1f}%). Transferable thematic validity confirmed by LOAO r = {loao_r:.3f} "
-                        f"and scored multi-label dispersion ({s_share*100:.1f}%). Tracked as motif prevalence."
-                    )
-            elif c_type == "subject_motif":
-                admission_decision = "admitted_subject_motif"
-                rationale = (
-                    f"Admitted as recurring subject matter/motif. Focuses on concrete topical or character cycle "
-                    f"({', '.join(pillar.top_keywords[:4])}). Dominant discovery poet is {h_top} ({h_share*100:.1f}%), "
-                    f"generalizing to scored multi-label share of {s_share*100:.1f}% (LOAO r = {loao_r:.3f})."
-                )
-            elif c_type == "stylistic_convention":
-                admission_decision = "admitted_stylistic_convention"
-                rationale = (
-                    f"Admitted as stylistic convention or vernacular dialect register. Cohesion driven by linguistic and rhetorical "
-                    f"patterns ({', '.join(pillar.top_keywords[:4])}). Tracked as stylistic convention."
-                )
-            elif c_type == "poetic_form":
-                admission_decision = "admitted_poetic_form"
-                rationale = f"Admitted as formal poetic category. Cohesion driven by verse structure and metrics."
-            elif c_type == "author_specific":
-                admission_decision = "retained_author_specific"
-                rationale = f"Retained as author-specific stylistic cycle ({h_top} holds {h_share*100:.1f}%)."
+                passed = (evaluation['admission_allowed'] and corpus_integrity == "PASS"
+                    and cross_author_gen == "cross_author_supported" and distinctness_status == "distinct")
+                admission_decision = "admitted_literary_theme" if passed else "provisional_literary_theme"
+                rationale = ("Independent held-out relational evidence passed." if passed else
+                    "Provisional: independent source-grounded relational propositions and motif-matched controls must pass. "
+                    "Generated labels, author diversity, and cluster coherence do not demonstrate literary validity.")
             else:
-                admission_decision = "deferred_unresolved"
-                rationale = "Deferred from primary historical trends due to heterogeneous sub-topic coherence."
+                # Proposed motif/style/form labels are exploratory until independently checked too.
+                admission_decision = "provisional_" + c_type if c_type in ("subject_motif","stylistic_convention","poetic_form") else "deferred_unresolved"
+                rationale = "Exploratory pattern; label-specific independent passage review is pending."
+            pillar.evidence_dossier['relational_evaluation'] = evaluation
 
             # Update evidence dossier with all 12 required decision fields
             pillar.evidence_dossier.update({

@@ -311,7 +311,7 @@ def resolve_poem_date(
             pub_y = int(yr_str)
             src_y = int(source_edition_year)
             if pub_y > src_y and src_y > 0:
-                return str(src_y), conf, f"{ev} (capped at source edition year {src_y})"
+                return yr_str, "low", f"date_conflict: {ev}; publication {pub_y} exceeds edition {src_y}"
         return yr_str, conf, ev
 
     # 0. Text-fingerprint and opening-passage disambiguation
@@ -351,4 +351,4 @@ def resolve_poem_date(
         yr = int(m_src.group(1))
         return enforce_edition_bound(str(yr), "low", f"source_edition_year_{yr}_unadjudicated")
 
-    return enforce_edition_bound("1900", "low", "default_fallback_unverified")
+    return "", "low", "missing_publication_evidence"

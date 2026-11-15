@@ -99,6 +99,7 @@ def test_poetic_stopwords_completeness():
     assert len(sw) > len(POETIC_STOPWORDS)
 
 
+@pytest.mark.integration
 def test_chunk_mean_long_poem_embedding():
     """Verify that long poems (>250 words) are processed via chunk-mean pooling without truncation."""
     cfg = PipelineConfig(embedding_strategy="chunk_mean", chunk_max_tokens=50, chunk_overlap=10)
@@ -114,6 +115,7 @@ def test_chunk_mean_long_poem_embedding():
     assert abs(norm - 1.0) < 1e-4
 
 
+@pytest.mark.integration
 def test_discovery_engine_outlier_preservation(mini_poetry_df):
     """Test unsupervised embedding and granular facet discovery with outlier tracking."""
     cfg = PipelineConfig(preserve_outliers=True).adapt_for_sample_size(len(mini_poetry_df))
@@ -196,9 +198,10 @@ def test_diagnostic_reflection_with_effective_authors(mini_poetry_df):
     assert "max_enrichment_val" in diag_0
 
 
+@pytest.mark.integration
 def test_end_to_end_multi_label_pipeline(mini_poetry_df):
     """Test full pipeline run producing non-exclusive multi-label topic scores."""
-    pipeline = TwoTierReflectivePipeline()
+    pipeline = TwoTierReflectivePipeline(PipelineConfig(require_source_provenance=False))
     output = pipeline.run(mini_poetry_df, use_llm=False)
 
     df_out = output.assignments_df

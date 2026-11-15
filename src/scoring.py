@@ -81,9 +81,10 @@ class EmpiricalThresholdCalibrator:
                 p75_val = float(np.percentile(macro_scores[:, k], 75.0))
                 bg_scores = macro_scores[macro_scores[:, k] <= p75_val, k]
 
-            # 2. Add randomized permutations to break lexical/poetic co-occurrence
-            perm_scores = self.rng.choice(bg_scores, size=min(len(bg_scores), 500), replace=True)
-            combined_bg = np.concatenate([bg_scores, perm_scores])
+            # Empirical out-of-cluster background; not a lexical permutation control.
+            combined_bg = bg_scores
+            if len(combined_bg) == 0:
+                raise ValueError("Insufficient background observations for threshold calibration")
 
             bg_mean = float(np.mean(combined_bg))
             bg_std = float(np.std(combined_bg))
@@ -97,7 +98,7 @@ class EmpiricalThresholdCalibrator:
             raw_tau_conf = max(tau_tent + 0.05, min(0.62, p95))
             tau_conf = max(0.47, raw_tau_conf)
 
-            basis = "empirical_p95" if p95 >= 0.47 else "floor_constrained_0.47"
+            basis = "empirical_p95" if tau_conf == p95 else ("cap_constrained_0.62" if p95 > .62 else "floor_or_margin_constrained")
             sep_margin = round(tau_conf - bg_mean, 4)
 
             thresholds.append(
@@ -335,4 +336,10 @@ def rank_and_classify_poems(
             "poem_text": p_text,
         })
 
-    return pd.DataFrame(records)
+    result = pd.DataFrame(records)
+    for name in df.columns:
+        if name not in result.columns:
+            result[name] = df[name].to_numpy()
+    result['all_macro_scores_by_id_json'] = [json.dumps({str(k): round(float(v),4) for k,v in enumerate(values)}) for values in macro_scores]
+    result['all_facet_scores_by_id_json'] = [json.dumps({str(k): round(float(v),4) for k,v in enumerate(values)}) for values in facet_scores]
+    return result

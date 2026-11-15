@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
+from src.embedding import split_chunks, normalize
 import pandas as pd
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
@@ -35,48 +36,23 @@ class ChunkThematicScorer:
         chunk_overlap: int = 25,
         quantile_weight: float = 0.30,
         chunk_support_threshold: float = 0.50,
+        chunk_mean=None,
+        encoded_chunks=None,
     ):
         self.embedder = embedder
+        self.chunk_mean = chunk_mean
+        self.encoded_chunks = encoded_chunks
         self.chunk_max_words = chunk_max_words
         self.chunk_overlap = chunk_overlap
         self.quantile_weight = quantile_weight
         self.chunk_support_threshold = chunk_support_threshold
 
     def split_into_chunks(self, text: str) -> List[str]:
-        """Split poem text into stanza-aware chunks respecting word limits."""
-        words = text.split()
-        if len(words) <= self.chunk_max_words:
-            return [text]
+        return [c.text for c in self.chunk_spans(text)]
 
-        stanzas = [s.strip() for s in text.split("\n\n") if s.strip()]
-        chunks: List[str] = []
-        current_chunk: List[str] = []
-        current_len = 0
-
-        for stanza in stanzas:
-            s_words = stanza.split()
-            if current_len + len(s_words) <= self.chunk_max_words:
-                current_chunk.append(stanza)
-                current_len += len(s_words)
-            else:
-                if current_chunk:
-                    chunks.append("\n\n".join(current_chunk))
-                if len(s_words) > self.chunk_max_words:
-                    step = self.chunk_max_words - self.chunk_overlap
-                    for i in range(0, len(s_words), step):
-                        sub = " ".join(s_words[i : i + self.chunk_max_words])
-                        if sub:
-                            chunks.append(sub)
-                    current_chunk = []
-                    current_len = 0
-                else:
-                    current_chunk = [stanza]
-                    current_len = len(s_words)
-
-        if current_chunk:
-            chunks.append("\n\n".join(current_chunk))
-
-        return chunks if chunks else [text]
+    def chunk_spans(self,text):
+        return split_chunks(text,getattr(self.embedder,"tokenizer",None),self.chunk_max_words,
+                            self.chunk_overlap,getattr(self.embedder,"max_seq_length",256))
 
     def score_chunks_and_aggregate(
         self,
@@ -108,12 +84,15 @@ class ChunkThematicScorer:
 
         # Chunk all documents
         all_chunks: List[str] = []
+        all_spans = []
         chunk_to_poem_idx: List[int] = []
         chunk_indices_within_poem: List[int] = []
         doc_chunk_slices: List[Tuple[int, int]] = []
 
         for p_idx, doc in enumerate(docs):
-            p_chunks = self.split_into_chunks(doc)
+            spans = self.chunk_spans(doc)
+            all_spans.extend(spans)
+            p_chunks = [c.text for c in spans]
             start_idx = len(all_chunks)
             for c_in_p, chunk in enumerate(p_chunks):
                 all_chunks.append(chunk)
@@ -122,18 +101,18 @@ class ChunkThematicScorer:
             end_idx = len(all_chunks)
             doc_chunk_slices.append((start_idx, end_idx))
 
-        # Encode chunks
-        chunk_embs = self.embedder.encode(
-            all_chunks,
-            batch_size=64,
-            show_progress_bar=False,
-            normalize_embeddings=True,
-        )
-        chunk_embs = np.asarray(chunk_embs, dtype=np.float32)
-
-        # Centering chunk embeddings
-        chunk_embs_c = chunk_embs - corpus_mu
-        chunk_embs_c /= np.maximum(1e-9, np.linalg.norm(chunk_embs_c, axis=1, keepdims=True))
+        # Apply exactly the training-fitted chunk transformation before poem-space centering.
+        if self.encoded_chunks is not None:
+            transformed = self.encoded_chunks
+            if len(transformed) != len(all_chunks):
+                raise ValueError("Cached chunks do not match scoring layout")
+        else:
+            chunk_embs = np.asarray(self.embedder.encode(all_chunks,batch_size=64,
+                show_progress_bar=False,normalize_embeddings=True),dtype=np.float32)
+            if self.chunk_mean is None:
+                raise ValueError("Chunk scoring requires training-fitted chunk mean")
+            transformed = normalize(chunk_embs-self.chunk_mean)
+        chunk_embs_c = normalize(transformed-corpus_mu)
 
         # Chunk-level cosine similarity to macro pillars
         chunk_sims = cosine_similarity(chunk_embs_c, c_mat_c)
@@ -156,6 +135,9 @@ class ChunkThematicScorer:
             chunk_records.append({
                 "canonical_poem_id": poem_ids[p_idx],
                 "chunk_index": c_pos,
+                "start_char": all_spans[c_idx].start,
+                "end_char": all_spans[c_idx].end,
+                "chunk_text": all_chunks[c_idx],
                 "total_chunks": total_c,
                 "chunk_word_count": len(all_chunks[c_idx].split()),
                 "top_macro_id": top_k_idx,

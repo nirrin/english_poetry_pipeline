@@ -1,9 +1,9 @@
 metric,value
-source_occurrences,8749
-canonical_poem_identities,8704
+source_occurrences,8771
+canonical_poem_identities,8726
 removed_duplicate_observations_in_union,45
 unresolved_candidate_pairs,57
 pending_occurrences,114
 date_conflict_occurrences,90
-analysis_ready_A,5077
-analysis_ready_B,8545
+analysis_ready_A,5104
+analysis_ready_B,8566

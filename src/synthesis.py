@@ -51,6 +51,7 @@ class InductiveTopicSynthesizer:
     def __init__(self, config: Optional[PipelineConfig] = None):
         self.config = config or PipelineConfig()
         self._client: Optional[OpenAI] = None
+        self.request_log = []
 
     def _get_client(self) -> Optional[OpenAI]:
         if self._client is None and self.config.llm_backend == "ollama":
@@ -169,6 +170,7 @@ class InductiveTopicSynthesizer:
                         response_format={"type": "json_object"},
                     )
                     content = resp.choices[0].message.content or "{}"
+                    self.request_log.append(dict(model=self.config.llm_model,prompt=prompt,response=content))
                     try:
                         raw_json = json.loads(content)
                     except Exception:
@@ -359,6 +361,7 @@ class InductiveTopicSynthesizer:
                         response_format={"type": "json_object"},
                     )
                     content = resp.choices[0].message.content or "{}"
+                    self.request_log.append(dict(model=self.config.llm_model,prompt=prompt,response=content))
                     res = json.loads(content)
                 except Exception as e:
                     print(f"Warning: isolated pillar LLM synthesis failed for pillar {p_id}: {e}")

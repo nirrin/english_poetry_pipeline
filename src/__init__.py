@@ -1,24 +1,16 @@
-"""Two-Tier Hierarchical Topic Discovery with Reflective Improvement (Alternative A).
+"""Two-tier poetry research pipeline; heavy model dependencies load on demand."""
+from importlib import import_module
 
-A data-driven, inductive pipeline for uncovering major poetic topics and temporal trends
-across the 1798-1929 Project Gutenberg English Poetry corpus without prior assumptions.
-"""
+_EXPORTS = {
+    "PipelineConfig": "config", "TopicDiscoveryEngine": "discovery",
+    "DiscoveryResult": "discovery", "HierarchicalTopicAgglomerator": "hierarchy",
+    "TwoTierTaxonomy": "hierarchy", "DiagnosticReflectionEngine": "reflection",
+    "ReflectionAuditReport": "reflection", "InductiveTopicSynthesizer": "synthesis",
+    "TwoTierReflectivePipeline": "pipeline",
+}
+__all__ = list(_EXPORTS)
 
-from src.config import PipelineConfig
-from src.discovery import TopicDiscoveryEngine, DiscoveryResult
-from src.hierarchy import HierarchicalTopicAgglomerator, TwoTierTaxonomy
-from src.reflection import DiagnosticReflectionEngine, ReflectionAuditReport
-from src.synthesis import InductiveTopicSynthesizer
-from src.pipeline import TwoTierReflectivePipeline
-
-__all__ = [
-    "PipelineConfig",
-    "TopicDiscoveryEngine",
-    "DiscoveryResult",
-    "HierarchicalTopicAgglomerator",
-    "TwoTierTaxonomy",
-    "DiagnosticReflectionEngine",
-    "ReflectionAuditReport",
-    "InductiveTopicSynthesizer",
-    "TwoTierReflectivePipeline",
-]
+def __getattr__(name):
+    if name not in _EXPORTS:
+        raise AttributeError(name)
+    return getattr(import_module(f"src.{_EXPORTS[name]}"), name)

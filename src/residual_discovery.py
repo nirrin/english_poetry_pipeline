@@ -120,8 +120,8 @@ class ResidualTopicDiscoveryEngine:
                 metric="euclidean",
             )
             labels = hdb.fit_predict(reduced_res)
-        except Exception:
-            labels = np.array([-1] * n_res)
+        except Exception as exc:
+            raise RuntimeError("Residual clustering failed; this is not an empty discovery result") from exc
 
         unique_labels = sorted([int(l) for l in set(labels) if l != -1])
 
@@ -192,7 +192,7 @@ class ResidualTopicDiscoveryEngine:
                 l_alt = hdb_alt.fit_predict(red_alt)
                 stab = float(np.mean(l_alt != -1))
             except Exception:
-                stab = 0.80
+                stab = float("nan")
 
             # Admission criteria evaluation
             status = "accepted_pending_integration"
@@ -210,7 +210,7 @@ class ResidualTopicDiscoveryEngine:
             elif intra_cohesion < self.min_cohesion:
                 status = "rejected_cohesion"
                 rejection_reason = f"Low intra-cluster cohesion ({intra_cohesion:.3f} < {self.min_cohesion})"
-            elif stab < self.min_stability:
+            elif not np.isfinite(stab) or stab < self.min_stability:
                 status = "rejected_instability"
                 rejection_reason = f"Low seed stability ({stab:.3f} < {self.min_stability})"
 

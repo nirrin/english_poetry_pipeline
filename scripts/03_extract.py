@@ -5,7 +5,7 @@ This script does not infer that headings or stanza breaks mark poem boundaries.
 It does not certify dates or the literary genre; those flags come from reviewers.
 """
 from __future__ import annotations
-import argparse, csv, hashlib, re, sys
+import argparse, csv, hashlib, re, sys, json
 from pathlib import Path
 
 csv.field_size_limit(sys.maxsize)
@@ -15,7 +15,10 @@ REQUIRED=['pg_id','start_line','end_line','poem_title','poet','boundary_verified
 OUTPUT=['occurrence_id','gutenberg_id','poet','author_id','country','poem_title','poem_text',
         'first_publication_year','composition_year','sequence_id','source_edition_year','is_complete','date_verified',
         'extraction_verified','is_translation','genre','source_type','raw_sha256',
-        'start_line','end_line','reviewer','date_evidence','date_confidence','boundary_notes']
+        'start_line','end_line','reviewer','date_evidence','date_confidence','boundary_notes',
+        'book_title','work_id','parent_unit_id','unit_type','poetic_form',
+        'prepared_sha256','source_span_sha256','source_start_char','source_end_char','model_text_sha256',
+        'text_transform','verification_method','boundary_evidence','region_type','source_model_mapping_json']
 
 def truth(v): return str(v).strip().casefold() in ('true','yes','1','y')
 
@@ -28,6 +31,13 @@ def main():
         absent=set(REQUIRED)-set(r.fieldnames or [])
         if absent:raise SystemExit(f'Missing span fields: {sorted(absent)}')
         spans=list(r)
+    manifest_titles = {}
+    manifest_csv = Path(__file__).resolve().parents[1] / "manifests/corpus_B_broad_150.csv"
+    if manifest_csv.exists():
+        with open(manifest_csv, encoding='utf-8-sig') as mf:
+            for m_row in csv.DictReader(mf):
+                manifest_titles[str(m_row.get('pg_id', '')).strip()] = m_row.get('title', '').strip()
+
     for lineno,s in enumerate(spans,start=2):
         pg=s.get('pg_id','').strip()
         if not pg or not pg.isdigit(): errors.append(f'row {lineno}: missing numeric pg_id');continue
@@ -48,7 +58,15 @@ def main():
         if overlap:
             errors.append(f'row {lineno}: overlapping span {pg}:{start}-{end}');continue
         occupancy.setdefault(pg,[]).append((start,end))
-        content='\n'.join(lines[start-1:end]).strip('\n')
+        from src.corpus.integrity import source_span, region_type, completeness, source_model_mapping
+        provenance = source_span(path, start, end)
+        region = region_type(pg, start, end, provenance['prepared_sha256'])
+        if region not in ('unknown', 'poem_body'):
+            errors.append(f'row {lineno}: non-poem or changed source region {region}');continue
+        complete = completeness(pg, s.get('poem_title',''), start, end, provenance['prepared_sha256'])
+        if complete['status'] in ('FAIL','ERROR'):
+            errors.append(f'row {lineno}: completeness {complete}');continue
+        content=provenance['source_text']
         content = re.sub(r'\[Illustration(?::[^\]]*)?\]', '', content, flags=re.I).strip('\n')
         from src.quality_gate import clean_poem_text
         content = clean_poem_text(content)
@@ -61,6 +79,7 @@ def main():
         if year and (not re.fullmatch(r'\d{4}',year) or not 1700<=int(year)<=2100):
             errors.append(f'row {lineno}: invalid first year {year}');continue
         oid=f'PG{pg}-{start:06d}-{end:06d}'
+        book_t = s.get('book_title', '').strip() or manifest_titles.get(pg, 'Unknown')
         rows.append(dict(occurrence_id=oid,gutenberg_id=pg,poet=poet,
             author_id=s.get('author_id','').strip(),country=s.get('country','').strip(), poem_title=title,poem_text=content,
             first_publication_year=year,composition_year=s.get('composition_year','').strip(),
@@ -72,7 +91,18 @@ def main():
             genre=s.get('genre','poetry'),source_type=s.get('source_type',''),
             raw_sha256=hashlib.sha256(content.encode()).hexdigest(),
             start_line=start,end_line=end,reviewer=s.get('reviewer',''),
-            date_evidence=s.get('date_evidence',''),date_confidence=s.get('date_confidence','medium'),boundary_notes=s.get('boundary_notes','')))
+            date_evidence=s.get('date_evidence',''),date_confidence=s.get('date_confidence','medium'),boundary_notes=s.get('boundary_notes',''),
+            book_title=book_t,
+            work_id=s.get('work_id', f'work_{pg}_{start:06d}').strip(),
+            parent_unit_id=s.get('parent_unit_id', '').strip(),
+            unit_type=s.get('unit_type', 'independent_poem').strip(),
+            poetic_form=s.get('poetic_form', 'lyric').strip(),
+            prepared_sha256=provenance['prepared_sha256'],source_span_sha256=provenance['source_span_sha256'],
+            source_start_char=provenance['source_start_char'],source_end_char=provenance['source_end_char'],
+            model_text_sha256=hashlib.sha256(content.encode()).hexdigest(),text_transform='clean_poem_text_v1',
+            verification_method=s.get('verification_method','legacy_review_claim'),
+            boundary_evidence=s.get('boundary_evidence',''),region_type=region,
+            source_model_mapping_json=json.dumps(source_model_mapping(provenance['source_text'],content))))
     if errors:
         for err in errors[:50]:print('ERROR:',err)
         raise SystemExit(f'{len(errors)} extraction errors; nothing written. Fix spans and rerun.')

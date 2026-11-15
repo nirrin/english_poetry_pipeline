@@ -62,9 +62,15 @@ KNOWN_EDITORIAL_TITLE_PATTERNS = [
     re.compile(r"^poetry\b", re.IGNORECASE),
     re.compile(r"^some\s+books\s+by", re.IGNORECASE),
     re.compile(r"^part\s+(?:one|two|three|four|five|[ivxlcdm]+|\d+)$", re.IGNORECASE),
+    re.compile(r"^part\s+(?:first|second|third|fourth|fifth|sixth)$", re.IGNORECASE),
     re.compile(r"^first\s+part\b", re.IGNORECASE),
     re.compile(r"^second\s+part\b", re.IGNORECASE),
     re.compile(r"^third\s+part\b", re.IGNORECASE),
+    re.compile(r"^(?:first|second|third|fourth)\s+series$", re.IGNORECASE),
+    re.compile(r"^critical\s+extracts\b", re.IGNORECASE),
+    re.compile(r"^tales\s+and\s+historic\s+scenes", re.IGNORECASE),
+    re.compile(r"^charlotte\s+porter", re.IGNORECASE),
+    re.compile(r"^helen\s+a\.?\s+clarke", re.IGNORECASE),
     re.compile(r"^the\s+musician'?s?\s+tale\s+the\s+saga\s+of\s+king\s+olaf", re.IGNORECASE),
     re.compile(r"^a\s+golden\s+legend$", re.IGNORECASE),
     re.compile(r"^\(“?[A-Z\s'’—\.-]+\.?\s*”?\)$"),
@@ -73,6 +79,10 @@ KNOWN_EDITORIAL_TITLE_PATTERNS = [
     re.compile(r"^(?:enter\s+|exit\b|exeunt\b|act\s+[ivxlcdm\d]+|scene\s+[ivxlcdm\d]+)", re.IGNORECASE),
     re.compile(r"\b(?:dramatis\s+person|the\s+persons\s+of\s+the\s+play|the\s+hour-glass)\b", re.IGNORECASE),
     re.compile(r"^printed\s+(?:in\s+england|at\s+the|by\b)", re.IGNORECASE),
+    re.compile(r"^produced\s+by\b", re.IGNORECASE),
+    re.compile(r"distributed\s+proofreading", re.IGNORECASE),
+    re.compile(r"pgdp\.net", re.IGNORECASE),
+    re.compile(r"^project\s+gutenberg", re.IGNORECASE),
 ]
 
 MONOLITHIC_EPICS: Set[str] = {
@@ -119,10 +129,11 @@ def clean_poem_text(text: str) -> str:
     if start_idx > 0 and start_idx < len(lines):
         text = "\n".join(lines[start_idx:]).strip()
 
-    # 2. Strip leading bracketed publication/editorial notes (e.g. [Composed in Switzerland, July, 1816...], [Published by Dr. Garnett...])
+    # 2. Strip bracketed publication/editorial headnotes (e.g. [Composed in Switzerland, July, 1816...], [Published by Mrs. Shelley...], [Printed at the end...])
+    # Matches at start of text or following title lines before verse begins
     text = re.sub(
-        r"^\s*\[(?:Composed|Published|Printed|Written|First published|Draft|See Editor|Of the following)[^\]]{10,800}\]\s*\n*",
-        "",
+        r"(?:\n|^)\s*\[(?:Composed|Published|Printed|Written|First published|Draft|See Editor|Of the following|From)[^\]]{10,1200}\]\s*(?=\n|$)",
+        "\n",
         text,
         flags=re.IGNORECASE
     ).strip()
@@ -185,8 +196,10 @@ class QualityCheckResult:
 class CorpusQualityGate:
     """Automated extraction and metadata quality audit engine."""
 
-    def __init__(self, monolithic_titles: Optional[Set[str]] = None):
+    def __init__(self, monolithic_titles: Optional[Set[str]] = None, *, require_provenance: bool = False, bodies_dir=None):
         self.monolithic_titles = monolithic_titles or MONOLITHIC_EPICS
+        self.require_provenance = require_provenance
+        self.bodies_dir = Path(bodies_dir) if bodies_dir else Path(__file__).resolve().parents[1] / "data/prepared/bodies"
         self.seen_hashes: Dict[str, str] = {}  # hash -> canonical_id
 
     def audit_record(self, row: Dict[str, Any] | pd.Series) -> QualityCheckResult:
@@ -207,6 +220,17 @@ class CorpusQualityGate:
         word_count = len(words)
         token_count_est = int(word_count * 1.3)  # WordPiece estimate for English poetry
 
+        if self.require_provenance:
+            from src.corpus.integrity import audit_observation
+            integrity = audit_observation(dict(row), self.bodies_dir)
+            if integrity['status'] != 'PASS':
+                flags.append('source_integrity:' + integrity.get('reason', integrity['status']))
+                status = 'quarantine' if integrity['status'] in ('FAIL', 'ERROR') else 'review_required_by_rules'
+        region = str(row.get('region_type', 'unknown'))
+        if region not in ('unknown', 'poem_body', '', 'nan'):
+            flags.append('non_poem_source_region:' + region)
+            status = 'quarantine'
+
         # 1. Normalized text hash for duplicate detection
         norm_text = re.sub(r"[^\w\s]", "", text.lower())
         norm_text = re.sub(r"\s+", " ", norm_text).strip()
@@ -215,6 +239,7 @@ class CorpusQualityGate:
         if norm_text and text_hash in self.seen_hashes:
             dup_id = self.seen_hashes[text_hash]
             flags.append(f"duplicate_canonical_work(duplicate_of:{dup_id})")
+            status = "quarantine"
         elif norm_text:
             self.seen_hashes[text_hash] = cid
 
@@ -241,6 +266,23 @@ class CorpusQualityGate:
                 flags.append(f"editorial_contamination_title({title})")
                 status = "quarantine"
                 break
+
+        # Check for Gutenberg production credit or transcriber boilerplate
+        if re.search(r"\b(?:produced\s+by\b.*\bdistributed\s+proofreading|pgdp\.net|online\s+distributed\s+proofreading|internet\s+archive)\b", text, re.I) or \
+           re.search(r"\b(?:produced\s+by\b|distributed\s+proofreading|pgdp\.net)\b", title, re.I):
+            flags.append(f"gutenberg_production_credit({title})")
+            status = "quarantine"
+
+        # Check for prose reviews or critical essays masquerading as poetry
+        if re.search(r"\b(?:Quarterly\s+Review|North\s+American\s+Review|Edinburgh\s+Monthly\s+Review|Blackwood'?s\s+Magazine|Critical\s+Extracts\s+from\s+Reviews)\b", text, re.IGNORECASE):
+            flags.append(f"prose_literary_review({title})")
+            status = "quarantine"
+
+        # Check for table-of-contents or index block masquerading as poem
+        toc_lines = len(re.findall(r"(?:[A-Z\s]{4,}\s+\.{2,}|\b[A-Z\s]{4,}\s+\d+\b)", text))
+        if toc_lines >= 4:
+            flags.append(f"table_of_contents_block({title})")
+            status = "quarantine"
 
         # 4. Book title page & copyright imprint detection
         if re.search(r"\b(?:all\s+rights\s+reserved|the\s+macmillan\s+company|set\s+up,\s+electrotyped|copyright,\s*19\d\d|london:\s*edward\s+moxon)\b", text, re.IGNORECASE) and word_count < 200:

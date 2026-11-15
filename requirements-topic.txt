@@ -1,4 +1,11 @@
 -r requirements-base.txt
+# Match the discovery optional dependency group in pyproject.toml.
+torch
+transformers
+scikit-learn>=1.4
+scipy
 bertopic>=0.16
 sentence-transformers>=3
-scikit-learn>=1.4
+umap-learn
+hdbscan
+openai

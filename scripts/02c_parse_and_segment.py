@@ -3,8 +3,8 @@
 
 Reads from data/prepared/bodies and manifests/corpus_B_broad_150.csv.
 Outputs:
-  - data/poem_spans_reviewed.csv (compatible with 03_extract.py)
-  - data/parsed_cache/pg<ID>_parsed.json (structured clean poem records for future use)
+  - data/drafts/poem_spans_draft.csv (unverified proposals)
+  - data/drafts/parsed_cache/pg<ID>_parsed.json (structured clean poem records for future use)
 """
 from __future__ import annotations
 import csv, json, re, sys, unicodedata
@@ -84,6 +84,12 @@ DISCARD_HEADINGS = {
     'PERCY B. SHELLEY', 'PERCY B. SHELLEY.', 'INTRODUCTORY NOTE', 'INTRODUCTORY NOTE.',
     'PREFACE TO THE CENCI', 'CANCELLED FRAGMENTS OF JULIAN AND MADDALO', 'CANCELLED FRAGMENTS',
     'SCITUATE, JUNE, 1895', 'GERARD M. HOPKINS JULY 24, 1866', 'NOTE ON THE TEXT', 'NOTES ON THE TEXT',
+    'CRITICAL EXTRACTS FROM REVIEWS', 'CRITICAL EXTRACTS FROM REVIEWS.',
+    'CHARLOTTE PORTER', 'HELEN A. CLARKE', 'CHARLOTTE PORTER HELEN A. CLARKE', 'CHARLOTTE PORTER AND HELEN A. CLARKE',
+    'TALES AND HISTORIC SCENES', 'TALES AND HISTORIC SCENES.', 'TALES AND HISTORIC SCENES: SECOND SERIES',
+    'SECOND SERIES', 'SECOND SERIES.', 'FIRST SERIES', 'FIRST SERIES.',
+    'PART FIRST', 'PART SECOND', 'PART THIRD', 'PART FOURTH', 'PART FIFTH', 'PART SIXTH',
+    'CANTO FIRST', 'CANTO SECOND', 'CANTO THIRD', 'CANTO FOURTH', 'CANTO FIFTH',
     # Publisher & printer paratext, bibliographies & collection section dividers
     'FREDERICK A. STOKES COMPANY', 'PRINTED AT THE COMPLETE PRESS', 'THE COMPLETE PRESS',
     'PRINTED IN ENGLAND AT', 'PRINTED IN ENGLAND', 'PRINTED BY',
@@ -122,6 +128,9 @@ START_LINE_OVERRIDES: Dict[str, int] = {
     '45280': 39,     # Oliver Wendell Holmes: One-Hoss Shay starts line 39 The Deacon's Masterpiece (skips Stokes publisher imprint)
     '25153': 148,    # Longfellow: Tales of a Wayside Inn starts line 148 Prelude (skips 145-line TOC)
     '68353': 156,    # Dorothy Parker: Enough Rope starts line 156 (skips title/dedication/TOC; unrolls Part One/Two into poems)
+    '2817': 127,     # James Joyce: Chamber Music starts line 127 I (skips cover, title, contents lines 1-126)
+    '32233': 147,    # W. B. Yeats: The Wind Among the Reeds starts line 147 (skips Meredith Bach / PGDP credits lines 5-40 and TOC lines 42-146)
+    '17393': 428,    # Robert Browning: Men and Women skips Charlotte Porter & Helen A. Clarke 427-line intro
 }
 
 END_LINE_OVERRIDES: Dict[str, int] = {
@@ -150,6 +159,11 @@ END_LINE_OVERRIDES: Dict[str, int] = {
 EMBEDDED_LONG_POEMS: Dict[str, List[Tuple[int, int, str]]] = {
     '15652': [(8642, 12446, 'Miss Kilmansegg and Her Precious Leg: A Golden Legend')],
     '25153': [(1448, 3292, "The Musician's Tale: The Saga of King Olaf")],
+    '70266': [
+        (692, 1116, 'The Lascar: In Two Parts'),
+        (3607, 4296, 'Golfre: A Gothic Swiss Tale in Five Parts'),
+    ],
+    '841': [(1264, 2373, 'The Cremona Violin')],
 }
 
 MONOLITHIC_TITLES = {
@@ -187,7 +201,13 @@ def is_discard_heading(c: str) -> bool:
     c_upper = c.upper()
     if c_upper in DISCARD_HEADINGS:
         return True
-    if re.match(r'^(?:PART|BOOK|SECTION)\s+(?:ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|TEN|[IVXLCDM]+|\d+)$', c_upper):
+    if re.match(r'^(?:PART|BOOK|SECTION|CANTO)\s+(?:ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|TEN|FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|[IVXLCDM]+|\d+)\.?$', c_upper):
+        return True
+    if re.match(r'^(?:FIRST|SECOND|THIRD|FOURTH)\s+SERIES\.?$', c_upper):
+        return True
+    if re.match(r'^(?:CRITICAL\s+EXTRACTS|TALES\s+AND\s+HISTORIC\s+SCENES)\b', c_upper):
+        return True
+    if re.match(r'^(?:CHARLOTTE\s+PORTER|HELEN\s+A\.?\s+CLARKE)\b', c_upper):
         return True
     if any(c_upper.startswith(prefix) for prefix in (
         'NOTES ON', 'NOTE ON', 'COPYRIGHT', 'BY ', 'CHORUS',
@@ -307,7 +327,7 @@ def skip_prose_or_blank(idx: int, lines: List[str], max_idx: int) -> int:
     return idx
     return idx
 
-def parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, int, str]]:
+def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, int, str]]:
     """Returns list of (start_line_1idx, end_line_1idx, poem_title)."""
     title_norm = book_meta.get('title', '').strip().lower()
     pg_id = str(book_meta.get('pg_id', '')).strip()
@@ -451,6 +471,21 @@ def parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, 
                         i = nxt
                         continue
 
+        # Special case: James Joyce (pg2817) Chamber Music Roman-numeral numbered lyrics (I to XXXVI)
+        if pg_id == '2817' and prev_b and re.match(r'^[IVXLCDM]+$', c):
+            nxt = i + 1
+            while nxt < end_body_idx and not body_lines[nxt].strip():
+                nxt += 1
+            if nxt < end_body_idx:
+                first_verse = body_lines[nxt].strip().strip('"“\'‘')
+                clean_first = re.sub(r'^[_\*# \t\"\'“”‘’]+|[_\*# \t\"\'“”‘’.:;,!?°—–-]+$', '', first_verse).strip()
+                title_words = clean_first.split()[:7]
+                first_sub = ' '.join(title_words)
+                joyce_title = f"Chamber Music {c}: {first_sub}"
+                headings.append((i, joyce_title))
+                i = nxt
+                continue
+
         # Skip bracketed markers (illustrations, notes, stage directions)
         if '[' in s or ']' in s:
             i += 1
@@ -564,10 +599,20 @@ def parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, 
                 'gerard m. hopkins july 24, 1866', 'preface to the cenci', 'note (1845)',
                 'pisa, june 22, 1821', 'pisa, june 22, 1821.', 'pisa, november 1, 1821', 'pisa, november 1, 1821.',
                 'frederick a. stokes company', 'printed at the complete press', 'the complete press',
-                'prose', 'poetry', 'some books by amy lowell', 'some books', 'cabinet editions of the poets'
+                'prose', 'poetry', 'some books by amy lowell', 'some books', 'cabinet editions of the poets',
+                'critical extracts from reviews', 'critical extracts from reviews.',
+                'tales and historic scenes', 'tales and historic scenes.', 'tales and historic scenes: second series',
+                'second series', 'second series.', 'first series', 'first series.',
+                'charlotte porter', 'helen a. clarke', 'charlotte porter helen a. clarke', 'charlotte porter and helen a. clarke'
             ):
                 continue
-            if re.match(r'^(?:part|book|section)\s+(?:one|two|three|four|five|[ivxlcdm]+|\d+)$', t_clean_lower):
+            if re.match(r'^(?:part|book|section|canto)\s+(?:one|two|three|four|five|six|first|second|third|fourth|fifth|sixth|[ivxlcdm]+|\d+)\.?$', t_clean_lower):
+                continue
+            if re.match(r'^(?:first|second|third|fourth)\s+series\.?$', t_clean_lower):
+                continue
+            if re.match(r'^(?:critical\s+extracts|tales\s+and\s+historic\s+scenes)\b', t_clean_lower):
+                continue
+            if re.match(r'^(?:charlotte\s+porter|helen\s+a\.?\s+clarke)\b', t_clean_lower):
                 continue
             if re.search(r'\b(?:note|notes|preface|advertisement|postscript|introduction|dedication|epilogue|prologue)\s*(?:\(\d+\)|\d+)?$', t_clean_lower):
                 continue
@@ -592,7 +637,9 @@ def parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, 
                 if p_start >= 56637:
                     continue
             if pg_id == '66785':
-                # Exclude Hemans verse dramas: Vespers of Palermo, Sebastian of Portugal, Siege of Valencia, De Chatillon
+                # Exclude Felicia Hemans prose reviews, collection headings, and verse dramas
+                if (13269 <= p_start <= 13407) or (22155 <= p_start <= 22171):
+                    continue
                 if (17639 <= p_start <= 21843) or (29360 <= p_start <= 30105) or (30064 <= p_start <= 33831) or (34475 <= p_start <= 36500):
                     continue
                 if p_start >= 71720:
@@ -622,13 +669,23 @@ def parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, 
 
     return []
 
+def parse_book_lines(body_lines, book_meta):
+    from src.corpus.integrity import repair_segments
+    return repair_segments(body_lines, str(book_meta.get('pg_id', '')),
+                           _parse_book_lines(body_lines, book_meta))
+
+
 def main():
     repo_root = Path(__file__).resolve().parents[1]
     manifest_path = repo_root / 'manifests/corpus_B_broad_150.csv'
     bodies_dir = repo_root / 'data/prepared/bodies'
-    parsed_cache_dir = repo_root / 'data/parsed_cache'
+    import argparse
+    parser = argparse.ArgumentParser(description='Draft unverified source spans; never overwrites reviewed spans by default.')
+    parser.add_argument('--outdir', type=Path, default=repo_root / 'data/drafts')
+    args = parser.parse_args()
+    parsed_cache_dir = args.outdir / 'parsed_cache'
     parsed_cache_dir.mkdir(parents=True, exist_ok=True)
-    out_spans_path = repo_root / 'data/poem_spans_reviewed.csv'
+    out_spans_path = args.outdir / 'poem_spans_draft.csv'
 
     with manifest_path.open(encoding='utf-8-sig', newline='') as f:
         manifest = list(csv.DictReader(f))
@@ -639,7 +696,8 @@ def main():
 
     fields = ['pg_id','start_line','end_line','poem_title','poet','author_id','country','composition_year',
               'sequence_id','source_type','boundary_verified','is_complete','genre','is_translation',
-              'first_publication_year','date_verified','source_edition_year','date_confidence','date_evidence','reviewer','boundary_notes']
+              'first_publication_year','date_verified','source_edition_year','date_confidence','date_evidence','reviewer','boundary_notes',
+              'book_title','work_id','parent_unit_id','unit_type','poetic_form']
 
     for b_idx, book in enumerate(manifest, 1):
         pg_id = str(book['pg_id']).strip()
@@ -654,6 +712,7 @@ def main():
             continue
 
         # Prefer actual_source_print_year if provided, fallback to first_year_listed
+        source_year_raw = book.get('first_year_listed', '').strip()
         act_yr = str(book.get('actual_source_print_year', '')).strip()
         m_act = re.search(r'\b(1[789]\d\d|20\d\d)\b', act_yr)
         if m_act:
@@ -665,12 +724,21 @@ def main():
         country = book.get('country', 'England')
         source_type = book.get('source_type', 'poetry_collection')
         default_author = book.get('author', 'Unknown')
+        book_title = book.get('title', '').strip()
 
         parsed_book_poems = []
 
         for p_idx, (start, end, title) in enumerate(segments, 1):
             t_clean_lower = title.strip().lower()
-            if t_clean_lower in ('percy b. shelley', 'introductory note', 'scituate, june, 1895', 'gerard m. hopkins july 24, 1866', 'preface to the cenci', 'note (1845)', 'pisa, june 22, 1821', 'pisa, june 22, 1821.'):
+            if t_clean_lower in (
+                'percy b. shelley', 'introductory note', 'scituate, june, 1895',
+                'gerard m. hopkins july 24, 1866', 'preface to the cenci', 'note (1845)',
+                'pisa, june 22, 1821', 'pisa, june 22, 1821.',
+                'critical extracts from reviews', 'critical extracts from reviews.',
+                'tales and historic scenes: second series', 'second series', 'second series.',
+                'charlotte porter helen a. clarke', 'charlotte porter and helen a. clarke',
+                'charlotte porter', 'helen a. clarke'
+            ):
                 continue
             if re.search(r'\b(?:note|notes|preface|advertisement|postscript|introduction|dedication|epilogue|prologue)\s*(?:\(\d+\)|\d+)?$', t_clean_lower):
                 continue
@@ -687,22 +755,31 @@ def main():
                 if start >= 56637:
                     continue
             if pg_id == '66785':
-                # Exclude Felicia Hemans verse dramas:
-                # The Vespers of Palermo (17639-21625), The Siege of Valencia (30064-33831), De Chatillon (34475-36500)
+                # Exclude Felicia Hemans prose reviews, collection headings, and verse dramas:
+                if (13269 <= start <= 13407) or (22155 <= start <= 22171):
+                    continue
                 if (17639 <= start <= 21625) or (30064 <= start <= 33831) or (34475 <= start <= 36500):
                     continue
                 if start >= 71720:
                     continue
             if pg_id == '30652' and t_clean_lower == 'in the seven woods' and end < 76:
                 continue
-            # Author attribution logic for joint collections
+            # Author attribution and genre logic
             poet = default_author
+            genre = 'poetry'
+            unit_type = 'independent_poem'
+            poetic_form = 'lyric'
+            t_low = title.lower()
+
             if pg_id == '9622':  # Lyrical Ballads (Wordsworth & Coleridge)
-                t_low = title.lower()
                 if t_low in COLERIDGE_LB_TITLES or any(w in t_low for w in ('ancyent', 'ancient mariner', 'foster-mother', 'nightingale', 'dungeon')):
                     poet = "Samuel Taylor Coleridge"
                 else:
                     poet = "William Wordsworth"
+                if 'foster-mother' in t_low or 'dramatic fragment' in t_low:
+                    genre = 'dramatic_verse'
+                    unit_type = 'dramatic_fragment'
+                    poetic_form = 'dramatic_fragment'
             elif pg_id == '1019':  # Currer, Ellis, Acton Bell
                 if start >= 2000 and start < 3500:
                     poet = "Emily Brontë"
@@ -712,6 +789,11 @@ def main():
                     poet = "Charlotte Brontë"
             elif pg_id in ('18238', '18007'):  # Songs from Vagabondia
                 poet = "Bliss Carman"
+
+            if pg_id == '2817':
+                unit_type = 'sequence_member'
+            elif pg_id in ('70266', '841', '25153', '15652') and any(w in t_low for w in ('golfre', 'lascar', 'cremona violin', 'king olaf', 'precious leg')):
+                unit_type = 'narrative_work'
 
             author_id = norm_author_id(poet)
             p_text = "\n".join(lines[start-1:end]).strip()
@@ -737,24 +819,29 @@ def main():
                 'composition_year': '',
                 'sequence_id': f"seq_{pg_id}" if len(segments) > 1 else '',
                 'source_type': source_type,
-                'boundary_verified': 'true',
-                'is_complete': 'true',
-                'genre': 'poetry',
+                'boundary_verified': 'false',
+                'is_complete': 'false',
+                'genre': genre,
                 'is_translation': 'false',
                 'first_publication_year': first_pub_year,
-                'date_verified': 'true' if date_conf in ('high', 'medium') else 'false',
+                'date_verified': 'false',
                 'source_edition_year': source_edition_year,
                 'date_confidence': date_conf,
                 'date_evidence': date_ev,
-                'reviewer': 'pipeline_v2',
-                'boundary_notes': 'clean_segmented'
+                'reviewer': '',
+                'boundary_notes': 'machine_proposal_requires_source_review',
+                'book_title': book_title,
+                'work_id': f"work_{pg_id}_{p_idx:04d}",
+                'parent_unit_id': f"seq_{pg_id}" if len(segments) > 1 else '',
+                'unit_type': unit_type,
+                'poetic_form': poetic_form
             })
 
             parsed_book_poems.append({
                 'poem_index': p_idx,
                 'poem_name': title,
                 'author': poet,
-                'year': int(first_pub_year),
+                'year': int(first_pub_year) if first_pub_year else None,
                 'country': country,
                 'start_line': start,
                 'end_line': end,
@@ -784,7 +871,7 @@ def main():
         writer.writeheader()
         writer.writerows(span_rows)
 
-    print(f"Parsed {books_processed} books into {total_poems} clean poem spans.")
+    print(f"Parsed {books_processed} books into {len(span_rows)} UNVERIFIED poem proposals.")
     print(f"Saved spans to {out_spans_path} and parsed JSON to {parsed_cache_dir}")
 
 if __name__ == '__main__':

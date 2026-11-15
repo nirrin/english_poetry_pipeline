@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 import pytest
 
+pytestmark = pytest.mark.corpus
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
@@ -537,6 +539,229 @@ def test_regression_fixture_14_quality_gate_quarantines_dramatic_dialogue_and_pa
     }
     audit_para = gate.audit_record(rec_paratext)
     assert audit_para.status == "quarantine", f"Publisher paratext should be quarantined: {audit_para}"
+
+
+def test_regression_fixture_15_joyce_chamber_music_unrolled():
+    """15. Review 11: James Joyce Chamber Music (#2817) unrolls into 36 distinct sequence-member poems."""
+    body_path = BODIES_DIR / "pg2817.txt"
+    assert body_path.is_file(), f"Missing prepared body {body_path}"
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "2817", "title": "Chamber Music"}
+
+    segments = parse_book_lines(lines, book_meta)
+    assert len(segments) == 36, f"Expected 36 lyrics in Chamber Music, got {len(segments)}"
+    assert not any(s[2] == "Chamber Music" for s in segments), "Found undivided monolithic Chamber Music record"
+    assert "Chamber Music I: Strings in the earth and air" in segments[0][2]
+    assert "Chamber Music XXXVI" in segments[-1][2]
+
+
+def test_regression_fixture_16_mary_robinson_narratives_unified():
+    """16. Review 11: Mary Robinson Lyrical Tales (#70266) unifies Golfre and The Lascar into single poems."""
+    body_path = BODIES_DIR / "pg70266.txt"
+    assert body_path.is_file(), f"Missing prepared body {body_path}"
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "70266", "title": "Lyrical Tales"}
+
+    segments = parse_book_lines(lines, book_meta)
+    titles = [s[2] for s in segments]
+
+    # Verify The Lascar is unified into 1 poem and generic Part Second is excluded
+    lascar_segs = [s for s in segments if "Lascar" in s[2]]
+    assert len(lascar_segs) == 1, f"Expected 1 unified Lascar poem, got {len(lascar_segs)}: {lascar_segs}"
+    assert lascar_segs[0][0] == 692 and lascar_segs[0][1] == 1116
+    assert "Part Second" not in titles
+
+    # Verify Golfre is unified into 1 poem (lines 3607-4296)
+    golfre_segs = [s for s in segments if "Golfre" in s[2]]
+    assert len(golfre_segs) == 1, f"Expected 1 unified Golfre poem, got {len(golfre_segs)}: {golfre_segs}"
+    assert golfre_segs[0][0] == 3607 and golfre_segs[0][1] >= 4290
+
+
+def test_regression_fixture_17_yeats_wind_reeds_clean_frontmatter():
+    """17. Review 11: Yeats The Wind Among the Reeds (#32233) skips production credits and TOC block."""
+    body_path = BODIES_DIR / "pg32233.txt"
+    assert body_path.is_file(), f"Missing prepared body {body_path}"
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "32233", "title": "The Wind Among the Reeds"}
+
+    segments = parse_book_lines(lines, book_meta)
+    titles = [s[2] for s in segments]
+    assert not any("Produced by" in t for t in titles), f"Found production credit in segments: {titles}"
+    assert not any("THE HOSTING OF THE SIDHE" in t and "EVERLASTING VOICES" in t for t in titles), "Found TOC block in segments"
+    assert len(segments) >= 30, f"Expected >=30 poems, got {len(segments)}"
+
+
+def test_regression_fixture_18_quality_gate_quarantines_gutenberg_credits():
+    """18. Review 11: Quality gate quarantines Gutenberg production credits and TOC blocks."""
+    from src.quality_gate import CorpusQualityGate
+
+    gate = CorpusQualityGate()
+    # Meredith Bach PGDP credit
+    rec_pgdp = {
+        "canonical_poem_id": "test_pgdp_1",
+        "author": "W. B. Yeats",
+        "poem_title": "Produced by Meredith Bach and the Online Distributed",
+        "poem_text": "Produced by Meredith Bach and the Online Distributed Proofreading Team at https://www.pgdp.net",
+        "first_publication_year": 1899,
+        "source_edition_year": 1899,
+    }
+    audit_pgdp = gate.audit_record(rec_pgdp)
+    assert audit_pgdp.status == "quarantine", f"PGDP credit should be quarantined: {audit_pgdp}"
+
+    # TOC block masquerading as poem
+    rec_toc = {
+        "canonical_poem_id": "test_toc_1",
+        "author": "W. B. Yeats",
+        "poem_title": "Contents",
+        "poem_text": "THE HOSTING OF THE SIDHE 1\nTHE EVERLASTING VOICES 3\nTHE MOODS 4\nAEDH TELLS OF THE ROSE 5",
+        "first_publication_year": 1899,
+        "source_edition_year": 1899,
+    }
+    audit_toc = gate.audit_record(rec_toc)
+    assert audit_toc.status == "quarantine", f"TOC block should be quarantined: {audit_toc}"
+
+
+def test_regression_fixture_19_hemans_critical_extracts_excluded():
+    """19. Review 12: Hemans (#66785) Critical Extracts From Reviews is excluded."""
+    body_path = BODIES_DIR / "pg66785.txt"
+    if body_path.is_file():
+        lines = body_path.read_text(encoding="utf-8").splitlines()
+        book_meta = {"pg_id": "66785", "title": "The Poetical Works of Felicia Hemans", "author": "Felicia Hemans"}
+        segments = parse_book_lines(lines, book_meta)
+        titles = [s[2].lower() for s in segments]
+        assert not any("critical extracts" in t for t in titles), f"Found Critical Extracts in segments: {titles}"
+
+
+def test_regression_fixture_20_browning_porter_clarke_excluded():
+    """20. Review 12: Browning (#17393) Charlotte Porter & Helen A. Clarke intro and signatures excluded."""
+    body_path = BODIES_DIR / "pg17393.txt"
+    if body_path.is_file():
+        lines = body_path.read_text(encoding="utf-8").splitlines()
+        book_meta = {"pg_id": "17393", "title": "Men and Women", "author": "Robert Browning"}
+        segments = parse_book_lines(lines, book_meta)
+        titles = [s[2].lower() for s in segments]
+        assert not any("charlotte porter" in t or "helen a. clarke" in t for t in titles), f"Found editor names in Browning: {titles}"
+        assert all(s[0] >= 428 for s in segments), f"Expected all poems to start >= 428, got: {[s for s in segments if s[0] < 428]}"
+
+
+def test_regression_fixture_21_hemans_tales_second_series_excluded():
+    """21. Review 12: Hemans (#66785) Tales and Historic Scenes Second Series heading excluded."""
+    body_path = BODIES_DIR / "pg66785.txt"
+    if body_path.is_file():
+        lines = body_path.read_text(encoding="utf-8").splitlines()
+        book_meta = {"pg_id": "66785", "title": "The Poetical Works of Felicia Hemans", "author": "Felicia Hemans"}
+        segments = parse_book_lines(lines, book_meta)
+        titles = [s[2].lower() for s in segments]
+        assert not any("tales and historic scenes" in t and "second series" in t for t in titles)
+        assert not any(t == "second series" for t in titles)
+
+
+def test_regression_fixture_22_shelley_mont_blanc_no_bracketed_note():
+    """22. Review 12: Shelley (#4800) Mont Blanc bracketed publication note is cleanly stripped."""
+    from src.quality_gate import clean_poem_text
+    raw_snippet = """MONT BLANC.
+
+LINES WRITTEN IN THE VALE OF CHAMOUNI.
+
+[Composed in Switzerland, July, 1816 (see date below). Printed at the
+end of the “History of a Six Weeks’ Tour” published by Shelley in 1817,
+and reprinted with “Posthumous Poems”, 1824. Amongst the Boscombe
+manuscripts is a draft of this Ode, mainly in pencil, which has been
+collated by Dr. Garnett.]
+
+1.
+The everlasting universe of things
+Flows through the mind, and rolls its rapid waves"""
+    cleaned = clean_poem_text(raw_snippet)
+    assert "[Composed in Switzerland" not in cleaned
+    assert "collated by Dr. Garnett." not in cleaned
+    assert "The everlasting universe of things" in cleaned
+
+
+def test_regression_fixture_23_amy_lowell_cremona_violin_unified():
+    """23. Review 12: Amy Lowell (#841) The Cremona Violin is a single unified work without orphaned Part Second."""
+    body_path = BODIES_DIR / "pg841.txt"
+    if body_path.is_file():
+        lines = body_path.read_text(encoding="utf-8").splitlines()
+        book_meta = {"pg_id": "841", "title": "Men, Women and Ghosts", "author": "Amy Lowell"}
+        segments = parse_book_lines(lines, book_meta)
+        violin_segs = [s for s in segments if "cremona violin" in s[2].lower()]
+        assert len(violin_segs) == 1, f"Expected 1 Cremona Violin, got {len(violin_segs)}"
+        assert violin_segs[0][0] == 1264 and violin_segs[0][1] >= 2370
+        titles = [s[2].lower() for s in segments]
+        assert "part second" not in titles
+
+
+def test_regression_fixture_24_coleridge_foster_mother_unit_type():
+    """24. Review 12: Coleridge The Foster-Mother's Tale classified as dramatic fragment."""
+    assert SPANS_PATH.is_file()
+    with SPANS_PATH.open(encoding="utf-8-sig") as f:
+        spans = list(csv.DictReader(f))
+    fm = [s for s in spans if s["pg_id"] == "9622" and "foster-mother" in s["poem_title"].lower()]
+    assert len(fm) == 1
+    assert fm[0].get("genre") == "dramatic_verse" or fm[0].get("unit_type") == "dramatic_fragment"
+
+
+def test_regression_fixture_25_provenance_hierarchy_builder(tmp_path):
+    """25. Plan 2: Provenance hierarchy builder creates 4 tiers and registry."""
+    from src.corpus.provenance import ProvenanceBuilder
+    builder = ProvenanceBuilder()
+    tables = builder.build_hierarchy(out_dir=tmp_path / "provenance")
+    assert "source_editions" in tables
+    assert "canonical_works" in tables
+    assert "literary_units" in tables
+    assert "unit_occurrences" in tables
+    assert "poem_unit_registry" in tables
+    assert len(tables["source_editions"]) >= 100
+    assert len(tables["literary_units"]) >= 1000
+
+
+def test_regression_fixture_26_thematic_elemental_longing_motif_classification():
+    """26. Plan 3: Elemental Longing singleton facet is classified as subject motif."""
+    from src.hierarchy import MacroPillar, TwoTierTaxonomy
+    from src.thematic_validation import ThematicEvidenceValidator
+    import numpy as np
+    import pandas as pd
+
+    pillar = MacroPillar(
+        pillar_id=0,
+        title="Elemental Longing",
+        facet_ids=[0],
+        centroid=np.ones(10),
+        top_keywords=["sea", "waves", "water", "ocean"],
+        cohesion_score=0.35,
+        cluster_type="literary_theme",
+        evidence_dossier={}
+    )
+    tax = TwoTierTaxonomy(macro_pillars={0: pillar}, facet_to_macro={0: 0})
+
+    pillar_audit = pd.DataFrame([{
+        "pillar_id": 0,
+        "pillar_title": "Elemental Longing",
+        "cluster_interpretation_type": "literary_theme",
+        "facet_count": 1,
+        "hard_cluster_poems": 50,
+        "hard_cluster_dominant_author": "Algernon Swinburne",
+        "pillar_cluster_author_max_share": 0.20,
+        "scored_confident_poems": 120,
+        "scored_distinct_authors": 25,
+        "scored_dominant_author": "Algernon Swinburne",
+        "pillar_scored_author_max_share": 0.14,
+        "leave_one_author_out_stability": 0.95,
+    }])
+
+    validator = ThematicEvidenceValidator()
+    audit_res = validator.evaluate_thematic_admission(
+        taxonomy=tax,
+        pillar_audit_df=pillar_audit,
+        loao_scores={0: 0.95},
+        macro_scores=np.zeros((10, 1)),
+    )
+    rec = audit_res.iloc[0]
+    assert rec["admission_decision"] == "provisional_literary_theme"
+    assert rec["cluster_interpretation_type"] == "literary_theme"
+    assert rec["hierarchical_coherence"] == "not_applicable_single_facet"
+
 
 
 

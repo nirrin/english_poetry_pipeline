@@ -1,0 +1,274 @@
+{
+  "1019": {
+    "prepared_sha256": "146d9a54608a82bc7f88eb3ba79d738bddc48017ea6ebad8a342562cc5351f84",
+    "lines_sha256": "fc40d6f6fa1bd62cbc91c1c26785aadd8a471670ddf7b5be2c7788147660b1b3",
+    "evidence": "Local Gutenberg prepared edition inspected for Review 13; source-region rule, not independent literary annotation.",
+    "source_url": "https://www.gutenberg.org/ebooks/1019",
+    "regions": [
+      {
+        "start": 5654,
+        "end": 5675,
+        "type": "editorial_prose"
+      }
+    ],
+    "works": []
+  },
+  "1021": {
+    "prepared_sha256": "bae37420845d5322669e4361d5cd67efd5376975d8f8bef0f33b88ab88be00ef",
+    "lines_sha256": "bae37420845d5322669e4361d5cd67efd5376975d8f8bef0f33b88ab88be00ef",
+    "evidence": "Local Gutenberg prepared edition inspected for Review 13; source-region rule, not independent literary annotation.",
+    "source_url": "https://www.gutenberg.org/ebooks/1021",
+    "regions": [
+      {
+        "start": 171,
+        "end": 280,
+        "type": "table_of_contents"
+      }
+    ],
+    "works": []
+  },
+  "13364": {
+    "prepared_sha256": "7a90691ec84a5ceff879738fced57182aba9cd64f4f3d2fe9340313eb4ae0126",
+    "lines_sha256": "946b741380405c47dc2946a674a96b7ca5210129c289ad341dce90ed12893fbf",
+    "evidence": "Local Gutenberg prepared edition inspected for Review 13; source-region rule, not independent literary annotation.",
+    "source_url": "https://www.gutenberg.org/ebooks/13364",
+    "regions": [],
+    "works": [
+      {
+        "title": "Dover Beach",
+        "start": 3962,
+        "end": 4003,
+        "ending": "Where ignorant armies clash by night."
+      }
+    ]
+  },
+  "136": {
+    "prepared_sha256": "ddc1556c23fc3f883cfe54069251302bea5d82b3887cc562cb4780807be106cd",
+    "lines_sha256": "3b1907117e0bd63fbe179a2bf48b738eb88327b64ebc1ecf6df541eecf16f8bf",
+    "evidence": "Local Gutenberg prepared edition inspected for Review 13; source-region rule, not independent literary annotation.",
+    "source_url": "https://www.gutenberg.org/ebooks/136",
+    "regions": [
+      {
+        "start": 57,
+        "end": 147,
+        "type": "table_of_contents"
+      }
+    ],
+    "works": []
+  },
+  "16776": {
+    "prepared_sha256": "b2236e617c6f4eb1eaebbe98830cc75b8002f1b05eb0009c9ecfb7e1282ec19e",
+    "lines_sha256": "ef66d6d39f0f79d72845dee1674f72a1afda93ae4daa0189654c5b0474587742",
+    "evidence": "Local Gutenberg prepared edition inspected for Review 13; source-region rule, not independent literary annotation.",
+    "source_url": "https://www.gutenberg.org/ebooks/16776",
+    "regions": [
+      {
+        "start": 169,
+        "end": 265,
+        "type": "table_of_contents"
+      },
+      {
+        "start": 266,
+        "end": 327,
+        "type": "illustration_list"
+      }
+    ],
+    "works": []
+  },
+  "261": {
+    "prepared_sha256": "ac23a9ce75c2c401930604a10d43577b2ee425a658c68d4d5d756664c122eff5",
+    "lines_sha256": "1e3a158ae99a8c7065d8ade85a43e37f27aa487303de149e5a4f06d4c6870775",
+    "evidence": "Local Gutenberg prepared edition inspected for Review 13; source-region rule, not independent literary annotation.",
+    "source_url": "https://www.gutenberg.org/ebooks/261",
+    "regions": [
+      {
+        "start": 35,
+        "end": 125,
+        "type": "table_of_contents"
+      }
+    ],
+    "works": []
+  },
+  "62833": {
+    "prepared_sha256": "b5604abd8bfe9c492b299bf2d3a0a36612ecd0097e06cdb5f9a954bc792266fa",
+    "lines_sha256": "c439eba45eed0302b7c4b22cc006d3a5e4fc2f0536052de01f0201e5c1277703",
+    "evidence": "Local Gutenberg prepared edition inspected for Review 13; source-region rule, not independent literary annotation.",
+    "source_url": "https://www.gutenberg.org/ebooks/62833",
+    "regions": [],
+    "works": [
+      {
+        "title": "The Fish",
+        "start": 474,
+        "end": 531,
+        "ending": "its youth. The sea grows old in it."
+      }
+    ]
+  },
+  "66785": {
+    "prepared_sha256": "097d96b4e06566c0a840dacefba1459a05979a1c24afc7897a6e710bf7d7eac3",
+    "lines_sha256": "4ba3e1d824459e4a0b1a103d78486c8518c67edf147bf1e84b767db2b3c1b88a",
+    "evidence": "Local Gutenberg prepared edition inspected for Review 13; source-region rule, not independent literary annotation.",
+    "source_url": "https://www.gutenberg.org/ebooks/66785",
+    "regions": [
+      {
+        "start": 63618,
+        "end": 63716,
+        "type": "preface"
+      }
+    ],
+    "works": []
+  },
+  "109": {
+    "prepared_sha256": "b86fabcbe1bc030daf7331e795bfda25e0336792c29c61a660e90d43ab88fab7",
+    "lines_sha256": "f9bf15abe6f316f8d819c6730db1da8f0cc141476fc841a6759167e470f97aaf",
+    "source_url": "https://www.gutenberg.org/ebooks/109",
+    "works": [],
+    "regions": [
+      {
+        "start": 12,
+        "end": 93,
+        "type": "table_of_contents"
+      }
+    ],
+    "evidence": "Review 14 source inspection: explicit contents list / Mary Shelley editorial prefaces and postscript; not independent poem observations."
+  },
+  "4800": {
+    "prepared_sha256": "762d0cf88a39d83612ea49e8caed062a07d5a34bc58f5c037d85034b571c3e3b",
+    "lines_sha256": "fdef6b79a37d1b18d270a07181d2d4ae75c0210eb706d824f049643bb43d6e09",
+    "source_url": "https://www.gutenberg.org/ebooks/4800",
+    "works": [],
+    "regions": [
+      {
+        "start": 1,
+        "end": 743,
+        "type": "preface"
+      },
+      {
+        "start": 744,
+        "end": 844,
+        "type": "table_of_contents"
+      }
+    ],
+    "evidence": "Review 14 source inspection: explicit contents list / Mary Shelley editorial prefaces and postscript; not independent poem observations."
+  },
+  "1280": {
+    "prepared_sha256": "f34a61bde7c84354b3eb4384ccc1b6e2e8e9c6a8d57f9760f7a2066bda0645b0",
+    "lines_sha256": "dde5107332bb7f6669903c7d2d0ee6bc735453141956e7ad1be879fb84fd3a42",
+    "source_url": "https://www.gutenberg.org/ebooks/1280",
+    "evidence": "Review 14 source inspection: alphabetic contents index ends with Zoll, Perry at line 327; The Hill begins at line 332 and ends at 378 before Hod Putt at 383.",
+    "regions": [
+      {
+        "start": 12,
+        "end": 327,
+        "type": "table_of_contents"
+      }
+    ],
+    "works": [
+      {
+        "title": "The Hill",
+        "start": 332,
+        "end": 378,
+        "ending": "One time at Springfield._"
+      }
+    ]
+  },
+  "16950": {
+    "prepared_sha256": "4f32f0782e9fe2ef0b7a51f614ad7b8f0144805855a3623752240f40ceb172a1",
+    "lines_sha256": "48f7709c8f5d8bc8a54ad2a9d3891b3a2fe1afd7b0cab93b02b85d11bab09aa3",
+    "source_url": "https://www.gutenberg.org/ebooks/16950",
+    "evidence": "Review 14 source inspection: CONTENTS at line 54; three collection lists and devotional subdivisions end at 206; main Goblin Market collection begins at 211.",
+    "regions": [
+      {
+        "start": 54,
+        "end": 206,
+        "type": "table_of_contents"
+      }
+    ],
+    "works": []
+  },
+  "591": {
+    "prepared_sha256": "4d7c87c283174ad94e5423f16052586348ca92bca13ad2c218e4739f81642f92",
+    "lines_sha256": "d037fa93fc6d4c40921e442847469129cbb3bccb56694a78b1730d3d9e94b2f9",
+    "source_url": "https://www.gutenberg.org/ebooks/591",
+    "evidence": "Review 14 source inspection: Stars ends with Of so much majesty.; quoted What Do I Care? is separately listed in the contents and begins at 285, ending at 297 before Meadowlarks.",
+    "regions": [],
+    "works": [
+      {
+        "title": "Stars",
+        "start": 253,
+        "end": 280,
+        "ending": "Of so much majesty."
+      },
+      {
+        "title": "What Do I Care?",
+        "start": 285,
+        "end": 297,
+        "ending": "It is my heart that makes my songs, not I."
+      }
+    ]
+  },
+  "313": {
+    "prepared_sha256": "220691433d7f6719074951fc255a31be269b293d1018d71b78fba2d3e3f880df",
+    "lines_sha256": "e18a496aa28c31729a1417fe1e6f4c3c8ebfffbe60701f24ae975825c606b4d2",
+    "source_url": "https://www.gutenberg.org/ebooks/313",
+    "regions": [],
+    "works": [
+      {
+        "title": "Ballade of a Ship",
+        "start": 242,
+        "end": 278,
+        "ending": "Where the bones of the brave in the wave are lying?"
+      },
+      {
+        "title": "Ballade by the Fire",
+        "start": 283,
+        "end": 319,
+        "ending": "As one by one the phantoms go."
+      },
+      {
+        "title": "Ballade of Broken Flutes",
+        "start": 324,
+        "end": 362,
+        "ending": "The broken flutes of Arcady."
+      },
+      {
+        "title": "Ballade of Dead Friends",
+        "start": 367,
+        "end": 403,
+        "ending": "For friends that come and go."
+      }
+    ],
+    "evidence": "Review 14 direct source inspection and HTML corroboration: the four ballades include their ENVOY stanzas before the next independent poem."
+  },
+  "74745": {
+    "prepared_sha256": "722d8f0fe2f6c1f91d3d46b3a8e98ba5cc580af25958af6b723198f5c735c256",
+    "lines_sha256": "4b5a977e753fbcc22af925b3016d2cc53ce11f91cc98db350b3c73b9a47f43f1",
+    "source_url": "https://www.gutenberg.org/ebooks/74745",
+    "regions": [
+      {
+        "start": 1,
+        "end": 64,
+        "type": "front_matter"
+      },
+      {
+        "start": 65,
+        "end": 208,
+        "type": "editorial_prose"
+      },
+      {
+        "start": 213,
+        "end": 318,
+        "type": "table_of_contents"
+      }
+    ],
+    "works": [
+      {
+        "title": "As I Grew Older",
+        "start": 903,
+        "end": 941,
+        "ending": "Of sun!"
+      }
+    ],
+    "evidence": "Review 14 direct source inspection: As I Grew Older includes Shadow / I am black and the My hands! resolution through Of sun! before Aunt Sue\u2019s Stories. The introduction by Carl Van Vechten and contents are non-poem regions."
+  }
+}

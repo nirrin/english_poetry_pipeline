@@ -185,6 +185,7 @@ def test_theme_specific_threshold_calibration():
         assert t.background_std > 0.0
 
 
+@pytest.mark.integration
 def test_residual_discovery_admission_filters():
     """Verify residual discovery admits coherent diverse clusters and rejects author monopolies."""
     engine = ResidualTopicDiscoveryEngine(min_cluster_size=4, max_author_share=0.40)
