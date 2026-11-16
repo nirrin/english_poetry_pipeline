@@ -28,4 +28,4 @@ where = ["."]
 include = ["poetry_pipeline*", "src*"]
 
 [tool.setuptools.package-data]
-"src.corpus" = ["review13_sources.json"]
+"src.corpus" = ["review13_sources.json", "book_profiles.json"]

@@ -61,11 +61,17 @@ def completeness(gid: str, title: str, start: int, end: int, source_hash: str) -
     rule = load_rules().get(str(gid), {})
     if rule and rule['prepared_sha256'] != source_hash:
         return dict(status='ERROR', reason='source_revision_mismatch')
-    for work in rule.get('works', []):
-        if title.strip().casefold().rstrip('.') == work['title'].casefold():
-            ok = start == work['start'] and end == work['end']
-            return dict(status='PASS' if ok else 'FAIL', reason='source_checked_work_boundary',
-                        expected_start=work['start'], expected_end=work['end'])
+    matches = [w for w in rule.get('works', [])
+               if title.strip().casefold().rstrip('.') == w['title'].casefold().rstrip('.')]
+    exact = [w for w in matches if start == w['start'] and end == w['end']]
+    overlapping = [w for w in matches if start <= w['end'] and end >= w['start']]
+    candidates = exact or overlapping or matches
+    if len(candidates) == 1:
+        work = candidates[0]
+        return dict(status='PASS' if exact else 'FAIL', reason='source_checked_work_boundary',
+                    expected_start=work['start'], expected_end=work['end'])
+    if candidates:
+        return dict(status='INSUFFICIENT_DATA', reason='ambiguous_repeated_work_title')
     return dict(status='INSUFFICIENT_DATA', reason='no_checked_end_of_work_evidence')
 
 
@@ -92,7 +98,15 @@ def audit_observation(row: dict, bodies: Path) -> dict:
         model_text = row.get('poem_text')
         if model_text is not None:
             transform = row.get('text_transform', '')
-            if transform == 'clean_poem_text_v1':
+            if transform == 'source_profile_v1':
+                from src.corpus.source_profiles import prepare_span
+                profiled,version,identity=prepare_span(span['source_text'],gid,start,end,span['prepared_sha256'])
+                if version!=transform or row.get('source_profile_id')!=identity:
+                    raise ValueError('Missing or changed source-layout profile identity')
+                from src.quality_gate import clean_poem_text
+                profiled=re.sub(r'\[Illustration(?::[^\]]*)?\]', '', profiled, flags=re.I).strip('\n')
+                reconstructed = re.sub(r'\n{3,}', '\n\n',clean_poem_text(profiled))
+            elif transform == 'clean_poem_text_v1':
                 from src.quality_gate import clean_poem_text
                 reconstructed = re.sub(r'\[Illustration(?::[^\]]*)?\]', '', span['source_text'], flags=re.I).strip('\n')
                 reconstructed = re.sub(r'\n{3,}', '\n\n', clean_poem_text(reconstructed))
@@ -128,7 +142,10 @@ def repair_segments(lines: list[str], gid: str, segments: list[tuple]) -> list[t
     rule = load_rules().get(str(gid), {})
     if not rule or sha256('\n'.join(lines).encode()) != rule['lines_sha256']:
         return segments
-    works = rule.get('works', [])
+    from src.corpus.source_profiles import get_profile
+    profile=get_profile(gid,rule['prepared_sha256'])
+    proposed=profile.get('proposed_works',[]) if profile else []
+    works=list({(w['start'],w['end']):w for w in proposed+rule.get('works', [])}.values())
     kept = []
     for start, end, title in segments:
         if any(start <= w['end'] and end >= w['start'] for w in works):

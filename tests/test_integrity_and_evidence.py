@@ -97,9 +97,9 @@ def test_review13_complete_works_and_six_nonpoems():
             span=source_span(path,work['start'],work['end'])
             assert span['source_text'].rstrip().endswith(work['ending'])
             import re
-            group='review13' if gid in ('13364','62833') else 'review14'
+            group=rule.get('fixture_group','review13' if gid in ('13364','62833') else 'review14')
             suffix=re.sub(r'[^a-z0-9]+','_',work['title'].lower()).strip('_') if len(rule['works'])>1 else 'work'
-            fixture=ROOT/f'tests/fixtures/{group}/pg{gid}_{suffix}.txt'
+            fixture=ROOT/f'tests/fixtures/{group}'/work.get('fixture_name',f'pg{gid}_{suffix}.txt')
             assert span['source_text']==fixture.read_text().rstrip('\n')
             assert completeness(gid,work['title'],work['start'],work['end']-1,span['prepared_sha256'])['status']=='FAIL'
         for region in rule['regions']:
@@ -294,6 +294,8 @@ def test_isolated_pipeline_without_chunk_scoring_and_immutable_revision(tmp_path
     assert content_id(taxonomy_snapshot(output.taxonomy,output.discovery,output.thematic_admission_df))==revision
     assert all(p.evidence_dossier['taxonomy_revision']==revision for p in output.taxonomy.macro_pillars.values())
     assert 'llm_api_key' not in manifest['configuration']
+    assert 'src/corpus/book_profiles.json' in manifest['code_files']
+    assert (tmp_path/'run/code/src/corpus/book_profiles.json').exists()
     assert (tmp_path/'run/fitted_arrays.npz').exists() and (tmp_path/'run/artifact_hashes.json').exists()
     assert output.chunk_evidence_df.empty
     assert not (tmp_path/'topics').exists() and not (tmp_path/'quality').exists()

@@ -1,5 +1,7 @@
 # Poem verification continuation — Review 14
 
+> Superseded by [Review 15](POEM_VERIFICATION_REVIEW15.md), which withdraws insufficient earlier corroborations and updates the source-reassembly queue. The counts below are historical.
+
 A complete **source-comparison pass** has now covered all **8,555 retained observations across 150 Gutenberg books**. The initial Review 13 migration had already removed 11 non-poem observations from the original 8,566-record B file.
 
 This pass downloaded and froze each book's HTML file, checked its Gutenberg identifier, and compared its complete HTML work blocks with the frozen plain-text source and reconstructed model text. HTML and plain text are **two formats of the same digitized edition**, not two independent published editions. These results are structural source evidence, not independent human literary or date judgments.

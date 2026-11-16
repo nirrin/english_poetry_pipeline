@@ -1,0 +1,92 @@
+"""Checked source artifacts can be removed without certifying unreviewed works."""
+import csv
+import importlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import pytest
+from src.corpus.integrity import source_span,audit_observation,completeness,sha256
+from src.corpus.source_profiles import get_profile,prepare_span
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def test_packaged_profile_matches_manifest():
+    assert json.loads((ROOT/'src/corpus/book_profiles.json').read_text())==json.loads((ROOT/'manifests/integrity/book_profiles.json').read_text())
+
+
+def test_changed_edition_cannot_use_layout_profile():
+    with pytest.raises(ValueError,match='different prepared source'):
+        get_profile('679','wrong source hash')
+
+
+@pytest.mark.corpus
+def test_harper_profile_reassembles_42_units_and_does_not_certify_them():
+    source=ROOT/'data/prepared/bodies/pg679.txt'
+    if not source.exists():pytest.skip('Frozen local source required')
+    profile=get_profile('679',sha256(source.read_bytes()))
+    assert len(profile['proposed_works'])==42
+    assert all(w['human_verified'] is False and w['status']=='source_layout_proposal' for w in profile['proposed_works'])
+    parser=importlib.import_module('scripts.02c_parse_and_segment')
+    segments=parser.parse_book_lines(source.read_text().splitlines(),{'pg_id':'679'})
+    assert len(segments)==42
+    assert any((a,b)==(94,144) for a,b,t in segments)
+    assert not any(t.startswith('2 My') or t.startswith('4 The Crocuses') for a,b,t in segments)
+    unreviewed=next(w for w in profile['proposed_works'] if w['start']==348)
+    assert completeness('679',unreviewed['title'],unreviewed['start'],unreviewed['end'],profile['prepared_sha256'])['status']=='INSUFFICIENT_DATA'
+
+
+@pytest.mark.corpus
+def test_reviewed_extraction_removes_only_profiled_artifacts_and_reconstructs(tmp_path):
+    source=ROOT/'data/prepared/bodies/pg679.txt'
+    if not source.exists():pytest.skip('Frozen local source required')
+    span=source_span(source,94,144)
+    clean,version,identity=prepare_span(span['source_text'],'679',94,144,span['prepared_sha256'])
+    assert "2 MY MOTHER'S KISS." not in clean and '(1)' not in clean
+    assert 'The music of her voice is stilled' in clean
+    assert clean.endswith("At our Redeemer's feet.")
+    assert len([x for x in clean.splitlines() if x.strip()])==37
+    fields=dict(pg_id='679',start_line=94,end_line=144,poem_title="My Mother's Kiss",poet='Frances E. W. Harper',
+        boundary_verified='true',is_complete='true',genre='poetry',is_translation='false',first_publication_year='',date_verified='false',reviewer='TEST ONLY')
+    inp=tmp_path/'reviewed_fixture.csv';out=tmp_path/'extracted.csv'
+    with inp.open('w',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=list(fields));writer.writeheader();writer.writerow(fields)
+    subprocess.run([sys.executable,str(ROOT/'scripts/03_extract.py'),'--bodies',str(source.parent),'--spans',str(inp),'--out',str(out)],check=True,capture_output=True)
+    with out.open(encoding='utf-8-sig') as f:row=next(csv.DictReader(f))
+    assert row['text_transform']==version=='source_profile_v1'
+    assert row['source_profile_id']==identity
+    row['canonical_poem_id']='TEST-P1'
+    assert audit_observation(row,source.parent)['reconstruction_status']=='PASS'
+    row['source_profile_id']='tampered'
+    assert audit_observation(row,source.parent)['status']=='ERROR'
+    with pytest.raises(ValueError,match='complete proposed work span'):
+        prepare_span(span['source_text'],'679',94,116,span['prepared_sha256'])
+
+
+@pytest.mark.corpus
+def test_lays_are_four_narrative_units_not_their_prose_introductions():
+    source=ROOT/'data/prepared/bodies/pg847.txt'
+    if not source.exists():pytest.skip('Frozen local source required')
+    profile=get_profile('847',sha256(source.read_bytes()))
+    parser=importlib.import_module('scripts.02c_parse_and_segment')
+    segments=parser.parse_book_lines(source.read_text().splitlines(),{'pg_id':'847'})
+    assert len(segments)==4
+    assert (657,1459,'Horatius') in segments
+    assert all(w['unit_type']=='narrative_work' and not w['human_verified'] for w in profile['proposed_works'])
+    assert completeness('847','Virginia',2899,3262,profile['prepared_sha256'])['status']=='INSUFFICIENT_DATA'
+    for a,b,t in segments:assert not any(a<=y and b>=x for x,y in [(1,656),(1466,1720),(2649,2896),(3269,3423)])
+
+
+@pytest.mark.corpus
+def test_strange_meeting_retains_variants_without_appending_them():
+    source=ROOT/'data/prepared/bodies/pg1034.txt'
+    if not source.exists():pytest.skip('Frozen local source required')
+    parser=importlib.import_module('scripts.02c_parse_and_segment')
+    segments=parser.parse_book_lines(source.read_text().splitlines(),{'pg_id':'1034'})
+    assert (157,203,'Strange Meeting') in segments
+    assert not any(a<=234 and b>=210 for a,b,t in segments)
+    rules=json.loads((ROOT/'src/corpus/review13_sources.json').read_text())['1034']
+    assert len(rules['variants'])==2 and all(v['variant_of']=='Strange Meeting' for v in rules['variants'])
+    text=source_span(source,157,203)['source_text']
+    assert text.endswith('Let us sleep now . . ."') and 'Another Version' not in text

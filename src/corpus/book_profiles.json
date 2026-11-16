@@ -1,0 +1,2283 @@
+{
+  "679": {
+    "prepared_sha256": "aee22f583bb4f7f297ede1ccfb912658efa525ae264aecc16d69d4aa586ba927",
+    "lines_sha256": "63e744abd4270b818ed378fd88398a5579df286ab88c39a967a21d51c53583e7",
+    "source_url": "https://www.gutenberg.org/ebooks/679",
+    "evidence": "Review 15: bare printed poem headings, collection contents, numbered running heads and explicit folios inspected. Forty-two proposed units; not human certification. Some running heads name different works (ONLY A WORD, SIGNING THE PLEDGE); those inconsistencies are retained in the artifact ledger.",
+    "proposed_works": [
+      {
+        "title": "My Mother's Kiss",
+        "start": 94,
+        "end": 144,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "A Grain Of Sand",
+        "start": 149,
+        "end": 189,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "The Crocuses",
+        "start": 192,
+        "end": 235,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "The Present Age",
+        "start": 240,
+        "end": 345,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Dedication Poem",
+        "start": 348,
+        "end": 432,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "A Double Standard",
+        "start": 436,
+        "end": 514,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Our Hero",
+        "start": 519,
+        "end": 591,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "The Dying Bondman",
+        "start": 595,
+        "end": 647,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "A Little Child Shall Lead Them",
+        "start": 650,
+        "end": 716,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "The Sparrow's Fall",
+        "start": 720,
+        "end": 758,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "God Bless Our Native Land",
+        "start": 763,
+        "end": 783,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Dandelions",
+        "start": 789,
+        "end": 827,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "The Building",
+        "start": 831,
+        "end": 864,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Home, Sweet Home",
+        "start": 868,
+        "end": 930,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "The Pure In Heart Shall See God",
+        "start": 934,
+        "end": 981,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "He \"Had Not Where To Lay His Head",
+        "start": 985,
+        "end": 1019,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Go Work In My Vineyard",
+        "start": 1023,
+        "end": 1080,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Renewal Of Strength",
+        "start": 1084,
+        "end": 1107,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Jamie's Puzzle",
+        "start": 1111,
+        "end": 1169,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Truth",
+        "start": 1173,
+        "end": 1225,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Death Of The Old Sea King",
+        "start": 1229,
+        "end": 1286,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Save The Boys",
+        "start": 1290,
+        "end": 1330,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Nothing And Something",
+        "start": 1335,
+        "end": 1400,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Vashti",
+        "start": 1404,
+        "end": 1500,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Thank God For Little Children",
+        "start": 1504,
+        "end": 1532,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "The Martyr Of Alabama",
+        "start": 1536,
+        "end": 1666,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "The Night Of Death",
+        "start": 1670,
+        "end": 1761,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Mother's Treasures",
+        "start": 1765,
+        "end": 1814,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "The Refiner's Gold",
+        "start": 1818,
+        "end": 1866,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "A Story Of The Rebellion",
+        "start": 1871,
+        "end": 1925,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Burial Of Sarah",
+        "start": 1929,
+        "end": 1986,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Going East",
+        "start": 1990,
+        "end": 2057,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "The Hermit's Sacrifice",
+        "start": 2062,
+        "end": 2173,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Songs For The People",
+        "start": 2177,
+        "end": 2216,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Let The Light Enter",
+        "start": 2221,
+        "end": 2256,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "An Appeal To My Countrywomen",
+        "start": 2260,
+        "end": 2337,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Then And Now",
+        "start": 2342,
+        "end": 2480,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Maceo",
+        "start": 2484,
+        "end": 2569,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "completeness_note": "Conflicting running-head titles (ONLY A WORD / SIGNING THE PLEDGE). This is a provisional source-layout span, not established full-work completeness; compare an independent print edition."
+      },
+      {
+        "title": "Fishers Of Men",
+        "start": 2573,
+        "end": 2644,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "completeness_note": "Conflicting running-head titles (ONLY A WORD / SIGNING THE PLEDGE). This is a provisional source-layout span, not established full-work completeness; compare an independent print edition."
+      },
+      {
+        "title": "The Lost Bells",
+        "start": 2649,
+        "end": 2735,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "Do Not Cheer, Men Are Dying, Said Capt. Phillips, in the Spanish-American War",
+        "start": 2740,
+        "end": 2799,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      },
+      {
+        "title": "The Burdens Of All",
+        "start": 2804,
+        "end": 2840,
+        "status": "source_layout_proposal",
+        "human_verified": false
+      }
+    ],
+    "omitted_lines": [
+      {
+        "line": 116,
+        "text": "  (1)",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 119,
+        "text": "  2 MY MOTHER'S KISS.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 147,
+        "text": "  A GRAIN OF SAND. 3",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 180,
+        "text": "  4 THE CROCUSES.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 210,
+        "text": "  THE CROCUSES.  5",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 238,
+        "text": "  6 THE PRESENT AGE.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 268,
+        "text": "  THE PRESENT AGE. 7",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 299,
+        "text": "  8 THE PRESENT AGE.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 330,
+        "text": "  DEDICATION POEM. 9",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 360,
+        "text": "  10 DEDICATION POEM.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 391,
+        "text": "  DEDICATION POEM.  11",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 422,
+        "text": "  12 A DOUBLE STANDARD.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 454,
+        "text": "  A DOUBLE STANDARD. 13",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 486,
+        "text": "  14 A DOUBLE STANDARD.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 517,
+        "text": "  OUR HERO. 15",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 547,
+        "text": "  16 OUR HERO.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 578,
+        "text": "  THE DYING BONDMAN. 17",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 608,
+        "text": "  18 THE DYING BONDMAN.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 639,
+        "text": "  \"A LITTLE CHILD SHALL LEAD THEM.\" 19",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 667,
+        "text": "  * The Temperance Band,",
+        "kind": "marked_editorial_footnote"
+      },
+      {
+        "line": 672,
+        "text": "  20 \"A LITTLE CHILD SHALL LEAD THEM.\"",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 703,
+        "text": "  THE SPARROW'S FALL. 21",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 733,
+        "text": "  22 THE SPARROW'S FALL.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 761,
+        "text": "  GOD BLESS OUR NATIVE LAND. 23",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 786,
+        "text": "  24 DANDELIONS.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 817,
+        "text": "  THE BUILDING. 25",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 849,
+        "text": "  26 HOME, SWEET HOME.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 879,
+        "text": "  HOME, SWEET HOME. 27",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 910,
+        "text": "  28 THE PURE IN HEART SHALL SEE GOD.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 942,
+        "text": "  THE PURE IN HEART SHALL SEE GOD. 29",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 973,
+        "text": "  30 NOWHERE TO LAY HIS HEAD.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1003,
+        "text": "  GO WORK IN MY VINEYARD. 31",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1031,
+        "text": "  32 GO WORK IN MY VINEYARD.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1062,
+        "text": "  RENEWAL OF STRENGTH. 33",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1092,
+        "text": "  34 JAMIE'S PUZZLE.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1119,
+        "text": "  JAMIE'S PUZZLE. 35",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1151,
+        "text": "  36 TRUTH.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1183,
+        "text": "  TRUTH. 37",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1214,
+        "text": "  38 DEATH OF THE OLD SEA KING.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1245,
+        "text": "  DEATH OF THE OLD SEA KING. 39",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1276,
+        "text": "  40 SAVE THE BOYS.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1305,
+        "text": "  SAVE THE BOYS. 41",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1333,
+        "text": "  42 NOTHING AND SOMETHING.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1362,
+        "text": "  NOTHING AND SOMETHING. 43",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1395,
+        "text": "  44 VASHTI.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1425,
+        "text": "  VASHTI. 45",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1456,
+        "text": "  46 VASHTI.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1487,
+        "text": "  THANK GOD FOR LITTLE CHILDREN. 47",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1517,
+        "text": "  48 THANK GOD FOR LITTLE CHILDREN.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1555,
+        "text": "  (49)",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1558,
+        "text": "  50 THE MARTYR OF ALABAMA.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1589,
+        "text": "  THE MARTYR OF ALABAMA. 51",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1620,
+        "text": "  52 THE MARTYR OF ALABAMA.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1651,
+        "text": "  THE NIGHT OF DEATH. 53",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1681,
+        "text": "  54 THE NIGHT OF DEATH.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1712,
+        "text": "  THE NIGHT OF DEATH. 55",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1743,
+        "text": "  56 MOTHER'S TREASURES.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1776,
+        "text": "  MOTHER'S TREASURES. 57",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1809,
+        "text": "  58 THE REFINER'S GOLD.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1841,
+        "text": "  THE REFINER'S GOLD. 59",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1869,
+        "text": "  60 A STORY OF THE REBELLION.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1902,
+        "text": "  A STORY OF THE REBELLION. 61",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1935,
+        "text": "  62 BURIAL OF SARAH.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1966,
+        "text": "  BURIAL OF SARAH. 63",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 1998,
+        "text": "  64 GOING EAST.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2029,
+        "text": "  GOING EAST. 65",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2060,
+        "text": "  66 THE HERMIT'S SACRIFICE.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2093,
+        "text": "  THE HERMIT'S SACRIFICE. 67",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2124,
+        "text": "  68 THE HERMIT'S SACRIFICE.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2155,
+        "text": "  SONGS FOR THE PEOPLE. 69",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2188,
+        "text": "  70 SONGS FOR THE PEOPLE.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2219,
+        "text": "  LET THE LIGHT ENTER. 71",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2251,
+        "text": "  72 AN APPEAL TO MY COUNTRYWOMEN.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2283,
+        "text": "  AN APPEAL TO MY COUNTRYWOMEN. 73",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2314,
+        "text": "  74 AN APPEAL TO MY COUNTRYWOMEN.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2340,
+        "text": "  THEN AND NOW. 75",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2373,
+        "text": "  76 THEN AND NOW.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2404,
+        "text": "  THEN AND NOW. 77",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2434,
+        "text": "  78 THEN AND NOW.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2465,
+        "text": "  MACEO. 79",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2497,
+        "text": "  80 MACEO.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2528,
+        "text": "  MACEO. 81",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2559,
+        "text": "  82 ONLY A WORD.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2586,
+        "text": "  \"FISHERS OF MEN.\" 83",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2619,
+        "text": "  84 SIGNING THE PLEDGE.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2647,
+        "text": "  THE LOST BELLS. 85",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2682,
+        "text": "  86 THE LOST BELLS.",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2715,
+        "text": "  THE LOST BELLS. 87",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2738,
+        "text": "  88 \"DO NOT CHEER, MEN ARE DYING.\"",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2769,
+        "text": "  \"DO NOT CHEER, MEN ARE DYING.\" 89",
+        "kind": "printed_page_number_or_running_header"
+      },
+      {
+        "line": 2802,
+        "text": "  90 THE BURDENS OF ALL.",
+        "kind": "printed_page_number_or_running_header"
+      }
+    ]
+  },
+  "847": {
+    "prepared_sha256": "baf0741dcbcbb92c0ace51dc1efbb9a799e0085229344ab98c9c579267d64796",
+    "lines_sha256": "d170c4a4e2c860cdbbdf3584e109782da1ca408f87ea913a366bc6d434a77868",
+    "source_url": "https://www.gutenberg.org/ebooks/847",
+    "evidence": "Review 15: four named lays distinguished from their same-titled historical prose introductions. Numbered sections belong to their parent lay. These are source-layout candidates, not certification against an independent print edition.",
+    "proposed_works": [
+      {
+        "title": "Horatius",
+        "start": 657,
+        "end": 1459,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "narrative_work"
+      },
+      {
+        "title": "The Battle of the Lake Regillus",
+        "start": 1722,
+        "end": 2642,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "narrative_work"
+      },
+      {
+        "title": "Virginia",
+        "start": 2899,
+        "end": 3262,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "narrative_work",
+        "completeness_note": "The printed source ends with a dotted row at 3262; full literary-work completeness remains unadjudicated."
+      },
+      {
+        "title": "The Prophecy of Capys",
+        "start": 3426,
+        "end": 3813,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "narrative_work"
+      }
+    ],
+    "omitted_lines": []
+  },
+  "13646": {
+    "prepared_sha256": "2f3fb0fd76237912cdb95bef6690a52a843644a4d56c0801a4e354eefe20b441",
+    "lines_sha256": "3c227a429f6e5ef7c3ebe876e29c84b88fec5a76a00141ccad12cd0ed04169cb",
+    "source_url": "https://www.gutenberg.org/ebooks/13646",
+    "evidence": "Review 16: 113 ordered explicit rhyme containers, each matched to one complete four-line plain-text group; introductory verse retained. Philoe/Philœ format transcription recorded. No human or date certification.",
+    "proposed_works": [
+      {
+        "title": "There was an Old Derry down Derry, who loved to see little folks",
+        "start": 31,
+        "end": 34,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "verse_dedication",
+        "html_unit_id": "rhyme1_intro",
+        "html_line": 443,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man with a nose,",
+        "start": 57,
+        "end": 60,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_1",
+        "html_line": 484,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Person of Smyrna,",
+        "start": 64,
+        "end": 67,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_2",
+        "html_line": 491,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man on a hill,",
+        "start": 71,
+        "end": 74,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_3",
+        "html_line": 498,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Chili,",
+        "start": 78,
+        "end": 81,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_4",
+        "html_line": 505,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man with a gong,",
+        "start": 85,
+        "end": 88,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_5",
+        "html_line": 513,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Kilkenny,",
+        "start": 92,
+        "end": 95,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_6",
+        "html_line": 520,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Columbia,",
+        "start": 99,
+        "end": 102,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_7",
+        "html_line": 528,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man in a tree,",
+        "start": 106,
+        "end": 109,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_8",
+        "html_line": 535,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Lady of Chertsey,",
+        "start": 113,
+        "end": 116,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_9",
+        "html_line": 542,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady whose chin",
+        "start": 120,
+        "end": 123,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_10",
+        "html_line": 549,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man with a flute,--",
+        "start": 127,
+        "end": 130,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_11",
+        "html_line": 556,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Portugal,",
+        "start": 134,
+        "end": 137,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_12",
+        "html_line": 563,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Ischia,",
+        "start": 141,
+        "end": 144,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_13",
+        "html_line": 570,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Vienna,",
+        "start": 148,
+        "end": 151,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_14",
+        "html_line": 577,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man in a boat,",
+        "start": 155,
+        "end": 158,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_15",
+        "html_line": 584,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Buda,",
+        "start": 162,
+        "end": 165,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_16",
+        "html_line": 591,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Moldavia,",
+        "start": 169,
+        "end": 172,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_17",
+        "html_line": 598,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Hurst,",
+        "start": 176,
+        "end": 179,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_18",
+        "html_line": 605,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Madras,",
+        "start": 183,
+        "end": 186,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_19",
+        "html_line": 612,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Dover,",
+        "start": 190,
+        "end": 193,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_20",
+        "html_line": 619,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Leeds,",
+        "start": 197,
+        "end": 200,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_21",
+        "html_line": 626,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Cadiz,",
+        "start": 204,
+        "end": 207,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_22",
+        "html_line": 633,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of the Isles,",
+        "start": 211,
+        "end": 214,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_23",
+        "html_line": 640,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Basing,",
+        "start": 218,
+        "end": 221,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_24",
+        "html_line": 647,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man who supposed",
+        "start": 225,
+        "end": 228,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_25",
+        "html_line": 654,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person whose habits",
+        "start": 232,
+        "end": 235,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_26",
+        "html_line": 661,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of the West,",
+        "start": 239,
+        "end": 242,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_27",
+        "html_line": 668,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Marseilles,",
+        "start": 246,
+        "end": 249,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_28",
+        "html_line": 675,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of the Wrekin,",
+        "start": 253,
+        "end": 256,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_29",
+        "html_line": 682,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady whose nose",
+        "start": 260,
+        "end": 263,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_30",
+        "html_line": 689,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Norway,",
+        "start": 267,
+        "end": 270,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_31",
+        "html_line": 696,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Apulia,",
+        "start": 274,
+        "end": 277,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_32",
+        "html_line": 703,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Quebec,--",
+        "start": 281,
+        "end": 284,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_33",
+        "html_line": 710,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Bute,",
+        "start": 288,
+        "end": 291,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_34",
+        "html_line": 717,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Philoe,",
+        "start": 295,
+        "end": 298,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_35",
+        "html_line": 724,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": "plain Philoe / HTML Philœ"
+      },
+      {
+        "title": "There was an Old Man with a poker,",
+        "start": 302,
+        "end": 305,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_36",
+        "html_line": 731,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Prague,",
+        "start": 309,
+        "end": 312,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_37",
+        "html_line": 738,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Peru,",
+        "start": 316,
+        "end": 319,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_38",
+        "html_line": 745,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of the North,",
+        "start": 323,
+        "end": 326,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_39",
+        "html_line": 752,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Troy,",
+        "start": 330,
+        "end": 333,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_40",
+        "html_line": 759,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Mold,",
+        "start": 337,
+        "end": 340,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_41",
+        "html_line": 766,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Tring,",
+        "start": 344,
+        "end": 347,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_42",
+        "html_line": 773,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Nepaul,",
+        "start": 351,
+        "end": 354,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_43",
+        "html_line": 780,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of the Nile,",
+        "start": 358,
+        "end": 361,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_44",
+        "html_line": 787,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of th' Abruzzi,",
+        "start": 365,
+        "end": 368,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_45",
+        "html_line": 794,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Calcutta,",
+        "start": 372,
+        "end": 375,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_46",
+        "html_line": 801,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Rhodes,",
+        "start": 379,
+        "end": 382,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_47",
+        "html_line": 809,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of the South,",
+        "start": 386,
+        "end": 389,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_48",
+        "html_line": 816,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Melrose,",
+        "start": 393,
+        "end": 396,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_49",
+        "html_line": 824,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of the Dee,",
+        "start": 400,
+        "end": 403,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_50",
+        "html_line": 831,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Lucca,",
+        "start": 407,
+        "end": 410,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_51",
+        "html_line": 839,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Coblenz,",
+        "start": 414,
+        "end": 417,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_52",
+        "html_line": 846,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Bohemia,",
+        "start": 421,
+        "end": 424,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_53",
+        "html_line": 853,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Corfu,",
+        "start": 428,
+        "end": 431,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_54",
+        "html_line": 860,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Vesuvius,",
+        "start": 435,
+        "end": 438,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_55",
+        "html_line": 868,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Dundee,",
+        "start": 442,
+        "end": 445,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_56",
+        "html_line": 875,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Lady whose folly",
+        "start": 449,
+        "end": 452,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_57",
+        "html_line": 883,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man on some rocks,",
+        "start": 456,
+        "end": 459,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_58",
+        "html_line": 898,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Rheims,",
+        "start": 463,
+        "end": 466,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_59",
+        "html_line": 906,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Leghorn,",
+        "start": 470,
+        "end": 473,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_60",
+        "html_line": 913,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man in a pew,",
+        "start": 477,
+        "end": 480,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_61",
+        "html_line": 921,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Jamaica,",
+        "start": 484,
+        "end": 487,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_62",
+        "html_line": 928,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man who said, \"How",
+        "start": 491,
+        "end": 494,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_63",
+        "html_line": 936,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Troy,",
+        "start": 498,
+        "end": 501,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_64",
+        "html_line": 943,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Hull,",
+        "start": 505,
+        "end": 508,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_65",
+        "html_line": 951,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Dutton,",
+        "start": 512,
+        "end": 515,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_66",
+        "html_line": 958,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man who said, \"Hush!",
+        "start": 519,
+        "end": 522,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_67",
+        "html_line": 966,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Russia,",
+        "start": 526,
+        "end": 529,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_68",
+        "html_line": 973,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Tyre,",
+        "start": 533,
+        "end": 536,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_69",
+        "html_line": 981,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Bangor,",
+        "start": 540,
+        "end": 543,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_70",
+        "html_line": 988,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of the East,",
+        "start": 547,
+        "end": 550,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_71",
+        "html_line": 996,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of the Coast,",
+        "start": 554,
+        "end": 557,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_72",
+        "html_line": 1003,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Kamschatka,",
+        "start": 561,
+        "end": 564,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_73",
+        "html_line": 1011,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Gretna,",
+        "start": 568,
+        "end": 571,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_74",
+        "html_line": 1018,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man with a beard,",
+        "start": 575,
+        "end": 578,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_75",
+        "html_line": 1026,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Berlin,",
+        "start": 582,
+        "end": 585,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_76",
+        "html_line": 1033,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of the West,",
+        "start": 589,
+        "end": 592,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_77",
+        "html_line": 1041,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Cheadle",
+        "start": 596,
+        "end": 599,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_78",
+        "html_line": 1048,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Anerley,",
+        "start": 603,
+        "end": 606,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_79",
+        "html_line": 1056,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Wales,",
+        "start": 610,
+        "end": 613,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_80",
+        "html_line": 1063,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Welling,",
+        "start": 617,
+        "end": 620,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_81",
+        "html_line": 1071,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Tartary,",
+        "start": 624,
+        "end": 627,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_82",
+        "html_line": 1078,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Whitehaven,",
+        "start": 631,
+        "end": 634,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_83",
+        "html_line": 1086,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Sweden,",
+        "start": 638,
+        "end": 641,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_84",
+        "html_line": 1093,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Chester,",
+        "start": 645,
+        "end": 648,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_85",
+        "html_line": 1101,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of the Cape,",
+        "start": 652,
+        "end": 655,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_86",
+        "html_line": 1108,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Burton,",
+        "start": 659,
+        "end": 662,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_87",
+        "html_line": 1116,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Ems",
+        "start": 666,
+        "end": 669,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_88",
+        "html_line": 1123,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Girl of Majorca,",
+        "start": 673,
+        "end": 676,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_89",
+        "html_line": 1131,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Poole,",
+        "start": 680,
+        "end": 683,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_90",
+        "html_line": 1138,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Lady of Prague,",
+        "start": 687,
+        "end": 690,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_91",
+        "html_line": 1146,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Parma,",
+        "start": 694,
+        "end": 697,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_92",
+        "html_line": 1153,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Sparta,",
+        "start": 701,
+        "end": 704,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_93",
+        "html_line": 1161,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man on whose nose",
+        "start": 708,
+        "end": 711,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_94",
+        "html_line": 1168,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Turkey,",
+        "start": 715,
+        "end": 718,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_95",
+        "html_line": 1176,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Aôsta",
+        "start": 722,
+        "end": 725,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_96",
+        "html_line": 1183,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Person of Crete,",
+        "start": 729,
+        "end": 732,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_97",
+        "html_line": 1191,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Clare,",
+        "start": 736,
+        "end": 739,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_98",
+        "html_line": 1198,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Dorking,",
+        "start": 743,
+        "end": 746,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_99",
+        "html_line": 1206,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Cape Horn,",
+        "start": 750,
+        "end": 753,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_100",
+        "html_line": 1214,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an old Person of Cromer,",
+        "start": 757,
+        "end": 760,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_101",
+        "html_line": 1222,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of the Hague,",
+        "start": 764,
+        "end": 767,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_102",
+        "html_line": 1230,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Spain,",
+        "start": 771,
+        "end": 774,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_103",
+        "html_line": 1238,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man who said, \"Well!",
+        "start": 778,
+        "end": 781,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_104",
+        "html_line": 1246,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man with an Owl,",
+        "start": 785,
+        "end": 788,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_105",
+        "html_line": 1254,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man in a casement,",
+        "start": 792,
+        "end": 795,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_106",
+        "html_line": 1262,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Person of Ewell,",
+        "start": 799,
+        "end": 802,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_107",
+        "html_line": 1270,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man of Peru.",
+        "start": 806,
+        "end": 809,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_108",
+        "html_line": 1278,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was an Old Man with a beard,",
+        "start": 813,
+        "end": 816,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_109",
+        "html_line": 1286,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady whose eyes",
+        "start": 820,
+        "end": 823,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_110",
+        "html_line": 1293,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady of Ryde,",
+        "start": 827,
+        "end": 830,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_111",
+        "html_line": 1301,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      },
+      {
+        "title": "There was a Young Lady whose bonnet",
+        "start": 834,
+        "end": 837,
+        "status": "source_layout_proposal",
+        "human_verified": false,
+        "unit_type": "independent_poem",
+        "html_unit_id": "rhyme1_112",
+        "html_line": 1308,
+        "html_sha256": "ff3048909cb99d442ee08c29e05daf51cbddd7a1c73700f496039b512451d3bc",
+        "evidence_type": "closed_explicit_verse_container",
+        "format_difference": ""
+      }
+    ],
+    "omitted_lines": []
+  }
+}

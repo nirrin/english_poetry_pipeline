@@ -45,6 +45,8 @@ class EditionHTML(HTMLParser):
     def handle_starttag(self,tag,attrs):
         if tag=='br':
             for index in self.stack:self.elements[index].line_breaks+=1
+            if not self.stack or not self.elements[self.stack[-1]].blocked:
+                self.fragments.append('\n')
         attrs=dict(attrs);parent=self.stack[-1] if self.stack else -1
         identifier=attrs.get('id','');classes=attrs.get('class','')
         blocked=(self.elements[parent].blocked if parent>=0 else False) or tag in {'head','script','style','sup'}
@@ -112,11 +114,97 @@ class EditionHTML(HTMLParser):
                 next_heading_line=marker_line or (self.elements[next_heading].source_line if next_heading is not None else None),
                 verse_containers=len(verse_nodes),explicit_verse_paragraphs=sum(e.tag=='p' and e.line_breaks>=3 and not self.text(e).strip().startswith('[') for e in self.elements if heading.end<=e.begin<stop and not e.blocked),preformatted_verse_blocks=sum(e.tag=='pre' and len([x for x in self.text(e).splitlines() if x.strip()])>=3 for e in self.elements if heading.end<=e.begin<stop and not e.blocked),
                 toc_targets=sorted(set(references))))
+        toc_blocks=self.toc_heading_blocks()
+        superseded={b['html_heading_line'] for b in toc_blocks} | getattr(self,'_toc_excluded_heading_lines',set())
+        blocks=[b for b in blocks if b['html_heading_line'] not in superseded]
+        blocks.extend(toc_blocks)
         blocks.extend(self.toc_paragraph_blocks())
         blocks.extend(self.explicit_rhyme_blocks())
         for b in blocks:
+            current=b['title'].strip();following=(b.get('next_heading') or '').strip()
+            bare_current=re.sub(r'^\d+\s+|\s+\d+$','',current).strip()
+            bare_following=re.sub(r'^\d+\s+|\s+\d+$','',following).strip()
+            if (current!=bare_current or following!=bare_following) and len(normalize(bare_current))>=3 and normalize(bare_current)==normalize(bare_following):
+                b['boundary_ambiguous']=True
+                b['boundary_ambiguity_reason']='repeated_title_with_folio_is_not_an_independent_work_ending'
             alias=re.sub(r'^\s*[IVXLCDM]+[.)]?\s*\n\s*','',b['title'])
             b['title_alias_key']=normalize(alias)
+        return blocks
+
+    @staticmethod
+    def toc_entry_key(text):
+        text=re.sub(r"(?:\.\s*){2,}\s*\d*\s*$",'',text.strip())
+        return normalize(text)
+
+    def toc_heading_blocks(self):
+        """Use an explicit contents list to handle inconsistent HTML heading levels.
+
+        Bare, uniquely occurring TOC titles define work starts. Numeric page
+        headers do not; internal headings absent from the TOC stay inside a work.
+        Duplicated generic titles are left to the original comparison/review path.
+        """
+        contents=next((e for e in self.elements if not e.blocked and e.tag in ('p','h1','h2','h3','h4','h5','h6')
+            and normalize(self.text(e)) in ('contents','tableofcontents','index')),None)
+        if contents is None:return []
+        keys=set();first=None
+        for e in self.elements:
+            if e.blocked or e.begin<contents.end or e.tag not in ('p','pre','li','td','h1','h2','h3','h4','h5','h6'):continue
+            text=self.text(e).strip();key=normalize(text)
+            if e.tag.startswith('h') and key in keys and len(key)>1 and not re.fullmatch(r'[IVXLCDM\d.]+',text,re.I):
+                first=e;break
+            for line in text.splitlines():
+                cleaned=self.toc_entry_key(line)
+                if cleaned and len(line.split())<=24:keys.add(cleaned)
+        if first is None:return []
+        self._toc_excluded_heading_lines={self.elements[i].source_line for i in self.headings if self.elements[i].begin<first.begin}
+        for index in self.headings:
+            element=self.elements[index]
+            label=self.text(element).strip()
+            stripped=re.sub(r'^\d+\s+|\s+\d+$','',label).strip()
+            if normalize(label) not in keys and normalize(stripped) in keys and label!=stripped:
+                self._toc_excluded_heading_lines.add(element.source_line)
+        headings=[self.elements[i] for i in self.headings if self.elements[i].begin>=first.begin and
+            normalize(self.text(self.elements[i])) in keys]
+        counts=Counter(normalize(self.text(e)) for e in headings)
+        blocks=[]
+        for i,e in enumerate(headings):
+            if counts[normalize(self.text(e))]!=1:continue
+            stop=headings[i+1].begin if i+1<len(headings) else len(self.fragments)
+            next_title=self.text(headings[i+1]).strip() if i+1<len(headings) else None
+            next_line=headings[i+1].source_line if i+1<len(headings) else None
+            stop,marker,marker_line=self.boundary_marker(e.end,stop)
+            if marker:next_title,next_line=marker,marker_line
+            # A running page header immediately before the next actual work is metadata.
+            if i+1<len(headings):
+                for h in (self.elements[j] for j in self.headings):
+                    if not e.end<h.begin<h.end<=stop:continue
+                    label=self.text(h).strip()
+                    stripped=re.sub(r'^\d+\s+|\s+\d+$','',label).strip()
+                    if normalize(stripped)==normalize(next_title or '') and label!=stripped and not normalize(''.join(self.fragments[h.end:stop])):
+                        stop=h.begin;next_line=h.source_line;break
+            title=self.text(e).strip();body=' '.join(self.fragments[e.end:stop])
+            if i+1==len(headings):
+                unknown=[self.elements[j] for j in self.headings if e.end<self.elements[j].begin<stop and
+                    normalize(self.text(self.elements[j])) not in keys and
+                    not re.fullmatch(r'[IVXLCDM\d.\s]+',self.text(self.elements[j]).strip(),re.I) and
+                    not re.match(r'^\d+\s|.*\s\d+$',self.text(self.elements[j]).strip())]
+                if unknown:
+                    # The contents may omit appended poems or variants. Never let
+                    # its last entry absorb these solely because heading levels vary.
+                    self._toc_excluded_heading_lines.add(e.source_line)
+                    blocks.append(dict(title=title,title_key=normalize(title),body='',full=title,
+                        html_heading_line=e.source_line,heading_tag='TOC-heading-boundary-ambiguous',heading_id=e.attrs.get('id',''),
+                        next_heading=self.text(unknown[0]).strip(),next_heading_line=unknown[0].source_line,
+                        verse_containers=0,explicit_verse_paragraphs=0,preformatted_verse_blocks=0,
+                        toc_targets=['exact_HTML_contents_title'],boundary_ambiguous=True))
+                    continue
+            scoped=[n for n in self.elements if e.end<=n.begin<stop and not n.blocked]
+            blocks.append(dict(title=title,title_key=normalize(title),body=body,full=title+' '+body,
+                html_heading_line=e.source_line,heading_tag='TOC-defined-heading',heading_id=e.attrs.get('id',''),
+                next_heading=next_title,next_heading_line=next_line,toc_targets=['exact_HTML_contents_title'],
+                verse_containers=sum(bool(re.search(r'(?:^|[-_\s])(?:poem|poetry|stanza|verse|drama)(?:$|[-_\s])',n.attrs.get('class',''),re.I)) for n in scoped),
+                explicit_verse_paragraphs=sum(n.tag=='p' and n.line_breaks>=3 and not self.text(n).strip().startswith('[') for n in scoped),
+                preformatted_verse_blocks=sum(n.tag=='pre' and len([line for line in self.text(n).splitlines() if line.strip()])>=3 for n in scoped)))
         return blocks
 
     def explicit_rhyme_blocks(self):
@@ -165,7 +253,7 @@ class EditionHTML(HTMLParser):
         titles=[]
         for e in elements[begin:]:
             text=self.text(e).strip();lines=[x.strip() for x in text.splitlines() if x.strip()]
-            if e.tag=='p' and len(lines)==1 and normalize(text) in seen and len(normalize(text))>=4:
+            if e.tag=='p' and len(lines)==1 and normalize(text) in seen and normalize(text) and not re.fullmatch(r'[IVXLCDM\d.]+',text.strip(),re.I):
                 titles.append(e)
         blocks=[]
         for i,e in enumerate(titles):
@@ -211,7 +299,7 @@ def compare_observation(row,blocks,html_hash):
         excerpt={k:v for k,v in b.items() if k not in ('body','full','title_key')}
         excerpt.update(html_normalized_chars=len(body),source_normalized_chars=len(source),exact_full_work_match=match,
             html_opening=b['body'][:250],html_ending=b['body'][-350:])
-        markup = b['verse_containers'] or b.get('explicit_verse_paragraphs',0) or (b.get('preformatted_verse_blocks',0) and b['toc_targets'])
+        markup = not b.get('boundary_ambiguous') and (b['verse_containers'] or b.get('explicit_verse_paragraphs',0) or (b.get('preformatted_verse_blocks',0) and b['toc_targets']))
         if b['title_key'] in ('contents','tableofcontents','listofillustrations','preface','introduction','notes'):
             markup = False
         if match and markup and (b['toc_targets'] or b['next_heading']):
@@ -233,6 +321,14 @@ def compare_observation(row,blocks,html_hash):
 
 
 def verify_corpus(rows,bodies,out,html_dir=None):
+    from src import quality_gate
+    from src.corpus import integrity, source_profiles
+    code_files=[Path(__file__),Path(integrity.__file__),Path(quality_gate.__file__),integrity.RULES,
+                Path(source_profiles.__file__),source_profiles.PROFILES]
+    code_snapshots={path:path.read_bytes() for path in code_files}
+    code_manifest={path.name:sha256(data) for path,data in code_snapshots.items()}
+    code_dir=out/'verification_code';code_dir.mkdir(exist_ok=False)
+    for path,data in code_snapshots.items():(code_dir/path.name).write_bytes(data)
     grouped=defaultdict(list)
     for row in rows:grouped[str(row.get('gutenberg_id',row.get('pg_id')))].append(row)
     results=[];editions=[];proposals=[]
@@ -261,7 +357,8 @@ def verify_corpus(rows,bodies,out,html_dir=None):
             source_audit=audit_observation(row,bodies)
             if source_audit.get('reason')=='non_poem_or_unrecognized_source_region':
                 results.append(dict(canonical_poem_id=row.get('canonical_poem_id'),gutenberg_id=gid,poem_title=row['poem_title'],
-                    status='EXCLUDED_CONFIRMED_NON_POEM',reason='source_checked_non_poem_region',human_verified=False))
+                    status='EXCLUDED_TEXTUAL_VARIANT' if source_audit.get('region_type')=='textual_variant' else 'EXCLUDED_CONFIRMED_NON_POEM',
+                    reason='linked_variant_not_independent_work' if source_audit.get('region_type')=='textual_variant' else 'source_checked_non_poem_region',human_verified=False))
                 continue
             if source_audit.get('reason')=='incomplete_work':
                 expected=source_audit['completeness']
@@ -273,6 +370,15 @@ def verify_corpus(rows,bodies,out,html_dir=None):
             if source_audit.get('reconstruction_status')!='PASS':
                 results.append(dict(canonical_poem_id=row.get('canonical_poem_id'),gutenberg_id=gid,poem_title=row['poem_title'],
                     status='ERROR',reason='source_reconstruction_failed',human_verified=False));continue
+            profile=source_profiles.get_profile(gid,source_audit['prepared_sha256'])
+            if profile and not any(w['start']==int(row['start_line']) and w['end']==int(row['end_line']) for w in profile['proposed_works']):
+                overlaps=[dict(title=w['title'],start=w['start'],end=w['end'],completeness_note=w.get('completeness_note','')) for w in profile['proposed_works']
+                    if int(row['start_line'])<=w['end'] and int(row['end_line'])>=w['start']]
+                if overlaps:
+                    results.append(dict(canonical_poem_id=row.get('canonical_poem_id'),gutenberg_id=gid,poem_title=row['poem_title'],
+                        status='SOURCE_LAYOUT_REASSEMBLY_REQUIRED',reason='legacy_observation_does_not_match_proposed_full_source_unit',
+                        proposed_source_units=overlaps,human_verified=False))
+                    continue
             result=compare_observation(row,blocks,html_hash)
             q=quality_by_id[str(row['canonical_poem_id'])]
             result['text_quality_status']=q['status']
@@ -281,6 +387,8 @@ def verify_corpus(rows,bodies,out,html_dir=None):
                 result.update(boundary_comparison='STRUCTURALLY_CORROBORATED',status='REVIEW_REQUIRED',reason='complete_HTML_block_with_text_quality_flags')
             results.append(result)
         print(f'Compared PG{gid}: {len(records)} observations / {len(blocks)} HTML heading blocks',flush=True)
+    if any(path.read_bytes()!=data for path,data in code_snapshots.items()):
+        raise RuntimeError('Verifier code or evidence profiles changed during verification; use a fresh output directory')
     (out/'cross_format_evidence.json').write_text(json.dumps(results,indent=2,ensure_ascii=False)+'\n')
     (out/'edition_comparison_manifest.json').write_text(json.dumps(editions,indent=2)+'\n')
     if proposals:
@@ -290,16 +398,6 @@ def verify_corpus(rows,bodies,out,html_dir=None):
     summary=dict(observations=len(rows),status_counts=dict(counts),independent_human_reviews=0,
         unique_HTML_blocks_mapped_to_source=len(proposals),boundary_or_missing_unit_proposals=sum(r['relationship']=='boundary_or_missing_unit_proposal' for r in proposals),
         interpretation='Automated corroboration of full source boundaries, not independent literary or date verification.')
-    from src.corpus.integrity import RULES
-    code_dir=out/'verification_code';code_dir.mkdir(exist_ok=True)
-    from src import quality_gate
-    from src.corpus import integrity
-    from shutil import copyfile
-    code_files=[Path(__file__),Path(integrity.__file__),Path(quality_gate.__file__),RULES]
-    code_manifest={}
-    for code in code_files:
-        copyfile(code,code_dir/code.name)
-        code_manifest[code.name]=sha256(code.read_bytes())
     summary['verification_code_hashes']=code_manifest
     (out/'verification_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     with (out/'remaining_boundary_review.csv').open('w',encoding='utf-8',newline='') as f:
@@ -336,6 +434,7 @@ def propose_boundaries(gid,blocks,records,bodies):
     line_starts=[0]+[m.end() for m in re.finditer('\n',text)]
     proposals=[];seen=set()
     for block in blocks:
+        if block.get('boundary_ambiguous'):continue
         markup=block['verse_containers'] or block.get('explicit_verse_paragraphs',0) or (block.get('preformatted_verse_blocks',0) and block['toc_targets'])
         if not markup or not (block['next_heading'] or block['toc_targets']):continue
         if block['title_key'] in ('contents','tableofcontents','preface','introduction','notes','listofillustrations'):continue

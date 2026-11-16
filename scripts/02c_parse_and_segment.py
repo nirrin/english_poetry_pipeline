@@ -795,6 +795,11 @@ def main():
             elif pg_id in ('70266', '841', '25153', '15652') and any(w in t_low for w in ('golfre', 'lascar', 'cremona violin', 'king olaf', 'precious leg')):
                 unit_type = 'narrative_work'
 
+            from src.corpus.integrity import load_rules
+            checked = next((w for w in load_rules().get(pg_id,{}).get('works',[]) if w['start']==start and w['end']==end),{})
+            from src.corpus.source_profiles import load_profiles
+            proposed = next((w for w in load_profiles().get(pg_id,{}).get('proposed_works',[]) if w['start']==start and w['end']==end),{})
+            unit_type = checked.get('unit_type',proposed.get('unit_type',unit_type))
             author_id = norm_author_id(poet)
             p_text = "\n".join(lines[start-1:end]).strip()
 

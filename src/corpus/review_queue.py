@@ -35,6 +35,8 @@ def prepare_review_queue(input_csv: Path,audit_dir: Path,out: Path):
         source_registry.append(registry)
         actions=[]
         if comparison['status']=='EXCLUDED_CONFIRMED_NON_POEM':actions.append(dict(type='exclude_source_checked_non_poem',priority=0))
+        elif comparison['status']=='SOURCE_LAYOUT_REASSEMBLY_REQUIRED':actions.append(dict(type='review_source_layout_reassembly',priority=1,proposed_source_units=comparison['proposed_source_units']))
+        elif comparison['status']=='EXCLUDED_TEXTUAL_VARIANT':actions.append(dict(type='retain_as_linked_textual_variant',priority=0))
         elif comparison['status']=='CONFIRMED_BOUNDARY_DEFECT':actions.append(dict(type='repair_source_checked_boundary',priority=0,
             expected_start=comparison['expected_start'],expected_end=comparison['expected_end']))
         else:

@@ -1,6 +1,8 @@
 # Review 13 implementation status
 
-> Follow-up: [Review 14 poem verification](POEM_VERIFICATION_REVIEW14.md) records a full 150-book cross-format comparison, additional source defects, and the current repair queue. The counts below describe the earlier Review 13 delivery.
+> Current source audit: [Review 15](POEM_VERIFICATION_REVIEW15.md) supersedes the earlier automated boundary counts.
+
+> Earlier follow-up: [Review 14 poem verification](POEM_VERIFICATION_REVIEW14.md) records a full 150-book cross-format comparison, additional source defects, and the current repair queue. The counts below describe the earlier Review 13 delivery.
 
 Updated 2026-11-15. This is an implementation and audit delivery, **not a validated replacement literary taxonomy or full-corpus historical release**.
 

@@ -62,7 +62,7 @@ def write_manifest(out: Path, config, input_records, taxonomy, discovery, admiss
     root=Path(__file__).resolve().parents[1]
     code_files={}
     for folder in ('src','poetry_pipeline','scripts'):
-        for source in sorted((root/folder).rglob('*.py')):
+        for source in sorted(p for p in (root/folder).rglob('*') if p.is_file() and p.suffix in ('.py','.json')):
             relative=source.relative_to(root)
             code_files[str(relative)]=hashlib.sha256(source.read_bytes()).hexdigest()
             target=out/'code'/relative;target.parent.mkdir(parents=True,exist_ok=True)

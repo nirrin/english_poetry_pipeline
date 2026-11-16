@@ -18,7 +18,7 @@ OUTPUT=['occurrence_id','gutenberg_id','poet','author_id','country','poem_title'
         'start_line','end_line','reviewer','date_evidence','date_confidence','boundary_notes',
         'book_title','work_id','parent_unit_id','unit_type','poetic_form',
         'prepared_sha256','source_span_sha256','source_start_char','source_end_char','model_text_sha256',
-        'text_transform','verification_method','boundary_evidence','region_type','source_model_mapping_json']
+        'text_transform','source_profile_id','verification_method','boundary_evidence','region_type','source_model_mapping_json']
 
 def truth(v): return str(v).strip().casefold() in ('true','yes','1','y')
 
@@ -66,7 +66,8 @@ def main():
         complete = completeness(pg, s.get('poem_title',''), start, end, provenance['prepared_sha256'])
         if complete['status'] in ('FAIL','ERROR'):
             errors.append(f'row {lineno}: completeness {complete}');continue
-        content=provenance['source_text']
+        from src.corpus.source_profiles import prepare_span
+        content,transform,profile_id=prepare_span(provenance['source_text'],pg,start,end,provenance['prepared_sha256'])
         content = re.sub(r'\[Illustration(?::[^\]]*)?\]', '', content, flags=re.I).strip('\n')
         from src.quality_gate import clean_poem_text
         content = clean_poem_text(content)
@@ -99,7 +100,7 @@ def main():
             poetic_form=s.get('poetic_form', 'lyric').strip(),
             prepared_sha256=provenance['prepared_sha256'],source_span_sha256=provenance['source_span_sha256'],
             source_start_char=provenance['source_start_char'],source_end_char=provenance['source_end_char'],
-            model_text_sha256=hashlib.sha256(content.encode()).hexdigest(),text_transform='clean_poem_text_v1',
+            model_text_sha256=hashlib.sha256(content.encode()).hexdigest(),text_transform=transform,source_profile_id=profile_id,
             verification_method=s.get('verification_method','legacy_review_claim'),
             boundary_evidence=s.get('boundary_evidence',''),region_type=region,
             source_model_mapping_json=json.dumps(source_model_mapping(provenance['source_text'],content))))
