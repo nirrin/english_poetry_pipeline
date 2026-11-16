@@ -5,6 +5,9 @@ but is still an automated source-structure check, not literary/date adjudication
 """
 from __future__ import annotations
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from threading import current_thread
+from time import perf_counter
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 import csv
@@ -67,6 +70,14 @@ class EditionHTML(HTMLParser):
         for position in range(len(self.stack)-1,-1,-1):
             if self.elements[self.stack[position]].tag==tag:
                 for index in self.stack[position:]:self.elements[index].end=len(self.fragments)
+                element=self.elements[self.stack[position]]
+                if tag in ('span','a') and 'page' in element.attrs.get('class','').split():
+                    marker=''.join(self.fragments[element.begin:element.end]).strip()
+                    if re.fullmatch(r'\[Page\s+[0-9IVXLCDM]+\]',marker,re.I):
+                        # Some editions use class="page" for a literal folio.
+                        # Never suppress a whole page or arbitrary verse in that class.
+                        for index in range(element.begin,element.end):self.fragments[index]=''
+                        element.blocked=True
                 del self.stack[position:]
                 return
 
@@ -128,12 +139,15 @@ class EditionHTML(HTMLParser):
                 b['boundary_ambiguous']=True
                 b['boundary_ambiguity_reason']='repeated_title_with_folio_is_not_an_independent_work_ending'
             alias=re.sub(r'^\s*[IVXLCDM]+[.)]?\s*\n\s*','',b['title'])
-            b['title_alias_key']=normalize(alias)
+            b['title_alias_key']=self.toc_entry_key(alias)
         return blocks
 
     @staticmethod
     def toc_entry_key(text):
         text=re.sub(r"(?:\.\s*){2,}\s*\d*\s*$",'',text.strip())
+        # Printed date/location qualifiers can be absent from the contents.
+        # Keep them in the actual text, but do not lose the next work boundary.
+        text=re.sub(r'\s+\[[^\[\]]*\b(?:17|18|19|20)\d{2}\b[^\[\]]*\]\s*$', '', text)
         return normalize(text)
 
     def toc_heading_blocks(self):
@@ -149,7 +163,7 @@ class EditionHTML(HTMLParser):
         keys=set();first=None
         for e in self.elements:
             if e.blocked or e.begin<contents.end or e.tag not in ('p','pre','li','td','h1','h2','h3','h4','h5','h6'):continue
-            text=self.text(e).strip();key=normalize(text)
+            text=self.text(e).strip();key=self.toc_entry_key(text)
             if e.tag.startswith('h') and key in keys and len(key)>1 and not re.fullmatch(r'[IVXLCDM\d.]+',text,re.I):
                 first=e;break
             for line in text.splitlines():
@@ -161,14 +175,14 @@ class EditionHTML(HTMLParser):
             element=self.elements[index]
             label=self.text(element).strip()
             stripped=re.sub(r'^\d+\s+|\s+\d+$','',label).strip()
-            if normalize(label) not in keys and normalize(stripped) in keys and label!=stripped:
+            if self.toc_entry_key(label) not in keys and self.toc_entry_key(stripped) in keys and label!=stripped:
                 self._toc_excluded_heading_lines.add(element.source_line)
         headings=[self.elements[i] for i in self.headings if self.elements[i].begin>=first.begin and
-            normalize(self.text(self.elements[i])) in keys]
-        counts=Counter(normalize(self.text(e)) for e in headings)
+            self.toc_entry_key(self.text(self.elements[i])) in keys]
+        counts=Counter(self.toc_entry_key(self.text(e)) for e in headings)
         blocks=[]
         for i,e in enumerate(headings):
-            if counts[normalize(self.text(e))]!=1:continue
+            if counts[self.toc_entry_key(self.text(e))]!=1:continue
             stop=headings[i+1].begin if i+1<len(headings) else len(self.fragments)
             next_title=self.text(headings[i+1]).strip() if i+1<len(headings) else None
             next_line=headings[i+1].source_line if i+1<len(headings) else None
@@ -185,7 +199,7 @@ class EditionHTML(HTMLParser):
             title=self.text(e).strip();body=' '.join(self.fragments[e.end:stop])
             if i+1==len(headings):
                 unknown=[self.elements[j] for j in self.headings if e.end<self.elements[j].begin<stop and
-                    normalize(self.text(self.elements[j])) not in keys and
+                    self.toc_entry_key(self.text(self.elements[j])) not in keys and
                     not re.fullmatch(r'[IVXLCDM\d.\s]+',self.text(self.elements[j]).strip(),re.I) and
                     not re.match(r'^\d+\s|.*\s\d+$',self.text(self.elements[j]).strip())]
                 if unknown:
@@ -320,7 +334,73 @@ def compare_observation(row,blocks,html_hash):
     return result
 
 
-def verify_corpus(rows,bodies,out,html_dir=None):
+def _verify_book(gid,records,bodies,html_dir,quality_by_id):
+    """Read one edition; return independent results without writing shared files."""
+    from src.corpus import source_profiles
+    results=[];editions=[];proposals=[]
+    path=html_dir/f'pg{gid}.html'
+    if not path.exists():
+        results.extend(dict(canonical_poem_id=r.get('canonical_poem_id'),gutenberg_id=gid,poem_title=r['poem_title'],
+            status='UNRESOLVED',reason='HTML_edition_unavailable',human_verified=False) for r in records);return results,editions,proposals
+    data=path.read_bytes();text=data.decode('utf-8-sig');html_hash=sha256(data)
+    identity=re.search(r'rel=["\']dcterms\.isFormatOf["\'][^>]*href=["\']https?://(?:www\.)?gutenberg\.org/ebooks/(\d+)',text,re.I)
+    if identity is None or identity.group(1)!=gid:
+        results.extend(dict(canonical_poem_id=r.get('canonical_poem_id'),gutenberg_id=gid,poem_title=r['poem_title'],
+            status='ERROR',reason='HTML_edition_identity_mismatch',human_verified=False) for r in records)
+        return results,editions,proposals
+    parsed=EditionHTML(text);blocks=parsed.blocks()
+    try:
+        proposals.extend(dict(**proposal,html_sha256=html_hash) for proposal in propose_boundaries(gid,blocks,records,bodies))
+    except ValueError as exc:
+        editions.append(dict(gutenberg_id=gid,proposal_mapping_status='ERROR',reason=str(exc)))
+    editions.append(dict(gutenberg_id=gid,html_sha256=html_hash,html_path=str(path.resolve()),heading_blocks=len(blocks),observations=len(records)))
+    for row in records:
+        source_audit=audit_observation(row,bodies)
+        if source_audit.get('reason')=='non_poem_or_unrecognized_source_region':
+            results.append(dict(canonical_poem_id=row.get('canonical_poem_id'),gutenberg_id=gid,poem_title=row['poem_title'],
+                status='EXCLUDED_TEXTUAL_VARIANT' if source_audit.get('region_type')=='textual_variant' else 'EXCLUDED_CONFIRMED_NON_POEM',
+                reason='linked_variant_not_independent_work' if source_audit.get('region_type')=='textual_variant' else 'source_checked_non_poem_region',human_verified=False))
+            continue
+        if source_audit.get('reason')=='incomplete_work':
+            expected=source_audit['completeness']
+            results.append(dict(canonical_poem_id=row.get('canonical_poem_id'),gutenberg_id=gid,poem_title=row['poem_title'],
+                status='CONFIRMED_BOUNDARY_DEFECT',reason='checked_source_work_boundary_mismatch',
+                actual_start=int(row['start_line']),actual_end=int(row['end_line']),
+                expected_start=expected['expected_start'],expected_end=expected['expected_end'],human_verified=False))
+            continue
+        if source_audit.get('reconstruction_status')!='PASS':
+            results.append(dict(canonical_poem_id=row.get('canonical_poem_id'),gutenberg_id=gid,poem_title=row['poem_title'],
+                status='ERROR',reason='source_reconstruction_failed',human_verified=False));continue
+        profile=source_profiles.get_profile(gid,source_audit['prepared_sha256'])
+        if profile and not any(w['start']==int(row['start_line']) and w['end']==int(row['end_line']) for w in profile['proposed_works']):
+            overlaps=[dict(title=w['title'],start=w['start'],end=w['end'],completeness_note=w.get('completeness_note','')) for w in profile['proposed_works']
+                if int(row['start_line'])<=w['end'] and int(row['end_line'])>=w['start']]
+            if overlaps:
+                results.append(dict(canonical_poem_id=row.get('canonical_poem_id'),gutenberg_id=gid,poem_title=row['poem_title'],
+                    status='SOURCE_LAYOUT_REASSEMBLY_REQUIRED',reason='legacy_observation_does_not_match_proposed_full_source_unit',
+                    proposed_source_units=overlaps,human_verified=False))
+                continue
+        result=compare_observation(row,blocks,html_hash)
+        q=quality_by_id[str(row['canonical_poem_id'])]
+        result['text_quality_status']=q['status']
+        result['text_quality_flags']=q['flags']
+        if result['status']=='STRUCTURALLY_CORROBORATED' and q['status']!='pass':
+            result.update(boundary_comparison='STRUCTURALLY_CORROBORATED',status='REVIEW_REQUIRED',reason='complete_HTML_block_with_text_quality_flags')
+        results.append(result)
+    return results,editions,proposals
+
+
+def _timed_book(gid,records,bodies,html_dir,quality_by_id):
+    started=perf_counter()
+    result=_verify_book(gid,records,bodies,html_dir,quality_by_id)
+    execution=dict(gutenberg_id=gid,observations=len(records),thread=current_thread().name,
+                   elapsed_seconds=round(perf_counter()-started,6))
+    return result,execution
+
+
+def verify_corpus(rows,bodies,out,html_dir=None,workers=1):
+    if isinstance(workers,bool) or not isinstance(workers,int) or workers<1:
+        raise ValueError("workers must be a positive integer")
     from src import quality_gate
     from src.corpus import integrity, source_profiles
     code_files=[Path(__file__),Path(integrity.__file__),Path(quality_gate.__file__),integrity.RULES,
@@ -336,59 +416,37 @@ def verify_corpus(rows,bodies,out,html_dir=None):
     quality=CorpusQualityGate().audit_dataframe(__import__('pandas').DataFrame(rows))
     quality_by_id={str(r['canonical_poem_id']):r for r in quality.to_dict('records')}
     quality.to_csv(out/'text_quality_audit.csv',index=False)
-    for gid,records in sorted(grouped.items(),key=lambda x:int(x[0])):
-        path=(html_dir or out/'html')/f'pg{gid}.html'
-        if not path.exists():
-            results.extend(dict(canonical_poem_id=r.get('canonical_poem_id'),gutenberg_id=gid,poem_title=r['poem_title'],
-                status='UNRESOLVED',reason='HTML_edition_unavailable',human_verified=False) for r in records);continue
-        data=path.read_bytes();text=data.decode('utf-8-sig');html_hash=sha256(data)
-        identity=re.search(r'rel=["\']dcterms\.isFormatOf["\'][^>]*href=["\']https?://(?:www\.)?gutenberg\.org/ebooks/(\d+)',text,re.I)
-        if identity is None or identity.group(1)!=gid:
-            results.extend(dict(canonical_poem_id=r.get('canonical_poem_id'),gutenberg_id=gid,poem_title=r['poem_title'],
-                status='ERROR',reason='HTML_edition_identity_mismatch',human_verified=False) for r in records)
-            continue
-        parsed=EditionHTML(text);blocks=parsed.blocks()
-        try:
-            proposals.extend(dict(**proposal,html_sha256=html_hash) for proposal in propose_boundaries(gid,blocks,records,bodies))
-        except ValueError as exc:
-            editions.append(dict(gutenberg_id=gid,proposal_mapping_status='ERROR',reason=str(exc)))
-        editions.append(dict(gutenberg_id=gid,html_sha256=html_hash,html_path=str(path.resolve()),heading_blocks=len(blocks),observations=len(records)))
-        for row in records:
-            source_audit=audit_observation(row,bodies)
-            if source_audit.get('reason')=='non_poem_or_unrecognized_source_region':
-                results.append(dict(canonical_poem_id=row.get('canonical_poem_id'),gutenberg_id=gid,poem_title=row['poem_title'],
-                    status='EXCLUDED_TEXTUAL_VARIANT' if source_audit.get('region_type')=='textual_variant' else 'EXCLUDED_CONFIRMED_NON_POEM',
-                    reason='linked_variant_not_independent_work' if source_audit.get('region_type')=='textual_variant' else 'source_checked_non_poem_region',human_verified=False))
-                continue
-            if source_audit.get('reason')=='incomplete_work':
-                expected=source_audit['completeness']
-                results.append(dict(canonical_poem_id=row.get('canonical_poem_id'),gutenberg_id=gid,poem_title=row['poem_title'],
-                    status='CONFIRMED_BOUNDARY_DEFECT',reason='checked_source_work_boundary_mismatch',
-                    actual_start=int(row['start_line']),actual_end=int(row['end_line']),
-                    expected_start=expected['expected_start'],expected_end=expected['expected_end'],human_verified=False))
-                continue
-            if source_audit.get('reconstruction_status')!='PASS':
-                results.append(dict(canonical_poem_id=row.get('canonical_poem_id'),gutenberg_id=gid,poem_title=row['poem_title'],
-                    status='ERROR',reason='source_reconstruction_failed',human_verified=False));continue
-            profile=source_profiles.get_profile(gid,source_audit['prepared_sha256'])
-            if profile and not any(w['start']==int(row['start_line']) and w['end']==int(row['end_line']) for w in profile['proposed_works']):
-                overlaps=[dict(title=w['title'],start=w['start'],end=w['end'],completeness_note=w.get('completeness_note','')) for w in profile['proposed_works']
-                    if int(row['start_line'])<=w['end'] and int(row['end_line'])>=w['start']]
-                if overlaps:
-                    results.append(dict(canonical_poem_id=row.get('canonical_poem_id'),gutenberg_id=gid,poem_title=row['poem_title'],
-                        status='SOURCE_LAYOUT_REASSEMBLY_REQUIRED',reason='legacy_observation_does_not_match_proposed_full_source_unit',
-                        proposed_source_units=overlaps,human_verified=False))
-                    continue
-            result=compare_observation(row,blocks,html_hash)
-            q=quality_by_id[str(row['canonical_poem_id'])]
-            result['text_quality_status']=q['status']
-            result['text_quality_flags']=q['flags']
-            if result['status']=='STRUCTURALLY_CORROBORATED' and q['status']!='pass':
-                result.update(boundary_comparison='STRUCTURALLY_CORROBORATED',status='REVIEW_REQUIRED',reason='complete_HTML_block_with_text_quality_flags')
-            results.append(result)
-        print(f'Compared PG{gid}: {len(records)} observations / {len(blocks)} HTML heading blocks',flush=True)
+    ordered_books=sorted(grouped.items(),key=lambda x:int(x[0]))
+    by_book={};execution=[];started=perf_counter()
+    cache=html_dir or out/'html'
+    # Workers only read sources. One coordinator owns progress and final outputs.
+    with (out/'book_progress.jsonl').open('w',encoding='utf-8') as progress:
+        def collect(gid,completed):
+            result,book_execution=completed
+            by_book[gid]=result;execution.append(book_execution)
+            progress.write(json.dumps(book_execution)+'\n');progress.flush()
+            print(f'Compared PG{gid}: {book_execution["observations"]} observations '
+                  f'[{book_execution["thread"]}] ({len(execution)}/{len(ordered_books)} books)',flush=True)
+        if workers==1:
+            for gid,records in ordered_books:
+                collect(gid,_timed_book(gid,records,bodies,cache,quality_by_id))
+        else:
+            with ThreadPoolExecutor(max_workers=workers,thread_name_prefix='poem-book') as pool:
+                pending={pool.submit(_timed_book,gid,records,bodies,cache,quality_by_id):gid
+                         for gid,records in ordered_books}
+                for future in as_completed(pending):
+                    collect(pending[future],future.result())
+    # Completion order must never change scientific evidence or proposal ordering.
+    for gid,_ in ordered_books:
+        book_results,book_editions,book_proposals=by_book[gid]
+        results.extend(book_results);editions.extend(book_editions);proposals.extend(book_proposals)
+    runtime=dict(executor='ThreadPoolExecutor' if workers>1 else 'serial',workers_requested=workers,
+                 worker_threads_used=len({b['thread'] for b in execution}),books_processed=len(execution),
+                 elapsed_seconds=round(perf_counter()-started,6),
+                 books=sorted(execution,key=lambda b:int(b['gutenberg_id'])))
     if any(path.read_bytes()!=data for path,data in code_snapshots.items()):
         raise RuntimeError('Verifier code or evidence profiles changed during verification; use a fresh output directory')
+    (out/'execution_manifest.json').write_text(json.dumps(runtime,indent=2)+'\n')
     (out/'cross_format_evidence.json').write_text(json.dumps(results,indent=2,ensure_ascii=False)+'\n')
     (out/'edition_comparison_manifest.json').write_text(json.dumps(editions,indent=2)+'\n')
     if proposals:
@@ -399,6 +457,7 @@ def verify_corpus(rows,bodies,out,html_dir=None):
         unique_HTML_blocks_mapped_to_source=len(proposals),boundary_or_missing_unit_proposals=sum(r['relationship']=='boundary_or_missing_unit_proposal' for r in proposals),
         interpretation='Automated corroboration of full source boundaries, not independent literary or date verification.')
     summary['verification_code_hashes']=code_manifest
+    summary['execution']={k:v for k,v in runtime.items() if k!='books'}
     (out/'verification_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     with (out/'remaining_boundary_review.csv').open('w',encoding='utf-8',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=['canonical_poem_id','gutenberg_id','poem_title','status','reason'],extrasaction='ignore')

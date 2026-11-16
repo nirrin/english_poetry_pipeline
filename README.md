@@ -6,7 +6,9 @@ The v0.6 changes address Review 13: complete source-backed boundaries for *Dover
 
 The initial Review 13 audit of the 8,566-record analysis-ready B file failed the new release gate: the audit identifies 11 observations overlapping known non-poem regions and two truncated poems. The remaining 8,553 lack versioned reconstruction metadata. Missing metadata does not establish that those poems are invalid, but they cannot yet be certified by the stricter workflow.
 
-[Review 15](docs/POEM_VERIFICATION_REVIEW15.md) continues the full source audit, corrects overly permissive earlier checks, and supplies edition-bound reassembly proposals. Its results supersede [Review 14](docs/POEM_VERIFICATION_REVIEW14.md).
+[Review 16](docs/POEM_VERIFICATION_REVIEW16.md) applies the accumulated repairs, reconstructs 8,519 candidate occurrences, and rebuilds provisional identities with explicit source and identity review queues. It follows [Review 15](docs/POEM_VERIFICATION_REVIEW15.md). The corpus remains under review.
+
+The source audit can process six books concurrently with `--workers 6`; see [parallel audit usage](docs/PARALLEL_SOURCE_AUDIT.md).
 
 ## Install
 

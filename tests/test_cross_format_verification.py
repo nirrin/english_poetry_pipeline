@@ -170,3 +170,95 @@ def test_repeated_title_with_page_number_is_not_a_complete_work_boundary():
     <h3>80 MACEO</h3><div class="poem">A continuing stanza.</div><h2>Another poem</h2>'''
     r=dict(row('Maceo\nFirst verse line.\nSecond verse line.\nThird verse line.'),poem_title='Maceo')
     assert compare_observation(r,EditionHTML(html).blocks(),'hash')['status']!='STRUCTURALLY_CORROBORATED'
+
+
+def test_dated_next_heading_is_a_work_boundary_even_when_contents_omit_date():
+    html='''<h2>Contents</h2><p>Reconciliation\nHow Solemn As One by One\nAnother Song</p>
+    <h2>Reconciliation</h2><div class="poem">First verse.\nSecond verse.\nLast verse.</div>
+    <h2>How Solemn As One by One [Washington City, 1865]</h2><div class="poem">Separate first.\nSeparate second.\nSeparate last.</div>
+    <h2>Another Song</h2><div class="poem">A final work.</div>'''
+    blocks=EditionHTML(html).blocks()
+    first=next(b for b in blocks if b['title_key']=='reconciliation')
+    assert first['next_heading']=='How Solemn As One by One [Washington City, 1865]'
+    assert 'Separate first' not in first['body']
+    combined=dict(row('Reconciliation\nFirst verse.\nSecond verse.\nLast verse.\nHow Solemn As One by One [Washington City, 1865]\nSeparate first.\nSeparate second.\nSeparate last.'),poem_title='Reconciliation')
+    assert compare_observation(combined,blocks,'hash')['status']!='STRUCTURALLY_CORROBORATED'
+    separate=dict(row('Reconciliation\nFirst verse.\nSecond verse.\nLast verse.'),poem_title='Reconciliation')
+    assert compare_observation(separate,blocks,'hash')['status']=='STRUCTURALLY_CORROBORATED'
+
+
+def test_literal_page_span_is_edition_metadata_but_page_class_does_not_hide_verse():
+    html='''<h2>First Song</h2><div class="poem">The first line.<span class="page"><a id="page2">[Page 2]</a></span>
+    The second line.<span class="page">The page of life.</span>
+    The final line.</div><h2>Next Song</h2>'''
+    blocks=EditionHTML(html).blocks()
+    first=next(b for b in blocks if b['title_key']=='firstsong')
+    assert '[Page' not in first['body'] and 'The page of life.' in first['body']
+    observation=dict(row('First Song\nThe first line.\nThe second line.The page of life.\nThe final line.'),poem_title='First Song')
+    assert compare_observation(observation,blocks,'hash')['status']=='STRUCTURALLY_CORROBORATED'
+
+
+def six_book_inputs(tmp_path):
+    from src.corpus.integrity import sha256
+    bodies=tmp_path/'bodies';bodies.mkdir()
+    html=tmp_path/'editions';html.mkdir()
+    text='A Song\nThe sea is bright.\nThe waves are white.\nThe shore is quiet.'
+    records=[]
+    for number in range(6):
+        gid=str(100001+number)
+        source=bodies/f'pg{gid}.txt';source.write_text(text)
+        edition=HTML.replace('<head>',f'<head><link rel="dcterms.isFormatOf" href="https://www.gutenberg.org/ebooks/{gid}">',1)
+        (html/f'pg{gid}.html').write_text(edition)
+        records.append(dict(row(text),gutenberg_id=gid,canonical_poem_id=f'P{gid}',
+                            prepared_sha256=sha256(source.read_bytes()),text_transform='identity_v1'))
+    return records,bodies,html
+
+
+def test_six_threads_produce_identical_ordered_evidence_to_serial(tmp_path,monkeypatch):
+    import json
+    from threading import Barrier
+    from src.corpus import cross_format
+    records,bodies,html=six_book_inputs(tmp_path)
+    serial=tmp_path/'serial';serial.mkdir()
+    parallel=tmp_path/'parallel';parallel.mkdir()
+    cross_format.verify_corpus(records,bodies,serial,html,workers=1)
+    original=cross_format._verify_book
+    started=Barrier(6)
+    def all_workers_start(*args):
+        started.wait(timeout=10)
+        return original(*args)
+    monkeypatch.setattr(cross_format,'_verify_book',all_workers_start)
+    summary=cross_format.verify_corpus(records,bodies,parallel,html,workers=6)
+    assert summary['execution']['worker_threads_used']==6
+    assert summary['execution']['books_processed']==6
+    for name in ('cross_format_evidence.json','edition_comparison_manifest.json','HTML_boundary_proposals.csv',
+                 'remaining_boundary_review.csv','text_quality_audit.csv'):
+        assert (serial/name).read_bytes()==(parallel/name).read_bytes(),name
+    evidence=json.loads((parallel/'cross_format_evidence.json').read_text())
+    assert [r['gutenberg_id'] for r in evidence]==sorted(r['gutenberg_id'] for r in records)
+    assert len((parallel/'book_progress.jsonl').read_text().splitlines())==6
+
+
+def test_failed_parallel_book_cannot_seal_a_successful_audit(tmp_path,monkeypatch):
+    import pytest
+    from src.corpus import cross_format
+    records,bodies,html=six_book_inputs(tmp_path)
+    out=tmp_path/'failed';out.mkdir()
+    original=cross_format._verify_book
+    def fail_one(gid,*args):
+        if gid=='100003':raise RuntimeError('synthetic book failure')
+        return original(gid,*args)
+    monkeypatch.setattr(cross_format,'_verify_book',fail_one)
+    with pytest.raises(RuntimeError,match='synthetic book failure'):
+        cross_format.verify_corpus(records,bodies,out,html,workers=6)
+    assert not (out/'verification_summary.json').exists()
+    assert not (out/'artifact_hashes.json').exists()
+
+
+def test_book_worker_count_must_be_a_positive_integer(tmp_path):
+    import pytest
+    from src.corpus import cross_format
+    for invalid in (0,-1,True,1.5):
+        with pytest.raises(ValueError,match='positive integer'):
+            cross_format.verify_corpus([],tmp_path,tmp_path,workers=invalid)
+    assert not list(tmp_path.iterdir())

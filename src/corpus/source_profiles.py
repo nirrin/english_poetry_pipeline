@@ -42,11 +42,25 @@ def prepare_span(text,gid,start,end,prepared_sha256):
     if len(lines)!=end-start+1:
         raise ValueError('Source text length does not match the declared full span')
     omissions={x['line']:x for x in profile.get('omitted_lines',[]) if start<=x['line']<=end}
+    inline={}
+    for artifact in profile.get('inline_artifacts',[]):
+        if start<=artifact['line']<=end:
+            inline.setdefault(artifact['line'],[]).append(artifact)
     kept=[]
     for offset,line in enumerate(lines,start):
         omission=omissions.get(offset)
         if omission:
             if omission['text']!=line:
                 raise ValueError('Source artifact does not match the frozen layout profile')
-        else:kept.append(line)
-    return '\n'.join(kept),'source_profile_v1',profile_identity(profile)
+        else:
+            spans=sorted(inline.get(offset,[]),key=lambda x:x['start'])
+            if any(a['end']>b['start'] for a,b in zip(spans,spans[1:])):
+                raise ValueError('Inline source artifacts overlap')
+            for artifact in reversed(spans):
+                a,b=artifact['start'],artifact['end']
+                if not 0<=a<b<=len(line) or line[a:b]!=artifact['text']:
+                    raise ValueError('Inline source artifact does not match the frozen layout profile')
+                line=line[:a]+line[b:]
+            kept.append(line)
+    version='source_profile_v2' if profile.get('inline_artifacts') else 'source_profile_v1'
+    return '\n'.join(kept),version,profile_identity(profile)

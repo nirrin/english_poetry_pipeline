@@ -1,5 +1,7 @@
 # Poem verification continuation — Review 15
 
+> Continued in [Review 16](POEM_VERIFICATION_REVIEW16.md), which applies the repairs and rebuilds provisional canonical candidates. Counts below describe the earlier run.
+
 This review continues source verification before rebuilding the canonical corpus or fitting topic models. It supersedes Review 14's automated boundary counts. All comparisons use the previously frozen 150 Gutenberg HTML editions; no new source downloads were needed.
 
 ## Source findings and parser changes

@@ -48,9 +48,11 @@ def main():
     p.add_argument('--bodies',type=Path,default=Path('data/prepared/bodies'))
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--html-cache',type=Path)
+    p.add_argument('--workers',type=int,default=1,help='Number of parallel book-audit threads (default: 1)')
     p.add_argument('--fetch-html',action='store_true')
     p.add_argument('--fetch-only',action='store_true')
     a=p.parse_args();csv.field_size_limit(sys.maxsize)
+    if a.workers<1:p.error('--workers must be a positive integer')
     with a.input.open(encoding='utf-8-sig') as f:rows=list(csv.DictReader(f))
     a.out.mkdir(parents=True,exist_ok=True)
     if (a.out/'verification_summary.json').exists():
@@ -62,7 +64,7 @@ def main():
     snapshot=a.out/'input_snapshot.csv'
     if not snapshot.exists():copyfile(a.input,snapshot)
     elif snapshot.read_bytes()!=a.input.read_bytes():raise ValueError('An audit directory cannot change input snapshot')
-    summary=verify_corpus(rows,a.bodies,a.out,a.html_cache)
+    summary=verify_corpus(rows,a.bodies,a.out,a.html_cache,workers=a.workers)
     print(json.dumps(summary,indent=2))
 
 if __name__=='__main__':main()

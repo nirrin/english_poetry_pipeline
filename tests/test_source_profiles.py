@@ -90,3 +90,28 @@ def test_strange_meeting_retains_variants_without_appending_them():
     assert len(rules['variants'])==2 and all(v['variant_of']=='Strange Meeting' for v in rules['variants'])
     text=source_span(source,157,203)['source_text']
     assert text.endswith('Let us sleep now . . ."') and 'Another Version' not in text
+
+
+def test_inline_artifacts_are_literal_offset_checked_and_versioned(monkeypatch):
+    from src.corpus import source_profiles
+    text='A titledeg.\nKeep authorial * stars.\nAnother deg. in verse.'
+    profile=dict(prepared_sha256='hash',proposed_works=[dict(start=1,end=3)],inline_artifacts=[dict(line=1,start=7,end=11,text='deg.')])
+    monkeypatch.setattr(source_profiles,'get_profile',lambda *args:profile)
+    cleaned,version,identity=source_profiles.prepare_span(text,'1',1,3,'hash')
+    assert cleaned=='A title\nKeep authorial * stars.\nAnother deg. in verse.'
+    assert version=='source_profile_v2'
+    profile['inline_artifacts'][0]['text']='oops'
+    with pytest.raises(ValueError,match='Inline source artifact'):
+        source_profiles.prepare_span(text,'1',1,3,'hash')
+
+
+@pytest.mark.corpus
+def test_profile_and_checked_rule_scopes_agree():
+    from src.corpus.source_profiles import load_profiles
+    from src.corpus.integrity import load_rules
+    rules=load_rules()
+    for gid,profile in load_profiles().items():
+        spans={(w['start'],w['end']):w for w in rules[gid]['works']}
+        for work in profile['proposed_works']:
+            if (work['start'],work['end']) in spans:
+                assert work.get('completeness_scope','source_work')==spans[work['start'],work['end']].get('completeness_scope','source_work')
