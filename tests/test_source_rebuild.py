@@ -35,7 +35,8 @@ def test_rebuild_merges_fragments_without_silent_identity_redirect_or_text_loss(
         span=integrity.source_span(source,start,end)
         originals.append(dict(canonical_poem_id=cid,occurrence_id='O'+cid,gutenberg_id='1',poet='Test Author',
             poem_title=title,poem_text=span['source_text'],start_line=start,end_line=end,
-            prepared_sha256=prepared,text_transform='identity_v1',first_publication_year='1901'))
+            prepared_sha256=prepared,text_transform='identity_v1',first_publication_year='1901',
+            text_language='Italian' if cid=='P3' else '',original_language='Italian' if cid=='P3' else ''))
     inp=tmp_path/'old.csv';write_csv(inp,originals)
     manifest=tmp_path/'manifest.csv';write_csv(manifest,[dict(pg_id='1',author='Test Author',title='A Test Book')])
     audit=tmp_path/'audit';audit.mkdir()
@@ -50,6 +51,7 @@ def test_rebuild_merges_fragments_without_silent_identity_redirect_or_text_loss(
     candidates=rebuild.read_csv(out/'candidate_occurrences.csv')
     assert candidates[0]['poem_text']==integrity.source_span(source,1,4)['source_text']
     assert candidates[0]['first_publication_year']==''
+    assert candidates[1]['text_language']==candidates[1]['original_language']=='Italian'
     assert candidates[0]['occurrence_id'].startswith('PG1-000001-000004-R')
     assert all(r['date_verified']=='false' and r['is_complete']=='false' for r in candidates)
     assert rebuild.read_csv(out/'identity_seed.csv')==[dict(canonical_poem_id='P3',occurrence_id='OP3')]

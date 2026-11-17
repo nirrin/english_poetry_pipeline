@@ -125,7 +125,7 @@ def main():
     for c in ("is_complete", "date_verified", "extraction_verified"):
         if c not in df.columns:
             df[c] = ""
-    for c in ("is_translation", "genre"):
+    for c in ("is_translation", "genre", "text_language"):
         if c not in df.columns:
             df[c] = ""
 
@@ -289,9 +289,17 @@ def main():
         lambda cid: bool(verified_years.get(cid, [])) and not date_conflict[cid])
     df["date_conflict"] = df.canonical_poem_id.map(date_conflict)
     df["eligible_1798_1929"] = df.canonical_first_publication_year.between(1798, 1929) & ~df.date_conflict
+    # Missing legacy language metadata makes no new language claim. Explicit
+    # non-English or unknown body language must prevent English-cohort entry.
+    # original_language describes a translation's source, not its English body.
+    df["english_text_language_compatible"] = df.text_language.map(
+        lambda s: s.strip().lower().replace("_", "-") in
+        ("", "english", "en", "eng", "en-gb", "en-us")
+    )
     df["is_english_poetry"] = (
         df.is_translation.map(is_false) &
-        df.genre.map(lambda s: s.strip().lower() in ("poetry", "poem", "verse"))
+        df.genre.map(lambda s: s.strip().lower() in ("poetry", "poem", "verse")) &
+        df.english_text_language_compatible
     )
     df["basic_ready"] = (
         df.eligible_1798_1929 &

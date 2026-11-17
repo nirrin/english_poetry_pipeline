@@ -245,7 +245,8 @@ def rebuild_candidates(input_csv, bodies, audit_dir, manifest_csv, out):
                 # Drop all old derived features; canonicalization recomputes them.
                 allowed = ('occurrence_id', 'gutenberg_id', 'poet', 'author_id', 'country', 'book_title',
                     'poem_title', 'poem_text', 'first_publication_year', 'composition_year', 'source_edition_year',
-                    'is_translation', 'genre', 'source_type', 'unit_type', 'poetic_form', 'sequence_id',
+                    'is_translation', 'translator', 'original_author', 'original_language', 'text_language',
+                    'translation_evidence', 'genre', 'source_type', 'unit_type', 'poetic_form', 'sequence_id',
                     'prepared_sha256', 'source_span_sha256', 'source_start_char', 'source_end_char',
                     'start_line', 'end_line', 'model_text_sha256', 'text_transform', 'source_profile_id')
                 row = {k: old.get(k, '') for k in allowed}
