@@ -135,7 +135,7 @@ def test_review17_restores_narratives_and_splits_whitman_neighbors():
     parser=importlib.import_module('scripts.02c_parse_and_segment')
     bodies=Path(__file__).resolve().parents[1]/'data/prepared/bodies'
     if not (bodies/'pg70271.txt').exists():pytest.skip('Frozen source required')
-    for gid,a,b,title in [('1322',10498,10507,'Reconciliation'),('1322',10512,10526,'How Solemn As One by One'),
+    for gid,a,b,title in [('1322',10498,10507,'Reconciliation'),('1322',10512,10526,'How Solemn As One by One [Washington City, 1865]'),
                          ('4253',3098,3450,'The Pied Piper of Hamelin'),('70271',694,775,'Disobedience')]:
         path=bodies/f'pg{gid}.txt'
         segments=parser.parse_book_lines(path.read_text().splitlines(),{'pg_id':gid})

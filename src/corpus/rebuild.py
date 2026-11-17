@@ -83,7 +83,7 @@ def apply_source_metadata(row, work, rule):
                 raise ValueError('Authorship review flag must be true or false')
             row['authorship_review_required'] = value
             applied.add('authorship_review_required')
-        for field in ('poet','author_id'):
+        for field in ('poet','author_id','country'):
             if field in evidence:
                 if field == 'poet' and not str(evidence[field]).strip():
                     raise ValueError('Explicit source poet must be nonblank')
@@ -109,6 +109,10 @@ def apply_source_metadata(row, work, rule):
         row['is_translation'] = 'unknown'
         row['source_metadata_review_status'] = 'crosses_metadata_region_boundary'
         applied.add('is_translation')
+    if (row.get('authorship_review_required') == 'true' and
+            str(row.get('poet', '')).strip().lower() == 'unknown' and 'country' not in applied):
+        row['country'] = ''
+        applied.add('country')
     if applied:
         row['source_metadata_override_fields_json'] = json.dumps(sorted(applied))
     return row
