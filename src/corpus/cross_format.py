@@ -513,7 +513,7 @@ def propose_boundaries(gid,blocks,records,bodies):
         seen.add((start,end))
         overlaps=[r for r in records if int(r['start_line'])<=end and int(r['end_line'])>=start]
         exact=[r for r in overlaps if normalize(r['poem_text'])==target]
-        policy_review=any(r.get('unit_type') in ('narrative_work','poem_sequence','canto','part','dramatic_fragment') or
+        policy_review=any(r.get('unit_type') in ('narrative_work','poem_sequence','verse_drama','canto','part','dramatic_fragment') or
             r.get('source_type')=='book_length_poem_or_sequence' for r in overlaps)
         proposals.append(dict(gutenberg_id=gid,poem_title=block['title'],start_line=start,end_line=end,
             prepared_sha256=span['prepared_sha256'],source_span_sha256=span['source_span_sha256'],

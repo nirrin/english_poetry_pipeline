@@ -1,6 +1,6 @@
 # Review 13 implementation status
 
-> Current source/canonical work: [Review 19](POEM_VERIFICATION_REVIEW19.md) integrates the six-book batch, source identity decisions and two-thread verification. Earlier counts below are historical.
+> Current source work: [Review 20](POEM_VERIFICATION_REVIEW20.md) continues step 1 with two workers. Earlier counts below are historical; the corpus is not release-ready.
 
 > Earlier follow-up: [Review 14 poem verification](POEM_VERIFICATION_REVIEW14.md) records a full 150-book cross-format comparison, additional source defects, and the current repair queue. The counts below describe the earlier Review 13 delivery.
 

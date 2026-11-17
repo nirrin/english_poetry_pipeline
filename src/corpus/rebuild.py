@@ -85,8 +85,9 @@ def apply_source_metadata(row, work, rule):
             translation_values.add(value)
             row['is_translation'] = value
             applied.add('is_translation')
-        for field in ('translator','original_author','original_language','translation_evidence','genre','poetic_form','completeness_scope',
-                      'originality_status','originality_evidence','parent_title','sequence_id','work_number','printed_number'):
+        for field in ('translator','original_author','original_language','text_language','translation_evidence','genre','poetic_form','completeness_scope',
+                      'originality_status','originality_evidence','authorship_status','authorship_evidence',
+                      'is_imitation','adaptation_evidence','parent_title','sequence_id','work_number','printed_number'):
             if evidence.get(field):
                 row[field] = evidence[field]
                 applied.add(field)

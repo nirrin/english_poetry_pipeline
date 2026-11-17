@@ -241,3 +241,41 @@ def test_explicit_identity_decisions_preserve_versions_and_record_redirects(tmp_
     write_csv(decisions,[dict(occurrence_a='MISSING',occurrence_b='O2',decision='same_work',notes='Invalid synthetic fixture')])
     with pytest.raises(ValueError,match='outside this source run'):
         module.rebuild_canonical(source_run,cohort,tmp_path/'invalid',decisions=decisions)
+
+
+def test_explicit_joint_authorship_scope_stays_in_candidate_metadata():
+    row=dict(start_line=1,end_line=20,date_verified='false',is_complete='false')
+    work=dict(authorship_status='joint_authorship_review_required',
+              authorship_evidence='Explicit source footnote credits another author with the final stanzas',
+              completeness_scope='review_required')
+    rebuild.apply_source_metadata(row,work,{})
+    assert row['authorship_status']=='joint_authorship_review_required'
+    assert row['authorship_evidence']==work['authorship_evidence']
+    assert row['completeness_scope']=='review_required'
+    assert row['date_verified']==row['is_complete']=='false'
+
+
+def test_translated_and_imitated_work_metadata_preserves_text_language():
+    row=dict(start_line=1,end_line=20,date_verified='false',is_complete='false')
+    work=dict(is_translation='unknown',original_language='unknown',text_language='English',
+              is_imitation='true',adaptation_evidence='Explicit source imitation attribution')
+    rebuild.apply_source_metadata(row,work,{})
+    assert row['text_language']=='English' and row['is_translation']=='unknown'
+    assert row['is_imitation']=='true' and row['adaptation_evidence']==work['adaptation_evidence']
+    assert row['date_verified']==row['is_complete']=='false'
+
+
+def test_verse_drama_parent_gets_unit_policy_review_not_automatic_poem_split(tmp_path):
+    from src.corpus.review_queue import prepare_review_queue
+    audit=tmp_path/'audit';audit.mkdir()
+    inp=tmp_path/'input.csv'
+    write_csv(inp,[dict(canonical_poem_id='PLAY',gutenberg_id='1',poem_title='A Play',start_line=1,end_line=10,
+        prepared_sha256='fixture',unit_type='verse_drama',source_type='poetry_collection')])
+    (audit/'cross_format_evidence.json').write_text(json.dumps([dict(canonical_poem_id='PLAY',status='REVIEW_REQUIRED',reason='Unit-policy review')]))
+    proposals=[dict(current_canonical_ids_json='["PLAY"]',poem_title='First speaker',start_line=2,end_line=4,html_sha256='fixture'),
+               dict(current_canonical_ids_json='["PLAY"]',poem_title='Second speaker',start_line=6,end_line=9,html_sha256='fixture')]
+    write_csv(audit/'HTML_boundary_proposals.csv',proposals)
+    out=tmp_path/'queue';prepare_review_queue(inp,audit,out)
+    actions=json.loads((out/'boundary_review_details.json').read_text())[0]['actions']
+    assert any(a['type']=='review_sequence_or_narrative_unit_policy' for a in actions)
+    assert not any(a['type']=='review_multiple_HTML_work_blocks_in_one_observation' for a in actions)
