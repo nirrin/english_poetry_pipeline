@@ -13,8 +13,7 @@ from difflib import SequenceMatcher
 
 from src.corpus.integrity import (audit_observation, completeness, load_rules,
     region_type, sha256, source_span)
-from src.corpus.source_profiles import load_profiles, prepare_span
-from src.quality_gate import clean_poem_text
+from src.corpus.source_profiles import load_profiles, prepare_span, model_view
 from src.run_registry import seal_artifacts
 
 
@@ -180,8 +179,7 @@ def rebuild_candidates(input_csv, bodies, audit_dir, manifest_csv, out):
             m = manifests.get(gid, {})
             span = source_span(path, start, end)
             text, transform, profile_id = prepare_span(span['source_text'], gid, start, end, span['prepared_sha256'])
-            text = re.sub(r'\[Illustration(?::[^\]]*)?\]', '', text, flags=re.I).strip('\n')
-            text = re.sub(r'\n{3,}', '\n\n', clean_poem_text(text))
+            text = model_view(text, transform)
             unchanged = [r for r in named if int(r['start_line']) == start and int(r['end_line']) == end
                          and r['poem_text'] == text and r.get('prepared_sha256') == span['prepared_sha256']]
             identity = sha256(json.dumps(dict(gid=gid, start=start, end=end, source=span['prepared_sha256'],

@@ -68,6 +68,10 @@ def completeness(gid: str, title: str, start: int, end: int, source_hash: str) -
     candidates = exact or overlapping or matches
     if len(candidates) == 1:
         work = candidates[0]
+        scope = work.get('completeness_scope', 'source_work')
+        if exact and scope not in ('source_work','source_parent_sequence','source_fragment','review_required'):
+            return dict(status='INSUFFICIENT_DATA',reason='unknown_completeness_scope',
+                        expected_start=work['start'],expected_end=work['end'])
         if exact and work.get('completeness_scope') in ('source_fragment','review_required'):
             return dict(status='INSUFFICIENT_DATA',reason='documented_source_fragment' if work['completeness_scope']=='source_fragment' else 'boundary_review_required',
                         expected_start=work['start'],expected_end=work['end'])
@@ -101,14 +105,12 @@ def audit_observation(row: dict, bodies: Path) -> dict:
         model_text = row.get('poem_text')
         if model_text is not None:
             transform = row.get('text_transform', '')
-            if transform in ('source_profile_v1','source_profile_v2'):
-                from src.corpus.source_profiles import prepare_span
+            if transform in ('source_profile_v1','source_profile_v2','source_profile_v3'):
+                from src.corpus.source_profiles import prepare_span, model_view
                 profiled,version,identity=prepare_span(span['source_text'],gid,start,end,span['prepared_sha256'])
                 if version!=transform or row.get('source_profile_id')!=identity:
                     raise ValueError('Missing or changed source-layout profile identity')
-                from src.quality_gate import clean_poem_text
-                profiled=re.sub(r'\[Illustration(?::[^\]]*)?\]', '', profiled, flags=re.I).strip('\n')
-                reconstructed = re.sub(r'\n{3,}', '\n\n',clean_poem_text(profiled))
+                reconstructed = model_view(profiled, transform)
             elif transform == 'clean_poem_text_v1':
                 from src.quality_gate import clean_poem_text
                 reconstructed = re.sub(r'\[Illustration(?::[^\]]*)?\]', '', span['source_text'], flags=re.I).strip('\n')
@@ -127,8 +129,11 @@ def audit_observation(row: dict, bodies: Path) -> dict:
             result.update(status='FAIL', reason='incomplete_work')
         elif checked == 'PASS':
             result.update(status='PASS', reason='source_checked_boundary')
-        elif result['completeness'].get('reason')=='documented_source_fragment':
-            result['reason']='documented_source_fragment'
+        elif result['completeness'].get('reason') in (
+                'documented_source_fragment','boundary_review_required','unknown_completeness_scope'):
+            # An explicit source-rule hold needs a revised source adjudication;
+            # inherited verification flags cannot override it.
+            result['reason']=result['completeness']['reason']
         elif (str(row.get('boundary_verified', row.get('extraction_verified', ''))).lower() == 'true'
               and str(row.get('is_complete', '')).lower() == 'true'
               and str(row.get('verification_method', '')) == 'independent_source_review'

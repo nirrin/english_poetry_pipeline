@@ -183,17 +183,22 @@ def test_source_translation_metadata_overrides_legacy_claim_without_review_certi
         rebuild.apply_source_metadata(dict(start_line=10,end_line=20),dict(is_translation=False),dict(metadata_regions=[region]))
 
 
-def test_printed_fragment_is_not_a_complete_original_work_even_with_review_flags(tmp_path,monkeypatch):
+@pytest.mark.parametrize('scope,reason', [
+    ('source_fragment','documented_source_fragment'),
+    ('review_required','boundary_review_required'),
+    ('source_selection','unknown_completeness_scope'),
+])
+def test_uncertain_source_scope_is_not_complete_even_with_review_flags(tmp_path,monkeypatch,scope,reason):
     source=tmp_path/'pg1.txt';source.write_text('A Fragment\nThe surviving verse.\n')
     span=integrity.source_span(source,1,2)
     monkeypatch.setattr(integrity,'load_rules',lambda:{'1':dict(prepared_sha256=span['prepared_sha256'],
-        works=[dict(title='A Fragment',start=1,end=2,completeness_scope='source_fragment')])})
+        works=[dict(title='A Fragment',start=1,end=2,completeness_scope=scope)])})
     row=dict(pg_id='1',poem_title='A Fragment',start_line=1,end_line=2,poem_text=span['source_text'],
         prepared_sha256=span['prepared_sha256'],text_transform='identity_v1',boundary_verified='true',is_complete='true',
         verification_method='independent_source_review',reviewer='synthetic reviewer',boundary_evidence='Entire printed fragment')
     result=integrity.audit_observation(row,tmp_path)
     assert result['reconstruction_status']=='PASS' and result['status']=='INSUFFICIENT_DATA'
-    assert result['reason']=='documented_source_fragment'
+    assert result['reason']==reason
 
 
 def test_source_sequence_and_imitation_metadata_survive_reconstruction():

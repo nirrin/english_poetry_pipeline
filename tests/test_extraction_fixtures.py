@@ -288,17 +288,19 @@ def test_poe_note_1845_and_shelley_editorial_date_excluded():
         assert not any("pisa" in t.lower() and "1821" in t.lower() for _, _, t in segments), "Found Shelley Pisa date signature in parsed segments"
 
 
-def test_hemans_dramas_and_index_excluded():
-    """Verify Felicia Hemans's verse dramas and general index are excluded from PG #66785."""
+def test_hemans_dramas_preserved_whole_and_index_excluded():
+    """Preserve whole source dramas; never extract index rows or individual acts."""
     body_path = BODIES_DIR / "pg66785.txt"
     assert body_path.is_file()
     lines = body_path.read_text(encoding="utf-8").splitlines()
     segments = parse_book_lines(lines, {"pg_id": "66785", "title": "The Poetical Works of Felicia Hemans", "author": "Felicia Hemans"})
-    titles_lower = [t.lower() for _, _, t in segments]
-
-    assert not any("siege of valencia" in t for t in titles_lower), "Found Siege of Valencia drama in parsed segments"
-    assert not any("vespers of palermo" in t for t in titles_lower), "Found Vespers of Palermo drama in parsed segments"
-    assert not any("de chatillon" in t for t in titles_lower), "Found De Chatillon drama in parsed segments"
+    from src.corpus.integrity import load_rules
+    dramas = [w for w in load_rules()['66785']['works'] if w.get('genre') == 'verse_drama']
+    assert len(dramas) == 4
+    for work in dramas:
+        overlapping = [s for s in segments if s[0] <= work['end'] and s[1] >= work['start']]
+        assert overlapping == [(work['start'], work['end'], work['title'])]
+        assert work['unit_type'] == 'verse_drama'
 
     # Verify no segment begins beyond line 71,720 (index boundary)
     assert all(s[0] <= 71720 for s in segments), "Found segments parsed from volume index table (> line 71,720)"
@@ -438,15 +440,29 @@ def test_regression_fixture_9_walter_scott_lady_of_the_lake_editorial_separated(
     assert s_end <= 6003, f"end_line={s_end} should be <= 6003 (Rolfe apparatus)"
 
 
-def test_regression_fixture_10_hemans_siege_of_valencia_excluded_as_drama():
-    """10. PG #66785: The Siege of Valencia excluded as verse drama."""
-    body_path = BODIES_DIR / "pg66785.txt"
-    lines = body_path.read_text(encoding="utf-8").splitlines()
-    segments = parse_book_lines(lines, {"pg_id": "66785", "title": "The Poetical Works of Felicia Hemans", "author": "Felicia Hemans"})
-    titles_lower = [s[2].lower() for s in segments]
-    assert not any("siege of valencia" in t for t in titles_lower), "Found Siege of Valencia drama in parsed segments"
-    assert not any("vespers of palermo" in t for t in titles_lower), "Found Vespers of Palermo drama in parsed segments"
-    assert not any("de chatillon" in t for t in titles_lower), "Found De Chatillon drama in parsed segments"
+def test_regression_fixture_10_whole_hemans_dramas_excluded_from_poetry_cohort(tmp_path, monkeypatch):
+    """Whole dramas survive source extraction but cannot enter the poem cohort."""
+    from src.corpus.integrity import load_rules, source_span
+    from src.corpus.rebuild import read_csv, write_csv
+    dramas = [w for w in load_rules()['66785']['works'] if w.get('genre') == 'verse_drama']
+    rows = []
+    for number, work in enumerate(dramas):
+        rows.append(dict(occurrence_id=f'DRAMA{number}', gutenberg_id='66785', poet='Felicia Hemans',
+            poem_title=work['title'], poem_text=source_span(BODIES_DIR / 'pg66785.txt', work['start'], work['end'])['source_text'],
+            genre=work['genre'], is_translation='false', text_language='English',
+            # Synthetic readiness flags prove that the genre gate itself blocks entry.
+            first_publication_year='1900', date_verified='true', extraction_verified='true', is_complete='true'))
+    poems = tmp_path / 'dramas.csv'
+    write_csv(poems, rows, [])
+    manifest = tmp_path / 'manifest.csv'
+    write_csv(manifest, [dict(pg_id='66785')], [])
+    output = tmp_path / 'canonical'
+    monkeypatch.setattr(sys, 'argv', ['canonicalize', '--poems', str(poems), '--corpus-a', str(manifest), '--outdir', str(output)])
+    importlib.import_module('scripts.05_canonicalize').main()
+    actual = read_csv(output / 'analysis_candidates_B.csv')
+    assert len(actual) == 4
+    assert all(r['is_english_poetry'].lower() == 'false' for r in actual)
+    assert read_csv(output / 'analysis_ready_B.csv') == []
 
 
 def test_regression_fixture_12_dramatic_dialogue_fragments_excluded():

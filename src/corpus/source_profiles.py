@@ -6,6 +6,7 @@ verification. Checked completeness rules remain a separate registry.
 from functools import lru_cache
 import hashlib
 import json
+import re
 from pathlib import Path
 
 PROFILES=Path(__file__).with_name('book_profiles.json')
@@ -62,5 +63,16 @@ def prepare_span(text,gid,start,end,prepared_sha256):
                     raise ValueError('Inline source artifact does not match the frozen layout profile')
                 line=line[:a]+line[b:]
             kept.append(line)
-    version='source_profile_v2' if profile.get('inline_artifacts') else 'source_profile_v1'
+    version=profile.get('transform_version') or ('source_profile_v2' if profile.get('inline_artifacts') else 'source_profile_v1')
+    if version not in ('source_profile_v1','source_profile_v2','source_profile_v3'):
+        raise ValueError('Unknown source profile transform version')
     return '\n'.join(kept),version,profile_identity(profile)
+
+
+def model_view(text, transform):
+    """Keep v3 source removals explicit; reproduce historical transforms exactly."""
+    if transform == 'source_profile_v3':
+        return re.sub(r'\n{3,}', '\n\n', text.strip('\n'))
+    from src.quality_gate import clean_poem_text
+    text=re.sub(r'\[Illustration(?::[^\]]*)?\]', '', text, flags=re.I).strip('\n')
+    return re.sub(r'\n{3,}', '\n\n', clean_poem_text(text))
