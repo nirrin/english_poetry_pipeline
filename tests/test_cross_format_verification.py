@@ -262,3 +262,15 @@ def test_book_worker_count_must_be_a_positive_integer(tmp_path):
         with pytest.raises(ValueError,match='positive integer'):
             cross_format.verify_corpus([],tmp_path,tmp_path,workers=invalid)
     assert not list(tmp_path.iterdir())
+
+
+def test_table_contents_cannot_learn_actual_verse_and_discard_earlier_works():
+    html='''<h2>CONTENTS</h2><table><tr><td><a href="#first">First Song,</a></td><td>9</td></tr>
+    <tr><td><a href="#year1">New Year,</a></td><td>12</td></tr><tr><td><a href="#year2">New Year,</a></td><td>20</td></tr></table>
+    <h2>PASSIONAL</h2><h1>Book Title</h1><h3 id="first">First Song</h3><div class="poem">First line.\nSecond line.\nFinal line.</div>
+    <h3 id="year1">New Year</h3><div class="poem">First year's work.</div>
+    <h3 id="year2">New Year</h3><div class="poem">Second year's work.</div>'''
+    blocks=EditionHTML(html).blocks()
+    first=next(b for b in blocks if b['title_key']=='firstsong')
+    assert 'First line.' in first['body'] and 'First year' not in first['body']
+    assert len([b for b in blocks if b['title_key']=='newyear'])==2

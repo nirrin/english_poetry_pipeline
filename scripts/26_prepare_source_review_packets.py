@@ -59,7 +59,7 @@ def prepare_packet(gid,records,issues,bodies,html_cache,out,barrier=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--input',type=Path,required=True);p.add_argument('--queue',type=Path,required=True)
-    p.add_argument('--books',nargs='+',required=True);p.add_argument('--workers',type=int,default=6)
+    p.add_argument('--books',nargs='+',required=True);p.add_argument('--workers',type=int,default=2)
     p.add_argument('--bodies',type=Path,default=Path('data/prepared/bodies'))
     p.add_argument('--html-cache',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     a=p.parse_args()

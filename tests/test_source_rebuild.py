@@ -192,3 +192,52 @@ def test_printed_fragment_is_not_a_complete_original_work_even_with_review_flags
     result=integrity.audit_observation(row,tmp_path)
     assert result['reconstruction_status']=='PASS' and result['status']=='INSUFFICIENT_DATA'
     assert result['reason']=='documented_source_fragment'
+
+
+def test_source_sequence_and_imitation_metadata_survive_reconstruction():
+    row=dict(start_line=10,end_line=20,is_translation='false',date_verified='false',is_complete='false')
+    work=dict(is_translation='unknown',originality_status='explicit_imitation',parent_title='Printed cycle',sequence_id='source_cycle')
+    rebuild.apply_source_metadata(row,work,{})
+    assert row['originality_status']=='explicit_imitation' and row['is_translation']=='unknown'
+    assert row['parent_title']=='Printed cycle' and row['sequence_id']=='source_cycle'
+    assert row['date_verified']==row['is_complete']=='false'
+
+
+def test_linked_variant_accepts_matching_embedded_provenance_but_rejects_tampering(tmp_path):
+    source=tmp_path/'pg1.txt';source.write_text('Alternate verse.\nAnother line.\n')
+    span=integrity.source_span(source,1,2)
+    variant=dict(title='Variant',start=1,end=2,variant_of='Main work',**span)
+    result=rebuild.linked_variant_record('1',variant,tmp_path)
+    assert result['source_text']==span['source_text']
+    assert result['analysis_role']=='linked_variant_not_independent_work' and not result['human_verified']
+    variant['prepared_sha256']='wrong'
+    with pytest.raises(ValueError,match='metadata mismatch'):
+        rebuild.linked_variant_record('1',variant,tmp_path)
+
+
+def test_explicit_identity_decisions_preserve_versions_and_record_redirects(tmp_path):
+    from src.run_registry import seal_artifacts
+    source_run=tmp_path/'source';source_run.mkdir()
+    candidates=[]
+    for oid,gid,title in [('O1','1','Message'),('O2','2','To One Away')]:
+        candidates.append(dict(occurrence_id=oid,gutenberg_id=gid,poet='Invented Author',poem_title=title,
+            poem_text=title+'\nThe night is long.\nThe bells repeat their song.',
+            source_boundary_status='INSUFFICIENT_DATA',source_comparison_status='UNRESOLVED',
+            is_complete='false',extraction_verified='false',date_verified='false',is_translation='false',genre='poetry'))
+    write_csv(source_run/'candidate_occurrences.csv',candidates)
+    write_csv(source_run/'identity_seed.csv',[dict(occurrence_id='O1',canonical_poem_id='Old1'),dict(occurrence_id='O2',canonical_poem_id='Old2')])
+    ledger=[dict(legacy_canonical_poem_id='Old1',replacement_occurrence_ids=['O1']),dict(legacy_canonical_poem_id='Old2',replacement_occurrence_ids=['O2'])]
+    (source_run/'legacy_reconciliation.json').write_text(json.dumps(ledger));seal_artifacts(source_run)
+    cohort=tmp_path/'A.csv';write_csv(cohort,[dict(pg_id='1'),dict(pg_id='2')])
+    decisions=tmp_path/'decisions.csv';write_csv(decisions,[dict(occurrence_a='O1',occurrence_b='O2',decision='same_work',notes='Synthetic identity fixture')])
+    module=importlib.import_module('scripts.24_rebuild_canonical_candidates')
+    out=tmp_path/'canonical';summary=module.rebuild_canonical(source_run,cohort,out,decisions=decisions)
+    assert summary['canonical_identities']==1 and summary['canonical_occurrences']==2
+    assert summary['explicit_identity_redirects']==1 and summary['analysis_ready']==0
+    occurrences=rebuild.read_csv(out/'poem_occurrences_all.csv')
+    assert len({r['poem_version_id'] for r in occurrences})==2
+    assert rebuild.read_csv(out/'canonical_id_redirects.csv')==[dict(old_canonical_id='Old2',new_canonical_id='Old1')]
+    assert (out/'source_identity_decisions.csv').read_bytes()==decisions.read_bytes()
+    write_csv(decisions,[dict(occurrence_a='MISSING',occurrence_b='O2',decision='same_work',notes='Invalid synthetic fixture')])
+    with pytest.raises(ValueError,match='outside this source run'):
+        module.rebuild_canonical(source_run,cohort,tmp_path/'invalid',decisions=decisions)

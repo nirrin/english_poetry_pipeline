@@ -49,7 +49,7 @@ def prepare_review_queue(input_csv: Path,audit_dir: Path,out: Path):
             for candidate in sorted(leaves,key=lambda p:(int(p['start_line']),int(p['end_line']))):
                 if not distinct or int(candidate['start_line'])>int(distinct[-1]['end_line']):distinct.append(candidate)
             if len(distinct)>=2:
-                protected=row.get('unit_type') in ('narrative_work','canto','part','sequence_member') or row.get('source_type')=='book_length_poem_or_sequence'
+                protected=row.get('unit_type') in ('narrative_work','poem_sequence','canto','part','sequence_member') or row.get('source_type')=='book_length_poem_or_sequence'
                 actions.append(dict(type='review_sequence_or_narrative_unit_policy' if protected else 'review_multiple_HTML_work_blocks_in_one_observation',priority=1,
                     blocks=[dict(title=p['poem_title'],start=int(p['start_line']),end=int(p['end_line']),html_sha256=p['html_sha256']) for p in distinct]))
             for p in candidates:

@@ -160,15 +160,19 @@ class EditionHTML(HTMLParser):
         contents=next((e for e in self.elements if not e.blocked and e.tag in ('p','h1','h2','h3','h4','h5','h6')
             and normalize(self.text(e)) in ('contents','tableofcontents','index')),None)
         if contents is None:return []
-        keys=set();first=None
+        # Learn titles only from the contents region. Scanning into the verse
+        # can mistake a later repeated title for the beginning of the collection.
+        following=[self.elements[i] for i in self.headings if self.elements[i].begin>=contents.end]
+        if not following:return []
+        toc_stop=following[0].begin
+        keys=set()
         for e in self.elements:
-            if e.blocked or e.begin<contents.end or e.tag not in ('p','pre','li','td','h1','h2','h3','h4','h5','h6'):continue
-            text=self.text(e).strip();key=self.toc_entry_key(text)
-            if e.tag.startswith('h') and key in keys and len(key)>1 and not re.fullmatch(r'[IVXLCDM\d.]+',text,re.I):
-                first=e;break
+            if e.blocked or not contents.end<=e.begin<toc_stop or e.tag not in ('p','pre','li','td','a'):continue
+            text=self.text(e).strip()
             for line in text.splitlines():
                 cleaned=self.toc_entry_key(line)
-                if cleaned and len(line.split())<=24:keys.add(cleaned)
+                if cleaned and len(line.split())<=24 and not re.fullmatch(r'[IVXLCDM\d.\s]+',line,re.I):keys.add(cleaned)
+        first=next((e for e in following if self.toc_entry_key(self.text(e)) in keys),None)
         if first is None:return []
         self._toc_excluded_heading_lines={self.elements[i].source_line for i in self.headings if self.elements[i].begin<first.begin}
         for index in self.headings:
@@ -509,7 +513,7 @@ def propose_boundaries(gid,blocks,records,bodies):
         seen.add((start,end))
         overlaps=[r for r in records if int(r['start_line'])<=end and int(r['end_line'])>=start]
         exact=[r for r in overlaps if normalize(r['poem_text'])==target]
-        policy_review=any(r.get('unit_type') in ('narrative_work','canto','part','dramatic_fragment') or
+        policy_review=any(r.get('unit_type') in ('narrative_work','poem_sequence','canto','part','dramatic_fragment') or
             r.get('source_type')=='book_length_poem_or_sequence' for r in overlaps)
         proposals.append(dict(gutenberg_id=gid,poem_title=block['title'],start_line=start,end_line=end,
             prepared_sha256=span['prepared_sha256'],source_span_sha256=span['source_span_sha256'],

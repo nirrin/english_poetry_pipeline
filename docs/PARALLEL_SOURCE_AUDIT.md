@@ -26,3 +26,5 @@ These are deterministic source-comparison threads. Their results retain the exis
 `data/runs/review18-six-thread-verification/` processed all **150 books and 8,552 candidate records** using six observed worker threads. The recorded book-processing interval was **106.7 seconds**; it excludes input/quality preparation and final serialization.
 
 The five scientific output files are byte-identical to the preceding serial audit. The full suite passes **129 tests and three subtests** (14 dependency warnings). Verification and baseline-preservation evidence is sealed in `data/runs/review18-validation/`. Source-review and work-identity questions remain in their existing queues.
+
+Current requested processing preference is **two workers**. Use `--workers 2` for ongoing audits. The source-review packet command defaults to two workers; the earlier six-thread run above is preserved as historical execution evidence.

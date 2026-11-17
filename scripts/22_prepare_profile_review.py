@@ -10,6 +10,7 @@ from src.corpus.integrity import load_rules,source_span,sha256,region_type,compl
 from src.corpus.source_profiles import load_profiles,prepare_span,profile_identity
 from src.quality_gate import clean_poem_text
 from src.run_registry import seal_artifacts
+from src.corpus.rebuild import linked_variant_record
 
 
 def main():
@@ -61,8 +62,7 @@ def main():
     for gid,rule in rules.items():
         if rule.get('fixture_group')!=a.rule_group:continue
         for v in rule.get('variants',[]):
-            span=source_span(a.bodies/f'pg{gid}.txt',v['start'],v['end'])
-            variants.append(dict(gutenberg_id=gid,**v,**span,analysis_role='linked_variant_not_independent_work',human_verified=False))
+            variants.append(linked_variant_record(gid,v,a.bodies))
     (a.out/'linked_textual_variants.json').write_text(json.dumps(variants,indent=2,ensure_ascii=False)+'\n')
     summary=dict(proposed_units=len(candidates),related_legacy_observations=len(relations),linked_variants=len(variants),
         source_checked_boundaries=sum(c['source_boundary_status']=='PASS' for c in candidates),

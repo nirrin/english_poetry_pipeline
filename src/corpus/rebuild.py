@@ -36,6 +36,16 @@ def title_key(text):
     return re.sub(r'\W+', '', text.casefold())
 
 
+def linked_variant_record(gid, variant, bodies):
+    span=source_span(Path(bodies)/f'pg{gid}.txt',variant['start'],variant['end'])
+    for field,value in span.items():
+        if field in variant and variant[field]!=value:
+            raise ValueError(f'Linked variant source metadata mismatch: {field}')
+    record=dict(variant)
+    record.update(gutenberg_id=gid,**span,analysis_role='linked_variant_not_independent_work',human_verified=False)
+    return record
+
+
 def compose_crosswalks(earlier, later):
     """Trace original identities through another split/merge without losing history."""
     by_id = {r['legacy_canonical_poem_id']: r for r in later}
@@ -75,7 +85,8 @@ def apply_source_metadata(row, work, rule):
             translation_values.add(value)
             row['is_translation'] = value
             applied.add('is_translation')
-        for field in ('translator','original_author','original_language','translation_evidence','genre','poetic_form','completeness_scope'):
+        for field in ('translator','original_author','original_language','translation_evidence','genre','poetic_form','completeness_scope',
+                      'originality_status','originality_evidence','parent_title','sequence_id','work_number','printed_number'):
             if evidence.get(field):
                 row[field] = evidence[field]
                 applied.add(field)
@@ -254,8 +265,7 @@ def rebuild_candidates(input_csv, bodies, audit_dir, manifest_csv, out):
                 replacement_occurrence_ids=[r['occurrence_id'] for r in replacements], source_region_type=kind,
                 old_source_comparison_status=decision['status'], human_verified=False))
         for variant in rules.get(gid, {}).get('variants', []):
-            variants.append(dict(gutenberg_id=gid, **variant,
-                **source_span(path,variant['start'],variant['end']), analysis_role='linked_variant_not_independent_work', human_verified=False))
+            variants.append(linked_variant_record(gid,variant,bodies))
         print(f'Reconciled PG{gid}: {len(originals)} legacy observations', flush=True)
     if len({r['occurrence_id'] for r in candidates}) != len(candidates):
         raise ValueError('Candidate occurrence ID collision')

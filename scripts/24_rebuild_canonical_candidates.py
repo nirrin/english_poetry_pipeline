@@ -12,7 +12,7 @@ from src.corpus.rebuild import read_csv,write_csv,compose_crosswalks
 from src.run_registry import seal_artifacts
 
 
-def rebuild_canonical(source_run,corpus_a,out,previous_crosswalk=None):
+def rebuild_canonical(source_run,corpus_a,out,previous_crosswalk=None,decisions=None):
     source_run=Path(source_run);out=Path(out)
     # Validate the complete frozen reconciliation, not just its candidate file.
     for name,digest in json.loads((source_run/'artifact_hashes.json').read_text()).items():
@@ -24,11 +24,18 @@ def rebuild_canonical(source_run,corpus_a,out,previous_crosswalk=None):
     snapshots={p:p.read_bytes() for p in code}
     previous_bytes=Path(previous_crosswalk).read_bytes() if previous_crosswalk else None
     inp=source_run/'candidate_occurrences.csv'
+    decision_bytes=Path(decisions).read_bytes() if decisions else None
+    if decisions:
+        known={r['occurrence_id'] for r in read_csv(inp)}
+        for choice in read_csv(decisions):
+            if not {choice['occurrence_a'],choice['occurrence_b']}<=known:
+                raise ValueError('Identity decision references an observation outside this source run')
     fuzzy=out/'fuzzy_candidates.csv'
     commands=[
         [sys.executable,str(root/'scripts/04_minhash_candidates.py'),'--poems',str(inp),'--out',str(fuzzy)],
         [sys.executable,str(root/'scripts/05_canonicalize.py'),'--poems',str(inp),'--corpus-a',str(corpus_a),
          '--registry',str(source_run/'identity_seed.csv'),'--fuzzy-candidates',str(fuzzy),'--outdir',str(out)]]
+    if decisions:commands[-1].extend(['--decisions',str(decisions)])
     for index,command in enumerate(commands,1):
         with (out/f'stage_{index}.log').open('w') as log:
             subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)
@@ -68,10 +75,15 @@ def rebuild_canonical(source_run,corpus_a,out,previous_crosswalk=None):
         canonical_occurrences=len(occurrences),canonical_identities=len(set(assigned.values())),
         legacy_crosswalk_records=len(crosswalk),source_supported_review_occurrences=len(supported),
         pending_fuzzy_pairs=sum(r['decision']=='unresolved' for r in read_csv(out/'review_queue.csv')),
-        preserved_identity_seeds=len(seeds),explicit_exact_duplicate_redirects=len(redirects),analysis_ready=0,
+        preserved_identity_seeds=len(seeds),explicit_identity_redirects=len(redirects),analysis_ready=0,
         commands=commands,code_hashes={p.name:sha256(v) for p,v in snapshots.items()})
     if previous_bytes is not None:
         summary.update(original_legacy_crosswalk_records=len(original_crosswalk),previous_crosswalk_sha256=sha256(previous_bytes))
+    if decision_bytes is not None:
+        if Path(decisions).read_bytes()!=decision_bytes:
+            raise RuntimeError('Source identity decisions changed during canonicalization')
+        (out/'source_identity_decisions.csv').write_bytes(decision_bytes)
+        summary['source_identity_decisions_sha256']=sha256(decision_bytes)
     (out/'canonical_rebuild_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     seal_artifacts(out)
     return summary
@@ -82,4 +94,5 @@ if __name__=='__main__':
     p.add_argument('--corpus-a',type=Path,default=Path('manifests/corpus_A_canonical_100.csv'))
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--previous-crosswalk',type=Path)
-    a=p.parse_args();print(json.dumps(rebuild_canonical(a.source_run,a.corpus_a,a.out,a.previous_crosswalk),indent=2))
+    p.add_argument('--decisions',type=Path)
+    a=p.parse_args();print(json.dumps(rebuild_canonical(a.source_run,a.corpus_a,a.out,a.previous_crosswalk,a.decisions),indent=2))
