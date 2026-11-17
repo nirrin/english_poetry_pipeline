@@ -218,6 +218,9 @@ class CorpusQualityGate:
 
         flags = []
         status = "pass"
+        if str(row.get('authorship_review_required', '')).strip().lower() not in ('','false','0','no','n'):
+            flags.append('unresolved_poem_authorship')
+            status = 'review_required_by_rules'
 
         lines = [line.strip() for line in text.split("\n") if line.strip()]
         line_count = len(lines)

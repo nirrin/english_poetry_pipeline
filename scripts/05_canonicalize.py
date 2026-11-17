@@ -122,7 +122,7 @@ def main():
         df["first_publication_year"] = ""
     if "source_edition_year" not in df.columns:
         df["source_edition_year"] = ""
-    for c in ("is_complete", "date_verified", "extraction_verified"):
+    for c in ("is_complete", "date_verified", "extraction_verified", "authorship_review_required"):
         if c not in df.columns:
             df[c] = ""
     for c in ("is_translation", "genre", "text_language"):
@@ -301,11 +301,14 @@ def main():
         df.genre.map(lambda s: s.strip().lower() in ("poetry", "poem", "verse")) &
         df.english_text_language_compatible
     )
+    df["authorship_scope_compatible"] = df.authorship_review_required.map(
+        lambda s: s.strip().lower() in ("", "false", "0", "no", "n"))
     df["basic_ready"] = (
         df.eligible_1798_1929 &
         df.canonical_date_verified &
         df.extraction_verified.map(is_true) &
         df.is_complete.map(is_true) &
+        df.authorship_scope_compatible &
         df.is_english_poetry
     )
     # Pending pairs are scoped to the target corpus. A poem that resembles

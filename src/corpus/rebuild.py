@@ -77,6 +77,18 @@ def apply_source_metadata(row, work, rule):
     applied = set()
     translation_values = set()
     for evidence in sources:
+        if 'authorship_review_required' in evidence:
+            value = str(evidence['authorship_review_required']).strip().lower()
+            if value not in ('true','false'):
+                raise ValueError('Authorship review flag must be true or false')
+            row['authorship_review_required'] = value
+            applied.add('authorship_review_required')
+        for field in ('poet','author_id'):
+            if field in evidence:
+                if field == 'poet' and not str(evidence[field]).strip():
+                    raise ValueError('Explicit source poet must be nonblank')
+                row[field] = evidence[field]
+                applied.add(field)
         if 'is_translation' in evidence:
             value = str(evidence['is_translation']).lower()
             if value not in ('true','false','unknown'):
@@ -86,6 +98,7 @@ def apply_source_metadata(row, work, rule):
             applied.add('is_translation')
         for field in ('translator','original_author','original_language','text_language','translation_evidence','genre','poetic_form','completeness_scope',
                       'originality_status','originality_evidence','authorship_status','authorship_evidence',
+                      'collection_authors_json',
                       'is_imitation','adaptation_evidence','parent_title','sequence_id','work_number','printed_number'):
             if evidence.get(field):
                 row[field] = evidence[field]
@@ -245,6 +258,7 @@ def rebuild_candidates(input_csv, bodies, audit_dir, manifest_csv, out):
                     'poem_title', 'poem_text', 'first_publication_year', 'composition_year', 'source_edition_year',
                     'is_translation', 'translator', 'original_author', 'original_language', 'text_language',
                     'translation_evidence', 'genre', 'source_type', 'unit_type', 'poetic_form', 'sequence_id',
+                    'authorship_status', 'authorship_evidence', 'authorship_review_required', 'collection_authors_json',
                     'prepared_sha256', 'source_span_sha256', 'source_start_char', 'source_end_char',
                     'start_line', 'end_line', 'model_text_sha256', 'text_transform', 'source_profile_id')
                 row = {k: old.get(k, '') for k in allowed}
