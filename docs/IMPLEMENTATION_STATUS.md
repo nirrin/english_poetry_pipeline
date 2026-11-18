@@ -1,6 +1,6 @@
 # Review 13 implementation status
 
-> Current source work: [Review 24](POEM_VERIFICATION_REVIEW24.md) validates 8,570 source reconstructions, 3,593 checked boundaries, and 1,543 remaining source cases after four more books. Two reviewers continue step 1. Earlier counts below are historical; the corpus is not release-ready.
+> Current source work: [Review 25](POEM_VERIFICATION_REVIEW25.md) validates 8,582 source reconstructions, 3,711 checked boundaries, and 1,468 remaining source cases after two more books. Two reviewers continue step 1. Earlier counts below are historical; the corpus is not release-ready.
 
 > Earlier follow-up: [Review 14 poem verification](POEM_VERIFICATION_REVIEW14.md) records a full 150-book cross-format comparison, additional source defects, and the current repair queue. The counts below describe the earlier Review 13 delivery.
 
