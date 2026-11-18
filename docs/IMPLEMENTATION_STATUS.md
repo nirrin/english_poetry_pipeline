@@ -1,10 +1,10 @@
 # Review 13 implementation status
 
-> Current source work: [Review 22](POEM_VERIFICATION_REVIEW22.md) validates the Rosenberg/Lawrence batch with 2,328 checked boundaries and 2,084 remaining source cases. Step 1 continues with two workers and a larger rebuild. Earlier counts below are historical; the corpus is not release-ready.
+> Current source work: [Review 24](POEM_VERIFICATION_REVIEW24.md) validates 8,570 source reconstructions, 3,593 checked boundaries, and 1,543 remaining source cases after four more books. Two reviewers continue step 1. Earlier counts below are historical; the corpus is not release-ready.
 
 > Earlier follow-up: [Review 14 poem verification](POEM_VERIFICATION_REVIEW14.md) records a full 150-book cross-format comparison, additional source defects, and the current repair queue. The counts below describe the earlier Review 13 delivery.
 
-Updated 2026-11-15. This is an implementation and audit delivery, **not a validated replacement literary taxonomy or full-corpus historical release**.
+Updated 2026-11-18. This is an implementation and audit delivery, **not a validated replacement literary taxonomy or full-corpus historical release**.
 
 ## Delivered
 
