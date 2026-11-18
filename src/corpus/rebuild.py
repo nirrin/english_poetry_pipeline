@@ -99,7 +99,10 @@ def apply_source_metadata(row, work, rule):
         for field in ('translator','original_author','original_language','text_language','translation_evidence','genre','poetic_form','completeness_scope',
                       'originality_status','originality_evidence','authorship_status','authorship_evidence',
                       'collection_authors_json',
-                      'is_imitation','adaptation_evidence','parent_title','sequence_id','work_number','printed_number'):
+                      'is_imitation','adaptation_evidence','parent_title','sequence_id','work_number','printed_number',
+                      'source_attribution_basis','attribution_evidence_start','attribution_evidence_end',
+                      'attribution_evidence_sha256','authorship_evidence_start','authorship_evidence_end',
+                      'authorship_evidence_sha256','source_metadata_addendum_id'):
             if evidence.get(field):
                 row[field] = evidence[field]
                 applied.add(field)
@@ -263,6 +266,9 @@ def rebuild_candidates(input_csv, bodies, audit_dir, manifest_csv, out):
                     'is_translation', 'translator', 'original_author', 'original_language', 'text_language',
                     'translation_evidence', 'genre', 'source_type', 'unit_type', 'poetic_form', 'sequence_id',
                     'authorship_status', 'authorship_evidence', 'authorship_review_required', 'collection_authors_json',
+                    'source_attribution_basis', 'attribution_evidence_start', 'attribution_evidence_end',
+                    'attribution_evidence_sha256', 'authorship_evidence_start', 'authorship_evidence_end',
+                    'authorship_evidence_sha256', 'source_metadata_addendum_id',
                     'prepared_sha256', 'source_span_sha256', 'source_start_char', 'source_end_char',
                     'start_line', 'end_line', 'model_text_sha256', 'text_transform', 'source_profile_id')
                 row = {k: old.get(k, '') for k in allowed}

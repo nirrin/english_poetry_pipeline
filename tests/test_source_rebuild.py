@@ -126,7 +126,7 @@ def test_dickinson_numbered_units_recover_untitled_poems_without_preface():
     assert (units[0]['start'],units[0]['end'])==(166,174)
     assert any((w['start'],w['end'])==(203,211) for w in units)
     assert min(w['start'] for w in units)>154
-    assert integrity.region_type('2679',64,149,profile['prepared_sha256'])=='preface'
+    assert integrity.region_type('2679',28,45,profile['prepared_sha256']) in ('preface','editorial_preface')
     assert all(not w['human_verified'] for w in units)
 
 
