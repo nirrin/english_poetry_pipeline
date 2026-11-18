@@ -66,12 +66,9 @@ def main():
         complete = completeness(pg, s.get('poem_title',''), start, end, provenance['prepared_sha256'])
         if complete['status'] in ('FAIL','ERROR'):
             errors.append(f'row {lineno}: completeness {complete}');continue
-        from src.corpus.source_profiles import prepare_span
+        from src.corpus.source_profiles import prepare_span, model_view
         content,transform,profile_id=prepare_span(provenance['source_text'],pg,start,end,provenance['prepared_sha256'])
-        content = re.sub(r'\[Illustration(?::[^\]]*)?\]', '', content, flags=re.I).strip('\n')
-        from src.quality_gate import clean_poem_text
-        content = clean_poem_text(content)
-        content = re.sub(r'\n{3,}', '\n\n', content)
+        content = model_view(content, transform)
         title=s.get('poem_title','').strip()
         poet=s.get('poet','').strip()
         if not content.strip() or not poet or not title:

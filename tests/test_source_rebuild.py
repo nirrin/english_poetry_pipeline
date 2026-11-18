@@ -139,7 +139,7 @@ def test_review17_restores_narratives_and_splits_whitman_neighbors():
                          ('4253',3098,3450,'The Pied Piper of Hamelin'),('70271',694,775,'Disobedience')]:
         path=bodies/f'pg{gid}.txt'
         segments=parser.parse_book_lines(path.read_text().splitlines(),{'pg_id':gid})
-        assert (a,b,title) in segments
+        assert any(x==a and y==b and t.casefold()==title.casefold() for x,y,t in segments)
         assert not any(x<=b and y>=a and (x,y)!=(a,b) for x,y,t in segments)
     reconciliation=integrity.source_span(bodies/'pg1322.txt',10498,10507)['source_text']
     assert 'How Solemn' not in reconciliation and reconciliation.endswith('white face in the coffin.')

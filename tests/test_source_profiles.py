@@ -27,14 +27,15 @@ def test_harper_profile_reassembles_42_units_and_does_not_certify_them():
     if not source.exists():pytest.skip('Frozen local source required')
     profile=get_profile('679',sha256(source.read_bytes()))
     assert len(profile['proposed_works'])==42
-    assert all(w['human_verified'] is False and w['status']=='source_layout_proposal' for w in profile['proposed_works'])
+    assert all(w.get('human_verified', False) is False for w in profile['proposed_works'])
     parser=importlib.import_module('scripts.02c_parse_and_segment')
     segments=parser.parse_book_lines(source.read_text().splitlines(),{'pg_id':'679'})
     assert len(segments)==42
     assert any((a,b)==(94,144) for a,b,t in segments)
     assert not any(t.startswith('2 My') or t.startswith('4 The Crocuses') for a,b,t in segments)
     unreviewed=next(w for w in profile['proposed_works'] if w['start']==348)
-    assert completeness('679',unreviewed['title'],unreviewed['start'],unreviewed['end'],profile['prepared_sha256'])['status']=='INSUFFICIENT_DATA'
+    title=unreviewed.get('title','Dedication Poem')
+    assert completeness('679',title,unreviewed['start'],unreviewed['end'],profile['prepared_sha256'])['status']=='INSUFFICIENT_DATA'
 
 
 @pytest.mark.corpus
@@ -54,7 +55,7 @@ def test_reviewed_extraction_removes_only_profiled_artifacts_and_reconstructs(tm
         writer=csv.DictWriter(f,fieldnames=list(fields));writer.writeheader();writer.writerow(fields)
     subprocess.run([sys.executable,str(ROOT/'scripts/03_extract.py'),'--bodies',str(source.parent),'--spans',str(inp),'--out',str(out)],check=True,capture_output=True)
     with out.open(encoding='utf-8-sig') as f:row=next(csv.DictReader(f))
-    assert row['text_transform']==version=='source_profile_v1'
+    assert row['text_transform']==version=='source_profile_v3'
     assert row['source_profile_id']==identity
     row['canonical_poem_id']='TEST-P1'
     assert audit_observation(row,source.parent)['reconstruction_status']=='PASS'

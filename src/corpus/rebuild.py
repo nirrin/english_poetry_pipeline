@@ -102,7 +102,10 @@ def apply_source_metadata(row, work, rule):
                       'is_imitation','adaptation_evidence','parent_title','sequence_id','work_number','printed_number',
                       'source_attribution_basis','attribution_evidence_start','attribution_evidence_end',
                       'attribution_evidence_sha256','authorship_evidence_start','authorship_evidence_end',
-                      'authorship_evidence_sha256','source_metadata_addendum_id'):
+                      'authorship_evidence_sha256','source_metadata_addendum_id','identity_mapping_status',
+                      'identity_mapping_verified','manifest_author_candidate','collection_author_credit',
+                      'completeness_status','external_edition_completeness','html_body_match','html_ending_match',
+                      'edition_year_scope','individual_composition_date'):
             if evidence.get(field):
                 row[field] = evidence[field]
                 applied.add(field)
@@ -268,7 +271,10 @@ def rebuild_candidates(input_csv, bodies, audit_dir, manifest_csv, out):
                     'authorship_status', 'authorship_evidence', 'authorship_review_required', 'collection_authors_json',
                     'source_attribution_basis', 'attribution_evidence_start', 'attribution_evidence_end',
                     'attribution_evidence_sha256', 'authorship_evidence_start', 'authorship_evidence_end',
-                    'authorship_evidence_sha256', 'source_metadata_addendum_id',
+                    'authorship_evidence_sha256', 'source_metadata_addendum_id','identity_mapping_status',
+                    'identity_mapping_verified','manifest_author_candidate','collection_author_credit',
+                    'completeness_status','external_edition_completeness','html_body_match','html_ending_match',
+                    'edition_year_scope','individual_composition_date',
                     'prepared_sha256', 'source_span_sha256', 'source_start_char', 'source_end_char',
                     'start_line', 'end_line', 'model_text_sha256', 'text_transform', 'source_profile_id')
                 row = {k: old.get(k, '') for k in allowed}

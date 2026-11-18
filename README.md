@@ -6,7 +6,7 @@ The v0.6 changes address Review 13: complete source-backed boundaries for *Dover
 
 The initial Review 13 audit of the 8,566-record analysis-ready B file failed the new release gate: the audit identifies 11 observations overlapping known non-poem regions and two truncated poems. The remaining 8,553 lack versioned reconstruction metadata. Missing metadata does not establish that those poems are invalid, but they cannot yet be certified by the stricter workflow.
 
-[Review 28](docs/POEM_VERIFICATION_REVIEW28.md) upgrades the Dickinson Series Two profile to v3 and validates all 8,586 rebuilt texts; 3,819 boundaries are checked and 1,444 source cases remain. Two reviewers continue step 1. The corpus remains provisional and is not analysis-ready. The [Review 21](docs/POEM_VERIFICATION_REVIEW21.md) explicit-only source transform prevents generic note-cleaning patterns from truncating resumed verse.
+[Review 38](docs/POEM_VERIFICATION_REVIEW38.md) adds accepted source profiles for Dunbar, Longfellow, and Amy Lowell, and validates 8,636 source texts; 4,351 boundaries are checked and 1,381 source cases remain. Two reviewers continue step 1. The corpus remains provisional and is not analysis-ready. The [Review 21](docs/POEM_VERIFICATION_REVIEW21.md) explicit-only source transform prevents generic note-cleaning patterns from truncating resumed verse.
 
 The source audit can process six books concurrently with `--workers 6`; see [parallel audit usage](docs/PARALLEL_SOURCE_AUDIT.md).
 

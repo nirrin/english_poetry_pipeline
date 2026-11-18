@@ -20,6 +20,7 @@ dev = ["pytest>=8", "build"]
 poetry-pipeline = "src.cli:main"
 
 [tool.pytest.ini_options]
+pythonpath = ["."]
 markers = ["corpus: regression checks requiring local Gutenberg source files", "integration: model-dependent or expensive integration tests"]
 filterwarnings = ["error::pytest.PytestUnknownMarkWarning"]
 
