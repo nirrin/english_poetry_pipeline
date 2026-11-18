@@ -119,4 +119,4 @@ Tests write into temporary directories. CI installs declared extras and runs the
 
 The generic `src` namespace remains a compatibility boundary while the scientific release gates are resolved. Heavy imports are lazy at its public entry point. A package migration is deferred until reviewed numerical behavior can serve as a migration baseline.
 
-[Implementation plan](docs/IMPROVEMENT_PLAN.md) · [Implementation status](docs/IMPLEMENTATION_STATUS.md) · [Historical BERTopic results](docs/legacy_bertopic_workflow.md)
+[Implementation plan](docs/IMPROVEMENT_PLAN.md) · [Implementation status](docs/IMPLEMENTATION_STATUS.md) · [Review 67 source-integrity progress](docs/POEM_VERIFICATION_REVIEW67.md) · [Historical BERTopic results](docs/legacy_bertopic_workflow.md)

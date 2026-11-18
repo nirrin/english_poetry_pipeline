@@ -26,6 +26,10 @@ Updated 2026-11-18. This is an implementation and audit delivery, **not a valida
 
 ## Actual local audit and migration
 
+### Continuing frozen-source review
+
+The latest validated source-integrity pass is Review 67. It covers 8,797 source occurrences and 8,779 canonical identities, with 5,094 checked boundaries and 1,243 source cases remaining. All reconstructed texts and source/model offset maps pass; 8,555 legacy records remain accounted for. Full-corpus audits now run with one thread, and only one book reviewer is active. Recent integrations include explicit corrections for PG1247 and PG1034, plus source profiles for PG1567, PG1719, PG12241, PG33902, and PG3168. See [Review 67](POEM_VERIFICATION_REVIEW67.md) for per-revision counts, source holds, and artifact locations. These checks do not certify independent completeness, authorship, poem dates, or thematic validity.
+
 The preserved legacy analysis-ready B file contains **8,566 observations**. The source audit found:
 
 - **11 observations overlapping confirmed non-poem regions**, including all six Review 13 examples.
