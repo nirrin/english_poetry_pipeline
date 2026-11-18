@@ -207,9 +207,9 @@ class CorpusQualityGate:
         cid = str(row.get("canonical_poem_id", row.get("occurrence_id", "unknown")))
         title = str(row.get("poem_title", "")).strip()
         raw_text = str(row.get("poem_text", ""))
-        if row.get('text_transform') == 'source_profile_v3':
+        if row.get('text_transform') in ('source_profile_v3', 'source_profile_v3_identity'):
             from src.corpus.source_profiles import model_view
-            text = model_view(raw_text, 'source_profile_v3')
+            text = model_view(raw_text, row.get('text_transform'))
         else:
             raw_text = raw_text.strip()
             text = clean_poem_text(raw_text)

@@ -105,7 +105,7 @@ def audit_observation(row: dict, bodies: Path) -> dict:
         model_text = row.get('poem_text')
         if model_text is not None:
             transform = row.get('text_transform', '')
-            if transform in ('source_profile_v1','source_profile_v2','source_profile_v3'):
+            if transform in ('source_profile_v1','source_profile_v2','source_profile_v3','source_profile_v3_identity'):
                 from src.corpus.source_profiles import prepare_span, model_view
                 profiled,version,identity=prepare_span(span['source_text'],gid,start,end,span['prepared_sha256'])
                 if version!=transform or row.get('source_profile_id')!=identity:

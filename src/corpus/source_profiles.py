@@ -64,13 +64,17 @@ def prepare_span(text,gid,start,end,prepared_sha256):
                 line=line[:a]+line[b:]
             kept.append(line)
     version=profile.get('transform_version') or ('source_profile_v2' if profile.get('inline_artifacts') else 'source_profile_v1')
-    if version not in ('source_profile_v1','source_profile_v2','source_profile_v3'):
+    work = next(w for w in profile.get('proposed_works', []) if w['start'] == start and w['end'] == end)
+    version=work.get('transform_override', version)
+    if version not in ('source_profile_v1','source_profile_v2','source_profile_v3','source_profile_v3_identity'):
         raise ValueError('Unknown source profile transform version')
     return '\n'.join(kept),version,profile_identity(profile)
 
 
 def model_view(text, transform):
     """Keep v3 source removals explicit; reproduce historical transforms exactly."""
+    if transform == 'source_profile_v3_identity':
+        return text
     if transform == 'source_profile_v3':
         return re.sub(r'\n{3,}', '\n\n', text.strip('\n'))
     from src.quality_gate import clean_poem_text

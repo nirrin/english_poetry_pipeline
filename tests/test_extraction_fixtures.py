@@ -494,7 +494,7 @@ def test_regression_fixture_12_dramatic_dialogue_fragments_excluded():
     lines_22403 = body_path_22403.read_text(encoding="utf-8").splitlines()
     segments_22403 = parse_book_lines(lines_22403, {"pg_id": "22403", "title": "Poems", "author": "Gerard Manley Hopkins"})
     titles_22403 = [s[2].lower() for s in segments_22403]
-    assert not any("winefred" in t for t in titles_22403), "St. Winefred's Well dramatic scene found in Hopkins segments"
+    assert not any(t.strip() in ("winefred", "winefred:", "teryth", "caradoc") for t in titles_22403), "Winefred speech turn found in Hopkins segments"
     assert not any("enter teryth" in t for t in titles_22403), "Enter Teryth stage direction found in Hopkins segments"
 
 

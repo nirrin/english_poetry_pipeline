@@ -223211,5 +223211,4225 @@
     "notes": "Isolated proposal only. Printed location/date annotations are retained as typed source evidence and not assigned as poem dates. No shared registry changes.",
     "lines_sha256": "6cdff854d3c8fb6d82820b850ae1fba163fa5ab71d02d76a7635898c7bfdb172",
     "evidence": "Accepted source-only review for PG33902; in-work apparatus and explicit removals are hash-bound."
+  },
+  "8824": {
+    "gutenberg_id": "8824",
+    "prepared_sha256": "29bd897cd9e6c61e987b008607d8ea8896d9af240f7a438a2e7333cc218dd215",
+    "prepared_lines_sha256": "c0e4837a30ac072d05c4befd5bfef8fead057b900e688e6002dca105c8451738",
+    "html_sha256": "0ea66bd6009e7c8f68ee5b4ba9f3419a4fd3240db3efc9af5a79290f980b16a7",
+    "transform_version": "source_profile_v3",
+    "source_url": "https://www.gutenberg.org/ebooks/8824",
+    "proposed_works": [
+      {
+        "start": 99,
+        "end": 255,
+        "title": "Rob Roy's Grave",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 261,
+        "end": 298,
+        "title": "The Solitary Reaper",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 303,
+        "end": 341,
+        "title": "Stepping Westward",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 346,
+        "end": 382,
+        "title": "Glen-Almain",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 387,
+        "end": 482,
+        "title": "The Matron of Jedborough and her Husband",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 488,
+        "end": 573,
+        "title": "To a Highland Girl",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 579,
+        "end": 596,
+        "title": "Sonnet",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 601,
+        "end": 631,
+        "title": "Address to the Sons of Burns",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 637,
+        "end": 718,
+        "title": "Yarrow Unvisited",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 730,
+        "end": 751,
+        "title": "To a Butterfly",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 827,
+        "end": 850,
+        "title": "Written in March",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 857,
+        "end": 888,
+        "title": "The Small Celandine",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 951,
+        "end": 974,
+        "title": "The Sparrow's Nest",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 979,
+        "end": 1006,
+        "title": "Gipsies",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1012,
+        "end": 1053,
+        "title": "To the Cuckoo",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1059,
+        "end": 1081,
+        "title": "To a Butterfly",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1117,
+        "end": 1365,
+        "title": "The Blind Highland Boy",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1371,
+        "end": 1417,
+        "title": "The Green Linnet",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1423,
+        "end": 1449,
+        "title": "To a Young Lady",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1503,
+        "end": 1545,
+        "title": "Star Gazers",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1552,
+        "end": 1608,
+        "title": "Power of Music",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1614,
+        "end": 1674,
+        "title": "To the Daisy",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1680,
+        "end": 1708,
+        "title": "To the Same Flower",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1714,
+        "end": 1762,
+        "title": "Incident",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1768,
+        "end": 1810,
+        "title": "Tribute to the Memory of the Same Dog",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1816,
+        "end": 1837,
+        "title": "Sonnet (Admonition)",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1844,
+        "end": 1862,
+        "title": "Sonnet",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1868,
+        "end": 1887,
+        "title": "Sonnet (A Prophecy)",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1894,
+        "end": 1913,
+        "title": "Sonnet to Thomas Clarkson",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2031,
+        "end": 2060,
+        "title": "Foresight",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2066,
+        "end": 2088,
+        "title": "A Complaint",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2196,
+        "end": 2238,
+        "title": "To the Spade of a Friend",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2245,
+        "end": 2436,
+        "title": "Song, at the Feast of Brougham Castle",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2443,
+        "end": 2477,
+        "title": "Lines",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2484,
+        "end": 2562,
+        "title": "Elegiac Stanzas",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2569,
+        "end": 2796,
+        "title": "Ode",
+        "poet": "William Wordsworth (printed collection attribution)",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem_candidate",
+        "completeness_scope": "source_work"
+      }
+    ],
+    "omitted_lines": [
+      {
+        "line": 101,
+        "text": "  The History of Rob Roy is sufficiently known; his Grave",
+        "reason": "editorial_headnote"
+      },
+      {
+        "line": 102,
+        "text": "    is near the head of Loch Ketterine, in one of those small",
+        "reason": "editorial_headnote"
+      },
+      {
+        "line": 103,
+        "text": "    Pin-fold-like Burial-grounds, of neglected and desolate",
+        "reason": "editorial_headnote"
+      },
+      {
+        "line": 104,
+        "text": "    appearance, which the Traveller meets with in the",
+        "reason": "editorial_headnote"
+      },
+      {
+        "line": 105,
+        "text": "    Highlands of Scotland.",
+        "reason": "editorial_headnote"
+      },
+      {
+        "line": 639,
+        "text": "  (See the various Poems the scene of which is laid upon the",
+        "reason": "editorial_headnote"
+      },
+      {
+        "line": 640,
+        "text": "    Banks of the Yarrow; in particular, the exquisite Ballad",
+        "reason": "editorial_headnote"
+      },
+      {
+        "line": 641,
+        "text": "    of Hamilton, beginning:",
+        "reason": "editorial_headnote"
+      },
+      {
+        "line": 642,
+        "text": "       \"Busk ye, busk ye my bonny, bonny Bride,",
+        "reason": "editorial_headnote"
+      },
+      {
+        "line": 643,
+        "text": "       Busk ye, busk ye my winsome Marrow!\"--)",
+        "reason": "editorial_headnote"
+      },
+      {
+        "line": 828,
+        "text": "    While resting on the Bridge at the Foot of Brother's Water.",
+        "reason": "subtitle_metadata"
+      },
+      {
+        "line": 858,
+        "text": "           Common Pilewort.",
+        "reason": "subtitle_metadata"
+      },
+      {
+        "line": 1118,
+        "text": "    (A Tale told by the Fire-side.)",
+        "reason": "subtitle_metadata"
+      },
+      {
+        "line": 1424,
+        "text": "    Who had been reproached for taking long",
+        "reason": "subtitle_metadata"
+      },
+      {
+        "line": 1425,
+        "text": "    Walks in the Country.",
+        "reason": "subtitle_metadata"
+      },
+      {
+        "line": 1818,
+        "text": "ADMONITION,",
+        "reason": "editorial_headnote"
+      },
+      {
+        "line": 1819,
+        "text": "  (Intended more particularly for the Perusal of those who may have",
+        "reason": "editorial_headnote"
+      },
+      {
+        "line": 1820,
+        "text": "  happened to be enamoured of some beautiful Place of Retreat, in",
+        "reason": "editorial_headnote"
+      },
+      {
+        "line": 1821,
+        "text": "  the Country of the Lakes.)",
+        "reason": "editorial_headnote"
+      },
+      {
+        "line": 1822,
+        "text": "",
+        "reason": "editorial_headnote"
+      },
+      {
+        "line": 2032,
+        "text": "  Or the Charge of a Child to his younger Companion.",
+        "reason": "subtitle_metadata"
+      },
+      {
+        "line": 2197,
+        "text": "     Composed while we were labouring together in his Pleasure-Ground.",
+        "reason": "subtitle_metadata"
+      },
+      {
+        "line": 2246,
+        "text": "    Upon the RESTORATION OF LORD CLIFFORD, the SHEPHERD,",
+        "reason": "subtitle_metadata"
+      },
+      {
+        "line": 2247,
+        "text": "    to the Estates and Honours of his Ancestors.",
+        "reason": "subtitle_metadata"
+      },
+      {
+        "line": 2485,
+        "text": "    Suggested by a Picture of PEELE CASTLE, in a Storm,",
+        "reason": "subtitle_metadata"
+      },
+      {
+        "line": 2486,
+        "text": "    _painted_ BY SIR GEORGE BEAUMONT.",
+        "reason": "subtitle_metadata"
+      }
+    ],
+    "excluded_boundary_regions": [
+      {
+        "start": 757,
+        "end": 780,
+        "region_type": "boundary_review_required_numbered_untitled_poem",
+        "reason": "Moods of My Own Mind item 2 has no printed title.",
+        "model_included": false
+      },
+      {
+        "start": 781,
+        "end": 809,
+        "region_type": "boundary_review_required_numbered_untitled_poem",
+        "reason": "Moods of My Own Mind item 3 has no printed title.",
+        "model_included": false
+      },
+      {
+        "start": 810,
+        "end": 821,
+        "region_type": "boundary_review_required_numbered_untitled_poem",
+        "reason": "Moods of My Own Mind item 4 has no printed title.",
+        "model_included": false
+      },
+      {
+        "start": 895,
+        "end": 922,
+        "region_type": "boundary_review_required_numbered_untitled_poem",
+        "reason": "Moods of My Own Mind item 7 has no printed title.",
+        "model_included": false
+      },
+      {
+        "start": 923,
+        "end": 950,
+        "region_type": "boundary_review_required_numbered_untitled_poem",
+        "reason": "Moods of My Own Mind item 8 has no printed title.",
+        "model_included": false
+      },
+      {
+        "start": 1087,
+        "end": 1110,
+        "region_type": "boundary_review_required_numbered_untitled_poem",
+        "reason": "Moods of My Own Mind item 13 has no printed title.",
+        "model_included": false
+      },
+      {
+        "start": 1457,
+        "end": 1497,
+        "region_type": "boundary_review_required_incipit_only_work",
+        "reason": "Contents gives “By their floating Mill, &c”; printed body begins with the incipit, so retained for boundary review.",
+        "model_included": false
+      },
+      {
+        "start": 1921,
+        "end": 2025,
+        "region_type": "boundary_review_required_incipit_only_work",
+        "reason": "Contents gives “Once in a lonely Hamlet, &c”; body begins with an incipit and remains excluded.",
+        "model_included": false
+      },
+      {
+        "start": 2096,
+        "end": 2154,
+        "region_type": "boundary_review_required_incipit_only_work",
+        "reason": "Untitled poem beginning “I am not One…”; excluded pending literary-unit/title review.",
+        "model_included": false
+      },
+      {
+        "start": 2162,
+        "end": 2190,
+        "region_type": "boundary_review_required_incipit_only_work",
+        "reason": "Untitled poem beginning “Yes! full surely…”; excluded pending literary-unit/title review.",
+        "model_included": false
+      }
+    ],
+    "metadata_regions": [
+      {
+        "start": 1,
+        "end": 96,
+        "region_type": "title_page_and_table_of_contents",
+        "model_included": false
+      },
+      {
+        "start": 97,
+        "end": 98,
+        "region_type": "section_heading",
+        "model_included": false
+      },
+      {
+        "start": 725,
+        "end": 729,
+        "region_type": "section_heading",
+        "model_included": false
+      },
+      {
+        "start": 1112,
+        "end": 1116,
+        "region_type": "section_heading",
+        "model_included": false
+      },
+      {
+        "start": 2798,
+        "end": 2973,
+        "region_type": "notes_and_end_matter",
+        "model_included": false
+      },
+      {
+        "start": 1454,
+        "end": 1454,
+        "region_type": "layout_separator",
+        "model_included": false
+      },
+      {
+        "start": 1918,
+        "end": 1918,
+        "region_type": "layout_separator",
+        "model_included": false
+      },
+      {
+        "start": 2093,
+        "end": 2093,
+        "region_type": "layout_separator",
+        "model_included": false
+      },
+      {
+        "start": 2159,
+        "end": 2159,
+        "region_type": "layout_separator",
+        "model_included": false
+      }
+    ],
+    "notes": "Correction v1 splits clearly titled literary units only. Untitled numbered and incipit-only material is excluded pending boundary review."
+  },
+  "70516": {
+    "gutenberg_id": "70516",
+    "prepared_sha256": "bd9b366b2c41909660fff90beaea7015e47e79a5424aa9bf33b95c47b380c1ec",
+    "prepared_lines_sha256": "c7373d0c5f14c88e42608f430d5708f3d18f7ea1315fd2d14bf698539a3b5202",
+    "html_sha256": "a9011b32c82cde5b5ad1516a30d036066c63601a4fbce781960e313bbe24efc8",
+    "transform_version": "source_profile_v3",
+    "source_url": "https://www.gutenberg.org/ebooks/70516",
+    "proposed_works": [
+      {
+        "start": 185,
+        "end": 195,
+        "title": "SOLITUDE",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 200,
+        "end": 318,
+        "title": "KING JOHN'S CHRISTMAS",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 323,
+        "end": 384,
+        "title": "BUSY",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 389,
+        "end": 457,
+        "title": "SNEEZLES",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 462,
+        "end": 509,
+        "title": "BINKER",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 514,
+        "end": 533,
+        "title": "CHERRY STONES",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 538,
+        "end": 637,
+        "title": "THE KNIGHT WHOSE ARMOUR DIDN'T SQUEAK",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 642,
+        "end": 662,
+        "title": "BUTTERCUP DAYS",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 667,
+        "end": 691,
+        "title": "THE CHARCOAL-BURNER",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 696,
+        "end": 737,
+        "title": "US TWO",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 742,
+        "end": 798,
+        "title": "THE OLD SAILOR",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 803,
+        "end": 832,
+        "title": "THE ENGINEER",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 837,
+        "end": 850,
+        "title": "JOURNEY'S END",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 855,
+        "end": 872,
+        "title": "FURRY BEAR",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 877,
+        "end": 911,
+        "title": "FORGIVEN",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 916,
+        "end": 985,
+        "title": "THE EMPEROR'S RHYME",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 990,
+        "end": 1002,
+        "title": "KNIGHT-IN-ARMOUR",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1007,
+        "end": 1032,
+        "title": "COME OUT WITH ME",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1037,
+        "end": 1058,
+        "title": "DOWN BY THE POND",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1063,
+        "end": 1159,
+        "title": "THE LITTLE BLACK HEN",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1164,
+        "end": 1175,
+        "title": "THE FRIEND",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1180,
+        "end": 1210,
+        "title": "THE GOOD LITTLE GIRL",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1215,
+        "end": 1221,
+        "title": "A THOUGHT",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1226,
+        "end": 1353,
+        "title": "KING HILARY AND THE BEGGERMAN",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1358,
+        "end": 1368,
+        "title": "SWING SONG",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1373,
+        "end": 1414,
+        "title": "EXPLAINED",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1419,
+        "end": 1459,
+        "title": "TWICE TIMES",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1464,
+        "end": 1475,
+        "title": "THE MORNING WALK",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1480,
+        "end": 1508,
+        "title": "CRADLE SONG",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1513,
+        "end": 1553,
+        "title": "WAITING AT THE WINDOW",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1558,
+        "end": 1587,
+        "title": "PINKLE PURR",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1592,
+        "end": 1618,
+        "title": "WIND ON THE HILL",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1623,
+        "end": 1696,
+        "title": "FORGOTTEN",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1701,
+        "end": 1747,
+        "title": "IN THE DARK",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1752,
+        "end": 1771,
+        "title": "THE END",
+        "poet": "A. A. Milne",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      }
+    ],
+    "omitted_lines": [
+      {
+        "line": 1263,
+        "text": "[Footnote 1: Haw! Haw! Haw!]",
+        "reason": "editorial_footnote"
+      },
+      {
+        "line": 1459,
+        "text": "[Footnote 2: _So I have had to write this one in pencil._]",
+        "reason": "editorial_footnote"
+      }
+    ],
+    "inline_artifacts": [
+      {
+        "line": 1257,
+        "start": 35,
+        "end": 38,
+        "text": "[1]",
+        "reason": "footnote_reference"
+      },
+      {
+        "line": 1457,
+        "start": 50,
+        "end": 53,
+        "text": "[2]",
+        "reason": "footnote_reference"
+      }
+    ],
+    "metadata_regions": [
+      {
+        "start": 1,
+        "end": 43,
+        "region_type": "title_page_copyright_printing_history",
+        "model_included": false
+      },
+      {
+        "start": 45,
+        "end": 51,
+        "region_type": "dedication",
+        "model_included": false
+      },
+      {
+        "start": 53,
+        "end": 59,
+        "region_type": "title_page_repeated_title",
+        "model_included": false
+      },
+      {
+        "start": 61,
+        "end": 99,
+        "region_type": "introduction_and_postscript_prose",
+        "model_included": false
+      },
+      {
+        "start": 104,
+        "end": 175,
+        "region_type": "table_of_contents",
+        "model_included": false
+      },
+      {
+        "start": 180,
+        "end": 184,
+        "region_type": "section_heading_now_we_are_six",
+        "model_included": false
+      },
+      {
+        "start": 1774,
+        "end": 1774,
+        "region_type": "layout_separator",
+        "model_included": false
+      },
+      {
+        "start": 1776,
+        "end": 1849,
+        "region_type": "publisher_advertising_and_catalogue",
+        "model_included": false
+      }
+    ],
+    "notes": "35 contents-listed works reconciled; 2 printed footnotes removed with exact line and token evidence. No poem-level date or independent authorship certification."
+  },
+  "40200": {
+    "gutenberg_id": "40200",
+    "prepared_sha256": "3cdf539da0da51b96a841f9cb26a8d7dc22563401f4dc2177cf1432f07e8d1ea",
+    "prepared_lines_sha256": "1f63cf5092e065334633263456b3f077752070b5ba15c67ef98f16e83b2f6c94",
+    "html_sha256": "f70709dc3caa795ef30da9b65c539999ff3b7b226caf1c876e91aa62fbfce83f",
+    "transform_version": "source_profile_v3",
+    "source_url": "https://www.gutenberg.org/ebooks/40200",
+    "proposed_works": [
+      {
+        "start": 76,
+        "end": 91,
+        "title": "Guido invites you thus",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 98,
+        "end": 160,
+        "title": "Night Litany",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 164,
+        "end": 220,
+        "title": "Sandalphon",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 224,
+        "end": 297,
+        "title": "Sestina: Altaforte",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 301,
+        "end": 391,
+        "title": "Piere Vidal Old",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 395,
+        "end": 467,
+        "title": "Ballad of the Goodly Fere",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 479,
+        "end": 492,
+        "title": "Hymn III",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 496,
+        "end": 543,
+        "title": "Sestina for Ysolt",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 547,
+        "end": 567,
+        "title": "Portrait",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 571,
+        "end": 590,
+        "title": "Fair Helena",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 594,
+        "end": 730,
+        "title": "Laudantes Decem Pulchritudinis",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 734,
+        "end": 741,
+        "title": "Aux Belles de Londres",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 745,
+        "end": 760,
+        "title": "Francesca",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 764,
+        "end": 776,
+        "title": "Greek Epigram",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 780,
+        "end": 794,
+        "title": "Christophori Columbi Tumulus",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 798,
+        "end": 816,
+        "title": "Plotinus",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 820,
+        "end": 830,
+        "title": "On His Own Face in a Glass",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 834,
+        "end": 855,
+        "title": "Histrion",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 859,
+        "end": 883,
+        "title": "The Eyes",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 887,
+        "end": 896,
+        "title": "Defiance",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 900,
+        "end": 908,
+        "title": "Song",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 912,
+        "end": 924,
+        "title": "Nel Biancheggiar",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 928,
+        "end": 941,
+        "title": "Nils Lykke",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 945,
+        "end": 983,
+        "title": "A Song of the Virgin Mother",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 987,
+        "end": 1040,
+        "title": "Planh for the Young English King",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1044,
+        "end": 1080,
+        "title": "Alba Innominata",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1084,
+        "end": 1121,
+        "title": "Planh",
+        "poet": "Ezra Pound",
+        "genre": "poetry",
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      }
+    ],
+    "omitted_lines": [
+      {
+        "line": 167,
+        "text": "     The angel of prayer according to the Talmud stands unmoved among",
+        "reason": "authorial_explanatory_note"
+      },
+      {
+        "line": 168,
+        "text": "     the angels of wind and fire, who die as their one song is finished,",
+        "reason": "authorial_explanatory_note"
+      },
+      {
+        "line": 169,
+        "text": "     also as he gathers the prayers they turn to flowers in his hands.",
+        "reason": "authorial_explanatory_note"
+      },
+      {
+        "line": 227,
+        "text": "   LOQUITUR: _En_ Bertrans de Born.",
+        "reason": "authorial_headnote"
+      },
+      {
+        "line": 228,
+        "text": "      Dante Alighieri put this man in hell for that he was a stirrer-up",
+        "reason": "authorial_headnote"
+      },
+      {
+        "line": 229,
+        "text": "      of strife.",
+        "reason": "authorial_headnote"
+      },
+      {
+        "line": 230,
+        "text": "      Eccovi!",
+        "reason": "authorial_headnote"
+      },
+      {
+        "line": 231,
+        "text": "      Judge ye!",
+        "reason": "authorial_headnote"
+      },
+      {
+        "line": 232,
+        "text": "      Have I dug him up again?",
+        "reason": "authorial_headnote"
+      },
+      {
+        "line": 233,
+        "text": "   The scene is at his castle, Altaforte. \"Papiols\" is his jongleur.",
+        "reason": "authorial_headnote"
+      },
+      {
+        "line": 234,
+        "text": "   \"The Leopard,\" the _device_ of Richard (Cœur de Lion).",
+        "reason": "authorial_headnote"
+      },
+      {
+        "line": 304,
+        "text": "     It is of Piere Vidal, the fool par excellence of all Provence, of",
+        "reason": "authorial_headnote"
+      },
+      {
+        "line": 305,
+        "text": "     whom the tale tells how he ran mad, as a wolf, because of his love",
+        "reason": "authorial_headnote"
+      },
+      {
+        "line": 306,
+        "text": "     for Loba of Penautier, and how men hunted him with dogs through the",
+        "reason": "authorial_headnote"
+      },
+      {
+        "line": 307,
+        "text": "     mountains of Cabaret and brought him for dead to the dwelling of",
+        "reason": "authorial_headnote"
+      },
+      {
+        "line": 308,
+        "text": "     this Loba (she-wolf) of Penautier, and how she and her Lord had him",
+        "reason": "authorial_headnote"
+      },
+      {
+        "line": 309,
+        "text": "     healed and made welcome, and he stayed some time at that court. He",
+        "reason": "authorial_headnote"
+      },
+      {
+        "line": 310,
+        "text": "     speaks:",
+        "reason": "authorial_headnote"
+      },
+      {
+        "line": 398,
+        "text": "   Simon Zelotes speaketh it somewhile after the Crucifixion.",
+        "reason": "speaker_attribution"
+      },
+      {
+        "line": 482,
+        "text": "   From the Latin of Marc Antony Flaminius, sixteenth century.",
+        "reason": "translation_credit"
+      },
+      {
+        "line": 550,
+        "text": "   From \"La Mère Inconnue.\"",
+        "reason": "source_artwork_caption"
+      },
+      {
+        "line": 574,
+        "text": "   \"_What I love best in all the world?_\"",
+        "reason": "epigraph"
+      },
+      {
+        "line": 783,
+        "text": "   From the Latin of Hipolytus Capilupus, Early Cent XVI.",
+        "reason": "translation_credit"
+      },
+      {
+        "line": 948,
+        "text": "   _In the play \"Los Pastores de Belen.\"_",
+        "reason": "translation_context"
+      },
+      {
+        "line": 950,
+        "text": "      From the Spanish of Lope de Vega.",
+        "reason": "translation_credit"
+      },
+      {
+        "line": 990,
+        "text": "   _That is, Prince Henry Plantagenet, elder brother to",
+        "reason": "historical_and_translation_note"
+      },
+      {
+        "line": 991,
+        "text": "   Richard \"Coeur de Lion.\"_",
+        "reason": "historical_and_translation_note"
+      },
+      {
+        "line": 992,
+        "text": "",
+        "reason": "historical_and_translation_note"
+      },
+      {
+        "line": 993,
+        "text": "   From the Provençal of Bertrans de Born \"Si tuit li dol elh",
+        "reason": "historical_and_translation_note"
+      },
+      {
+        "line": 994,
+        "text": "                      plor elh marrimen.\"",
+        "reason": "historical_and_translation_note"
+      },
+      {
+        "line": 1047,
+        "text": "   From the Provençal.",
+        "reason": "translation_credit"
+      },
+      {
+        "line": 1087,
+        "text": "   _It is of the white thoughts that he saw in the Forest_.",
+        "reason": "authorial_subtitle"
+      }
+    ],
+    "inline_artifacts": [
+      {
+        "line": 76,
+        "start": 25,
+        "end": 28,
+        "text": "[1]",
+        "region_type": "footnote_reference"
+      },
+      {
+        "line": 395,
+        "start": 28,
+        "end": 31,
+        "text": "[1]",
+        "region_type": "footnote_reference"
+      }
+    ],
+    "metadata_regions": [
+      {
+        "start": 1,
+        "end": 20,
+        "region_type": "title_page_epigraph_imprint",
+        "model_included": false
+      },
+      {
+        "start": 24,
+        "end": 26,
+        "region_type": "dedication",
+        "model_included": false
+      },
+      {
+        "start": 30,
+        "end": 33,
+        "region_type": "permissions_acknowledgement",
+        "model_included": false
+      },
+      {
+        "start": 38,
+        "end": 68,
+        "region_type": "table_of_contents",
+        "model_included": false
+      },
+      {
+        "start": 73,
+        "end": 75,
+        "region_type": "collection_section_heading",
+        "model_included": false
+      },
+      {
+        "start": 94,
+        "end": 94,
+        "region_type": "editorial_footnote",
+        "model_included": false
+      },
+      {
+        "start": 470,
+        "end": 470,
+        "region_type": "editorial_footnote",
+        "model_included": false
+      },
+      {
+        "start": 473,
+        "end": 475,
+        "region_type": "publisher_editorial_note",
+        "model_included": false
+      },
+      {
+        "start": 1126,
+        "end": 1216,
+        "region_type": "publisher_catalogue_press_advertising_and_reviews",
+        "model_included": false
+      }
+    ],
+    "notes": "27 table-of-contents poems reconstructed. Translation credits remain source-based claims only; individual authorship/date not certified."
+  },
+  "69866": {
+    "gutenberg_id": "69866",
+    "prepared_sha256": "9de8d78669ad0c05764c6584df54675d8e6f98a4681dddc96a7b656cd67acec2",
+    "html_sha256": "6581bcac11819ddb0f17abab807f25110ba73cbe59202322f97c9c7de15984d9",
+    "transform_version": "source_profile_v3",
+    "source_url": "https://www.gutenberg.org/ebooks/69866",
+    "proposed_works": [
+      {
+        "start": 263,
+        "end": 279,
+        "title": "On the Sussex Downs",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 284,
+        "end": 301,
+        "title": "August Night",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 306,
+        "end": 315,
+        "title": "Two Minds",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 320,
+        "end": 336,
+        "title": "Words for An Old Air",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 341,
+        "end": 351,
+        "title": "Mountain Water",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 356,
+        "end": 372,
+        "title": "At Tintagil",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 377,
+        "end": 387,
+        "title": "There Will Be Stars",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 401,
+        "end": 418,
+        "title": "Autumn",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 423,
+        "end": 441,
+        "title": "September Day",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 446,
+        "end": 466,
+        "title": "Fontainebleau",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 471,
+        "end": 484,
+        "title": "Late October",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 497,
+        "end": 508,
+        "title": "Beautiful, Proud Sea",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 513,
+        "end": 524,
+        "title": "Land’s End",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 529,
+        "end": 545,
+        "title": "Sand Drift",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 550,
+        "end": 566,
+        "title": "Blue Stargrass",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 571,
+        "end": 581,
+        "title": "September Night",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 586,
+        "end": 602,
+        "title": "Low Tide",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 614,
+        "end": 652,
+        "title": "Effigy of a Nun",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 657,
+        "end": 674,
+        "title": "Those Who Love",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 679,
+        "end": 690,
+        "title": "Epitaph",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 695,
+        "end": 716,
+        "title": "Appraisal",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 721,
+        "end": 731,
+        "title": "The Wise Woman",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 736,
+        "end": 746,
+        "title": "She Who Could Bind You",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 751,
+        "end": 767,
+        "title": "So This Was All",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 780,
+        "end": 798,
+        "title": "Twilight",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 803,
+        "end": 816,
+        "title": "Full Moon",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 821,
+        "end": 834,
+        "title": "The Fountain",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 839,
+        "end": 855,
+        "title": "Clear Evening",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 860,
+        "end": 873,
+        "title": "Not by the Sea",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 878,
+        "end": 889,
+        "title": "Midsummer Night",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 903,
+        "end": 914,
+        "title": "The Crystal Gazer",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 919,
+        "end": 935,
+        "title": "The Solitary",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 940,
+        "end": 970,
+        "title": "Day’s Ending",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 975,
+        "end": 989,
+        "title": "A Reply",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 994,
+        "end": 1005,
+        "title": "Leisure",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1010,
+        "end": 1021,
+        "title": "I Shall Live to be Old",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1026,
+        "end": 1042,
+        "title": "Wisdom",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1047,
+        "end": 1058,
+        "title": "The Old Enemy",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1071,
+        "end": 1084,
+        "title": "Winter Sun",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1089,
+        "end": 1100,
+        "title": "A December Day",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1105,
+        "end": 1116,
+        "title": "February Twilight",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1121,
+        "end": 1133,
+        "title": "I Have Seen the Spring",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1138,
+        "end": 1151,
+        "title": "Wind Elegy",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1156,
+        "end": 1172,
+        "title": "In the Wood",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1177,
+        "end": 1183,
+        "title": "Autumn Dusk",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1197,
+        "end": 1213,
+        "title": "Arcturus in Autumn",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1218,
+        "end": 1229,
+        "title": "I Could Snatch a Day",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1234,
+        "end": 1245,
+        "title": "An End",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1250,
+        "end": 1263,
+        "title": "Foreknown",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1268,
+        "end": 1281,
+        "title": "Winter",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1286,
+        "end": 1311,
+        "title": "Winter Night Song",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1316,
+        "end": 1327,
+        "title": "Never Again",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1332,
+        "end": 1343,
+        "title": "The Tune",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1356,
+        "end": 1367,
+        "title": "The Beloved",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1372,
+        "end": 1397,
+        "title": "When I Am Not With You",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1402,
+        "end": 1418,
+        "title": "Dedication",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1423,
+        "end": 1439,
+        "title": "On a March Day",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1444,
+        "end": 1460,
+        "title": "Let It Be You",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1465,
+        "end": 1485,
+        "title": "The Flight",
+        "poet": "Sara Teasdale",
+        "edition_year": 1926,
+        "poem_date": "UNKNOWN",
+        "unit_type": "independent_poem",
+        "completeness_scope": "source_work"
+      }
+    ],
+    "omitted_lines": [
+      {
+        "line": 263,
+        "text": "_On the Sussex Downs_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 284,
+        "text": "_August Night_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 306,
+        "text": "_Two Minds_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 320,
+        "text": "_Words for An Old Air_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 341,
+        "text": "_Mountain Water_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 356,
+        "text": "_At Tintagil_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 377,
+        "text": "“_There Will Be Stars_”",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 401,
+        "text": "_Autumn_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 423,
+        "text": "_September Day_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 446,
+        "text": "_Fontainebleau_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 471,
+        "text": "_Late October_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 497,
+        "text": "“_Beautiful, Proud Sea_”",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 513,
+        "text": "_Land’s End_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 529,
+        "text": "_Sand Drift_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 550,
+        "text": "_Blue Stargrass_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 571,
+        "text": "_September Night_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 586,
+        "text": "_Low Tide_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 614,
+        "text": "_Effigy of a Nun_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 657,
+        "text": "_Those Who Love_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 679,
+        "text": "_Epitaph_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 695,
+        "text": "_Appraisal_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 721,
+        "text": "_The Wise Woman_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 736,
+        "text": "“_She Who Could Bind You_”",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 751,
+        "text": "“_So This Was All_”",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 780,
+        "text": "_Twilight_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 803,
+        "text": "_Full Moon_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 821,
+        "text": "_The Fountain_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 839,
+        "text": "_Clear Evening_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 860,
+        "text": "_Not by the Sea_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 878,
+        "text": "_Midsummer Night_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 903,
+        "text": "_The Crystal Gazer_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 919,
+        "text": "_The Solitary_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 940,
+        "text": "_Day’s Ending_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 975,
+        "text": "_A Reply_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 994,
+        "text": "_Leisure_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1010,
+        "text": "“_I Shall Live to be Old_”",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1026,
+        "text": "_Wisdom_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1047,
+        "text": "_The Old Enemy_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1071,
+        "text": "_Winter Sun_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1089,
+        "text": "_A December Day_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1105,
+        "text": "_February Twilight_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1121,
+        "text": "“_I Have Seen the Spring_”",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1138,
+        "text": "_Wind Elegy_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1156,
+        "text": "_In the Wood_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1177,
+        "text": "_Autumn Dusk_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1197,
+        "text": "_Arcturus in Autumn_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1218,
+        "text": "“_I Could Snatch a Day_”",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1234,
+        "text": "_An End_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1250,
+        "text": "_Foreknown_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1268,
+        "text": "_Winter_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1286,
+        "text": "_Winter Night Song_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1316,
+        "text": "_Never Again_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1332,
+        "text": "_The Tune_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1356,
+        "text": "_The Beloved_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1372,
+        "text": "“_When I Am Not With You_”",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1402,
+        "text": "_Dedication_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1423,
+        "text": "_On a March Day_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1444,
+        "text": "_Let It Be You_",
+        "region_type": "work_title",
+        "model_included": false
+      },
+      {
+        "line": 1465,
+        "text": "_The Flight_",
+        "region_type": "work_title",
+        "model_included": false
+      }
+    ],
+    "typed_regions": [
+      {
+        "start": 1,
+        "end": 25,
+        "region_type": "frontmatter_author_bibliography",
+        "model_included": false
+      },
+      {
+        "start": 28,
+        "end": 36,
+        "region_type": "title_page_edition_imprint",
+        "model_included": false
+      },
+      {
+        "start": 41,
+        "end": 70,
+        "region_type": "copyright_notices",
+        "model_included": false
+      },
+      {
+        "start": 75,
+        "end": 75,
+        "region_type": "dedication",
+        "model_included": false
+      },
+      {
+        "start": 80,
+        "end": 89,
+        "region_type": "permissions_acknowledgement",
+        "model_included": false
+      },
+      {
+        "start": 94,
+        "end": 248,
+        "region_type": "table_of_contents",
+        "model_included": false
+      },
+      {
+        "start": 253,
+        "end": 258,
+        "region_type": "section_heading",
+        "label": "I — There Will Be Stars",
+        "model_included": false
+      },
+      {
+        "start": 392,
+        "end": 396,
+        "region_type": "section_heading",
+        "label": "II — Pictures of Autumn",
+        "model_included": false
+      },
+      {
+        "start": 489,
+        "end": 492,
+        "region_type": "section_heading",
+        "label": "III — Sand Drift",
+        "model_included": false
+      },
+      {
+        "start": 607,
+        "end": 610,
+        "region_type": "section_heading",
+        "label": "IV — Portraits",
+        "model_included": false
+      },
+      {
+        "start": 772,
+        "end": 775,
+        "region_type": "section_heading",
+        "label": "V — Midsummer Nights",
+        "model_included": false
+      },
+      {
+        "start": 894,
+        "end": 898,
+        "region_type": "section_heading",
+        "label": "VI — The Crystal Gazer",
+        "model_included": false
+      },
+      {
+        "start": 1063,
+        "end": 1066,
+        "region_type": "section_heading",
+        "label": "VII — Berkshire Notes",
+        "model_included": false
+      },
+      {
+        "start": 1188,
+        "end": 1192,
+        "region_type": "section_heading",
+        "label": "VIII — Arcturus in Autumn",
+        "model_included": false
+      },
+      {
+        "start": 1348,
+        "end": 1352,
+        "region_type": "section_heading",
+        "label": "IX — The Flight",
+        "model_included": false
+      }
+    ],
+    "notes": "59 contents-listed poem units, 9 section headings; Dedication includes its Unshaken stanza. No individual poem dates or independent authorship certified."
+  },
+  "22403": {
+    "gutenberg_id": "22403",
+    "prepared_sha256": "cd2c5a7dce54fdfe40f9d5560d016f704b36d631578e34a8230ccacdf416d68c",
+    "html_sha256": "cc2711cb097c87759d7113f538f8007f1fa1e5e8e4afcb70ea5b4075edbed6d1",
+    "transform_version": "source_profile_v3",
+    "source_url": "https://www.gutenberg.org/ebooks/22403",
+    "proposed_works": [
+      {
+        "start": 310,
+        "end": 340,
+        "ordinal": 1,
+        "source_number_as_printed": "1",
+        "title": "For a Picture of St. Dorothea",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 343,
+        "end": 355,
+        "ordinal": 2,
+        "source_number_as_printed": "2",
+        "title": "Heaven--Haven A nun takes the veil",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 357,
+        "end": 393,
+        "ordinal": 3,
+        "source_number_as_printed": "3",
+        "title": "The Habit of Perfection ELECTED Silence, sing to me",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 401,
+        "end": 778,
+        "ordinal": 4,
+        "source_number_as_printed": "4",
+        "title": "THE WRECK OF THE DEUTSCHLAND",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 781,
+        "end": 834,
+        "ordinal": 5,
+        "source_number_as_printed": "5",
+        "title": "Penmaen Pool For the Visitors' Book at the Inn",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 836,
+        "end": 869,
+        "ordinal": 6,
+        "source_number_as_printed": "6",
+        "title": "The Silver Jubilee: To James First Bishop of Shrewsbury on the 25th Year",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 872,
+        "end": 892,
+        "ordinal": 7,
+        "source_number_as_printed": "7",
+        "title": "God's Grandeur THE world is charged with the grandeur of God.",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 895,
+        "end": 914,
+        "ordinal": 8,
+        "source_number_as_printed": "8",
+        "title": "The Starlight Night LOOK at the stars! look, look up at the skies!",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 917,
+        "end": 935,
+        "ordinal": 9,
+        "source_number_as_printed": "9",
+        "title": "Spring NOTHING is so beautiful as spring--",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 938,
+        "end": 958,
+        "ordinal": 10,
+        "source_number_as_printed": "10",
+        "title": "The Lantern out of Doors SOMETIMES a lantern moves along the night,",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 961,
+        "end": 980,
+        "ordinal": 11,
+        "source_number_as_printed": "11",
+        "title": "The Sea and the Skylark ON ear and ear two noises too old to end",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 983,
+        "end": 1009,
+        "ordinal": 12,
+        "source_number_as_printed": "12",
+        "title": "The Windhover: To Christ our Lord",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1012,
+        "end": 1027,
+        "ordinal": 13,
+        "source_number_as_printed": "13",
+        "title": "Pied Beauty GLORY be to God for dappled things--",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1030,
+        "end": 1054,
+        "ordinal": 14,
+        "source_number_as_printed": "14",
+        "title": "Hurrahing in Harvest SUMMER ends now; now, barbarous in beauty, the",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1057,
+        "end": 1077,
+        "ordinal": 15,
+        "source_number_as_printed": "15",
+        "title": "Caged Skylark As a dare-gale skylark scanted in a dull cage",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1080,
+        "end": 1097,
+        "ordinal": 16,
+        "source_number_as_printed": "16",
+        "title": "In the Valley of the Elwy I REMEMBER a house where all were good",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1100,
+        "end": 1283,
+        "ordinal": 17,
+        "source_number_as_printed": "17",
+        "title": "The Loss of the Eurydice Foundered March 24. 1878",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 1286,
+        "end": 1347,
+        "ordinal": 18,
+        "source_number_as_printed": "18",
+        "title": "The May Magnificat MAY is Mary's month, and I",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1350,
+        "end": 1380,
+        "ordinal": 19,
+        "source_number_as_printed": "19",
+        "title": "Binsey Poplars felled 1879",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1383,
+        "end": 1404,
+        "ordinal": 20,
+        "source_number_as_printed": "20",
+        "title": "Duns Scotus's Oxford TOWERY city and branchy between towers;",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1407,
+        "end": 1439,
+        "ordinal": 21,
+        "source_number_as_printed": "21",
+        "title": "Henry Purcell The poet wishes well to the divine genius of Purcell",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1442,
+        "end": 1459,
+        "ordinal": 22,
+        "source_number_as_printed": "22",
+        "title": "Peace WHEN will you ever, Peace, wild wooddove, shy wings shut,",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1462,
+        "end": 1526,
+        "ordinal": 23,
+        "source_number_as_printed": "23",
+        "title": "The Bugler's First Communion A BUGLER boy from barrack (it is over the hill",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1529,
+        "end": 1554,
+        "ordinal": 24,
+        "source_number_as_printed": "24",
+        "title": "Morning Midday and Evening Sacrifice THE dappled die-away",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1556,
+        "end": 1573,
+        "ordinal": 25,
+        "source_number_as_printed": "25",
+        "title": "Andromeda Now Time's Andromeda on this rock rude,",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1576,
+        "end": 1593,
+        "ordinal": 26,
+        "source_number_as_printed": "26",
+        "title": "The Candle Indoors SOME candle clear burns somewhere I come by.",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1596,
+        "end": 1617,
+        "ordinal": 27,
+        "source_number_as_printed": "27",
+        "title": "The Handsome Heart: at a Gracious Answer",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1620,
+        "end": 1637,
+        "ordinal": 28,
+        "source_number_as_printed": "28",
+        "title": "At the Wedding March GOD with honour hang your head,",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1640,
+        "end": 1662,
+        "ordinal": 29,
+        "source_number_as_printed": "29",
+        "title": "Felix Randal FELIX RANDAL the farrier, O he is dead then? my duty all ended,",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1665,
+        "end": 1710,
+        "ordinal": 30,
+        "source_number_as_printed": "30",
+        "title": "Brothers How lovely the elder brother's",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1713,
+        "end": 1732,
+        "ordinal": 31,
+        "source_number_as_printed": "31",
+        "title": "Spring and Fall: to a young child",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1735,
+        "end": 1764,
+        "ordinal": 32,
+        "source_number_as_printed": "32",
+        "title": "Spelt from Sibyl's Leaves EARNEST, earthless, equal, attuneable, | vaulty, voluminous, . .",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1767,
+        "end": 1788,
+        "ordinal": 33,
+        "source_number_as_printed": "33",
+        "title": "Inversnaid THIS darksome burn, horseback brown,",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1791,
+        "end": 1807,
+        "ordinal": 34,
+        "source_number_as_printed": "34",
+        "title": "As kingfishers catch fire, dragonflies draw flame; As tumbled over rim in roundy wells",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1810,
+        "end": 1828,
+        "ordinal": 35,
+        "source_number_as_printed": "35",
+        "title": "Ribblesdale EARTH, sweet Earth, sweet landscape, with leaves throng",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 1831,
+        "end": 1909,
+        "ordinal": 36,
+        "source_number_as_printed": "36",
+        "title": "The Leaden Echo and the Golden Echo (Maidens' song from St. Winefred's Well)",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 1912,
+        "end": 2042,
+        "ordinal": 37,
+        "source_number_as_printed": "37",
+        "title": "The Blessed Virgin compared to the Air we Breathe",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2045,
+        "end": 2061,
+        "ordinal": 38,
+        "source_number_as_printed": "38",
+        "title": "To what serves Mortal Beauty? To what serves mortal beauty | dangerous; does set danc-",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2064,
+        "end": 2082,
+        "ordinal": 39,
+        "source_number_as_printed": "39",
+        "title": "(The Soldier) YES. Why do we all, seeing of a soldier, bless him? bless",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2085,
+        "end": 2109,
+        "ordinal": 40,
+        "source_number_as_printed": "40",
+        "title": "(Carrion Comfort) NOT, I'll not, carrion comfort, Despair, not feast on thee;",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2112,
+        "end": 2128,
+        "ordinal": 41,
+        "source_number_as_printed": "41",
+        "title": "No worst, there is none. Pitched past pitch of grief, More pangs will, schooled at forepangs, wilder wring.",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2131,
+        "end": 2157,
+        "ordinal": 42,
+        "source_number_as_printed": "42",
+        "title": "Tom's Garland; upon the Unemployed",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2160,
+        "end": 2186,
+        "ordinal": 43,
+        "source_number_as_printed": "43",
+        "title": "Harry Ploughman HARD as hurdle arms, with a broth of goldish flue",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2189,
+        "end": 2205,
+        "ordinal": 44,
+        "source_number_as_printed": "44",
+        "title": "To seem the stranger lies my lot, my life Among strangers. Father and mother dear,",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2208,
+        "end": 2224,
+        "ordinal": 45,
+        "source_number_as_printed": "45",
+        "title": "I WAKE and feel the fell of dark, not day. What hours, O what black houers we have spent",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2227,
+        "end": 2243,
+        "ordinal": 46,
+        "source_number_as_printed": "46",
+        "title": "PATIENCE, hard thing! the hard thing but to pray, But bid for, Patience is! Patience who asks",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2246,
+        "end": 2262,
+        "ordinal": 47,
+        "source_number_as_printed": "47",
+        "title": "MY own heart let me have more pity on; let Me live to my sad self hereafter kind,",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2265,
+        "end": 2299,
+        "ordinal": 48,
+        "source_number_as_printed": "48",
+        "title": "That Nature is a Heraclitean Fire and of the comfort of the Resurrection",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2302,
+        "end": 2321,
+        "ordinal": 49,
+        "source_number_as_printed": "49",
+        "title": "In honour of St. Alphonsus Rodriguez",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2324,
+        "end": 2344,
+        "ordinal": 50,
+        "source_number_as_printed": "50",
+        "title": "Justus quidem tu es, Domine, si disputem tecum: verum- tamen justa loquar ad te: Quare via impiorum prospera-",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2347,
+        "end": 2368,
+        "ordinal": 51,
+        "source_number_as_printed": "51",
+        "title": "To R. B. THE fine delight that fathers thought; the strong",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "source_work"
+      },
+      {
+        "start": 2371,
+        "end": 2377,
+        "ordinal": 52,
+        "source_number_as_printed": "52",
+        "title": "Summa THE best ideal is the true",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2380,
+        "end": 2393,
+        "ordinal": 53,
+        "source_number_as_printed": "53",
+        "title": "WHAT being in rank-old nature should earlier have that breath been",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2396,
+        "end": 2449,
+        "ordinal": 54,
+        "source_number_as_printed": "54",
+        "title": "On the Portrait of Two Beautiful Young People",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2452,
+        "end": 2458,
+        "ordinal": 55,
+        "source_number_as_printed": "55",
+        "title": "THE sea took pity: it interposed with doom: 'I have tall daughters dear that heed my hand:",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2461,
+        "end": 2488,
+        "ordinal": 56,
+        "source_number_as_printed": "56",
+        "title": "(Ash-boughs) a.",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2491,
+        "end": 2507,
+        "ordinal": 57,
+        "source_number_as_printed": "57",
+        "title": ".     .     .     .     .     .     .     . HOPE holds to Christ the mind's own mirror out",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2510,
+        "end": 2712,
+        "ordinal": 58,
+        "source_number_as_printed": "53",
+        "title": "St. Winefred's Well ACT I. Sc. I",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2715,
+        "end": 2739,
+        "ordinal": 59,
+        "source_number_as_printed": "59",
+        "title": "WHAT shall I do for the land that bred me, Her homes and fields that folded and fed me?--",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2742,
+        "end": 2755,
+        "ordinal": 60,
+        "source_number_as_printed": "60",
+        "title": "THE times are nightfall, look, their light grows less; The times are winter, watch, a world undone:",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2758,
+        "end": 2774,
+        "ordinal": 61,
+        "source_number_as_printed": "61",
+        "title": "Cheery Beggar BEYOND Magdalen and by the Bridge, on a place called",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2777,
+        "end": 2785,
+        "ordinal": 62,
+        "source_number_as_printed": "62",
+        "title": "DENIS, whose motionable, alert, most vaulting wit Caps occasion with an intellectual fit.",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2788,
+        "end": 2812,
+        "ordinal": 63,
+        "source_number_as_printed": "63",
+        "title": "THE furl of fresh-leaved dogrose down His cheeks the forth-and-flaunting sun",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2815,
+        "end": 2870,
+        "ordinal": 64,
+        "source_number_as_printed": "64",
+        "title": "The Woodlark TEEVO cheetio cheevio chee:",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2873,
+        "end": 2889,
+        "ordinal": 65,
+        "source_number_as_printed": "65",
+        "title": "Moonrise I AWOKE in the Midsummer not to call night, |in the",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2892,
+        "end": 2900,
+        "ordinal": 66,
+        "source_number_as_printed": "66",
+        "title": "REPEAT that, repeat, Cuckoo, bird, and open ear wells, heart-springs, delight-",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2903,
+        "end": 2912,
+        "ordinal": 67,
+        "source_number_as_printed": "67",
+        "title": "On a piece of music How all's to one thing wrought!",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2915,
+        "end": 2924,
+        "ordinal": 68,
+        "source_number_as_printed": "68",
+        "title": "'The child is father to the man.' How can he be? The words are wild.",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2927,
+        "end": 2943,
+        "ordinal": 69,
+        "source_number_as_printed": "69",
+        "title": "THE shepherd's brow fronting forked lightning, owns The horror and the havoc and the glory",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2946,
+        "end": 2960,
+        "ordinal": 70,
+        "source_number_as_printed": "70",
+        "title": "To his Watch MORTAL my mate, bearing my rock-a-heart",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2963,
+        "end": 2968,
+        "ordinal": 71,
+        "source_number_as_printed": "71",
+        "title": "STRIKE, churl; hurl, cheerless wind, then; heltering hail May's beauty massacre and wisped wild clouds grow",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      },
+      {
+        "start": 2971,
+        "end": 3039,
+        "ordinal": 72,
+        "source_number_as_printed": "72",
+        "title": "Epithalamion HARK, hearer, hear what I do; lend a thought now, make believe",
+        "poet": "Gerard Manley Hopkins",
+        "edition_year": 1918,
+        "poem_date": "UNKNOWN",
+        "unit_type": "numbered_poem_or_verse_unit",
+        "transform_override": "source_profile_v3_identity",
+        "completeness_scope": "review_required"
+      }
+    ],
+    "typed_nonpoem_regions": [
+      {
+        "start": 1,
+        "end": 89,
+        "region_type": "frontmatter_transcriber_notes_and_title_page",
+        "model_included": false
+      },
+      {
+        "start": 90,
+        "end": 101,
+        "region_type": "table_of_contents_and_editorial_section_list",
+        "model_included": false
+      },
+      {
+        "start": 104,
+        "end": 120,
+        "region_type": "editorial_memorial_poem_by_Robert_Bridges",
+        "model_included": false
+      },
+      {
+        "start": 123,
+        "end": 305,
+        "region_type": "authors_preface_prose",
+        "model_included": false
+      },
+      {
+        "start": 306,
+        "end": 306,
+        "region_type": "page_marker",
+        "model_included": false
+      },
+      {
+        "start": 307,
+        "end": 307,
+        "region_type": "section_heading_early_poems",
+        "model_included": false
+      },
+      {
+        "start": 397,
+        "end": 397,
+        "region_type": "section_heading_poems_1876_1889",
+        "model_included": false
+      },
+      {
+        "start": 3043,
+        "end": 4438,
+        "region_type": "editors_notes_and_endnotes",
+        "model_included": false
+      }
+    ],
+    "notes": "Identity v3 retains each numbered unit exactly as printed. No independent authorship/date review. Item 58 source marker anomaly and fragments/composites remain explicit holds."
+  },
+  "22650": {
+    "gutenberg_id": "22650",
+    "prepared_sha256": "1c40f3181b87f2e18015f4376a050f641ac657e1fdd204427fdca63fb3b306f9",
+    "html_sha256": "b345f470dba03ab7dda3d385ff84e58a06c2603dabf51eda165c6b6b481a91d6",
+    "transform_version": "source_profile_v3",
+    "source_url": "https://www.gutenberg.org/ebooks/22650",
+    "proposed_works": [
+      {
+        "start": 118,
+        "end": 512,
+        "title": "The Defence of Guenevere",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "The knight who came was Launcelot at good need.",
+        "fixture_name": "pg22650_unit_001.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 522,
+        "end": 1021,
+        "title": "King Arthur's Tomb",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "When I rose up, also I heard a bell.'",
+        "fixture_name": "pg22650_unit_002.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 1031,
+        "end": 1314,
+        "title": "Sir Galahad, a Christmas Mystery",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "In vain they struggle for the vision fair.",
+        "fixture_name": "pg22650_unit_003.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 1324,
+        "end": 1454,
+        "title": "The Chapel in Lyoness",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "Against the jasper sea.",
+        "fixture_name": "pg22650_unit_004.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "review_required",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 1464,
+        "end": 2550,
+        "title": "Sir Peter Harpdon's End",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "Cunning and fairly._",
+        "fixture_name": "pg22650_unit_005.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "review_required",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 2560,
+        "end": 3082,
+        "title": "Rapunzel",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "GLORIOUS GUENDOLEN'S GOLDEN HAIR.",
+        "fixture_name": "pg22650_unit_006.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 3092,
+        "end": 3343,
+        "title": "Concerning Geffray Teste Noire",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "Wrought cunningly; he's dead now: I am old.",
+        "fixture_name": "pg22650_unit_007.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 3348,
+        "end": 3518,
+        "title": "A Good Knight in Prison",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "Because to-day we have been wed.",
+        "fixture_name": "pg22650_unit_008.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 3523,
+        "end": 3614,
+        "title": "Old Love",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "This love is not so hard to smutch.",
+        "fixture_name": "pg22650_unit_009.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 3619,
+        "end": 3695,
+        "title": "The Gilliflower of Gold",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "_Hah! hah! la belle jaune giroflee._",
+        "fixture_name": "pg22650_unit_010.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "review_required",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 3700,
+        "end": 3755,
+        "title": "Shameful Death",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "And for Alice, his wife, pray too.",
+        "fixture_name": "pg22650_unit_011.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 3760,
+        "end": 3826,
+        "title": "The Eve of Crecy",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "_Ah! qu'elle est belle La Marguerite._",
+        "fixture_name": "pg22650_unit_012.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 3831,
+        "end": 3932,
+        "title": "The Judgment of God",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "Will grow to more than this mere grin.",
+        "fixture_name": "pg22650_unit_013.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 3937,
+        "end": 4025,
+        "title": "The Little Tower",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "From mere old age when we are dead.",
+        "fixture_name": "pg22650_unit_014.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 4030,
+        "end": 4108,
+        "title": "The Sailing of the Sword",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "_When the Sword came back from sea!_",
+        "fixture_name": "pg22650_unit_015.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 4113,
+        "end": 4219,
+        "title": "Spell-Bound",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "Pass to and fro across my cheek.",
+        "fixture_name": "pg22650_unit_016.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "review_required",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 4224,
+        "end": 4341,
+        "title": "The Wind",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "Yet still thou wanderest the lily-seed to find._",
+        "fixture_name": "pg22650_unit_017.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 4346,
+        "end": 4455,
+        "title": "The Blue Closet",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "For their song ceased, and they were dead._",
+        "fixture_name": "pg22650_unit_018.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 4460,
+        "end": 4511,
+        "title": "The Tune of Seven Towers",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "This is the tune of Seven Towers._",
+        "fixture_name": "pg22650_unit_019.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 4516,
+        "end": 4816,
+        "title": "Golden Wings",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "You see a slain man's stiffen'd feet.",
+        "fixture_name": "pg22650_unit_020.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "review_required",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 4821,
+        "end": 5002,
+        "title": "The Haystack in the Floods",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "Beside the haystack in the floods.",
+        "fixture_name": "pg22650_unit_021.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 5007,
+        "end": 5053,
+        "title": "Two Red Roses across the Moon",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "_Two red roses across the moon._",
+        "fixture_name": "pg22650_unit_022.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 5058,
+        "end": 5169,
+        "title": "Welland River",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "Sir Robert's house she did keep.",
+        "fixture_name": "pg22650_unit_023.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 5174,
+        "end": 5240,
+        "title": "Riding Together",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "The sweet Saints grant I live not long.",
+        "fixture_name": "pg22650_unit_024.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 5245,
+        "end": 5311,
+        "title": "Father John's War-Song",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "Star of Mary, march well on.",
+        "fixture_name": "pg22650_unit_025.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 5316,
+        "end": 5340,
+        "title": "Sir Giles' War-Song",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "_Sir Giles; le bon des barrieres._",
+        "fixture_name": "pg22650_unit_026.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "review_required",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 5345,
+        "end": 5366,
+        "title": "Near Avalon",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "In all their heaumes some yellow hair.",
+        "fixture_name": "pg22650_unit_027.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 5371,
+        "end": 5482,
+        "title": "Praise of My Lady",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "_Beata mea Domina!_",
+        "fixture_name": "pg22650_unit_028.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "review_required",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 5487,
+        "end": 5504,
+        "title": "Summer Dawn",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "Over the tender, bow'd locks of the corn.",
+        "fixture_name": "pg22650_unit_029.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      },
+      {
+        "start": 5509,
+        "end": 5531,
+        "title": "In Prison",
+        "poet": "William Morris",
+        "edition_year": 1908,
+        "poem_date": "UNKNOWN",
+        "unit_type": "contents_listed_work",
+        "transform_override": "source_profile_v3_identity",
+        "ending": "Over my wrong.",
+        "fixture_name": "pg22650_unit_030.txt",
+        "is_complete": false,
+        "human_verified": false,
+        "date_verified": false,
+        "completeness_scope": "source_work",
+        "completeness_status": "Complete as printed unit in this edition; independent work completeness unverified"
+      }
+    ],
+    "typed_nonpoem_regions": [
+      {
+        "start": 1,
+        "end": 50,
+        "region_type": "frontmatter_title_page_edition_and_rights",
+        "model_included": false
+      },
+      {
+        "start": 51,
+        "end": 113,
+        "region_type": "table_of_contents",
+        "model_included": false
+      },
+      {
+        "start": 517,
+        "end": 517,
+        "region_type": "running_header_for_King_Arthurs_Tomb",
+        "model_included": false
+      },
+      {
+        "start": 1026,
+        "end": 1026,
+        "region_type": "running_header_for_Sir_Galahad",
+        "model_included": false
+      },
+      {
+        "start": 1319,
+        "end": 1319,
+        "region_type": "running_header_for_Chapel_in_Lyoness",
+        "model_included": false
+      },
+      {
+        "start": 1459,
+        "end": 1459,
+        "region_type": "running_header_for_Sir_Peter_Harpdons_End",
+        "model_included": false
+      },
+      {
+        "start": 2555,
+        "end": 2555,
+        "region_type": "running_header_for_Rapunzel",
+        "model_included": false
+      },
+      {
+        "start": 3087,
+        "end": 3087,
+        "region_type": "running_header_for_Geffray_Teste_Noire",
+        "model_included": false
+      },
+      {
+        "start": 5536,
+        "end": 5540,
+        "region_type": "end_marker_and_printer_colophon",
+        "model_included": false
+      },
+      {
+        "start": 5545,
+        "end": 5559,
+        "region_type": "transcribers_note",
+        "model_included": false
+      }
+    ],
+    "notes": "Thirty contents-listed works; internal scenes and speakers remain within their parent plays. Six prepared/HTML text differences, including two ending-token mismatches, remain explicit holds."
   }
 }
