@@ -16,6 +16,7 @@ pytestmark = pytest.mark.corpus
 ROOT = Path(__file__).resolve().parents[1]
 BODIES = ROOT / "data/prepared/bodies"
 parse_lines = importlib.import_module("scripts.02c_parse_and_segment")._parse_book_lines
+parse_book_lines = importlib.import_module("scripts.02c_parse_and_segment").parse_book_lines
 
 
 def _segments(pg_id: str, title: str):
@@ -180,3 +181,72 @@ def test_verified_hemans_fragments_stop_at_the_printed_excerpt_boundary(title_fr
     """PG66785 review147 distinguishes excerpt boundaries from following sonnets/notes."""
     segments = _segments("66785", "Poems")
     assert _span_at(segments, start, title_fragment)[:2] == expected_span
+
+
+def test_parser_preserves_every_frozen_source_review_boundary():
+    """Exercise every source-reviewed work span, not only hand-picked regressions.
+
+    The registry binds each book to a prepared-source hash. The public parser
+    applies those accepted spans only when its canonical line hash matches.
+    This test checks all registered boundaries and compares each linked review
+    fixture with its exact frozen source interval.
+    """
+    import hashlib
+
+    from src.corpus.integrity import load_rules
+
+    rules = load_rules()
+    assert len(rules) == 71
+    total_works = total_fixtures = 0
+    parsed_by_book = {}
+    source_lines_by_book = {}
+    for pg_id, rule in rules.items():
+        source = BODIES / f"pg{pg_id}.txt"
+        assert source.is_file(), f"Missing frozen source for PG{pg_id}"
+        raw = source.read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == rule["prepared_sha256"], pg_id
+        lines = raw.decode("utf-8").splitlines()
+        assert hashlib.sha256("\n".join(lines).encode()).hexdigest() == rule["lines_sha256"], pg_id
+
+        parsed = parse_book_lines(lines, {"pg_id": pg_id, "title": "", "source_type": "poetry_collection"})
+        parsed_boundaries = {(start, end) for start, end, _ in parsed}
+        parsed_by_book[pg_id] = parsed_boundaries
+        source_lines_by_book[pg_id] = lines
+        expected = {(int(work["start"]), int(work["end"])) for work in rule.get("works", [])}
+        assert expected <= parsed_boundaries, f"PG{pg_id} missing {sorted(expected - parsed_boundaries)[:8]}"
+        total_works += len(expected)
+
+        for work in rule.get("works", []):
+            fixture_name = work.get("fixture_name")
+            if not fixture_name:
+                continue
+            fixture = ROOT / "tests" / "fixtures" / rule["fixture_group"] / fixture_name
+            assert fixture.is_file(), f"Missing reviewed example: {fixture}"
+            fixture_text = fixture.read_text(encoding="utf-8").strip("\r\n")
+            source_text = "\n".join(lines[int(work["start"]) - 1:int(work["end"])]).strip("\r\n")
+            assert fixture_text == source_text, f"Fixture/source mismatch: {fixture}"
+            total_fixtures += 1
+
+    assert total_works == 6014
+    assert total_fixtures == 6012
+
+    # Older sealed review packets remain useful regressions even when a later
+    # accepted packet superseded their fixture link in the active registry.
+    import re
+
+    all_examples = sorted((ROOT / "tests" / "fixtures").glob("review*/*_unit_*.txt"))
+    assert len(all_examples) == 7440
+    for fixture in all_examples:
+        match = re.match(r"pg(\d+)_.*unit_", fixture.name)
+        assert match, f"Unexpected reviewed fixture name: {fixture}"
+        pg_id = match.group(1)
+        assert pg_id in rules, f"No frozen source record for {fixture}"
+        fixture_text = fixture.read_text(encoding="utf-8").strip("\r\n")
+        lines = source_lines_by_book[pg_id]
+        matching_spans = [
+            (int(work["start"]), int(work["end"]))
+            for work in rules[pg_id].get("works", [])
+            if "\n".join(lines[int(work["start"]) - 1:int(work["end"])]).strip("\r\n") == fixture_text
+        ]
+        assert len(matching_spans) == 1, f"Fixture does not identify one source span: {fixture}"
+        assert matching_spans[0] in parsed_by_book[pg_id], f"Parser missed fixture span: {fixture}"
