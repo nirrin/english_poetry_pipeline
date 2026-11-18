@@ -377,7 +377,7 @@ def _verify_book(gid,records,bodies,html_dir,quality_by_id):
                 status='ERROR',reason='source_reconstruction_failed',human_verified=False));continue
         profile=source_profiles.get_profile(gid,source_audit['prepared_sha256'])
         if profile and not any(w['start']==int(row['start_line']) and w['end']==int(row['end_line']) for w in profile['proposed_works']):
-            overlaps=[dict(title=w['title'],start=w['start'],end=w['end'],completeness_note=w.get('completeness_note','')) for w in profile['proposed_works']
+            overlaps=[dict(title=w.get('title') or f"source work {w['start']}-{w['end']}",start=w['start'],end=w['end'],completeness_note=w.get('completeness_note','')) for w in profile['proposed_works']
                 if int(row['start_line'])<=w['end'] and int(row['end_line'])>=w['start']]
             if overlaps:
                 results.append(dict(canonical_poem_id=row.get('canonical_poem_id'),gutenberg_id=gid,poem_title=row['poem_title'],

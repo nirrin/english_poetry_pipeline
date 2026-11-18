@@ -219715,5 +219715,5613 @@
     ],
     "omitted_lines": [],
     "inline_artifacts": []
+  },
+  "400": {
+    "prepared_sha256": "904f0b29cb03a48c995ed293d9d4dc7dd43370b2007e3bbc503c358fab9404bf",
+    "lines_sha256": "97484be1479322863e4f3f0b3579e14b08b74f722421868724a07cedd56deadb",
+    "transform_version": "source_profile_v3",
+    "evidence": "Exact spans; v3 only trims edge newlines and collapses runs of three or more newlines to two. No poem words, punctuation, or printed section markers are deleted or rewritten.",
+    "proposed_works": [
+      {
+        "start": 147,
+        "end": 223,
+        "title": "Helen of Troy",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 228,
+        "end": 303,
+        "title": "Beatrice",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 308,
+        "end": 368,
+        "title": "Sappho",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 373,
+        "end": 457,
+        "title": "Marianna Alcoforando",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 462,
+        "end": 536,
+        "title": "Guenevere",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 541,
+        "end": 613,
+        "title": "Erinna",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 622,
+        "end": 633,
+        "title": "Song",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 638,
+        "end": 651,
+        "title": "The Rose and the Bee",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 656,
+        "end": 672,
+        "title": "The Song Maker",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 677,
+        "end": 688,
+        "title": "Wild Asters",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 693,
+        "end": 715,
+        "title": "When Love Goes",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 720,
+        "end": 736,
+        "title": "The Wayfarer",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 741,
+        "end": 801,
+        "title": "The Princess in the Tower",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 806,
+        "end": 817,
+        "title": "When Love Was Born",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 822,
+        "end": 838,
+        "title": "The Shrine",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 843,
+        "end": 869,
+        "title": "The Blind",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 874,
+        "end": 885,
+        "title": "Love Me",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 890,
+        "end": 901,
+        "title": "The Song for Colin",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 906,
+        "end": 922,
+        "title": "Four Winds",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 927,
+        "end": 942,
+        "title": "Roundel",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 947,
+        "end": 958,
+        "title": "Dew",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 963,
+        "end": 984,
+        "title": "A Maiden",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 989,
+        "end": 1010,
+        "title": "\"I Love You\"",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1015,
+        "end": 1026,
+        "title": "But Not to Me",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1031,
+        "end": 1047,
+        "title": "Hidden Love",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1052,
+        "end": 1071,
+        "title": "Snow Song",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1076,
+        "end": 1092,
+        "title": "Youth and the Pilgrim",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1097,
+        "end": 1118,
+        "title": "The Wanderer",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1123,
+        "end": 1130,
+        "title": "I Would Live in Your Love",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1135,
+        "end": 1146,
+        "title": "May",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1151,
+        "end": 1162,
+        "title": "Rispetto",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1167,
+        "end": 1178,
+        "title": "Less than the Cloud to the Wind",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1183,
+        "end": 1204,
+        "title": "Buried Love",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1209,
+        "end": 1225,
+        "title": "Song",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1230,
+        "end": 1246,
+        "title": "Pierrot",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1251,
+        "end": 1257,
+        "title": "At Night",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1262,
+        "end": 1278,
+        "title": "Song",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1283,
+        "end": 1309,
+        "title": "Love in Autumn",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1314,
+        "end": 1325,
+        "title": "The Kiss",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1330,
+        "end": 1341,
+        "title": "November",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1346,
+        "end": 1362,
+        "title": "A Song of the Princess",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1367,
+        "end": 1378,
+        "title": "The Wind",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1383,
+        "end": 1399,
+        "title": "A Winter Night",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1404,
+        "end": 1420,
+        "title": "The Metropolitan Tower",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1425,
+        "end": 1443,
+        "title": "Gramercy Park",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1448,
+        "end": 1464,
+        "title": "In the Metropolitan Museum",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1469,
+        "end": 1488,
+        "title": "Coney Island",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1493,
+        "end": 1519,
+        "title": "Union Square",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1524,
+        "end": 1535,
+        "title": "Central Park at Dusk",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1540,
+        "end": 1685,
+        "title": "Young Love",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1695,
+        "end": 1711,
+        "title": "Primavera Mia",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1716,
+        "end": 1732,
+        "title": "Soul's Birth",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1737,
+        "end": 1753,
+        "title": "Love and Death",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1758,
+        "end": 1776,
+        "title": "For the Anniversary of John Keats' Death",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1781,
+        "end": 1799,
+        "title": "Silence",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1804,
+        "end": 1820,
+        "title": "The Return",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1825,
+        "end": 1841,
+        "title": "Fear",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1846,
+        "end": 1862,
+        "title": "Anadyomene",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1867,
+        "end": 1885,
+        "title": "Galahad in the Castle of the Maidens",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1890,
+        "end": 1906,
+        "title": "To an Aeolian Harp",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1911,
+        "end": 1927,
+        "title": "To Erinna",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1932,
+        "end": 1967,
+        "title": "To Cleis",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 1972,
+        "end": 2000,
+        "title": "Paris in Spring",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 2005,
+        "end": 2014,
+        "title": "Madeira from the Sea",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 2022,
+        "end": 2028,
+        "title": "Dawn",
+        "unit_type": "sequence_component"
+      },
+      {
+        "start": 2031,
+        "end": 2037,
+        "title": "Dusk",
+        "unit_type": "sequence_component"
+      },
+      {
+        "start": 2040,
+        "end": 2046,
+        "title": "Rain at Night",
+        "unit_type": "sequence_component"
+      },
+      {
+        "start": 2051,
+        "end": 2084,
+        "title": "By the Sea",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 2089,
+        "end": 2114,
+        "title": "On the Death of Swinburne",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 2122,
+        "end": 2131,
+        "title": "Triolet I",
+        "unit_type": "sequence_component"
+      },
+      {
+        "start": 2134,
+        "end": 2144,
+        "title": "Triolet II",
+        "unit_type": "sequence_component"
+      },
+      {
+        "start": 2147,
+        "end": 2157,
+        "title": "Triolet III",
+        "unit_type": "sequence_component"
+      },
+      {
+        "start": 2160,
+        "end": 2169,
+        "title": "Triolet IV",
+        "unit_type": "sequence_component"
+      },
+      {
+        "start": 2174,
+        "end": 2185,
+        "title": "Vox Corporis",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 2190,
+        "end": 2216,
+        "title": "A Ballad of Two Knights",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 2221,
+        "end": 2257,
+        "title": "Christmas Carol",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 2262,
+        "end": 2273,
+        "title": "The Faery Forest",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 2278,
+        "end": 2294,
+        "title": "A Fantasy",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 2299,
+        "end": 2310,
+        "title": "A Minuet of Mozart's",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 2315,
+        "end": 2326,
+        "title": "Twilight",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 2331,
+        "end": 2342,
+        "title": "The Prayer",
+        "unit_type": "independent_poem"
+      },
+      {
+        "start": 2350,
+        "end": 2366,
+        "title": "Grandfather's Love",
+        "unit_type": "sequence_component"
+      },
+      {
+        "start": 2369,
+        "end": 2385,
+        "title": "The Kind Moon",
+        "unit_type": "sequence_component"
+      },
+      {
+        "start": 2390,
+        "end": 2643,
+        "title": "On the Tower",
+        "unit_type": "independent_poem"
+      }
+    ],
+    "omitted_lines": [],
+    "inline_artifacts": []
+  },
+  "591": {
+    "prepared_sha256": "4d7c87c283174ad94e5423f16052586348ca92bca13ad2c218e4739f81642f92",
+    "lines_sha256": "d037fa93fc6d4c40921e442847469129cbb3bccb56694a78b1730d3d9e94b2f9",
+    "transform_version": "source_profile_v3",
+    "evidence": "Accepted source-only review for PG591; explicit removals and inline artifacts are hash-bound in the dossier.",
+    "proposed_works": [
+      {
+        "title": "Blue Squills",
+        "start": 227,
+        "end": 248
+      },
+      {
+        "title": "Stars",
+        "start": 253,
+        "end": 280
+      },
+      {
+        "title": "\"What Do I Care?\"",
+        "start": 285,
+        "end": 297
+      },
+      {
+        "title": "Meadowlarks",
+        "start": 302,
+        "end": 314
+      },
+      {
+        "title": "Driftwood",
+        "start": 319,
+        "end": 336
+      },
+      {
+        "title": "\"I Have Loved Hours at Sea\"",
+        "start": 341,
+        "end": 358
+      },
+      {
+        "title": "August Moonrise",
+        "start": 363,
+        "end": 409
+      },
+      {
+        "title": "Memories",
+        "start": 416,
+        "end": 416
+      },
+      {
+        "title": "Places",
+        "start": 424,
+        "end": 454
+      },
+      {
+        "title": "Old Tunes",
+        "start": 459,
+        "end": 480
+      },
+      {
+        "title": "\"Only in Sleep\"",
+        "start": 485,
+        "end": 502
+      },
+      {
+        "title": "Redbirds",
+        "start": 507,
+        "end": 529
+      },
+      {
+        "title": "Sunset:  St. Louis",
+        "start": 534,
+        "end": 556
+      },
+      {
+        "title": "The Coin",
+        "start": 561,
+        "end": 572
+      },
+      {
+        "title": "The Voice",
+        "start": 577,
+        "end": 606
+      },
+      {
+        "title": "Day and Night",
+        "start": 620,
+        "end": 642
+      },
+      {
+        "title": "Compensation",
+        "start": 647,
+        "end": 658
+      },
+      {
+        "title": "I Remembered",
+        "start": 663,
+        "end": 675
+      },
+      {
+        "title": "\"Oh You Are Coming\"",
+        "start": 680,
+        "end": 697
+      },
+      {
+        "title": "The Return",
+        "start": 702,
+        "end": 717
+      },
+      {
+        "title": "Gray Eyes",
+        "start": 722,
+        "end": 739
+      },
+      {
+        "title": "The Net",
+        "start": 744,
+        "end": 756
+      },
+      {
+        "title": "The Mystery",
+        "start": 761,
+        "end": 783
+      },
+      {
+        "title": "In a Hospital",
+        "start": 790,
+        "end": 790
+      },
+      {
+        "title": "Open Windows",
+        "start": 798,
+        "end": 820
+      },
+      {
+        "title": "The New Moon",
+        "start": 825,
+        "end": 841
+      },
+      {
+        "title": "Eight O'Clock",
+        "start": 846,
+        "end": 858
+      },
+      {
+        "title": "Lost Things",
+        "start": 863,
+        "end": 875
+      },
+      {
+        "title": "Pain",
+        "start": 880,
+        "end": 892
+      },
+      {
+        "title": "The Broken Field",
+        "start": 897,
+        "end": 914
+      },
+      {
+        "title": "The Unseen",
+        "start": 919,
+        "end": 936
+      },
+      {
+        "title": "A Prayer",
+        "start": 941,
+        "end": 956
+      },
+      {
+        "title": "Spring Torrents",
+        "start": 970,
+        "end": 982
+      },
+      {
+        "title": "\"I Know the Stars\"",
+        "start": 987,
+        "end": 1009
+      },
+      {
+        "title": "Understanding",
+        "start": 1014,
+        "end": 1026
+      },
+      {
+        "title": "Nightfall",
+        "start": 1031,
+        "end": 1051
+      },
+      {
+        "title": "\"It Is Not a Word\"",
+        "start": 1056,
+        "end": 1067
+      },
+      {
+        "title": "\"My Heart Is Heavy\"",
+        "start": 1072,
+        "end": 1084
+      },
+      {
+        "title": "The Nights Remember",
+        "start": 1089,
+        "end": 1101
+      },
+      {
+        "title": "\"Let It Be Forgotten\"",
+        "start": 1106,
+        "end": 1118
+      },
+      {
+        "title": "The Dark Cup",
+        "start": 1125,
+        "end": 1125
+      },
+      {
+        "title": "May Day",
+        "start": 1133,
+        "end": 1155
+      },
+      {
+        "title": "\"Since There Is No Escape\"",
+        "start": 1160,
+        "end": 1177
+      },
+      {
+        "title": "\"The Dreams of My Heart\"",
+        "start": 1182,
+        "end": 1194
+      },
+      {
+        "title": "\"A Little While\"",
+        "start": 1199,
+        "end": 1211
+      },
+      {
+        "title": "The Garden",
+        "start": 1216,
+        "end": 1228
+      },
+      {
+        "title": "The Wine",
+        "start": 1233,
+        "end": 1245
+      },
+      {
+        "title": "In a Cuban Garden",
+        "start": 1250,
+        "end": 1262
+      },
+      {
+        "title": "\"If I Must Go\"",
+        "start": 1267,
+        "end": 1278
+      },
+      {
+        "title": "In Spring, Santa Barbara",
+        "start": 1292,
+        "end": 1309
+      },
+      {
+        "title": "White Fog",
+        "start": 1314,
+        "end": 1331
+      },
+      {
+        "title": "Arcturus",
+        "start": 1336,
+        "end": 1348
+      },
+      {
+        "title": "Moonlight",
+        "start": 1353,
+        "end": 1367
+      },
+      {
+        "title": "Morning Song",
+        "start": 1372,
+        "end": 1384
+      },
+      {
+        "title": "Gray Fog",
+        "start": 1389,
+        "end": 1406
+      },
+      {
+        "title": "Bells",
+        "start": 1411,
+        "end": 1428
+      },
+      {
+        "title": "Lovely Chance",
+        "start": 1433,
+        "end": 1454
+      },
+      {
+        "title": "\"There Will Come Soft Rains\"",
+        "start": 1468,
+        "end": 1490
+      },
+      {
+        "title": "In a Garden",
+        "start": 1495,
+        "end": 1527
+      },
+      {
+        "title": "Nahant",
+        "start": 1532,
+        "end": 1549
+      },
+      {
+        "title": "Winter Stars",
+        "start": 1554,
+        "end": 1576
+      },
+      {
+        "title": "A Boy",
+        "start": 1581,
+        "end": 1593
+      },
+      {
+        "title": "Winter Dusk",
+        "start": 1598,
+        "end": 1615
+      },
+      {
+        "title": "By the Sea",
+        "start": 1622,
+        "end": 1622
+      },
+      {
+        "title": "The Unchanging",
+        "start": 1630,
+        "end": 1642
+      },
+      {
+        "title": "June Night",
+        "start": 1647,
+        "end": 1659
+      },
+      {
+        "title": "\"Like Barley Bending\"",
+        "start": 1664,
+        "end": 1681
+      },
+      {
+        "title": "\"Oh Day of Fire and Sun\"",
+        "start": 1686,
+        "end": 1703
+      },
+      {
+        "title": "\"I Thought of You\"",
+        "start": 1708,
+        "end": 1720
+      },
+      {
+        "title": "On the Dunes",
+        "start": 1725,
+        "end": 1737
+      },
+      {
+        "title": "Spray",
+        "start": 1742,
+        "end": 1756
+      },
+      {
+        "title": "If Death Is Kind",
+        "start": 1761,
+        "end": 1773
+      },
+      {
+        "title": "Thoughts",
+        "start": 1787,
+        "end": 1814
+      },
+      {
+        "title": "Faces",
+        "start": 1819,
+        "end": 1841
+      },
+      {
+        "title": "Evening:  New York",
+        "start": 1846,
+        "end": 1853
+      },
+      {
+        "title": "Snowfall",
+        "start": 1858,
+        "end": 1873
+      },
+      {
+        "title": "The Silent Battle",
+        "start": 1878,
+        "end": 1897
+      },
+      {
+        "title": "The Sanctuary",
+        "start": 1902,
+        "end": 1915
+      },
+      {
+        "title": "At Sea",
+        "start": 1920,
+        "end": 1932
+      },
+      {
+        "title": "Dust",
+        "start": 1937,
+        "end": 1949
+      },
+      {
+        "title": "The Long Hill",
+        "start": 1954,
+        "end": 1971
+      },
+      {
+        "title": "Summer Storm",
+        "start": 1985,
+        "end": 2000
+      },
+      {
+        "title": "In the End",
+        "start": 2005,
+        "end": 2022
+      },
+      {
+        "title": "\"It Will Not Change\"",
+        "start": 2027,
+        "end": 2038
+      },
+      {
+        "title": "Change",
+        "start": 2043,
+        "end": 2059
+      },
+      {
+        "title": "Water Lilies",
+        "start": 2064,
+        "end": 2076
+      },
+      {
+        "title": "\"Did You Never Know?\"",
+        "start": 2081,
+        "end": 2093
+      },
+      {
+        "title": "The Treasure",
+        "start": 2098,
+        "end": 2115
+      },
+      {
+        "title": "The Storm",
+        "start": 2120,
+        "end": 2132
+      },
+      {
+        "title": "Songs For Myself",
+        "start": 2139,
+        "end": 2139
+      },
+      {
+        "title": "The Tree",
+        "start": 2147,
+        "end": 2169
+      },
+      {
+        "title": "At Midnight",
+        "start": 2174,
+        "end": 2186
+      },
+      {
+        "title": "Song Making",
+        "start": 2191,
+        "end": 2208
+      },
+      {
+        "title": "Alone",
+        "start": 2213,
+        "end": 2230
+      },
+      {
+        "title": "Red Maples",
+        "start": 2235,
+        "end": 2255
+      },
+      {
+        "title": "Debtor",
+        "start": 2260,
+        "end": 2275
+      },
+      {
+        "title": "The Wind in the Hemlock",
+        "start": 2280,
+        "end": 2327
+      }
+    ],
+    "omitted_lines": [],
+    "inline_artifacts": []
+  },
+  "596": {
+    "prepared_sha256": "3e3657dd666c467f745f312aaca89668b5d1c04aec12725696511c17baba97b3",
+    "lines_sha256": "2d3c9dbb70ab3e51ada22453b8f882ec6818a79aee43e951c5e088adbbbcee59",
+    "transform_version": "source_profile_v3",
+    "evidence": "Accepted source-only review for PG596; explicit removals and inline artifacts are hash-bound in the dossier.",
+    "proposed_works": [
+      {
+        "title": "SPRING NIGHT",
+        "start": 151,
+        "end": 179,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE FLIGHT",
+        "start": 184,
+        "end": 195,
+        "unit_type": "poem"
+      },
+      {
+        "title": "NEW LOVE AND OLD",
+        "start": 200,
+        "end": 220,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE LOOK",
+        "start": 224,
+        "end": 234,
+        "unit_type": "poem"
+      },
+      {
+        "title": "SPRING",
+        "start": 239,
+        "end": 254,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE LIGHTED WINDOW",
+        "start": 259,
+        "end": 289,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE KISS",
+        "start": 294,
+        "end": 314,
+        "unit_type": "poem"
+      },
+      {
+        "title": "SWANS",
+        "start": 319,
+        "end": 329,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE OLD MAID",
+        "start": 333,
+        "end": 353,
+        "unit_type": "poem"
+      },
+      {
+        "title": "FROM THE WOOLWORTH TOWER",
+        "start": 357,
+        "end": 436,
+        "unit_type": "poem"
+      },
+      {
+        "title": "AT NIGHT",
+        "start": 440,
+        "end": 450,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE YEARS",
+        "start": 455,
+        "end": 469,
+        "unit_type": "poem"
+      },
+      {
+        "title": "PEACE",
+        "start": 474,
+        "end": 489,
+        "unit_type": "poem"
+      },
+      {
+        "title": "APRIL",
+        "start": 494,
+        "end": 504,
+        "unit_type": "poem"
+      },
+      {
+        "title": "COME",
+        "start": 509,
+        "end": 519,
+        "unit_type": "poem"
+      },
+      {
+        "title": "MOODS",
+        "start": 524,
+        "end": 533,
+        "unit_type": "poem"
+      },
+      {
+        "title": "APRIL SONG",
+        "start": 537,
+        "end": 552,
+        "unit_type": "poem"
+      },
+      {
+        "title": "MAY DAY",
+        "start": 557,
+        "end": 577,
+        "unit_type": "poem"
+      },
+      {
+        "title": "CROWNED",
+        "start": 582,
+        "end": 597,
+        "unit_type": "poem"
+      },
+      {
+        "title": "TO A CASTILIAN SONG",
+        "start": 602,
+        "end": 617,
+        "unit_type": "poem"
+      },
+      {
+        "title": "BROADWAY",
+        "start": 622,
+        "end": 637,
+        "unit_type": "poem"
+      },
+      {
+        "title": "A WINTER BLUEJAY",
+        "start": 642,
+        "end": 668,
+        "unit_type": "poem"
+      },
+      {
+        "title": "IN A RESTAURANT",
+        "start": 673,
+        "end": 688,
+        "unit_type": "poem"
+      },
+      {
+        "title": "JOY",
+        "start": 693,
+        "end": 703,
+        "unit_type": "poem"
+      },
+      {
+        "title": "IN A RAILROAD STATION",
+        "start": 708,
+        "end": 718,
+        "unit_type": "poem"
+      },
+      {
+        "title": "IN THE TRAIN",
+        "start": 723,
+        "end": 733,
+        "unit_type": "poem"
+      },
+      {
+        "title": "TO ONE AWAY",
+        "start": 738,
+        "end": 748,
+        "unit_type": "poem"
+      },
+      {
+        "title": "SONG",
+        "start": 753,
+        "end": 764,
+        "unit_type": "poem"
+      },
+      {
+        "title": "DEEP IN THE NIGHT",
+        "start": 769,
+        "end": 779,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE INDIA WHARF",
+        "start": 784,
+        "end": 818,
+        "unit_type": "poem"
+      },
+      {
+        "title": "I SHALL NOT CARE",
+        "start": 823,
+        "end": 833,
+        "unit_type": "poem"
+      },
+      {
+        "title": "DESERT POOLS",
+        "start": 838,
+        "end": 854,
+        "unit_type": "poem"
+      },
+      {
+        "title": "LONGING",
+        "start": 859,
+        "end": 869,
+        "unit_type": "poem"
+      },
+      {
+        "title": "PITY",
+        "start": 874,
+        "end": 890,
+        "unit_type": "poem"
+      },
+      {
+        "title": "AFTER PARTING",
+        "start": 895,
+        "end": 905,
+        "unit_type": "poem"
+      },
+      {
+        "title": "ENOUGH",
+        "start": 910,
+        "end": 920,
+        "unit_type": "poem"
+      },
+      {
+        "title": "ALCHEMY",
+        "start": 925,
+        "end": 935,
+        "unit_type": "poem"
+      },
+      {
+        "title": "FEBRUARY",
+        "start": 940,
+        "end": 955,
+        "unit_type": "poem"
+      },
+      {
+        "title": "MORNING",
+        "start": 960,
+        "end": 970,
+        "unit_type": "poem"
+      },
+      {
+        "title": "MAY NIGHT",
+        "start": 975,
+        "end": 985,
+        "unit_type": "poem"
+      },
+      {
+        "title": "DUSK IN JUNE",
+        "start": 990,
+        "end": 1000,
+        "unit_type": "poem"
+      },
+      {
+        "title": "LOVE-FREE",
+        "start": 1005,
+        "end": 1015,
+        "unit_type": "poem"
+      },
+      {
+        "title": "SUMMER NIGHT, RIVERSIDE",
+        "start": 1020,
+        "end": 1045,
+        "unit_type": "poem"
+      },
+      {
+        "title": "IN A SUBWAY STATION",
+        "start": 1050,
+        "end": 1068,
+        "unit_type": "poem"
+      },
+      {
+        "title": "AFTER LOVE",
+        "start": 1073,
+        "end": 1088,
+        "unit_type": "poem"
+      },
+      {
+        "title": "DOORYARD ROSES",
+        "start": 1093,
+        "end": 1103,
+        "unit_type": "poem"
+      },
+      {
+        "title": "A PRAYER",
+        "start": 1108,
+        "end": 1118,
+        "unit_type": "poem"
+      },
+      {
+        "title": "INDIAN SUMMER",
+        "start": 1128,
+        "end": 1148,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE SEA WIND",
+        "start": 1153,
+        "end": 1167,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE CLOUD",
+        "start": 1172,
+        "end": 1186,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE POOR HOUSE",
+        "start": 1191,
+        "end": 1206,
+        "unit_type": "poem"
+      },
+      {
+        "title": "NEW YEAR'S DAWN-BROADWAY",
+        "start": 1211,
+        "end": 1237,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE STAR",
+        "start": 1242,
+        "end": 1263,
+        "unit_type": "poem"
+      },
+      {
+        "title": "DOCTORS",
+        "start": 1268,
+        "end": 1287,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE INN OF EARTH",
+        "start": 1288,
+        "end": 1313,
+        "unit_type": "poem"
+      },
+      {
+        "title": "IN THE CARPENTER'S SHOP",
+        "start": 1318,
+        "end": 1343,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE CARPENTER'S SON",
+        "start": 1348,
+        "end": 1446,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE MOTHER OF A POET",
+        "start": 1451,
+        "end": 1531,
+        "unit_type": "poem"
+      },
+      {
+        "title": "RIVERS TO THE SEA",
+        "start": 1536,
+        "end": 1546,
+        "unit_type": "unlisted_source_poem_heading"
+      },
+      {
+        "title": "IN MEMORIAM F. O. S",
+        "start": 1548,
+        "end": 1558,
+        "unit_type": "poem"
+      },
+      {
+        "title": "TWILIGHT",
+        "start": 1563,
+        "end": 1568,
+        "unit_type": "poem"
+      },
+      {
+        "title": "SWALLOW FLIGHT",
+        "start": 1573,
+        "end": 1578,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THOUGHTS",
+        "start": 1583,
+        "end": 1593,
+        "unit_type": "poem"
+      },
+      {
+        "title": "TO DICK, ON HIS SIXTH BIRTHDAY",
+        "start": 1598,
+        "end": 1621,
+        "unit_type": "poem"
+      },
+      {
+        "title": "TO ROSE",
+        "start": 1626,
+        "end": 1652,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE FOUNTAIN",
+        "start": 1657,
+        "end": 1682,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE ROSE",
+        "start": 1687,
+        "end": 1705,
+        "unit_type": "poem"
+      },
+      {
+        "title": "DREAMS",
+        "start": 1710,
+        "end": 1720,
+        "unit_type": "poem"
+      },
+      {
+        "title": "\"I AM NOT YOURS\"",
+        "start": 1725,
+        "end": 1740,
+        "unit_type": "poem"
+      },
+      {
+        "title": "PIERROT'S SONG",
+        "start": 1745,
+        "end": 1761,
+        "unit_type": "poem"
+      },
+      {
+        "title": "NIGHT IN ARIZONA",
+        "start": 1766,
+        "end": 1782,
+        "unit_type": "poem"
+      },
+      {
+        "title": "DUSK IN WAR TIME",
+        "start": 1787,
+        "end": 1797,
+        "unit_type": "poem"
+      },
+      {
+        "title": "SPRING IN WAR TIME",
+        "start": 1802,
+        "end": 1826,
+        "unit_type": "poem"
+      },
+      {
+        "title": "WHILE I MAY",
+        "start": 1831,
+        "end": 1841,
+        "unit_type": "poem"
+      },
+      {
+        "title": "DEBT",
+        "start": 1846,
+        "end": 1857,
+        "unit_type": "poem"
+      },
+      {
+        "title": "FROM THE NORTH",
+        "start": 1862,
+        "end": 1877,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE LIGHTS OF NEW YORK",
+        "start": 1882,
+        "end": 1897,
+        "unit_type": "poem"
+      },
+      {
+        "title": "SEA LONGING",
+        "start": 1902,
+        "end": 1917,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE RIVER",
+        "start": 1922,
+        "end": 1937,
+        "unit_type": "poem"
+      },
+      {
+        "title": "LEAVES",
+        "start": 1942,
+        "end": 1961,
+        "unit_type": "poem"
+      },
+      {
+        "title": "THE ANSWER",
+        "start": 1966,
+        "end": 1984,
+        "unit_type": "poem"
+      },
+      {
+        "title": "OVER THE ROOFS",
+        "start": 1998,
+        "end": 2053,
+        "unit_type": "numbered_poem_sequence"
+      },
+      {
+        "title": "A CRY",
+        "start": 2058,
+        "end": 2068,
+        "unit_type": "poem"
+      },
+      {
+        "title": "CHANCE",
+        "start": 2073,
+        "end": 2079,
+        "unit_type": "poem"
+      },
+      {
+        "title": "IMMORTAL",
+        "start": 2084,
+        "end": 2093,
+        "unit_type": "poem"
+      },
+      {
+        "title": "AFTER DEATH",
+        "start": 2098,
+        "end": 2108,
+        "unit_type": "poem"
+      },
+      {
+        "title": "TESTAMENT",
+        "start": 2113,
+        "end": 2133,
+        "unit_type": "poem"
+      },
+      {
+        "title": "GIFTS",
+        "start": 2138,
+        "end": 2148,
+        "unit_type": "poem"
+      },
+      {
+        "title": "FROM THE SEA",
+        "start": 2163,
+        "end": 2247,
+        "unit_type": "poem"
+      },
+      {
+        "title": "VIGNETTES OVERSEAS",
+        "start": 2252,
+        "end": 2418,
+        "unit_type": "numbered_poem_sequence"
+      },
+      {
+        "title": "SAPPHO",
+        "start": 2426,
+        "end": 2667,
+        "unit_type": "numbered_poem_sequence"
+      }
+    ],
+    "omitted_lines": [
+      {
+        "line": 1287,
+        "text": "  .",
+        "kind": "isolated_period_separator",
+        "attached_work": "DOCTORS"
+      },
+      {
+        "line": 1546,
+        "text": "  .",
+        "kind": "isolated_period_separator",
+        "attached_work": "RIVERS TO THE SEA"
+      }
+    ],
+    "inline_artifacts": [
+      {
+        "line": 2608,
+        "start": 6,
+        "end": 66,
+        "text": "&sup1;         &sup1; From \" Helen of Troy and Other Poems.\"",
+        "kind": "superscript_citation_and_source_note",
+        "attached_work": "Sappho",
+        "note": "The Roman III marker is retained; only the explicit citation callout and note suffix are recorded as a model-view artifact."
+      }
+    ]
+  },
+  "610": {
+    "prepared_sha256": "a7b8b4caf1ee5b4ca8967ca80fd51197d8e218569ab6828541227335f173e2ed",
+    "lines_sha256": "31860c9f5638571261c5690ed16ecd3e31f630a04e69f2392e1cdea9d6383da4",
+    "transform_version": "source_profile_v3",
+    "evidence": "Exact section spans. V3 trims outer newlines and collapses runs of three or more newlines to two; no poem words, punctuation, or section markers are removed or rewritten.",
+    "proposed_works": [
+      {
+        "start": 34,
+        "end": 94,
+        "title": "Dedication",
+        "completeness_scope": "complete titled section as printed in frozen PG610 source",
+        "unit_type": "verse_dedication",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Alfred, Lord Tennyson"
+      },
+      {
+        "start": 99,
+        "end": 660,
+        "title": "The Coming of Arthur",
+        "completeness_scope": "complete titled section as printed in frozen PG610 source",
+        "unit_type": "epic_book_section",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Alfred, Lord Tennyson"
+      },
+      {
+        "start": 665,
+        "end": 2231,
+        "title": "Gareth and Lynette",
+        "completeness_scope": "complete titled section as printed in frozen PG610 source",
+        "unit_type": "epic_book_section",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Alfred, Lord Tennyson"
+      },
+      {
+        "start": 2236,
+        "end": 3127,
+        "title": "The Marriage of Geraint",
+        "completeness_scope": "complete titled section as printed in frozen PG610 source",
+        "unit_type": "epic_book_section",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Alfred, Lord Tennyson"
+      },
+      {
+        "start": 3132,
+        "end": 4164,
+        "title": "Geraint and Enid",
+        "completeness_scope": "complete titled section as printed in frozen PG610 source",
+        "unit_type": "epic_book_section",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Alfred, Lord Tennyson"
+      },
+      {
+        "start": 4169,
+        "end": 4839,
+        "title": "Balin and Balan",
+        "completeness_scope": "complete titled section as printed in frozen PG610 source",
+        "unit_type": "epic_book_section",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Alfred, Lord Tennyson"
+      },
+      {
+        "start": 4844,
+        "end": 5884,
+        "title": "Merlin and Vivien",
+        "completeness_scope": "complete titled section as printed in frozen PG610 source",
+        "unit_type": "epic_book_section",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Alfred, Lord Tennyson"
+      },
+      {
+        "start": 5889,
+        "end": 7396,
+        "title": "Lancelot and Elaine",
+        "completeness_scope": "complete titled section as printed in frozen PG610 source",
+        "unit_type": "epic_book_section",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Alfred, Lord Tennyson"
+      },
+      {
+        "start": 7401,
+        "end": 8383,
+        "title": "The Holy Grail",
+        "completeness_scope": "complete titled section as printed in frozen PG610 source",
+        "unit_type": "epic_book_section",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Alfred, Lord Tennyson"
+      },
+      {
+        "start": 8388,
+        "end": 9050,
+        "title": "Pelleas and Ettarre",
+        "completeness_scope": "complete titled section as printed in frozen PG610 source",
+        "unit_type": "epic_book_section",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Alfred, Lord Tennyson"
+      },
+      {
+        "start": 9055,
+        "end": 9876,
+        "title": "The Last Tournament",
+        "completeness_scope": "complete titled section as printed in frozen PG610 source",
+        "unit_type": "epic_book_section",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Alfred, Lord Tennyson"
+      },
+      {
+        "start": 9881,
+        "end": 10615,
+        "title": "Guinevere",
+        "completeness_scope": "complete titled section as printed in frozen PG610 source",
+        "unit_type": "epic_book_section",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Alfred, Lord Tennyson"
+      },
+      {
+        "start": 10620,
+        "end": 11132,
+        "title": "The Passing of Arthur",
+        "completeness_scope": "complete titled section as printed in frozen PG610 source",
+        "unit_type": "epic_book_section",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Alfred, Lord Tennyson"
+      },
+      {
+        "start": 11137,
+        "end": 11205,
+        "title": "To the Queen",
+        "completeness_scope": "complete titled section as printed in frozen PG610 source",
+        "unit_type": "closing_verse_dedication",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Alfred, Lord Tennyson"
+      }
+    ],
+    "omitted_lines": [],
+    "inline_artifacts": []
+  },
+  "845": {
+    "prepared_sha256": "e23755dd4f222881f75ec5c14b85411ed500adfc988b9aca6b21158da85f8d64",
+    "lines_sha256": "6627d18ec5eaf2e0b439dd30a61b46fe9a15832725589ebaf6e6fb4348386874",
+    "transform_version": "source_profile_v3",
+    "evidence": "Exact printed poem spans. V3 trims outer newlines and collapses runs of three or more newlines to two; no poem words, punctuation, or headings within a poem are removed or rewritten.",
+    "proposed_works": [
+      {
+        "start": 1083,
+        "end": 1170,
+        "title": "Spring",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 1175,
+        "end": 1347,
+        "title": "The Cotton Boll",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 1352,
+        "end": 1451,
+        "title": "Præceptor Amat",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 1456,
+        "end": 1519,
+        "title": "The Problem",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 1524,
+        "end": 1611,
+        "title": "A Year's Courtship",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 1616,
+        "end": 1636,
+        "title": "Serenade",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 1641,
+        "end": 1713,
+        "title": "Youth and Manhood",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 1718,
+        "end": 1740,
+        "title": "Hark to the Shouting Wind",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 1745,
+        "end": 1772,
+        "title": "Too Long, O Spirit of Storm",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 1777,
+        "end": 1839,
+        "title": "The Lily Confidante",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 1844,
+        "end": 1874,
+        "title": "The Stream is Flowing from the West",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 1879,
+        "end": 1908,
+        "title": "Vox et Præterea Nihil",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 1913,
+        "end": 2028,
+        "title": "Madeline",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 2033,
+        "end": 2088,
+        "title": "A Dedication",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 2093,
+        "end": 2301,
+        "title": "Katie",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 2306,
+        "end": 2326,
+        "title": "Why Silent?",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 2331,
+        "end": 2668,
+        "title": "Two Portraits",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 2673,
+        "end": 2727,
+        "title": "La Belle Juive",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 2732,
+        "end": 2789,
+        "title": "An Exotic",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 2794,
+        "end": 2832,
+        "title": "The Rosebuds",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 2837,
+        "end": 2900,
+        "title": "A Mother's Wail",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 2905,
+        "end": 3022,
+        "title": "Our Willie",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 3027,
+        "end": 3161,
+        "title": "Address Delivered at the Opening of the New Theatre at Richmond",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 3166,
+        "end": 3994,
+        "title": "A Vision of Poesy",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 3999,
+        "end": 4031,
+        "title": "The Past",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4036,
+        "end": 4073,
+        "title": "Dreams",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4078,
+        "end": 4126,
+        "title": "The Arctic Voyager",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4131,
+        "end": 4173,
+        "title": "Dramatic Fragment",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4178,
+        "end": 4250,
+        "title": "The Summer Bower",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4255,
+        "end": 4383,
+        "title": "A Rhapsody of a Southern Winter Night",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4388,
+        "end": 4446,
+        "title": "Flower-Life",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4451,
+        "end": 4495,
+        "title": "A Summer Shower",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4500,
+        "end": 4523,
+        "title": "Baby's Age",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4528,
+        "end": 4556,
+        "title": "The Messenger Rose",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4561,
+        "end": 4588,
+        "title": "On Pressing Some Flowers",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4593,
+        "end": 4640,
+        "title": "1866--Addressed to the Old Year",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4645,
+        "end": 4695,
+        "title": "Stanzas: A Mother Gazes Upon Her Daughter, Arrayed for an Approaching Bridal.",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4700,
+        "end": 4732,
+        "title": "Hymn Sung at an Anniversary of the Asylum of Orphans at Charleston",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4737,
+        "end": 4779,
+        "title": "To a Captive Owl",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4784,
+        "end": 4822,
+        "title": "Love's Logic",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4827,
+        "end": 4854,
+        "title": "Second Love",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4859,
+        "end": 4881,
+        "title": "Hymn Sung at the Consecration of Magnolia Cemetery, Charleston, S.C.",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4886,
+        "end": 4909,
+        "title": "Hymn Sung at a Sacred Concert at Columbia, S.C.",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4914,
+        "end": 4950,
+        "title": "Lines to R. L.",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4955,
+        "end": 4984,
+        "title": "To Whom?",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 4989,
+        "end": 5018,
+        "title": "To Thee",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5023,
+        "end": 5066,
+        "title": "Storm and Calm",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5071,
+        "end": 5110,
+        "title": "Retirement",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5115,
+        "end": 5137,
+        "title": "A Common Thought",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5147,
+        "end": 5254,
+        "title": "Carolina",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5259,
+        "end": 5315,
+        "title": "A Cry to Arms",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5320,
+        "end": 5377,
+        "title": "Charleston",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5382,
+        "end": 5429,
+        "title": "Ripley",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5434,
+        "end": 5560,
+        "title": "Ethnogenesis",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5565,
+        "end": 5632,
+        "title": "Carmen Triumphale",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5637,
+        "end": 5687,
+        "title": "The Unknown Dead",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5692,
+        "end": 5739,
+        "title": "The Two Armies",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5744,
+        "end": 5841,
+        "title": "Christmas",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5846,
+        "end": 5885,
+        "title": "Ode Sung on the Occasion of Decorating the Graves of the Confederate Dead, at Magnolia Cemetery, Charleston, S.C., 1867",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5897,
+        "end": 5914,
+        "title": "Sonnet 1: Poet! If on a Lasting Fame Be Bent",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5919,
+        "end": 5936,
+        "title": "Sonnet 2: Most Men Know Love But as a Part of Life",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5941,
+        "end": 5958,
+        "title": "Sonnet 3: Life Ever Seems as from Its Present Site",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5963,
+        "end": 5980,
+        "title": "Sonnet 4: They Dub Thee Idler, Smiling Sneeringly",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 5985,
+        "end": 6002,
+        "title": "Sonnet 5: Some Truths There Be Are Better Left Unsaid",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6007,
+        "end": 6024,
+        "title": "Sonnet 6: I Scarcely Grieve, O Nature! at the Lot",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6029,
+        "end": 6046,
+        "title": "Sonnet 7: Grief Dies Like Joy; the Tears Upon My Cheek",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6051,
+        "end": 6068,
+        "title": "Sonnet 8: At Last, Beloved Nature! I Have Met",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6073,
+        "end": 6090,
+        "title": "Sonnet 9: I Know Not Why, But All This Weary Day",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6095,
+        "end": 6114,
+        "title": "Sonnet 10: Were I the Poet-Laureate of the Fairies",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6119,
+        "end": 6136,
+        "title": "Sonnet 11: Which Are the Clouds, and Which the Mountains? See",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6141,
+        "end": 6158,
+        "title": "Sonnet 12: What Gossamer Lures Thee Now? What Hope, What Name",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6163,
+        "end": 6180,
+        "title": "Sonnet 13: I Thank You, Kind and Best Beloved Friend",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6185,
+        "end": 6202,
+        "title": "Sonnet 14: Are These Wild Thoughts, Thus Fettered in My Rhymes",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6207,
+        "end": 6224,
+        "title": "Sonnet 15: In Memoriam--Harris Simons",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6235,
+        "end": 6260,
+        "title": "Song Composed for Washington's Birthday, and Respectfully Inscribed to the Officers and Members of the Washington Light Infantry of Charleston, February 22, 1859",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6265,
+        "end": 6278,
+        "title": "A Bouquet",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6283,
+        "end": 6305,
+        "title": "Lines: I Stooped from Star-Bright Regions",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6310,
+        "end": 6339,
+        "title": "A Trifle",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6344,
+        "end": 6361,
+        "title": "Lines: I Saw, or Dreamed I Saw, Her Sitting Lone",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6366,
+        "end": 6383,
+        "title": "Sonnet: If I Have Graced No Single Song of Mine",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6388,
+        "end": 6397,
+        "title": "To Rosa----: Acrostic",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      },
+      {
+        "start": 6402,
+        "end": 6441,
+        "title": "Dedication (To Fairy)",
+        "completeness_scope": "complete titled poem as printed in frozen PG845 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Henry Timrod"
+      }
+    ],
+    "omitted_lines": [],
+    "inline_artifacts": []
+  },
+  "1019": {
+    "prepared_sha256": "146d9a54608a82bc7f88eb3ba79d738bddc48017ea6ebad8a342562cc5351f84",
+    "lines_sha256": "fc40d6f6fa1bd62cbc91c1c26785aadd8a471670ddf7b5be2c7788147660b1b3",
+    "transform_version": "source_profile_v3",
+    "evidence": "Exact source spans for 84 poems. V3 trims outer newlines and collapses runs of three or more newlines to two; poem words/punctuation are not removed or rewritten.",
+    "proposed_works": [
+      {
+        "start": 16,
+        "end": 200,
+        "title": "Pilate's Wife's Dream",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 205,
+        "end": 497,
+        "title": "Mementos",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 502,
+        "end": 572,
+        "title": "The Wife's Will",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 575,
+        "end": 746,
+        "title": "The Wood",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 751,
+        "end": 1041,
+        "title": "Frances",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 1048,
+        "end": 1192,
+        "title": "Gilbert — I. The Garden",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 1195,
+        "end": 1420,
+        "title": "Gilbert — II. The Parlour",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 1423,
+        "end": 1513,
+        "title": "Gilbert — III. The Welcome Home",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 1518,
+        "end": 1543,
+        "title": "Life",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 1548,
+        "end": 1639,
+        "title": "The Letter",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 1644,
+        "end": 1680,
+        "title": "Regret",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 1685,
+        "end": 1768,
+        "title": "Presentiment",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 1773,
+        "end": 1872,
+        "title": "The Teacher's Monologue",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 1877,
+        "end": 1943,
+        "title": "Passion",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 1948,
+        "end": 2021,
+        "title": "Preference",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 2026,
+        "end": 2062,
+        "title": "Evening Solace",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 2067,
+        "end": 2121,
+        "title": "Stanzas",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 2126,
+        "end": 2166,
+        "title": "Parting",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 2171,
+        "end": 2261,
+        "title": "Apostasy",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 2266,
+        "end": 2331,
+        "title": "Winter Stores",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 2336,
+        "end": 2503,
+        "title": "The Missionary",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Currer Bell"
+      },
+      {
+        "start": 2513,
+        "end": 2590,
+        "title": "Faith and Despondency",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 2595,
+        "end": 2655,
+        "title": "Stars",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 2660,
+        "end": 2722,
+        "title": "The Philosopher",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 2727,
+        "end": 2767,
+        "title": "Remembrance",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 2772,
+        "end": 2837,
+        "title": "A Death-Scene",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 2842,
+        "end": 2877,
+        "title": "Song",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 2882,
+        "end": 2940,
+        "title": "Anticipation",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 2945,
+        "end": 3027,
+        "title": "The Prisoner A Fragment",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 3032,
+        "end": 3057,
+        "title": "Hope",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 3062,
+        "end": 3152,
+        "title": "A Day Dream",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 3157,
+        "end": 3199,
+        "title": "To Imagination",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 3204,
+        "end": 3249,
+        "title": "How Clear She Shines",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 3254,
+        "end": 3272,
+        "title": "Sympathy",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 3277,
+        "end": 3325,
+        "title": "Plead For Me",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 3330,
+        "end": 3390,
+        "title": "Self-Interogation",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 3395,
+        "end": 3435,
+        "title": "Death",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 3440,
+        "end": 3467,
+        "title": "Stanzas To",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 3472,
+        "end": 3552,
+        "title": "Honour's Martyr",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 3557,
+        "end": 3577,
+        "title": "Stanzas",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 3582,
+        "end": 3627,
+        "title": "My Comforter",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 3632,
+        "end": 3650,
+        "title": "The Old Stoic",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 3661,
+        "end": 3681,
+        "title": "A Reminiscence",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 3686,
+        "end": 3721,
+        "title": "The Arbour",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 3726,
+        "end": 3761,
+        "title": "Home",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 3766,
+        "end": 3822,
+        "title": "Vanitas Vanitatum, Omnia Vanitas",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 3827,
+        "end": 3842,
+        "title": "The Penitent",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 3847,
+        "end": 3896,
+        "title": "Music On Christmas Morning",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 3901,
+        "end": 3936,
+        "title": "Stanzas",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 3941,
+        "end": 3981,
+        "title": "If This Be All",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 3986,
+        "end": 4042,
+        "title": "Memory",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 4047,
+        "end": 4102,
+        "title": "To Cowper",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 4107,
+        "end": 4167,
+        "title": "The Doubter's Prayer",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 4172,
+        "end": 4232,
+        "title": "A Word To The \"Elect",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 4237,
+        "end": 4272,
+        "title": "Past Days",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 4277,
+        "end": 4317,
+        "title": "The Consolation",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 4322,
+        "end": 4337,
+        "title": "LINES COMPOSED IN A WOOD ON A WINDY DAY",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 4342,
+        "end": 4551,
+        "title": "Views Of Life",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 4556,
+        "end": 4571,
+        "title": "Appeal",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 4576,
+        "end": 4626,
+        "title": "The Student's Serenade",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 4631,
+        "end": 4666,
+        "title": "The Captive Dove",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 4671,
+        "end": 4734,
+        "title": "Self-Congratulation",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 4739,
+        "end": 4784,
+        "title": "Fluctuations",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 4881,
+        "end": 4936,
+        "title": "I. (Selections from Poems by Ellis Bell)",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 4941,
+        "end": 4981,
+        "title": "II. The Bluebell",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 4986,
+        "end": 5119,
+        "title": "III. (Selections from Poems by Ellis Bell)",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 5124,
+        "end": 5209,
+        "title": "The Night-Wind",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 5214,
+        "end": 5229,
+        "title": "Love And Friendship",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 5234,
+        "end": 5275,
+        "title": "The Elder's Rebuke",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 5280,
+        "end": 5330,
+        "title": "The Wanderer From The Fold",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 5335,
+        "end": 5365,
+        "title": "Warning And Reply",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 5370,
+        "end": 5400,
+        "title": "Last Words",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 5405,
+        "end": 5425,
+        "title": "The Lady To Her Guitar",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 5430,
+        "end": 5510,
+        "title": "The Two Children",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 5515,
+        "end": 5540,
+        "title": "The Visionary",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 5545,
+        "end": 5575,
+        "title": "Encouragement",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 5580,
+        "end": 5649,
+        "title": "Stanzas",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Ellis Bell"
+      },
+      {
+        "start": 5680,
+        "end": 5720,
+        "title": "Despondency",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 5725,
+        "end": 5745,
+        "title": "A Prayer",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 5750,
+        "end": 5810,
+        "title": "In Memory Of A Happy Day In February",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 5815,
+        "end": 5852,
+        "title": "Confidence",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 5902,
+        "end": 5952,
+        "title": "The Narrow Way",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 5957,
+        "end": 5992,
+        "title": "Domestic Peace",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 5997,
+        "end": 6240,
+        "title": "The Three Guides",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      },
+      {
+        "start": 6247,
+        "end": 6285,
+        "title": "Untitled poem (incipit: I hoped, that with the brave and strong)",
+        "completeness_scope": "complete titled poem as printed in frozen PG1019 source",
+        "unit_type": "poem",
+        "genre": "poetry",
+        "text_language": "English",
+        "original_language": "English",
+        "original_author": "Acton Bell"
+      }
+    ],
+    "omitted_lines": [],
+    "inline_artifacts": []
+  },
+  "1020": {
+    "prepared_sha256": "8595d6b23051bc2bfc17cff54fafad095e256e96d8a4de0fb249325bd1ebe00c",
+    "lines_sha256": "8595d6b23051bc2bfc17cff54fafad095e256e96d8a4de0fb249325bd1ebe00c",
+    "transform_version": "source_profile_v3",
+    "evidence": "Accepted source-only review for PG1020; explicit removals and inline artifacts are hash-bound in the dossier.",
+    "proposed_works": [
+      {
+        "title": "Sword Blades And Poppy Seed",
+        "start": 232,
+        "end": 688,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Captured Goddess",
+        "start": 699,
+        "end": 752,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Precinct.  Rochester",
+        "start": 757,
+        "end": 848,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Cyclists",
+        "start": 853,
+        "end": 879,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Sunshine through a Cobwebbed Window",
+        "start": 884,
+        "end": 910,
+        "unit_type": "poem"
+      },
+      {
+        "title": "A London Thoroughfare.  2 A.M.",
+        "start": 915,
+        "end": 949,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Astigmatism",
+        "start": 954,
+        "end": 1040,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Coal Picker",
+        "start": 1045,
+        "end": 1095,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Storm-Racked",
+        "start": 1100,
+        "end": 1117,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Convalescence",
+        "start": 1122,
+        "end": 1139,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Patience",
+        "start": 1144,
+        "end": 1178,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Apology",
+        "start": 1183,
+        "end": 1220,
+        "unit_type": "poem"
+      },
+      {
+        "title": "A Petition",
+        "start": 1225,
+        "end": 1242,
+        "unit_type": "poem"
+      },
+      {
+        "title": "A Blockhead",
+        "start": 1247,
+        "end": 1264,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Stupidity",
+        "start": 1269,
+        "end": 1295,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Irony",
+        "start": 1300,
+        "end": 1317,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Happiness",
+        "start": 1322,
+        "end": 1351,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Last Quarter of the Moon",
+        "start": 1356,
+        "end": 1412,
+        "unit_type": "poem"
+      },
+      {
+        "title": "A Tale of Starvation",
+        "start": 1417,
+        "end": 1584,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Foreigner",
+        "start": 1589,
+        "end": 1690,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Absence",
+        "start": 1695,
+        "end": 1714,
+        "unit_type": "poem"
+      },
+      {
+        "title": "A Gift",
+        "start": 1719,
+        "end": 1734,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Bungler",
+        "start": 1739,
+        "end": 1748,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Fool's Money Bags",
+        "start": 1753,
+        "end": 1772,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Miscast I",
+        "start": 1777,
+        "end": 1795,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Miscast II",
+        "start": 1800,
+        "end": 1812,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Anticipation",
+        "start": 1817,
+        "end": 1831,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Vintage",
+        "start": 1836,
+        "end": 1855,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Tree of Scarlet Berries",
+        "start": 1860,
+        "end": 1875,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Obligation",
+        "start": 1880,
+        "end": 1895,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Taxi",
+        "start": 1900,
+        "end": 1915,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Giver of Stars",
+        "start": 1920,
+        "end": 1935,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Temple",
+        "start": 1940,
+        "end": 1957,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Epitaph of a Young Poet Who Died Before Having Achieved Success",
+        "start": 1962,
+        "end": 1967,
+        "unit_type": "poem"
+      },
+      {
+        "title": "In Answer to a Request",
+        "start": 1972,
+        "end": 1991,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Great Adventure of Max Breuck",
+        "start": 2001,
+        "end": 2912,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Sancta Maria, Succurre Miseris",
+        "start": 2917,
+        "end": 3034,
+        "unit_type": "poem"
+      },
+      {
+        "title": "After Hearing a Waltz by Bartok",
+        "start": 3039,
+        "end": 3118,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Clear, with Light, Variable Winds",
+        "start": 3123,
+        "end": 3182,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Basket",
+        "start": 3187,
+        "end": 3349,
+        "unit_type": "poem"
+      },
+      {
+        "title": "In a Castle",
+        "start": 3354,
+        "end": 3487,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Book of Hours of Sister Clotilde",
+        "start": 3492,
+        "end": 3882,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Exeter Road",
+        "start": 3887,
+        "end": 3960,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Shadow",
+        "start": 3965,
+        "end": 4396,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Forsaken",
+        "start": 4401,
+        "end": 4476,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Late September",
+        "start": 4481,
+        "end": 4513,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Pike",
+        "start": 4518,
+        "end": 4540,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Blue Scarf",
+        "start": 4545,
+        "end": 4571,
+        "unit_type": "poem"
+      },
+      {
+        "title": "White and Green",
+        "start": 4576,
+        "end": 4587,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Aubade",
+        "start": 4592,
+        "end": 4600,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Music",
+        "start": 4605,
+        "end": 4633,
+        "unit_type": "poem"
+      },
+      {
+        "title": "A Lady",
+        "start": 4638,
+        "end": 4659,
+        "unit_type": "poem"
+      },
+      {
+        "title": "In a Garden",
+        "start": 4664,
+        "end": 4693,
+        "unit_type": "poem"
+      },
+      {
+        "title": "A Tulip Garden",
+        "start": 4698,
+        "end": 4715,
+        "unit_type": "poem"
+      }
+    ],
+    "omitted_lines": [],
+    "inline_artifacts": []
+  },
+  "651": {
+    "prepared_sha256": "df85fbd2651d814e6412d274d1d8c65c5ab9c30f2fcb5d478ae216b493512812",
+    "lines_sha256": "1c70883b4608532a2eb898bef4f47db87f79fff97e0b997df100ef2a88bd9ecc",
+    "transform_version": "source_profile_v3",
+    "evidence": "Accepted source-only review for PG651; explicit removals and inline artifacts are hash-bound in the dossier.",
+    "proposed_works": [
+      {
+        "title": "Inscribed to a dear Child",
+        "start": 41,
+        "end": 65,
+        "unit_type": "prefatory_poem"
+      },
+      {
+        "title": "Phantasmagoria, in Seven Cantos",
+        "start": 103,
+        "end": 1086,
+        "unit_type": "canto_sequence"
+      },
+      {
+        "title": "Echoes",
+        "start": 1091,
+        "end": 1108,
+        "unit_type": "poem"
+      },
+      {
+        "title": "A Sea Dirge",
+        "start": 1113,
+        "end": 1180,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Ye Carpette Knyghte",
+        "start": 1185,
+        "end": 1209,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Hiawatha’s Photographing",
+        "start": 1214,
+        "end": 1383,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Melancholeta",
+        "start": 1388,
+        "end": 1484,
+        "unit_type": "poem"
+      },
+      {
+        "title": "A Valentine",
+        "start": 1489,
+        "end": 1542,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Three Voices",
+        "start": 1547,
+        "end": 2021,
+        "unit_type": "numbered_sequence"
+      },
+      {
+        "title": "Tèma con Variaziòni",
+        "start": 2026,
+        "end": 2065,
+        "unit_type": "poem"
+      },
+      {
+        "title": "A Game of Fives",
+        "start": 2070,
+        "end": 2103,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Poeta Fit, Non Nascitur",
+        "start": 2108,
+        "end": 2241,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Size and Tears",
+        "start": 2246,
+        "end": 2309,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Atalanta in Camden-Town",
+        "start": 2314,
+        "end": 2373,
+        "unit_type": "poem"
+      },
+      {
+        "title": "The Lang Coortin’",
+        "start": 2378,
+        "end": 2574,
+        "unit_type": "poem"
+      },
+      {
+        "title": "Four Riddles",
+        "start": 2579,
+        "end": 2783,
+        "unit_type": "numbered_sequence"
+      },
+      {
+        "title": "Fame’s Penny-Trumpet",
+        "start": 2788,
+        "end": 2854,
+        "unit_type": "poem"
+      }
+    ],
+    "omitted_lines": [
+      {
+        "line": 2582,
+        "text": "[THESE consist of two Double Acrostics and two Charades.",
+        "kind": "editorial_explanatory_prose",
+        "attached_work": "Four Riddles"
+      },
+      {
+        "line": 2584,
+        "text": "No. I. was written at the request of some young friends, who had gone to",
+        "kind": "editorial_explanatory_prose",
+        "attached_work": "Four Riddles"
+      },
+      {
+        "line": 2585,
+        "text": "a ball at an Oxford Commemoration—and also as a specimen of what might be",
+        "kind": "editorial_explanatory_prose",
+        "attached_work": "Four Riddles"
+      },
+      {
+        "line": 2586,
+        "text": "done by making the Double Acrostic _a connected poem_ instead of what it",
+        "kind": "editorial_explanatory_prose",
+        "attached_work": "Four Riddles"
+      },
+      {
+        "line": 2587,
+        "text": "has hitherto been, a string of disjointed stanzas, on every conceivable",
+        "kind": "editorial_explanatory_prose",
+        "attached_work": "Four Riddles"
+      },
+      {
+        "line": 2588,
+        "text": "subject, and about as interesting to read straight through as a page of a",
+        "kind": "editorial_explanatory_prose",
+        "attached_work": "Four Riddles"
+      },
+      {
+        "line": 2589,
+        "text": "Cyclopædia.  The first two stanzas describe the two main words, and each",
+        "kind": "editorial_explanatory_prose",
+        "attached_work": "Four Riddles"
+      },
+      {
+        "line": 2590,
+        "text": "subsequent stanza one of the cross “lights.”",
+        "kind": "editorial_explanatory_prose",
+        "attached_work": "Four Riddles"
+      },
+      {
+        "line": 2592,
+        "text": "No. II. was written after seeing Miss Ellen Terry perform in the play of",
+        "kind": "editorial_explanatory_prose",
+        "attached_work": "Four Riddles"
+      },
+      {
+        "line": 2593,
+        "text": "“Hamlet.”  In this case the first stanza describes the two main words.",
+        "kind": "editorial_explanatory_prose",
+        "attached_work": "Four Riddles"
+      },
+      {
+        "line": 2595,
+        "text": "No. III. was written after seeing Miss Marion Terry perform in Mr.",
+        "kind": "editorial_explanatory_prose",
+        "attached_work": "Four Riddles"
+      },
+      {
+        "line": 2596,
+        "text": "Gilbert’s play of “Pygmalion and Galatea.”  The three stanzas",
+        "kind": "editorial_explanatory_prose",
+        "attached_work": "Four Riddles"
+      },
+      {
+        "line": 2597,
+        "text": "respectively describe “My First,” “My Second,” and “My Whole.”]",
+        "kind": "editorial_explanatory_prose",
+        "attached_work": "Four Riddles"
+      }
+    ],
+    "inline_artifacts": [
+      {
+        "line": 128,
+        "start": 18,
+        "end": 56,
+        "text": "[Picture: The Thing standing by chair]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 226,
+        "start": 17,
+        "end": 56,
+        "text": "[Picture: In caverns by the water-side]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 258,
+        "start": 23,
+        "end": 51,
+        "text": "[Picture: The Phantom dines]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 284,
+        "start": 3,
+        "end": 28,
+        "text": "[Picture: Ghostly border]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 314,
+        "start": 13,
+        "end": 60,
+        "text": "[Picture: And swing yourself from side to side]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 346,
+        "start": 12,
+        "end": 61,
+        "text": "[Picture: And then you’re sure to catch it . . .]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 384,
+        "start": 15,
+        "end": 58,
+        "text": "[Picture: We’ll try a glass of bitter beer]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 416,
+        "start": 26,
+        "end": 48,
+        "text": "[Picture: The phantom]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 442,
+        "start": 14,
+        "end": 60,
+        "text": "[Picture: And here it took the form of thirst]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 546,
+        "start": 11,
+        "end": 62,
+        "text": "[Picture: We chumped and chawed the buttered toast]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 596,
+        "start": 3,
+        "end": 50,
+        "text": "[Picture: I stood and watched them in the hall]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 663,
+        "start": 20,
+        "end": 54,
+        "text": "[Picture: In dressing as a Double]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 749,
+        "start": 17,
+        "end": 56,
+        "text": "[Picture: The wainscotings begin to go]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 805,
+        "start": 16,
+        "end": 57,
+        "text": "[Picture: He goes about and sits on folk]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 813,
+        "start": 20,
+        "end": 54,
+        "text": "[Picture: He ran to tell the King]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 845,
+        "start": 17,
+        "end": 56,
+        "text": "[Picture: The phantom sitting on chair]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 889,
+        "start": 3,
+        "end": 52,
+        "text": "[Picture: Decorative border of man climbing hall]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 926,
+        "start": 12,
+        "end": 62,
+        "text": "[Picture: Scorched both his slippers off his feet]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 958,
+        "start": 12,
+        "end": 62,
+        "text": "[Picture: To walk four miles through mud and rain]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 1014,
+        "start": 27,
+        "end": 47,
+        "text": "[Picture: The ghost]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 1022,
+        "start": 18,
+        "end": 56,
+        "text": "[Picture: Or can I have been drinking]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 1048,
+        "start": 14,
+        "end": 59,
+        "text": "[Picture: And Tibbs will have the best of it]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 1086,
+        "start": 27,
+        "end": 47,
+        "text": "[Picture: The ghost]",
+        "kind": "picture_placeholder",
+        "attached_work": "Phantasmagoria, in Seven Cantos"
+      },
+      {
+        "line": 1116,
+        "start": 18,
+        "end": 56,
+        "text": "[Picture: The sea, beach and children]",
+        "kind": "picture_placeholder",
+        "attached_work": "A Sea Dirge"
+      },
+      {
+        "line": 1148,
+        "start": 20,
+        "end": 54,
+        "text": "[Picture: And this was by the sea]",
+        "kind": "picture_placeholder",
+        "attached_work": "A Sea Dirge"
+      },
+      {
+        "line": 1180,
+        "start": 16,
+        "end": 60,
+        "text": "[Picture: As I heavily slip into every pool]",
+        "kind": "picture_placeholder",
+        "attached_work": "A Sea Dirge"
+      },
+      {
+        "line": 1209,
+        "start": 24,
+        "end": 49,
+        "text": "[Picture: I have a horse]",
+        "kind": "picture_placeholder",
+        "attached_work": "Ye Carpette Knyghte"
+      },
+      {
+        "line": 1237,
+        "start": 26,
+        "end": 47,
+        "text": "[Picture: The camera]",
+        "kind": "picture_placeholder",
+        "attached_work": "Hiawatha’s Photographing"
+      },
+      {
+        "line": 1266,
+        "start": 16,
+        "end": 57,
+        "text": "[Picture: First the Governor, the Father]",
+        "kind": "picture_placeholder",
+        "attached_work": "Hiawatha’s Photographing"
+      },
+      {
+        "line": 1286,
+        "start": 15,
+        "end": 59,
+        "text": "[Picture: Next the Son, the Stunning-Cantab]",
+        "kind": "picture_placeholder",
+        "attached_work": "Hiawatha’s Photographing"
+      },
+      {
+        "line": 1304,
+        "start": 16,
+        "end": 58,
+        "text": "[Picture: Next to him the eldest daughter]",
+        "kind": "picture_placeholder",
+        "attached_work": "Hiawatha’s Photographing"
+      },
+      {
+        "line": 1326,
+        "start": 15,
+        "end": 58,
+        "text": "[Picture: Last, the youngest son was taken]",
+        "kind": "picture_placeholder",
+        "attached_work": "Hiawatha’s Photographing"
+      },
+      {
+        "line": 1383,
+        "start": 20,
+        "end": 53,
+        "text": "[Picture: Thus departed Hiawatha]",
+        "kind": "picture_placeholder",
+        "attached_work": "Hiawatha’s Photographing"
+      },
+      {
+        "line": 1405,
+        "start": 22,
+        "end": 52,
+        "text": "[Picture: At night she signed]",
+        "kind": "picture_placeholder",
+        "attached_work": "Melancholeta"
+      },
+      {
+        "line": 1484,
+        "start": 21,
+        "end": 52,
+        "text": "[Picture: Sighing at the table]",
+        "kind": "picture_placeholder",
+        "attached_work": "Melancholeta"
+      },
+      {
+        "line": 1557,
+        "start": 13,
+        "end": 60,
+        "text": "[Picture: There came a breeze from off the sea]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Three Voices"
+      },
+      {
+        "line": 1583,
+        "start": 17,
+        "end": 57,
+        "text": "[Picture: Unerringly she pinned it down]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Three Voices"
+      },
+      {
+        "line": 1657,
+        "start": 15,
+        "end": 59,
+        "text": "[Picture: He faltered “Gifts may pass away”]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Three Voices"
+      },
+      {
+        "line": 1683,
+        "start": 17,
+        "end": 56,
+        "text": "[Picture: This is harder than Bezique!]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Three Voices"
+      },
+      {
+        "line": 1721,
+        "start": 17,
+        "end": 56,
+        "text": "[Picture: A shadow growing on his face]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Three Voices"
+      },
+      {
+        "line": 1728,
+        "start": 12,
+        "end": 61,
+        "text": "[Picture: They walked beside the wave-worn beach]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Three Voices"
+      },
+      {
+        "line": 1786,
+        "start": 13,
+        "end": 60,
+        "text": "[Picture: He spake, neglecting Sound and Sense]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Three Voices"
+      },
+      {
+        "line": 1812,
+        "start": 23,
+        "end": 51,
+        "text": "[Picture: Shall Man be Man?]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Three Voices"
+      },
+      {
+        "line": 1886,
+        "start": 14,
+        "end": 59,
+        "text": "[Picture: He sat and watched the coming tide]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Three Voices"
+      },
+      {
+        "line": 1896,
+        "start": 28,
+        "end": 46,
+        "text": "[Picture: He sits]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Three Voices"
+      },
+      {
+        "line": 1903,
+        "start": 12,
+        "end": 61,
+        "text": "[Picture: Quick tears were raining down his face]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Three Voices"
+      },
+      {
+        "line": 1937,
+        "start": 23,
+        "end": 51,
+        "text": "[Picture: He groaned aghast]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Three Voices"
+      },
+      {
+        "line": 1987,
+        "start": 17,
+        "end": 56,
+        "text": "[Picture: Tortured, unaided, and alone]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Three Voices"
+      },
+      {
+        "line": 2013,
+        "start": 16,
+        "end": 58,
+        "text": "[Picture: a scared dullard, gibbering low]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Three Voices"
+      },
+      {
+        "line": 2073,
+        "start": 23,
+        "end": 51,
+        "text": "[Picture: Five little girls]",
+        "kind": "picture_placeholder",
+        "attached_work": "A Game of Fives"
+      },
+      {
+        "line": 2084,
+        "start": 18,
+        "end": 55,
+        "text": "[Picture: Now tell me which you mean]",
+        "kind": "picture_placeholder",
+        "attached_work": "A Game of Fives"
+      },
+      {
+        "line": 2111,
+        "start": 20,
+        "end": 54,
+        "text": "[Picture: Child on old man’s knee]",
+        "kind": "picture_placeholder",
+        "attached_work": "Poeta Fit, Non Nascitur"
+      },
+      {
+        "line": 2176,
+        "start": 16,
+        "end": 58,
+        "text": "[Picture: The wild man went his weary way]",
+        "kind": "picture_placeholder",
+        "attached_work": "Poeta Fit, Non Nascitur"
+      },
+      {
+        "line": 2241,
+        "start": 18,
+        "end": 56,
+        "text": "[Picture: His face grew stern and sad]",
+        "kind": "picture_placeholder",
+        "attached_work": "Poeta Fit, Non Nascitur"
+      },
+      {
+        "line": 2249,
+        "start": 17,
+        "end": 57,
+        "text": "[Picture: When on the sandy shore I sit]",
+        "kind": "picture_placeholder",
+        "attached_work": "Size and Tears"
+      },
+      {
+        "line": 2279,
+        "start": 19,
+        "end": 54,
+        "text": "[Picture: He’s thin and I am stout]",
+        "kind": "picture_placeholder",
+        "attached_work": "Size and Tears"
+      },
+      {
+        "line": 2309,
+        "start": 15,
+        "end": 58,
+        "text": "[Picture: For such a weight as yours . . .]",
+        "kind": "picture_placeholder",
+        "attached_work": "Size and Tears"
+      },
+      {
+        "line": 2338,
+        "start": 22,
+        "end": 51,
+        "text": "[Picture: On this spot . . .]",
+        "kind": "picture_placeholder",
+        "attached_work": "Atalanta in Camden-Town"
+      },
+      {
+        "line": 2401,
+        "start": 25,
+        "end": 48,
+        "text": "[Picture: The popinjay]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Lang Coortin’"
+      },
+      {
+        "line": 2483,
+        "start": 15,
+        "end": 58,
+        "text": "[Picture: And out and laughed the popinjay]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Lang Coortin’"
+      },
+      {
+        "line": 2510,
+        "start": 13,
+        "end": 60,
+        "text": "[Picture: O hush thee, gentle gentle popinjay!]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Lang Coortin’"
+      },
+      {
+        "line": 2537,
+        "start": 18,
+        "end": 56,
+        "text": "[Picture: The doggie ceased his noise]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Lang Coortin’"
+      },
+      {
+        "line": 2574,
+        "start": 16,
+        "end": 57,
+        "text": "[Picture: Sadly went he through the door]",
+        "kind": "picture_placeholder",
+        "attached_work": "The Lang Coortin’"
+      },
+      {
+        "line": 2834,
+        "start": 13,
+        "end": 61,
+        "text": "[Picture: Go, throng each other’s drawing-rooms]",
+        "kind": "picture_placeholder",
+        "attached_work": "Fame’s Penny-Trumpet"
+      }
+    ]
+  },
+  "1321": {
+    "prepared_sha256": "578db29017a701e3c53150a370d15c5e031e1c7e0ed755fbd92726a434f9218c",
+    "lines_sha256": "4427a1eb757e0199a7d437fcb81a88df5771ba881eab12d714402fe1c97310ca",
+    "transform_version": "source_profile_v3",
+    "evidence": "Five exact printed part spans with the epigraph and dedication retained in Part I. V3 trims outer newlines and collapses runs of three or more newlines to two; no poem words/punctuation are rewritten.",
+    "proposed_works": [
+      {
+        "start": 27,
+        "end": 118,
+        "title": "I. The Burial of the Dead",
+        "completeness_scope": "complete titled part as printed, including prefatory epigraph/dedication with Part I",
+        "unit_type": "poem_section",
+        "genre": "poetry",
+        "text_language": "English with multilingual quotations",
+        "original_language": "English with multilingual quotations",
+        "original_author": "T. S. Eliot",
+        "authorship_status": "printed attribution preserved; not independently certified"
+      },
+      {
+        "start": 123,
+        "end": 226,
+        "title": "II. A Game of Chess",
+        "completeness_scope": "complete titled part as printed, including prefatory epigraph/dedication with Part I",
+        "unit_type": "poem_section",
+        "genre": "poetry",
+        "text_language": "English with multilingual quotations",
+        "original_language": "English with multilingual quotations",
+        "original_author": "T. S. Eliot",
+        "authorship_status": "printed attribution preserved; not independently certified"
+      },
+      {
+        "start": 231,
+        "end": 383,
+        "title": "III. The Fire Sermon",
+        "completeness_scope": "complete titled part as printed, including prefatory epigraph/dedication with Part I",
+        "unit_type": "poem_section",
+        "genre": "poetry",
+        "text_language": "English with multilingual quotations",
+        "original_language": "English with multilingual quotations",
+        "original_author": "T. S. Eliot",
+        "authorship_status": "printed attribution preserved; not independently certified"
+      },
+      {
+        "start": 388,
+        "end": 400,
+        "title": "IV. Death by Water",
+        "completeness_scope": "complete titled part as printed, including prefatory epigraph/dedication with Part I",
+        "unit_type": "poem_section",
+        "genre": "poetry",
+        "text_language": "English with multilingual quotations",
+        "original_language": "English with multilingual quotations",
+        "original_author": "T. S. Eliot",
+        "authorship_status": "printed attribution preserved; not independently certified"
+      },
+      {
+        "start": 405,
+        "end": 527,
+        "title": "V. What the Thunder Said",
+        "completeness_scope": "complete titled part as printed, including prefatory epigraph/dedication with Part I",
+        "unit_type": "poem_section",
+        "genre": "poetry",
+        "text_language": "English with multilingual quotations",
+        "original_language": "English with multilingual quotations",
+        "original_author": "T. S. Eliot",
+        "authorship_status": "printed attribution preserved; not independently certified"
+      }
+    ],
+    "omitted_lines": [],
+    "inline_artifacts": []
+  },
+  "1381": {
+    "prepared_sha256": "90d7efe639a54d34f9aa9a5d757b3ed3f354492b1f80f4467eb16c04a1eb1421",
+    "lines_sha256": "1515cb73fc2af08dee2046d5028a61efde316bc1b2145e2bbd169e103fe6e3af",
+    "transform_version": "source_profile_v3",
+    "evidence": "Accepted source-only review for PG1381; explicit removals and inline artifacts are hash-bound in the dossier.",
+    "proposed_works": [
+      {
+        "title": "Chillianwallah {1}",
+        "start": 367,
+        "end": 422
+      },
+      {
+        "title": "The Doe: A Fragment",
+        "start": 427,
+        "end": 631
+      },
+      {
+        "title": "Beauty Rohtraut",
+        "start": 636,
+        "end": 674
+      },
+      {
+        "title": "The Olive Branch",
+        "start": 679,
+        "end": 830
+      },
+      {
+        "title": "Song",
+        "start": 835,
+        "end": 857
+      },
+      {
+        "title": "The Wild Rose And The Snowdrop",
+        "start": 862,
+        "end": 923
+      },
+      {
+        "title": "The Death Of Winter",
+        "start": 928,
+        "end": 966
+      },
+      {
+        "title": "Song",
+        "start": 971,
+        "end": 986
+      },
+      {
+        "title": "John Lackland",
+        "start": 991,
+        "end": 1007
+      },
+      {
+        "title": "The Sleeping City",
+        "start": 1012,
+        "end": 1158
+      },
+      {
+        "title": "The Poetry Of Chaucer",
+        "start": 1163,
+        "end": 1169
+      },
+      {
+        "title": "The Poetry Of Spenser",
+        "start": 1174,
+        "end": 1180
+      },
+      {
+        "title": "The Poetry Of Shakespeare",
+        "start": 1185,
+        "end": 1192
+      },
+      {
+        "title": "The Poetry Of Milton",
+        "start": 1197,
+        "end": 1203
+      },
+      {
+        "title": "The Poetry Of Southey",
+        "start": 1208,
+        "end": 1214
+      },
+      {
+        "title": "The Poetry Of Coleridge",
+        "start": 1219,
+        "end": 1225
+      },
+      {
+        "title": "The Poetry Of Shelley",
+        "start": 1230,
+        "end": 1236
+      },
+      {
+        "title": "The Poetry Of Wordsworth",
+        "start": 1241,
+        "end": 1247
+      },
+      {
+        "title": "The Poetry Of Keats",
+        "start": 1252,
+        "end": 1258
+      },
+      {
+        "title": "Violets",
+        "start": 1263,
+        "end": 1278
+      },
+      {
+        "title": "Angelic Love",
+        "start": 1283,
+        "end": 1318
+      },
+      {
+        "title": "Twilight Music",
+        "start": 1323,
+        "end": 1366
+      },
+      {
+        "title": "Requiem",
+        "start": 1371,
+        "end": 1400
+      },
+      {
+        "title": "The Flower Of The Ruins",
+        "start": 1405,
+        "end": 1505
+      },
+      {
+        "title": "The Rape Of Aurora",
+        "start": 1510,
+        "end": 1559
+      },
+      {
+        "title": "South-West Wind In The Woodland",
+        "start": 1564,
+        "end": 1688
+      },
+      {
+        "title": "Will O’ The Wisp",
+        "start": 1693,
+        "end": 1768
+      },
+      {
+        "title": "Song",
+        "start": 1773,
+        "end": 1792
+      },
+      {
+        "title": "Song",
+        "start": 1797,
+        "end": 1819
+      },
+      {
+        "title": "Song",
+        "start": 1824,
+        "end": 1843
+      },
+      {
+        "title": "Daphne",
+        "start": 1848,
+        "end": 2404
+      },
+      {
+        "title": "London By Lamplight",
+        "start": 2409,
+        "end": 2565
+      },
+      {
+        "title": "Song",
+        "start": 2570,
+        "end": 2601
+      },
+      {
+        "title": "Pastorals",
+        "start": 2606,
+        "end": 2935
+      },
+      {
+        "title": "To A Skylark",
+        "start": 2940,
+        "end": 2951
+      },
+      {
+        "title": "Song Spring",
+        "start": 2956,
+        "end": 2969
+      },
+      {
+        "title": "Song Autumn",
+        "start": 2974,
+        "end": 2987
+      },
+      {
+        "title": "Sorrows And Joys",
+        "start": 2992,
+        "end": 3037
+      },
+      {
+        "title": "Song",
+        "start": 3042,
+        "end": 3063
+      },
+      {
+        "title": "Song",
+        "start": 3068,
+        "end": 3090
+      },
+      {
+        "title": "Antigone",
+        "start": 3095,
+        "end": 3152
+      },
+      {
+        "title": "‘Swathed Round in Mist and Crown’d with Cloud,’",
+        "start": 3156,
+        "end": 3185
+      },
+      {
+        "title": "Song",
+        "start": 3190,
+        "end": 3206
+      },
+      {
+        "title": "The Two Blackbirds",
+        "start": 3211,
+        "end": 3277
+      },
+      {
+        "title": "July",
+        "start": 3282,
+        "end": 3333
+      },
+      {
+        "title": "Song",
+        "start": 3338,
+        "end": 3363
+      },
+      {
+        "title": "Song",
+        "start": 3368,
+        "end": 3402
+      },
+      {
+        "title": "The Shipwreck Of Idomeneus",
+        "start": 3407,
+        "end": 3795
+      },
+      {
+        "title": "The Longest Day",
+        "start": 3800,
+        "end": 3845
+      },
+      {
+        "title": "To Robin Redbreast",
+        "start": 3850,
+        "end": 3884
+      },
+      {
+        "title": "Song",
+        "start": 3889,
+        "end": 3930
+      },
+      {
+        "title": "Sunrise",
+        "start": 3935,
+        "end": 4030
+      },
+      {
+        "title": "Pictures Of The Rhine",
+        "start": 4035,
+        "end": 4154
+      },
+      {
+        "title": "To A Nightingale",
+        "start": 4159,
+        "end": 4186
+      },
+      {
+        "title": "Invitation To The Country",
+        "start": 4191,
+        "end": 4248
+      },
+      {
+        "title": "The Sweet O’ The Year",
+        "start": 4253,
+        "end": 4310
+      },
+      {
+        "title": "Autumn Even-Song",
+        "start": 4315,
+        "end": 4344
+      },
+      {
+        "title": "The Song Of Courtesy",
+        "start": 4349,
+        "end": 4420
+      },
+      {
+        "title": "The Three Maidens",
+        "start": 4425,
+        "end": 4456
+      },
+      {
+        "title": "Over The Hills",
+        "start": 4461,
+        "end": 4502
+      },
+      {
+        "title": "Juggling Jerry",
+        "start": 4507,
+        "end": 4688
+      },
+      {
+        "title": "The Crown Of Love",
+        "start": 4693,
+        "end": 4739
+      },
+      {
+        "title": "The Head of Bran the Blest",
+        "start": 4744,
+        "end": 4867
+      },
+      {
+        "title": "The Meeting",
+        "start": 4872,
+        "end": 4898
+      },
+      {
+        "title": "The Beggar’s Soliloquy",
+        "start": 4903,
+        "end": 5098
+      },
+      {
+        "title": "By the Rosanna to F. M.",
+        "start": 5103,
+        "end": 5128
+      },
+      {
+        "title": "Phantasy",
+        "start": 5133,
+        "end": 5442
+      },
+      {
+        "title": "The Old Chartist",
+        "start": 5447,
+        "end": 5667
+      },
+      {
+        "title": "Song {163}",
+        "start": 5672,
+        "end": 5697
+      },
+      {
+        "title": "TO ALEX. SMITH, THE ‘GLASGOW POET,’ {164} ON HIS SONNET TO ‘FAME",
+        "start": 5702,
+        "end": 5719
+      },
+      {
+        "title": "Grandfather Bridgeman",
+        "start": 5724,
+        "end": 6241
+      },
+      {
+        "title": "The Promise In Disturbance",
+        "start": 6246,
+        "end": 6262
+      },
+      {
+        "title": "Modern Love",
+        "start": 6267,
+        "end": 7366
+      },
+      {
+        "title": "The Patriot Engineer",
+        "start": 7371,
+        "end": 7533
+      },
+      {
+        "title": "Cassandra",
+        "start": 7538,
+        "end": 7746
+      },
+      {
+        "title": "The Young Usurper",
+        "start": 7751,
+        "end": 7768
+      },
+      {
+        "title": "Margaret’s Bridal Eve",
+        "start": 7773,
+        "end": 8017
+      },
+      {
+        "title": "Marian",
+        "start": 8022,
+        "end": 8063
+      },
+      {
+        "title": "By Morning Twilight",
+        "start": 8068,
+        "end": 8081
+      },
+      {
+        "title": "Unknown Fair Faces",
+        "start": 8086,
+        "end": 8102
+      },
+      {
+        "title": "Shemselnihar",
+        "start": 8107,
+        "end": 8157
+      },
+      {
+        "title": "A Roar Through The Tall Twin Elm-Trees",
+        "start": 8162,
+        "end": 8178
+      },
+      {
+        "title": "When I Would Image",
+        "start": 8183,
+        "end": 8199
+      },
+      {
+        "title": "The Spirit Of Shakespeare",
+        "start": 8204,
+        "end": 8241
+      },
+      {
+        "title": "Ode To The Spirit Of Earth In Autumn",
+        "start": 8246,
+        "end": 8474
+      },
+      {
+        "title": "Martin’s Puzzle",
+        "start": 8479,
+        "end": 8618
+      }
+    ],
+    "omitted_lines": [],
+    "inline_artifacts": [
+      {
+        "line": 367,
+        "start": 15,
+        "end": 18,
+        "text": "{1}",
+        "kind": "footnote_marker",
+        "note_line": 8626
+      },
+      {
+        "line": 5672,
+        "start": 5,
+        "end": 10,
+        "text": "{163}",
+        "kind": "footnote_marker",
+        "note_line": 8629
+      },
+      {
+        "line": 5702,
+        "start": 36,
+        "end": 41,
+        "text": "{164}",
+        "kind": "footnote_marker",
+        "note_line": 8631
+      }
+    ]
+  },
+  "1567": {
+    "gutenberg_id": "1567",
+    "prepared_sha256": "b88af477984723aad94c8c8ecd7eeeba806d4a648c5ab9da83563a750dc23e2d",
+    "transform_version": "source_profile_v3",
+    "metadata_regions": [
+      {
+        "start": 1,
+        "end": 20,
+        "type": "title_page_dedication_publication_metadata_and_publication_note",
+        "note": "Printed collection attribution and 1920 edition metadata; no individual poem date inferred."
+      },
+      {
+        "start": 21,
+        "end": 50,
+        "type": "table_of_contents",
+        "entry_count": 24,
+        "note": "Contents are navigational matter and are not model observations."
+      },
+      {
+        "start": 51,
+        "end": 54,
+        "type": "collection_heading_and_transition"
+      },
+      {
+        "start": 318,
+        "end": 321,
+        "type": "inline_editorial_footnote_replacement",
+        "overlaps_work": "A Cooking Egg",
+        "note": "Project Gutenberg explicitly identifies these lines as an editor replacement of the original footnote; omitted from model text, preserved in source reconstruction."
+      },
+      {
+        "start": 530,
+        "end": 530,
+        "type": "printed_ellipsis_stanza_marker",
+        "overlaps_work": "Whispers of Immortality"
+      },
+      {
+        "start": 557,
+        "end": 559,
+        "type": "epigraph",
+        "overlaps_work": "Mr. Eliot's Sunday Morning Service",
+        "note": "Marlowe quotation, part of the printed poem apparatus."
+      },
+      {
+        "start": 562,
+        "end": 562,
+        "type": "internal_section_heading",
+        "overlaps_work": "Mr. Eliot's Sunday Morning Service",
+        "note": "Polyphiloprogenitive is a subheading within the contents-listed poem, not an independent work."
+      },
+      {
+        "start": 568,
+        "end": 568,
+        "type": "inline_transcriber_placeholder",
+        "overlaps_work": "Mr. Eliot's Sunday Morning Service",
+        "note": "[Greek text inserted here] is a source placeholder; original Greek text is unavailable."
+      },
+      {
+        "start": 581,
+        "end": 581,
+        "type": "printed_ellipsis_stanza_marker",
+        "overlaps_work": "Mr. Eliot's Sunday Morning Service"
+      },
+      {
+        "start": 607,
+        "end": 607,
+        "type": "inline_transcriber_placeholder",
+        "overlaps_work": "Sweeney Among the Nightingales",
+        "note": "[Greek text inserted here] is a source placeholder for unavailable Greek epigraph text."
+      },
+      {
+        "start": 1323,
+        "end": 1327,
+        "type": "trailing_blank_source_lines"
+      }
+    ],
+    "omitted_lines": [
+      {
+        "line": 318,
+        "text": "     [\"ABC's\" signifes endemic teashops, found in all parts of"
+      },
+      {
+        "line": 319,
+        "text": "     London. The initials signify \"Aerated Bread Company,"
+      },
+      {
+        "line": 320,
+        "text": "     Limited.\"--Project Gutenberg Editor's replacement of"
+      },
+      {
+        "line": 321,
+        "text": "     original footnote]"
+      }
+    ],
+    "inline_artifacts": [
+      {
+        "line": 568,
+        "start": 22,
+        "end": 48,
+        "text": "[Greek text inserted here]"
+      },
+      {
+        "line": 607,
+        "start": 7,
+        "end": 33,
+        "text": "[Greek text inserted here]"
+      }
+    ],
+    "proposed_works": [
+      {
+        "start": 55,
+        "end": 143,
+        "title": "Gerontion",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 148,
+        "end": 197,
+        "title": "Burbank with a Baedeker: Bleistein with a Cigar",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 202,
+        "end": 263,
+        "title": "Sweeney Erect",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 268,
+        "end": 321,
+        "title": "A Cooking Egg",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 326,
+        "end": 349,
+        "title": "Le Directeur",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 354,
+        "end": 376,
+        "title": "Mélange adultère de tout",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 381,
+        "end": 399,
+        "title": "Lune de Miel",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 404,
+        "end": 463,
+        "title": "The Hippopotamus",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 468,
+        "end": 503,
+        "title": "Dans le Restaurant",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 508,
+        "end": 550,
+        "title": "Whispers of Immortality",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 555,
+        "end": 600,
+        "title": "Mr. Eliot's Sunday Morning Service",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 605,
+        "end": 658,
+        "title": "Sweeney Among the Nightingales",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 663,
+        "end": 824,
+        "title": "The Love Song of J. Alfred Prufrock",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 829,
+        "end": 977,
+        "title": "Portrait of a Lady",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 982,
+        "end": 1051,
+        "title": "Preludes",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 1056,
+        "end": 1143,
+        "title": "Rhapsody on a Windy Night",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 1148,
+        "end": 1158,
+        "title": "Morning at the Window",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 1163,
+        "end": 1173,
+        "title": "The Boston Evening Transcript",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 1178,
+        "end": 1192,
+        "title": "Aunt Helen",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 1197,
+        "end": 1212,
+        "title": "Cousin Nancy",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 1217,
+        "end": 1240,
+        "title": "Mr. Apollinax",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 1245,
+        "end": 1261,
+        "title": "Hysteria",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 1266,
+        "end": 1287,
+        "title": "Conversation Galante",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      },
+      {
+        "start": 1292,
+        "end": 1322,
+        "title": "La Figlia Che Piange",
+        "poet": "T. S. Eliot",
+        "text_language": "English with Latin, French, Italian, and Greek quotations/epigraphs",
+        "genre": "poetry",
+        "is_translation": "false",
+        "poem_date": "UNKNOWN",
+        "human_verified": false,
+        "date_verified": false,
+        "authorship_status": "printed_collection_attribution_not_independently_certified"
+      }
+    ],
+    "notes": "Isolated proposal only; not installed in shared profile registry. Individual poem dates and independent authorship certification remain unknown.",
+    "lines_sha256": "bc1ccf5595dd9e3a7f50a0b040e21940a0fd51edcbe19c32bf81c2ea9640b53b",
+    "evidence": "Accepted source-only review for PG1567; in-work apparatus and explicit removals are hash-bound."
   }
 }

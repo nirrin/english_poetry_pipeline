@@ -1,6 +1,6 @@
 # Review 13 implementation status
 
-> Current source work: [Review 38](POEM_VERIFICATION_REVIEW38.md) validates 8,636 source reconstructions, 4,351 checked boundaries, and 1,381 remaining source cases after the Dunbar, Longfellow, and Lowell source profiles passed a fresh audit. Two reviewers continue step 1. Earlier counts below are historical; the corpus is not release-ready.
+> Current source work: [Review 49](POEM_VERIFICATION_REVIEW49.md) validates 8,765 source reconstructions, 4,827 checked boundaries, and 1,306 remaining source cases after the Brontë, Lowell, and corrected Carroll source profiles passed a fresh audit. Two reviewers continue step 1. Earlier counts below are historical; the corpus is not release-ready.
 
 > Earlier follow-up: [Review 14 poem verification](POEM_VERIFICATION_REVIEW14.md) records a full 150-book cross-format comparison, additional source defects, and the current repair queue. The counts below describe the earlier Review 13 delivery.
 
