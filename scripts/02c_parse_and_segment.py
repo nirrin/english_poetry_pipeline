@@ -34,7 +34,7 @@ ROMAN_RE = re.compile(r'^[IVXLCDM\s\.]+$', re.I)
 
 BACK_MATTER_WORDS = {
     'NOTES', 'FOOTNOTES', 'GLOSSARY', 'INDEX', 'INDEX OF FIRST LINES',
-    'INDEX TO TITLES', 'CORRECTIONS', '_FINIS_', 'FINIS', 'ADVERTISEMENTS',
+    'INDEX TO TITLES', 'CORRECTIONS', '_FINIS_', 'FINIS', 'END', 'END.', 'ADVERTISEMENTS',
     'THE END', 'THE END.', 'TRANSCRIBERS NOTES', 'TRANSCRIBER NOTES',
     'TRANSCRIBERS NOTE', 'TRANSCRIBER NOTE', 'NOTES ON THE TEXT',
     'NOTES ON THE TEXT AND ITS PUNCTUATION', 'TEXTUAL NOTES', "EDITOR'S NOTES", 'EDITORS NOTES'
@@ -44,7 +44,8 @@ DISCARD_HEADINGS = {
     'ARGUMENT', 'CONTENTS', 'TABLE OF CONTENTS', 'PAGE', 'PREFACE', 'INTRODUCTION',
     'MEMOIR', 'NOTES', 'FOOTNOTES', 'GLOSSARY', 'INDEX', 'INDEX OF FIRST LINES',
     'INDEX TO TITLES', 'CORRECTIONS', 'APPENDIX', 'ERRATA', 'EPISTLES', 'SONNETS',
-    'POEMS', 'TALES', 'BALLADS', 'SECONDLY', 'IMPRIMIS', 'ILLUSTRATION', 'ILLUSTRATIONS',
+    'POEMS', 'TALES', 'BALLADS', 'MISCELLANEOUS POEMS', 'LIST OF ILLUSTRATIONS',
+    'SECONDLY', 'IMPRIMIS', 'ILLUSTRATION', 'ILLUSTRATIONS',
     'COPYRIGHT', 'DEDICATION', 'LIFE OF KEATS', 'NOTE ON ADVERTISEMENT', 'ADVERTISEMENTS',
     'PROSE WORKS', 'BIBLIOGRAPHY', 'CONTEMPORARY AUTHORS', "CHRONOLOGICAL LIST OF ARNOLD'S WORKS",
     'A SHORT LIFE OF ARNOLD', 'ARNOLD THE POET', 'ARNOLD THE CRITIC',
@@ -107,6 +108,11 @@ DISCARD_HEADINGS = {
 }
 
 START_LINE_OVERRIDES: Dict[str, int] = {
+    '1019': 16,      # Brontë volume: first actual poem follows the author divider
+    '136': 151,      # Stevenson: contents lists end at line 144; poem I starts at line 151
+    '261': 140,      # Keats: contents and permissions end before the first poem at line 140
+    '1021': 302,     # Vachel Lindsay: contents end before The Congo at line 302
+    '16776': 334,    # Ella Wheeler Wilcox: title/contents/illustration list ends before poem text
     '13364': 965,    # Matthew Arnold: Justus Castleman's 964-line introduction and bibliography
     '66785': 1103,   # Felicia Hemans: 890-line TOC and 200-line biographical chronology
     '9622': 135,     # Lyrical Ballads: TOC ends at line 132
@@ -270,11 +276,15 @@ def is_heading_style(raw_s: str) -> bool:
     # punctuation as outside the emphasis markup so the next work is not merged
     # into the preceding poem.
     is_underscored_title = bool(re.match(r'^[_\*][A-Za-z0-9\s,\'’"—\.\?!-]+[_\*][,.;:]?$', s))
+    title_joiners = {'of', 'the', 'and', 'in', 'on', 'a', 'an', 'to', 'for', 'from', 'with', 'at', 'by', 'as'}
+    is_centered_title = len(clean.split()) <= 6 and all(
+        word.isupper() or word[0].isupper() or word.lower() in title_joiners for word in clean.split()
+    )
 
     # Indentation rule: deeply indented lines (>= 6 spaces) cannot be headings unless ALL CAPS or underscored or centered title-cased
     if indent >= 6 and not is_all_caps and not is_underscored_title:
         # Check if it is a centered title-cased heading (e.g. 6-25 spaces indent, 1-6 words, title case)
-        if not (clean.istitle() and len(clean.split()) <= 6):
+        if not is_centered_title:
             return False
 
     # Punctuation rule: verse lines often end with punctuation; headings do not (allow comma if part of a title like 'Title, A Tale')
@@ -329,6 +339,56 @@ def skip_prose_or_blank(idx: int, lines: List[str], max_idx: int) -> int:
             continue
         break
     return idx
+
+
+def numbered_poem_sequence_headings(lines: List[str], start_idx: int, end_idx: int):
+    """Recognize a long, consecutive Roman-numbered poem sequence.
+
+    A single Roman numeral is ambiguous (it can mark a canto or stanza). A
+    sequence of at least twenty consecutive numbers, each followed by a
+    poem-sized verse block, is a strong collection-level signal. The returned
+    positions include the printed number in each poem occurrence.
+    """
+    markers = []
+    for i in range(max(0, start_idx), min(end_idx, len(lines))):
+        label = clean_heading_text(lines[i]).upper()
+        number = ROMAN_NUMS.get(label)
+        if number is not None and re.fullmatch(r"[IVXLCDM]+", label):
+            markers.append((i, number))
+    if len(markers) < 20 or markers[0][1] != 1:
+        return None
+    if any(number != index + 1 for index, (_, number) in enumerate(markers)):
+        return None
+    # Reject accidental numeric lists and long-form divisions by requiring
+    # short, verse-rich units throughout the run.
+    for index, (position, _) in enumerate(markers):
+        stop = markers[index + 1][0] if index + 1 < len(markers) else end_idx
+        unit_lines = [line.strip() for line in lines[position + 1:stop] if line.strip()]
+        verse_lines = [line for line in unit_lines if is_verse_line(line)]
+        if len(verse_lines) < 3 or len(" ".join(unit_lines).split()) < 15:
+            return None
+        if stop - position > 250:
+            return None
+
+    headings = []
+    for position, number in markers:
+        title = str(number)
+        cursor = position + 1
+        while cursor < end_idx and not lines[cursor].strip():
+            cursor += 1
+        # Printed year lines such as the one below poem I are metadata, not
+        # the poem title. Named titles are retained; otherwise the numeral is
+        # a stable segment label and the source span remains authoritative.
+        if cursor < end_idx and re.fullmatch(r"(?:17|18|19|20)\d{2}", lines[cursor].strip()):
+            cursor += 1
+            while cursor < end_idx and not lines[cursor].strip():
+                cursor += 1
+        if cursor < end_idx and is_heading_style(lines[cursor]):
+            candidate = clean_heading_text(lines[cursor])
+            if candidate and not ROMAN_RE.fullmatch(candidate.upper()) and not is_discard_heading(candidate.upper()):
+                title = candidate
+        headings.append((position, title))
+    return headings
     return idx
 
 def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, int, str]]:
@@ -490,8 +550,20 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
                 i = nxt
                 continue
 
-        # Skip bracketed markers (illustrations, notes, stage directions)
-        if '[' in s or ']' in s:
+        # Skip standalone bracketed markers (illustrations, notes, stage
+        # directions), while retaining printed poem titles with bracketed
+        # subtitles or editorial date qualifiers.
+        if re.fullmatch(r'\[[^\]]+\]', s):
+            i += 1
+            continue
+
+        # Capitalized verse lines at stanza starts can look like poem titles
+        # (e.g. "The Sea of Faith" in Dover Beach). Real standalone headings
+        # in these editions are separated from their body by a blank line;
+        # when verse continues immediately, keep the line inside its poem.
+        if (prev_b and i + 1 < end_body_idx and body_lines[i + 1].strip()
+                and (is_verse_line(s) or len(c.split()) <= 2)
+                and is_verse_line(body_lines[i + 1].strip())):
             i += 1
             continue
 
@@ -516,7 +588,8 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
 
         is_standalone_article = c in {'THE', 'A', 'AN', 'OF', 'IN', 'ON', 'AND', 'TO', 'BY', 'FOR', 'FROM', 'WITH'}
         if prev_b and c and (is_standalone_article or not is_discard_heading(c)) and not ROMAN_RE.match(c):
-            if not re.match(r'^(?:SONNET|POEM|CANTO|PART|STANZA|BOOK|ACT|SCENE)\s+[IVXLCDM0-9]+$', c):
+            numbered_sonnet = bool(re.fullmatch(r'SONNET\s+[IVXLCDM0-9]+', c))
+            if numbered_sonnet or not re.match(r'^(?:SONNET|POEM|CANTO|PART|STANZA|BOOK|ACT|SCENE)\s+[IVXLCDM0-9]+$', c):
                 if is_heading_style(raw_s):
                     step = 1
                     raw_heading_parts = [clean_heading_text(s)]
@@ -555,6 +628,16 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
         i += 1
 
     # Inject embedded long poems
+    numbered_sequence = numbered_poem_sequence_headings(body_lines, start_body_idx, end_body_idx)
+    existing_sequence_titles = bool(
+        numbered_sequence
+        and len(headings) == len(numbered_sequence)
+        and [position for position, _ in headings] == [position for position, _ in numbered_sequence]
+        and all(title != str(number) for (_, title), (_, number) in zip(headings, numbered_sequence))
+    )
+    if numbered_sequence and not existing_sequence_titles:
+        headings = numbered_sequence
+
     if pg_id in EMBEDDED_LONG_POEMS:
         for el_start, el_end, el_title in EMBEDDED_LONG_POEMS[pg_id]:
             headings = [h for h in headings if not (el_start <= h[0] <= el_end)]
@@ -576,10 +659,28 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
                 if line_j.upper() in ('NOTES:', 'NOTE:', 'TEXTUAL NOTES:', 'NOTES ON THE TEXT:', "EDITOR'S NOTES:", 'EDITORS NOTES:'):
                     p_end = j
                     break
+                if re.match(r'^(?:\[\d+\]|\(\d+\))\s+\S', line_j):
+                    # Detached numbered notes belong to the edition apparatus.
+                    p_end = j
+                    break
+                if (re.fullmatch(r'\[(?:illustration|frontispiece)(?::[^\]]*)?\]', line_j, re.I)
+                        and all(not x.strip() or re.fullmatch(r'\[(?:illustration|frontispiece)(?::[^\]]*)?\]', x.strip(), re.I)
+                                for x in body_lines[j + 1:p_end])):
+                    p_end = j
+                    break
             while p_start <= p_end and not body_lines[p_start - 1].strip():
                 p_start += 1
             while p_end >= p_start and not body_lines[p_end - 1].strip():
                 p_end -= 1
+            # Printed explanatory footnotes are often placed between numbered
+            # poems. Keep a terminal verse line carrying a marker, but do not
+            # append the detached note body to the preceding poem.
+            if (p_end >= p_start + 1
+                    and re.match(r'^(?:\(\d+\)|\[\d+\])\s+\S', body_lines[p_end - 1].strip())
+                    and not body_lines[p_end - 2].strip()):
+                p_end -= 1
+                while p_end >= p_start and not body_lines[p_end - 1].strip():
+                    p_end -= 1
             # A standalone Roman numeral immediately before a detected title
             # introduces that next numbered poem; it does not belong to the
             # previous poem's final line span.
@@ -612,6 +713,7 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
                 'frederick a. stokes company', 'printed at the complete press', 'the complete press',
                 'prose', 'poetry', 'some books by amy lowell', 'some books', 'cabinet editions of the poets',
                 'critical extracts from reviews', 'critical extracts from reviews.',
+                'selections from poems by acton bell',
                 'tales and historic scenes', 'tales and historic scenes.', 'tales and historic scenes: second series',
                 'second series', 'second series.', 'first series', 'first series.',
                 'charlotte porter', 'helen a. clarke', 'charlotte porter helen a. clarke', 'charlotte porter and helen a. clarke'

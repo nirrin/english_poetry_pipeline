@@ -1,0 +1,322 @@
+{
+  "source_review": "Review77 source partition, independently collated in Reviews 127\u2013146 against the 1906 edition scan",
+  "gutenberg_id": "5720",
+  "edition": "A Shropshire Lad, 1906, John Lane Company / The Bodley Head",
+  "expected_spans": [
+    {
+      "number": "I",
+      "start_line": 97,
+      "end_line": 139
+    },
+    {
+      "number": "II",
+      "start_line": 143,
+      "end_line": 158
+    },
+    {
+      "number": "III",
+      "start_line": 162,
+      "end_line": 199
+    },
+    {
+      "number": "IV",
+      "start_line": 203,
+      "end_line": 235
+    },
+    {
+      "number": "V",
+      "start_line": 239,
+      "end_line": 275
+    },
+    {
+      "number": "VI",
+      "start_line": 279,
+      "end_line": 294
+    },
+    {
+      "number": "VII",
+      "start_line": 298,
+      "end_line": 334
+    },
+    {
+      "number": "VIII",
+      "start_line": 338,
+      "end_line": 368
+    },
+    {
+      "number": "IX",
+      "start_line": 372,
+      "end_line": 412
+    },
+    {
+      "number": "X",
+      "start_line": 418,
+      "end_line": 445
+    },
+    {
+      "number": "XI",
+      "start_line": 449,
+      "end_line": 465
+    },
+    {
+      "number": "XII",
+      "start_line": 469,
+      "end_line": 489
+    },
+    {
+      "number": "XIII",
+      "start_line": 493,
+      "end_line": 511
+    },
+    {
+      "number": "XIV",
+      "start_line": 515,
+      "end_line": 540
+    },
+    {
+      "number": "XV",
+      "start_line": 544,
+      "end_line": 562
+    },
+    {
+      "number": "XVI",
+      "start_line": 566,
+      "end_line": 576
+    },
+    {
+      "number": "XVII",
+      "start_line": 580,
+      "end_line": 595
+    },
+    {
+      "number": "XVIII",
+      "start_line": 599,
+      "end_line": 609
+    },
+    {
+      "number": "XIX",
+      "start_line": 613,
+      "end_line": 650
+    },
+    {
+      "number": "XX",
+      "start_line": 654,
+      "end_line": 674
+    },
+    {
+      "number": "XXI",
+      "start_line": 678,
+      "end_line": 722
+    },
+    {
+      "number": "XXII",
+      "start_line": 729,
+      "end_line": 744
+    },
+    {
+      "number": "XXIII",
+      "start_line": 748,
+      "end_line": 768
+    },
+    {
+      "number": "XXIV",
+      "start_line": 772,
+      "end_line": 787
+    },
+    {
+      "number": "XXV",
+      "start_line": 791,
+      "end_line": 811
+    },
+    {
+      "number": "XXVI",
+      "start_line": 815,
+      "end_line": 837
+    },
+    {
+      "number": "XXVII",
+      "start_line": 841,
+      "end_line": 881
+    },
+    {
+      "number": "XXVIII",
+      "start_line": 885,
+      "end_line": 932
+    },
+    {
+      "number": "XXIX",
+      "start_line": 936,
+      "end_line": 962
+    },
+    {
+      "number": "XXX",
+      "start_line": 966,
+      "end_line": 986
+    },
+    {
+      "number": "XXXI",
+      "start_line": 990,
+      "end_line": 1015
+    },
+    {
+      "number": "XXXII",
+      "start_line": 1019,
+      "end_line": 1034
+    },
+    {
+      "number": "XXXIII",
+      "start_line": 1038,
+      "end_line": 1058
+    },
+    {
+      "number": "XXXIV",
+      "start_line": 1062,
+      "end_line": 1084
+    },
+    {
+      "number": "XXXV",
+      "start_line": 1088,
+      "end_line": 1108
+    },
+    {
+      "number": "XXXVI",
+      "start_line": 1112,
+      "end_line": 1132
+    },
+    {
+      "number": "XXXVII",
+      "start_line": 1136,
+      "end_line": 1173
+    },
+    {
+      "number": "XXXVIII",
+      "start_line": 1177,
+      "end_line": 1202
+    },
+    {
+      "number": "XXXIX",
+      "start_line": 1206,
+      "end_line": 1221
+    },
+    {
+      "number": "XL",
+      "start_line": 1225,
+      "end_line": 1235
+    },
+    {
+      "number": "XLI",
+      "start_line": 1239,
+      "end_line": 1273
+    },
+    {
+      "number": "XLII",
+      "start_line": 1277,
+      "end_line": 1354
+    },
+    {
+      "number": "XLIII",
+      "start_line": 1358,
+      "end_line": 1415
+    },
+    {
+      "number": "XLIV",
+      "start_line": 1419,
+      "end_line": 1454
+    },
+    {
+      "number": "XLV",
+      "start_line": 1458,
+      "end_line": 1468
+    },
+    {
+      "number": "XLVI",
+      "start_line": 1472,
+      "end_line": 1496
+    },
+    {
+      "number": "XLVII",
+      "start_line": 1500,
+      "end_line": 1537
+    },
+    {
+      "number": "XLVIII",
+      "start_line": 1541,
+      "end_line": 1561
+    },
+    {
+      "number": "XLIX",
+      "start_line": 1565,
+      "end_line": 1579
+    },
+    {
+      "number": "L",
+      "start_line": 1583,
+      "end_line": 1618
+    },
+    {
+      "number": "LI",
+      "start_line": 1622,
+      "end_line": 1650
+    },
+    {
+      "number": "LII",
+      "start_line": 1654,
+      "end_line": 1674
+    },
+    {
+      "number": "LIII",
+      "start_line": 1678,
+      "end_line": 1725
+    },
+    {
+      "number": "LIV",
+      "start_line": 1729,
+      "end_line": 1739
+    },
+    {
+      "number": "LV",
+      "start_line": 1743,
+      "end_line": 1763
+    },
+    {
+      "number": "LVI",
+      "start_line": 1767,
+      "end_line": 1789
+    },
+    {
+      "number": "LVII",
+      "start_line": 1793,
+      "end_line": 1803
+    },
+    {
+      "number": "LVIII",
+      "start_line": 1807,
+      "end_line": 1817
+    },
+    {
+      "number": "LIX",
+      "start_line": 1821,
+      "end_line": 1838
+    },
+    {
+      "number": "LX",
+      "start_line": 1842,
+      "end_line": 1852
+    },
+    {
+      "number": "LXI",
+      "start_line": 1856,
+      "end_line": 1885
+    },
+    {
+      "number": "LXII",
+      "start_line": 1889,
+      "end_line": 1969
+    },
+    {
+      "number": "LXIII",
+      "start_line": 1973,
+      "end_line": 1993
+    }
+  ]
+}

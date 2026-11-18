@@ -1,0 +1,117 @@
+{
+  "source_review": "Review92 source partition; individually checked boundary dossiers Reviews 127\u2013139 include external 1800/1806 scan evidence where available",
+  "gutenberg_id": "70266",
+  "edition": "Lyrical Tales, 1800, Mary Robinson",
+  "expected_spans": [
+    {
+      "title": "ALL ALONE",
+      "start_line": 74,
+      "end_line": 324
+    },
+    {
+      "title": "THE MISTLETOE",
+      "start_line": 329,
+      "end_line": 454
+    },
+    {
+      "title": "THE POOR, SINGING DAME",
+      "start_line": 459,
+      "end_line": 533
+    },
+    {
+      "title": "MISTRESS GURTON\u2019s CAT",
+      "start_line": 538,
+      "end_line": 687
+    },
+    {
+      "title": "THE LASCAR",
+      "start_line": 692,
+      "end_line": 1116
+    },
+    {
+      "title": "THE WIDOW\u2019s HOME",
+      "start_line": 1121,
+      "end_line": 1237
+    },
+    {
+      "title": "THE SHEPHERD\u2019s DOG",
+      "start_line": 1242,
+      "end_line": 1485
+    },
+    {
+      "title": "THE FUGITIVE",
+      "start_line": 1490,
+      "end_line": 1573
+    },
+    {
+      "title": "THE HAUNTED BEACH",
+      "start_line": 1578,
+      "end_line": 1670
+    },
+    {
+      "title": "OLD BARNARD",
+      "start_line": 1675,
+      "end_line": 1813
+    },
+    {
+      "title": "THE HERMIT OF MONT-BLANC",
+      "start_line": 1818,
+      "end_line": 2029
+    },
+    {
+      "title": "DEBORAH\u2019s PARROT",
+      "start_line": 2034,
+      "end_line": 2212
+    },
+    {
+      "title": "THE NEGRO GIRL",
+      "start_line": 2217,
+      "end_line": 2428
+    },
+    {
+      "title": "THE TRUMPETER",
+      "start_line": 2433,
+      "end_line": 2561
+    },
+    {
+      "title": "THE DESERTED COTTAGE",
+      "start_line": 2566,
+      "end_line": 2686
+    },
+    {
+      "title": "THE FORTUNE-TELLER",
+      "start_line": 2691,
+      "end_line": 2872
+    },
+    {
+      "title": "POOR MARGUERITE",
+      "start_line": 2877,
+      "end_line": 3056
+    },
+    {
+      "title": "THE CONFESSOR",
+      "start_line": 3061,
+      "end_line": 3186
+    },
+    {
+      "title": "EDMUND\u2019S WEDDING",
+      "start_line": 3191,
+      "end_line": 3300
+    },
+    {
+      "title": "THE ALIEN BOY",
+      "start_line": 3305,
+      "end_line": 3451
+    },
+    {
+      "title": "THE GRANNY GREY",
+      "start_line": 3456,
+      "end_line": 3602
+    },
+    {
+      "title": "GOLFRE",
+      "start_line": 3607,
+      "end_line": 4295
+    }
+  ]
+}
