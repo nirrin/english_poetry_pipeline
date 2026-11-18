@@ -265,7 +265,11 @@ def is_heading_style(raw_s: str) -> bool:
         return False
     clean_no_apos = re.sub(r"['’]s\b", '', clean, flags=re.I)
     is_all_caps = clean_no_apos.isupper() and any(ch.isalpha() for ch in clean_no_apos)
-    is_underscored_title = bool(re.match(r'^[_\*][A-Za-z0-9\s,\'’"—\.\?!]+[_\*]$', s))
+    # A number of Gutenberg poetry headings put the closing underline before
+    # editorial punctuation (e.g. ``_The FORTUNE-TELLER_,``).  Treat that
+    # punctuation as outside the emphasis markup so the next work is not merged
+    # into the preceding poem.
+    is_underscored_title = bool(re.match(r'^[_\*][A-Za-z0-9\s,\'’"—\.\?!-]+[_\*][,.;:]?$', s))
 
     # Indentation rule: deeply indented lines (>= 6 spaces) cannot be headings unless ALL CAPS or underscored or centered title-cased
     if indent >= 6 and not is_all_caps and not is_underscored_title:
@@ -576,6 +580,13 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
                 p_start += 1
             while p_end >= p_start and not body_lines[p_end - 1].strip():
                 p_end -= 1
+            # A standalone Roman numeral immediately before a detected title
+            # introduces that next numbered poem; it does not belong to the
+            # previous poem's final line span.
+            if k + 1 < len(headings) and p_end >= p_start and ROMAN_RE.fullmatch(clean_heading_text(body_lines[p_end - 1]).upper()):
+                p_end -= 1
+                while p_end >= p_start and not body_lines[p_end - 1].strip():
+                    p_end -= 1
             non_empty_lines = [body_lines[j].strip() for j in range(p_start - 1, p_end) if body_lines[j].strip()]
             verse_lines = [l for l in non_empty_lines if is_verse_line(l)]
             if len(verse_lines) < 3 or len(" ".join(non_empty_lines).split()) < 15:

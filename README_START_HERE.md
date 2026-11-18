@@ -102,6 +102,49 @@ This convenience step only proposes text between headings. It can include tables
 9. If the original Gutenberg plain text is too ambiguous, use its HTML/EPUB edition structure or a checked source facsimile to define spans; never invent missing boundaries.
 10. The provided extractor expects non-overlapping selected spans. Nested section records belong to a separate section table, not overlapping poem spans.
 
+### Assisted search for an independent edition
+
+`scripts/27_external_edition_assist.py` reduces repeated catalog searching and
+text comparison. It searches Internet Archive's public metadata API for a
+candidate scan/transcription using the book title and author in the corpus
+manifest. Search results are discovery leads only: inspect the edition, date,
+author attribution, and scan/OCR quality before treating any result as a witness.
+The script does not download candidate books automatically.
+
+```bash
+python scripts/27_external_edition_assist.py discover \
+  --pg-id 5720 \
+  --out data/runs/external-edition-discovery/pg5720.json
+```
+
+Review the candidate list, then download OCR for a selected Internet Archive
+item. This saves the source text and a provenance sidecar with its identifier,
+download URL, metadata, retrieval time, and SHA-256:
+
+```bash
+python scripts/27_external_edition_assist.py download \
+  --identifier SELECTED_ARCHIVE_IDENTIFIER \
+  --out data/external_witnesses/pg5720_scan_ocr.txt
+```
+
+Then compare all reviewed spans for that source book in one pass:
+
+```bash
+python scripts/27_external_edition_assist.py compare \
+  --pg-id 5720 \
+  --witness data/external_witnesses/pg5720_scan_ocr.txt \
+  --out data/runs/external-edition-comparison/pg5720.json
+```
+
+The comparison report records the witness SHA-256 and exact normalized token
+anchors near poem starts and endings. Missing anchors and wording/edition
+differences become review leads. Exact matches are not proof of a correct
+boundary: repeated lines, OCR errors, excerpts, and edition variants require
+checking the surrounding witness pages or scan. Reports never edit poem spans,
+registries, or review queues. Cache and cite the candidate catalog record, item
+identifier, scan page/URL, retrieval date, and witness hash in the final review
+dossier.
+
 Publication years are **poem-level first publication**, not the year of the Gutenberg eBook or a twentieth-century collected edition. Blank is appropriate when unknown. Mark translation status explicitly as `false` only after checking original language; unknown translation status is ineligible. Set `date_verified=true` only when supported by evidence (bibliography, first-edition table of contents, editorial apparatus, a first publication reference). Record `date_evidence` and `source_edition_year` separately.
 
 ### Example span row (illustrative only; line numbers must be checked against your local files)
