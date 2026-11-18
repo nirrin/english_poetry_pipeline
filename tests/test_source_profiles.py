@@ -86,7 +86,8 @@ def test_strange_meeting_retains_variants_without_appending_them():
     parser=importlib.import_module('scripts.02c_parse_and_segment')
     segments=parser.parse_book_lines(source.read_text().splitlines(),{'pg_id':'1034'})
     assert (157,203,'Strange Meeting') in segments
-    assert not any(a<=234 and b>=210 for a,b,t in segments)
+    assert not any(a<=203 and b>=210 for a,b,t in segments)
+    assert any(a==212 and b==229 for a,b,t in segments)
     rules=json.loads((ROOT/'src/corpus/review13_sources.json').read_text())['1034']
     assert len(rules['variants'])==2 and all(v['variant_of']=='Strange Meeting' for v in rules['variants'])
     text=source_span(source,157,203)['source_text']
