@@ -69,6 +69,141 @@ Execute, validate, and document the **Two-Tier Topic Discovery Architecture** ac
 
 ---
 
+## Macro & Facet Architecture: Theoretical Reasoning, Building Workflow & Mathematical Foundations
+
+### 1. Conceptual Reasoning: Resolving the "Granularity Dilemma"
+
+Standard single-tier topic models (e.g. classical LDA or flat BERTopic) fail when applied to historical literary corpora spanning 130 years due to the **Granularity Dilemma**:
+- **Coarse Resolution ($K \approx 10–15$)**: Collapses diverse, historically distinctive poetic traditions into broad, uninformative catch-alls (e.g., merging bird odes, pastoral nature, and sea voyages into an undifferentiated "Nature" cluster).
+- **Fine Resolution ($K \approx 40–70$)**: Generates isolated micro-topics (e.g., specific rhyme schemes, regional dialects, or single-author idiosyncrasies) that obscure longitudinal macro-trends, evolutionary literary lineages, and period-level movements.
+
+To reconcile both scales, our system implements a **Two-Tier Inductive Architecture**:
+1. **Tier 2: Detailed Facets ($K = 45$)**: Fine-grained, data-driven sub-motifs, idiosyncratic rhetorical registers, and specialized motifs discovered bottom-up via density clustering in continuous embedding space.
+2. **Tier 1: Macro Pillars ($K = 12$)**: Higher-order, scholarly coherent thematic traditions formed by mathematical agglomerative clustering of granular facet centroids.
+3. **Two-Layer Titling Paradigm**: To avoid arbitrary or opaque naming, every macro and facet couples:
+   - **Layer 1 (Scholarly Humanities Tradition)**: Canonical literary designation recognized by scholars (e.g., *Chivalric Romance, Epic Myth & Narrative Saga*).
+   - **Layer 2 (Empirical Anchor Keywords)**: Top 3 distinctive c-TF-IDF keywords (`Think / Marmion / King`) serving as verifiable empirical ground truth.
+
+---
+
+### 2. Building Workflow: From Text to Two-Tier Hierarchy
+
+The topic discovery pipeline ([scripts/30_run_two_tier_discovery.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/30_run_two_tier_discovery.py)) executes in five sequential stages:
+
+```
+[Raw Poems N=8,955]
+       │
+       ▼ (SentenceTransformer all-MiniLM-L6-v2 on CUDA GPU)
+[Dense Embeddings e_i ∈ ℝ^384]
+       │
+       ▼ (Isotropic Center-Subtraction: e_i - μ, Unit Normalization)
+[Whitened Unit Embeddings ẽ_i]
+       │
+       ▼ (UMAP: 384D -> 5D, metric='cosine', n_neighbors=25)
+[Low-Dimensional Manifold]
+       │
+       ▼ (HDBSCAN: min_cluster_size=30, min_samples=2, selection='leaf')
+[45 Detailed Facets + Semantic Outlier Reduction (cos sim ≥ 0.50)]
+       │
+       ▼ (BM25 c-TF-IDF with CleanCountVectorizer: N-gram & Stem Deduplication)
+[Facet Keyword Profiles & Normalized Centroids C_k ∈ ℝ^384]
+       │
+       ▼ (Pairwise Cosine Distance D_ij + Average Linkage Agglomeration, cut to K=12)
+[12 Macro Pillars with Cohesion & Separation Metrics]
+       │
+       ▼ (Temperature Softmax Calibration τ_M=0.10, τ_F=0.08)
+[Calibrated Posteriors Pr(M|e), Pr(F|e), Priors Pr(M), Conditional Pr(F|M), Entropy H(M|e)]
+```
+
+#### Detailed Stage Mechanics:
+1. **Dense Vector Geometry**:
+   - Each poem is mapped into $\mathbb{R}^{384}$ using `sentence-transformers/all-MiniLM-L6-v2`.
+   - **Isotropic Center Subtraction**: Transformer embeddings suffer from anisotropy (the "cone effect," where all embeddings share a large common mean vector $\boldsymbol{\mu} = \frac{1}{N} \sum_i \mathbf{e}_i$). We center embeddings $\mathbf{e}_i \leftarrow \mathbf{e}_i - \boldsymbol{\mu}$ and project them to unit sphere $\tilde{\mathbf{e}}_i = \frac{\mathbf{e}_i}{\|\mathbf{e}_i\|_2}$, restoring full angular variance.
+2. **Inductive Sub-Motif Clustering (Tier 2)**:
+   - UMAP projects $\tilde{\mathbf{e}}_i$ into $\mathbb{R}^5$ ($n_{\text{neighbors}}=25, \text{min\_dist}=0.0, \text{metric}=\text{cosine}$).
+   - HDBSCAN extracts dense leaf clusters ($\text{min\_cluster\_size}=30, \text{min\_samples}=2, \text{cluster\_selection\_method}=\text{'leaf'}$).
+   - **Semantic Outlier Reduction**: Unassigned noise points are mapped to their nearest facet centroid if $\cos(\tilde{\mathbf{e}}_i, \tilde{\mathbf{C}}_k) \ge 0.50$, reducing residual outliers to only $5.84\%$ ($94.16\%$ corpus coverage).
+3. **Lexical Representation & Deduplication**:
+   - Extracted using class-based BM25 c-TF-IDF.
+   - `CleanCountVectorizer` prevents tautological bigrams (`love love`, `dream dream`).
+   - `STEM_SYNONYMS` suppresses morphological redundancy in labels (e.g. blocking `sing` when `song` is present, or `roses` when `rose` is present).
+4. **Centroid-Based Mathematical Agglomeration (Tier 1)**:
+   - For each active facet $F_k$, calculate centroid $\mathbf{C}_k = \frac{1}{|F_k|} \sum_{i \in F_k} \mathbf{e}_i$, normalized to unit length $\tilde{\mathbf{C}}_k$.
+   - Compute pairwise cosine distance matrix $D_{ij} = 1 - \langle \tilde{\mathbf{C}}_i, \tilde{\mathbf{C}}_j \rangle$.
+   - Perform average linkage hierarchical agglomeration, cutting the dendrogram at $K = 12$ clusters.
+   - Macro pillar centroids $\tilde{\mathbf{C}}_{M_p}$ are computed as the normalized mean of constituent facet centroids.
+
+---
+
+### 3. Mathematical Background & Formal Formulations
+
+#### 3.1 Continuous Multi-Label Affinity Scoring
+Instead of brittle hard cluster assignments, every poem receives a continuous thematic affinity score $S(P_i, M_p) \in [0.0, 1.0]$ across all 12 macro pillars:
+$$s(P_i, M_p) = \langle \tilde{\mathbf{e}}_i, \tilde{\mathbf{C}}_{M_p} \rangle$$
+$$\text{Score}(P_i, M_p) = \text{clip}\left(0.20 + 1.25 \cdot s(P_i, M_p), 0.0, 1.0\right)$$
+
+#### 3.2 Dual Decision Thresholds (Abstention vs. Active Activation)
+To prevent forced categorization of generic or multi-thematic verse:
+- **Abstention ($\text{Score} < 0.45$)**: If a poem's maximum affinity fails to reach $0.45$, the model abstains from declaring a primary theme. The corpus abstention rate is **23.33%**, preserving scholarly rigor.
+- **Active Activation ($\text{Score} \ge 0.55$)**: The poem confidently expresses this thematic pillar. The corpus mean active density is **0.73 active macro themes per poem**.
+
+#### 3.3 Calibrated Posterior Softmax Distributions
+To satisfy Kolmogorov probability axioms ($\sum_{p=1}^K \Pr = 1.0$ and $\Pr \ge 0$), we calibrate similarity scores into true posterior probabilities using temperature-scaled softmax:
+
+1. **Macro Posterior Probability**:
+   $$\Pr(M_p \mid \mathbf{e}_i) = \frac{\exp\left(\langle \tilde{\mathbf{e}}_i, \tilde{\mathbf{C}}_{M_p} \rangle / \tau_M\right)}{\sum_{q=1}^{12} \exp\left(\langle \tilde{\mathbf{e}}_i, \tilde{\mathbf{C}}_{M_q} \rangle / \tau_M\right)}, \quad \tau_M = 0.10$$
+
+2. **Facet Posterior Probability**:
+   $$\Pr(F_k \mid \mathbf{e}_i) = \frac{\exp\left(\langle \tilde{\mathbf{e}}_i, \tilde{\mathbf{C}}_{F_k} \rangle / \tau_F\right)}{\sum_{l=1}^{45} \exp\left(\langle \tilde{\mathbf{e}}_i, \tilde{\mathbf{C}}_{F_l} \rangle / \tau_F\right)}, \quad \tau_F = 0.08$$
+
+3. **Corpus Prior Probabilities $\Pr(M)$ and $\Pr(F)$**:
+   The empirical baseline volume across the entire historical corpus ($N = 8,955$):
+   $$\Pr(M_p) = \frac{1}{N} \sum_{i=1}^N \Pr(M_p \mid \mathbf{e}_i), \quad \Pr(F_k) = \frac{1}{N} \sum_{i=1}^N \Pr(F_k \mid \mathbf{e}_i)$$
+
+4. **Conditional Sub-Facet Probability**:
+   Measures the probability of expressing sub-facet $F_k$ given that parent macro pillar $M_p$ is active:
+   $$\Pr(F_k \mid M_p, \mathbf{e}_i) = \frac{\Pr(F_k \mid \mathbf{e}_i)}{\sum_{l \in \text{Children}(M_p)} \Pr(F_l \mid \mathbf{e}_i)}, \quad \sum_{k \in \text{Children}(M_p)} \Pr(F_k \mid M_p, \mathbf{e}_i) = 1.0$$
+
+5. **Prediction Information Entropy (Thematic Ambiguity)**:
+   Quantifies whether a poem is focused on a single tradition or spans multiple genres:
+   $$H(M \mid \mathbf{e}_i) = -\sum_{p=1}^{12} \Pr(M_p \mid \mathbf{e}_i) \log_2 \Pr(M_p \mid \mathbf{e}_i)$$
+   - *Sharp monothematic verse* (e.g. pure sonnets or limericks): $H < 1.50$ bits.
+   - *Hybrid / mixed verse* (e.g. narrative romance with elegiac pastoral elements): $H > 2.20$ bits.
+   - *Corpus mean entropy*: **2.1491 bits**.
+
+#### 3.4 Geometric Cohesion and Separation Metrics
+
+1. **Intra-Pillar Cohesion**:
+   For macro pillar $M_p$ containing $m$ constituent facets $\{F_1, \dots, F_m\}$:
+   $$\text{Cohesion}(M_p) = \begin{cases} \frac{2}{m (m - 1)} \sum_{1 \le i < j \le m} \langle \tilde{\mathbf{C}}_i, \tilde{\mathbf{C}}_j \rangle & \text{if } m > 1 \\ 1.0 & \text{if } m = 1 \end{cases}$$
+   *Corpus mean*: **0.8922**, proving that grouped facets share tight semantic affinity.
+
+2. **Nearest Competing Pillar Distance (Inter-Pillar Separation)**:
+   $$\text{CompDist}(M_p) = 1 - \max_{q \neq p} \langle \tilde{\mathbf{C}}_{M_p}, \tilde{\mathbf{C}}_{M_q} \rangle$$
+   *Corpus mean*: **0.1622**, confirming clean boundaries between macro traditions.
+
+#### 3.5 Diagnostic Reflection Suite Metrics
+
+1. **Author Capture & Diversity ($HHI$ and $N_{\text{eff}}$)**:
+   To ensure topics reflect genuine literary genres rather than single-author vocabulary:
+   $$HHI(M) = \sum_{a \in A} s_{a, M}^2, \quad N_{\text{eff}} = \frac{1}{HHI(M)}$$
+   where $s_{a, M}$ is the fraction of poems in macro $M$ written by author $a$.
+   - *Non-capture criterion*: $\max_a s_{a, M} < 35\%$ and $N_{\text{eff}} \ge 2.0$.
+   - *Corpus result*: **0 author-captured macro pillars** (all $N_{\text{eff}} \in [8.16, 15.65]$).
+
+2. **Decadal Relative Enrichment Lift**:
+   Measures historical surge in decade $d$ normalized by variable decadal sample sizes:
+   $$R_{k, d} = \frac{N_{k, d} / N_d}{N_k / N_{\text{total}}}$$
+   - $R_{k, d} = 1.0$: Baseline historical representation.
+   - $R_{k, d} > 2.0$: Statistically significant thematic surge (e.g., Lear nonsense in 1840s: $R = 6.26$; Chivalric romance in 1810s: $R = 3.24$; Spoon River realism in 1910s: $R = 2.45$).
+
+3. **Gensim Topic Coherence ($C_v$)**:
+   Evaluates co-occurrence of top c-TF-IDF words using sliding window (110 tokens) and Normalized Pointwise Mutual Information (NPMI):
+   - Tier 2 Detailed Facets: $C_v = \mathbf{0.4585}$
+   - Tier 1 Macro Thematic Pillars: $C_v = \mathbf{0.4052}$
+
+---
+
 ## Quantitative Benchmark Summary
 
 | Metric | Tier 2: Detailed Facets | Tier 1: Macro Pillars |
@@ -106,7 +241,7 @@ Execute, validate, and document the **Two-Tier Topic Discovery Architecture** ac
 
 ## Files Created / Modified
 
-- [SESSION_STATUS.md](file:///var/home/nir/workspace/english_poetry_pipeline/SESSION_STATUS.md) (Updated with full project state, Lear analysis, and pie/donut visualization integration)
+- [SESSION_STATUS.md](file:///var/home/nir/workspace/english_poetry_pipeline/SESSION_STATUS.md) (Updated with full project state, theoretical reasoning, building workflow, and mathematical formulations)
 - [poetry_topic_discovery.md](file:///var/home/nir/workspace/english_poetry_pipeline/poetry_topic_discovery.md) (Updated with clean metrics, catalogs, Shelley dissolution, and Section 7 visual assets)
 - [scripts/30_run_two_tier_discovery.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/30_run_two_tier_discovery.py) (Two-tier workflow with CleanCountVectorizer, stem synonyms, and two-layer titles)
 - [scripts/31_generate_topic_hierarchy_svg.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/31_generate_topic_hierarchy_svg.py) (Network visualization renderer with dual-layer titles and keyword anchors)
