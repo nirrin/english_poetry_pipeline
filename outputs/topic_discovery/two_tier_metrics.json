@@ -3,8 +3,8 @@
   "unique_authors": 89,
   "embedding_model": "all-MiniLM-L6-v2",
   "coherence": {
-    "tier2_granular_facets_cv": 0.4623,
-    "tier1_macro_pillars_cv": 0.405
+    "tier2_granular_facets_cv": 0.4585,
+    "tier1_macro_pillars_cv": 0.4052
   },
   "tier2_detailed": {
     "active_facets": 45,
@@ -31,7 +31,8 @@
     "author_metrics": [
       {
         "pillar_id": 0,
-        "title": "Jes / Yer / Ain",
+        "title": "Dialect, Oral Ballad & Vernacular Verse",
+        "keywords": "Jes / Yer / Ain",
         "poems": 610,
         "top_author": "Paul Laurence Dunbar",
         "top_author_share": 0.2459,
@@ -41,7 +42,8 @@
       },
       {
         "pillar_id": 1,
-        "title": "Spring / Tree / Fruit",
+        "title": "Seasonal Pastoral, Orchards & Arboreal Lyric",
+        "keywords": "Spring / Tree / Fruit",
         "poems": 734,
         "top_author": "Emily Dickinson",
         "top_author_share": 0.1199,
@@ -51,7 +53,8 @@
       },
       {
         "pillar_id": 2,
-        "title": "Stars / Dream / Averted Eye",
+        "title": "Nocturne, Cosmos & Mountain Sublime",
+        "keywords": "Stars / Dream / Averted Eye",
         "poems": 734,
         "top_author": "Sara Teasdale",
         "top_author_share": 0.1104,
@@ -61,7 +64,8 @@
       },
       {
         "pillar_id": 3,
-        "title": "Sea / River / Ship",
+        "title": "Maritime, Waterways & Oceanic Voyages",
+        "keywords": "Sea / River / Ship",
         "poems": 580,
         "top_author": "Sara Teasdale",
         "top_author_share": 0.1069,
@@ -71,7 +75,8 @@
       },
       {
         "pillar_id": 4,
-        "title": "Freedom / Battle / Pioneers",
+        "title": "War, Liberty, Abolition & Pioneer Spirit",
+        "keywords": "Freedom / Battle / Pioneers",
         "poems": 501,
         "top_author": "John Greenleaf Whittier",
         "top_author_share": 0.1776,
@@ -81,7 +86,8 @@
       },
       {
         "pillar_id": 5,
-        "title": "Quite / Marmion / King",
+        "title": "Chivalric Romance, Epic Myth & Narrative Saga",
+        "keywords": "Think / Marmion / King",
         "poems": 2100,
         "top_author": "Felicia Hemans",
         "top_author_share": 0.1529,
@@ -91,7 +97,8 @@
       },
       {
         "pillar_id": 6,
-        "title": "Love Love / Helen / Roses",
+        "title": "Romantic Passion, Roses & Aesthetic Lyricism",
+        "keywords": "Love / Helen / Roses",
         "poems": 725,
         "top_author": "Sara Teasdale",
         "top_author_share": 0.0883,
@@ -101,7 +108,8 @@
       },
       {
         "pillar_id": 7,
-        "title": "Sorrow / Divine / Leo",
+        "title": "Elegiac Mourning, Faith & Philosophical Devotion",
+        "keywords": "Christ / Sorrow / Divine",
         "poems": 758,
         "top_author": "Ella Wheeler Wilcox",
         "top_author_share": 0.0818,
@@ -111,7 +119,8 @@
       },
       {
         "pillar_id": 8,
-        "title": "Song / Bird / Sing",
+        "title": "Avian Lyric, Harmonious Music & Song",
+        "keywords": "Song / Bird / Music",
         "poems": 568,
         "top_author": "Felicia Hemans",
         "top_author_share": 0.1831,
@@ -121,7 +130,8 @@
       },
       {
         "pillar_id": 9,
-        "title": "Sonnet / Poet / Meanings",
+        "title": "Italianate Sonnets, Poetic Form & Translation",
+        "keywords": "Sonnet / Poet / Meanings",
         "poems": 220,
         "top_author": "Felicia Hemans",
         "top_author_share": 0.1773,
@@ -131,7 +141,8 @@
       },
       {
         "pillar_id": 10,
-        "title": "Spoon River / Thomas / County",
+        "title": "Midwestern Realist Epitaphs & Small-Town Memory",
+        "keywords": "Spoon River / County / Money",
         "poems": 625,
         "top_author": "Edgar Lee Masters",
         "top_author_share": 0.2928,
@@ -141,7 +152,8 @@
       },
       {
         "pillar_id": 11,
-        "title": "Person / Young Lady / Conduct",
+        "title": "Victorian Nonsense, Social Satire & Comic Persona",
+        "keywords": "Person / Young Lady / Conduct",
         "poems": 800,
         "top_author": "Emily Dickinson",
         "top_author_share": 0.145,
@@ -153,289 +165,289 @@
     "semantic_redundancy_pairs": [
       {
         "pillar_i": 0,
-        "title_i": "Jes / Yer / Ain",
+        "title_i": "Dialect, Oral Ballad & Vernacular Verse",
         "pillar_j": 5,
-        "title_j": "Quite / Marmion / King",
+        "title_j": "Chivalric Romance, Epic Myth & Narrative Saga",
         "cosine_similarity": 0.7574
       },
       {
         "pillar_i": 1,
-        "title_i": "Spring / Tree / Fruit",
+        "title_i": "Seasonal Pastoral, Orchards & Arboreal Lyric",
         "pillar_j": 2,
-        "title_j": "Stars / Dream / Averted Eye",
+        "title_j": "Nocturne, Cosmos & Mountain Sublime",
         "cosine_similarity": 0.8658
       },
       {
         "pillar_i": 1,
-        "title_i": "Spring / Tree / Fruit",
+        "title_i": "Seasonal Pastoral, Orchards & Arboreal Lyric",
         "pillar_j": 3,
-        "title_j": "Sea / River / Ship",
+        "title_j": "Maritime, Waterways & Oceanic Voyages",
         "cosine_similarity": 0.826
       },
       {
         "pillar_i": 1,
-        "title_i": "Spring / Tree / Fruit",
+        "title_i": "Seasonal Pastoral, Orchards & Arboreal Lyric",
         "pillar_j": 4,
-        "title_j": "Freedom / Battle / Pioneers",
+        "title_j": "War, Liberty, Abolition & Pioneer Spirit",
         "cosine_similarity": 0.6925
       },
       {
         "pillar_i": 1,
-        "title_i": "Spring / Tree / Fruit",
+        "title_i": "Seasonal Pastoral, Orchards & Arboreal Lyric",
         "pillar_j": 5,
-        "title_j": "Quite / Marmion / King",
+        "title_j": "Chivalric Romance, Epic Myth & Narrative Saga",
         "cosine_similarity": 0.7557
       },
       {
         "pillar_i": 1,
-        "title_i": "Spring / Tree / Fruit",
+        "title_i": "Seasonal Pastoral, Orchards & Arboreal Lyric",
         "pillar_j": 6,
-        "title_j": "Love Love / Helen / Roses",
+        "title_j": "Romantic Passion, Roses & Aesthetic Lyricism",
         "cosine_similarity": 0.8065
       },
       {
         "pillar_i": 1,
-        "title_i": "Spring / Tree / Fruit",
+        "title_i": "Seasonal Pastoral, Orchards & Arboreal Lyric",
         "pillar_j": 7,
-        "title_j": "Sorrow / Divine / Leo",
+        "title_j": "Elegiac Mourning, Faith & Philosophical Devotion",
         "cosine_similarity": 0.7739
       },
       {
         "pillar_i": 1,
-        "title_i": "Spring / Tree / Fruit",
+        "title_i": "Seasonal Pastoral, Orchards & Arboreal Lyric",
         "pillar_j": 8,
-        "title_j": "Song / Bird / Sing",
+        "title_j": "Avian Lyric, Harmonious Music & Song",
         "cosine_similarity": 0.8322
       },
       {
         "pillar_i": 1,
-        "title_i": "Spring / Tree / Fruit",
+        "title_i": "Seasonal Pastoral, Orchards & Arboreal Lyric",
         "pillar_j": 9,
-        "title_j": "Sonnet / Poet / Meanings",
+        "title_j": "Italianate Sonnets, Poetic Form & Translation",
         "cosine_similarity": 0.6927
       },
       {
         "pillar_i": 2,
-        "title_i": "Stars / Dream / Averted Eye",
+        "title_i": "Nocturne, Cosmos & Mountain Sublime",
         "pillar_j": 3,
-        "title_j": "Sea / River / Ship",
+        "title_j": "Maritime, Waterways & Oceanic Voyages",
         "cosine_similarity": 0.877
       },
       {
         "pillar_i": 2,
-        "title_i": "Stars / Dream / Averted Eye",
+        "title_i": "Nocturne, Cosmos & Mountain Sublime",
         "pillar_j": 4,
-        "title_j": "Freedom / Battle / Pioneers",
+        "title_j": "War, Liberty, Abolition & Pioneer Spirit",
         "cosine_similarity": 0.7419
       },
       {
         "pillar_i": 2,
-        "title_i": "Stars / Dream / Averted Eye",
+        "title_i": "Nocturne, Cosmos & Mountain Sublime",
         "pillar_j": 5,
-        "title_j": "Quite / Marmion / King",
+        "title_j": "Chivalric Romance, Epic Myth & Narrative Saga",
         "cosine_similarity": 0.7963
       },
       {
         "pillar_i": 2,
-        "title_i": "Stars / Dream / Averted Eye",
+        "title_i": "Nocturne, Cosmos & Mountain Sublime",
         "pillar_j": 6,
-        "title_j": "Love Love / Helen / Roses",
+        "title_j": "Romantic Passion, Roses & Aesthetic Lyricism",
         "cosine_similarity": 0.8305
       },
       {
         "pillar_i": 2,
-        "title_i": "Stars / Dream / Averted Eye",
+        "title_i": "Nocturne, Cosmos & Mountain Sublime",
         "pillar_j": 7,
-        "title_j": "Sorrow / Divine / Leo",
+        "title_j": "Elegiac Mourning, Faith & Philosophical Devotion",
         "cosine_similarity": 0.8542
       },
       {
         "pillar_i": 2,
-        "title_i": "Stars / Dream / Averted Eye",
+        "title_i": "Nocturne, Cosmos & Mountain Sublime",
         "pillar_j": 8,
-        "title_j": "Song / Bird / Sing",
+        "title_j": "Avian Lyric, Harmonious Music & Song",
         "cosine_similarity": 0.872
       },
       {
         "pillar_i": 2,
-        "title_i": "Stars / Dream / Averted Eye",
+        "title_i": "Nocturne, Cosmos & Mountain Sublime",
         "pillar_j": 9,
-        "title_j": "Sonnet / Poet / Meanings",
+        "title_j": "Italianate Sonnets, Poetic Form & Translation",
         "cosine_similarity": 0.7518
       },
       {
         "pillar_i": 3,
-        "title_i": "Sea / River / Ship",
+        "title_i": "Maritime, Waterways & Oceanic Voyages",
         "pillar_j": 4,
-        "title_j": "Freedom / Battle / Pioneers",
+        "title_j": "War, Liberty, Abolition & Pioneer Spirit",
         "cosine_similarity": 0.6915
       },
       {
         "pillar_i": 3,
-        "title_i": "Sea / River / Ship",
+        "title_i": "Maritime, Waterways & Oceanic Voyages",
         "pillar_j": 5,
-        "title_j": "Quite / Marmion / King",
+        "title_j": "Chivalric Romance, Epic Myth & Narrative Saga",
         "cosine_similarity": 0.7458
       },
       {
         "pillar_i": 3,
-        "title_i": "Sea / River / Ship",
+        "title_i": "Maritime, Waterways & Oceanic Voyages",
         "pillar_j": 6,
-        "title_j": "Love Love / Helen / Roses",
+        "title_j": "Romantic Passion, Roses & Aesthetic Lyricism",
         "cosine_similarity": 0.752
       },
       {
         "pillar_i": 3,
-        "title_i": "Sea / River / Ship",
+        "title_i": "Maritime, Waterways & Oceanic Voyages",
         "pillar_j": 7,
-        "title_j": "Sorrow / Divine / Leo",
+        "title_j": "Elegiac Mourning, Faith & Philosophical Devotion",
         "cosine_similarity": 0.7447
       },
       {
         "pillar_i": 3,
-        "title_i": "Sea / River / Ship",
+        "title_i": "Maritime, Waterways & Oceanic Voyages",
         "pillar_j": 8,
-        "title_j": "Song / Bird / Sing",
+        "title_j": "Avian Lyric, Harmonious Music & Song",
         "cosine_similarity": 0.8436
       },
       {
         "pillar_i": 3,
-        "title_i": "Sea / River / Ship",
+        "title_i": "Maritime, Waterways & Oceanic Voyages",
         "pillar_j": 9,
-        "title_j": "Sonnet / Poet / Meanings",
+        "title_j": "Italianate Sonnets, Poetic Form & Translation",
         "cosine_similarity": 0.687
       },
       {
         "pillar_i": 4,
-        "title_i": "Freedom / Battle / Pioneers",
+        "title_i": "War, Liberty, Abolition & Pioneer Spirit",
         "pillar_j": 5,
-        "title_j": "Quite / Marmion / King",
+        "title_j": "Chivalric Romance, Epic Myth & Narrative Saga",
         "cosine_similarity": 0.8599
       },
       {
         "pillar_i": 4,
-        "title_i": "Freedom / Battle / Pioneers",
+        "title_i": "War, Liberty, Abolition & Pioneer Spirit",
         "pillar_j": 6,
-        "title_j": "Love Love / Helen / Roses",
+        "title_j": "Romantic Passion, Roses & Aesthetic Lyricism",
         "cosine_similarity": 0.7553
       },
       {
         "pillar_i": 4,
-        "title_i": "Freedom / Battle / Pioneers",
+        "title_i": "War, Liberty, Abolition & Pioneer Spirit",
         "pillar_j": 7,
-        "title_j": "Sorrow / Divine / Leo",
+        "title_j": "Elegiac Mourning, Faith & Philosophical Devotion",
         "cosine_similarity": 0.8599
       },
       {
         "pillar_i": 4,
-        "title_i": "Freedom / Battle / Pioneers",
+        "title_i": "War, Liberty, Abolition & Pioneer Spirit",
         "pillar_j": 8,
-        "title_j": "Song / Bird / Sing",
+        "title_j": "Avian Lyric, Harmonious Music & Song",
         "cosine_similarity": 0.8153
       },
       {
         "pillar_i": 4,
-        "title_i": "Freedom / Battle / Pioneers",
+        "title_i": "War, Liberty, Abolition & Pioneer Spirit",
         "pillar_j": 9,
-        "title_j": "Sonnet / Poet / Meanings",
+        "title_j": "Italianate Sonnets, Poetic Form & Translation",
         "cosine_similarity": 0.7367
       },
       {
         "pillar_i": 4,
-        "title_i": "Freedom / Battle / Pioneers",
+        "title_i": "War, Liberty, Abolition & Pioneer Spirit",
         "pillar_j": 10,
-        "title_j": "Spoon River / Thomas / County",
+        "title_j": "Midwestern Realist Epitaphs & Small-Town Memory",
         "cosine_similarity": 0.7696
       },
       {
         "pillar_i": 5,
-        "title_i": "Quite / Marmion / King",
+        "title_i": "Chivalric Romance, Epic Myth & Narrative Saga",
         "pillar_j": 6,
-        "title_j": "Love Love / Helen / Roses",
+        "title_j": "Romantic Passion, Roses & Aesthetic Lyricism",
         "cosine_similarity": 0.8157
       },
       {
         "pillar_i": 5,
-        "title_i": "Quite / Marmion / King",
+        "title_i": "Chivalric Romance, Epic Myth & Narrative Saga",
         "pillar_j": 7,
-        "title_j": "Sorrow / Divine / Leo",
+        "title_j": "Elegiac Mourning, Faith & Philosophical Devotion",
         "cosine_similarity": 0.8376
       },
       {
         "pillar_i": 5,
-        "title_i": "Quite / Marmion / King",
+        "title_i": "Chivalric Romance, Epic Myth & Narrative Saga",
         "pillar_j": 8,
-        "title_j": "Song / Bird / Sing",
+        "title_j": "Avian Lyric, Harmonious Music & Song",
         "cosine_similarity": 0.8444
       },
       {
         "pillar_i": 5,
-        "title_i": "Quite / Marmion / King",
+        "title_i": "Chivalric Romance, Epic Myth & Narrative Saga",
         "pillar_j": 9,
-        "title_j": "Sonnet / Poet / Meanings",
+        "title_j": "Italianate Sonnets, Poetic Form & Translation",
         "cosine_similarity": 0.7557
       },
       {
         "pillar_i": 6,
-        "title_i": "Love Love / Helen / Roses",
+        "title_i": "Romantic Passion, Roses & Aesthetic Lyricism",
         "pillar_j": 7,
-        "title_j": "Sorrow / Divine / Leo",
+        "title_j": "Elegiac Mourning, Faith & Philosophical Devotion",
         "cosine_similarity": 0.8926
       },
       {
         "pillar_i": 6,
-        "title_i": "Love Love / Helen / Roses",
+        "title_i": "Romantic Passion, Roses & Aesthetic Lyricism",
         "pillar_j": 8,
-        "title_j": "Song / Bird / Sing",
+        "title_j": "Avian Lyric, Harmonious Music & Song",
         "cosine_similarity": 0.8605
       },
       {
         "pillar_i": 6,
-        "title_i": "Love Love / Helen / Roses",
+        "title_i": "Romantic Passion, Roses & Aesthetic Lyricism",
         "pillar_j": 9,
-        "title_j": "Sonnet / Poet / Meanings",
+        "title_j": "Italianate Sonnets, Poetic Form & Translation",
         "cosine_similarity": 0.8009
       },
       {
         "pillar_i": 6,
-        "title_i": "Love Love / Helen / Roses",
+        "title_i": "Romantic Passion, Roses & Aesthetic Lyricism",
         "pillar_j": 10,
-        "title_j": "Spoon River / Thomas / County",
+        "title_j": "Midwestern Realist Epitaphs & Small-Town Memory",
         "cosine_similarity": 0.7133
       },
       {
         "pillar_i": 7,
-        "title_i": "Sorrow / Divine / Leo",
+        "title_i": "Elegiac Mourning, Faith & Philosophical Devotion",
         "pillar_j": 8,
-        "title_j": "Song / Bird / Sing",
+        "title_j": "Avian Lyric, Harmonious Music & Song",
         "cosine_similarity": 0.8814
       },
       {
         "pillar_i": 7,
-        "title_i": "Sorrow / Divine / Leo",
+        "title_i": "Elegiac Mourning, Faith & Philosophical Devotion",
         "pillar_j": 9,
-        "title_j": "Sonnet / Poet / Meanings",
+        "title_j": "Italianate Sonnets, Poetic Form & Translation",
         "cosine_similarity": 0.8282
       },
       {
         "pillar_i": 7,
-        "title_i": "Sorrow / Divine / Leo",
+        "title_i": "Elegiac Mourning, Faith & Philosophical Devotion",
         "pillar_j": 10,
-        "title_j": "Spoon River / Thomas / County",
+        "title_j": "Midwestern Realist Epitaphs & Small-Town Memory",
         "cosine_similarity": 0.741
       },
       {
         "pillar_i": 8,
-        "title_i": "Song / Bird / Sing",
+        "title_i": "Avian Lyric, Harmonious Music & Song",
         "pillar_j": 9,
-        "title_j": "Sonnet / Poet / Meanings",
+        "title_j": "Italianate Sonnets, Poetic Form & Translation",
         "cosine_similarity": 0.826
       },
       {
         "pillar_i": 10,
-        "title_i": "Spoon River / Thomas / County",
+        "title_i": "Midwestern Realist Epitaphs & Small-Town Memory",
         "pillar_j": 11,
-        "title_j": "Person / Young Lady / Conduct",
+        "title_j": "Victorian Nonsense, Social Satire & Comic Persona",
         "cosine_similarity": 0.6918
       }
     ]
@@ -443,7 +455,8 @@
   "macro_pillars": [
     {
       "macro_id": 0,
-      "macro_title": "Jes / Yer / Ain",
+      "macro_title": "Dialect, Oral Ballad & Vernacular Verse",
+      "macro_keywords_summary": "Jes / Yer / Ain",
       "poem_count": 610,
       "percentage": 6.81,
       "corpus_prior_probability": 0.087,
@@ -451,12 +464,13 @@
       "cohesion_score": 0.893,
       "nearest_competing_distance": 0.2426,
       "member_facet_count": 2,
-      "top_keywords": "jes, yer, ain, huh, hit, jest, got, dis, spense, wid, goin, kin, bobs, den, soldier",
+      "top_keywords": "jes, yer, ain, huh, hit, jest, spense, dis, goin, wid, soldier, kin, ther, den, bloomin, roun, nothin, des, fer",
       "member_facet_ids": "4, 25"
     },
     {
       "macro_id": 1,
-      "macro_title": "Spring / Tree / Fruit",
+      "macro_title": "Seasonal Pastoral, Orchards & Arboreal Lyric",
+      "macro_keywords_summary": "Spring / Tree / Fruit",
       "poem_count": 734,
       "percentage": 8.2,
       "corpus_prior_probability": 0.0799,
@@ -464,12 +478,13 @@
       "cohesion_score": 0.8403,
       "nearest_competing_distance": 0.1342,
       "member_facet_count": 3,
-      "top_keywords": "spring, tree, fruit, winter, trees, peach, autumn, garden, bottle, leaves, apple, summer, remember remember, daisies, april",
+      "top_keywords": "spring, tree, fruit, winter, trees, peach, leaves, autumn, garden, bottle, apple, summer, daisies, april, orchard, wind, wood, hesperides, year, remember, seedling, snow, heigh, bough, cuddle",
       "member_facet_ids": "2, 34, 37"
     },
     {
       "macro_id": 2,
-      "macro_title": "Stars / Dream / Averted Eye",
+      "macro_title": "Nocturne, Cosmos & Mountain Sublime",
+      "macro_keywords_summary": "Stars / Dream / Averted Eye",
       "poem_count": 734,
       "percentage": 8.2,
       "corpus_prior_probability": 0.0789,
@@ -477,12 +492,13 @@
       "cohesion_score": 0.8582,
       "nearest_competing_distance": 0.123,
       "member_facet_count": 5,
-      "top_keywords": "stars, dream, averted eye, mountain, bim, moon, dreams, way, hills, hemlocks, night, dream dream, eternity, mountains, wonderland",
+      "top_keywords": "stars, dream, averted eye, mountain, bim, moon, dreams, way, hills, hemlocks, night, aedh, eternity, mountains, wonderland, dawn, dreamed, valley, floods, star, sleep, window, mountain stream, drowsy, sun",
       "member_facet_ids": "5, 20, 30, 40, 43"
     },
     {
       "macro_id": 3,
-      "macro_title": "Sea / River / Ship",
+      "macro_title": "Maritime, Waterways & Oceanic Voyages",
+      "macro_keywords_summary": "Sea / River / Ship",
       "poem_count": 580,
       "percentage": 6.48,
       "corpus_prior_probability": 0.0749,
@@ -490,12 +506,13 @@
       "cohesion_score": 0.806,
       "nearest_competing_distance": 0.123,
       "member_facet_count": 2,
-      "top_keywords": "sea, river, ship, water, sail, swans, waves, rivers, ships, water lilies, sailor, lilies, shore, lagoon, port",
+      "top_keywords": "sea, river, ship, water, sail, swans, waves, rivers, ships, water lilies, sailor, lilies, shore, lagoon, port, yell ham, wind, boats, ocean, brook",
       "member_facet_ids": "3, 39"
     },
     {
       "macro_id": 4,
-      "macro_title": "Freedom / Battle / Pioneers",
+      "macro_title": "War, Liberty, Abolition & Pioneer Spirit",
+      "macro_keywords_summary": "Freedom / Battle / Pioneers",
       "poem_count": 501,
       "percentage": 5.59,
       "corpus_prior_probability": 0.0689,
@@ -503,12 +520,13 @@
       "cohesion_score": 0.8618,
       "nearest_competing_distance": 0.1401,
       "member_facet_count": 2,
-      "top_keywords": "freedom, battle, pioneers, england, slavery, soldier, slave, war, flag, hamilton, boys home, burr, soldiers, liberty, fight",
+      "top_keywords": "freedom, battle, pioneers, england, slavery, soldier, slave, war, flag, hamilton, boys home, burr, soldiers, liberty, fight, union, march, honour, massachusetts",
       "member_facet_ids": "10, 12"
     },
     {
       "macro_id": 5,
-      "macro_title": "Quite / Marmion / King",
+      "macro_title": "Chivalric Romance, Epic Myth & Narrative Saga",
+      "macro_keywords_summary": "Think / Marmion / King",
       "poem_count": 2100,
       "percentage": 23.45,
       "corpus_prior_probability": 0.1812,
@@ -516,12 +534,13 @@
       "cohesion_score": 0.895,
       "nearest_competing_distance": 0.1401,
       "member_facet_count": 10,
-      "top_keywords": "quite, marmion, king, sea, beatrice, endymion, god, romney, light, katie, spirit, heaven, just, green, sigurd",
+      "top_keywords": "think, marmion, king, sea, beatrice, endymion, god, romney, light, katie, spirit, heaven, way, green, sigurd, ship, rome, forest, panthea, leigh, celia, human, town, flowers, sword",
       "member_facet_ids": "0, 1, 8, 9, 14, 22, 26, 28, 33, 38"
     },
     {
       "macro_id": 6,
-      "macro_title": "Love Love / Helen / Roses",
+      "macro_title": "Romantic Passion, Roses & Aesthetic Lyricism",
+      "macro_keywords_summary": "Love / Helen / Roses",
       "poem_count": 725,
       "percentage": 8.1,
       "corpus_prior_probability": 0.0738,
@@ -529,12 +548,13 @@
       "cohesion_score": 0.8239,
       "nearest_competing_distance": 0.1074,
       "member_facet_count": 6,
-      "top_keywords": "love love, love, helen, roses, doll, pierrot, lad, kiss, rose, jamie, eulalie, song, petals, grandma, hammer hammer",
+      "top_keywords": "love, helen, roses, doll, pierrot, kiss, lad, dreams love, rose, jamie, eulalie, lips, love speak, song, petals, grandma, lady, praise, lover, loved, dong, weave sunlight, mamma, reviewers, lovers",
       "member_facet_ids": "17, 19, 21, 32, 36, 42"
     },
     {
       "macro_id": 7,
-      "macro_title": "Sorrow / Divine / Leo",
+      "macro_title": "Elegiac Mourning, Faith & Philosophical Devotion",
+      "macro_keywords_summary": "Christ / Sorrow / Divine",
       "poem_count": 758,
       "percentage": 8.46,
       "corpus_prior_probability": 0.0756,
@@ -542,12 +562,13 @@
       "cohesion_score": 0.8551,
       "nearest_competing_distance": 0.1074,
       "member_facet_count": 7,
-      "top_keywords": "sorrow, divine, leo, immortality, let lean, mori, dawn, christ, god, death, pain, holy, camerado, memento, feel",
+      "top_keywords": "christ, sorrow, divine, immortality, let lean, mori, dawn, god, death, pain, holy, hast, camerado, memento, feel, memory, grief, calvary, live, strength, past, flame, prayer, tears, heavenly",
       "member_facet_ids": "11, 13, 18, 23, 31, 35, 41"
     },
     {
       "macro_id": 8,
-      "macro_title": "Song / Bird / Sing",
+      "macro_title": "Avian Lyric, Harmonious Music & Song",
+      "macro_keywords_summary": "Song / Bird / Music",
       "poem_count": 568,
       "percentage": 6.34,
       "corpus_prior_probability": 0.0667,
@@ -555,12 +576,13 @@
       "cohesion_score": 0.8728,
       "nearest_competing_distance": 0.1186,
       "member_facet_count": 5,
-      "top_keywords": "song, bird, sing, music, sing song, songs, banner, lark, jubilate, voice, pennant, nest, hey, drums, dud",
+      "top_keywords": "song, bird, sing, music, sing song, songs, banner, lark, jubilate, voice, pennant, nest, hey, drums, dud, singing, star west, robin, save queen, nightingale, god save, land, skylark, voices, caged",
       "member_facet_ids": "15, 24, 27, 29, 44"
     },
     {
       "macro_id": 9,
-      "macro_title": "Sonnet / Poet / Meanings",
+      "macro_title": "Italianate Sonnets, Poetic Form & Translation",
+      "macro_keywords_summary": "Sonnet / Poet / Meanings",
       "poem_count": 220,
       "percentage": 2.46,
       "corpus_prior_probability": 0.054,
@@ -573,7 +595,8 @@
     },
     {
       "macro_id": 10,
-      "macro_title": "Spoon River / Thomas / County",
+      "macro_title": "Midwestern Realist Epitaphs & Small-Town Memory",
+      "macro_keywords_summary": "Spoon River / County / Money",
       "poem_count": 625,
       "percentage": 6.98,
       "corpus_prior_probability": 0.0752,
@@ -581,12 +604,13 @@
       "cohesion_score": 1.0,
       "nearest_competing_distance": 0.2304,
       "member_facet_count": 1,
-      "top_keywords": "spoon river, spoon, river, thomas, county, money, judge, court house, peoria, cedar tree",
+      "top_keywords": "spoon river, spoon, river, county, money, judge, court house, peoria, cedar tree, pantier",
       "member_facet_ids": "6"
     },
     {
       "macro_id": 11,
-      "macro_title": "Person / Young Lady / Conduct",
+      "macro_title": "Victorian Nonsense, Social Satire & Comic Persona",
+      "macro_keywords_summary": "Person / Young Lady / Conduct",
       "poem_count": 800,
       "percentage": 8.93,
       "corpus_prior_probability": 0.0838,

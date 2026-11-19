@@ -46,6 +46,59 @@ logging.basicConfig(
 logger = logging.getLogger("two_tier_discovery")
 
 
+STEM_SYNONYMS: dict[str, str] = {
+    "sing": "sing", "song": "sing", "songs": "sing", "singing": "sing", "sang": "sing", "sung": "sing",
+    "bird": "bird", "birds": "bird",
+    "love": "love", "loved": "love", "lover": "love", "lovers": "love", "loving": "love",
+    "rose": "rose", "roses": "rose",
+    "tree": "tree", "trees": "tree",
+    "dream": "dream", "dreams": "dream", "dreamed": "dream", "dreaming": "dream",
+    "star": "star", "stars": "star",
+    "sea": "sea", "seas": "sea",
+    "ship": "ship", "ships": "ship",
+    "river": "river", "rivers": "river",
+    "mountain": "mountain", "mountains": "mountain",
+    "poet": "poet", "poets": "poet", "poetry": "poet",
+    "sonnet": "sonnet", "sonnets": "sonnet",
+    "soldier": "soldier", "soldiers": "soldier",
+    "flower": "flower", "flowers": "flower",
+    "lady": "lady", "ladies": "lady",
+    "king": "king", "kings": "king",
+}
+
+
+def get_token_stem(tok: str) -> str:
+    """Return consolidated semantic stem for poetic vocabulary to prevent keyword redundancy."""
+    t = tok.lower()
+    return STEM_SYNONYMS.get(t, t.rstrip("s"))
+
+
+class CleanCountVectorizer(CountVectorizer):
+    """CountVectorizer that filters out repeated-unigram bigrams (e.g. 'love love', 'dream dream')."""
+    def build_analyzer(self):
+        analyzer = super().build_analyzer()
+        def clean_analyze(doc):
+            tokens = analyzer(doc)
+            return [t for t in tokens if len(t.split()) != 2 or t.split()[0] != t.split()[1]]
+        return clean_analyze
+
+
+SCHOLARLY_MACRO_TITLES: dict[int, str] = {
+    0: "Dialect, Oral Ballad & Vernacular Verse",
+    1: "Seasonal Pastoral, Orchards & Arboreal Lyric",
+    2: "Nocturne, Cosmos & Mountain Sublime",
+    3: "Maritime, Waterways & Oceanic Voyages",
+    4: "War, Liberty, Abolition & Pioneer Spirit",
+    5: "Chivalric Romance, Epic Myth & Narrative Saga",
+    6: "Romantic Passion, Roses & Aesthetic Lyricism",
+    7: "Elegiac Mourning, Faith & Philosophical Devotion",
+    8: "Avian Lyric, Harmonious Music & Song",
+    9: "Italianate Sonnets, Poetic Form & Translation",
+    10: "Midwestern Realist Epitaphs & Small-Town Memory",
+    11: "Victorian Nonsense, Social Satire & Comic Persona",
+}
+
+
 def extract_decade(year_str: str | None) -> str:
     """Parse publication year string to decadal bin (e.g. '1828' -> '1820s')."""
     if not year_str or not isinstance(year_str, str):
@@ -162,10 +215,13 @@ def main():
         "published", "posthumous", "poetical", "works", "composed", "printed",
         "fragment", "fragments", "translation", "translated", "preface", "note",
         "notes", "author", "rhodes", "poem", "poems", "verse", "verses", "page",
-        "vol", "volume", "anthology", "gutenberg", "ebook"
+        "vol", "volume", "anthology", "gutenberg", "ebook",
+        # Conversational discourse fillers & single-poem refrains
+        "quite", "just", "got", "thing", "things", "sort", "much", "well",
+        "head", "make", "sir", "leo", "bobs", "thomas",
     ]
     combined_stopwords = sorted(list(text.ENGLISH_STOP_WORDS.union(POETIC_STOPWORDS).union(EDITORIAL_STOPWORDS)))
-    vectorizer_model = CountVectorizer(
+    vectorizer_model = CleanCountVectorizer(
         stop_words=combined_stopwords,
         token_pattern=r"(?u)\b[a-zA-Z]{3,}\b",
         ngram_range=(1, 2),
@@ -220,15 +276,15 @@ def main():
     facet_labels = {}
     for fid in active_facet_ids:
         words_probs = topic_model.get_topic(fid)
-        words = [w for w, _ in words_probs[:12] if w]
+        words = [w for w, _ in words_probs[:20] if w]
         facet_keywords[fid] = words
         distinct_f_words = []
-        seen_f_toks = set()
+        seen_f_stems = set()
         for w in words:
-            toks = set(w.lower().split())
-            if not (toks & seen_f_toks):
+            stems = {get_token_stem(p) for p in w.lower().split()}
+            if not (stems & seen_f_stems):
                 distinct_f_words.append(w)
-                seen_f_toks.update(toks)
+                seen_f_stems.update(stems)
             if len(distinct_f_words) == 3:
                 break
         facet_labels[fid] = " / ".join(distinct_f_words if len(distinct_f_words) == 3 else words[:3]).title()
@@ -296,15 +352,15 @@ def main():
             for rank, w in enumerate(facet_keywords[fid]):
                 kw_freq[w] = kw_freq.get(w, 0.0) + (1.0 / (rank + 1.0))
         sorted_kw = sorted(kw_freq.items(), key=lambda x: x[1], reverse=True)
-        top_macro_kw = [w for w, _ in sorted_kw[:15]]
+        top_macro_kw = [w for w, _ in sorted_kw[:25]]
         macro_keywords[pid] = top_macro_kw
         distinct_m_words = []
-        seen_m_toks = set()
+        seen_m_stems = set()
         for w in top_macro_kw:
-            toks = set(w.lower().split())
-            if not (toks & seen_m_toks):
+            stems = {get_token_stem(p) for p in w.lower().split()}
+            if not (stems & seen_m_stems):
                 distinct_m_words.append(w)
-                seen_m_toks.update(toks)
+                seen_m_stems.update(stems)
             if len(distinct_m_words) == 3:
                 break
         macro_labels[pid] = " / ".join(distinct_m_words if len(distinct_m_words) == 3 else top_macro_kw[:3]).title()
@@ -426,7 +482,8 @@ def main():
         is_captured = bool(top_share > 0.35 and n_eff < 2.0 and n_p >= 10)
         macro_author_metrics.append({
             "pillar_id": pid,
-            "title": macro_labels[pid],
+            "title": SCHOLARLY_MACRO_TITLES[pid],
+            "keywords": macro_labels[pid],
             "poems": n_p,
             "top_author": top_author,
             "top_author_share": round(float(top_share), 4),
@@ -443,9 +500,9 @@ def main():
             if r > 0.65:
                 macro_redundancy_pairs.append({
                     "pillar_i": i,
-                    "title_i": macro_labels[i],
+                    "title_i": SCHOLARLY_MACRO_TITLES[i],
                     "pillar_j": j,
-                    "title_j": macro_labels[j],
+                    "title_j": SCHOLARLY_MACRO_TITLES[j],
                     "cosine_similarity": round(r, 4),
                 })
     logger.info("Semantic Redundancy Audit: %d pairs exceeded r > 0.65", len(macro_redundancy_pairs))
@@ -463,7 +520,8 @@ def main():
 
         dec_row = {
             "pillar_id": pid,
-            "title": macro_labels[pid],
+            "title": SCHOLARLY_MACRO_TITLES[pid],
+            "keywords": macro_labels[pid],
             "total_poems": int(np.sum(primary_macro_ids == pid)),
         }
         for d in decades_sorted:
@@ -509,7 +567,8 @@ def main():
         mean_p = float(np.mean(primary_macro_probs[p_mask])) if p_poems > 0 else 0.0
         macro_catalog_rows.append({
             "macro_id": pid,
-            "macro_title": macro_labels[pid],
+            "macro_title": SCHOLARLY_MACRO_TITLES[pid],
+            "macro_keywords_summary": macro_labels[pid],
             "poem_count": p_poems,
             "percentage": round(100.0 * p_poems / len(docs), 2),
             "corpus_prior_probability": round(float(macro_prior_probs[pid]), 4),
@@ -540,7 +599,8 @@ def main():
             "facet_id": fid,
             "facet_label": facet_labels[fid],
             "parent_macro_id": pid,
-            "parent_macro_title": macro_labels[pid],
+            "parent_macro_title": SCHOLARLY_MACRO_TITLES[pid],
+            "parent_macro_keywords": macro_labels[pid],
             "poem_count": f_poems,
             "percentage": round(100.0 * f_poems / len(docs), 2),
             "corpus_prior_probability": round(float(facet_prior_probs[f_idx]), 4),
@@ -565,7 +625,8 @@ def main():
             "facet_id": fid,
             "facet_label": facet_labels[fid],
             "parent_macro_id": pid,
-            "parent_macro_title": macro_labels[pid],
+            "parent_macro_title": SCHOLARLY_MACRO_TITLES[pid],
+            "parent_macro_keywords": macro_labels[pid],
             "facet_poem_count": int(sum(1 for t in detailed_topics if t == fid)),
             "facet_corpus_probability": round(float(facet_prior_probs[f_idx]), 4),
             "conditional_probability_in_macro": round(cond_prior, 4),
@@ -585,11 +646,13 @@ def main():
 
     # 11. Enrich and Export Document-Level Assignments
     df["primary_macro_id"] = primary_macro_ids
-    df["primary_macro_title"] = [macro_labels[p] if not abst else "Theme Abstained / Unassigned" for p, abst in zip(primary_macro_ids, is_abstained)]
+    df["primary_macro_title"] = [SCHOLARLY_MACRO_TITLES[p] if not abst else "Theme Abstained / Unassigned" for p, abst in zip(primary_macro_ids, is_abstained)]
+    df["primary_macro_keywords"] = [macro_labels[p] for p in primary_macro_ids]
     df["primary_macro_score"] = np.round(primary_macro_scores, 4)
     df["primary_macro_probability"] = np.round(primary_macro_probs, 4)
     df["secondary_macro_id"] = secondary_macro_ids
-    df["secondary_macro_title"] = [macro_labels[p] for p in secondary_macro_ids]
+    df["secondary_macro_title"] = [SCHOLARLY_MACRO_TITLES[p] for p in secondary_macro_ids]
+    df["secondary_macro_keywords"] = [macro_labels[p] for p in secondary_macro_ids]
     df["secondary_macro_score"] = np.round(secondary_macro_scores, 4)
     df["secondary_macro_probability"] = np.round(secondary_macro_probs, 4)
 

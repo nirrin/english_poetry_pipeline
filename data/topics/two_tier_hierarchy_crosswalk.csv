@@ -1,46 +1,46 @@
-facet_id,facet_label,parent_macro_id,parent_macro_title,facet_poem_count,facet_corpus_probability,conditional_probability_in_macro,parent_macro_probability,parent_cohesion,parent_comp_distance
-0,Quite / Just / Think,5,Quite / Marmion / King,466,0.0361,0.1279,0.1812,0.895,0.1401
-1,Marmion / Green / Flowers,5,Quite / Marmion / King,395,0.0239,0.0845,0.1812,0.895,0.1401
-2,Spring / Winter / Autumn,1,Spring / Tree / Fruit,396,0.0266,0.4036,0.0799,0.8403,0.1342
-3,Sea / Ship / Sail,3,Sea / River / Ship,234,0.0253,0.5523,0.0749,0.806,0.123
-4,Jes / Huh / Hit,0,Jes / Yer / Ain,145,0.0244,0.495,0.087,0.893,0.2426
-5,Stars / Moon / Night,2,Stars / Dream / Averted Eye,252,0.0274,0.2722,0.0789,0.8582,0.123
-6,Spoon River / Thomas / County,10,Spoon River / Thomas / County,153,0.0292,1.0,0.0752,1.0,0.2304
-7,Person / Young Lady / Conduct,11,Person / Young Lady / Conduct,129,0.035,1.0,0.0838,1.0,0.3082
-8,King / Sigurd / Sword,5,Quite / Marmion / King,319,0.0359,0.1269,0.1812,0.895,0.1401
-9,Sea / Ship / Ships,5,Quite / Marmion / King,169,0.0189,0.0669,0.1812,0.895,0.1401
-10,Freedom / Pioneers / Slavery,4,Freedom / Battle / Pioneers,139,0.0184,0.4867,0.0689,0.8618,0.1401
-11,Sorrow / Pain / Grief,7,Sorrow / Divine / Leo,273,0.0167,0.1259,0.0756,0.8551,0.1074
-12,Battle / England / Soldier,4,Freedom / Battle / Pioneers,212,0.0194,0.5133,0.0689,0.8618,0.1401
-13,Divine / Holy / God,7,Sorrow / Divine / Leo,272,0.0177,0.1339,0.0756,0.8551,0.1074
-14,Beatrice / Rome / Lucretia,5,Quite / Marmion / King,160,0.0173,0.0611,0.1812,0.895,0.1401
-15,Song / Banner / Pennant,8,Song / Bird / Sing,258,0.0141,0.1678,0.0667,0.8728,0.1186
-16,Sonnet / Poet / Meanings,9,Sonnet / Poet / Meanings,83,0.0146,1.0,0.054,1.0,0.1718
-17,Love Love / Kiss / Lips,6,Love Love / Helen / Roses,193,0.0229,0.1865,0.0738,0.8239,0.1074
-18,Leo / Christ / Hast,7,Sorrow / Divine / Leo,189,0.0219,0.1655,0.0756,0.8551,0.1074
-19,Love / Song / Loved,6,Love Love / Helen / Roses,235,0.0286,0.2325,0.0738,0.8239,0.1074
-20,Dream / Dreams / Aedh,2,Stars / Dream / Averted Eye,145,0.019,0.1888,0.0789,0.8582,0.123
-21,Roses / Rose / Petals,6,Love Love / Helen / Roses,134,0.022,0.1792,0.0738,0.8239,0.1074
-22,Endymion / Forest / Hiawatha,5,Quite / Marmion / King,245,0.0282,0.0997,0.1812,0.895,0.1401
-23,Immortality / Death / Live,7,Sorrow / Divine / Leo,149,0.0222,0.1673,0.0756,0.8551,0.1074
-24,Bird / Lark / Song,8,Song / Bird / Sing,178,0.0169,0.2002,0.0667,0.8728,0.1186
-25,Yer / Ain / Jest,0,Jes / Yer / Ain,69,0.0249,0.505,0.087,0.893,0.2426
-26,God / Panthea / Heaven,5,Quite / Marmion / King,285,0.0311,0.1101,0.1812,0.895,0.1401
-27,Music / Jubilate / Song,8,Song / Bird / Sing,197,0.0163,0.1937,0.0667,0.8728,0.1186
-28,Romney / Leigh / Marian,5,Quite / Marmion / King,323,0.0344,0.1217,0.1812,0.895,0.1401
-29,Sing Song / Bird / Nest,8,Song / Bird / Sing,78,0.0174,0.2059,0.0667,0.8728,0.1186
-30,Averted Eye / Way / Eternity,2,Stars / Dream / Averted Eye,167,0.0183,0.1815,0.0789,0.8582,0.123
-31,Let Lean / Camerado / Head Lap,7,Sorrow / Divine / Leo,119,0.0235,0.1776,0.0756,0.8551,0.1074
-32,Helen / Jamie / Grandma,6,Love Love / Helen / Roses,132,0.0175,0.1425,0.0738,0.8239,0.1074
-33,Light / Spirit / Heaven,5,Quite / Marmion / King,323,0.0295,0.1043,0.1812,0.895,0.1401
-34,Tree / Trees / Garden,1,Spring / Tree / Fruit,109,0.0183,0.2772,0.0799,0.8403,0.1342
-35,Mori / Memento / Past,7,Sorrow / Divine / Leo,66,0.0166,0.125,0.0756,0.8551,0.1074
-36,Doll / Eulalie / Hammer Hammer,6,Love Love / Helen / Roses,137,0.016,0.1303,0.0738,0.8239,0.1074
-37,Fruit / Peach / Bottle,1,Spring / Tree / Fruit,57,0.021,0.3192,0.0799,0.8403,0.1342
-38,Katie / Celia / Max,5,Quite / Marmion / King,229,0.0274,0.0969,0.1812,0.895,0.1401
-39,River / Water / Swans,3,Sea / River / Ship,72,0.0205,0.4477,0.0749,0.806,0.123
-40,Mountain / Hills / Mountains,2,Stars / Dream / Averted Eye,83,0.0136,0.1349,0.0789,0.8582,0.123
-41,Dawn / Feel / Flame,7,Sorrow / Divine / Leo,177,0.0139,0.1048,0.0756,0.8551,0.1074
-42,Pierrot / Lad / Praise,6,Love Love / Helen / Roses,104,0.0159,0.129,0.0738,0.8239,0.1074
-43,Bim / Hemlocks / Wonderland,2,Stars / Dream / Averted Eye,85,0.0224,0.2226,0.0789,0.8582,0.123
-44,Sing / Songs / Hey,8,Song / Bird / Sing,97,0.0196,0.2323,0.0667,0.8728,0.1186
+facet_id,facet_label,parent_macro_id,parent_macro_title,parent_macro_keywords,facet_poem_count,facet_corpus_probability,conditional_probability_in_macro,parent_macro_probability,parent_cohesion,parent_comp_distance
+0,Think / Way / Town,5,"Chivalric Romance, Epic Myth & Narrative Saga",Think / Marmion / King,466,0.0361,0.1279,0.1812,0.895,0.1401
+1,Marmion / Green / Flowers,5,"Chivalric Romance, Epic Myth & Narrative Saga",Think / Marmion / King,395,0.0239,0.0845,0.1812,0.895,0.1401
+2,Spring / Winter / Autumn,1,"Seasonal Pastoral, Orchards & Arboreal Lyric",Spring / Tree / Fruit,396,0.0266,0.4036,0.0799,0.8403,0.1342
+3,Sea / Ship / Sail,3,"Maritime, Waterways & Oceanic Voyages",Sea / River / Ship,234,0.0253,0.5523,0.0749,0.806,0.123
+4,Jes / Huh / Hit,0,"Dialect, Oral Ballad & Vernacular Verse",Jes / Yer / Ain,145,0.0244,0.495,0.087,0.893,0.2426
+5,Stars / Moon / Night,2,"Nocturne, Cosmos & Mountain Sublime",Stars / Dream / Averted Eye,252,0.0274,0.2722,0.0789,0.8582,0.123
+6,Spoon River / County / Money,10,Midwestern Realist Epitaphs & Small-Town Memory,Spoon River / County / Money,153,0.0292,1.0,0.0752,1.0,0.2304
+7,Person / Young Lady / Conduct,11,"Victorian Nonsense, Social Satire & Comic Persona",Person / Young Lady / Conduct,129,0.035,1.0,0.0838,1.0,0.3082
+8,King / Sigurd / Sword,5,"Chivalric Romance, Epic Myth & Narrative Saga",Think / Marmion / King,319,0.0359,0.1269,0.1812,0.895,0.1401
+9,Sea / Ship / Shore,5,"Chivalric Romance, Epic Myth & Narrative Saga",Think / Marmion / King,169,0.0189,0.0669,0.1812,0.895,0.1401
+10,Freedom / Pioneers / Slavery,4,"War, Liberty, Abolition & Pioneer Spirit",Freedom / Battle / Pioneers,139,0.0184,0.4867,0.0689,0.8618,0.1401
+11,Sorrow / Pain / Grief,7,"Elegiac Mourning, Faith & Philosophical Devotion",Christ / Sorrow / Divine,273,0.0167,0.1259,0.0756,0.8551,0.1074
+12,Battle / England / Soldier,4,"War, Liberty, Abolition & Pioneer Spirit",Freedom / Battle / Pioneers,212,0.0194,0.5133,0.0689,0.8618,0.1401
+13,Divine / Holy / God,7,"Elegiac Mourning, Faith & Philosophical Devotion",Christ / Sorrow / Divine,272,0.0177,0.1339,0.0756,0.8551,0.1074
+14,Beatrice / Rome / Lucretia,5,"Chivalric Romance, Epic Myth & Narrative Saga",Think / Marmion / King,160,0.0173,0.0611,0.1812,0.895,0.1401
+15,Song / Banner / Pennant,8,"Avian Lyric, Harmonious Music & Song",Song / Bird / Music,258,0.0141,0.1678,0.0667,0.8728,0.1186
+16,Sonnet / Poet / Meanings,9,"Italianate Sonnets, Poetic Form & Translation",Sonnet / Poet / Meanings,83,0.0146,1.0,0.054,1.0,0.1718
+17,Love / Kiss / Lips,6,"Romantic Passion, Roses & Aesthetic Lyricism",Love / Helen / Roses,193,0.0229,0.1865,0.0738,0.8239,0.1074
+18,Christ / Hast / Calvary,7,"Elegiac Mourning, Faith & Philosophical Devotion",Christ / Sorrow / Divine,189,0.0219,0.1655,0.0756,0.8551,0.1074
+19,Love / Song / Kiss,6,"Romantic Passion, Roses & Aesthetic Lyricism",Love / Helen / Roses,235,0.0286,0.2325,0.0738,0.8239,0.1074
+20,Dream / Aedh / Sleep,2,"Nocturne, Cosmos & Mountain Sublime",Stars / Dream / Averted Eye,145,0.019,0.1888,0.0789,0.8582,0.123
+21,Roses / Petals / Dong,6,"Romantic Passion, Roses & Aesthetic Lyricism",Love / Helen / Roses,134,0.022,0.1792,0.0738,0.8239,0.1074
+22,Endymion / Forest / Hiawatha,5,"Chivalric Romance, Epic Myth & Narrative Saga",Think / Marmion / King,245,0.0282,0.0997,0.1812,0.895,0.1401
+23,Immortality / Death / Live,7,"Elegiac Mourning, Faith & Philosophical Devotion",Christ / Sorrow / Divine,149,0.0222,0.1673,0.0756,0.8551,0.1074
+24,Bird / Lark / Song,8,"Avian Lyric, Harmonious Music & Song",Song / Bird / Music,178,0.0169,0.2002,0.0667,0.8728,0.1186
+25,Yer / Ain / Jest,0,"Dialect, Oral Ballad & Vernacular Verse",Jes / Yer / Ain,69,0.0249,0.505,0.087,0.893,0.2426
+26,God / Panthea / Heaven,5,"Chivalric Romance, Epic Myth & Narrative Saga",Think / Marmion / King,285,0.0311,0.1101,0.1812,0.895,0.1401
+27,Music / Jubilate / Song,8,"Avian Lyric, Harmonious Music & Song",Song / Bird / Music,197,0.0163,0.1937,0.0667,0.8728,0.1186
+28,Romney / Leigh / Marian,5,"Chivalric Romance, Epic Myth & Narrative Saga",Think / Marmion / King,323,0.0344,0.1217,0.1812,0.895,0.1401
+29,Sing Song / Bird / Nest,8,"Avian Lyric, Harmonious Music & Song",Song / Bird / Music,78,0.0174,0.2059,0.0667,0.8728,0.1186
+30,Averted Eye / Way / Eternity,2,"Nocturne, Cosmos & Mountain Sublime",Stars / Dream / Averted Eye,167,0.0183,0.1815,0.0789,0.8582,0.123
+31,Let Lean / Camerado / Strength,7,"Elegiac Mourning, Faith & Philosophical Devotion",Christ / Sorrow / Divine,119,0.0235,0.1776,0.0756,0.8551,0.1074
+32,Helen / Jamie / Grandma,6,"Romantic Passion, Roses & Aesthetic Lyricism",Love / Helen / Roses,132,0.0175,0.1425,0.0738,0.8239,0.1074
+33,Light / Spirit / Heaven,5,"Chivalric Romance, Epic Myth & Narrative Saga",Think / Marmion / King,323,0.0295,0.1043,0.1812,0.895,0.1401
+34,Tree / Garden / Leaves,1,"Seasonal Pastoral, Orchards & Arboreal Lyric",Spring / Tree / Fruit,109,0.0183,0.2772,0.0799,0.8403,0.1342
+35,Mori / Memento / Past,7,"Elegiac Mourning, Faith & Philosophical Devotion",Christ / Sorrow / Divine,66,0.0166,0.125,0.0756,0.8551,0.1074
+36,Doll / Eulalie / Lady,6,"Romantic Passion, Roses & Aesthetic Lyricism",Love / Helen / Roses,137,0.016,0.1303,0.0738,0.8239,0.1074
+37,Fruit / Peach / Bottle,1,"Seasonal Pastoral, Orchards & Arboreal Lyric",Spring / Tree / Fruit,57,0.021,0.3192,0.0799,0.8403,0.1342
+38,Katie / Celia / Max,5,"Chivalric Romance, Epic Myth & Narrative Saga",Think / Marmion / King,229,0.0274,0.0969,0.1812,0.895,0.1401
+39,River / Water / Swans,3,"Maritime, Waterways & Oceanic Voyages",Sea / River / Ship,72,0.0205,0.4477,0.0749,0.806,0.123
+40,Mountain / Hills / Valley,2,"Nocturne, Cosmos & Mountain Sublime",Stars / Dream / Averted Eye,83,0.0136,0.1349,0.0789,0.8582,0.123
+41,Dawn / Feel / Flame,7,"Elegiac Mourning, Faith & Philosophical Devotion",Christ / Sorrow / Divine,177,0.0139,0.1048,0.0756,0.8551,0.1074
+42,Pierrot / Lad / Praise,6,"Romantic Passion, Roses & Aesthetic Lyricism",Love / Helen / Roses,104,0.0159,0.129,0.0738,0.8239,0.1074
+43,Bim / Hemlocks / Wonderland,2,"Nocturne, Cosmos & Mountain Sublime",Stars / Dream / Averted Eye,85,0.0224,0.2226,0.0789,0.8582,0.123
+44,Sing / Hey / Save Queen,8,"Avian Lyric, Harmonious Music & Song",Song / Bird / Music,97,0.0196,0.2323,0.0667,0.8728,0.1186

@@ -39,14 +39,14 @@ macro_sim = cosine_similarity(macro_centroids)
 
 # Clean, scholarly display names for the 12 Macro Pillars
 MACRO_TITLES = {
-    0: "Dialect & Soldier Ballads",
+    0: "Dialect, Ballad & Vernacular",
     1: "Seasonal Pastoral & Orchards",
     2: "Nocturne, Cosmos & Dreams",
-    3: "Maritime & Waterways",
+    3: "Maritime & Oceanic Voyages",
     4: "War, Liberty & Pioneers",
-    5: "Chivalric Romance & Epic Myth",
-    6: "Romantic Love & Garden Roses",
-    7: "Elegiac Grief & Devotion",
+    5: "Chivalric Romance & Epic Saga",
+    6: "Romantic Passion & Roses",
+    7: "Elegiac Mourning & Devotion",
     8: "Avian Lyric & Melodic Song",
     9: "Italianate Sonnets & Poetics",
     10: "Midwestern Realist Epitaphs",
@@ -430,10 +430,13 @@ for _, m_row in macro_df.iterrows():
     svg_lines.append(f'    <text x="0" y="{max(12, int(r*0.28))}" font-size="{max(10, int(r*0.26))}" font-weight="700" fill="{col_light}" text-anchor="middle">{prior_p*100:.1f}%</text>')
     
     # Attached Label Card (Below or Above)
-    card_y = -(r + 34) if m_id in [5, 7, 8, 0, 3] else (r + 14)
+    card_y = -(r + 44) if m_id in [5, 7, 8, 0, 3] else (r + 14)
+    kw_anchor = html.escape(str(m_row.get("macro_keywords_summary", "")))
     svg_lines.append(f'    <g transform="translate(0, {card_y:.1f})">')
-    svg_lines.append(f'      <text x="0" y="0" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">{m_title}</text>')
+    svg_lines.append(f'      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">{m_title}</text>')
     svg_lines.append(f'      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">{facets_cnt} Facet{"s" if facets_cnt > 1 else ""} • {poems_cnt:,} Poems ({prior_p*100:.1f}%)</text>')
+    if kw_anchor and kw_anchor != "nan":
+        svg_lines.append(f'      <text x="0" y="27" font-size="9" font-style="italic" fill="{col_light}" text-anchor="middle">[{kw_anchor}]</text>')
     svg_lines.append('    </g>')
     svg_lines.append('  </g>')
 svg_lines.append('</g>')
