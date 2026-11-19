@@ -67,6 +67,13 @@ Execute, validate, and document the **Two-Tier Topic Discovery Architecture** ac
     - Updated [poetry_topic_discovery.md](file:///var/home/nir/workspace/english_poetry_pipeline/poetry_topic_discovery.md) with complete metrics, the new two-layer 12 Macro Pillars catalog, the 45 Granular Facets breakdown, decadal trajectories, Lear nonsense emergence, and pie/donut visualization assets.
     - All codebase artifacts committed and synchronized with remote repository (`origin/main`).
 
+11. **Parsed Poem Export Quality Checks** (Commit `d9edd86`):
+    - Split the frozen parser-boundary regression into one pytest case per reviewed book, so pytest reports progress across the 71 source-reviewed books.
+    - Added standalone author-credit cleanup to the Parquet builder and a per-book regression covering all 150 Corpus B books. The test allows the intentional “Walt Whitman” signature at the end of `[Come, said my soul]`.
+    - Regenerated [data/corpus/parsed_poems.parquet](file:///var/home/nir/workspace/english_poetry_pipeline/data/corpus/parsed_poems.parquet): 8,955 poems from all 150 books; exact source-profile transforms are applied where the parsed span matches the hash-bound profile.
+    - The author-credit test passed: 150 passed. A full suite run before this addition passed 246 tests, with 14 warnings and 3 subtests.
+    - Checked all 113 Edward Lear poems in the export; none contains “Lear” as a word in its poem text.
+
 ---
 
 ## Macro & Facet Architecture: Theoretical Reasoning, Building Workflow & Mathematical Foundations
@@ -241,6 +248,7 @@ To satisfy Kolmogorov probability axioms ($\sum_{p=1}^K \Pr = 1.0$ and $\Pr \ge 
 
 ## Files Created / Modified
 
+- [REMOTE.md](file:///var/home/nir/workspace/english_poetry_pipeline/REMOTE.md) (Technical assessment and migration plan for remote GPU execution with 16 GB vRAM)
 - [SESSION_STATUS.md](file:///var/home/nir/workspace/english_poetry_pipeline/SESSION_STATUS.md) (Updated with full project state, theoretical reasoning, building workflow, and mathematical formulations)
 - [poetry_topic_discovery.md](file:///var/home/nir/workspace/english_poetry_pipeline/poetry_topic_discovery.md) (Updated with clean metrics, catalogs, Shelley dissolution, and Section 7 visual assets)
 - [scripts/30_run_two_tier_discovery.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/30_run_two_tier_discovery.py) (Two-tier workflow with CleanCountVectorizer, stem synonyms, and two-layer titles)
