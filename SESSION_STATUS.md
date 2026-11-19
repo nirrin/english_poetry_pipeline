@@ -53,7 +53,12 @@ Execute, validate, and document the **Two-Tier Topic Discovery Architecture** ac
      - Panel C: 12-Panel Small Multiples Grid showing each macro's volume, peak decade, and trajectory.
    - Generated interactive standalone vector SVG dashboard: [outputs/topic_discovery/macro_trends_over_time.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/macro_trends_over_time.svg) (and mirrored to [data/topics/macro_trends_over_time.svg](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/macro_trends_over_time.svg)) with responsive dark-mode styling, glowing lines, hover tooltips, and 100% valid XML.
 
-8. **Documentation Synchronized**:
+8. **Macro Thematic Donut & Pie Chart Dashboards**:
+   - Developed [scripts/33_plot_macro_pie_chart.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/33_plot_macro_pie_chart.py) to visualize the relative volume and prior probabilities across the 12 Macro Pillars.
+   - Generated high-resolution 300 DPI composite figure: [outputs/topic_discovery/macro_pie_chart.png](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/macro_pie_chart.png) featuring a publication-grade donut chart with slice explode on M5 (Chivalric Romance, 23.5%) and a comprehensive structured metric breakdown table.
+   - Generated interactive standalone vector SVG dashboard: [outputs/topic_discovery/macro_pie_chart.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/macro_pie_chart.svg) (and mirrored to [data/topics/macro_pie_chart.svg](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/macro_pie_chart.svg)) with responsive dark-mode styling, hover zoom, rich tooltip metadata, central volume badge, and two-column summary cards.
+
+9. **Documentation Synchronized**:
    - Updated [poetry_topic_discovery.md](file:///var/home/nir/workspace/english_poetry_pipeline/poetry_topic_discovery.md) with complete metrics, the new two-layer 12 Macro Pillars catalog, the 45 Granular Facets breakdown, decadal trajectories, and Shelley reflection audits.
 
 ---
@@ -110,4 +115,7 @@ Execute, validate, and document the **Two-Tier Topic Discovery Architecture** ac
 - `scripts/32_plot_macros_over_time.py` (Temporal trajectory renderer for PNG and SVG)
 - `outputs/topic_discovery/macro_trends_over_time.png` (Publication-grade 300 DPI composite figure)
 - `outputs/topic_discovery/macro_trends_over_time.svg` (Interactive standalone SVG temporal dashboard)
-- `data/topics/macro_trends_over_time.svg` (Catalog mirrored copy of temporal SVG)
+- `scripts/33_plot_macro_pie_chart.py` (Macro pie and donut chart generator for PNG and SVG)
+- `outputs/topic_discovery/macro_pie_chart.png` (Publication-grade 300 DPI donut chart figure)
+- `outputs/topic_discovery/macro_pie_chart.svg` (Interactive standalone SVG donut dashboard)
+- `data/topics/macro_pie_chart.svg` (Catalog mirrored copy of donut SVG)
