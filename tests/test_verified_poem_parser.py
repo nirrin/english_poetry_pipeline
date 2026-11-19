@@ -183,70 +183,58 @@ def test_verified_hemans_fragments_stop_at_the_printed_excerpt_boundary(title_fr
     assert _span_at(segments, start, title_fragment)[:2] == expected_span
 
 
-def test_parser_preserves_every_frozen_source_review_boundary():
-    """Exercise every source-reviewed work span, not only hand-picked regressions.
+from src.corpus.integrity import load_rules
 
-    The registry binds each book to a prepared-source hash. The public parser
-    applies those accepted spans only when its canonical line hash matches.
-    This test checks all registered boundaries and compares each linked review
-    fixture with its exact frozen source interval.
-    """
+
+_REVIEW_RULES = load_rules()
+
+
+@pytest.mark.parametrize("pg_id", sorted(_REVIEW_RULES), ids=lambda pg_id: f"PG{pg_id}")
+def test_parser_preserves_frozen_source_review_boundaries_for_book(pg_id):
+    """Check one book's reviewed boundaries and fixtures per pytest case."""
     import hashlib
-
-    from src.corpus.integrity import load_rules
-
-    rules = load_rules()
-    assert len(rules) == 71
-    total_works = total_fixtures = 0
-    parsed_by_book = {}
-    source_lines_by_book = {}
-    for pg_id, rule in rules.items():
-        source = BODIES / f"pg{pg_id}.txt"
-        assert source.is_file(), f"Missing frozen source for PG{pg_id}"
-        raw = source.read_bytes()
-        assert hashlib.sha256(raw).hexdigest() == rule["prepared_sha256"], pg_id
-        lines = raw.decode("utf-8").splitlines()
-        assert hashlib.sha256("\n".join(lines).encode()).hexdigest() == rule["lines_sha256"], pg_id
-
-        parsed = parse_book_lines(lines, {"pg_id": pg_id, "title": "", "source_type": "poetry_collection"})
-        parsed_boundaries = {(start, end) for start, end, _ in parsed}
-        parsed_by_book[pg_id] = parsed_boundaries
-        source_lines_by_book[pg_id] = lines
-        expected = {(int(work["start"]), int(work["end"])) for work in rule.get("works", [])}
-        assert expected <= parsed_boundaries, f"PG{pg_id} missing {sorted(expected - parsed_boundaries)[:8]}"
-        total_works += len(expected)
-
-        for work in rule.get("works", []):
-            fixture_name = work.get("fixture_name")
-            if not fixture_name:
-                continue
-            fixture = ROOT / "tests" / "fixtures" / rule["fixture_group"] / fixture_name
-            assert fixture.is_file(), f"Missing reviewed example: {fixture}"
-            fixture_text = fixture.read_text(encoding="utf-8").strip("\r\n")
-            source_text = "\n".join(lines[int(work["start"]) - 1:int(work["end"])]).strip("\r\n")
-            assert fixture_text == source_text, f"Fixture/source mismatch: {fixture}"
-            total_fixtures += 1
-
-    assert total_works == 6014
-    assert total_fixtures == 6012
-
-    # Older sealed review packets remain useful regressions even when a later
-    # accepted packet superseded their fixture link in the active registry.
     import re
 
-    all_examples = sorted((ROOT / "tests" / "fixtures").glob("review*/*_unit_*.txt"))
-    assert len(all_examples) == 7440
-    for fixture in all_examples:
-        match = re.match(r"pg(\d+)_.*unit_", fixture.name)
-        assert match, f"Unexpected reviewed fixture name: {fixture}"
-        pg_id = match.group(1)
-        assert pg_id in rules, f"No frozen source record for {fixture}"
+    rule = _REVIEW_RULES[pg_id]
+    source = BODIES / f"pg{pg_id}.txt"
+    assert source.is_file(), f"Missing frozen source for PG{pg_id}"
+    raw = source.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == rule["prepared_sha256"], pg_id
+    lines = raw.decode("utf-8").splitlines()
+    assert hashlib.sha256("\n".join(lines).encode()).hexdigest() == rule["lines_sha256"], pg_id
+
+    parsed = parse_book_lines(lines, {"pg_id": pg_id, "title": "", "source_type": "poetry_collection"})
+    parsed_boundaries = {(start, end) for start, end, _ in parsed}
+    works = rule.get("works", [])
+    expected = {(int(work["start"]), int(work["end"])) for work in works}
+    assert expected <= parsed_boundaries, f"PG{pg_id} missing {sorted(expected - parsed_boundaries)[:8]}"
+
+    # Active registry links must still identify their exact frozen source spans.
+    source_text_by_span = {}
+    for work in works:
+        span = (int(work["start"]), int(work["end"]))
+        source_text = "\n".join(lines[span[0] - 1:span[1]]).strip("\r\n")
+        source_text_by_span.setdefault(source_text, []).append(span)
+        fixture_name = work.get("fixture_name")
+        if fixture_name:
+            fixture = ROOT / "tests" / "fixtures" / rule["fixture_group"] / fixture_name
+            assert fixture.is_file(), f"Missing reviewed example: {fixture}"
+            assert fixture.read_text(encoding="utf-8").strip("\r\n") == source_text, fixture
+
+    # Include older sealed review packets even when the active registry no
+    # longer links a fixture directly.
+    fixtures = sorted((ROOT / "tests" / "fixtures").glob(f"review*/pg{pg_id}_*_unit_*.txt"))
+    for fixture in fixtures:
+        assert re.match(rf"pg{pg_id}_.*unit_", fixture.name), f"Unexpected reviewed fixture name: {fixture}"
         fixture_text = fixture.read_text(encoding="utf-8").strip("\r\n")
-        lines = source_lines_by_book[pg_id]
-        matching_spans = [
-            (int(work["start"]), int(work["end"]))
-            for work in rules[pg_id].get("works", [])
-            if "\n".join(lines[int(work["start"]) - 1:int(work["end"])]).strip("\r\n") == fixture_text
-        ]
+        matching_spans = source_text_by_span.get(fixture_text, [])
         assert len(matching_spans) == 1, f"Fixture does not identify one source span: {fixture}"
-        assert matching_spans[0] in parsed_by_book[pg_id], f"Parser missed fixture span: {fixture}"
+        assert matching_spans[0] in parsed_boundaries, f"Parser missed fixture span: {fixture}"
+
+
+def test_source_review_registry_has_expected_coverage():
+    """Keep aggregate registry expectations while per-book cases show progress."""
+    assert len(_REVIEW_RULES) == 71
+    assert sum(len(rule.get("works", [])) for rule in _REVIEW_RULES.values()) == 6014
+    assert sum(bool(work.get("fixture_name")) for rule in _REVIEW_RULES.values() for work in rule.get("works", [])) == 6012
+    assert len(list((ROOT / "tests" / "fixtures").glob("review*/*_unit_*.txt"))) == 7440
