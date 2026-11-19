@@ -336,6 +336,11 @@ The Two-Tier discovery pipeline generated the following validated deliverables:
 5. **Executable Pipeline Scripts**:
    - [scripts/30_run_two_tier_discovery.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/30_run_two_tier_discovery.py) (Production script implementing two-tier workflow, clean vectorization, and calibrated softmax distributions).
    - [scripts/31_generate_topic_hierarchy_svg.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/31_generate_topic_hierarchy_svg.py) (Mathematical vector renderer generating the two-tier hierarchy network visualization).
+   - [scripts/32_plot_macros_over_time.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/32_plot_macros_over_time.py) (Temporal dynamics renderer generating publication PNG and interactive SVG dashboards).
 
 6. **Hierarchical Network Vector Visualization**:
    - [outputs/topic_discovery/poetry_two_tier_topic_hierarchy.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_two_tier_topic_hierarchy.svg) / [data/topics/poetry_two_tier_topic_hierarchy.svg](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/poetry_two_tier_topic_hierarchy.svg) (High-resolution, 2600×1750 interactive SVG mapping 12 macro hubs, 45 satellite facets, hierarchical links, inter-macro semantic bridges, and node circle areas strictly proportional to corpus prior probability $\Pr(\theta)$).
+
+7. **Temporal Dynamics Dashboards & Publication Figures**:
+   - [outputs/topic_discovery/macro_trends_over_time.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/macro_trends_over_time.svg) / [data/topics/macro_trends_over_time.svg](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/macro_trends_over_time.svg) (Interactive standalone SVG dashboard mapping decadal composition trajectories and relative historical enrichment lift $R_{k, d}$ across all 14 decades).
+   - [outputs/topic_discovery/macro_trends_over_time.png](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/macro_trends_over_time.png) (300 DPI publication composite figure featuring stacked area composition, lift heatmap, and 12-panel trajectory small multiples).

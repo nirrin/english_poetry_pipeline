@@ -45,7 +45,15 @@ Execute, validate, and document the **Two-Tier Topic Discovery Architecture** ac
      - Dual-layer node labels displaying scholarly tradition, poem count, percentage, and empirical keyword anchors `[Anchor]`.
      - Curved inter-macro semantic bridges ($s \ge 0.865$).
 
-7. **Documentation Synchronized**:
+7. **Temporal Dynamics Visualizations & Dashboards**:
+   - Developed [scripts/32_plot_macros_over_time.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/32_plot_macros_over_time.py) to visualize the historical trajectories of all 12 Macro Pillars across 1798–1929.
+   - Generated high-resolution 300 DPI composite figure: [outputs/topic_discovery/macro_trends_over_time.png](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/macro_trends_over_time.png) featuring:
+     - Panel A: 100% Stacked Area Thematic Composition across 14 decades.
+     - Panel B: Historical Relative Enrichment Lift ($R_{k, d}$) Heatmap with annotated values ($R > 2.0$ highlighted).
+     - Panel C: 12-Panel Small Multiples Grid showing each macro's volume, peak decade, and trajectory.
+   - Generated interactive standalone vector SVG dashboard: [outputs/topic_discovery/macro_trends_over_time.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/macro_trends_over_time.svg) (and mirrored to [data/topics/macro_trends_over_time.svg](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/macro_trends_over_time.svg)) with responsive dark-mode styling, glowing lines, hover tooltips, and 100% valid XML.
+
+8. **Documentation Synchronized**:
    - Updated [poetry_topic_discovery.md](file:///var/home/nir/workspace/english_poetry_pipeline/poetry_topic_discovery.md) with complete metrics, the new two-layer 12 Macro Pillars catalog, the 45 Granular Facets breakdown, decadal trajectories, and Shelley reflection audits.
 
 ---
@@ -99,4 +107,7 @@ Execute, validate, and document the **Two-Tier Topic Discovery Architecture** ac
 - `data/topics/two_tier_detailed_catalog.csv` (45 Detailed Facets catalog with cleaned labels)
 - `data/topics/two_tier_hierarchy_crosswalk.csv` (Facet-to-macro crosswalk)
 - `data/topics/two_tier_assignments_all.parquet` & `.csv` (Document assignments with scholarly titles and keywords)
-- `data/topics/two_tier_decadal_trends.csv` (Decadal trajectories and lift)
+- `scripts/32_plot_macros_over_time.py` (Temporal trajectory renderer for PNG and SVG)
+- `outputs/topic_discovery/macro_trends_over_time.png` (Publication-grade 300 DPI composite figure)
+- `outputs/topic_discovery/macro_trends_over_time.svg` (Interactive standalone SVG temporal dashboard)
+- `data/topics/macro_trends_over_time.svg` (Catalog mirrored copy of temporal SVG)
