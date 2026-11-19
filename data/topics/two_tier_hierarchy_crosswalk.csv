@@ -1,48 +1,46 @@
 facet_id,facet_label,parent_macro_id,parent_macro_title,facet_poem_count,facet_corpus_probability,conditional_probability_in_macro,parent_macro_probability,parent_cohesion,parent_comp_distance
-0,Sir / Arthur / Lancelot,4,Green / God / Sir,377,0.0287,0.0861,0.1893,0.8773,0.1438
-1,Moon / Stars / Night,9,Trees / Moon / Dream,356,0.0313,0.2169,0.0885,0.8302,0.1367
-2,Ain / Huh / Hit,2,Ain / Bobs / Huh,166,0.0249,0.5511,0.0924,0.8891,0.2364
-3,Songs / Sing / Music,6,Love / Love Love / Hast,321,0.0183,0.0773,0.082,0.8363,0.1261
-4,God / Spirit / Heaven,4,Green / God / Sir,309,0.028,0.0838,0.1893,0.8773,0.1438
-5,Soldiers / Soldier / Battle,3,Soldiers / France / Lads,204,0.0165,0.3188,0.0648,0.8395,0.1261
-6,Shelley / Published / Published Shelley,7,Shelley / Published / Published Shelley,151,0.0183,1.0,0.0617,1.0,0.1566
-7,Love Love / Love / Unfolded,6,Love / Love Love / Hast,213,0.0233,0.0987,0.082,0.8363,0.1261
-8,Music / Song / Spirit,4,Green / God / Sir,396,0.0289,0.0866,0.1893,0.8773,0.1438
-9,Marmion / Endymion / Green,4,Green / God / Sir,255,0.0191,0.0571,0.1893,0.8773,0.1438
-10,Sigurd / King / Sword,4,Green / God / Sir,238,0.026,0.0779,0.1893,0.8773,0.1438
-11,Sea / Ship / Sail,11,Sea / Ship / Sail,192,0.0261,1.0,0.0726,1.0,0.1996
-12,Dream / Dreams / Dream Dream,9,Trees / Moon / Dream,247,0.0212,0.1469,0.0885,0.8302,0.1367
-13,Spring / Winter / Spring Spring,9,Trees / Moon / Dream,197,0.0266,0.1845,0.0885,0.8302,0.1367
-14,Christ / God / Prayer,6,Love / Love Love / Hast,200,0.0216,0.0916,0.082,0.8363,0.1261
-15,Sonnet / Poet / Amor,6,Love / Love Love / Hast,131,0.015,0.0635,0.082,0.8363,0.1261
-16,Spoon River / Spoon / Rhodes,0,Spoon River / Spoon / Rhodes,131,0.0285,1.0,0.0728,1.0,0.2078
-17,Freedom / Slavery / Slave,4,Green / God / Sir,126,0.0163,0.0488,0.1893,0.8773,0.1438
-18,Camerado / Riches / Debt,6,Love / Love Love / Hast,184,0.0248,0.1052,0.082,0.8363,0.1261
-19,Sorrow / Grief / Friends,6,Love / Love Love / Hast,207,0.0192,0.0812,0.082,0.8363,0.1261
-20,Immortality / Let Lean / Immortal,6,Love / Love Love / Hast,249,0.0213,0.0903,0.082,0.8363,0.1261
-21,Person / Conduct / Peru,1,Person / Conduct / Peru,94,0.0361,1.0,0.0771,1.0,0.3311
-22,Hast / Mother / Divine,6,Love / Love Love / Hast,202,0.0166,0.0701,0.082,0.8363,0.1261
-23,Young Lady / Lady / Helen,8,Young Lady / Lady / Helen,175,0.0221,1.0,0.0612,1.0,0.1992
-24,Katie / Celia / Max,4,Green / God / Sir,217,0.0224,0.0671,0.1893,0.8773,0.1438
-25,Roses / Rose / Petals,5,Roses / Summer / Rose,103,0.0201,0.5023,0.0792,0.8971,0.143
-26,Beatrice / Rome / Lucretia,4,Green / God / Sir,116,0.0151,0.0452,0.1893,0.8773,0.1438
-27,Cyclops / Ulysses / Shelley,4,Green / God / Sir,88,0.0148,0.0444,0.1893,0.8773,0.1438
-28,Green / Trees / Leaves,4,Green / God / Sir,189,0.0168,0.0502,0.1893,0.8773,0.1438
-29,Sea / Ship / Bay,4,Green / God / Sir,135,0.0164,0.0492,0.1893,0.8773,0.1438
-30,Love / Dreams Love / Love Love,6,Love / Love Love / Hast,159,0.0297,0.1256,0.082,0.8363,0.1261
-31,Bird / Dud / Song,6,Love / Love Love / Hast,124,0.0191,0.0809,0.082,0.8363,0.1261
-32,Lady / White / Hair,4,Green / God / Sir,146,0.0227,0.0679,0.1893,0.8773,0.1438
-33,Trees / Buds / Hesperides,9,Trees / Moon / Dream,135,0.025,0.1733,0.0885,0.8302,0.1367
-34,France / Calais / Nations,3,Soldiers / France / Lads,89,0.0246,0.4759,0.0648,0.8395,0.1261
-35,Hills / Macy / Song,4,Green / God / Sir,156,0.0146,0.0438,0.1893,0.8773,0.1438
-36,Browne / Beauty / Pierrot,6,Love / Love Love / Hast,175,0.0155,0.0658,0.082,0.8363,0.1261
-37,Bobs / Soldier / Bloomin,2,Ain / Bobs / Huh,43,0.0203,0.4489,0.0924,0.8891,0.2364
-38,Summer / Flower / Spring,5,Roses / Summer / Rose,130,0.0199,0.4977,0.0792,0.8971,0.143
-39,Bird / Nest / Blind Bird,10,Bird / Nest / Blind Bird,71,0.0172,1.0,0.0584,1.0,0.1743
-40,Lads / Lad / Lewis,3,Soldiers / France / Lads,149,0.0106,0.2053,0.0648,0.8395,0.1261
-41,Hiawatha / Sohrab / Light,4,Green / God / Sir,221,0.0245,0.0732,0.1893,0.8773,0.1438
-42,Romney / Leigh / Marian,4,Green / God / Sir,111,0.0215,0.0643,0.1893,0.8773,0.1438
-43,River / Water / Mountain,9,Trees / Moon / Dream,106,0.0173,0.1197,0.0885,0.8302,0.1367
-44,Wind / Swing / Trees,9,Trees / Moon / Dream,110,0.0229,0.1587,0.0885,0.8302,0.1367
-45,Pau Puk / Pau / Keewis,4,Green / God / Sir,104,0.0182,0.0545,0.1893,0.8773,0.1438
-46,Flowers / Flower / Song,6,Love / Love Love / Hast,225,0.0118,0.0499,0.082,0.8363,0.1261
+0,Quite / Just / Think,5,Quite / Marmion / King,466,0.0361,0.1279,0.1812,0.895,0.1401
+1,Marmion / Green / Flowers,5,Quite / Marmion / King,395,0.0239,0.0845,0.1812,0.895,0.1401
+2,Spring / Winter / Autumn,1,Spring / Tree / Fruit,396,0.0266,0.4036,0.0799,0.8403,0.1342
+3,Sea / Ship / Sail,3,Sea / River / Ship,234,0.0253,0.5523,0.0749,0.806,0.123
+4,Jes / Huh / Hit,0,Jes / Yer / Ain,145,0.0244,0.495,0.087,0.893,0.2426
+5,Stars / Moon / Night,2,Stars / Dream / Averted Eye,252,0.0274,0.2722,0.0789,0.8582,0.123
+6,Spoon River / Thomas / County,10,Spoon River / Thomas / County,153,0.0292,1.0,0.0752,1.0,0.2304
+7,Person / Young Lady / Conduct,11,Person / Young Lady / Conduct,129,0.035,1.0,0.0838,1.0,0.3082
+8,King / Sigurd / Sword,5,Quite / Marmion / King,319,0.0359,0.1269,0.1812,0.895,0.1401
+9,Sea / Ship / Ships,5,Quite / Marmion / King,169,0.0189,0.0669,0.1812,0.895,0.1401
+10,Freedom / Pioneers / Slavery,4,Freedom / Battle / Pioneers,139,0.0184,0.4867,0.0689,0.8618,0.1401
+11,Sorrow / Pain / Grief,7,Sorrow / Divine / Leo,273,0.0167,0.1259,0.0756,0.8551,0.1074
+12,Battle / England / Soldier,4,Freedom / Battle / Pioneers,212,0.0194,0.5133,0.0689,0.8618,0.1401
+13,Divine / Holy / God,7,Sorrow / Divine / Leo,272,0.0177,0.1339,0.0756,0.8551,0.1074
+14,Beatrice / Rome / Lucretia,5,Quite / Marmion / King,160,0.0173,0.0611,0.1812,0.895,0.1401
+15,Song / Banner / Pennant,8,Song / Bird / Sing,258,0.0141,0.1678,0.0667,0.8728,0.1186
+16,Sonnet / Poet / Meanings,9,Sonnet / Poet / Meanings,83,0.0146,1.0,0.054,1.0,0.1718
+17,Love Love / Kiss / Lips,6,Love Love / Helen / Roses,193,0.0229,0.1865,0.0738,0.8239,0.1074
+18,Leo / Christ / Hast,7,Sorrow / Divine / Leo,189,0.0219,0.1655,0.0756,0.8551,0.1074
+19,Love / Song / Loved,6,Love Love / Helen / Roses,235,0.0286,0.2325,0.0738,0.8239,0.1074
+20,Dream / Dreams / Aedh,2,Stars / Dream / Averted Eye,145,0.019,0.1888,0.0789,0.8582,0.123
+21,Roses / Rose / Petals,6,Love Love / Helen / Roses,134,0.022,0.1792,0.0738,0.8239,0.1074
+22,Endymion / Forest / Hiawatha,5,Quite / Marmion / King,245,0.0282,0.0997,0.1812,0.895,0.1401
+23,Immortality / Death / Live,7,Sorrow / Divine / Leo,149,0.0222,0.1673,0.0756,0.8551,0.1074
+24,Bird / Lark / Song,8,Song / Bird / Sing,178,0.0169,0.2002,0.0667,0.8728,0.1186
+25,Yer / Ain / Jest,0,Jes / Yer / Ain,69,0.0249,0.505,0.087,0.893,0.2426
+26,God / Panthea / Heaven,5,Quite / Marmion / King,285,0.0311,0.1101,0.1812,0.895,0.1401
+27,Music / Jubilate / Song,8,Song / Bird / Sing,197,0.0163,0.1937,0.0667,0.8728,0.1186
+28,Romney / Leigh / Marian,5,Quite / Marmion / King,323,0.0344,0.1217,0.1812,0.895,0.1401
+29,Sing Song / Bird / Nest,8,Song / Bird / Sing,78,0.0174,0.2059,0.0667,0.8728,0.1186
+30,Averted Eye / Way / Eternity,2,Stars / Dream / Averted Eye,167,0.0183,0.1815,0.0789,0.8582,0.123
+31,Let Lean / Camerado / Head Lap,7,Sorrow / Divine / Leo,119,0.0235,0.1776,0.0756,0.8551,0.1074
+32,Helen / Jamie / Grandma,6,Love Love / Helen / Roses,132,0.0175,0.1425,0.0738,0.8239,0.1074
+33,Light / Spirit / Heaven,5,Quite / Marmion / King,323,0.0295,0.1043,0.1812,0.895,0.1401
+34,Tree / Trees / Garden,1,Spring / Tree / Fruit,109,0.0183,0.2772,0.0799,0.8403,0.1342
+35,Mori / Memento / Past,7,Sorrow / Divine / Leo,66,0.0166,0.125,0.0756,0.8551,0.1074
+36,Doll / Eulalie / Hammer Hammer,6,Love Love / Helen / Roses,137,0.016,0.1303,0.0738,0.8239,0.1074
+37,Fruit / Peach / Bottle,1,Spring / Tree / Fruit,57,0.021,0.3192,0.0799,0.8403,0.1342
+38,Katie / Celia / Max,5,Quite / Marmion / King,229,0.0274,0.0969,0.1812,0.895,0.1401
+39,River / Water / Swans,3,Sea / River / Ship,72,0.0205,0.4477,0.0749,0.806,0.123
+40,Mountain / Hills / Mountains,2,Stars / Dream / Averted Eye,83,0.0136,0.1349,0.0789,0.8582,0.123
+41,Dawn / Feel / Flame,7,Sorrow / Divine / Leo,177,0.0139,0.1048,0.0756,0.8551,0.1074
+42,Pierrot / Lad / Praise,6,Love Love / Helen / Roses,104,0.0159,0.129,0.0738,0.8239,0.1074
+43,Bim / Hemlocks / Wonderland,2,Stars / Dream / Averted Eye,85,0.0224,0.2226,0.0789,0.8582,0.123
+44,Sing / Songs / Hey,8,Song / Bird / Sing,97,0.0196,0.2323,0.0667,0.8728,0.1186

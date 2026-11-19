@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate publication-quality interactive SVG visualization of the Two-Tier Topic Hierarchy.
-Visualizes 12 Macro Thematic Pillars and 47 Detailed Facets.
+Visualizes 12 Macro Thematic Pillars and 45 Detailed Facets.
 Node circle area is mathematically proportional to Corpus Prior Probability Pr(Topic).
 """
 
@@ -37,86 +37,85 @@ for m_id in range(len(macro_df)):
 macro_centroids = np.array(macro_centroids)
 macro_sim = cosine_similarity(macro_centroids)
 
-# Display names
+# Clean, scholarly display names for the 12 Macro Pillars
 MACRO_TITLES = {
-    0: "American Realist Memorial",
-    1: "Victorian Nonsense Verse",
-    2: "Dialect & Soldier Ballads",
-    3: "Martial Heroism & Liberty",
-    4: "Heroic Romance & Epic Saga",
-    5: "Floral Pastoral Lyricism",
-    6: "Lyric Interiority & Devotion",
-    7: "Shelley Posthumous Fragments",
-    8: "Victorian Society & Manners",
-    9: "Nocturnal Visions & Cosmos",
-    10: "Avian Lyric & Caged Song",
-    11: "Maritime & Oceanic Voyages"
+    0: "Dialect & Soldier Ballads",
+    1: "Seasonal Pastoral & Orchards",
+    2: "Nocturne, Cosmos & Dreams",
+    3: "Maritime & Waterways",
+    4: "War, Liberty & Pioneers",
+    5: "Chivalric Romance & Epic Myth",
+    6: "Romantic Love & Garden Roses",
+    7: "Elegiac Grief & Devotion",
+    8: "Avian Lyric & Melodic Song",
+    9: "Italianate Sonnets & Poetics",
+    10: "Midwestern Realist Epitaphs",
+    11: "Victorian Nonsense & Society"
 }
 
+# Clean, scholarly display names for all 45 Detailed Facets
 FACET_TITLES = {
-    0: "Arthurian Chivalry",
-    1: "Night & Starlight",
-    2: "African-Amer. Dialect",
-    3: "Lyric Song & Voice",
-    4: "Divine Spirit & Faith",
-    5: "Soldiers & Battle",
-    6: "Shelley Fragments",
-    7: "Romantic Passion",
-    8: "Music & Spirit",
-    9: "Endymion Pastoral",
-    10: "Norse Saga & Sigurd",
-    11: "Oceanic Voyages",
-    12: "Dreams & Darkness",
-    13: "Spring vs. Winter",
-    14: "Prayer & Calvary",
-    15: "Sonnet & Poetics",
-    16: "Spoon River Epitaphs",
-    17: "Freedom & Slavery",
-    18: "Comradeship & Debt",
-    19: "Elegiac Grief & Mourning",
-    20: "Eternity & Immortality",
-    21: "Lear Nonsense Verse",
-    22: "Sacred Motherhood",
-    23: "Victorian High Society",
-    24: "Sensuous Love & Body",
-    25: "Roses & Petals",
-    26: "Roman Tragedy & Beatrice",
-    27: "Classical Myth & Cyclops",
-    28: "Forests & Foliage",
-    29: "Coastal Bay & Shore",
-    30: "Dreamt Love & Longing",
-    31: "Skylarks & Nightingales",
-    32: "White Maiden & Bride",
-    33: "Orchards & Hesperides",
-    34: "European Liberty & Nations",
-    35: "Midsummer Hills & Song",
-    36: "Decadence & Pierrot",
-    37: "Barrack-Room Slang",
-    38: "Summer Garden Blooms",
-    39: "Avian Song & Caged Bird",
-    40: "Youthful Lads & War",
-    41: "Hiawatha & Exotic Epics",
-    42: "Aurora Leigh & Manners",
-    43: "Streams, Brooks & Waters",
-    44: "Gales & Autumn Winds",
-    45: "Pioneers & Forest Legends",
-    46: "Gentle Pastoral Flowers",
+    0: "Victorian Colloquial & Dramatic",
+    1: "Marmion & Summer Meadows",
+    2: "Seasonal Cycle: Spring & Autumn",
+    3: "Ocean Voyages & Sails",
+    4: "African-American Dialect",
+    5: "Starlight & Moonlit Night",
+    6: "Spoon River Cemetery Epitaphs",
+    7: "Lear Nonsense & Society Manners",
+    8: "Norse Saga & Chivalric Sword",
+    9: "Coastal Bay & Anchorage",
+    10: "Abolition, Freedom & Pioneers",
+    11: "Elegiac Grief & Mourning",
+    12: "Battlefields & Soldier Lads",
+    13: "Divine Grace & Sacred Hymn",
+    14: "Classical Drama & Roman Tragedy",
+    15: "National Banners & Marching Song",
+    16: "Italianate Sonnets & Dante",
+    17: "Romantic Passion & Kisses",
+    18: "Calvary, Christ & Prayer",
+    19: "Songs of Enduring Love",
+    20: "Visions & Shadowy Dreams",
+    21: "Roses, Petals & Gardens",
+    22: "Endymion & Forest Epics",
+    23: "Eternity & Immortality",
+    24: "Skylarks & Nightingales",
+    25: "Barrack-Room Ballads",
+    26: "Shelleyan Spirit & Panthea",
+    27: "Sacred Choirs & Jubilate",
+    28: "Aurora Leigh & Victorian Marriage",
+    29: "Caged Birds & Robin Song",
+    30: "Eternity & Cosmic Solitude",
+    31: "Whitmanesque Comradeship",
+    32: "Sunlit Youth & Family",
+    33: "Ideal Light & Sublime Spirit",
+    34: "Orchard Trees & Woodlands",
+    35: "Memento Mori & Reflection",
+    36: "Decadent Doll & Eulalie",
+    37: "Autumn Fruit & Hesperides",
+    38: "Sensuous Love & Katie",
+    39: "Rivers, Streams & Swans",
+    40: "Mountain Heights & Trails",
+    41: "Memory, Dawn & Wonder",
+    42: "Aesthetic Pierrot & Youth",
+    43: "Wilderness & Wonderland",
+    44: "Choral Ballads & Song",
 }
 
 # Thematic Color Mapping (Macro -> Color Hex & Accent)
 COLOR_PALETTE = {
-    0: {"base": "#D97706", "light": "#FBBF24", "dark": "#92400E", "family": "Realism & Memorial"},
-    1: {"base": "#84CC16", "light": "#BEF264", "dark": "#4D7C0F", "family": "Nonsense & Society"},
-    2: {"base": "#EAB308", "light": "#FDE047", "dark": "#A16207", "family": "Vernacular & Ballads"},
-    3: {"base": "#F97316", "light": "#FDBA74", "dark": "#C2410C", "family": "Martial & Liberty"},
-    4: {"base": "#E11D48", "light": "#FDA4AF", "dark": "#9F1239", "family": "Heroic & Romance"},
-    5: {"base": "#10B981", "light": "#6EE7B7", "dark": "#047857", "family": "Nature & Pastoral"},
-    6: {"base": "#8B5CF6", "light": "#C4B5FD", "dark": "#5B21B6", "family": "Lyric Interiority"},
-    7: {"base": "#6366F1", "light": "#A5B4FC", "dark": "#3730A3", "family": "Lyric Interiority"},
-    8: {"base": "#F43F5E", "light": "#FECDD3", "dark": "#9F1239", "family": "Nonsense & Society"},
-    9: {"base": "#0284C7", "light": "#7DD3FC", "dark": "#0369A1", "family": "Nature & Pastoral"},
-    10: {"base": "#F59E0B", "light": "#FCD34D", "dark": "#B45309", "family": "Nature & Pastoral"},
-    11: {"base": "#0D9488", "light": "#5EEAD4", "dark": "#0F766E", "family": "Nature & Pastoral"},
+    0: {"base": "#EAB308", "light": "#FDE047", "dark": "#A16207", "family": "Vernacular & Ballads"},
+    1: {"base": "#10B981", "light": "#6EE7B7", "dark": "#047857", "family": "Nature & Pastoral"},
+    2: {"base": "#0284C7", "light": "#7DD3FC", "dark": "#0369A1", "family": "Nature & Pastoral"},
+    3: {"base": "#0D9488", "light": "#5EEAD4", "dark": "#0F766E", "family": "Nature & Pastoral"},
+    4: {"base": "#F97316", "light": "#FDBA74", "dark": "#C2410C", "family": "Martial & Liberty"},
+    5: {"base": "#E11D48", "light": "#FDA4AF", "dark": "#9F1239", "family": "Heroic & Romance"},
+    6: {"base": "#EC4899", "light": "#FBCFE8", "dark": "#BE185D", "family": "Love & Lyric"},
+    7: {"base": "#8B5CF6", "light": "#C4B5FD", "dark": "#5B21B6", "family": "Devotion & Elegy"},
+    8: {"base": "#F59E0B", "light": "#FCD34D", "dark": "#B45309", "family": "Music & Birdsong"},
+    9: {"base": "#6366F1", "light": "#A5B4FC", "dark": "#3730A3", "family": "Sonnet Poetics"},
+    10: {"base": "#D97706", "light": "#FBBF24", "dark": "#92400E", "family": "Realism & Memorial"},
+    11: {"base": "#84CC16", "light": "#BEF264", "dark": "#4D7C0F", "family": "Nonsense & Society"},
 }
 
 # Probability to Radius Scaling: Area = pi * r^2 = C * Prior
@@ -127,18 +126,18 @@ def calc_radius(prior):
 
 # Spatial Coordinates for Macro Centers (Width=2600, Height=1750)
 macro_coords = {
-    4: (560, 920),    # Heroic Romance (16 facets, R_orbit=255)
-    2: (180, 1380),   # Dialect & Ballads (2 facets)
-    3: (820, 480),    # Martial Heroism (3 facets)
-    0: (1260, 310),   # American Realist (1 facet)
-    1: (1660, 280),   # Victorian Nonsense (1 facet)
-    8: (2080, 350),   # Victorian Society (1 facet)
-    6: (1200, 1080),  # Lyric Devotion & Grief (12 facets, R_orbit=220)
-    7: (820, 1460),   # Shelley Fragments (1 facet)
-    5: (1580, 620),   # Floral Pastoral (2 facets)
-    9: (1820, 1000),  # Nocturnal Cosmos (6 facets, R_orbit=175)
-    10: (2280, 850),  # Avian Lyric (1 facet)
-    11: (1960, 1460)  # Maritime & Sea (1 facet)
+    5: (620, 920),    # Chivalric Romance & Epic Myth (10 facets, R_orbit=230)
+    0: (180, 1420),   # Dialect & Soldier Ballads (2 facets)
+    4: (380, 420),    # War, Liberty & Pioneers (2 facets)
+    10: (920, 310),   # Midwestern Realism (Spoon River, 1 facet)
+    11: (1380, 280),  # Victorian Nonsense & Society (1 facet)
+    9: (1080, 680),   # Italianate Sonnets & Dante (1 facet)
+    7: (1180, 1180),  # Elegiac Grief & Devotion (7 facets, R_orbit=175)
+    6: (1660, 680),   # Romantic Love & Garden Roses (6 facets, R_orbit=165)
+    8: (1740, 1200),  # Avian Lyric & Melodic Song (5 facets, R_orbit=155)
+    1: (2080, 420),   # Seasonal Pastoral & Orchards (3 facets, R_orbit=125)
+    2: (2220, 900),   # Nocturne, Cosmos & Dreams (5 facets, R_orbit=160)
+    3: (2260, 1420),  # Maritime & Waterways (2 facets)
 }
 
 # Compute all Facet Coordinates
@@ -152,8 +151,7 @@ for m_id, (mx, my) in macro_coords.items():
     if n == 1:
         f_row = sub_df.iloc[0]
         f_id = f_row["facet_id"]
-        # Custom clean offset angle
-        angle_map = {0: -math.pi/4, 1: -math.pi/4, 8: -math.pi/4, 10: -math.pi/6, 7: math.pi*0.25, 11: -math.pi*0.2}
+        angle_map = {9: -math.pi*0.25, 10: -math.pi*0.4, 11: -math.pi*0.25}
         ang = angle_map.get(m_id, 0.0)
         dist = r_m + calc_radius(f_row["corpus_prior_probability"]) + 65
         fx = mx + dist * math.cos(ang)
@@ -162,7 +160,7 @@ for m_id, (mx, my) in macro_coords.items():
         facet_angles[f_id] = ang
     elif n == 2:
         dist = r_m + 85
-        angles = [-math.pi*0.35, math.pi*0.35] if m_id == 5 else [math.pi*0.75, math.pi*1.25]
+        angles = [-math.pi*0.35, math.pi*0.35] if m_id in [3, 4] else [math.pi*0.75, math.pi*1.25]
         for i, (_, f_row) in enumerate(sub_df.iterrows()):
             f_id = f_row["facet_id"]
             ang = angles[i]
@@ -171,8 +169,9 @@ for m_id, (mx, my) in macro_coords.items():
             facet_coords[f_id] = (fx, fy)
             facet_angles[f_id] = ang
     elif n == 3:
+        # Macro 1
         dist = r_m + 105
-        angles = [-math.pi*0.75, -math.pi*0.25, math.pi*0.45]
+        angles = [-math.pi*0.65, -math.pi*0.15, math.pi*0.4]
         for i, (_, f_row) in enumerate(sub_df.iterrows()):
             f_id = f_row["facet_id"]
             ang = angles[i]
@@ -180,9 +179,19 @@ for m_id, (mx, my) in macro_coords.items():
             fy = my + dist * math.sin(ang)
             facet_coords[f_id] = (fx, fy)
             facet_angles[f_id] = ang
-    elif n == 6:
-        # Macro 9
+    elif n == 5:
+        # Macro 2 or 8
         dist = r_m + 130
+        for i, (_, f_row) in enumerate(sub_df.iterrows()):
+            f_id = f_row["facet_id"]
+            ang = i * (2 * math.pi / 5) - math.pi*0.2
+            fx = mx + dist * math.cos(ang)
+            fy = my + dist * math.sin(ang)
+            facet_coords[f_id] = (fx, fy)
+            facet_angles[f_id] = ang
+    elif n == 6:
+        # Macro 6
+        dist = r_m + 145
         for i, (_, f_row) in enumerate(sub_df.iterrows()):
             f_id = f_row["facet_id"]
             ang = i * (2 * math.pi / 6) - math.pi*0.1
@@ -190,22 +199,22 @@ for m_id, (mx, my) in macro_coords.items():
             fy = my + dist * math.sin(ang)
             facet_coords[f_id] = (fx, fy)
             facet_angles[f_id] = ang
-    elif n == 12:
-        # Macro 6
-        dist = r_m + 170
+    elif n == 7:
+        # Macro 7
+        dist = r_m + 160
         for i, (_, f_row) in enumerate(sub_df.iterrows()):
             f_id = f_row["facet_id"]
-            ang = i * (2 * math.pi / 12) - math.pi*0.05
+            ang = i * (2 * math.pi / 7) - math.pi*0.05
             fx = mx + dist * math.cos(ang)
             fy = my + dist * math.sin(ang)
             facet_coords[f_id] = (fx, fy)
             facet_angles[f_id] = ang
-    elif n == 16:
-        # Macro 4
-        dist = r_m + 205
+    elif n == 10:
+        # Macro 5
+        dist = r_m + 195
         for i, (_, f_row) in enumerate(sub_df.iterrows()):
             f_id = f_row["facet_id"]
-            ang = i * (2 * math.pi / 16)
+            ang = i * (2 * math.pi / 10)
             fx = mx + dist * math.cos(ang)
             fy = my + dist * math.sin(ang)
             facet_coords[f_id] = (fx, fy)
@@ -261,7 +270,6 @@ svg_lines.append('</defs>')
 
 # 1. Background Grid & Ambient Halos
 svg_lines.append('<g id="background_ambient">')
-# Subtle grid
 for x in range(0, 2601, 200):
     svg_lines.append(f'  <line x1="{x}" y1="0" x2="{x}" y2="1750" stroke="#1E293B" stroke-width="0.5" stroke-opacity="0.4"/>')
 for y in range(0, 1751, 150):
@@ -269,22 +277,22 @@ for y in range(0, 1751, 150):
 
 # Major Macro Cluster Ambient Glows
 for m_id, (mx, my) in macro_coords.items():
-    halo_r = 340 if m_id == 4 else (290 if m_id == 6 else (240 if m_id == 9 else 170))
+    halo_r = 320 if m_id == 5 else (270 if m_id == 7 else (240 if m_id in [2, 6, 8] else 160))
     svg_lines.append(f'  <circle cx="{mx}" cy="{my}" r="{halo_r}" fill="url(#grad_halo_{m_id})"/>')
 svg_lines.append('</g>')
 
 # 2. Header Section
 svg_lines.append('<g id="header" transform="translate(60, 45)">')
 svg_lines.append('  <text x="0" y="32" font-size="28" font-weight="800" fill="#F8FAFC" letter-spacing="0.5">Two-Tier Topic Discovery Network: Historical English Poetry (1798–1929)</text>')
-svg_lines.append('  <text x="0" y="58" font-size="14" font-weight="400" fill="#94A3B8">Hierarchical Structure of 12 Macro Thematic Pillars &amp; 47 Detailed Facets • Node Area Proportional to Corpus Prior Probability Pr(Topic)</text>')
+svg_lines.append('  <text x="0" y="58" font-size="14" font-weight="400" fill="#94A3B8">Cleaned Historical Corpus • 12 Macro Thematic Pillars &amp; 45 Detailed Facets • Node Area Proportional to Prior Probability Pr(Topic)</text>')
 
 # Metric Pills
 pills = [
-    ("Corpus Scope", "8,955 Poems"),
+    ("Corpus Scope", "8,955 Cleaned Poems"),
     ("Poets Sampled", "89 Authors"),
     ("Macro Pillars", "12 Epochal Themes"),
-    ("Detailed Facets", "47 Sub-Motifs"),
-    ("Topic Coherence", "Cv = 0.4842"),
+    ("Detailed Facets", "45 Sub-Motifs"),
+    ("Topic Coherence", "Cv = 0.4623"),
     ("Calibration Temp", "τ_M = 0.10, τ_F = 0.08")
 ]
 pill_x = 0
@@ -300,36 +308,35 @@ svg_lines.append('</g>')
 # 3. Inter-Macro Semantic Bridges (Cosine Similarity >= 0.865)
 svg_lines.append('<g id="inter_macro_bridges">')
 significant_pairs = [
-    (9, 10, 0.900),  # Nocturnal Cosmos <-> Avian Lyric
-    (3, 6, 0.890),   # Martial Heroism <-> Lyric Devotion
-    (4, 2, 0.886),   # Heroic Romance <-> Dialect Ballads
-    (0, 3, 0.886),   # American Realist <-> Martial Heroism
-    (6, 7, 0.884),   # Lyric Devotion <-> Shelley Fragments
-    (5, 6, 0.881),   # Floral Pastoral <-> Lyric Devotion
-    (9, 5, 0.878),   # Nocturnal Cosmos <-> Floral Pastoral
-    (9, 11, 0.870),  # Nocturnal Cosmos <-> Maritime & Oceanic
-    (0, 1, 0.864),   # American Realist <-> Victorian Nonsense
-    (8, 5, 0.864),   # Victorian Society <-> Floral Pastoral
-    (4, 3, 0.848),   # Heroic Romance <-> Martial Heroism
+    (7, 9, 0.902),   # Elegiac Devotion <-> Italianate Sonnets
+    (8, 9, 0.886),   # Avian Song <-> Italianate Sonnets
+    (6, 7, 0.883),   # Romantic Love <-> Elegiac Devotion
+    (4, 5, 0.880),   # War & Liberty <-> Chivalric Romance & Epic
+    (2, 3, 0.880),   # Nocturne & Cosmos <-> Maritime & Waterways
+    (0, 5, 0.875),   # Dialect Ballads <-> Chivalric Romance
+    (7, 8, 0.874),   # Elegiac Devotion <-> Avian Song
+    (1, 2, 0.872),   # Seasonal Pastoral <-> Nocturne & Cosmos
+    (6, 8, 0.867),   # Romantic Love <-> Avian Song
+    (10, 11, 0.866), # Spoon River Realism <-> Victorian Nonsense & Society
+    (4, 7, 0.866),   # War & Liberty <-> Elegiac Devotion
+    (6, 9, 0.863),   # Romantic Love <-> Italianate Sonnets
+    (2, 8, 0.862),   # Nocturne & Cosmos <-> Avian Song
 ]
 
 for m1, m2, sim in significant_pairs:
     x1, y1 = macro_coords[m1]
     x2, y2 = macro_coords[m2]
-    # Subtle curve midpoint
     mid_x = (x1 + x2) / 2
     mid_y = (y1 + y2) / 2
     dx = x2 - x1
     dy = y2 - y1
-    # Perpendicular offset for curve
     norm = math.hypot(dx, dy)
-    offset = 35 if (m1, m2) in [(4, 2), (9, 11), (3, 6)] else -35
+    offset = 35 if (m1, m2) in [(0, 5), (2, 3), (6, 7)] else -35
     ctrl_x = mid_x - offset * (dy / norm)
     ctrl_y = mid_y + offset * (dx / norm)
     
     path_d = f"M {x1},{y1} Q {ctrl_x},{ctrl_y} {x2},{y2}"
     svg_lines.append(f'  <path d="{path_d}" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>')
-    # Similarity pill at curve peak
     t_x = 0.25 * x1 + 0.5 * ctrl_x + 0.25 * x2
     t_y = 0.25 * y1 + 0.5 * ctrl_y + 0.25 * y2
     svg_lines.append(f'  <g transform="translate({t_x-22}, {t_y-10})">')
@@ -423,7 +430,7 @@ for _, m_row in macro_df.iterrows():
     svg_lines.append(f'    <text x="0" y="{max(12, int(r*0.28))}" font-size="{max(10, int(r*0.26))}" font-weight="700" fill="{col_light}" text-anchor="middle">{prior_p*100:.1f}%</text>')
     
     # Attached Label Card (Below or Above)
-    card_y = -(r + 34) if m_id in [4, 6, 9, 2, 7, 11] else (r + 14)
+    card_y = -(r + 34) if m_id in [5, 7, 8, 0, 3] else (r + 14)
     svg_lines.append(f'    <g transform="translate(0, {card_y:.1f})">')
     svg_lines.append(f'      <text x="0" y="0" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">{m_title}</text>')
     svg_lines.append(f'      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">{facets_cnt} Facet{"s" if facets_cnt > 1 else ""} • {poems_cnt:,} Poems ({prior_p*100:.1f}%)</text>')
@@ -439,8 +446,8 @@ svg_lines.append('  <text x="16" y="39" font-size="9.5" font-weight="400" fill="
 
 # Reference circles
 scale_points = [
-    (0.20, "20% (Macro 4)", 38),
-    (0.10, "10% (Macro 6/9)", 105),
+    (0.20, "20% (Macro 5)", 38),
+    (0.10, "10% (Macro 7/0)", 105),
     (0.05, "5% (Small Macro)", 175),
     (0.02, "2% (Avg Facet)", 245),
     (0.01, "1% (Min Facet)", 295)
@@ -460,17 +467,17 @@ svg_lines.append('  <text x="16" y="24" font-size="12" font-weight="700" fill="#
 # Row 1: Macro Hub
 svg_lines.append('  <circle cx="30" cy="52" r="16" fill="#E11D48" stroke="#FFFFFF" stroke-width="2"/>')
 svg_lines.append('  <text x="58" y="50" font-size="11" font-weight="600" fill="#F1F5F9">Tier 1 Macro Pillar (Center Hub)</text>')
-svg_lines.append('  <text x="58" y="63" font-size="9.5" font-weight="400" fill="#64748B">Sized by Corpus Prior Pr(M) ∈ [5.8%, 18.9%]</text>')
+svg_lines.append('  <text x="58" y="63" font-size="9.5" font-weight="400" fill="#64748B">Sized by Corpus Prior Pr(M) ∈ [5.4%, 18.1%]</text>')
 
 # Row 2: Facet Node
 svg_lines.append('  <circle cx="30" cy="88" r="9" fill="#FDA4AF" stroke="#E11D48" stroke-width="1.5"/>')
 svg_lines.append('  <text x="58" y="86" font-size="11" font-weight="600" fill="#F1F5F9">Tier 2 Detailed Facet (Satellite)</text>')
-svg_lines.append('  <text x="58" y="99" font-size="9.5" font-weight="400" fill="#64748B">Sized by Corpus Prior Pr(F) ∈ [1.1%, 3.6%]</text>')
+svg_lines.append('  <text x="58" y="99" font-size="9.5" font-weight="400" fill="#64748B">Sized by Corpus Prior Pr(F) ∈ [1.0%, 3.7%]</text>')
 
 # Row 3: Hierarchical link
 svg_lines.append('  <line x1="16" y1="124" x2="44" y2="124" stroke="#E11D48" stroke-width="3" stroke-linecap="round"/>')
 svg_lines.append('  <text x="58" y="122" font-size="11" font-weight="600" fill="#F1F5F9">Hierarchy Link (Macro → Facet)</text>')
-svg_lines.append('  <text x="58" y="135" font-size="9.5" font-weight="400" fill="#64748B">Thickness ∝ Conditional Pr(F | M) ∈ [4.4%, 100%]</text>')
+svg_lines.append('  <text x="58" y="135" font-size="9.5" font-weight="400" fill="#64748B">Thickness ∝ Conditional Pr(F | M) ∈ [6.1%, 100%]</text>')
 
 # Row 4: Semantic bridge
 svg_lines.append('  <line x1="16" y1="156" x2="44" y2="156" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4,4"/>')
@@ -481,12 +488,14 @@ svg_lines.append('</g>')
 # 9. Bottom Thematic Family Bar
 svg_lines.append('<g id="legend_thematic_families" transform="translate(480, 1690)">')
 families = [
-    ("Heroic Romance & Epic Saga", "#E11D48"),
-    ("Lyric Devotion & Grief", "#8B5CF6"),
-    ("Nature, Cosmos & Oceanic", "#0284C7"),
-    ("Martial Heroism & Liberty", "#F97316"),
-    ("Realism & American Memorial", "#D97706"),
-    ("Vernacular, Society & Whimsy", "#EAB308")
+    ("Heroic & Romance", "#E11D48"),
+    ("Love & Lyric", "#EC4899"),
+    ("Devotion & Elegy", "#8B5CF6"),
+    ("Sonnet Poetics", "#6366F1"),
+    ("Nature & Pastoral", "#10B981"),
+    ("Music & Birdsong", "#F59E0B"),
+    ("Realism & Ballads", "#D97706"),
+    ("Nonsense & Society", "#84CC16")
 ]
 fam_x = 0
 for f_name, f_col in families:

@@ -158,7 +158,13 @@ def main():
         prediction_data=True,
     )
 
-    combined_stopwords = sorted(list(text.ENGLISH_STOP_WORDS.union(POETIC_STOPWORDS)))
+    EDITORIAL_STOPWORDS = [
+        "published", "posthumous", "poetical", "works", "composed", "printed",
+        "fragment", "fragments", "translation", "translated", "preface", "note",
+        "notes", "author", "rhodes", "poem", "poems", "verse", "verses", "page",
+        "vol", "volume", "anthology", "gutenberg", "ebook"
+    ]
+    combined_stopwords = sorted(list(text.ENGLISH_STOP_WORDS.union(POETIC_STOPWORDS).union(EDITORIAL_STOPWORDS)))
     vectorizer_model = CountVectorizer(
         stop_words=combined_stopwords,
         token_pattern=r"(?u)\b[a-zA-Z]{3,}\b",
@@ -214,9 +220,18 @@ def main():
     facet_labels = {}
     for fid in active_facet_ids:
         words_probs = topic_model.get_topic(fid)
-        words = [w for w, _ in words_probs[:10] if w]
+        words = [w for w, _ in words_probs[:12] if w]
         facet_keywords[fid] = words
-        facet_labels[fid] = " / ".join(words[:3]).title()
+        distinct_f_words = []
+        seen_f_toks = set()
+        for w in words:
+            toks = set(w.lower().split())
+            if not (toks & seen_f_toks):
+                distinct_f_words.append(w)
+                seen_f_toks.update(toks)
+            if len(distinct_f_words) == 3:
+                break
+        facet_labels[fid] = " / ".join(distinct_f_words if len(distinct_f_words) == 3 else words[:3]).title()
 
     # 4. Compute Facet Centroids
     logger.info("Computing normalized centroids for all %d Tier 2 granular facets...", n_facets)
@@ -281,9 +296,18 @@ def main():
             for rank, w in enumerate(facet_keywords[fid]):
                 kw_freq[w] = kw_freq.get(w, 0.0) + (1.0 / (rank + 1.0))
         sorted_kw = sorted(kw_freq.items(), key=lambda x: x[1], reverse=True)
-        top_macro_kw = [w for w, _ in sorted_kw[:12]]
+        top_macro_kw = [w for w, _ in sorted_kw[:15]]
         macro_keywords[pid] = top_macro_kw
-        macro_labels[pid] = " / ".join(top_macro_kw[:3]).title()
+        distinct_m_words = []
+        seen_m_toks = set()
+        for w in top_macro_kw:
+            toks = set(w.lower().split())
+            if not (toks & seen_m_toks):
+                distinct_m_words.append(w)
+                seen_m_toks.update(toks)
+            if len(distinct_m_words) == 3:
+                break
+        macro_labels[pid] = " / ".join(distinct_m_words if len(distinct_m_words) == 3 else top_macro_kw[:3]).title()
 
     # Nearest competing pillar distance
     macro_matrix = np.vstack([macro_centroids[p] for p in range(n_macros)])

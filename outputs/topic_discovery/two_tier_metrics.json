@@ -3,613 +3,599 @@
   "unique_authors": 89,
   "embedding_model": "all-MiniLM-L6-v2",
   "coherence": {
-    "tier2_granular_facets_cv": 0.4842,
-    "tier1_macro_pillars_cv": 0.4758
+    "tier2_granular_facets_cv": 0.4623,
+    "tier1_macro_pillars_cv": 0.405
   },
   "tier2_detailed": {
-    "active_facets": 47,
-    "raw_outliers": 5072,
-    "final_outliers": 532,
-    "outlier_pct": 5.94
+    "active_facets": 45,
+    "raw_outliers": 5391,
+    "final_outliers": 523,
+    "outlier_pct": 5.84
   },
   "tier1_macro": {
     "active_pillars": 12,
     "target_pillars": 12,
-    "mean_cohesion": 0.9308,
-    "mean_competing_distance": 0.1817
+    "mean_cohesion": 0.8922,
+    "mean_competing_distance": 0.1622
   },
   "scoring_distribution": {
-    "abstained_poems": 2143,
-    "abstained_pct": 23.93,
-    "mean_active_themes_per_poem": 0.68,
-    "mean_primary_macro_probability": 0.5139,
-    "mean_primary_facet_probability": 0.3815,
-    "mean_macro_entropy": 2.1387
+    "abstained_poems": 2089,
+    "abstained_pct": 23.33,
+    "mean_active_themes_per_poem": 0.73,
+    "mean_primary_macro_probability": 0.5103,
+    "mean_primary_facet_probability": 0.3874,
+    "mean_macro_entropy": 2.1491
   },
   "reflection_audits": {
     "author_captured_pillars": [],
     "author_metrics": [
       {
         "pillar_id": 0,
-        "title": "Spoon River / Spoon / Rhodes",
-        "poems": 611,
-        "top_author": "Edgar Lee Masters",
-        "top_author_share": 0.3011,
-        "hhi": 0.1188,
-        "n_effective": 8.42,
+        "title": "Jes / Yer / Ain",
+        "poems": 610,
+        "top_author": "Paul Laurence Dunbar",
+        "top_author_share": 0.2459,
+        "hhi": 0.0855,
+        "n_effective": 11.7,
         "is_author_captured": false
       },
       {
         "pillar_id": 1,
-        "title": "Person / Conduct / Peru",
-        "poems": 710,
+        "title": "Spring / Tree / Fruit",
+        "poems": 734,
         "top_author": "Emily Dickinson",
-        "top_author_share": 0.1437,
-        "hhi": 0.0591,
-        "n_effective": 16.91,
+        "top_author_share": 0.1199,
+        "hhi": 0.0386,
+        "n_effective": 25.88,
         "is_author_captured": false
       },
       {
         "pillar_id": 2,
-        "title": "Ain / Bobs / Huh",
-        "poems": 663,
-        "top_author": "Paul Laurence Dunbar",
-        "top_author_share": 0.2278,
-        "hhi": 0.0759,
-        "n_effective": 13.18,
+        "title": "Stars / Dream / Averted Eye",
+        "poems": 734,
+        "top_author": "Sara Teasdale",
+        "top_author_share": 0.1104,
+        "hhi": 0.0357,
+        "n_effective": 28.03,
         "is_author_captured": false
       },
       {
         "pillar_id": 3,
-        "title": "Soldiers / France / Lads",
-        "poems": 513,
-        "top_author": "Walt Whitman",
-        "top_author_share": 0.0819,
-        "hhi": 0.0354,
-        "n_effective": 28.25,
+        "title": "Sea / River / Ship",
+        "poems": 580,
+        "top_author": "Sara Teasdale",
+        "top_author_share": 0.1069,
+        "hhi": 0.04,
+        "n_effective": 25.0,
         "is_author_captured": false
       },
       {
         "pillar_id": 4,
-        "title": "Green / God / Sir",
-        "poems": 2157,
-        "top_author": "Felicia Hemans",
-        "top_author_share": 0.1586,
-        "hhi": 0.0442,
-        "n_effective": 22.62,
+        "title": "Freedom / Battle / Pioneers",
+        "poems": 501,
+        "top_author": "John Greenleaf Whittier",
+        "top_author_share": 0.1776,
+        "hhi": 0.0629,
+        "n_effective": 15.9,
         "is_author_captured": false
       },
       {
         "pillar_id": 5,
-        "title": "Roses / Summer / Rose",
-        "poems": 662,
+        "title": "Quite / Marmion / King",
+        "poems": 2100,
         "top_author": "Felicia Hemans",
-        "top_author_share": 0.0831,
-        "hhi": 0.0358,
-        "n_effective": 27.91,
+        "top_author_share": 0.1529,
+        "hhi": 0.0412,
+        "n_effective": 24.3,
         "is_author_captured": false
       },
       {
         "pillar_id": 6,
-        "title": "Love / Love Love / Hast",
-        "poems": 902,
-        "top_author": "Felicia Hemans",
-        "top_author_share": 0.1109,
-        "hhi": 0.0387,
-        "n_effective": 25.85,
+        "title": "Love Love / Helen / Roses",
+        "poems": 725,
+        "top_author": "Sara Teasdale",
+        "top_author_share": 0.0883,
+        "hhi": 0.0338,
+        "n_effective": 29.57,
         "is_author_captured": false
       },
       {
         "pillar_id": 7,
-        "title": "Shelley / Published / Published Shelley",
-        "poems": 342,
-        "top_author": "Percy Bysshe Shelley",
-        "top_author_share": 0.5234,
-        "hhi": 0.2843,
-        "n_effective": 3.52,
+        "title": "Sorrow / Divine / Leo",
+        "poems": 758,
+        "top_author": "Ella Wheeler Wilcox",
+        "top_author_share": 0.0818,
+        "hhi": 0.0354,
+        "n_effective": 28.23,
         "is_author_captured": false
       },
       {
         "pillar_id": 8,
-        "title": "Young Lady / Lady / Helen",
-        "poems": 494,
-        "top_author": "Thomas Hardy",
-        "top_author_share": 0.1113,
-        "hhi": 0.0419,
-        "n_effective": 23.87,
+        "title": "Song / Bird / Sing",
+        "poems": 568,
+        "top_author": "Felicia Hemans",
+        "top_author_share": 0.1831,
+        "hhi": 0.0574,
+        "n_effective": 17.42,
         "is_author_captured": false
       },
       {
         "pillar_id": 9,
-        "title": "Trees / Moon / Dream",
-        "poems": 948,
-        "top_author": "Sara Teasdale",
-        "top_author_share": 0.116,
-        "hhi": 0.0369,
-        "n_effective": 27.08,
+        "title": "Sonnet / Poet / Meanings",
+        "poems": 220,
+        "top_author": "Felicia Hemans",
+        "top_author_share": 0.1773,
+        "hhi": 0.0678,
+        "n_effective": 14.75,
         "is_author_captured": false
       },
       {
         "pillar_id": 10,
-        "title": "Bird / Nest / Blind Bird",
-        "poems": 371,
-        "top_author": "Emily Dickinson",
-        "top_author_share": 0.1617,
-        "hhi": 0.0479,
-        "n_effective": 20.87,
+        "title": "Spoon River / Thomas / County",
+        "poems": 625,
+        "top_author": "Edgar Lee Masters",
+        "top_author_share": 0.2928,
+        "hhi": 0.1147,
+        "n_effective": 8.72,
         "is_author_captured": false
       },
       {
         "pillar_id": 11,
-        "title": "Sea / Ship / Sail",
-        "poems": 582,
-        "top_author": "Sara Teasdale",
-        "top_author_share": 0.1237,
-        "hhi": 0.0484,
-        "n_effective": 20.67,
+        "title": "Person / Young Lady / Conduct",
+        "poems": 800,
+        "top_author": "Emily Dickinson",
+        "top_author_share": 0.145,
+        "hhi": 0.0588,
+        "n_effective": 17.0,
         "is_author_captured": false
       }
     ],
     "semantic_redundancy_pairs": [
       {
         "pillar_i": 0,
-        "title_i": "Spoon River / Spoon / Rhodes",
-        "pillar_j": 1,
-        "title_j": "Person / Conduct / Peru",
-        "cosine_similarity": 0.6511
+        "title_i": "Jes / Yer / Ain",
+        "pillar_j": 5,
+        "title_j": "Quite / Marmion / King",
+        "cosine_similarity": 0.7574
       },
       {
-        "pillar_i": 0,
-        "title_i": "Spoon River / Spoon / Rhodes",
+        "pillar_i": 1,
+        "title_i": "Spring / Tree / Fruit",
+        "pillar_j": 2,
+        "title_j": "Stars / Dream / Averted Eye",
+        "cosine_similarity": 0.8658
+      },
+      {
+        "pillar_i": 1,
+        "title_i": "Spring / Tree / Fruit",
         "pillar_j": 3,
-        "title_j": "Soldiers / France / Lads",
-        "cosine_similarity": 0.7922
+        "title_j": "Sea / River / Ship",
+        "cosine_similarity": 0.826
       },
       {
-        "pillar_i": 0,
-        "title_i": "Spoon River / Spoon / Rhodes",
+        "pillar_i": 1,
+        "title_i": "Spring / Tree / Fruit",
+        "pillar_j": 4,
+        "title_j": "Freedom / Battle / Pioneers",
+        "cosine_similarity": 0.6925
+      },
+      {
+        "pillar_i": 1,
+        "title_i": "Spring / Tree / Fruit",
+        "pillar_j": 5,
+        "title_j": "Quite / Marmion / King",
+        "cosine_similarity": 0.7557
+      },
+      {
+        "pillar_i": 1,
+        "title_i": "Spring / Tree / Fruit",
         "pillar_j": 6,
-        "title_j": "Love / Love Love / Hast",
-        "cosine_similarity": 0.684
-      },
-      {
-        "pillar_i": 0,
-        "title_i": "Spoon River / Spoon / Rhodes",
-        "pillar_j": 8,
-        "title_j": "Young Lady / Lady / Helen",
-        "cosine_similarity": 0.7185
+        "title_j": "Love Love / Helen / Roses",
+        "cosine_similarity": 0.8065
       },
       {
         "pillar_i": 1,
-        "title_i": "Person / Conduct / Peru",
-        "pillar_j": 3,
-        "title_j": "Soldiers / France / Lads",
-        "cosine_similarity": 0.656
+        "title_i": "Spring / Tree / Fruit",
+        "pillar_j": 7,
+        "title_j": "Sorrow / Divine / Leo",
+        "cosine_similarity": 0.7739
       },
       {
         "pillar_i": 1,
-        "title_i": "Person / Conduct / Peru",
+        "title_i": "Spring / Tree / Fruit",
         "pillar_j": 8,
-        "title_j": "Young Lady / Lady / Helen",
-        "cosine_similarity": 0.6689
+        "title_j": "Song / Bird / Sing",
+        "cosine_similarity": 0.8322
+      },
+      {
+        "pillar_i": 1,
+        "title_i": "Spring / Tree / Fruit",
+        "pillar_j": 9,
+        "title_j": "Sonnet / Poet / Meanings",
+        "cosine_similarity": 0.6927
       },
       {
         "pillar_i": 2,
-        "title_i": "Ain / Bobs / Huh",
+        "title_i": "Stars / Dream / Averted Eye",
+        "pillar_j": 3,
+        "title_j": "Sea / River / Ship",
+        "cosine_similarity": 0.877
+      },
+      {
+        "pillar_i": 2,
+        "title_i": "Stars / Dream / Averted Eye",
         "pillar_j": 4,
-        "title_j": "Green / God / Sir",
-        "cosine_similarity": 0.7636
+        "title_j": "Freedom / Battle / Pioneers",
+        "cosine_similarity": 0.7419
+      },
+      {
+        "pillar_i": 2,
+        "title_i": "Stars / Dream / Averted Eye",
+        "pillar_j": 5,
+        "title_j": "Quite / Marmion / King",
+        "cosine_similarity": 0.7963
+      },
+      {
+        "pillar_i": 2,
+        "title_i": "Stars / Dream / Averted Eye",
+        "pillar_j": 6,
+        "title_j": "Love Love / Helen / Roses",
+        "cosine_similarity": 0.8305
+      },
+      {
+        "pillar_i": 2,
+        "title_i": "Stars / Dream / Averted Eye",
+        "pillar_j": 7,
+        "title_j": "Sorrow / Divine / Leo",
+        "cosine_similarity": 0.8542
+      },
+      {
+        "pillar_i": 2,
+        "title_i": "Stars / Dream / Averted Eye",
+        "pillar_j": 8,
+        "title_j": "Song / Bird / Sing",
+        "cosine_similarity": 0.872
+      },
+      {
+        "pillar_i": 2,
+        "title_i": "Stars / Dream / Averted Eye",
+        "pillar_j": 9,
+        "title_j": "Sonnet / Poet / Meanings",
+        "cosine_similarity": 0.7518
       },
       {
         "pillar_i": 3,
-        "title_i": "Soldiers / France / Lads",
+        "title_i": "Sea / River / Ship",
         "pillar_j": 4,
-        "title_j": "Green / God / Sir",
-        "cosine_similarity": 0.852
+        "title_j": "Freedom / Battle / Pioneers",
+        "cosine_similarity": 0.6915
       },
       {
         "pillar_i": 3,
-        "title_i": "Soldiers / France / Lads",
+        "title_i": "Sea / River / Ship",
         "pillar_j": 5,
-        "title_j": "Roses / Summer / Rose",
-        "cosine_similarity": 0.7156
+        "title_j": "Quite / Marmion / King",
+        "cosine_similarity": 0.7458
       },
       {
         "pillar_i": 3,
-        "title_i": "Soldiers / France / Lads",
+        "title_i": "Sea / River / Ship",
         "pillar_j": 6,
-        "title_j": "Love / Love Love / Hast",
-        "cosine_similarity": 0.8739
+        "title_j": "Love Love / Helen / Roses",
+        "cosine_similarity": 0.752
       },
       {
         "pillar_i": 3,
-        "title_i": "Soldiers / France / Lads",
+        "title_i": "Sea / River / Ship",
         "pillar_j": 7,
-        "title_j": "Shelley / Published / Published Shelley",
-        "cosine_similarity": 0.7551
+        "title_j": "Sorrow / Divine / Leo",
+        "cosine_similarity": 0.7447
       },
       {
         "pillar_i": 3,
-        "title_i": "Soldiers / France / Lads",
+        "title_i": "Sea / River / Ship",
         "pillar_j": 8,
-        "title_j": "Young Lady / Lady / Helen",
-        "cosine_similarity": 0.7725
+        "title_j": "Song / Bird / Sing",
+        "cosine_similarity": 0.8436
       },
       {
         "pillar_i": 3,
-        "title_i": "Soldiers / France / Lads",
+        "title_i": "Sea / River / Ship",
         "pillar_j": 9,
-        "title_j": "Trees / Moon / Dream",
-        "cosine_similarity": 0.7746
-      },
-      {
-        "pillar_i": 3,
-        "title_i": "Soldiers / France / Lads",
-        "pillar_j": 10,
-        "title_j": "Bird / Nest / Blind Bird",
-        "cosine_similarity": 0.718
-      },
-      {
-        "pillar_i": 3,
-        "title_i": "Soldiers / France / Lads",
-        "pillar_j": 11,
-        "title_j": "Sea / Ship / Sail",
-        "cosine_similarity": 0.7137
+        "title_j": "Sonnet / Poet / Meanings",
+        "cosine_similarity": 0.687
       },
       {
         "pillar_i": 4,
-        "title_i": "Green / God / Sir",
+        "title_i": "Freedom / Battle / Pioneers",
         "pillar_j": 5,
-        "title_j": "Roses / Summer / Rose",
-        "cosine_similarity": 0.748
+        "title_j": "Quite / Marmion / King",
+        "cosine_similarity": 0.8599
       },
       {
         "pillar_i": 4,
-        "title_i": "Green / God / Sir",
+        "title_i": "Freedom / Battle / Pioneers",
         "pillar_j": 6,
-        "title_j": "Love / Love Love / Hast",
-        "cosine_similarity": 0.8562
+        "title_j": "Love Love / Helen / Roses",
+        "cosine_similarity": 0.7553
       },
       {
         "pillar_i": 4,
-        "title_i": "Green / God / Sir",
+        "title_i": "Freedom / Battle / Pioneers",
         "pillar_j": 7,
-        "title_j": "Shelley / Published / Published Shelley",
-        "cosine_similarity": 0.7692
+        "title_j": "Sorrow / Divine / Leo",
+        "cosine_similarity": 0.8599
       },
       {
         "pillar_i": 4,
-        "title_i": "Green / God / Sir",
+        "title_i": "Freedom / Battle / Pioneers",
         "pillar_j": 8,
-        "title_j": "Young Lady / Lady / Helen",
-        "cosine_similarity": 0.7314
+        "title_j": "Song / Bird / Sing",
+        "cosine_similarity": 0.8153
       },
       {
         "pillar_i": 4,
-        "title_i": "Green / God / Sir",
+        "title_i": "Freedom / Battle / Pioneers",
         "pillar_j": 9,
-        "title_j": "Trees / Moon / Dream",
-        "cosine_similarity": 0.794
+        "title_j": "Sonnet / Poet / Meanings",
+        "cosine_similarity": 0.7367
       },
       {
         "pillar_i": 4,
-        "title_i": "Green / God / Sir",
+        "title_i": "Freedom / Battle / Pioneers",
         "pillar_j": 10,
-        "title_j": "Bird / Nest / Blind Bird",
-        "cosine_similarity": 0.7218
-      },
-      {
-        "pillar_i": 4,
-        "title_i": "Green / God / Sir",
-        "pillar_j": 11,
-        "title_j": "Sea / Ship / Sail",
-        "cosine_similarity": 0.7054
+        "title_j": "Spoon River / Thomas / County",
+        "cosine_similarity": 0.7696
       },
       {
         "pillar_i": 5,
-        "title_i": "Roses / Summer / Rose",
+        "title_i": "Quite / Marmion / King",
         "pillar_j": 6,
-        "title_j": "Love / Love Love / Hast",
-        "cosine_similarity": 0.857
+        "title_j": "Love Love / Helen / Roses",
+        "cosine_similarity": 0.8157
       },
       {
         "pillar_i": 5,
-        "title_i": "Roses / Summer / Rose",
+        "title_i": "Quite / Marmion / King",
         "pillar_j": 7,
-        "title_j": "Shelley / Published / Published Shelley",
-        "cosine_similarity": 0.7401
+        "title_j": "Sorrow / Divine / Leo",
+        "cosine_similarity": 0.8376
       },
       {
         "pillar_i": 5,
-        "title_i": "Roses / Summer / Rose",
+        "title_i": "Quite / Marmion / King",
         "pillar_j": 8,
-        "title_j": "Young Lady / Lady / Helen",
-        "cosine_similarity": 0.7624
+        "title_j": "Song / Bird / Sing",
+        "cosine_similarity": 0.8444
       },
       {
         "pillar_i": 5,
-        "title_i": "Roses / Summer / Rose",
+        "title_i": "Quite / Marmion / King",
         "pillar_j": 9,
-        "title_j": "Trees / Moon / Dream",
-        "cosine_similarity": 0.8383
-      },
-      {
-        "pillar_i": 5,
-        "title_i": "Roses / Summer / Rose",
-        "pillar_j": 10,
-        "title_j": "Bird / Nest / Blind Bird",
-        "cosine_similarity": 0.6905
-      },
-      {
-        "pillar_i": 5,
-        "title_i": "Roses / Summer / Rose",
-        "pillar_j": 11,
-        "title_j": "Sea / Ship / Sail",
-        "cosine_similarity": 0.6562
+        "title_j": "Sonnet / Poet / Meanings",
+        "cosine_similarity": 0.7557
       },
       {
         "pillar_i": 6,
-        "title_i": "Love / Love Love / Hast",
+        "title_i": "Love Love / Helen / Roses",
         "pillar_j": 7,
-        "title_j": "Shelley / Published / Published Shelley",
-        "cosine_similarity": 0.8434
+        "title_j": "Sorrow / Divine / Leo",
+        "cosine_similarity": 0.8926
       },
       {
         "pillar_i": 6,
-        "title_i": "Love / Love Love / Hast",
+        "title_i": "Love Love / Helen / Roses",
         "pillar_j": 8,
-        "title_j": "Young Lady / Lady / Helen",
-        "cosine_similarity": 0.8008
+        "title_j": "Song / Bird / Sing",
+        "cosine_similarity": 0.8605
       },
       {
         "pillar_i": 6,
-        "title_i": "Love / Love Love / Hast",
+        "title_i": "Love Love / Helen / Roses",
         "pillar_j": 9,
-        "title_j": "Trees / Moon / Dream",
-        "cosine_similarity": 0.8633
+        "title_j": "Sonnet / Poet / Meanings",
+        "cosine_similarity": 0.8009
       },
       {
         "pillar_i": 6,
-        "title_i": "Love / Love Love / Hast",
+        "title_i": "Love Love / Helen / Roses",
         "pillar_j": 10,
-        "title_j": "Bird / Nest / Blind Bird",
-        "cosine_similarity": 0.7748
-      },
-      {
-        "pillar_i": 6,
-        "title_i": "Love / Love Love / Hast",
-        "pillar_j": 11,
-        "title_j": "Sea / Ship / Sail",
-        "cosine_similarity": 0.7659
+        "title_j": "Spoon River / Thomas / County",
+        "cosine_similarity": 0.7133
       },
       {
         "pillar_i": 7,
-        "title_i": "Shelley / Published / Published Shelley",
+        "title_i": "Sorrow / Divine / Leo",
         "pillar_j": 8,
-        "title_j": "Young Lady / Lady / Helen",
-        "cosine_similarity": 0.7407
+        "title_j": "Song / Bird / Sing",
+        "cosine_similarity": 0.8814
       },
       {
         "pillar_i": 7,
-        "title_i": "Shelley / Published / Published Shelley",
+        "title_i": "Sorrow / Divine / Leo",
         "pillar_j": 9,
-        "title_j": "Trees / Moon / Dream",
-        "cosine_similarity": 0.7654
+        "title_j": "Sonnet / Poet / Meanings",
+        "cosine_similarity": 0.8282
       },
       {
         "pillar_i": 7,
-        "title_i": "Shelley / Published / Published Shelley",
+        "title_i": "Sorrow / Divine / Leo",
         "pillar_j": 10,
-        "title_j": "Bird / Nest / Blind Bird",
-        "cosine_similarity": 0.6817
-      },
-      {
-        "pillar_i": 7,
-        "title_i": "Shelley / Published / Published Shelley",
-        "pillar_j": 11,
-        "title_j": "Sea / Ship / Sail",
-        "cosine_similarity": 0.6945
+        "title_j": "Spoon River / Thomas / County",
+        "cosine_similarity": 0.741
       },
       {
         "pillar_i": 8,
-        "title_i": "Young Lady / Lady / Helen",
+        "title_i": "Song / Bird / Sing",
         "pillar_j": 9,
-        "title_j": "Trees / Moon / Dream",
-        "cosine_similarity": 0.7421
-      },
-      {
-        "pillar_i": 8,
-        "title_i": "Young Lady / Lady / Helen",
-        "pillar_j": 10,
-        "title_j": "Bird / Nest / Blind Bird",
-        "cosine_similarity": 0.6931
-      },
-      {
-        "pillar_i": 8,
-        "title_i": "Young Lady / Lady / Helen",
-        "pillar_j": 11,
-        "title_j": "Sea / Ship / Sail",
-        "cosine_similarity": 0.6636
-      },
-      {
-        "pillar_i": 9,
-        "title_i": "Trees / Moon / Dream",
-        "pillar_j": 10,
-        "title_j": "Bird / Nest / Blind Bird",
-        "cosine_similarity": 0.8257
-      },
-      {
-        "pillar_i": 9,
-        "title_i": "Trees / Moon / Dream",
-        "pillar_j": 11,
-        "title_j": "Sea / Ship / Sail",
-        "cosine_similarity": 0.8004
+        "title_j": "Sonnet / Poet / Meanings",
+        "cosine_similarity": 0.826
       },
       {
         "pillar_i": 10,
-        "title_i": "Bird / Nest / Blind Bird",
+        "title_i": "Spoon River / Thomas / County",
         "pillar_j": 11,
-        "title_j": "Sea / Ship / Sail",
-        "cosine_similarity": 0.6714
+        "title_j": "Person / Young Lady / Conduct",
+        "cosine_similarity": 0.6918
       }
     ]
   },
   "macro_pillars": [
     {
       "macro_id": 0,
-      "macro_title": "Spoon River / Spoon / Rhodes",
-      "poem_count": 611,
-      "percentage": 6.82,
-      "corpus_prior_probability": 0.0728,
-      "mean_primary_probability": 0.4492,
-      "cohesion_score": 1.0,
-      "nearest_competing_distance": 0.2078,
-      "member_facet_count": 1,
-      "top_keywords": "spoon river, spoon, rhodes, river, money, judge, thomas, county, peoria, thomas rhodes",
-      "member_facet_ids": "16"
+      "macro_title": "Jes / Yer / Ain",
+      "poem_count": 610,
+      "percentage": 6.81,
+      "corpus_prior_probability": 0.087,
+      "mean_primary_probability": 0.6879,
+      "cohesion_score": 0.893,
+      "nearest_competing_distance": 0.2426,
+      "member_facet_count": 2,
+      "top_keywords": "jes, yer, ain, huh, hit, jest, got, dis, spense, wid, goin, kin, bobs, den, soldier",
+      "member_facet_ids": "4, 25"
     },
     {
       "macro_id": 1,
-      "macro_title": "Person / Conduct / Peru",
-      "poem_count": 710,
-      "percentage": 7.93,
-      "corpus_prior_probability": 0.0771,
-      "mean_primary_probability": 0.4354,
-      "cohesion_score": 1.0,
-      "nearest_competing_distance": 0.3311,
-      "member_facet_count": 1,
-      "top_keywords": "person, conduct, peru, nose, professor, rushed, cape, replied, ate, irresponsible",
-      "member_facet_ids": "21"
+      "macro_title": "Spring / Tree / Fruit",
+      "poem_count": 734,
+      "percentage": 8.2,
+      "corpus_prior_probability": 0.0799,
+      "mean_primary_probability": 0.4768,
+      "cohesion_score": 0.8403,
+      "nearest_competing_distance": 0.1342,
+      "member_facet_count": 3,
+      "top_keywords": "spring, tree, fruit, winter, trees, peach, autumn, garden, bottle, leaves, apple, summer, remember remember, daisies, april",
+      "member_facet_ids": "2, 34, 37"
     },
     {
       "macro_id": 2,
-      "macro_title": "Ain / Bobs / Huh",
-      "poem_count": 663,
-      "percentage": 7.4,
-      "corpus_prior_probability": 0.0924,
-      "mean_primary_probability": 0.6778,
-      "cohesion_score": 0.8891,
-      "nearest_competing_distance": 0.2364,
-      "member_facet_count": 2,
-      "top_keywords": "ain, bobs, huh, soldier, hit, bloomin, dis, sergeant, wid, loot, kin, ome",
-      "member_facet_ids": "2, 37"
+      "macro_title": "Stars / Dream / Averted Eye",
+      "poem_count": 734,
+      "percentage": 8.2,
+      "corpus_prior_probability": 0.0789,
+      "mean_primary_probability": 0.4187,
+      "cohesion_score": 0.8582,
+      "nearest_competing_distance": 0.123,
+      "member_facet_count": 5,
+      "top_keywords": "stars, dream, averted eye, mountain, bim, moon, dreams, way, hills, hemlocks, night, dream dream, eternity, mountains, wonderland",
+      "member_facet_ids": "5, 20, 30, 40, 43"
     },
     {
       "macro_id": 3,
-      "macro_title": "Soldiers / France / Lads",
-      "poem_count": 513,
-      "percentage": 5.73,
-      "corpus_prior_probability": 0.0648,
-      "mean_primary_probability": 0.3804,
-      "cohesion_score": 0.8395,
-      "nearest_competing_distance": 0.1261,
-      "member_facet_count": 3,
-      "top_keywords": "soldiers, france, lads, soldier, calais, lad, england, battle, nations, lewis, marching, milton",
-      "member_facet_ids": "5, 34, 40"
+      "macro_title": "Sea / River / Ship",
+      "poem_count": 580,
+      "percentage": 6.48,
+      "corpus_prior_probability": 0.0749,
+      "mean_primary_probability": 0.4851,
+      "cohesion_score": 0.806,
+      "nearest_competing_distance": 0.123,
+      "member_facet_count": 2,
+      "top_keywords": "sea, river, ship, water, sail, swans, waves, rivers, ships, water lilies, sailor, lilies, shore, lagoon, port",
+      "member_facet_ids": "3, 39"
     },
     {
       "macro_id": 4,
-      "macro_title": "Green / God / Sir",
-      "poem_count": 2157,
-      "percentage": 24.09,
-      "corpus_prior_probability": 0.1893,
-      "mean_primary_probability": 0.6636,
-      "cohesion_score": 0.8773,
-      "nearest_competing_distance": 0.1438,
-      "member_facet_count": 16,
-      "top_keywords": "green, god, sir, music, marmion, sigurd, freedom, katie, beatrice, cyclops, sea, lady",
-      "member_facet_ids": "0, 4, 8, 9, 10, 17, 24, 26, 27, 28, 29, 32, 35, 41, 42, 45"
+      "macro_title": "Freedom / Battle / Pioneers",
+      "poem_count": 501,
+      "percentage": 5.59,
+      "corpus_prior_probability": 0.0689,
+      "mean_primary_probability": 0.4703,
+      "cohesion_score": 0.8618,
+      "nearest_competing_distance": 0.1401,
+      "member_facet_count": 2,
+      "top_keywords": "freedom, battle, pioneers, england, slavery, soldier, slave, war, flag, hamilton, boys home, burr, soldiers, liberty, fight",
+      "member_facet_ids": "10, 12"
     },
     {
       "macro_id": 5,
-      "macro_title": "Roses / Summer / Rose",
-      "poem_count": 662,
-      "percentage": 7.39,
-      "corpus_prior_probability": 0.0792,
-      "mean_primary_probability": 0.4906,
-      "cohesion_score": 0.8971,
-      "nearest_competing_distance": 0.143,
-      "member_facet_count": 2,
-      "top_keywords": "roses, summer, rose, flower, petals, spring, dong, red roses, garden, flowers, ding dong, poppy",
-      "member_facet_ids": "25, 38"
+      "macro_title": "Quite / Marmion / King",
+      "poem_count": 2100,
+      "percentage": 23.45,
+      "corpus_prior_probability": 0.1812,
+      "mean_primary_probability": 0.6536,
+      "cohesion_score": 0.895,
+      "nearest_competing_distance": 0.1401,
+      "member_facet_count": 10,
+      "top_keywords": "quite, marmion, king, sea, beatrice, endymion, god, romney, light, katie, spirit, heaven, just, green, sigurd",
+      "member_facet_ids": "0, 1, 8, 9, 14, 22, 26, 28, 33, 38"
     },
     {
       "macro_id": 6,
-      "macro_title": "Love / Love Love / Hast",
-      "poem_count": 902,
-      "percentage": 10.07,
-      "corpus_prior_probability": 0.082,
-      "mean_primary_probability": 0.3901,
-      "cohesion_score": 0.8363,
-      "nearest_competing_distance": 0.1261,
-      "member_facet_count": 12,
-      "top_keywords": "love, love love, hast, song, songs, christ, sonnet, camerado, sorrow, immortality, bird, browne",
-      "member_facet_ids": "3, 7, 14, 15, 18, 19, 20, 22, 30, 31, 36, 46"
+      "macro_title": "Love Love / Helen / Roses",
+      "poem_count": 725,
+      "percentage": 8.1,
+      "corpus_prior_probability": 0.0738,
+      "mean_primary_probability": 0.418,
+      "cohesion_score": 0.8239,
+      "nearest_competing_distance": 0.1074,
+      "member_facet_count": 6,
+      "top_keywords": "love love, love, helen, roses, doll, pierrot, lad, kiss, rose, jamie, eulalie, song, petals, grandma, hammer hammer",
+      "member_facet_ids": "17, 19, 21, 32, 36, 42"
     },
     {
       "macro_id": 7,
-      "macro_title": "Shelley / Published / Published Shelley",
-      "poem_count": 342,
-      "percentage": 3.82,
-      "corpus_prior_probability": 0.0617,
-      "mean_primary_probability": 0.5295,
-      "cohesion_score": 1.0,
-      "nearest_competing_distance": 0.1566,
-      "member_facet_count": 1,
-      "top_keywords": "shelley, published, published shelley, fragment, poetical works, poetical, posthumous poems, shelley posthumous, shelley poetical, posthumous",
-      "member_facet_ids": "6"
+      "macro_title": "Sorrow / Divine / Leo",
+      "poem_count": 758,
+      "percentage": 8.46,
+      "corpus_prior_probability": 0.0756,
+      "mean_primary_probability": 0.3916,
+      "cohesion_score": 0.8551,
+      "nearest_competing_distance": 0.1074,
+      "member_facet_count": 7,
+      "top_keywords": "sorrow, divine, leo, immortality, let lean, mori, dawn, christ, god, death, pain, holy, camerado, memento, feel",
+      "member_facet_ids": "11, 13, 18, 23, 31, 35, 41"
     },
     {
       "macro_id": 8,
-      "macro_title": "Young Lady / Lady / Helen",
-      "poem_count": 494,
-      "percentage": 5.52,
-      "corpus_prior_probability": 0.0612,
-      "mean_primary_probability": 0.4114,
-      "cohesion_score": 1.0,
-      "nearest_competing_distance": 0.1992,
-      "member_facet_count": 1,
-      "top_keywords": "young lady, lady, helen, gown, aunt, tea, young, tea garden, lady gentleman, troy",
-      "member_facet_ids": "23"
+      "macro_title": "Song / Bird / Sing",
+      "poem_count": 568,
+      "percentage": 6.34,
+      "corpus_prior_probability": 0.0667,
+      "mean_primary_probability": 0.4048,
+      "cohesion_score": 0.8728,
+      "nearest_competing_distance": 0.1186,
+      "member_facet_count": 5,
+      "top_keywords": "song, bird, sing, music, sing song, songs, banner, lark, jubilate, voice, pennant, nest, hey, drums, dud",
+      "member_facet_ids": "15, 24, 27, 29, 44"
     },
     {
       "macro_id": 9,
-      "macro_title": "Trees / Moon / Dream",
-      "poem_count": 948,
-      "percentage": 10.59,
-      "corpus_prior_probability": 0.0885,
-      "mean_primary_probability": 0.4365,
-      "cohesion_score": 0.8302,
-      "nearest_competing_distance": 0.1367,
-      "member_facet_count": 6,
-      "top_keywords": "trees, moon, dream, spring, river, wind, winter, stars, night, dreams, buds, water",
-      "member_facet_ids": "1, 12, 13, 33, 43, 44"
+      "macro_title": "Sonnet / Poet / Meanings",
+      "poem_count": 220,
+      "percentage": 2.46,
+      "corpus_prior_probability": 0.054,
+      "mean_primary_probability": 0.4912,
+      "cohesion_score": 1.0,
+      "nearest_competing_distance": 0.1718,
+      "member_facet_count": 1,
+      "top_keywords": "sonnet, poet, meanings, que, dante, amor, thoughts, written age, guido, lyre",
+      "member_facet_ids": "16"
     },
     {
       "macro_id": 10,
-      "macro_title": "Bird / Nest / Blind Bird",
-      "poem_count": 371,
-      "percentage": 4.14,
-      "corpus_prior_probability": 0.0584,
-      "mean_primary_probability": 0.4254,
+      "macro_title": "Spoon River / Thomas / County",
+      "poem_count": 625,
+      "percentage": 6.98,
+      "corpus_prior_probability": 0.0752,
+      "mean_primary_probability": 0.4619,
       "cohesion_score": 1.0,
-      "nearest_competing_distance": 0.1743,
+      "nearest_competing_distance": 0.2304,
       "member_facet_count": 1,
-      "top_keywords": "bird, nest, blind bird, caged, crow nest, nest pass, robin, birds, caged bird, crumb",
-      "member_facet_ids": "39"
+      "top_keywords": "spoon river, spoon, river, thomas, county, money, judge, court house, peoria, cedar tree",
+      "member_facet_ids": "6"
     },
     {
       "macro_id": 11,
-      "macro_title": "Sea / Ship / Sail",
-      "poem_count": 582,
-      "percentage": 6.5,
-      "corpus_prior_probability": 0.0726,
-      "mean_primary_probability": 0.532,
+      "macro_title": "Person / Young Lady / Conduct",
+      "poem_count": 800,
+      "percentage": 8.93,
+      "corpus_prior_probability": 0.0838,
+      "mean_primary_probability": 0.4714,
       "cohesion_score": 1.0,
-      "nearest_competing_distance": 0.1996,
+      "nearest_competing_distance": 0.3082,
       "member_facet_count": 1,
-      "top_keywords": "sea, ship, sail, ships, port, waves, sailor, tide, sails, shore",
-      "member_facet_ids": "11"
+      "top_keywords": "person, young lady, lady, conduct, tea garden, lady gentleman, nose, purchased, professor, young",
+      "member_facet_ids": "7"
     }
   ]
 }
