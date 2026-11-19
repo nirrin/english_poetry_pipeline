@@ -1,0 +1,13 @@
+macro_id,macro_title,poem_count,percentage,corpus_prior_probability,mean_primary_probability,cohesion_score,nearest_competing_distance,member_facet_count,top_keywords,member_facet_ids
+0,Spoon River / Spoon / Rhodes,611,6.82,0.0728,0.4492,1.0,0.2078,1,"spoon river, spoon, rhodes, river, money, judge, thomas, county, peoria, thomas rhodes",16
+1,Person / Conduct / Peru,710,7.93,0.0771,0.4354,1.0,0.3311,1,"person, conduct, peru, nose, professor, rushed, cape, replied, ate, irresponsible",21
+2,Ain / Bobs / Huh,663,7.4,0.0924,0.6778,0.8891,0.2364,2,"ain, bobs, huh, soldier, hit, bloomin, dis, sergeant, wid, loot, kin, ome","2, 37"
+3,Soldiers / France / Lads,513,5.73,0.0648,0.3804,0.8395,0.1261,3,"soldiers, france, lads, soldier, calais, lad, england, battle, nations, lewis, marching, milton","5, 34, 40"
+4,Green / God / Sir,2157,24.09,0.1893,0.6636,0.8773,0.1438,16,"green, god, sir, music, marmion, sigurd, freedom, katie, beatrice, cyclops, sea, lady","0, 4, 8, 9, 10, 17, 24, 26, 27, 28, 29, 32, 35, 41, 42, 45"
+5,Roses / Summer / Rose,662,7.39,0.0792,0.4906,0.8971,0.143,2,"roses, summer, rose, flower, petals, spring, dong, red roses, garden, flowers, ding dong, poppy","25, 38"
+6,Love / Love Love / Hast,902,10.07,0.082,0.3901,0.8363,0.1261,12,"love, love love, hast, song, songs, christ, sonnet, camerado, sorrow, immortality, bird, browne","3, 7, 14, 15, 18, 19, 20, 22, 30, 31, 36, 46"
+7,Shelley / Published / Published Shelley,342,3.82,0.0617,0.5295,1.0,0.1566,1,"shelley, published, published shelley, fragment, poetical works, poetical, posthumous poems, shelley posthumous, shelley poetical, posthumous",6
+8,Young Lady / Lady / Helen,494,5.52,0.0612,0.4114,1.0,0.1992,1,"young lady, lady, helen, gown, aunt, tea, young, tea garden, lady gentleman, troy",23
+9,Trees / Moon / Dream,948,10.59,0.0885,0.4365,0.8302,0.1367,6,"trees, moon, dream, spring, river, wind, winter, stars, night, dreams, buds, water","1, 12, 13, 33, 43, 44"
+10,Bird / Nest / Blind Bird,371,4.14,0.0584,0.4254,1.0,0.1743,1,"bird, nest, blind bird, caged, crow nest, nest pass, robin, birds, caged bird, crumb",39
+11,Sea / Ship / Sail,582,6.5,0.0726,0.532,1.0,0.1996,1,"sea, ship, sail, ships, port, waves, sailor, tide, sails, shore",11

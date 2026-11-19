@@ -13,6 +13,7 @@ __pycache__/
 data/raw/
 data/prepared/
 data/parsed_cache/
+data/cache/
 data/extracted_poems.csv
 data/dedup/v1/
 data/dedup/v2/poem_occurrences_all.csv

@@ -1,0 +1,149 @@
+{
+  "corpus_size": 8955,
+  "unique_authors": 89,
+  "embedding_model": "all-MiniLM-L6-v2",
+  "fit_duration_seconds": 33.57,
+  "baseline": {
+    "nr_topics": 47,
+    "outliers": 5072,
+    "outlier_pct": 56.64,
+    "cv_coherence": 0.4545
+  },
+  "post_outlier_reduction": {
+    "threshold": 0.5,
+    "nr_topics": 47,
+    "outliers": 532,
+    "outlier_pct": 5.94,
+    "reassigned_texts": 4540,
+    "cv_coherence": 0.4842
+  },
+  "final_model": {
+    "nr_topics": 47,
+    "outliers": 532,
+    "outlier_pct": 5.94,
+    "cv_coherence": 0.4842,
+    "merged_groups": []
+  },
+  "top_15_topics": [
+    {
+      "topic_id": 0,
+      "topic_label": "Sir / Arthur / Lancelot",
+      "count": 377,
+      "percentage": 4.21,
+      "top_keywords": "sir, arthur, lancelot, knight, king, horse, got, think",
+      "sample_works": "The Female Vagrant (William Wordsworth & Samuel Taylor Coleridge); Goody Blake, And Harry Gill, A True Story (William Wordsworth & Samuel Taylor Coleridge); SIMON LEE, THE OLD HUNTSMAN, WITH AN INCIDENT IN WHICH HE WAS CONCERNED (William Wordsworth & Samuel Taylor Coleridge)"
+    },
+    {
+      "topic_id": 1,
+      "topic_label": "Moon / Stars / Night",
+      "count": 356,
+      "percentage": 3.98,
+      "top_keywords": "moon, stars, night, dawn, twilight, sun, star, sky",
+      "sample_works": "Gipsies (William Wordsworth); Fluctuations (Charlotte, Emily & Anne Bront\u00eb); Youth, Day, Old Age and Night (Walt Whitman)"
+    },
+    {
+      "topic_id": 2,
+      "topic_label": "Ain / Huh / Hit",
+      "count": 166,
+      "percentage": 1.85,
+      "top_keywords": "ain, huh, hit, dis, wid, kin, git, den",
+      "sample_works": "Northern Farmer Northern Farmer (Alfred, Lord Tennyson); Mandalay (Rudyard Kipling); Route Marchin (Rudyard Kipling)"
+    },
+    {
+      "topic_id": 3,
+      "topic_label": "Songs / Sing / Music",
+      "count": 321,
+      "percentage": 3.58,
+      "top_keywords": "songs, sing, music, song, singing, voice, lyre, voices",
+      "sample_works": "Miscellaneous Sonnets, no. 14 (William Wordsworth); Sonnets Dedicated to Liberty, no. 10 (William Wordsworth); Sonnets Dedicated to Liberty, no. 12 (William Wordsworth)"
+    },
+    {
+      "topic_id": 4,
+      "topic_label": "God / Spirit / Heaven",
+      "count": 309,
+      "percentage": 3.45,
+      "top_keywords": "god, spirit, heaven, panthea, human, faith, death, things",
+      "sample_works": "The Dungeon (William Wordsworth & Samuel Taylor Coleridge); CHARACTER of the HAPPY WARRIOR (William Wordsworth); The Affliction of Margaret (William Wordsworth)"
+    },
+    {
+      "topic_id": 5,
+      "topic_label": "Soldiers / Soldier / Battle",
+      "count": 204,
+      "percentage": 2.28,
+      "top_keywords": "soldiers, soldier, battle, marching, england, war, flag, march",
+      "sample_works": "Sonnets Dedicated to Liberty, no. 24 (William Wordsworth); The Last Word (Matthew Arnold); As I Ponder\u2019d in Silence (Walt Whitman)"
+    },
+    {
+      "topic_id": 6,
+      "topic_label": "Shelley / Published / Published Shelley",
+      "count": 151,
+      "percentage": 1.69,
+      "top_keywords": "shelley, published, published shelley, fragment, poetical works, poetical, posthumous poems, shelley posthumous",
+      "sample_works": "An Enigma (Edgar Allan Poe); The Lake To (Edgar Allan Poe); SHELLEY\u2019S SKYLARK ( The neighbourhood of Leghorn : March , 1887) (Thomas Hardy)"
+    },
+    {
+      "topic_id": 7,
+      "topic_label": "Love Love / Love / Unfolded",
+      "count": 213,
+      "percentage": 2.38,
+      "top_keywords": "love love, love, unfolded, love speak, kiss, lovers, lips, lad",
+      "sample_works": "Miscellaneous Sonnets, no. 11 (William Wordsworth); A Complaint (William Wordsworth); 10 (Elizabeth Barrett Browning)"
+    },
+    {
+      "topic_id": 8,
+      "topic_label": "Music / Song / Spirit",
+      "count": 396,
+      "percentage": 4.42,
+      "top_keywords": "music, song, spirit, voice, flowers, hast, midst, joy",
+      "sample_works": "THE NIGHTINGALE A CONVERSATIONAL POEM, WRITTEN IN APRIL, 1798 (William Wordsworth & Samuel Taylor Coleridge); TO THE DAISY (William Wordsworth); TO THE SMALL CELANDINE (William Wordsworth)"
+    },
+    {
+      "topic_id": 9,
+      "topic_label": "Marmion / Endymion / Green",
+      "count": 255,
+      "percentage": 2.85,
+      "top_keywords": "marmion, endymion, green, summer, bells, flowers, blue, spring",
+      "sample_works": "The Thorn (William Wordsworth & Samuel Taylor Coleridge); THE KITTEN AND THE FALLING LEAVES (William Wordsworth); The Small Celandine (William Wordsworth)"
+    },
+    {
+      "topic_id": 10,
+      "topic_label": "Sigurd / King / Sword",
+      "count": 238,
+      "percentage": 2.66,
+      "top_keywords": "sigurd, king, sword, folk, kings, hall, war, brynhild",
+      "sample_works": "THE HORN OF EGREMONT CASTLE (William Wordsworth); The Seven Sisters, or the Solitude of Binnorie (William Wordsworth); Song, at the Feast of Brougham Castle (William Wordsworth)"
+    },
+    {
+      "topic_id": 11,
+      "topic_label": "Sea / Ship / Sail",
+      "count": 192,
+      "percentage": 2.14,
+      "top_keywords": "sea, ship, sail, ships, port, waves, sailor, tide",
+      "sample_works": "Miscellaneous Sonnets, no. 2 (William Wordsworth); Miscellaneous Sonnets, no. 8 (William Wordsworth); There was a Young Lady of Portugal, (Edward Lear)"
+    },
+    {
+      "topic_id": 12,
+      "topic_label": "Dream / Dreams / Dream Dream",
+      "count": 247,
+      "percentage": 2.76,
+      "top_keywords": "dream, dreams, dream dream, sleep, dreamed, night, fades dream, darkness",
+      "sample_works": "Miscellaneous Sonnets, no. 1 (William Wordsworth); Miscellaneous Sonnets, no. 3 (William Wordsworth); As Adam Early in the Morning (Walt Whitman)"
+    },
+    {
+      "topic_id": 13,
+      "topic_label": "Spring / Winter / Spring Spring",
+      "count": 197,
+      "percentage": 2.2,
+      "top_keywords": "spring, winter, spring spring, april, autumn, snow, summer, year",
+      "sample_works": "Miscellaneous Sonnets, no. 17 (William Wordsworth); On Journeys Through the States (Walt Whitman); The First Dandelion (Walt Whitman)"
+    },
+    {
+      "topic_id": 14,
+      "topic_label": "Christ / God / Prayer",
+      "count": 200,
+      "percentage": 2.23,
+      "top_keywords": "christ, god, prayer, calvary, hast, lowest place, sin, lord",
+      "sample_works": "Miscellaneous Sonnets, no. 7 (William Wordsworth); Miscellaneous Sonnets, no. 12 (William Wordsworth); Miscellaneous Sonnets, no. 18 (William Wordsworth)"
+    }
+  ]
+}
