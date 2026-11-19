@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import importlib
 import sys
 from pathlib import Path
@@ -17,10 +18,13 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 parse_book_lines = importlib.import_module("scripts.02c_parse_and_segment").parse_book_lines
+from src.corpus.source_profiles import get_profile, prepare_span
 
 
 def build_rows(manifest_path: Path, bodies_dir: Path) -> list[dict]:
     rows = []
+    profiled_transforms = 0
+    unmatched_profile_spans = 0
     with manifest_path.open(encoding="utf-8-sig", newline="") as stream:
         for book in csv.DictReader(stream):
             pg_id = str(book["pg_id"]).strip()
@@ -28,13 +32,29 @@ def build_rows(manifest_path: Path, bodies_dir: Path) -> list[dict]:
             if not source.is_file():
                 raise FileNotFoundError(f"Missing prepared Gutenberg body: {source}")
 
-            lines = source.read_text(encoding="utf-8").splitlines()
+            source_bytes = source.read_bytes()
+            source_hash = hashlib.sha256(source_bytes).hexdigest()
+            lines = source_bytes.decode("utf-8").splitlines()
+            profile = get_profile(pg_id, source_hash)
             segments = parse_book_lines(lines, {
                 "pg_id": pg_id,
                 "title": book.get("title", ""),
                 "source_type": book.get("source_type", ""),
             })
             for start, end, poem_title in segments:
+                poem_text = "\n".join(lines[start - 1:end]).strip("\r\n")
+                if profile:
+                    profiled_work = any(
+                        work["start"] == start and work["end"] == end
+                        for work in profile.get("proposed_works", [])
+                    )
+                    if profiled_work:
+                        poem_text, _, _ = prepare_span(poem_text, pg_id, start, end, source_hash)
+                        profiled_transforms += 1
+                    else:
+                        # Keep unaligned draft spans intact; the profile only
+                        # authorizes edits for its exact, hash-bound work spans.
+                        unmatched_profile_spans += 1
                 rows.append({
                     "gutenberg_id": pg_id,
                     "title": book.get("title", "").strip(),
@@ -44,9 +64,9 @@ def build_rows(manifest_path: Path, bodies_dir: Path) -> list[dict]:
                     # the corpus manifest; preserve ranges such as "1812–1818".
                     "first_publication_year": book.get("first_year_listed", "").strip() or None,
                     "poem_title": poem_title,
-                    "poem_text": "\n".join(lines[start - 1:end]).strip("\r\n"),
+                    "poem_text": poem_text,
                 })
-    return rows
+    return rows, profiled_transforms, unmatched_profile_spans
 
 
 def main() -> None:
@@ -56,7 +76,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=ROOT / "data/corpus/parsed_poems.parquet")
     args = parser.parse_args()
 
-    rows = build_rows(args.manifest, args.bodies)
+    rows, profiled_transforms, unmatched_profile_spans = build_rows(args.manifest, args.bodies)
     schema = pa.schema([
         ("gutenberg_id", pa.string()),
         ("title", pa.string()),
@@ -70,6 +90,9 @@ def main() -> None:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     pq.write_table(table, args.out, compression="zstd")
     print(f"Wrote {len(rows):,} parsed poems to {args.out}")
+    print(f"Applied exact source-profile transforms to {profiled_transforms:,} poems")
+    if unmatched_profile_spans:
+        print(f"Preserved {unmatched_profile_spans:,} spans without an exact source-profile match")
 
     # A short readable preview; the complete poem text remains in the Parquet file.
     print("\nFirst 10 rows (poem text preview):")
