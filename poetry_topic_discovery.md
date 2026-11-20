@@ -487,6 +487,7 @@ The Two-Tier discovery pipeline generated the following validated deliverables:
    - [scripts/39_generate_semantic_landscape.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/39_generate_semantic_landscape.py) (2D continuous semantic landscape renderer mapping all 8,955 poems and centroids via UMAP into PNG and interactive HTML).
    - [scripts/40_generate_similarity_heatmap.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/40_generate_similarity_heatmap.py) (Dual-panel cosine similarity heatmap renderer for the $13 \times 13$ Macro Pillar and $45 \times 45$ Granular Facet matrices).
    - [scripts/41_generate_sunburst_hierarchy.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/41_generate_sunburst_hierarchy.py) (Interactive drill-down Sunburst and Treemap visualization generator with instant view toggling and multi-tier exploration).
+   - [scripts/42_generate_pipeline_explainer_html.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/42_generate_pipeline_explainer_html.py) (Dynamic HTML web page generator synthesizing an interactive step-by-step walkthrough of the entire 10-phase topic discovery pipeline with SVG flowcharts and mathematical formulations).
 
 6. **Hierarchical Network Vector Visualization**:
    - [outputs/topic_discovery/poetry_two_tier_topic_hierarchy.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_two_tier_topic_hierarchy.svg) (High-resolution, 2600×1750 interactive SVG mapping 13 macro hubs, 45 satellite facets, hierarchical links, inter-macro semantic bridges, and node circle areas strictly proportional to corpus prior probability $\Pr(\theta)$).
@@ -524,6 +525,10 @@ The Two-Tier discovery pipeline generated the following validated deliverables:
 
 16. **Interactive Hierarchical Sunburst & Treemap Visualizations**:
     - [outputs/topic_discovery/poetry_sunburst_hierarchy.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_sunburst_hierarchy.html) / [data/topics/poetry_sunburst_hierarchy.html](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/poetry_sunburst_hierarchy.html) (Interactive dual-mode Sunburst and Treemap application exploring the three hierarchical tiers [Corpus -> 13 Macros -> 30 Sub-Macros -> 45 Facets], with smooth animated click-to-zoom drill-down, hover metadata, and volume proportions).
+
+17. **Interactive Topic Discovery Pipeline Explainer Web Application**:
+    - [outputs/topic_discovery/poetry_topic_discovery_process.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_topic_discovery_process.html) / [data/topics/poetry_topic_discovery_process.html](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/poetry_topic_discovery_process.html) (A comprehensive, standalone, dark-themed interactive technical guide explaining the 10 sequential phases of the topic discovery pipeline: from corpus curation and dense vector centering, through high-resolution UMAP/HDBSCAN leaf discovery, centered average linkage at $d_{\text{cut}} = 0.54$, and reflective auditing, to local LLM scholarly titling and visual analytics. Features an interactive SVG execution flowchart, progress stepper rail, mathematical formulation displays, and parameter tables).
+
 
 
 
