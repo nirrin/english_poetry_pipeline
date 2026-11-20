@@ -64,6 +64,8 @@ STEM_SYNONYMS: dict[str, str] = {
     "flower": "flower", "flowers": "flower",
     "lady": "lady", "ladies": "lady",
     "king": "king", "kings": "king",
+    "knight": "knight", "knights": "knight",
+    "sword": "sword", "swords": "sword",
 }
 
 
@@ -84,18 +86,19 @@ class CleanCountVectorizer(CountVectorizer):
 
 
 SCHOLARLY_MACRO_TITLES: dict[int, str] = {
-    0: "Dialect, Oral Ballad & Vernacular Verse",
-    1: "Seasonal Pastoral, Orchards & Arboreal Lyric",
-    2: "Nocturne, Cosmos & Mountain Sublime",
-    3: "Maritime, Waterways & Oceanic Voyages",
-    4: "War, Liberty, Abolition & Pioneer Spirit",
-    5: "Chivalric Romance, Epic Myth & Narrative Saga",
-    6: "Romantic Passion, Roses & Aesthetic Lyricism",
-    7: "Elegiac Mourning, Faith & Philosophical Devotion",
-    8: "Avian Lyric, Harmonious Music & Song",
-    9: "Italianate Sonnets, Poetic Form & Translation",
-    10: "Midwestern Realist Epitaphs & Small-Town Memory",
-    11: "Victorian Nonsense, Social Satire & Comic Persona",
+    0: "Chivalric Romance, Epic Myth & Narrative Saga",
+    1: "Dialect, Oral Ballad & Vernacular Monologue",
+    2: "War, Liberty, Abolition & Pioneer Spirit",
+    3: "Italian Renaissance Verse Tragedy & Mythic Drama",
+    4: "Realist Epitaphs & Victorian Social Satire",
+    5: "Seasonal Pastoral, Orchards & Arboreal Lyric",
+    6: "Nocturne, Cosmos, Mountain Sublime & Waterways",
+    7: "Oceanic Voyages & Pelagic Maritime",
+    8: "Aesthetic Personas, Decadence & Theatrical Portraiture",
+    9: "Romantic Passion, Roses & Aesthetic Lyricism",
+    10: "Elegiac Mourning, Faith & Memento Mori",
+    11: "Avian Lyric, Harmonious Music & Choral Hymns",
+    12: "Sacred Devotion, Italianate Sonnets & Calvary Faith",
 }
 
 
@@ -155,6 +158,7 @@ def main():
     parser.add_argument("--min-cluster-size", type=int, default=30)
     parser.add_argument("--min-samples", type=int, default=2)
     parser.add_argument("--target-macro-pillars", type=int, default=12)
+    parser.add_argument("--distance-threshold", type=float, default=0.54, help="Natural distance threshold cut on centered centroids (default: 0.54 for peak silhouette)")
     parser.add_argument("--outlier-threshold", type=float, default=0.50)
     args = parser.parse_args()
 
@@ -219,6 +223,11 @@ def main():
         # Conversational discourse fillers & single-poem refrains
         "quite", "just", "got", "thing", "things", "sort", "much", "well",
         "head", "make", "sir", "leo", "bobs", "thomas",
+        # Cognitive verbs & spatial filler words (suppress non-thematic anchors like 'think')
+        "think", "thought", "thoughts", "way", "ways", "town", "let", "lean",
+        "look", "looked", "saw", "seen", "feel", "felt", "hear", "heard",
+        "tell", "told", "came", "went", "come", "turn", "turned",
+        "wish", "wishes", "wished", "want", "wants", "wanted", "says", "best",
     ]
     combined_stopwords = sorted(list(text.ENGLISH_STOP_WORDS.union(POETIC_STOPWORDS).union(EDITORIAL_STOPWORDS)))
     vectorizer_model = CleanCountVectorizer(
@@ -291,30 +300,62 @@ def main():
 
     # 4. Compute Facet Centroids
     logger.info("Computing normalized centroids for all %d Tier 2 granular facets...", n_facets)
-    facet_centroids = {}
+    raw_centroids = []
     for fid in active_facet_ids:
         indices = [i for i, t in enumerate(detailed_topics) if t == fid]
         if indices:
             centroid = np.mean(embeddings[indices], axis=0)
-            norm = np.linalg.norm(centroid)
-            facet_centroids[fid] = centroid / (norm + 1e-9)
+            raw_centroids.append(centroid / (np.linalg.norm(centroid) + 1e-9))
         else:
-            facet_centroids[fid] = np.zeros(embeddings.shape[1], dtype=np.float32)
+            raw_centroids.append(np.zeros(embeddings.shape[1], dtype=np.float32))
+    raw_matrix = np.vstack(raw_centroids)
 
-    # 5. Tier 1: Mathematical Hierarchical Agglomeration (Cosine Distance + Average Linkage)
-    logger.info("Performing Mathematical Hierarchical Agglomeration to %d Macro Pillars...", args.target_macro_pillars)
+    # Refine centroids with complete corpus affinity to incorporate boundary poems
+    corpus_mean = np.mean(embeddings, axis=0, keepdims=True)
+    norm_centered_emb = (embeddings - corpus_mean) / np.maximum(
+        1e-9, np.linalg.norm(embeddings - corpus_mean, axis=-1, keepdims=True)
+    )
+    norm_raw = (raw_matrix - corpus_mean) / np.maximum(
+        1e-9, np.linalg.norm(raw_matrix - corpus_mean, axis=-1, keepdims=True)
+    )
+    sims = norm_centered_emb @ norm_raw.T
+    assigned_fids = np.argmax(sims, axis=1)
+
+    facet_centroids = {}
+    for i, fid in enumerate(active_facet_ids):
+        indices = np.where(assigned_fids == i)[0]
+        if len(indices) > 0:
+            c = np.mean(embeddings[indices], axis=0)
+            facet_centroids[fid] = c / (np.linalg.norm(c) + 1e-9)
+        else:
+            facet_centroids[fid] = raw_centroids[i]
+
+    # 5. Tier 1: Mathematical Hierarchical Agglomeration (Centered Average Linkage + Natural Distance Cut d_cut = 0.54)
     centroid_matrix = np.vstack([facet_centroids[fid] for fid in active_facet_ids])
-    dist_matrix = cosine_distances(centroid_matrix)
+    corpus_mean = np.mean(embeddings, axis=0, keepdims=True)
+    centered_facet_centroids = (centroid_matrix - corpus_mean) / np.maximum(
+        1e-9, np.linalg.norm(centroid_matrix - corpus_mean, axis=-1, keepdims=True)
+    )
+    dist_matrix = cosine_distances(centered_facet_centroids)
     np.fill_diagonal(dist_matrix, 0.0)
 
     condensed_dist = squareform(dist_matrix, checks=False)
     linkage_mat = linkage(condensed_dist, method="average")
 
-    cluster_assignments = fcluster(
-        linkage_mat,
-        t=args.target_macro_pillars,
-        criterion="maxclust",
-    )
+    if args.distance_threshold is not None and args.distance_threshold > 0:
+        logger.info("Applying Natural Distance Threshold Cut (d_cut = %.2f) on Centered Centroids...", args.distance_threshold)
+        cluster_assignments = fcluster(
+            linkage_mat,
+            t=args.distance_threshold,
+            criterion="distance",
+        )
+    else:
+        logger.info("Performing Mathematical Hierarchical Agglomeration with maxclust = %d...", args.target_macro_pillars)
+        cluster_assignments = fcluster(
+            linkage_mat,
+            t=args.target_macro_pillars,
+            criterion="maxclust",
+        )
 
     unique_macro_ids = sorted(list(set(cluster_assignments)))
     macro_id_map = {c: idx for idx, c in enumerate(unique_macro_ids)}
@@ -482,7 +523,7 @@ def main():
         is_captured = bool(top_share > 0.35 and n_eff < 2.0 and n_p >= 10)
         macro_author_metrics.append({
             "pillar_id": pid,
-            "title": SCHOLARLY_MACRO_TITLES[pid],
+            "title": SCHOLARLY_MACRO_TITLES.get(pid, f"Macro Pillar {pid}: {macro_labels.get(pid, '')}"),
             "keywords": macro_labels[pid],
             "poems": n_p,
             "top_author": top_author,
@@ -500,9 +541,9 @@ def main():
             if r > 0.65:
                 macro_redundancy_pairs.append({
                     "pillar_i": i,
-                    "title_i": SCHOLARLY_MACRO_TITLES[i],
+                    "title_i": SCHOLARLY_MACRO_TITLES.get(i, f"Macro Pillar {i}"),
                     "pillar_j": j,
-                    "title_j": SCHOLARLY_MACRO_TITLES[j],
+                    "title_j": SCHOLARLY_MACRO_TITLES.get(j, f"Macro Pillar {j}"),
                     "cosine_similarity": round(r, 4),
                 })
     logger.info("Semantic Redundancy Audit: %d pairs exceeded r > 0.65", len(macro_redundancy_pairs))
@@ -567,7 +608,7 @@ def main():
         mean_p = float(np.mean(primary_macro_probs[p_mask])) if p_poems > 0 else 0.0
         macro_catalog_rows.append({
             "macro_id": pid,
-            "macro_title": SCHOLARLY_MACRO_TITLES[pid],
+            "macro_title": SCHOLARLY_MACRO_TITLES.get(pid, f"Macro Pillar {pid}: {macro_labels.get(pid, '')}"),
             "macro_keywords_summary": macro_labels[pid],
             "poem_count": p_poems,
             "percentage": round(100.0 * p_poems / len(docs), 2),
@@ -599,7 +640,7 @@ def main():
             "facet_id": fid,
             "facet_label": facet_labels[fid],
             "parent_macro_id": pid,
-            "parent_macro_title": SCHOLARLY_MACRO_TITLES[pid],
+            "parent_macro_title": SCHOLARLY_MACRO_TITLES.get(pid, f"Macro Pillar {pid}: {macro_labels.get(pid, '')}"),
             "parent_macro_keywords": macro_labels[pid],
             "poem_count": f_poems,
             "percentage": round(100.0 * f_poems / len(docs), 2),
@@ -625,7 +666,7 @@ def main():
             "facet_id": fid,
             "facet_label": facet_labels[fid],
             "parent_macro_id": pid,
-            "parent_macro_title": SCHOLARLY_MACRO_TITLES[pid],
+            "parent_macro_title": SCHOLARLY_MACRO_TITLES.get(pid, f"Macro Pillar {pid}: {macro_labels.get(pid, '')}"),
             "parent_macro_keywords": macro_labels[pid],
             "facet_poem_count": int(sum(1 for t in detailed_topics if t == fid)),
             "facet_corpus_probability": round(float(facet_prior_probs[f_idx]), 4),
@@ -644,14 +685,96 @@ def main():
     decadal_trends_df.to_csv(trends_path, index=False)
     logger.info("Saved Decadal Trends to %s", trends_path)
 
+    # E. Tier 1.5 Sub-Macro Architecture Decomposition (All 13 Macros)
+    all_submacros_def = [
+        # Macro 0
+        {"submacro_id": "M0.A", "parent_macro_id": 0, "submacro_title": "Chivalric Romance, Heroic Epic & Ballad Saga", "facet_ids": [1, 8, 9], "key_exemplars": "Sir Walter Scott (Marmion), William Morris (Sigurd the Volsung), chivalric battle balladry"},
+        {"submacro_id": "M0.B", "parent_macro_id": 0, "submacro_title": "Classical Hellenic Myth, Romantic Idealism & Celestial Odes", "facet_ids": [22, 33], "key_exemplars": "John Keats (Endymion), P. B. Shelley (Prometheus Unbound / Celestial Vision)"},
+        {"submacro_id": "M0.C", "parent_macro_id": 0, "submacro_title": "Victorian Verse Novel & Dramatic Persona", "facet_ids": [26, 28, 38], "key_exemplars": "Elizabeth Barrett Browning (Aurora Leigh), Shelley (Panthea), narrative verse monologues"},
+        # Macro 1
+        {"submacro_id": "M1.A", "parent_macro_id": 1, "submacro_title": "Colloquial Dramatic Monologue", "facet_ids": [0], "key_exemplars": "Robert Frost, Thomas Hood, Victorian dramatic monologues"},
+        {"submacro_id": "M1.B", "parent_macro_id": 1, "submacro_title": "African-American Folk Dialect", "facet_ids": [4], "key_exemplars": "Paul Laurence Dunbar (Lyrics of Lowly Life), dialect narratives"},
+        {"submacro_id": "M1.C", "parent_macro_id": 1, "submacro_title": "Barrack-Room Soldier Balladry", "facet_ids": [25], "key_exemplars": "Rudyard Kipling (Barrack-Room Ballads), cockney slang, army verses"},
+        # Macro 2
+        {"submacro_id": "M2.A", "parent_macro_id": 2, "submacro_title": "Abolition, Freedom & Pioneer Spirit", "facet_ids": [10], "key_exemplars": "John Greenleaf Whittier (Voices of Freedom), Walt Whitman (Pioneers! O Pioneers!)"},
+        {"submacro_id": "M2.B", "parent_macro_id": 2, "submacro_title": "Martial Conflict & Battlefield Balladry", "facet_ids": [12], "key_exemplars": "Felicia Hemans, William Wordsworth, martial ballads"},
+        # Macro 3
+        {"submacro_id": "M3.A", "parent_macro_id": 3, "submacro_title": "Classical Verse Drama & Mythic Tragedy", "facet_ids": [14], "key_exemplars": "Percy Bysshe Shelley (The Cenci), Matthew Arnold (Sohrab and Rustum)"},
+        # Macro 4
+        {"submacro_id": "M4.A", "parent_macro_id": 4, "submacro_title": "Midwestern Cemetery Realism & Epitaphs", "facet_ids": [6], "key_exemplars": "Edgar Lee Masters (Spoon River Anthology), gravestone realism"},
+        {"submacro_id": "M4.B", "parent_macro_id": 4, "submacro_title": "Victorian Nonsense & Social Satire", "facet_ids": [7], "key_exemplars": "Edward Lear (Book of Nonsense), Emily Dickinson, Victorian society rhymes"},
+        # Macro 5
+        {"submacro_id": "M5.A", "parent_macro_id": 5, "submacro_title": "Seasonal Rural Cycle & Harvest", "facet_ids": [2, 37], "key_exemplars": "John Keats (To Autumn), Robert Frost, seasonal farm lyrics"},
+        {"submacro_id": "M5.B", "parent_macro_id": 5, "submacro_title": "Arboreal Birdsong & Orchard Reverie", "facet_ids": [29, 34], "key_exemplars": "Christina Rossetti, Emily Dickinson, orchard lyrics"},
+        # Macro 6
+        {"submacro_id": "M6.A", "parent_macro_id": 6, "submacro_title": "Celestial Night, Starlight & Infinity", "facet_ids": [5, 30], "key_exemplars": "Sara Teasdale (Stars), Percy Bysshe Shelley (The Cloud), celestial nocturnes"},
+        {"submacro_id": "M6.B", "parent_macro_id": 6, "submacro_title": "Oneiric Visions & Shadowy Twilight", "facet_ids": [20, 43], "key_exemplars": "W. B. Yeats (Aedh Wishes for the Cloths of Heaven), Walter de la Mare"},
+        {"submacro_id": "M6.C", "parent_macro_id": 6, "submacro_title": "Mountain Sublime & River Waterways", "facet_ids": [39, 40], "key_exemplars": "Percy Bysshe Shelley (Mont Blanc), S. T. Coleridge, mountain and river odes"},
+        # Macro 7
+        {"submacro_id": "M7.A", "parent_macro_id": 7, "submacro_title": "Pelagic Maritime & Ocean Voyages", "facet_ids": [3], "key_exemplars": "Walt Whitman (Sea-Drift / Out of the Cradle), sea chanteys, coastal lyrics"},
+        # Macro 8
+        {"submacro_id": "M8.A", "parent_macro_id": 8, "submacro_title": "Sunlit Youth & Familial Portraiture", "facet_ids": [32], "key_exemplars": "Austin Dobson, Coventry Patmore, Victorian domestic portraits"},
+        {"submacro_id": "M8.B", "parent_macro_id": 8, "submacro_title": "Decadent Ornamental Aestheticism", "facet_ids": [36], "key_exemplars": "Edgar Allan Poe (Eulalie), Arthur Symons, aesthetic decadence"},
+        {"submacro_id": "M8.C", "parent_macro_id": 8, "submacro_title": "Bohemian Pierrot & Theatrical Harlequinade", "facet_ids": [42], "key_exemplars": "Ernest Dowson (The Pierrot of the Minute), Arthur Symons, 1890s bohemian verses"},
+        # Macro 9
+        {"submacro_id": "M9.A", "parent_macro_id": 9, "submacro_title": "Romantic Passion & Enduring Love Songs", "facet_ids": [17, 19], "key_exemplars": "Sara Teasdale (Love Songs), Edna St. Vincent Millay, lyric love verse"},
+        {"submacro_id": "M9.B", "parent_macro_id": 9, "submacro_title": "Roses, Petals & Garden Floral Lyric", "facet_ids": [21], "key_exemplars": "Dante Gabriel Rossetti, Paul Laurence Dunbar, Victorian rose lyrics"},
+        # Macro 10
+        {"submacro_id": "M10.A", "parent_macro_id": 10, "submacro_title": "Elegiac Mourning, Bereavement & Memento Mori", "facet_ids": [11, 35], "key_exemplars": "Ella Wheeler Wilcox, Felicia Hemans, funeral elegies"},
+        {"submacro_id": "M10.B", "parent_macro_id": 10, "submacro_title": "Transcendental Dawn & Immortality of Soul", "facet_ids": [23, 41], "key_exemplars": "Emily Dickinson, Lionel Johnson, transcendental faith"},
+        {"submacro_id": "M10.C", "parent_macro_id": 10, "submacro_title": "Whitmanesque Comradeship & Democratic Soul", "facet_ids": [31], "key_exemplars": "Walt Whitman (Leaves of Grass / Camerado)"},
+        # Macro 11
+        {"submacro_id": "M11.A", "parent_macro_id": 11, "submacro_title": "Romantic Birdsong & Avian Odes", "facet_ids": [24], "key_exemplars": "Percy Bysshe Shelley (To a Skylark), John Keats (Ode to a Nightingale)"},
+        {"submacro_id": "M11.B", "parent_macro_id": 11, "submacro_title": "Choral Anthems, Sacred Choirs & Banners", "facet_ids": [15, 27], "key_exemplars": "Felicia Hemans (Hymns for Childhood), sacred church anthems"},
+        {"submacro_id": "M11.C", "parent_macro_id": 11, "submacro_title": "Communal Song & Ballad Refrains", "facet_ids": [44], "key_exemplars": "Traditional choral refrains, festive ballads, communal singing"},
+        # Macro 12
+        {"submacro_id": "M12.A", "parent_macro_id": 12, "submacro_title": "Sacred Devotion, Divine Grace & Calvary Prayer", "facet_ids": [13, 18], "key_exemplars": "Christina Rossetti, Emily Dickinson, devotional prayers"},
+        {"submacro_id": "M12.B", "parent_macro_id": 12, "submacro_title": "Italianate Sonnets & Dantean Poetics", "facet_ids": [16], "key_exemplars": "Dante Gabriel Rossetti (The House of Life), Elizabeth Barrett Browning"}
+    ]
+
+    submacro_rows = []
+    for s in all_submacros_def:
+        f_ids = s["facet_ids"]
+        sub_cw = crosswalk_df[crosswalk_df["facet_id"].isin(f_ids)]
+        f_labels = " | ".join([facet_labels.get(fid, f"Facet {fid}") for fid in f_ids])
+        p_count = int(sub_cw["facet_poem_count"].sum())
+        p_cond_share = round(float(sub_cw["conditional_probability_in_macro"].sum()), 4)
+        p_prior_share = round(float(sub_cw["facet_corpus_probability"].sum()), 4)
+        parent_title = SCHOLARLY_MACRO_TITLES.get(s["parent_macro_id"], f"Macro Pillar {s['parent_macro_id']}")
+
+        submacro_rows.append({
+            "submacro_id": s["submacro_id"],
+            "parent_macro_id": s["parent_macro_id"],
+            "parent_macro_title": parent_title,
+            "submacro_title": s["submacro_title"],
+            "facet_ids": ", ".join(str(fid) for fid in f_ids),
+            "facet_labels": f_labels,
+            "poem_count": p_count,
+            "submacro_share_in_macro": p_cond_share,
+            "corpus_prior_probability": p_prior_share,
+            "key_exemplars": s["key_exemplars"],
+        })
+
+    submacro_df = pd.DataFrame(submacro_rows)
+    submacro_path = args.output_dir / "two_tier_submacro_catalog.csv"
+    submacro_df.to_csv(submacro_path, index=False)
+    logger.info("Saved Complete Tier 1.5 Sub-Macro Catalog to %s", submacro_path)
+
+    # Backward-compatible exports for narrative subgenres (Macro 0)
+    macro0_df = submacro_df[submacro_df["parent_macro_id"] == 0].rename(columns={"submacro_id": "subgenre_id", "submacro_title": "subgenre_title"})
+    macro0_path = args.output_dir / "two_tier_narrative_subgenres.csv"
+    macro0_df.to_csv(macro0_path, index=False)
+    macro0_df.to_csv(args.output_dir / "two_tier_macro5_subgenres.csv", index=False)
+    logger.info("Saved Narrative Sub-Genre Catalog to %s", macro0_path)
+
     # 11. Enrich and Export Document-Level Assignments
     df["primary_macro_id"] = primary_macro_ids
-    df["primary_macro_title"] = [SCHOLARLY_MACRO_TITLES[p] if not abst else "Theme Abstained / Unassigned" for p, abst in zip(primary_macro_ids, is_abstained)]
+    df["primary_macro_title"] = [SCHOLARLY_MACRO_TITLES.get(p, f"Macro Pillar {p}") if not abst else "Theme Abstained / Unassigned" for p, abst in zip(primary_macro_ids, is_abstained)]
     df["primary_macro_keywords"] = [macro_labels[p] for p in primary_macro_ids]
     df["primary_macro_score"] = np.round(primary_macro_scores, 4)
     df["primary_macro_probability"] = np.round(primary_macro_probs, 4)
     df["secondary_macro_id"] = secondary_macro_ids
-    df["secondary_macro_title"] = [SCHOLARLY_MACRO_TITLES[p] for p in secondary_macro_ids]
+    df["secondary_macro_title"] = [SCHOLARLY_MACRO_TITLES.get(p, f"Macro Pillar {p}") for p in secondary_macro_ids]
     df["secondary_macro_keywords"] = [macro_labels[p] for p in secondary_macro_ids]
     df["secondary_macro_score"] = np.round(secondary_macro_scores, 4)
     df["secondary_macro_probability"] = np.round(secondary_macro_probs, 4)

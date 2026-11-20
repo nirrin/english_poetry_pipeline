@@ -29,18 +29,19 @@ MACRO_CSV = DATA_DIR / "two_tier_macro_catalog.csv"
 df_macro = pd.read_csv(MACRO_CSV)
 
 COLOR_PALETTE = {
-    0: {"base": "#B45309", "light": "#FDE68A", "name": "Dialect & Ballads"},
-    1: {"base": "#10B981", "light": "#A7F3D0", "name": "Seasonal Pastoral"},
-    2: {"base": "#06B6D4", "light": "#A5F3FC", "name": "Nocturne & Cosmos"},
-    3: {"base": "#0D9488", "light": "#99F6E4", "name": "Maritime & Waterways"},
-    4: {"base": "#F97316", "light": "#FED7AA", "name": "War & Liberty"},
-    5: {"base": "#E11D48", "light": "#FECDD3", "name": "Chivalric Romance"},
-    6: {"base": "#EC4899", "light": "#FBCFE8", "name": "Romantic Passion"},
-    7: {"base": "#8B5CF6", "light": "#DDD6FE", "name": "Elegiac Mourning"},
-    8: {"base": "#F59E0B", "light": "#FDE68A", "name": "Avian Lyric & Song"},
-    9: {"base": "#6366F1", "light": "#C7D2FE", "name": "Italianate Sonnets"},
-    10: {"base": "#D97706", "light": "#FDE68A", "name": "Midwestern Realism"},
-    11: {"base": "#84CC16", "light": "#D9F99D", "name": "Victorian Nonsense"},
+    0: {"base": "#E11D48", "light": "#FECDD3", "name": "Chivalric Romance & Epic"},
+    1: {"base": "#B45309", "light": "#FDE68A", "name": "Dialect & Oral Ballad"},
+    2: {"base": "#F97316", "light": "#FED7AA", "name": "War, Liberty & Pioneers"},
+    3: {"base": "#9333EA", "light": "#E9D5FF", "name": "Italian Verse Tragedy"},
+    4: {"base": "#84CC16", "light": "#D9F99D", "name": "Realist Epitaphs & Satire"},
+    5: {"base": "#10B981", "light": "#A7F3D0", "name": "Seasonal Pastoral & Orchards"},
+    6: {"base": "#0284C7", "light": "#BAE6FD", "name": "Nocturne, Cosmos & Waters"},
+    7: {"base": "#0D9488", "light": "#99F6E4", "name": "Oceanic Maritime Voyages"},
+    8: {"base": "#D946EF", "light": "#F5D0FE", "name": "Aestheticism & Decadence"},
+    9: {"base": "#EC4899", "light": "#FBCFE8", "name": "Romantic Passion & Roses"},
+    10: {"base": "#8B5CF6", "light": "#DDD6FE", "name": "Elegiac Mourning & Faith"},
+    11: {"base": "#F59E0B", "light": "#FDE68A", "name": "Avian Lyric & Melody"},
+    12: {"base": "#4F46E5", "light": "#C7D2FE", "name": "Sacred Devotion & Sonnets"},
 }
 
 TOTAL_POEMS = df_macro["poem_count"].sum()

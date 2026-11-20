@@ -44,18 +44,19 @@ DECADES = [
 ]
 
 COLOR_PALETTE = {
-    0: {"base": "#B45309", "light": "#FDE68A", "name": "Dialect & Ballads"},
-    1: {"base": "#10B981", "light": "#A7F3D0", "name": "Seasonal Pastoral"},
-    2: {"base": "#06B6D4", "light": "#A5F3FC", "name": "Nocturne & Cosmos"},
-    3: {"base": "#0D9488", "light": "#99F6E4", "name": "Maritime & Waterways"},
-    4: {"base": "#F97316", "light": "#FED7AA", "name": "War & Liberty"},
-    5: {"base": "#E11D48", "light": "#FECDD3", "name": "Chivalric Romance"},
-    6: {"base": "#EC4899", "light": "#FBCFE8", "name": "Romantic Passion"},
-    7: {"base": "#8B5CF6", "light": "#DDD6FE", "name": "Elegiac Mourning"},
-    8: {"base": "#F59E0B", "light": "#FDE68A", "name": "Avian Lyric & Song"},
-    9: {"base": "#6366F1", "light": "#C7D2FE", "name": "Italianate Sonnets"},
-    10: {"base": "#D97706", "light": "#FDE68A", "name": "Midwestern Realism"},
-    11: {"base": "#84CC16", "light": "#D9F99D", "name": "Victorian Nonsense"},
+    0: {"base": "#E11D48", "light": "#FECDD3", "name": "Chivalric Romance & Epic"},
+    1: {"base": "#B45309", "light": "#FDE68A", "name": "Dialect & Oral Ballad"},
+    2: {"base": "#F97316", "light": "#FED7AA", "name": "War, Liberty & Pioneers"},
+    3: {"base": "#9333EA", "light": "#E9D5FF", "name": "Italian Verse Tragedy"},
+    4: {"base": "#84CC16", "light": "#D9F99D", "name": "Realist Epitaphs & Satire"},
+    5: {"base": "#10B981", "light": "#A7F3D0", "name": "Seasonal Pastoral & Orchards"},
+    6: {"base": "#0284C7", "light": "#BAE6FD", "name": "Nocturne, Cosmos & Waters"},
+    7: {"base": "#0D9488", "light": "#99F6E4", "name": "Oceanic Maritime Voyages"},
+    8: {"base": "#D946EF", "light": "#F5D0FE", "name": "Aestheticism & Decadence"},
+    9: {"base": "#EC4899", "light": "#FBCFE8", "name": "Romantic Passion & Roses"},
+    10: {"base": "#8B5CF6", "light": "#DDD6FE", "name": "Elegiac Mourning & Faith"},
+    11: {"base": "#F59E0B", "light": "#FDE68A", "name": "Avian Lyric & Melody"},
+    12: {"base": "#4F46E5", "light": "#C7D2FE", "name": "Sacred Devotion & Sonnets"},
 }
 
 # Compute Thematic Composition Matrix P(Macro | Decade)
@@ -63,15 +64,18 @@ non_abstained = df_assign[~df_assign["is_theme_abstained"] & (df_assign["decade"
 crosstab_raw = pd.crosstab(non_abstained["primary_macro_id"], non_abstained["decade"])
 crosstab_pct = crosstab_raw.div(crosstab_raw.sum(axis=0), axis=1) * 100.0
 
+n_macros = len(df_macro)
+
 # Extract Lift Matrix R_{k, d}
-lift_matrix = np.zeros((12, len(DECADES)))
+lift_matrix = np.zeros((n_macros, len(DECADES)))
 for idx, row in df_trends.iterrows():
     pid = int(row["pillar_id"])
-    for d_idx, dec in enumerate(DECADES):
-        lift_col = f"lift_{dec}"
-        lift_matrix[pid, d_idx] = row.get(lift_col, 0.0)
+    if pid < n_macros:
+        for d_idx, dec in enumerate(DECADES):
+            lift_col = f"lift_{dec}"
+            lift_matrix[pid, d_idx] = row.get(lift_col, 0.0)
 
-print(f"Loaded {len(df_assign):,} poems across {len(DECADES)} decades.")
+print(f"Loaded {len(df_assign):,} poems across {len(DECADES)} decades for {n_macros} macros.")
 
 # ==============================================================================
 # 2. GENERATE HIGH-RESOLUTION PUBLICATION PNG PLOT (Matplotlib & Seaborn)
@@ -79,10 +83,10 @@ print(f"Loaded {len(df_assign):,} poems across {len(DECADES)} decades.")
 print("Generating publication-grade PNG visualization (300 DPI)...")
 
 plt.style.use("dark_background")
-fig = plt.figure(figsize=(22, 28), dpi=300)
+fig = plt.figure(figsize=(22, 32), dpi=300)
 fig.patch.set_facecolor("#0A0E1A")
 
-gs = fig.add_gridspec(3, 1, height_ratios=[1.1, 1.0, 1.7], hspace=0.30)
+gs = fig.add_gridspec(3, 1, height_ratios=[1.1, 1.1, 2.0], hspace=0.30)
 
 # ------------------------------------------------------------------------------
 # Panel A: 100% Stacked Area Composition over Time
@@ -91,8 +95,8 @@ ax1 = fig.add_subplot(gs[0])
 ax1.set_facecolor("#0F172A")
 
 x_indices = np.arange(len(DECADES))
-composition_stack = np.zeros((12, len(DECADES)))
-for pid in range(12):
+composition_stack = np.zeros((n_macros, len(DECADES)))
+for pid in range(n_macros):
     for d_idx, dec in enumerate(DECADES):
         composition_stack[pid, d_idx] = crosstab_pct.loc[pid, dec] if (pid in crosstab_pct.index and dec in crosstab_pct.columns) else 0.0
 
@@ -100,7 +104,7 @@ y_stack = np.cumsum(composition_stack, axis=0)
 
 # Plot stacked areas
 ax1.fill_between(x_indices, 0, y_stack[0], color=COLOR_PALETTE[0]["base"], alpha=0.85, label=f"M0: {COLOR_PALETTE[0]['name']}")
-for pid in range(1, 12):
+for pid in range(1, n_macros):
     ax1.fill_between(
         x_indices,
         y_stack[pid - 1],
@@ -170,11 +174,11 @@ ax2.tick_params(axis="x", rotation=0, labelsize=11, colors="#CBD5E1")
 ax2.tick_params(axis="y", labelsize=10, colors="#CBD5E1")
 
 # ------------------------------------------------------------------------------
-# Panel C: 12-Panel Small Multiples Grid (Continuous Trajectories)
+# Panel C: 13-Panel Small Multiples Grid (Continuous Trajectories)
 # ------------------------------------------------------------------------------
-sub_gs = gs[2].subgridspec(4, 3, hspace=0.45, wspace=0.25)
+sub_gs = gs[2].subgridspec(5, 3, hspace=0.45, wspace=0.25)
 
-for pid in range(12):
+for pid in range(n_macros):
     row_idx = pid // 3
     col_idx = pid % 3
     sub_ax = fig.add_subplot(sub_gs[row_idx, col_idx])
@@ -209,6 +213,9 @@ for pid in range(12):
     sub_ax.set_ylabel("% of Macro", fontsize=8.5, color="#64748B")
     sub_ax.set_ylim(0, max(p_d_k) * 1.35 + 2.0)
     sub_ax.grid(True, linestyle=":", alpha=0.3, color="#334155")
+
+for unused in range(n_macros, 15):
+    fig.add_subplot(sub_gs[unused // 3, unused % 3]).axis("off")
 
 png_path = OUTPUT_DIR / "macro_trends_over_time.png"
 fig.savefig(png_path, dpi=300, bbox_inches="tight", facecolor=fig.get_facecolor(), edgecolor="none")
@@ -247,7 +254,7 @@ svg_lines.append('</defs>')
 # Header
 svg_lines.append('<g id="header" transform="translate(60, 65)">')
 svg_lines.append('  <text x="0" y="0" font-size="28" font-weight="800" fill="#F8FAFC" letter-spacing="-0.5">TEMPORAL TRAJECTORIES OF HISTORICAL ENGLISH POETRY (1798–1929)</text>')
-svg_lines.append('  <text x="0" y="24" font-size="14" font-weight="500" fill="#94A3B8">Decadal Dynamics of 12 Macro Thematic Pillars across 8,955 Canonical Poems • Normalized Market Shares and Relative Historical Enrichment</text>')
+svg_lines.append(f'  <text x="0" y="24" font-size="14" font-weight="500" fill="#94A3B8">Decadal Dynamics of {n_macros} Macro Thematic Pillars across 8,955 Canonical Poems • Normalized Market Shares and Relative Historical Enrichment</text>')
 svg_lines.append('</g>')
 
 # ------------------------------------------------------------------------------
@@ -286,7 +293,7 @@ for i, dec in enumerate(DECADES):
     svg_lines.append(f'  <text x="{x_pos:.1f}" y="{PLOT_PAD_T + PH + 22}" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">{dec}</text>')
 
 # Plot lines and points for each macro
-for pid in range(12):
+for pid in range(n_macros):
     col = COLOR_PALETTE[pid]["base"]
     m_name = COLOR_PALETTE[pid]["name"]
     m_full_title = df_macro[df_macro["macro_id"] == pid]["macro_title"].values[0]
@@ -326,21 +333,24 @@ svg_lines.append(f'  <rect width="{LEG_W}" height="{LEG_H}" rx="12" fill="#0F172
 svg_lines.append('  <text x="24" y="38" font-size="16" font-weight="700" fill="#F8FAFC">Macro Thematic Pillars &amp; Historical Anchors</text>')
 svg_lines.append('  <text x="24" y="56" font-size="11" font-weight="400" fill="#64748B">Click/hover to inspect macro details, corpus shares, and canonical poets</text>')
 
+card_spacing = (LEG_H - 90) / n_macros
+card_h = min(44, card_spacing - 6)
+
 for idx, r in df_macro.iterrows():
     pid = int(r["macro_id"])
     col = COLOR_PALETTE[pid]["base"]
     col_light = COLOR_PALETTE[pid]["light"]
-    item_y = 80 + idx * 52
+    item_y = 80 + idx * card_spacing
     
-    svg_lines.append(f'  <g class="legend-item" transform="translate(24, {item_y})">')
-    svg_lines.append(f'    <rect width="{LEG_W - 48}" height="44" rx="8" fill="#1E293B" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>')
-    svg_lines.append(f'    <circle cx="20" cy="22" r="8" fill="{col}"/>')
-    svg_lines.append(f'    <text x="36" y="19" font-size="12" font-weight="700" fill="#F8FAFC">M{pid}: {html.escape(r["macro_title"])}</text>')
-    svg_lines.append(f'    <text x="36" y="34" font-size="10" font-weight="500" fill="{col_light}">[{html.escape(r["macro_keywords_summary"])}]</text>')
+    svg_lines.append(f'  <g class="legend-item" transform="translate(24, {item_y:.1f})">')
+    svg_lines.append(f'    <rect width="{LEG_W - 48}" height="{card_h:.1f}" rx="8" fill="#1E293B" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>')
+    svg_lines.append(f'    <circle cx="20" cy="{card_h/2:.1f}" r="7" fill="{col}"/>')
+    svg_lines.append(f'    <text x="36" y="{card_h/2 - 2:.1f}" font-size="11.5" font-weight="700" fill="#F8FAFC">M{pid}: {html.escape(r["macro_title"])}</text>')
+    svg_lines.append(f'    <text x="36" y="{card_h/2 + 12:.1f}" font-size="9.5" font-weight="500" fill="{col_light}">[{html.escape(r["macro_keywords_summary"])}]</text>')
     
     # Prior and Count
-    svg_lines.append(f'    <text x="{LEG_W - 65}" y="19" font-size="11" font-weight="700" fill="#CBD5E1" text-anchor="end">{r["corpus_prior_probability"]*100:.1f}%</text>')
-    svg_lines.append(f'    <text x="{LEG_W - 65}" y="33" font-size="9.5" font-weight="500" fill="#64748B" text-anchor="end">{r["poem_count"]:,} poems</text>')
+    svg_lines.append(f'    <text x="{LEG_W - 65}" y="{card_h/2 - 2:.1f}" font-size="11" font-weight="700" fill="#CBD5E1" text-anchor="end">{r["corpus_prior_probability"]*100:.1f}%</text>')
+    svg_lines.append(f'    <text x="{LEG_W - 65}" y="{card_h/2 + 11:.1f}" font-size="9" font-weight="500" fill="#64748B" text-anchor="end">{r["poem_count"]:,} poems</text>')
     svg_lines.append('  </g>')
 
 svg_lines.append('</g>')
@@ -366,7 +376,7 @@ HW = HEAT_W - H_PAD_L - H_PAD_R
 HH = HEAT_H - H_PAD_T - H_PAD_B
 
 cell_w = HW / len(DECADES)
-cell_h = HH / 12
+cell_h = HH / n_macros
 
 # Decade Column Headers
 for j, dec in enumerate(DECADES):
@@ -374,7 +384,7 @@ for j, dec in enumerate(DECADES):
     svg_lines.append(f'  <text x="{cx:.1f}" y="{H_PAD_T - 12}" font-size="12" font-weight="700" fill="#CBD5E1" text-anchor="middle">{dec}</text>')
 
 # Rows for each macro
-for pid in range(12):
+for pid in range(n_macros):
     cy = H_PAD_T + pid * cell_h + cell_h / 2
     m_title = df_macro[df_macro["macro_id"] == pid]["macro_title"].values[0]
     col = COLOR_PALETTE[pid]["base"]
