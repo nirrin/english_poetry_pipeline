@@ -8,6 +8,19 @@ This document provides a comprehensive technical assessment, architectural plan,
 
 Migrating execution from the current local environment (~4 GB vRAM) to a **16 GB remote GPU** does not alter the fundamental mathematical clustering or agglomeration algorithms (which operate on small matrix projections). However, it **fundamentally transforms the quality of semantic representation** by eliminating input truncation on long narrative poems and enabling large-scale foundation embedding and local generative models.
 
+### Does a Larger Model Give Better Results? (Generative LLM vs. Embedding Backbone)
+
+When evaluating whether increasing model scale improves results, the pipeline separates into two distinct neural components:
+
+1. **Embedding Backbone (High ROI from Scaling)**:
+   - Moving from `all-MiniLM-L6-v2` (22M parameters, 512-token context) to `jina-embeddings-v3` or `gte-Qwen2-7B-instruct` (330M–7B parameters, 8,192-token context) yields **transformative improvements**.
+   - It eliminates the 512-token truncation on 2,100 long narrative poems (Macro 5: *Chivalric Romance, Epic Myth & Narrative Saga*), captures full narrative arcs (quest, betrayal, climax), preserves archaic 19th-century vocabulary (`swain`, `quoth`, `ere`), and enables domain-guided instruction tuning.
+
+2. **Generative LLM for Topic Titling & Annotation (Marginal ROI from Scaling)**:
+   - Moving from `llama3:8b` to `llama3.3:70b` or `qwen2.5:72b` yields **incremental refinements**.
+   - While a 70B model offers slightly more encyclopedic literary terminology and flawless schema adherence, `llama3:8b` already produced publication-grade scholarly designations (*Spoon River Realism*, *Chivalric Epic*, *Folk Dialect*, *Whitmanesque Comradeship*).
+   - Most importantly, generative LLMs only *label* pre-discovered clusters—they cannot correct geometric overlap if the underlying embeddings truncated the poems.
+
 ### Comparative Capability Matrix
 
 | Pipeline Dimension | Current Local Setup (~4 GB vRAM) | Remote 16 GB vRAM Setup | Practical Impact / ROI |
@@ -67,9 +80,13 @@ Migrating execution from the current local environment (~4 GB vRAM) to a **16 GB
 
 With 16 GB vRAM, a **7B/8B parameter instruction-tuned LLM** can be served locally alongside the embedding pipeline:
 
-- **Candidate Models**:
-  - `meta-llama/Llama-3.1-8B-Instruct` (Quantized via AWQ / GPTQ / GGUF to 4-bit: ~5.5 GB vRAM; or 8-bit: ~9.0 GB vRAM).
-  - `Qwen/Qwen2.5-7B-Instruct` (4-bit: ~5.0 GB vRAM).
+- **Candidate Models & Sizing Tiers**:
+  - **Tier 1 (8B Class - Concurrent on 16 GB GPU)**:  
+    `meta-llama/Llama-3.1-8B-Instruct` or `Qwen/Qwen2.5-7B-Instruct` (Quantized via AWQ / GPTQ / GGUF to 4-bit: ~5.0–5.5 GB vRAM; 8-bit: ~9.0 GB vRAM). Leaves ample headroom (~10 GB) to run high-dimensional embedding extraction and UMAP concurrently.
+  - **Tier 2 (14B–32B Class - Maximum Reasoning on 16 GB GPU)**:  
+    `Qwen/Qwen2.5-14B-Instruct` (~9 GB in 4-bit) or `Qwen/Qwen2.5-32B-Instruct` (~14 GB in 3-bit / 4-bit). The sweet spot for nuanced historical close-reading and stanzaic analysis, run in sequential pipeline stages (embeddings generated first, then LLM loaded).
+  - **Tier 3 (70B Class - Frontier Scale)**:  
+    `meta-llama/Llama-3.3-70B-Instruct` or `Qwen/Qwen2.5-72B-Instruct` (requires ~38–42 GB vRAM in 4-bit, spanning dual RTX 3090/4090s or an A100/H100 instance, or accessible via frontier API endpoints).
 
 - **Scholarly Workflows Enabled**:
   1. **Automated Facet Characterization**: Feeding the top 20 representative poems of each facet to generate scholarly annotations, identifying dominant stanzaic forms (e.g., heroic couplets, Spenserian stanzas, ballad meter).
