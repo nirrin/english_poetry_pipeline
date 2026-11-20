@@ -54,7 +54,11 @@ MACRO_TITLES = {
     12: "Sacred Devotion, Italianate Sonnets & Calvary Faith",
 }
 # Fallback or update from catalog if available
-if "macro_title" in macro_df.columns:
+if "macro_short_title" in macro_df.columns:
+    for _, r in macro_df.iterrows():
+        if pd.notna(r["macro_short_title"]):
+            MACRO_TITLES[int(r["macro_id"])] = str(r["macro_short_title"])
+elif "macro_title" in macro_df.columns:
     for _, r in macro_df.iterrows():
         MACRO_TITLES[int(r["macro_id"])] = r["macro_title"]
 
@@ -106,6 +110,10 @@ FACET_TITLES = {
     43: "Wilderness & Wonderland",
     44: "Choral Ballads & Song",
 }
+if "short_title" in facet_df.columns:
+    for _, r in facet_df.iterrows():
+        if pd.notna(r["short_title"]):
+            FACET_TITLES[int(r["facet_id"])] = str(r["short_title"])
 
 # Thematic Color Mapping (Macro -> Color Hex & Accent)
 COLOR_PALETTE = {

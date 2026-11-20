@@ -1,0 +1,669 @@
+{
+  "facets": {
+    "0": {
+      "facet_id": 0,
+      "short_title": "Vernacular Realism",
+      "subtitle": "Oral Ballad Influences & Working-Class Experience",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the shared emphasis on everyday life, colloquial language, and working-class experiences in poems like 'The Shooting of Dan McGrew', 'TIM TURPIN', and 'The Code', which are characterized by a strong oral ballad influence.",
+      "top_keywords": "right, black, half, people, matter, doubt, better, took, door, tap"
+    },
+    "1": {
+      "facet_id": 1,
+      "short_title": "Seasonal Idylls",
+      "subtitle": "Nature-Inspired Verse & Agricultural Realism",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring themes of seasonal change, natural imagery, and agricultural life in the exemplar poems, which are characterized by a focus on the beauty and rhythms of the natural world.",
+      "top_keywords": "marmion, green, flowers, leaves, summer, spring, blue, sun, trees, tree"
+    },
+    "2": {
+      "facet_id": 2,
+      "short_title": "Seasonal Elegies",
+      "subtitle": "Pastoral Reflections On Seasonal Cycles",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring theme of seasonal change and the poet's introspective response to nature's cycles, as exemplified by poems like 'Spring In New Hampshire', 'The Death of Autumn', and 'To Flora'.",
+      "top_keywords": "spring, winter, autumn, summer, april, wind, year, snow, leaves, rain"
+    },
+    "3": {
+      "facet_id": 3,
+      "short_title": "Maritime Odyssey",
+      "subtitle": "Nautical Longings And Wanderlust",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the shared theme of maritime exploration, longing, and wanderlust across poems that feature distinctive c-TF-IDF vocabulary and a peak decadal era in the 1910s, exemplified by poems like 'The Mariner' and 'Sea Love'.",
+      "top_keywords": "sea, ship, sail, waves, ships, sailor, shore, port, wind, ocean"
+    },
+    "4": {
+      "facet_id": 4,
+      "short_title": "Folk Dialect",
+      "subtitle": "African-American Folk Verse & Vernacular Balladry",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the distinctive use of African American Vernacular English and the theme of working-class experience in the exemplar poems, which are characterized by a focus on everyday life, labor, and social struggles.",
+      "top_keywords": "jes, huh, hit, ain, dis, wid, kin, den, roun, des"
+    },
+    "5": {
+      "facet_id": 5,
+      "short_title": "Celestial Twilight",
+      "subtitle": "Nocturnal And Dawn Imagery In American",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring theme of celestial and twilight imagery in American poetry, as exemplified by poems like 'Evening Star' by Edgar Allan Poe, 'NIGHT IN ARIZONA' by Sara Teasdale, and 'Firelight And Nightfall' by D. H. Lawrence, which explore the mystical and symbolic significance of stars, moon, and night.",
+      "top_keywords": "stars, moon, night, dawn, star, sun, twilight, morning, lights, light"
+    },
+    "6": {
+      "facet_id": 6,
+      "short_title": "Spoon River Realism",
+      "subtitle": "Midwestern Epitaphs & Working-Class Struggle",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the cluster's focus on the lives and struggles of ordinary people in the American Midwest, as exemplified by Edgar Lee Masters' Spoon River poems, which explore themes of social class, economic hardship, and mortality.",
+      "top_keywords": "spoon river, spoon, river, county, money, judge, court house, peoria, cedar tree, pantier"
+    },
+    "7": {
+      "facet_id": 7,
+      "short_title": "Nasal Satire",
+      "subtitle": "Victorian Whimsy & Realist Portrayal",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring motif of the nose as a symbol of identity and self-perception, as seen in Edward Lear's exemplar poems, which blend whimsical humor with realist commentary on societal norms.",
+      "top_keywords": "person, young lady, lady, conduct, tea garden, lady gentleman, nose, purchased, professor, peru"
+    },
+    "8": {
+      "facet_id": 8,
+      "short_title": "Chivalric Epic",
+      "subtitle": "Medieval Revival & Arthurian Legend",
+      "category_type": "poetic_form_or_genre",
+      "rationale": "This designation captures the shared themes of medieval chivalry, epic storytelling, and Arthurian legend in the exemplar poems, characterized by the presence of iconic figures like King Arthur, Guinevere, and Sigurd.",
+      "top_keywords": "king, sigurd, sword, hall, folk, queen, war, arthur, kings, knight"
+    },
+    "9": {
+      "facet_id": 9,
+      "short_title": "Maritime Melancholy",
+      "subtitle": "Nautical Longing And Mortality",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring themes of sea, shipwreck, and mortality in the exemplar poems, reflecting a shared concern with the human condition and the fleeting nature of life.",
+      "top_keywords": "sea, ship, ships, shore, tide, sail, bay, mast, sand, sails"
+    },
+    "10": {
+      "facet_id": 10,
+      "short_title": "Libertys Call",
+      "subtitle": "Pioneer Spirit & Abolitionist Urgings",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the cluster's focus on the struggle for freedom and abolition, as exemplified by Whittier's poems, which urge Americans to uphold the principles of liberty and union.",
+      "top_keywords": "freedom, pioneers, slavery, slave, hamilton, burr, liberty, union, flag, massachusetts"
+    },
+    "11": {
+      "facet_id": 11,
+      "short_title": "Mournings Solace",
+      "subtitle": "Elegiac Consolation & Sympathetic Empathy",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the cluster's focus on offering solace and empathy to those experiencing sorrow, pain, and grief, as exemplified by poems like 'DROUTH', 'Sympathy', and 'Remorse'.",
+      "top_keywords": "sorrow, pain, grief, tears, despair, weep, friends, joys, sad, death"
+    },
+    "12": {
+      "facet_id": 12,
+      "short_title": "Warriors Lament",
+      "subtitle": "Soldierly Honor & Mortality",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring themes of soldierly honor, mortality, and the psychological toll of war, as exemplified in poems by Walt Whitman, Felicia Hemans, and Siegfried Sassoon.",
+      "top_keywords": "battle, england, soldier, war, boys home, soldiers, fight, march, honour, flag"
+    },
+    "13": {
+      "facet_id": 13,
+      "short_title": "Sacred Maternalism",
+      "subtitle": "Devotional Verse & Family Piety",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring themes of maternal devotion, family piety, and sacred reverence in the exemplar poems, particularly those by Felicia Hemans, which emphasize the importance of faith and family in the face of uncertainty and mortality.",
+      "top_keywords": "divine, holy, god, heavenly, eros, christ, prayer, spirit, mother, heaven"
+    },
+    "14": {
+      "facet_id": 14,
+      "short_title": "Italian Revival",
+      "subtitle": "Romantic Reimaginings Of Ancient Italy",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the shared theme of romanticized portrayals of ancient Italy, as seen in poems by Felicia Hemans, Thomas Hardy, and Oscar Wilde, which draw upon Italian Renaissance verse tragedy and mythic drama.",
+      "top_keywords": "beatrice, rome, lucretia, cyclops, ulysses, attila, silenus, sohrab, roman, cyprian"
+    },
+    "15": {
+      "facet_id": 15,
+      "short_title": "Harmonic Landscapes",
+      "subtitle": "Avian Lyric & Choral Hymns",
+      "category_type": "poetic_form_or_genre",
+      "rationale": "This designation captures the distinctive use of avian imagery, harmonious language, and choral hymns in Felicia Hemans' and Walt Whitman's poetry, exemplified by poems like 'THE SOUND OF THE SEA', 'THE HARP OF WALES', and 'THE VOICE OF SCIO'.",
+      "top_keywords": "banner, song, pennant, drums, voice, land, harp, hills, music, songs"
+    },
+    "16": {
+      "facet_id": 16,
+      "short_title": "Sacred Sonnets",
+      "subtitle": "Devotional Verse & Adolescent Longing",
+      "category_type": "poetic_form_or_genre",
+      "rationale": "This designation captures the prevalence of sonnet forms and themes of devotion, faith, and youthful introspection in the exemplar poems, reflecting the influence of Dante and other Romantic poets.",
+      "top_keywords": "sonnet, poet, meanings, que, dante, amor, written age, guido, lyre, age thirteen"
+    },
+    "17": {
+      "facet_id": 17,
+      "short_title": "Erosian Sonnets",
+      "subtitle": "Romantic Passion & Aesthetic Lyricism",
+      "category_type": "poetic_form_or_genre",
+      "rationale": "This designation captures the distinctive use of sonnet forms and romantic themes in the exemplar poems, characterized by intense expressions of love and desire.",
+      "top_keywords": "love, kiss, love speak, lips, lovers, kisses, lover, lad, does love, beauty"
+    },
+    "18": {
+      "facet_id": 18,
+      "short_title": "Calvary Devotion",
+      "subtitle": "Sacred Sonnets & Prayerful Longing",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the cluster's focus on Christ-centered devotion, prayer, and the struggle with sin, as exemplified by poems like 'Cobbler' and 'Jesus, Do I Love Thee', which express a deep longing for spiritual connection and redemption.",
+      "top_keywords": "christ, hast, calvary, sin, god, lord, father, heir, prayer, mamma"
+    },
+    "19": {
+      "facet_id": 19,
+      "short_title": "Ethereal Passion",
+      "subtitle": "Romantic Intimacy & Unrequited Love",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring theme of romantic passion, unrequited love, and the longing for emotional connection, as exemplified by Sara Teasdale's poems, which dominate the facet.",
+      "top_keywords": "love, dreams love, song, loved, kiss, dreams, lover, love true, night, lips"
+    },
+    "20": {
+      "facet_id": 20,
+      "short_title": "Dreamscapes",
+      "subtitle": "Nocturnal Visions And Sublime Realms",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring theme of dreams and nocturnal visions across 20th-century poetry, exemplified by poems like 'DREAMS', 'THE DREAM-FOLLOWER', and 'A Dream Within A Dream', which explore the boundaries between reality and the subconscious.",
+      "top_keywords": "dream, dreams, aedh, dreamed, sleep, fades dream, gentle sleep, jock, room, night"
+    },
+    "21": {
+      "facet_id": 21,
+      "short_title": "Rose Lyricism",
+      "subtitle": "Romantic Passion & Aesthetic Verse",
+      "category_type": "poetic_form_or_genre",
+      "rationale": "This designation captures the distinctive use of rose imagery and lyricism in these poems, reflecting the Romantic Passion and Aesthetic Verse influences of the 1910s era.",
+      "top_keywords": "roses, rose, petals, dong, flower, red roses, ding dong, garden, ding, dong ding"
+    },
+    "22": {
+      "facet_id": 22,
+      "short_title": "Wild Frontier",
+      "subtitle": "American Primitivism & Wilderness Solace",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the shared themes of American primitivism, wilderness solace, and the human connection with nature, as exemplified by poems like 'The Red Wolf', 'Break Of Day', and 'THE HUNTER OF THE PRAIRIES'.",
+      "top_keywords": "endymion, forest, hiawatha, indian, tree, land, yellow, wind, wild, trees"
+    },
+    "23": {
+      "facet_id": 23,
+      "short_title": "Eternal Longing",
+      "subtitle": "Memento Mori & Immortal Aspirations",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring themes of immortality, death, and eternity in the exemplar poems, highlighting the poets' longing for transcendence and the human desire to endure beyond mortal bounds.",
+      "top_keywords": "immortality, death, live, immortal, surely die, eternity, dead, compact, die, space"
+    },
+    "24": {
+      "facet_id": 24,
+      "short_title": "Avian Serenades",
+      "subtitle": "Victorian And Edwardian Poems Of Birdsong",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring theme of birdsong and melancholy in poems by Felicia Hemans, Paul Laurence Dunbar, and others, characterized by a focus on the beauty and sorrow of nature's sounds.",
+      "top_keywords": "bird, lark, song, dud, nightingale, skylark, sang, singing, bells, sing"
+    },
+    "25": {
+      "facet_id": 25,
+      "short_title": "Vernacular Militarism",
+      "subtitle": "Soldierly Realism & Dialectic Expression",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the cluster's focus on the experiences and dialects of soldiers, as exemplified by Kipling's 'Snarleyow' and 'Cholera Camp', and Field's 'The Drum', which together evoke a sense of military realism and vernacular expression.",
+      "top_keywords": "yer, ain, jest, spense, goin, soldier, ther, bloomin, nothin, fer"
+    },
+    "26": {
+      "facet_id": 26,
+      "short_title": "Divine Imperative",
+      "subtitle": "Faith, Mortality, And The Human Condition",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring themes of faith, mortality, and the human condition, as evident in the distinctive vocabulary and exemplar poems, which explore the relationship between the individual and the divine.",
+      "top_keywords": "god, panthea, spirit, heaven, faith, power, death, truth, hell, human"
+    },
+    "27": {
+      "facet_id": 27,
+      "short_title": "Choral Harmony",
+      "subtitle": "Avian Lyric & Heavenly Voices",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring theme of harmonious music and choral hymns, as well as the use of avian imagery and heavenly voices, evident in the distinctive vocabulary and exemplar poems.",
+      "top_keywords": "music, jubilate, song, star west, voices, voice, songs, harmonies, stein, heaven"
+    },
+    "28": {
+      "facet_id": 28,
+      "short_title": "Romantic Elegies",
+      "subtitle": "Felicia Hemans Chivalric Mourning & Shelleyan",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the shared elegiac and chivalric themes in Hemans' poems, particularly 'THE REVELLERS', 'THE TWO VOICES', and 'WRITTEN AFTER VISITING A TOMB', which evoke a sense of mourning, loss, and the fleeting nature of life, while also reflecting Shelley's influence on Hemans' work.",
+      "top_keywords": "romney, leigh, marian, aurora, cousin, spirit, hast, voice, joy, love"
+    },
+    "29": {
+      "facet_id": 29,
+      "short_title": "Birdsong Solace",
+      "subtitle": "Seasonal Pastoral & Avian Lyricism",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring theme of birdsong and avian imagery in poems that often express a sense of solace, comfort, and connection to nature.",
+      "top_keywords": "sing song, bird, nest, robin, sing, caged, song, blind bird, crow nest, nest pass"
+    },
+    "30": {
+      "facet_id": 30,
+      "short_title": "Cosmic Longing",
+      "subtitle": "Ethereal Vistas & Mortal Impermanence",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring theme of yearning for transcendence and the fleeting nature of human existence, as exemplified by poems that juxtapose celestial and terrestrial realms.",
+      "top_keywords": "averted eye, eternity, stars, window, road, house, averted, door, kept, land nod"
+    },
+    "31": {
+      "facet_id": 31,
+      "short_title": "Whitmanesque Comradeship",
+      "subtitle": "Democratic Soul & Comradeship In Fate",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring theme of mortality and the human struggle with fate, as exemplified by poems that express a sense of urgency and confrontation with one's own mortality.",
+      "top_keywords": "camerado, strength, hate, fate, bouquet, penalty, god, ridicule, free, confront"
+    },
+    "32": {
+      "facet_id": 32,
+      "short_title": "Domestic Portraiture",
+      "subtitle": "Intimate Depictions Of Aging And Mortality",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring theme of intimate, domestic portraits of aging and mortality in poems by Emily Dickinson, Thomas Hardy, and others, characterized by vivid descriptions of sunlight, hair, and familial relationships.",
+      "top_keywords": "helen, jamie, grandma, weave sunlight, sunlight hair, aunt, died, bos, emily sparks, weave"
+    },
+    "33": {
+      "facet_id": 33,
+      "short_title": "Celestial Longing",
+      "subtitle": "Ethereal Quests And Mortal Reflections",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring themes of spirituality, mortality, and the human condition, as evident in the distinctive vocabulary and exemplar poems that explore the tension between the beauty of the heavens and the impermanence of human existence.",
+      "top_keywords": "light, spirit, heaven, human, beauty, star, mind, pure, death, air"
+    },
+    "34": {
+      "facet_id": 34,
+      "short_title": "Arboreal Memory",
+      "subtitle": "Seasonal Reflections On Trees And Gardens",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring theme of trees and gardens as symbols of memory, nostalgia, and the passing of time, as seen in the exemplar poems' use of arboreal imagery to explore human experience.",
+      "top_keywords": "tree, trees, garden, orchard, leaves, wood, remember, apple, bough, house"
+    },
+    "35": {
+      "facet_id": 35,
+      "short_title": "Memento Mori",
+      "subtitle": "Elegiac Reflections On Memory And Forgetting",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring theme of mortality, memory, and the human struggle to come to terms with loss, as exemplified by poems that explore the tension between remembrance and forgetting.",
+      "top_keywords": "mori, memento, past, forget, memory, known memory, remember, forgotten, remembrance, thereto"
+    },
+    "36": {
+      "facet_id": 36,
+      "short_title": "Decadent Portraiture",
+      "subtitle": "Aesthetic Personas And Theatrical Depictions",
+      "category_type": "poetic_form_or_genre",
+      "rationale": "This designation captures the distinctive use of ornate language, theatrical descriptions, and decadent themes in poems that portray enigmatic figures, often with a focus on femininity and mystique.",
+      "top_keywords": "doll, eulalie, lady, mamma, chatter, stork, hair, hammer, goldy, maid"
+    },
+    "37": {
+      "facet_id": 37,
+      "short_title": "Fruitful Solace",
+      "subtitle": "Seasonal Intimacies & Orchard Imagery",
+      "category_type": "thematic_motif",
+      "rationale": "The distinctive vocabulary and exemplar poems reveal a thematic focus on the comfort and solace found in natural settings, particularly orchards, emphasizing the human desire for connection with the world.",
+      "top_keywords": "fruit, peach, bottle, daisies, apple, hesperides, heigh, cuddle, seedling, bananas"
+    },
+    "38": {
+      "facet_id": 38,
+      "short_title": "Eros & Elegy",
+      "subtitle": "Romantic Longing & Farewell",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring themes of romantic love, longing, and farewell in the exemplar poems, which are characterized by a focus on the emotional and intimate experiences of women.",
+      "top_keywords": "katie, celia, max, kiss, love, body, hair, kate, face, women"
+    },
+    "39": {
+      "facet_id": 39,
+      "short_title": "Waterways Verse",
+      "subtitle": "Riverine Reflections & Luminous Landscapes",
+      "category_type": "poetic_form_or_genre",
+      "rationale": "This designation captures the distinctive vocabulary and themes of waterways, rivers, and landscapes in the exemplar poems, which blend descriptive and reflective elements to evoke a sense of serenity and connection to nature.",
+      "top_keywords": "river, water, swans, rivers, water lilies, lilies, lagoon, yell ham, boats, brook"
+    },
+    "40": {
+      "facet_id": 40,
+      "short_title": "Mountain Solace",
+      "subtitle": "Romantic Escapes And Warriors Rest",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring theme of finding solace and peace in mountainous landscapes, as exemplified by poems like 'BY A MOUNTAIN-STREAM AT REST' and 'The Trail To Lillooet', which often feature warriors, dreamers, and seekers of tranquility.",
+      "top_keywords": "mountain, hills, mountains, valley, mountain stream, trail, eldorado, vale, hill, ravine"
+    },
+    "41": {
+      "facet_id": 41,
+      "short_title": "Elegiac Twilight",
+      "subtitle": "Memento Mori & Dawns Radiance",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring themes of mortality, memory, and the fleeting nature of life, as exemplified by the representative poems' focus on the human heart's 'hidden treasures' and the transience of existence.",
+      "top_keywords": "dawn, flame, strange, hour, wonder, memory, night, morrow, hours, light"
+    },
+    "42": {
+      "facet_id": 42,
+      "short_title": "Theatrical Portrayals",
+      "subtitle": "Aesthetic Personas & Decadent Praise",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the recurring theme of theatrical portrayals of personas, often decadent and self-aware, as seen in the exemplar poems' use of phrases like 'rage at my own image' and 'who decries the loved, decries the lover'.",
+      "top_keywords": "pierrot, lad, praise, reviewers, fool, lads, helen, indolent, songs sell, dolt"
+    },
+    "43": {
+      "facet_id": 43,
+      "short_title": "Cosmic Nocturne",
+      "subtitle": "Sublime Encounters With Natures Power",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the shared theme of awe-inspired encounters with the natural world, as exemplified by poems that evoke the majesty of mountains, oceans, and the night sky.",
+      "top_keywords": "bim, hemlocks, wonderland, floods, drowsy, peacocks, night coming, sky, apennine, float"
+    },
+    "44": {
+      "facet_id": 44,
+      "short_title": "Choral Hymns",
+      "subtitle": "American Choral Poetry & Democratic Idealism",
+      "category_type": "thematic_motif",
+      "rationale": "This designation captures the shared theme of choral hymns and democratic idealism in poems by Walt Whitman, Sara Teasdale, and others, emphasizing collective singing and the power of poetry to inspire social change.",
+      "top_keywords": "sing, songs, hey, save queen, god save, song, inure, singing, singers, libertad"
+    }
+  },
+  "submacros": {
+    "M0.A": {
+      "submacro_id": "M0.A",
+      "short_title": "Epic Horizon",
+      "subtitle": "Chivalric Quests, Maritime Adventures & Seasonal",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the shared themes of exploration, adventure, and the human relationship with nature and the sea."
+    },
+    "M0.B": {
+      "submacro_id": "M0.B",
+      "short_title": "Celestial Quest",
+      "subtitle": "Chivalric Romance, Epic Myth & Narrative",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the shared theme of a quest for beauty, light, and spiritual connection in the face of nature's grandeur."
+    },
+    "M0.C": {
+      "submacro_id": "M0.C",
+      "short_title": "Divine Elegy",
+      "subtitle": "Faith, Mortality, And The Human Condition",
+      "category_type": "thematic_motif",
+      "rationale": "This sub-macro unifies the constituent facets through their exploration of the human condition, faith, and mortality, as seen in the divine imperatives, romantic elegies, and longing for transcendence."
+    },
+    "M1.A": {
+      "submacro_id": "M1.A",
+      "short_title": "Working Tongue",
+      "subtitle": "Vernacular Realism, Oral Ballad Influences",
+      "category_type": "thematic_motif",
+      "rationale": "This sub-macro unifies the constituent facets by exploring the intersection of everyday language and social realities, as seen in the works of Robert Frost, Thomas Hood, and Victorian dramatic monologues."
+    },
+    "M1.B": {
+      "submacro_id": "M1.B",
+      "short_title": "Vernacular Voice",
+      "subtitle": "African American Vernacular English, Working-Class Realism",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the authentic, everyday language and storytelling traditions of African American Vernacular English and Working-Class Realism."
+    },
+    "M1.C": {
+      "submacro_id": "M1.C",
+      "short_title": "Vernacular Front",
+      "subtitle": "Soldierly Realism, Dialectic Expression & Cockney",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the intersection of military themes, dialectical language, and working-class culture in the poems."
+    },
+    "M2.A": {
+      "submacro_id": "M2.A",
+      "short_title": "Pioneer Liberty",
+      "subtitle": "Freedoms Frontiers, Abolitionist Urgings",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the intersection of pioneer spirit, abolitionist fervor, and the call to action for freedom, as exemplified in the works of Whittier and Whitman."
+    },
+    "M2.B": {
+      "submacro_id": "M2.B",
+      "short_title": "Battle Elegy",
+      "subtitle": "Soldierly Honor, Mortality, And National Sentiment",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by capturing the shared theme of lamenting the costs of war and the human experience of mortality."
+    },
+    "M3.A": {
+      "submacro_id": "M3.A",
+      "short_title": "Roman Revival",
+      "subtitle": "Reimagining Ancient Italys Heroes And Heroines",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the shared theme of reinterpreting ancient Italian figures and events in Romantic-era poetry."
+    },
+    "M4.A": {
+      "submacro_id": "M4.A",
+      "short_title": "Midwestern Epitaphs",
+      "subtitle": "Working-Class Struggle, Spoon River Realism",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the Midwestern setting and the focus on working-class struggles and epitaphs, emphasizing the unique blend of realism and gravestone insights."
+    },
+    "M4.B": {
+      "submacro_id": "M4.B",
+      "short_title": "Whimsical Critique",
+      "subtitle": "Victorian Nasal Satire, Realist Portrayal",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the whimsical and satirical tone in the portrayal of young ladies' conduct, characteristic of Victorian society's social commentary."
+    },
+    "M5.A": {
+      "submacro_id": "M5.A",
+      "short_title": "Seasonal Solace",
+      "subtitle": "Elegies, Intimacies, And Orchard Imagery",
+      "category_type": "thematic_motif",
+      "rationale": "This sub-macro unifies seasonal elegies and fruitful solace through shared themes of cyclical renewal and intimate connections with nature."
+    },
+    "M5.B": {
+      "submacro_id": "M5.B",
+      "short_title": "Garden Solace",
+      "subtitle": "Seasonal Reflections On Natures Harmony",
+      "category_type": "thematic_motif",
+      "rationale": "This sub-macro unifies the constituent facets of Birdsong Solace and Arboreal Memory, exploring the intersection of nature, memory, and solace in poetry."
+    },
+    "M6.A": {
+      "submacro_id": "M6.A",
+      "short_title": "Celestial Yearning",
+      "subtitle": "Ethereal Vistas, Mortal Impermanence",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by capturing the shared theme of longing and the human experience of being suspended between the celestial and the mortal."
+    },
+    "M6.B": {
+      "submacro_id": "M6.B",
+      "short_title": "Celestial Slumber",
+      "subtitle": "Nocturnal Visions, Sublime Realms, And Cosmic",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by exploring the intersection of dreams, the sublime, and the cosmos, highlighting the shared theme of nocturnal explorations and encounters with nature's power."
+    },
+    "M6.C": {
+      "submacro_id": "M6.C",
+      "short_title": "Mountain Waters",
+      "subtitle": "Riverine Reflections, Mountain Solace, And Luminous",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the shared themes of water and mountain landscapes, reflecting the poets' use of these settings to explore introspection and the sublime."
+    },
+    "M7.A": {
+      "submacro_id": "M7.A",
+      "short_title": "Blue Horizon",
+      "subtitle": "Maritime Odyssey, Nautical Longings, And Wanderlust",
+      "category_type": "thematic_motif",
+      "rationale": "This title captures the shared longing for the open sea and the sense of adventure that unites the constituent facets of maritime odysseys, nautical yearnings, and wanderlust."
+    },
+    "M8.A": {
+      "submacro_id": "M8.A",
+      "short_title": "Domestic Twilight",
+      "subtitle": "Intimate Portraits Of Aging, Mortality",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by capturing the shared theme of domestic settings and the exploration of mortality, aging, and the fleeting nature of life."
+    },
+    "M8.B": {
+      "submacro_id": "M8.B",
+      "short_title": "Decadent Dolls",
+      "subtitle": "Eulogistic Portraits, Theatrical Depictions, And Aesthetic",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the recurring theme of decadent portraiture, emphasizing the blurring of lines between reality and artifice."
+    },
+    "M8.C": {
+      "submacro_id": "M8.C",
+      "short_title": "Bohemian Masquerade",
+      "subtitle": "Pierrots Praise, Lads Lament, And Decadent",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by capturing the theatrical, aesthetic, and decadent themes that characterize the bohemian verses of the 1890s."
+    },
+    "M9.A": {
+      "submacro_id": "M9.A",
+      "short_title": "Ethereal Eros",
+      "subtitle": "Romantic Intimacy, Unrequited Love, And Aesthetic",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the shared focus on romantic intimacy, unrequited love, and aesthetic lyricism in the sonnets and poems that comprise this Sub-Macro."
+    },
+    "M9.B": {
+      "submacro_id": "M9.B",
+      "short_title": "Rose Elegance",
+      "subtitle": "Romantic Verse, Aesthetic Lyricism, And Floral",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the recurring motif of rose imagery and its association with romantic passion and aesthetic lyricism."
+    },
+    "M10.A": {
+      "submacro_id": "M10.A",
+      "short_title": "Mournful Reflections",
+      "subtitle": "Elegiac Consolation, Memory, And The Bittersweet",
+      "category_type": "thematic_motif",
+      "rationale": "This sub-macro unifies the constituent facets by exploring the interplay between mourning, memory, and the human experience, highlighting the role of elegiac consolation in navigating the complexities of grief and remembrance."
+    },
+    "M10.B": {
+      "submacro_id": "M10.B",
+      "short_title": "Eternal Twilight",
+      "subtitle": "Memento Mori, Immortal Aspirations, And Dawns",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the intersection of eternal longing and elegiac twilight, emphasizing the tension between mortality and immortality."
+    },
+    "M10.C": {
+      "submacro_id": "M10.C",
+      "short_title": "Fateful Confrontations",
+      "subtitle": "Elegiac Encounters With Mortality And Divine",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the poet's confrontation with fate, mortality, and divine judgment, as seen in Whitman's 'Camerado' and other poems in this sub-macro."
+    },
+    "M11.A": {
+      "submacro_id": "M11.A",
+      "short_title": "Birdsong Odes",
+      "subtitle": "Victorian And Edwardian Poems Of Avian",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the shared theme of birdsong and nocturnal melodies in Victorian and Edwardian poetry."
+    },
+    "M11.B": {
+      "submacro_id": "M11.B",
+      "short_title": "Heavenly Chorales",
+      "subtitle": "Avian Lyric, Harmonious Music, And Choral",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by emphasizing the shared theme of heavenly music and choral harmony, highlighting the celebratory and devotional aspects of the poems."
+    },
+    "M11.C": {
+      "submacro_id": "M11.C",
+      "short_title": "Choral Harmony",
+      "subtitle": "Traditional Refrains, Festive Ballads, And Communal",
+      "category_type": "poetic_form_or_genre",
+      "rationale": "This title unifies the constituent facets by emphasizing the shared musical and communal aspects of choral hymns and American choral poetry."
+    },
+    "M12.A": {
+      "submacro_id": "M12.A",
+      "short_title": "Heavenly Longing",
+      "subtitle": "Sacred Maternalism, Calvary Devotion & Devotional",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the shared theme of yearning for divine connection and spiritual guidance."
+    },
+    "M12.B": {
+      "submacro_id": "M12.B",
+      "short_title": "Ethereal Sonnets",
+      "subtitle": "Devotional Verse, Adolescent Longing, And Dantean",
+      "category_type": "thematic_motif",
+      "rationale": "This title unifies the constituent facets by highlighting the shared emphasis on devotional and romantic themes, as well as the influence of Dantean sonnet traditions."
+    }
+  },
+  "macros": {
+    "0": {
+      "macro_id": 0,
+      "short_title": "Epic Quest",
+      "subtitle": "Celestial & Chivalric Verse, Victorian Verse",
+      "category_type": "thematic_motif",
+      "rationale": "Exploration of grand narratives, heroic ideals, and the human condition through epic poetry and dramatic verse."
+    },
+    "1": {
+      "macro_id": 1,
+      "short_title": "Colloquial Voices",
+      "subtitle": "Dramatic Monologue, African-American Folk Dialect, Soldier",
+      "category_type": "thematic_motif",
+      "rationale": "Exploring the authentic, everyday language of marginalized groups and soldiers, often in dramatic monologue or folk dialect forms."
+    },
+    "2": {
+      "macro_id": 2,
+      "short_title": "Libertys Call",
+      "subtitle": "Pioneer Liberty & Battle Elegy: Chivalric",
+      "category_type": "thematic_motif",
+      "rationale": "This pillar explores the intersection of American identity, national pride, and the struggle for freedom through the lens of pioneer narratives and battle elegies."
+    },
+    "3": {
+      "macro_id": 3,
+      "short_title": "Roman Revival",
+      "subtitle": "Epic Allusions, Classical Echoes, And Heroic",
+      "category_type": "thematic_motif",
+      "rationale": "Exploring the revival of classical Roman themes, motifs, and allusions in English poetry, particularly in the Romantic and Victorian eras."
+    },
+    "4": {
+      "macro_id": 4,
+      "short_title": "Midwestern Reflections",
+      "subtitle": "Whimsical Epitaphs & Critique Of Provincial",
+      "category_type": "thematic_motif",
+      "rationale": "Exploring the quiet introspection and wry commentary on rural American life in the late 19th and early 20th centuries."
+    },
+    "5": {
+      "macro_id": 5,
+      "short_title": "Seasonal Solace",
+      "subtitle": "Natures Consolation: Spring, Summer, Autumn, Winter",
+      "category_type": "thematic_motif",
+      "rationale": "Exploration of the human experience through the cyclical patterns of nature and the seasons."
+    },
+    "6": {
+      "macro_id": 6,
+      "short_title": "Celestial Longing",
+      "subtitle": "Celestial Yearning, Celestial Slumber, Mountain Waters",
+      "category_type": "thematic_motif",
+      "rationale": "Exploration of the human desire for transcendence, connection to the divine, and the sublime through imagery of celestial and natural landscapes."
+    },
+    "7": {
+      "macro_id": 7,
+      "short_title": "Maritime Odyssey",
+      "subtitle": "Nautical Verse, Coastal Longing & Seafaring",
+      "category_type": "thematic_motif",
+      "rationale": "Exploration of the human experience through the symbolism and metaphor of the sea and its vessels."
+    },
+    "8": {
+      "macro_id": 8,
+      "short_title": "Domestic Masquerade",
+      "subtitle": "Twilight Whimsy, Decadent Dolls & Bohemian",
+      "category_type": "thematic_motif",
+      "rationale": "Exploring the intersection of domesticity, fantasy, and social critique through whimsical and decadent portrayals of everyday life."
+    },
+    "9": {
+      "macro_id": 9,
+      "short_title": "Ethereal Eros",
+      "subtitle": "Romantic Verse, Floral Symbolism & Amorous",
+      "category_type": "thematic_motif",
+      "rationale": "Exploring the mystical and sensual dimensions of romantic love through floral imagery and poetic expression."
+    },
+    "10": {
+      "macro_id": 10,
+      "short_title": "Mortal Longing",
+      "subtitle": "Elegiac Musings, Eternal Twilight, Fateful Confrontations",
+      "category_type": "thematic_motif",
+      "rationale": "Exploring the human experience of mortality, longing, and the fleeting nature of life, love, and memory."
+    },
+    "11": {
+      "macro_id": 11,
+      "short_title": "Celestial Harmony",
+      "subtitle": "Birdsong Odes, Heavenly Chorales & Choral",
+      "category_type": "poetic_form_or_genre",
+      "rationale": "This pillar encompasses English poetry's celebration of celestial music, exploring the harmonies between nature, the divine, and human expression."
+    },
+    "12": {
+      "macro_id": 12,
+      "short_title": "Heavenly Quest",
+      "subtitle": "Divine Longing, Ethereal Sonnets & Sacred",
+      "category_type": "thematic_motif",
+      "rationale": "Exploration of the human soul's yearning for transcendence and connection with the divine."
+    }
+  }
+}

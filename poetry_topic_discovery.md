@@ -353,6 +353,39 @@ Exported to [author_thematic_profiles.csv](file:///var/home/nir/workspace/englis
 
 ---
 
+### 5.6 Publication-Grade Scholarly Titling via Local LLM Synthesis
+
+To establish rigorous, human-interpretable academic designations across all three tiers of the taxonomy without relying on cloud APIs, an offline local LLM synthesis pipeline was implemented in [scripts/37_synthesize_scholarly_titles.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/37_synthesize_scholarly_titles.py).
+
+#### Architecture & Methodology:
+- **Local Engine**: Ollama daemon running `llama3:latest` (8B Q4_0) locally on CPU (AMD Ryzen 7 7840HS, AVX-512 vector acceleration), achieving zero cloud latency or privacy exposure.
+- **Hierarchical Naming Standard**:
+  - **Primary Title (`short_title`)**: 2 to 3 words. Concise, elegant, scholarly title prioritized for chart headings, sparkline cards, table rows, and navigation buttons (e.g., *Spoon River Realism*, *Chivalric Epic*, *Folk Dialect*, *Whitmanesque Comradeship*).
+  - **Subtitle (`subtitle`)**: 3 to 6 words. Comprehensive subtitle defining the dual thematic axes, canonical author anchors, or verse genre (e.g., *Midwestern Epitaphs & Working-Class Struggle*, *African-American Folk Verse & Vernacular Balladry*).
+  - **Category Classification**: Exactly one of `thematic_motif`, `poetic_form_or_genre`, `canonical_work_cycle`, or `stylistic_vernacular`.
+  - **Empirical Grounding (`rationale`)**: Grounded in top 15 c-TF-IDF distinctive words, author concentration ($N_{\text{eff}}$), peak decade, and 3 centroid exemplar stanzas.
+
+#### 13 Macro Thematic Pillars (Synthesized Designations):
+| Macro ID | Primary Short Title (2–3 Words) | Canonical Subtitle (3–6 Words) | Category | Poems | Corpus Share |
+| :---: | :--- | :--- | :--- | :---: | :---: |
+| **M0** | **Epic Quest** | Celestial & Chivalric Verse, Victorian Verse | `thematic_motif` | 1,713 | 19.13% |
+| **M1** | **Colloquial Voices** | Dramatic Monologue, African-American Folk Dialect | `thematic_motif` | 853 | 9.53% |
+| **M2** | **Libertys Call** | Pioneer Liberty & Battle Elegy: Chivalric | `thematic_motif` | 425 | 4.75% |
+| **M3** | **Roman Revival** | Epic Allusions, Classical Echoes, And Heroic | `thematic_motif` | 160 | 1.79% |
+| **M4** | **Midwestern Reflections** | Whimsical Epitaphs & Critique Of Provincial | `thematic_motif` | 282 | 3.15% |
+| **M5** | **Seasonal Solace** | Natures Consolation: Spring, Summer, Autumn, Winter | `thematic_motif` | 640 | 7.15% |
+| **M6** | **Celestial Longing** | Celestial Yearning, Celestial Slumber, Mountain Waters | `thematic_motif` | 804 | 8.98% |
+| **M7** | **Maritime Odyssey** | Nautical Verse, Coastal Longing & Seafaring | `thematic_motif` | 234 | 2.61% |
+| **M8** | **Domestic Masquerade** | Twilight Whimsy, Decadent Dolls & Bohemian | `thematic_motif` | 373 | 4.17% |
+| **M9** | **Ethereal Eros** | Romantic Verse, Floral Symbolism & Amorous | `thematic_motif` | 759 | 8.48% |
+| **M10** | **Mortal Longing** | Elegiac Musings, Eternal Twilight, Fateful Confrontations | `thematic_motif` | 637 | 7.11% |
+| **M11** | **Celestial Harmony** | Birdsong Odes, Heavenly Chorales & Choral | `thematic_motif` | 472 | 5.27% |
+| **M12** | **Heavenly Quest** | Divine Longing, Ethereal Sonnets & Sacred | `thematic_motif` | 492 | 5.49% |
+
+The full catalog of all 88 synthesized entities is exported to [data/topics/synthesized_scholarly_titles.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/synthesized_scholarly_titles.csv) and [data/topics/synthesized_scholarly_titles.json](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/synthesized_scholarly_titles.json).
+
+---
+
 ## 6. Decadal Trajectories & Historical Evolution
 
 The decadal distribution from [two_tier_decadal_trends.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/two_tier_decadal_trends.csv) reveals authentic historical shifts:
@@ -449,6 +482,11 @@ The Two-Tier discovery pipeline generated the following validated deliverables:
    - [scripts/34_author_radar_and_polythematic.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/34_author_radar_and_polythematic.py) (Author thematic radar profiler, polythematic margin classifier, and SVG/PNG radar renderer across 13 axes).
    - [scripts/35_generate_hierarchy_html.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/35_generate_hierarchy_html.py) (Dynamic HTML web page generator reading directly from catalogs to produce the interactive three-tier hierarchy application).
    - [scripts/36_generate_temporal_html.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/36_generate_temporal_html.py) (Dynamic HTML web page generator computing and rendering longitudinal trajectories across 14 decades for all 3 tiers).
+   - [scripts/37_synthesize_scholarly_titles.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/37_synthesize_scholarly_titles.py) (Local LLM titling engine synthesizing short scholarly titles [2–3 words] and descriptive subtitles [3–6 words] via Ollama `llama3`).
+   - [scripts/38_generate_hierarchical_dendrogram.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/38_generate_hierarchical_dendrogram.py) (Hierarchical clustering dendrogram renderer establishing the mathematical $d_{\text{cut}} = 0.54$ threshold line and macro-colored leaves).
+   - [scripts/39_generate_semantic_landscape.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/39_generate_semantic_landscape.py) (2D continuous semantic landscape renderer mapping all 8,955 poems and centroids via UMAP into PNG and interactive HTML).
+   - [scripts/40_generate_similarity_heatmap.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/40_generate_similarity_heatmap.py) (Dual-panel cosine similarity heatmap renderer for the $13 \times 13$ Macro Pillar and $45 \times 45$ Granular Facet matrices).
+   - [scripts/41_generate_sunburst_hierarchy.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/41_generate_sunburst_hierarchy.py) (Interactive drill-down Sunburst and Treemap visualization generator with instant view toggling and multi-tier exploration).
 
 6. **Hierarchical Network Vector Visualization**:
    - [outputs/topic_discovery/poetry_two_tier_topic_hierarchy.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_two_tier_topic_hierarchy.svg) (High-resolution, 2600×1750 interactive SVG mapping 13 macro hubs, 45 satellite facets, hierarchical links, inter-macro semantic bridges, and node circle areas strictly proportional to corpus prior probability $\Pr(\theta)$).
@@ -474,5 +512,18 @@ The Two-Tier discovery pipeline generated the following validated deliverables:
 
 12. **Interactive Temporal Dynamics Laboratory Web Application**:
     - [outputs/topic_discovery/poetry_topics_over_time.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_topics_over_time.html) / [data/topics/poetry_topics_over_time.html](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/poetry_topics_over_time.html) (A standalone, publication-grade interactive application tracking the evolution of all 13 Macro Pillars, 30 Sub-Macro Branches, and 45 Granular Facets across 14 chronological decades [1790s–1920s]. Features dynamic SVG Streamgraphs, Historical Lift $R_{k, d}$ Heatmaps, Trajectory Sparkline Cards with peak era badges, and Decade Dossier deep-dives with canonical poem exemplars).
+
+13. **Hierarchical Agglomeration Dendrogram Publication Figures**:
+    - [outputs/topic_discovery/poetry_hierarchical_dendrogram.png](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_hierarchical_dendrogram.png) & [outputs/topic_discovery/poetry_hierarchical_dendrogram.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_hierarchical_dendrogram.svg) (High-resolution 300 DPI publication figure and vector SVG visualising Centered Average Linkage across all 45 granular facets, establishing the exact $d_{\text{cut}} = 0.54$ threshold line, macro-coded branch coloring, and leaf labels).
+
+14. **2D Continuous Semantic Landscape Dashboards**:
+    - [outputs/topic_discovery/poetry_corpus_semantic_map.png](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_corpus_semantic_map.png) & [outputs/topic_discovery/poetry_corpus_semantic_map.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_corpus_semantic_map.html) (2D UMAP projection mapping all 8,955 poems colored by dominant Macro Pillar, featuring high-contrast macro centroid markers, convex hulls, and interactive Plotly hover tooltips with poem title, poet, year, and primary facet).
+
+15. **Thematic Affinity Heatmaps**:
+    - [outputs/topic_discovery/macro_similarity_heatmap.png](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/macro_similarity_heatmap.png) & [outputs/topic_discovery/macro_similarity_heatmap.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/macro_similarity_heatmap.svg) (Dual-panel cosine similarity heatmaps: $13 \times 13$ Macro Pillar affinity matrix displaying pronounced diagonal cohesion and low cross-pillar interference, alongside $45 \times 45$ Granular Facet affinity matrix).
+
+16. **Interactive Hierarchical Sunburst & Treemap Visualizations**:
+    - [outputs/topic_discovery/poetry_sunburst_hierarchy.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_sunburst_hierarchy.html) / [data/topics/poetry_sunburst_hierarchy.html](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/poetry_sunburst_hierarchy.html) (Interactive dual-mode Sunburst and Treemap application exploring the three hierarchical tiers [Corpus -> 13 Macros -> 30 Sub-Macros -> 45 Facets], with smooth animated click-to-zoom drill-down, hover metadata, and volume proportions).
+
 
 

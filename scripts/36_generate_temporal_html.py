@@ -240,13 +240,17 @@ def compute_temporal_payload(df: pd.DataFrame, macro_cat: pd.DataFrame, submacro
 
         top_all_auth = [{"author": a, "count": int(c)} for a, c in sub_df["author"].value_counts().head(4).items()]
 
+        m_title = str(mr["macro_short_title"]).strip() if "macro_short_title" in mr and pd.notna(mr["macro_short_title"]) and str(mr["macro_short_title"]).strip() else str(mr["macro_title"])
+        m_subtitle = str(mr["macro_subtitle"]).strip() if "macro_subtitle" in mr and pd.notna(mr["macro_subtitle"]) else str(mr.get("macro_title", ""))
+
         macro_items.append({
             "id": mid,
             "code": f"Macro {mid}",
-            "title": str(mr["macro_title"]),
+            "title": m_title,
+            "subtitle": m_subtitle,
             "keywords": str(mr.get("macro_keywords_summary", "")),
             "parent_macro_id": mid,
-            "parent_macro_title": str(mr["macro_title"]),
+            "parent_macro_title": m_title,
             "color": c_base,
             "total_poems": tot_p,
             "prior": round(prior, 4),
@@ -313,10 +317,14 @@ def compute_temporal_payload(df: pd.DataFrame, macro_cat: pd.DataFrame, submacro
 
                 top_all_auth = [{"author": a, "count": int(c)} for a, c in sub_df["author"].value_counts().head(3).items()]
 
+                s_title = str(sr["submacro_short_title"]).strip() if "submacro_short_title" in sr and pd.notna(sr["submacro_short_title"]) and str(sr["submacro_short_title"]).strip() else str(sr["submacro_title"])
+                s_subtitle = str(sr["submacro_subtitle"]).strip() if "submacro_subtitle" in sr and pd.notna(sr["submacro_subtitle"]) else str(sr.get("submacro_title", ""))
+
                 submacro_items.append({
                     "id": sid,
                     "code": sid,
-                    "title": str(sr["submacro_title"]),
+                    "title": s_title,
+                    "subtitle": s_subtitle,
                     "keywords": str(sr.get("key_exemplars", "")),
                     "parent_macro_id": int(mid),
                     "parent_macro_title": str(sr.get("parent_macro_title", f"Macro {mid}")),
@@ -343,7 +351,8 @@ def compute_temporal_payload(df: pd.DataFrame, macro_cat: pd.DataFrame, submacro
             tot_p = len(sub_df)
             prior = tot_p / n_total if n_total > 0 else 0.0
             c_facet = adjust_color(base_col, idx, n_facets)
-            f_title = FACET_DESCRIPTIVE_TITLES.get(fid, f"Facet {fid}")
+            f_title = str(fr["short_title"]).strip() if "short_title" in fr and pd.notna(fr["short_title"]) and str(fr["short_title"]).strip() else FACET_DESCRIPTIVE_TITLES.get(fid, f"Facet {fid}")
+            f_subtitle = str(fr["subtitle"]).strip() if "subtitle" in fr and pd.notna(fr["subtitle"]) else ""
 
             dec_metrics = {}
             max_lift = 0.0
@@ -390,6 +399,9 @@ def compute_temporal_payload(df: pd.DataFrame, macro_cat: pd.DataFrame, submacro
                 "id": fid,
                 "code": f"F{fid}",
                 "title": f_title,
+                "subtitle": f_subtitle,
+                "category_type": str(fr.get("category_type", "thematic_motif")),
+                "rationale": str(fr.get("rationale", "")),
                 "keywords": str(fr.get("facet_label", "")),
                 "parent_macro_id": int(mid),
                 "parent_macro_title": str(fr.get("parent_macro_title", f"Macro {mid}")),
@@ -1557,6 +1569,7 @@ def render_html_page(payload: Dict[str, Any]) -> str:
               <div>
                 <span style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: ${{it.color}};">${{it.code}}</span>
                 <h3 class="spark-title">${{it.title}}</h3>
+                ${{it.subtitle ? `<div style="font-size: 0.78rem; color: #cbd5e1; margin-top: 1px; margin-bottom: 3px; font-weight: 500;">${{it.subtitle}}</div>` : ''}}
                 <div class="spark-meta">${{it.total_poems.toLocaleString()}} poems · Prior Pr: ${{it.prior.toFixed(4)}}</div>
               </div>
               <span class="spark-peak-badge">Peak: ${{it.peak_decade}} (${{it.max_lift.toFixed(1)}}x)</span>

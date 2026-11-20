@@ -201,11 +201,17 @@ def build_hierarchy_tree(macro_df, submacro_df, facet_df, crosswalk_df, assign_d
     for _, r in facet_df.iterrows():
         fid = int(r["facet_id"])
         raw_keywords = str(r["top_keywords"]).split(", ") if pd.notna(r.get("top_keywords")) else []
-        descriptive_title = FACET_DESCRIPTIVE_TITLES.get(fid, f"Facet {fid}")
+        descriptive_title = str(r["short_title"]).strip() if "short_title" in r and pd.notna(r["short_title"]) and str(r["short_title"]).strip() else FACET_DESCRIPTIVE_TITLES.get(fid, f"Facet {fid}")
+        facet_subtitle = str(r["subtitle"]).strip() if "subtitle" in r and pd.notna(r["subtitle"]) else ""
+        category_type = str(r["category_type"]).strip() if "category_type" in r and pd.notna(r["category_type"]) else "thematic_motif"
+        rationale = str(r["rationale"]).strip() if "rationale" in r and pd.notna(r["rationale"]) else ""
 
         facet_data_map[fid] = {
             "facet_id": fid,
             "facet_title": descriptive_title,
+            "facet_subtitle": facet_subtitle,
+            "category_type": category_type,
+            "rationale": rationale,
             "facet_label": str(r["facet_label"]),
             "parent_macro_id": int(r["parent_macro_id"]),
             "parent_macro_title": str(r.get("parent_macro_title", "")),
@@ -229,10 +235,14 @@ def build_hierarchy_tree(macro_df, submacro_df, facet_df, crosswalk_df, assign_d
 
         member_facets = [facet_data_map[fid] for fid in parsed_fids if fid in facet_data_map]
 
+        sub_title = str(sr["submacro_short_title"]).strip() if "submacro_short_title" in sr and pd.notna(sr["submacro_short_title"]) and str(sr["submacro_short_title"]).strip() else str(sr["submacro_title"])
+        sub_subtitle = str(sr["submacro_subtitle"]).strip() if "submacro_subtitle" in sr and pd.notna(sr["submacro_subtitle"]) else str(sr.get("submacro_title", ""))
+
         sub_obj = {
             "submacro_id": str(sr["submacro_id"]),
             "parent_macro_id": mid,
-            "submacro_title": str(sr["submacro_title"]),
+            "submacro_title": sub_title,
+            "submacro_subtitle": sub_subtitle,
             "facet_ids": parsed_fids,
             "poem_count": int(sr["poem_count"]),
             "submacro_share_in_macro": round(float(sr["submacro_share_in_macro"]), 4),
@@ -274,9 +284,13 @@ def build_hierarchy_tree(macro_df, submacro_df, facet_df, crosswalk_df, assign_d
                 "facets": unassigned_facets,
             })
 
+        macro_title = str(mr["macro_short_title"]).strip() if "macro_short_title" in mr and pd.notna(mr["macro_short_title"]) and str(mr["macro_short_title"]).strip() else str(mr["macro_title"])
+        macro_subtitle = str(mr["macro_subtitle"]).strip() if "macro_subtitle" in mr and pd.notna(mr["macro_subtitle"]) else str(mr.get("macro_title", ""))
+
         macro_obj = {
             "macro_id": mid,
-            "macro_title": str(mr["macro_title"]),
+            "macro_title": macro_title,
+            "macro_subtitle": macro_subtitle,
             "macro_keywords_summary": str(mr["macro_keywords_summary"]),
             "poem_count": int(mr["poem_count"]),
             "percentage": round(float(mr["percentage"]), 2) if "percentage" in mr else round(float(mr["poem_count"] / 8955 * 100), 2),
@@ -1243,6 +1257,9 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
         top_dec = sorted(m["decade_distribution"].items(), key=lambda x: x[1], reverse=True)[:2]
         dec_str = ", ".join([f"{d} ({c} poems)" for d, c in top_dec]) if top_dec else "All decades"
 
+        m_subtitle = html.escape(m.get("macro_subtitle", ""))
+        m_subtitle_html = f'<span class="macro-sub-label" style="font-size: 0.92rem; font-weight: normal; color: var(--text-muted); margin-left: 8px;">· {m_subtitle}</span>' if m_subtitle and m_subtitle != m_title else ""
+
         html_content += f"""
       <!-- MACRO CARD {mid} -->
       <details open class="macro-card" data-macro-id="{mid}" data-poem-count="{p_count}" data-cohesion="{cohesion}" data-prior="{prior}" style="--pillar-color: {c_base}; --pillar-light: {c_light}; --pillar-dark: {c_dark};">
@@ -1250,7 +1267,7 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
           <div class="macro-header-left">
             <span class="macro-badge">Macro {mid}</span>
             <div class="macro-title-group">
-              <h2 class="macro-title">{m_title}</h2>
+              <h2 class="macro-title">{m_title}{m_subtitle_html}</h2>
               <div class="macro-keywords-line">{m_kws}</div>
             </div>
           </div>
@@ -1299,6 +1316,8 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
         for s in m["submacros"]:
             sid = html.escape(s["submacro_id"])
             s_title = html.escape(s["submacro_title"])
+            s_subtitle = html.escape(s.get("submacro_subtitle", ""))
+            s_subtitle_html = f'<span class="submacro-sub-label" style="font-size: 0.82rem; font-weight: normal; color: var(--text-muted); margin-left: 6px;">· {s_subtitle}</span>' if s_subtitle and s_subtitle != s_title else ""
             s_poems = s["poem_count"]
             s_share = s["submacro_share_in_macro"] * 100
             s_prior = s["corpus_prior_probability"]
@@ -1312,7 +1331,7 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
                 <div class="submacro-left">
                   <span class="submacro-badge">{sid}</span>
                   <div>
-                    <h3 class="submacro-title">{s_title}</h3>
+                    <h3 class="submacro-title">{s_title}{s_subtitle_html}</h3>
                     <div class="submacro-exemplars">{s_exemplars}</div>
                   </div>
                 </div>
@@ -1332,6 +1351,8 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
             for f in s["facets"]:
                 fid = f["facet_id"]
                 f_title = html.escape(f["facet_title"])
+                f_subtitle = html.escape(f.get("facet_subtitle", ""))
+                f_subtitle_html = f'<div class="facet-subtitle" style="font-size: 0.8rem; color: #cbd5e1; margin-top: 2px; margin-bottom: 3px; font-weight: 500;">{f_subtitle}</div>' if f_subtitle and f_subtitle != f_title else ""
                 f_anchor = html.escape(f["facet_label"])
                 f_poems = f["poem_count"]
                 f_pct = f["percentage"]
@@ -1366,6 +1387,7 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
                           <span class="facet-id-badge">F{fid}</span>
                           <div>
                             <h4 class="facet-title">{f_title}</h4>
+                            {f_subtitle_html}
                             <div class="facet-anchor">{f_anchor}</div>
                           </div>
                         </div>
@@ -1413,12 +1435,17 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
         <span class="facet-id-badge" id="modalFacetBadge">F0</span>
         <div>
           <h3 style="font-size: 1.25rem; font-weight: 700; color: #FFFFFF;" id="modalFacetTitle">Facet Title</h3>
-          <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-bright);" id="modalFacetAnchor">anchor / keywords</div>
+          <div style="font-size: 0.9rem; color: #cbd5e1; font-weight: 500; margin-top: 3px;" id="modalFacetSubtitle"></div>
+          <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-bright); margin-top: 2px;" id="modalFacetAnchor">anchor / keywords</div>
         </div>
       </div>
       <button class="modal-close-btn" onclick="detailModal.close()">✕</button>
     </div>
     <div class="modal-body">
+      <div id="modalRationaleWrap" style="margin-bottom: 16px;">
+        <div class="modal-section-title">Literary-Historical Synthesis</div>
+        <div style="font-size: 0.88rem; line-height: 1.5; color: #e2e8f0; background: rgba(255,255,255,0.04); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 6px;" id="modalRationaleText"></div>
+      </div>
       <div>
         <div class="modal-section-title">Hierarchy Location & Classification</div>
         <div style="font-size: 0.9rem; color: var(--text-muted);" id="modalHierarchyPath">
@@ -1493,7 +1520,12 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
 
       document.getElementById('modalFacetBadge').textContent = 'F' + f.facet_id;
       document.getElementById('modalFacetTitle').textContent = f.facet_title;
+      document.getElementById('modalFacetSubtitle').textContent = f.facet_subtitle || '';
       document.getElementById('modalFacetAnchor').textContent = f.facet_label;
+      const ratEl = document.getElementById('modalRationaleText');
+      if (ratEl) {{
+        ratEl.textContent = f.rationale ? `${{f.rationale}} [Category: ${{f.category_type || 'thematic_motif'}}]` : 'Empirically derived unsupervised semantic cluster.';
+      }}
       document.getElementById('modalHierarchyPath').innerHTML =
         `<strong>Tier 1:</strong> Macro ${{f.parent_macro_id}} (${{f.parent_macro_title}}) &nbsp;·&nbsp; <strong>Tier 2 Facet:</strong> F${{f.facet_id}}`;
 

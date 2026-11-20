@@ -59,6 +59,30 @@ Execute, validate, and document the **Two-Tier Topic Discovery Architecture** ac
 4. **Documentation Synchronized**:
    - Comprehensive updates to [poetry_topic_discovery.md](file:///var/home/nir/workspace/english_poetry_pipeline/poetry_topic_discovery.md) detailing the mathematical comparison between Ward and Centered Average Linkage, the distance cut sweep table ($d \in [0.44, 0.60]$), the 13 natural emergent macro pillars, and all generated visualization assets.
 
+5. **Local LLM Synthesis of Publication-Grade Scholarly Titles (Tier 1, Tier 1.5 & Tier 2)**:
+   - **Local Inference Engine**: Configured and ran offline local LLM (`llama3:latest`, 8B Q4_0) via local Ollama daemon on CPU (AMD Ryzen 7 7840HS, AVX-512 optimizations) with zero cloud/external API dependencies.
+   - **Titling Architecture (User Directed)**:
+     - **Primary Title (`short_title`)**: 2 to 3 words. Concise, elegant, scholarly designation used as the main display title across charts, tables, cards, and buttons (e.g., *Spoon River Realism*, *Chivalric Epic*, *Folk Dialect*, *Whitmanesque Comradeship*).
+     - **Subtitle (`subtitle`)**: 3 to 6 words. Comprehensive explanatory scope capturing dual axes and canonical work anchors (e.g., *Midwestern Epitaphs & Working-Class Struggle*, *African-American Folk Verse & Vernacular Balladry*).
+     - **Category Type**: Distinct literary category assignment (`thematic_motif`, `poetic_form_or_genre`, `canonical_work_cycle`, or `stylistic_vernacular`).
+     - **Literary Rationale**: 1–2 sentence historical justification empirically grounding the designation in c-TF-IDF keywords, author concentration ($N_{\text{eff}}$), and centroid exemplar stanzas.
+   - **Full Hierarchy Synthesis (88 Entities)**:
+     - 45 Granular Facets (F0..F44): 100% synthesized.
+     - 30 Intermediate Sub-Macros (M0.A..M12.B): 100% synthesized.
+     - 13 Macro Thematic Pillars (M0..M12): 100% synthesized.
+   - **Catalogs & Parquet Updated**:
+     - `two_tier_detailed_catalog.csv` updated with `short_title`, `subtitle`, `category_type`, and `rationale`.
+     - `two_tier_submacro_catalog.csv` updated with `submacro_short_title`, `submacro_subtitle`, `category_type`, and `rationale`.
+     - `two_tier_macro_catalog.csv` updated with `macro_short_title`, `macro_subtitle`, `category_type`, and `rationale`.
+     - `two_tier_assignments_all.parquet` updated with `primary_facet_short_title`, `primary_facet_subtitle`, `primary_macro_short_title`, and `primary_macro_subtitle`.
+     - Exported full dataset to `data/topics/synthesized_scholarly_titles.csv` and `.json`.
+   - **Visualizations Re-Rendered & Verified**:
+     - `outputs/topic_discovery/poetry_topic_hierarchy.html` (Modal displays Short Title, Subtitle, Category badge, and Literary-Historical Synthesis).
+     - `outputs/topic_discovery/poetry_topics_over_time.html` (Sparkline cards, heatmap, search, and detail panels updated with short titles and subtitles).
+     - `outputs/topic_discovery/poetry_two_tier_topic_hierarchy.svg` (Node labels updated with synthesized short titles).
+     - Verified with Node.js DOM parser: zero syntax errors or parsing issues.
+   - **Unit Test Suite**: All 234 unit tests passed without regression (`234 passed in 31.54s`).
+
 ---
 
 ## Macro & Facet Architecture: Theoretical Reasoning & Mathematical Foundations
@@ -174,6 +198,16 @@ The topic discovery pipeline ([scripts/30_run_two_tier_discovery.py](file:///var
 - [outputs/topic_discovery/author_thematic_radars.png](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/author_thematic_radars.png) & [.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/author_thematic_radars.svg) (Publication-grade 300 DPI composite radar small multiples and interactive standalone SVG radar dashboard across 13 axes)
 - [data/topics/author_thematic_profiles.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/author_thematic_profiles.csv) (13-axis coordinates, dominant macro, entropy, and breadth tiers across all 89 poets)
 - [data/topics/polythematic_hybrid_poems.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/polythematic_hybrid_poems.csv) & [data/topics/polythematic_hybrid_poems.parquet](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/polythematic_hybrid_poems.parquet) (3,182 polythematic poems with dual-active tags, boundary margins, and hybrid tradition pairs)
+- [scripts/37_synthesize_scholarly_titles.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/37_synthesize_scholarly_titles.py) (Local LLM titling engine synthesizing short titles [2–3 words] and subtitles [3–6 words] via Ollama `llama3`)
+- [data/topics/synthesized_scholarly_titles.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/synthesized_scholarly_titles.csv) & [.json](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/synthesized_scholarly_titles.json) (Catalog of synthesized scholarly short titles and subtitles for all 88 entities)
+- [scripts/38_generate_hierarchical_dendrogram.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/38_generate_hierarchical_dendrogram.py) (Hierarchical clustering dendrogram renderer establishing $d_{\text{cut}} = 0.54$ threshold line)
+- [outputs/topic_discovery/poetry_hierarchical_dendrogram.png](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_hierarchical_dendrogram.png) & [.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_hierarchical_dendrogram.svg) (High-resolution dendrogram visualization of 45 facets agglomerating into 13 macro pillars)
+- [scripts/39_generate_semantic_landscape.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/39_generate_semantic_landscape.py) (2D continuous semantic landscape renderer mapping 8,955 poems via UMAP)
+- [outputs/topic_discovery/poetry_corpus_semantic_map.png](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_corpus_semantic_map.png) & [.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_corpus_semantic_map.html) (2D UMAP projection mapping all 8,955 poems with macro centroids, hulls, and hover details)
+- [scripts/40_generate_similarity_heatmap.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/40_generate_similarity_heatmap.py) (Cosine similarity heatmap renderer for $13 \times 13$ and $45 \times 45$ affinity matrices)
+- [outputs/topic_discovery/macro_similarity_heatmap.png](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/macro_similarity_heatmap.png) & [.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/macro_similarity_heatmap.svg) (Dual-panel affinity heatmaps verifying diagonal cohesion and macro boundaries)
+- [scripts/41_generate_sunburst_hierarchy.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/41_generate_sunburst_hierarchy.py) (Interactive drill-down Sunburst and Treemap visualization generator)
+- [outputs/topic_discovery/poetry_sunburst_hierarchy.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_sunburst_hierarchy.html) & [data/topics/poetry_sunburst_hierarchy.html](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/poetry_sunburst_hierarchy.html) (Interactive dual-mode Sunburst and Treemap application exploring the three hierarchical tiers)
 
 ---
 
