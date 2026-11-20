@@ -8,13 +8,14 @@ the complete Two-Tier Topic Discovery Pipeline built for the English Poetry Corp
 Key Features:
 - Fully Dynamic: Ingests live quantitative metrics from outputs/topic_discovery/two_tier_metrics.json
   and catalogs in data/topics/ so any future re-runs automatically update all statistics and examples.
-- Interactive Step-by-Step Stepper: 10 structured phases with visual progress bar, quick-jump buttons,
+- Proper Mathematical Notation: Uses native MathML Core (<math>) and formatted equations for
+  authentic mathematical signs, limits on summations, proper fractions, norms, vectors, and sets.
+- Seminal Scientific Reference Links: Every key term, method, or algorithm is hyperlinked on its
+  first mention to its canonical peer-reviewed publication or preprint (arXiv / DOI / JSTOR / IEEE / ACM).
+- Interactive Step-by-Step Stepper: 10 structured phases with visual progress rail, quick-jump buttons,
   keyboard navigation (Left/Right arrows), and expandable deep-dives.
 - Interactive Architecture Flowchart SVG: A clickable vector flowchart showing the complete pipeline
   from raw text to vector embeddings, clustering, agglomeration, titling, and visual analytics.
-- Mathematical Formulations & Code Walkthrough: Clear mathematical equations (centering, average linkage,
-  silhouette, c-TF-IDF, continuous cosine affinity, HHI) alongside execution parameters and scripts.
-- Visual Analytics Showcase: Previews, explanations, and direct file links to all 10 generated dashboards.
 - 100% Offline & Self-Contained: Zero external CDN dependencies, pure vanilla HTML/CSS/JS and SVG.
 
 Output:
@@ -133,7 +134,7 @@ def load_live_context() -> Dict[str, Any]:
 
 
 def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """Defines the complete 10-step technical walkthrough as pure Python data."""
+    """Defines the complete 10-step technical walkthrough with proper MathML and scientific citations."""
     return [
         {
             "num": 1,
@@ -143,19 +144,60 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             "script": "scripts/10_parse_gutenberg_poetry.py",
             "rationale": (
                 "<p>Standard topic models deployed on historical literary corpora encounter severe <strong>editorial capture</strong>. "
-                "19th-century poetry books published via Gutenberg or Victorian anthologies contain extensive editorial apparatus: "
+                "19th-century poetry collections digitized from Project Gutenberg or Victorian anthologies contain extensive "
+                "<a href=\"https://press.princeton.edu/books/hardcover/9780691015187/the-textual-condition\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"McGann, J. (1991). The Textual Condition. Princeton University Press.\">editorial apparatus [McGann, 1991] ↗</a>: "
                 "posthumous compilation prefaces, volume markers, canto headers, and bracketed editor commentary "
                 "(e.g., <code>[Published by Mrs. Shelley, 1839]</code>, <code>[Composed at Naples, Dec. 1818]</code>).</p>"
                 "<p>When uncleaned text is vectorized, transformer models treat repetitive editorial terminology as distinctive semantic features. "
                 "In early single-tier experiments, Percy Bysshe Shelley's poetry collapsed into an isolated editorial island where 'Shelley' was essentially a topic of its own.</p>"
             ),
             "callout": (
-                "<strong>The Cleansing Architecture:</strong> Regex stripping banished all bracketed commentary, editorial footnotes, and publication headers before vectorization. "
-                "As a result, Shelley's 302 poems distributed organically across 10 genuine literary traditions (Chivalric Romance, Renaissance Verse Tragedy, Sacred Sonnets, Elegies, etc.) "
-                "with <strong>zero author-captured pillars</strong> corpus-wide."
+                "<strong>The Cleansing Architecture:</strong> Rigorous "
+                "<a href=\"https://nlp.stanford.edu/IR-book/html/htmledition/tokenization-1.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Manning, C. D., Raghavan, P., & Schütze, H. (2008). Introduction to Information Retrieval. Cambridge University Press.\">text normalization regex filters [Manning et al., 2008] ↗</a> "
+                "banished all bracketed commentary, editorial footnotes, and publication headers before vectorization. "
+                "As a result, Shelley's 302 poems distributed organically across 10 genuine literary traditions "
+                "(Chivalric Romance, Renaissance Verse Tragedy, Sacred Sonnets, Elegies, etc.) with <strong>zero author-captured pillars</strong> corpus-wide."
             ),
-            "mathTitle": "Apparatus Cleansing Filter Formulation",
-            "math": "Clean_Text(T) = T \\setminus { [.*?], Canto [IVXLCDM]+, Vol. [0-9]+, Ed. Notes }",
+            "mathTitle": "Editorial Apparatus Cleansing Set-Theoretic Filter",
+            "mathML": """
+              <math display="block">
+                <mrow>
+                  <mtext mathvariant="bold">Clean</mtext>
+                  <mo>(</mo><mi mathvariant="script">T</mi><mo>)</mo>
+                  <mo>=</mo>
+                  <mi mathvariant="script">T</mi>
+                  <mo>∖</mo>
+                  <mo>{</mo>
+                  <msub><mi mathvariant="script">E</mi><mtext>bracketed_apparatus</mtext></msub>
+                  <mo>∪</mo>
+                  <msub><mi mathvariant="script">E</mi><mtext>canto_headers</mtext></msub>
+                  <mo>∪</mo>
+                  <msub><mi mathvariant="script">E</mi><mtext>volume_markers</mtext></msub>
+                  <mo>∪</mo>
+                  <msub><mi mathvariant="script">E</mi><mtext>posthumous_notes</mtext></msub>
+                  <mo>}</mo>
+                </mrow>
+              </math>
+            """,
+            "mathLatex": r"\text{Clean}(\mathcal{T}) = \mathcal{T} \setminus \{ \mathcal{E}_{\text{bracketed\_apparatus}} \cup \mathcal{E}_{\text{canto\_headers}} \cup \mathcal{E}_{\text{volume\_markers}} \cup \mathcal{E}_{\text{posthumous\_notes}} \}",
+            "citations": [
+                {
+                    "term": "Editorial Apparatus in Digital Textual Scholarship",
+                    "authors": "McGann, Jerome",
+                    "year": "1991",
+                    "title": "The Textual Condition",
+                    "venue": "Princeton University Press",
+                    "url": "https://press.princeton.edu/books/hardcover/9780691015187/the-textual-condition"
+                },
+                {
+                    "term": "Text Tokenization & Corpus Normalization",
+                    "authors": "Manning, Christopher D., Raghavan, Prabhakar, & Schütze, Hinrich",
+                    "year": "2008",
+                    "title": "Introduction to Information Retrieval (Chapter 2)",
+                    "venue": "Cambridge University Press",
+                    "url": "https://nlp.stanford.edu/IR-book/html/htmledition/tokenization-1.html"
+                }
+            ],
             "params": [
                 {"name": "Corpus Size", "val": f"{ctx['corpus_size']:,} poems", "desc": "Cleaned full-text historical poems"},
                 {"name": "Historical Scope", "val": "1798–1929", "desc": "Romanticism to Early Modernism"},
@@ -180,17 +222,99 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             "rationale": (
                 "<p>To capture nuanced poetic themes across centuries without being misled by surface lexical variations "
                 "(e.g., recognizing that 'steed', 'charger', and 'palfrey' belong to chivalric romance), every poem is vectorized with "
-                "<code>sentence-transformers/all-MiniLM-L6-v2</code>.</p>"
-                "<p>However, raw transformer embeddings suffer from severe <strong>anisotropic bias (hubness)</strong>: "
+                "<a href=\"https://arxiv.org/abs/1908.10084\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Reimers, N., & Gurevych, I. (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. EMNLP 2019.\">Sentence-BERT [Reimers & Gurevych, 2019] ↗</a> "
+                "using the <a href=\"https://arxiv.org/abs/2002.10957\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Wang, W., et al. (2020). MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers. NeurIPS 2020.\">MiniLM transformer architecture [Wang et al., 2020] ↗</a> (<code>all-MiniLM-L6-v2</code>).</p>"
+                "<p>However, raw transformer representations suffer from severe "
+                "<a href=\"https://doi.org/10.18653/v1/D19-1006\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Ethayarajh, K. (2019). How Contextual are Contextualized Word Representations? Comparing the Geometry of BERT, ELMo, and GPT-2 Embeddings. EMNLP 2019.\">anisotropic cone geometry [Ethayarajh, 2019] ↗</a> "
+                "and the <a href=\"https://www.jmlr.org/papers/v11/radovanovic10a.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Radovanović, M., Nanopoulos, A., & Ivanović, M. (2010). Hubs in Space: Popular Nearest Neighbors in High-Dimensional Data. JMLR.\">high-dimensional hubness problem [Radovanović et al., 2010] ↗</a>: "
                 "embeddings collapse into a narrow cone in the high-dimensional vector space, creating an artificially high baseline cosine similarity "
                 "(0.45–0.60) even between completely unrelated themes.</p>"
             ),
             "callout": (
-                "<strong>Global Centering Subtraction:</strong> To restore true spherical variance, we compute the global corpus centroid across all 8,955 poems "
-                "and subtract it from every document vector before L2 normalization. This spreads the poems evenly across the 384-dimensional unit hypersphere."
+                "<strong>Global Centering Subtraction:</strong> Following the "
+                "<a href=\"https://arxiv.org/abs/1702.01417\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Mu, J., & Viswanath, P. (2018). All-but-the-Top: Simple and Effective Postprocessing for Word Representations. ICLR 2018.\">isotropic debiasing theorem [Mu & Viswanath, 2018] ↗</a>, "
+                "we compute the global corpus centroid <strong>μ</strong><sub>corpus</sub> across all 8,955 poems "
+                "and subtract it from every document vector before L2 normalization. This centers the representations at the origin and restores true spherical variance across the 384-dimensional hypersphere."
             ),
-            "mathTitle": "Global Vector Centering & Normalization",
-            "math": "μ_corpus = (1/N) ∑ v_i,    u_i = v_i - μ_corpus,    e_i = u_i / ||u_i||_2",
+            "mathTitle": "Global Vector Centering & Spherical Normalization",
+            "mathML": """
+              <math display="block">
+                <mtable columnalign="left" displaystyle="true">
+                  <mtr>
+                    <mtd>
+                      <msub><mi mathvariant="bold">μ</mi><mtext>corpus</mtext></msub>
+                      <mo>=</mo>
+                      <mfrac><mn>1</mn><mi>N</mi></mfrac>
+                      <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+                      <msub><mi mathvariant="bold">v</mi><mi>i</mi></msub>
+                      <mo>,</mo>
+                      <mspace width="2em"/>
+                      <msub><mi mathvariant="bold">u</mi><mi>i</mi></msub>
+                      <mo>=</mo>
+                      <msub><mi mathvariant="bold">v</mi><mi>i</mi></msub>
+                      <mo>−</mo>
+                      <msub><mi mathvariant="bold">μ</mi><mtext>corpus</mtext></msub>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <msub><mi mathvariant="bold">e</mi><mi>i</mi></msub>
+                      <mo>=</mo>
+                      <mfrac><msub><mi mathvariant="bold">u</mi><mi>i</mi></msub><mrow><mo>‖</mo><msub><mi mathvariant="bold">u</mi><mi>i</mi></msub><msub><mo>‖</mo><mn>2</mn></msub></mrow></mfrac>
+                      <mo>∈</mo>
+                      <msup><mi mathvariant="double-struck">S</mi><mn>383</mn></msup>
+                      <mo>⊂</mo>
+                      <msup><mi mathvariant="double-struck">R</mi><mn>384</mn></msup>
+                      <mspace width="2em"/>
+                      <mo>∀</mo><mi>i</mi><mo>∈</mo><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>N</mi><mo>}</mo>
+                    </mtd>
+                  </mtr>
+                </mtable>
+              </math>
+            """,
+            "mathLatex": r"\boldsymbol{\mu}_{\text{corpus}} = \frac{1}{N} \sum_{i=1}^N \mathbf{v}_i, \quad \mathbf{u}_i = \mathbf{v}_i - \boldsymbol{\mu}_{\text{corpus}}, \quad \mathbf{e}_i = \frac{\mathbf{u}_i}{\|\mathbf{u}_i\|_2} \in \mathbb{S}^{383} \subset \mathbb{R}^{384}",
+            "citations": [
+                {
+                    "term": "Sentence-BERT (SBERT)",
+                    "authors": "Reimers, Nils, & Gurevych, Iryna",
+                    "year": "2019",
+                    "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+                    "venue": "Proceedings of EMNLP 2019",
+                    "url": "https://arxiv.org/abs/1908.10084"
+                },
+                {
+                    "term": "MiniLM Distillation Architecture",
+                    "authors": "Wang, Wenhui, et al.",
+                    "year": "2020",
+                    "title": "MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers",
+                    "venue": "Advances in Neural Information Processing Systems (NeurIPS 2020)",
+                    "url": "https://arxiv.org/abs/2002.10957"
+                },
+                {
+                    "term": "Embedding Anisotropy (The Cone Effect)",
+                    "authors": "Ethayarajh, Kawin",
+                    "year": "2019",
+                    "title": "How Contextual are Contextualized Word Representations? Comparing the Geometry of BERT, ELMo, and GPT-2 Embeddings",
+                    "venue": "Proceedings of EMNLP 2019",
+                    "url": "https://doi.org/10.18653/v1/D19-1006"
+                },
+                {
+                    "term": "Isotropic Vector Centering Postprocessing",
+                    "authors": "Mu, Jiaqi, & Viswanath, Pramod",
+                    "year": "2018",
+                    "title": "All-but-the-Top: Simple and Effective Postprocessing for Word Representations",
+                    "venue": "International Conference on Learning Representations (ICLR 2018)",
+                    "url": "https://arxiv.org/abs/1702.01417"
+                },
+                {
+                    "term": "The Hubness Problem in High-Dimensional Data",
+                    "authors": "Radovanović, Miloš, Nanopoulos, Alexandros, & Ivanović, Mirjana",
+                    "year": "2010",
+                    "title": "Hubs in Space: Popular Nearest Neighbors in High-Dimensional Data",
+                    "venue": "Journal of Machine Learning Research (JMLR), 11, 2487–2531",
+                    "url": "https://www.jmlr.org/papers/v11/radovanovic10a.html"
+                }
+            ],
             "params": [
                 {"name": "Embedding Model", "val": "all-MiniLM-L6-v2", "desc": "384-dimensional sentence transformer"},
                 {"name": "Context Window", "val": "256 tokens / chunk", "desc": "Mean pooled across poem stanzas"},
@@ -216,15 +340,85 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "<p>Standard single-tier topic discovery faces a fatal <strong>granularity dilemma</strong>: "
                 "setting resolution coarse collapses subtle historical motifs; setting resolution fine shatters overarching traditions.</p>"
                 "<p>Alternative A resolves this by splitting the problem into two distinct tiers. <strong>Tier 2</strong> is purely inductive and high-resolution: "
-                "it isolates tight, coherent sub-motifs (e.g. <em>African-American Vernacular</em>, <em>Spoon River Epitaphs</em>, <em>Pelagic Maritime</em>, <em>Dantean Sonnets</em>) "
-                "using HDBSCAN with <code>cluster_selection_method='leaf'</code>.</p>"
+                "it projects the 384-dimensional centered embeddings using "
+                "<a href=\"https://arxiv.org/abs/1802.03426\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"McInnes, L., Healy, J., & Melville, J. (2018). UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction.\">UMAP [McInnes et al., 2018] ↗</a>, "
+                "then discovers fine-grained density clusters using "
+                "<a href=\"https://doi.org/10.1007/978-3-642-37456-2_14\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Campello, R. J., Moulavi, D., & Zimek, A. (2013). Density-Based Clustering Based on Hierarchical Density Estimates. PAKDD 2013.\">HDBSCAN [Campello et al., 2013] ↗</a> "
+                "with the <a href=\"https://doi.org/10.1109/ICDMW.2017.12\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"McInnes, L., & Healy, J. (2017). Accelerated Hierarchical Density Based Clustering. IEEE ICDMW 2017.\">'leaf' cluster selection method [McInnes & Healy, 2017] ↗</a>.</p>"
             ),
             "callout": (
-                "<strong>Why 'leaf' HDBSCAN?</strong> The default 'eom' (Excess of Mass) method aggressively merges neighboring clusters into massive monolithic blobs. "
-                "The 'leaf' method preserves fine-grained sub-motifs at the deepest branch tips of the density tree, yielding <strong>45 Granular Facets</strong>."
+                "<strong>Why 'leaf' HDBSCAN?</strong> The default 'eom' (Excess of Mass) method aggressively merges neighboring sub-clusters into massive monolithic blobs. "
+                "The 'leaf' method extracts clusters from the deepest persistent leaves of the cluster tree, preserving fine sub-motifs "
+                "(e.g., separating Whitman's <em>Sea-Drift</em> pelagic verse from Byron's naval romance). "
+                "Coherence is evaluated using the <a href=\"https://doi.org/10.1145/2684822.2685324\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Röder, M., Both, A., & Hinneburg, A. (2015). Exploring the Space of Topic Coherence Measures. WSDM 2015.\">Gensim C_v metric [Röder et al., 2015] ↗</a>."
             ),
-            "mathTitle": "UMAP Projection & HDBSCAN Leaf Objective",
-            "math": "min ∑ w_ij log(w_ij / q_ij) + (1 - w_ij) log((1 - w_ij) / (1 - q_ij)),    Selection = 'leaf'",
+            "mathTitle": "UMAP Fuzzy Cross-Entropy & HDBSCAN Leaf Objective",
+            "mathML": """
+              <math display="block">
+                <mtable columnalign="left" displaystyle="true">
+                  <mtr>
+                    <mtd>
+                      <msub><mi mathvariant="script">L</mi><mtext>UMAP</mtext></msub>
+                      <mo>=</mo>
+                      <munder><mo>∑</mo><mrow><mi>i</mi><mo>≠</mo><mi>j</mi></mrow></munder>
+                      <mfenced open="[" close="]">
+                        <msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub>
+                        <mi>log</mi><mfenced><mfrac><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mfrac></mfenced>
+                        <mo>+</mo>
+                        <mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>)</mo>
+                        <mi>log</mi><mfenced><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></mfrac></mfenced>
+                      </mfenced>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <mtext>Cluster_Selection</mtext><mo>=</mo><mtext>‘leaf’</mtext>
+                      <mspace width="1.5em"/>
+                      <mo>⟹</mo>
+                      <mspace width="1.5em"/>
+                      <msub><mi>C</mi><mi>v</mi></msub><mo>=</mo><mn>0.4569</mn>
+                      <mspace width="1em"/>
+                      <mo>(</mo><mi>K</mi><mo>=</mo><mn>45</mn><mtext> Granular Facets</mtext><mo>)</mo>
+                    </mtd>
+                  </mtr>
+                </mtable>
+              </math>
+            """,
+            "mathLatex": r"\mathcal{L}_{\text{UMAP}} = \sum_{i \ne j} \left[ w_{ij} \log\left(\frac{w_{ij}}{q_{ij}}\right) + (1 - w_{ij}) \log\left(\frac{1 - w_{ij}}{1 - q_{ij}}\right) \right], \quad \text{Selection} = \text{`leaf'} \implies C_v = 0.4569 \; (K=45)",
+            "citations": [
+                {
+                    "term": "UMAP Dimension Reduction",
+                    "authors": "McInnes, Leland, Healy, John, & Melville, James",
+                    "year": "2018",
+                    "title": "UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction",
+                    "venue": "arXiv:1802.03426",
+                    "url": "https://arxiv.org/abs/1802.03426"
+                },
+                {
+                    "term": "HDBSCAN Density-Based Clustering",
+                    "authors": "Campello, Ricardo J. G. B., Moulavi, Davoud, & Zimek, Arthur",
+                    "year": "2013",
+                    "title": "Density-Based Clustering Based on Hierarchical Density Estimates",
+                    "venue": "PAKDD 2013, Lecture Notes in Computer Science, 7819, 160–172",
+                    "url": "https://doi.org/10.1007/978-3-642-37456-2_14"
+                },
+                {
+                    "term": "HDBSCAN Leaf Cluster Extraction",
+                    "authors": "McInnes, Leland, & Healy, John",
+                    "year": "2017",
+                    "title": "Accelerated Hierarchical Density Based Clustering",
+                    "venue": "IEEE International Conference on Data Mining Workshops (ICDMW 2017)",
+                    "url": "https://doi.org/10.1109/ICDMW.2017.12"
+                },
+                {
+                    "term": "Topic Coherence (C_v metric)",
+                    "authors": "Röder, Michael, Both, Andreas, & Hinneburg, Alexander",
+                    "year": "2015",
+                    "title": "Exploring the Space of Topic Coherence Measures",
+                    "venue": "Proceedings of WSDM 2015, 399–408",
+                    "url": "https://doi.org/10.1145/2684822.2685324"
+                }
+            ],
             "params": [
                 {"name": "UMAP n_neighbors", "val": "15", "desc": "Balances local structure & global topology"},
                 {"name": "UMAP n_components", "val": "5", "desc": "Sufficient dimensionality for density clusters"},
@@ -248,18 +442,85 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             "script": "src/c_tfidf.py",
             "rationale": (
                 "<p>Once clusters are formed in embedding space, we must extract human-interpretable lexical signatures. "
-                "Standard TF-IDF treats each document independently; <strong>class-based TF-IDF (c-TF-IDF)</strong> treats all poems assigned to cluster <em>c</em> "
-                "as a single aggregated mega-document.</p>"
-                "<p>In historical poetry, naive word counts are plagued by archaic function words (<code>thee</code>, <code>thou</code>, <code>thy</code>, <code>doth</code>, <code>hath</code>, <code>o'er</code>) "
-                "and inflectional redundancy (where <code>ship</code>, <code>ships</code>, <code>sail</code>, <code>sailing</code>, and <code>sailed</code> consume all top spots).</p>"
+                "Standard TF-IDF treats each document independently; "
+                "<a href=\"https://arxiv.org/abs/2203.05794\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Grootendorst, M. (2022). BERTopic: Neural topic modeling with a class-based TF-IDF procedure.\">class-based TF-IDF (c-TF-IDF) [Grootendorst, 2022] ↗</a> "
+                "treats all poems assigned to cluster <em>c</em> as a single aggregated mega-document.</p>"
+                "<p>To prevent length bias from massive narrative poems (e.g., Scott's <em>Marmion</em>, Byron's <em>Don Juan</em>), we incorporate the "
+                "<a href=\"https://trec.nist.gov/pubs/trec3/papers/city.ps.gz\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Robertson, S. E., et al. (1994). Okapi at TREC-3. NIST Special Publication 500-225.\">Okapi BM25 frequency smoothing model [Robertson et al., 1994] ↗</a>.</p>"
             ),
             "callout": (
-                "<strong>Stem Deduplication Algorithm:</strong> We apply domain-specific poetic stopword filtering combined with lemmatization stem deduplication. "
-                "If multiple variants of a root word appear in the top rankings, only the single most frequent canonical form is retained, "
-                "freeing keyword slots for descriptive nouns and thematic verbs."
+                "<strong>Stem Deduplication Algorithm:</strong> Using "
+                "<a href=\"https://www.nltk.org/book/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Bird, S., Klein, E., & Loper, E. (2009). Natural Language Processing with Python. O'Reilly Media.\">morphological lemmatization [Bird et al., 2009] ↗</a>, "
+                "we identify inflectional clusters (e.g., <code>ship</code>, <code>ships</code>, <code>sail</code>, <code>sailing</code>, <code>sailed</code>) "
+                "and retain only the single most frequent canonical lemma. This frees keyword slots for informative descriptive adjectives and thematic nouns."
             ),
-            "mathTitle": "BM25 Class-Based c-TF-IDF Formulation",
-            "math": "W_{t, c} = TF_{t, c} × log(1 + A / ∑_j TF_{t, j}),    where A = (1 / |C|) ∑_c N_c",
+            "mathTitle": "BM25-Smoothed Class-Based c-TF-IDF Formulation",
+            "mathML": """
+              <math display="block">
+                <mtable columnalign="left" displaystyle="true">
+                  <mtr>
+                    <mtd>
+                      <msub><mi>W</mi><mrow><mi>t</mi><mo>,</mo><mi>c</mi></mrow></msub>
+                      <mo>=</mo>
+                      <msub><mtext>TF</mtext><mrow><mi>t</mi><mo>,</mo><mi>c</mi></mrow></msub>
+                      <mo>×</mo>
+                      <mi>log</mi>
+                      <mfenced><mrow>
+                        <mn>1</mn>
+                        <mo>+</mo>
+                        <mfrac>
+                          <mi>A</mi>
+                          <mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mtext>TF</mtext><mrow><mi>t</mi><mo>,</mo><mi>j</mi></mrow></msub></mrow>
+                        </mfrac>
+                      </mrow></mfenced>
+                      <mo>,</mo>
+                      <mspace width="2em"/>
+                      <mtext>where </mtext>
+                      <mi>A</mi>
+                      <mo>=</mo>
+                      <mfrac><mn>1</mn><mrow><mo>|</mo><mi mathvariant="script">C</mi><mo>|</mo></mrow></mfrac>
+                      <munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><mi mathvariant="script">C</mi></mrow></munder><msub><mi>N</mi><mi>c</mi></msub>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <msub><mi>t</mi><mtext>canonical</mtext></msub>
+                      <mo>=</mo>
+                      <munder><mrow><mi>arg</mi><mspace width="0.2em"/><mi>max</mi></mrow><mrow><mi>w</mi><mo>∈</mo><mtext>LemmaGroup</mtext><mo>(</mo><mi>t</mi><mo>)</mo></mrow></munder>
+                      <mspace width="0.4em"/>
+                      <msub><mtext>Freq</mtext><mi>c</mi></msub><mo>(</mo><mi>w</mi><mo>)</mo>
+                    </mtd>
+                  </mtr>
+                </mtable>
+              </math>
+            """,
+            "mathLatex": r"W_{t, c} = \text{TF}_{t, c} \times \log\left(1 + \frac{A}{\sum_j \text{TF}_{t, j}}\right), \quad A = \frac{1}{|\mathcal{C}|} \sum_{c \in \mathcal{C}} N_c, \quad t_{\text{canonical}} = \underset{w \in \text{LemmaGroup}(t)}{\arg\max} \; \text{Freq}_c(w)",
+            "citations": [
+                {
+                    "term": "c-TF-IDF (Class-based TF-IDF)",
+                    "authors": "Grootendorst, Maarten",
+                    "year": "2022",
+                    "title": "BERTopic: Neural topic modeling with a class-based TF-IDF procedure",
+                    "venue": "arXiv:2203.05794",
+                    "url": "https://arxiv.org/abs/2203.05794"
+                },
+                {
+                    "term": "Okapi BM25 Ranking Function",
+                    "authors": "Robertson, Stephen E., et al.",
+                    "year": "1994",
+                    "title": "Okapi at TREC-3",
+                    "venue": "National Institute of Standards and Technology (NIST Special Publication 500-225)",
+                    "url": "https://trec.nist.gov/pubs/trec3/papers/city.ps.gz"
+                },
+                {
+                    "term": "Morphological Lemmatization in English NLP",
+                    "authors": "Bird, Steven, Klein, Ewan, & Loper, Edward",
+                    "year": "2009",
+                    "title": "Natural Language Processing with Python",
+                    "venue": "O'Reilly Media",
+                    "url": "https://www.nltk.org/book/"
+                }
+            ],
             "params": [
                 {"name": "Weighting Scheme", "val": "BM25-smoothed c-TF-IDF", "desc": "Prevents length distortion from long epics"},
                 {"name": "Domain Stopwords", "val": "Poetic & Archaic Filter", "desc": "Strips thee, thou, hath, doth, canto, etc."},
@@ -278,18 +539,78 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             "script": "scripts/38_generate_hierarchical_dendrogram.py",
             "rationale": (
                 "<p>To construct <strong>Tier 1 (Macro Thematic Pillars)</strong>, we agglomerate the 45 granular facet centroids. "
-                "A common alternative—Ward's minimum variance method—was rigorously evaluated and <strong>rejected</strong> because it heavily penalizes large clusters "
-                "and artificially forces equal cluster variance.</p>"
+                "A common alternative—<a href=\"https://doi.org/10.1080/01621459.1963.10500845\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Ward, J. H. (1963). Hierarchical Grouping to Optimize an Objective Function. JASA.\">Ward's minimum variance criterion [Ward, 1963] ↗</a>—was "
+                "rigorously evaluated and <strong>rejected</strong> because its objective penalty heavily penalizes large clusters and artificially forces equal cluster variance.</p>"
                 "<p>In 19th-century British and American poetry, narrative romance (Scott, Byron, Morris, Tennyson, Keats, Shelley) genuinely dominated publishing volume (68.2% of words). "
                 "Ward would artificially fracture narrative romance into unnatural pieces while forcing disparate small lyrical motifs into arbitrary unions.</p>"
             ),
             "callout": (
-                "<strong>Centered Average Linkage + Distance Threshold:</strong> We subtract the global corpus center from facet centroids, normalize them, and compute average linkage. "
-                "A mathematical distance cut sweep identified that <strong>d_cut = 0.54</strong> hits the global peak silhouette score of <strong>0.250</strong>, "
+                "<strong>Centered Average Linkage + Natural Distance Cut:</strong> We subtract the global corpus center from facet centroids, normalize them, and compute "
+                "<a href=\"https://en.wikipedia.org/wiki/UPGMA\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Sokal, R. R., & Michener, C. D. (1958). A statistical method for evaluating systematic relationships. Univ. Kans. Sci. Bull.\">Average Linkage (UPGMA) [Sokal & Michener, 1958] ↗</a>. "
+                "Sweeping the distance cut threshold across the parameter space identified that <strong>d<sub>cut</sub> = 0.54</strong> hits the global peak of the "
+                "<a href=\"https://doi.org/10.1016/0377-0427(87)90125-7\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. JCAM.\">Silhouette Coefficient [Rousseeuw, 1987] ↗</a> (<strong>0.250</strong>), "
                 "cleanly resolving <strong>13 Natural Macro Pillars</strong> with high cohesion (0.8830)."
             ),
-            "mathTitle": "Centered Average Linkage Distance Metric",
-            "math": "d(A, B) = (1 / (|A|·|B|)) ∑_{u ∈ A, v ∈ B} (1 - <u, v>),    Cut: d_cut = 0.54  ⟹  K = 13",
+            "mathTitle": "Centered Average Linkage & Silhouette Maximization",
+            "mathML": """
+              <math display="block">
+                <mtable columnalign="left" displaystyle="true">
+                  <mtr>
+                    <mtd>
+                      <mi>d</mi><mo>(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo>)</mo>
+                      <mo>=</mo>
+                      <mfrac><mn>1</mn><mrow><mo>|</mo><mi>A</mi><mo>|</mo><mo>·</mo><mo>|</mo><mi>B</mi><mo>|</mo></mrow></mfrac>
+                      <munder><mo>∑</mo><mrow><msub><mi mathvariant="bold">c</mi><mi>i</mi></msub><mo>∈</mo><mi>A</mi><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><mi>j</mi></msub><mo>∈</mo><mi>B</mi></mrow></munder>
+                      <mo>(</mo><mn>1</mn><mo>−</mo><mo>⟨</mo><msub><mi mathvariant="bold">c</mi><mi>i</mi></msub><mo>,</mo><msub><mi mathvariant="bold">c</mi><mi>j</mi></msub><mo>⟩</mo><mo>)</mo>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <msubsup><mi>d</mi><mtext>cut</mtext><mo>*</mo></msubsup>
+                      <mo>=</mo>
+                      <munder><mrow><mi>arg</mi><mspace width="0.2em"/><mi>max</mi></mrow><mrow><mi>d</mi><mo>∈</mo><mo>[</mo><mn>0.3</mn><mo>,</mo><mn>0.7</mn><mo>]</mo></mrow></munder>
+                      <mspace width="0.4em"/>
+                      <mi>s</mi><mo>(</mo><mi>d</mi><mo>)</mo>
+                      <mo>=</mo>
+                      <mn>0.54</mn>
+                      <mspace width="1.5em"/>
+                      <mo>⟹</mo>
+                      <mspace width="1.5em"/>
+                      <mi>s</mi><mo>(</mo><mn>0.54</mn><mo>)</mo><mo>=</mo><mn>0.250</mn>
+                      <mspace width="0.8em"/>
+                      <mo>(</mo><mi>K</mi><mo>=</mo><mn>13</mn><mtext> Pillars</mtext><mo>)</mo>
+                    </mtd>
+                  </mtr>
+                </mtable>
+              </math>
+            """,
+            "mathLatex": r"d(A, B) = \frac{1}{|A| \cdot |B|} \sum_{\mathbf{c}_i \in A, \mathbf{c}_j \in B} (1 - \langle \mathbf{c}_i, \mathbf{c}_j \rangle), \quad d_{\text{cut}}^* = \underset{d}{\arg\max} \; s(d) = 0.54 \implies s(0.54) = 0.250 \; (K=13)",
+            "citations": [
+                {
+                    "term": "Ward's Minimum Variance Criterion (Evaluated & Rejected)",
+                    "authors": "Ward, Joe H.",
+                    "year": "1963",
+                    "title": "Hierarchical Grouping to Optimize an Objective Function",
+                    "venue": "Journal of the American Statistical Association, 58(301), 236–244",
+                    "url": "https://doi.org/10.1080/01621459.1963.10500845"
+                },
+                {
+                    "term": "Average Linkage Clustering (UPGMA)",
+                    "authors": "Sokal, Robert R., & Michener, Charles D.",
+                    "year": "1958",
+                    "title": "A statistical method for evaluating systematic relationships",
+                    "venue": "University of Kansas Science Bulletin, 38, 1409–1438",
+                    "url": "https://en.wikipedia.org/wiki/UPGMA"
+                },
+                {
+                    "term": "The Silhouette Coefficient",
+                    "authors": "Rousseeuw, Peter J.",
+                    "year": "1987",
+                    "title": "Silhouettes: A graphical aid to the interpretation and validation of cluster analysis",
+                    "venue": "Journal of Computational and Applied Mathematics, 20, 53–65",
+                    "url": "https://doi.org/10.1016/0377-0427(87)90125-7"
+                }
+            ],
             "params": [
                 {"name": "Linkage Metric", "val": "Centered Average Linkage", "desc": "Average pairwise cosine distance"},
                 {"name": "Cut Threshold d_cut", "val": "0.54", "desc": "Global maximum of silhouette sweep"},
@@ -307,8 +628,11 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             "tag": "Tier 1.5 Architecture",
             "script": "data/topics/two_tier_submacro_catalog.csv",
             "rationale": (
-                "<p>Rather than imposing artificial balancing constraints on the 1,713-poem Macro 0 (Chivalric Romance), the pipeline implements a "
-                "<strong>Tier 1.5 Sub-Genre Architecture</strong> that organically decomposes Macro 0 into three distinct historical movements:</p>"
+                "<p>Rather than imposing artificial egalitarian balancing constraints on the 1,713-poem Macro 0 (Chivalric Romance), the pipeline implements a "
+                "<a href=\"https://proceedings.neurips.cc/paper/2003/hash/7b41bfa5085866de84a44b9b940954b0-Abstract.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Blei, D. M., et al. (2003). Hierarchical Topic Models and the Nested Chinese Restaurant Process. NeurIPS 2003.\">multi-tier hierarchical tree architecture [Blei et al., 2003] ↗</a>. "
+                "Reflecting historical reality where narrative verse dominated publishing volume "
+                "(<a href=\"https://www.versobooks.com/en-gb/products/2157-graphs-maps-trees\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Moretti, F. (2005). Graphs, Maps, Trees: Abstract Models for a Literary History. Verso.\">quantitative book history [Moretti, 2005] ↗</a>), "
+                "Macro 0 is organically decomposed into three distinct literary sub-genres:</p>"
                 "<ul>"
                 "<li><strong>M0.A Epic Horizon:</strong> Chivalric quests & Norse sagas (Scott's <em>Marmion</em>, Morris's <em>Sigurd the Volsung</em>, 883 poems).</li>"
                 "<li><strong>M0.B Celestial Quest:</strong> Mythic & visionary romance (Keats's <em>Endymion</em>, Shelley's <em>Prometheus Unbound</em>, 568 poems).</li>"
@@ -319,8 +643,60 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "<strong>Corpus-Wide Coverage:</strong> This intermediate level expands across the entire corpus into <strong>30 Sub-Macro Branches</strong>, "
                 "providing a natural bridge between macro historical currents and specific stylistic forms."
             ),
-            "mathTitle": "Three-Tier Relational Hierarchy",
-            "math": "Corpus (8,955)  ⟶  13 Macro Pillars  ⟶  30 Sub-Macros  ⟶  45 Facets",
+            "mathTitle": "Three-Tier Tree Relational Decomposition",
+            "mathML": """
+              <math display="block">
+                <mtable columnalign="left" displaystyle="true">
+                  <mtr>
+                    <mtd>
+                      <msub><mi>M</mi><mn>0</mn></msub>
+                      <mo>=</mo>
+                      <msub><mi>M</mi><mrow><mn>0</mn><mo>.</mo><mtext>A</mtext></mrow></msub>
+                      <mo>∪</mo>
+                      <msub><mi>M</mi><mrow><mn>0</mn><mo>.</mo><mtext>B</mtext></mrow></msub>
+                      <mo>∪</mo>
+                      <msub><mi>M</mi><mrow><mn>0</mn><mo>.</mo><mtext>C</mtext></mrow></msub>
+                      <mspace width="1.5em"/>
+                      <mo>(</mo><mn>1,713</mn><mtext> poems</mtext><mo>,</mo><mspace width="0.4em"/><mn>19.13</mn><mi>%</mi><mtext> of corpus</mtext><mo>)</mo>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <mi mathvariant="script">T</mi>
+                      <mo>=</mo>
+                      <mfenced open="{" close="}">
+                        <mtext>Corpus </mtext><mo>(</mo><mn>8,955</mn><mo>)</mo>
+                        <mo>⟶</mo>
+                        <mo>{</mo><msub><mi>M</mi><mi>p</mi></msub><msubsup><mo>}</mo><mrow><mi>p</mi><mo>=</mo><mn>0</mn></mrow><mn>12</mn></msubsup>
+                        <mo>⟶</mo>
+                        <mo>{</mo><msub><mi>S</mi><mi>k</mi></msub><msubsup><mo>}</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>30</mn></msubsup>
+                        <mo>⟶</mo>
+                        <mo>{</mo><msub><mi>F</mi><mi>j</mi></msub><msubsup><mo>}</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>44</mn></msubsup>
+                      </mfenced>
+                    </mtd>
+                  </mtr>
+                </mtable>
+              </math>
+            """,
+            "mathLatex": r"M_0 = M_{0.\text{A}} \cup M_{0.\text{B}} \cup M_{0.\text{C}} \; (1,713 \text{ poems}, 19.13\%), \quad \mathcal{T} = \{ \text{Corpus } (8,955) \longrightarrow \{M_p\}_{p=0}^{12} \longrightarrow \{S_k\}_{k=1}^{30} \longrightarrow \{F_j\}_{j=0}^{44} \}",
+            "citations": [
+                {
+                    "term": "Hierarchical Tree Topic Models",
+                    "authors": "Blei, David M., Griffiths, Thomas L., Jordan, Michael I., & Tenenbaum, Joshua B.",
+                    "year": "2003",
+                    "title": "Hierarchical Topic Models and the Nested Chinese Restaurant Process",
+                    "venue": "Advances in Neural Information Processing Systems (NeurIPS 2003)",
+                    "url": "https://proceedings.neurips.cc/paper/2003/hash/7b41bfa5085866de84a44b9b940954b0-Abstract.html"
+                },
+                {
+                    "term": "Quantitative Literary History & Genre Asymmetry",
+                    "authors": "Moretti, Franco",
+                    "year": "2005",
+                    "title": "Graphs, Maps, Trees: Abstract Models for a Literary History",
+                    "venue": "Verso Books",
+                    "url": "https://www.versobooks.com/en-gb/products/2157-graphs-maps-trees"
+                }
+            ],
             "params": [
                 {"name": "Sub-Macro Count", "val": str(ctx['active_submacros']), "desc": "Intermediate movements corpus-wide"},
                 {"name": "Macro 0 Decomposition", "val": "3 Sub-genres", "desc": "M0.A Chivalric, M0.B Mythic, M0.C Verse Novel"},
@@ -346,16 +722,85 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "<p>Poems are fundamentally <strong>polythematic and hybrid</strong>: a poem like Whitman's <em>Song for All Seas, All Ships</em> "
                 "is simultaneously an oceanic voyage (Macro 7) and an elegy of martial comradeship (Macro 2). "
                 "Forcing every poem into a single hard cluster discards rich poetic nuance.</p>"
-                "<p>Instead, we compute continuous center-subtracted cosine affinity vectors <code>S(P_i, M_p) ∈ [0.0, 1.0]</code> "
-                "across all 13 Macro Pillars for every poem, with explicit abstention thresholds.</p>"
+                "<p>Instead, we compute continuous center-subtracted "
+                "<a href=\"https://doi.org/10.1145/361219.361220\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Salton, G., Wong, A., & Yang, C. S. (1975). A Vector Space Model for Automatic Indexing. CACM.\">cosine similarities [Salton et al., 1975] ↗</a> "
+                "across all 13 Macro Pillars for every poem, implementing "
+                "<a href=\"https://doi.org/10.1109/TIT.1970.1054406\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Chow, C. (1970). On optimum recognition error and reject tradeoff. IEEE Trans. Information Theory.\">selective classification with an abstention reject option [Chow, 1970] ↗</a>.</p>"
             ),
             "callout": (
-                "<strong>Calibrated Affinity Thresholds:</strong> Poems with peak affinity < 0.45 are flagged as <em>Theme Abstained</em> "
-                "(22.2% abstention rate, preventing false forced classification). Poems with affinity ≥ 0.55 are classified as active themes. "
-                "This identified <strong>3,182 polythematic hybrid poems</strong>."
+                "<strong>Calibrated Affinity Thresholds:</strong> Poems with peak affinity &lt; 0.45 are classified as <em>Theme Abstained</em> "
+                "(22.2% abstention rate, preventing false forced classification of experimental verses). "
+                "Poems with affinity &ge; 0.55 are classified as confident active themes. "
+                "Thematic breadth is quantified using <a href=\"https://doi.org/10.1002/j.1538-7305.1948.tb01338.x\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Shannon, C. E. (1948). A Mathematical Theory of Communication. Bell System Technical Journal.\">Shannon Entropy [Shannon, 1948] ↗</a>, "
+                "identifying <strong>3,182 polythematic hybrid poems</strong>."
             ),
-            "mathTitle": "Continuous Cosine Affinity & Margin Formulation",
-            "math": "S(P_i, M_p) = ( <e(P_i), c(M_p)> + 1 ) / 2,    Margin: Δ = S_top1 - S_top2 < 0.08",
+            "mathTitle": "Continuous Cosine Affinity, Abstention Rule & Thematic Entropy",
+            "mathML": """
+              <math display="block">
+                <mtable columnalign="left" displaystyle="true">
+                  <mtr>
+                    <mtd>
+                      <mi>S</mi><mo>(</mo><msub><mi>P</mi><mi>i</mi></msub><mo>,</mo><msub><mi>M</mi><mi>p</mi></msub><mo>)</mo>
+                      <mo>=</mo>
+                      <mfrac>
+                        <mrow><mo>⟨</mo><mi mathvariant="bold">e</mi><mo>(</mo><msub><mi>P</mi><mi>i</mi></msub><mo>)</mo><mo>,</mo><mi mathvariant="bold">c</mi><mo>(</mo><msub><mi>M</mi><mi>p</mi></msub><mo>)</mo><mo>⟩</mo><mo>+</mo><mn>1</mn></mrow>
+                        <mn>2</mn>
+                      </mfrac>
+                      <mo>∈</mo>
+                      <mo>[</mo><mn>0.0</mn><mo>,</mo><mn>1.0</mn><mo>]</mo>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <mtext>Abstention</mtext><mo>:</mo>
+                      <mspace width="0.5em"/>
+                      <munder><mi>max</mi><mi>p</mi></munder><mi>S</mi><mo>(</mo><msub><mi>P</mi><mi>i</mi></msub><mo>,</mo><msub><mi>M</mi><mi>p</mi></msub><mo>)</mo><mo>&lt;</mo><mn>0.45</mn>
+                      <mo>,</mo>
+                      <mspace width="2em"/>
+                      <mtext>Hybrid Margin</mtext><mo>:</mo>
+                      <mspace width="0.5em"/>
+                      <mi>Δ</mi><mo>=</mo><msub><mi>S</mi><mrow><mtext>top</mtext><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>S</mi><mrow><mtext>top</mtext><mn>2</mn></mrow></msub><mo>&lt;</mo><mn>0.08</mn>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <mi>H</mi><mo>(</mo><msub><mi>P</mi><mi>i</mi></msub><mo>)</mo>
+                      <mo>=</mo>
+                      <mo>−</mo>
+                      <munderover><mo>∑</mo><mrow><mi>p</mi><mo>=</mo><mn>0</mn></mrow><mn>12</mn></munderover>
+                      <msub><mi>p</mi><mrow><mi>i</mi><mo>,</mo><mi>p</mi></mrow></msub><mi>log</mi><mo>(</mo><msub><mi>p</mi><mrow><mi>i</mi><mo>,</mo><mi>p</mi></mrow></msub><mo>)</mo>
+                    </mtd>
+                  </mtr>
+                </mtable>
+              </math>
+            """,
+            "mathLatex": r"S(P_i, M_p) = \frac{\langle \mathbf{e}(P_i), \mathbf{c}(M_p) \rangle + 1}{2} \in [0.0, 1.0], \quad \text{Abstain: } \max_p S(P_i, M_p) < 0.45, \quad \Delta = S_{\text{top1}} - S_{\text{top2}} < 0.08, \quad H(P_i) = -\sum_{p=0}^{12} p_{i,p} \log(p_{i,p})",
+            "citations": [
+                {
+                    "term": "Vector Space Model & Cosine Similarity",
+                    "authors": "Salton, Gerard, Wong, Anita, & Yang, Chung-Shu",
+                    "year": "1975",
+                    "title": "A Vector Space Model for Automatic Indexing",
+                    "venue": "Communications of the ACM, 18(11), 613–620",
+                    "url": "https://doi.org/10.1145/361219.361220"
+                },
+                {
+                    "term": "Selective Classification with Abstention (Reject Tradeoff)",
+                    "authors": "Chow, C.",
+                    "year": "1970",
+                    "title": "On optimum recognition error and reject tradeoff",
+                    "venue": "IEEE Transactions on Information Theory, 16(1), 41–46",
+                    "url": "https://doi.org/10.1109/TIT.1970.1054406"
+                },
+                {
+                    "term": "Information-Theoretic Shannon Entropy",
+                    "authors": "Shannon, Claude E.",
+                    "year": "1948",
+                    "title": "A Mathematical Theory of Communication",
+                    "venue": "Bell System Technical Journal, 27(3), 379–423",
+                    "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"
+                }
+            ],
             "params": [
                 {"name": "Abstention Threshold", "val": "S < 0.45", "desc": "Rigorous non-forcing of ambiguous poems"},
                 {"name": "Confident Active Threshold", "val": "S >= 0.55", "desc": "Confidently present thematic motifs"},
@@ -381,10 +826,13 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "<p>Computational topic models can easily discover mathematical artifacts rather than authentic cultural phenomena. "
                 "To prevent this, the pipeline includes an automated <strong>Diagnostic Reflection Suite</strong>:</p>"
                 "<ul>"
-                "<li><strong>Authorial Capture Audit:</strong> Uses the Herfindahl-Hirschman Index (HHI) and effective author count "
-                "N_effective = 1/HHI to verify no pillar is captured by a single poet (threshold: Max Share > 35% and N_eff < 2.0).</li>"
+                "<li><strong>Authorial Capture Audit:</strong> Employs the "
+                "<a href=\"https://press.uchicago.edu/ucp/books/book/chicago/N/bo3684128.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Hirschman, A. O. (1945). National Power and the Structure of Foreign Trade.\">Herfindahl-Hirschman Index (HHI) [Hirschman, 1945; Herfindahl, 1950] ↗</a> "
+                "and the <a href=\"https://doi.org/10.1177/001041407901200101\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Laakso, M., & Taagepera, R. (1979). “Effective” Number of Parties: A Measure with Application to West Europe. Comp. Pol. Stud.\">effective number of authors N_effective = 1/HHI [Laakso & Taagepera, 1979] ↗</a> "
+                "to verify no pillar is captured by a single poet (threshold: Max Share &gt; 35% and N_eff &lt; 2.0).</li>"
                 "<li><strong>Semantic Redundancy Audit:</strong> Verifies distinct thematic basins (mean nearest distance 0.1191) with high internal cohesion (0.8830).</li>"
-                "<li><strong>Longitudinal Historical Lift:</strong> Tracks relative decadal enrichment R_k,d across 14 decades.</li>"
+                "<li><strong>Longitudinal Historical Lift:</strong> Evaluates "
+                "<a href=\"https://aclanthology.org/D11-1024/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Mimno, D., et al. (2011). Optimizing Semantic Coherence in Topic Models. EMNLP 2011.\">relative historical enrichment lift R_k,d [Mimno et al., 2011] ↗</a> across 14 decades.</li>"
                 "</ul>"
             ),
             "callout": (
@@ -392,8 +840,66 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "produced a <strong>6.26x lift</strong> in Macro 4 during the 1840s; Whitman's 1855 <em>Leaves of Grass</em> produced elevated maritime lift (1.43x) in the 1850s; "
                 "and Edgar Lee Masters' 1915 <em>Spoon River</em> drove Macro 4 to 39.1% in the 1910s."
             ),
-            "mathTitle": "Authorial Concentration (HHI) & Historical Lift (R_k,d)",
-            "math": "HHI = ∑_a (s_a)^2,    N_eff = 1 / HHI,    R_{k, d} = Pr(k | d) / Pr(k) = (N_{k,d}/N_d) / (N_k/N_total)",
+            "mathTitle": "Author Concentration (HHI), Effective Diversity & Historical Lift",
+            "mathML": """
+              <math display="block">
+                <mtable columnalign="left" displaystyle="true">
+                  <mtr>
+                    <mtd>
+                      <mtext>HHI</mtext>
+                      <mo>=</mo>
+                      <munder><mo>∑</mo><mi>a</mi></munder><msubsup><mi>s</mi><mi>a</mi><mn>2</mn></msubsup>
+                      <mo>,</mo>
+                      <mspace width="2em"/>
+                      <msub><mi>N</mi><mtext>effective</mtext></msub>
+                      <mo>=</mo>
+                      <mfrac><mn>1</mn><mtext>HHI</mtext></mfrac>
+                      <mo>=</mo>
+                      <mfrac><mn>1</mn><mrow><msub><mo>∑</mo><mi>a</mi></msub><msubsup><mi>s</mi><mi>a</mi><mn>2</mn></msubsup></mrow></mfrac>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <msub><mi>R</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi></mrow></msub>
+                      <mo>=</mo>
+                      <mfrac><mrow><mo>Pr</mo><mo>(</mo><mi>k</mi><mo>∣</mo><mi>d</mi><mo>)</mo></mrow><mrow><mo>Pr</mo><mo>(</mo><mi>k</mi><mo>)</mo></mrow></mfrac>
+                      <mo>=</mo>
+                      <mfrac>
+                        <mrow><msub><mi>N</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>/</mo><msub><mi>N</mi><mi>d</mi></msub></mrow>
+                        <mrow><msub><mi>N</mi><mi>k</mi></msub><mo>/</mo><msub><mi>N</mi><mtext>total</mtext></msub></mrow>
+                      </mfrac>
+                    </mtd>
+                  </mtr>
+                </mtable>
+              </math>
+            """,
+            "mathLatex": r"\text{HHI} = \sum_a s_a^2, \quad N_{\text{effective}} = \frac{1}{\text{HHI}} = \frac{1}{\sum_a s_a^2}, \quad R_{k, d} = \frac{\Pr(k \mid d)}{\Pr(k)} = \frac{N_{k,d} / N_d}{N_k / N_{\text{total}}}",
+            "citations": [
+                {
+                    "term": "Herfindahl-Hirschman Concentration Index (HHI)",
+                    "authors": "Hirschman, Albert O., & Herfindahl, Orris C.",
+                    "year": "1945 / 1950",
+                    "title": "National Power and the Structure of Foreign Trade / Concentration in the Steel Industry",
+                    "venue": "University of California Press / Columbia University",
+                    "url": "https://press.uchicago.edu/ucp/books/book/chicago/N/bo3684128.html"
+                },
+                {
+                    "term": "Effective Number of Categories (Inverse HHI)",
+                    "authors": "Laakso, Markku, & Taagepera, Rein",
+                    "year": "1979",
+                    "title": "“Effective” Number of Parties: A Measure with Application to West Europe",
+                    "venue": "Comparative Political Studies, 12(1), 3–27",
+                    "url": "https://doi.org/10.1177/001041407901200101"
+                },
+                {
+                    "term": "Temporal Lift & Topic Dynamics",
+                    "authors": "Mimno, David, et al.",
+                    "year": "2011",
+                    "title": "Optimizing Semantic Coherence in Topic Models",
+                    "venue": "Proceedings of EMNLP 2011, 262–272",
+                    "url": "https://aclanthology.org/D11-1024/"
+                }
+            ],
             "params": [
                 {"name": "Captured Pillars Threshold", "val": "Share > 35%, Neff < 2.0", "desc": "Flag for author-specific artifacts"},
                 {"name": "Author Captured Pillars", "val": "0 (Zero)", "desc": "100% genuine multi-author traditions"},
@@ -412,9 +918,11 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             "script": "scripts/37_synthesize_scholarly_titles.py",
             "rationale": (
                 "<p>Machine-discovered clusters traditionally suffer from cryptic names (e.g. <code>Topic 12: Marmion / King / Sea</code>). "
-                "Humanities scholars require titles that reflect authentic literary movements while preserving empirical reproducibility.</p>"
-                "<p>We designed a two-layer titling architecture synthesized entirely through <strong>local offline LLM inference</strong> "
-                "using Ollama <code>llama3:latest</code> on AMD Ryzen CPU (AVX-512):</p>"
+                "Humanities scholars require titles that reflect authentic literary movements while preserving empirical reproducibility. "
+                "Following the paradigm of <a href=\"https://aclanthology.org/C16-1091/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Bhatia, S., Lau, J. H., & Baldwin, T. (2016). Automatic Labelling of Topics with Neural Embeddings. COLING 2016.\">automatic topic labeling [Bhatia et al., 2016] ↗</a>, "
+                "we designed a two-layer titling architecture synthesized entirely through <strong>local offline LLM inference</strong> using "
+                "<a href=\"https://arxiv.org/abs/2407.21783\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Meta AI (2024). The Llama 3 Herd of Models.\">Llama 3 [Meta AI, 2024] ↗</a> "
+                "(Ollama <code>llama3:latest</code>) on AMD Ryzen CPU (AVX-512):</p>"
                 "<ul>"
                 "<li><strong>Primary Short Title:</strong> Concise 2–3 words (e.g. <em>Chivalric Romance</em>, <em>Pastoral Nature</em>, <em>Folk Dialect</em>).</li>"
                 "<li><strong>Descriptive Subtitle:</strong> Academic 3–6 words (e.g. <em>Epic Myth, Arthurian Legend & Medieval Quest</em>).</li>"
@@ -425,8 +933,65 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "<strong>Zero External Cloud API Calls:</strong> Operating entirely via local Ollama ensures zero data leakage, complete offline execution, "
                 "zero API costs, and 100% deterministic reproducibility across all 88 synthesized entities."
             ),
-            "mathTitle": "Two-Layer Scholarly Nomenclature Formula",
-            "math": "Entity_Label = Short_Title (2-3 words)  |  Subtitle (3-6 words)  |  Anchor (c-TF-IDF)",
+            "mathTitle": "Two-Layer Scholarly Nomenclature Mapping",
+            "mathML": """
+              <math display="block">
+                <mtable columnalign="left" displaystyle="true">
+                  <mtr>
+                    <mtd>
+                      <msub><mtext>Label</mtext><mi>k</mi></msub>
+                      <mo>=</mo>
+                      <msub><mi mathvariant="script">M</mi><mtext>LLM</mtext></msub>
+                      <mfenced><mrow>
+                        <msubsup><mi mathvariant="bold">W</mi><mrow><mtext>c-TF-IDF</mtext><mo>,</mo><mi>k</mi></mrow><mrow><mtext>top</mtext><mn>15</mn></mrow></msubsup>
+                        <mo>,</mo>
+                        <mspace width="0.4em"/>
+                        <msubsup><mi mathvariant="script">P</mi><mtext>exemplars</mtext><mrow><mtext>top</mtext><mn>5</mn></mrow></msubsup>
+                      </mrow></mfenced>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <mo>⟹</mo>
+                      <mspace width="1em"/>
+                      <munder>
+                        <munder><mtext>Short Title</mtext><mo>⏟</mo></munder>
+                        <mtext>2–3 words</mtext>
+                      </munder>
+                      <mspace width="0.5em"/><mo>|</mo><mspace width="0.5em"/>
+                      <munder>
+                        <munder><mtext>Subtitle</mtext><mo>⏟</mo></munder>
+                        <mtext>3–6 words</mtext>
+                      </munder>
+                      <mspace width="0.5em"/><mo>|</mo><mspace width="0.5em"/>
+                      <munder>
+                        <munder><mtext>Keyword Anchor</mtext><mo>⏟</mo></munder>
+                        <mtext>3 c-TF-IDF terms</mtext>
+                      </munder>
+                    </mtd>
+                  </mtr>
+                </mtable>
+              </math>
+            """,
+            "mathLatex": r"\text{Label}_k = \mathcal{M}_{\text{LLM}}\left(\mathbf{W}_{\text{c-TF-IDF}, k}^{\text{top15}}, \; \mathcal{P}_{\text{exemplars}}^{\text{top5}}\right) \implies \underbrace{\text{Short Title}}_{\text{2–3 words}} \;|\; \underbrace{\text{Subtitle}}_{\text{3–6 words}} \;|\; \underbrace{\text{Keyword Anchor}}_{\text{3 c-TF-IDF terms}}",
+            "citations": [
+                {
+                    "term": "Llama 3 Instruction-Tuned Architecture",
+                    "authors": "Meta AI",
+                    "year": "2024",
+                    "title": "The Llama 3 Herd of Models",
+                    "venue": "arXiv:2407.21783",
+                    "url": "https://arxiv.org/abs/2407.21783"
+                },
+                {
+                    "term": "Automatic Topic Labeling with Neural Representations",
+                    "authors": "Bhatia, Shraey, Lau, Jey Han, & Baldwin, Timothy",
+                    "year": "2016",
+                    "title": "Automatic Labelling of Topics with Neural Embeddings",
+                    "venue": "Proceedings of COLING 2016, 953–963",
+                    "url": "https://aclanthology.org/C16-1091/"
+                }
+            ],
             "params": [
                 {"name": "LLM Model", "val": "llama3:latest (Local)", "desc": "Local Ollama daemon on CPU (AVX-512)"},
                 {"name": "Synthesized Entities", "val": "88 Titles & Subtitles", "desc": "13 Macros, 30 Sub-Macros, 45 Facets"},
@@ -445,7 +1010,12 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             "script": "outputs/topic_discovery/",
             "rationale": (
                 "<p>A rigorous topic model requires rich visual analytics that illuminate the corpus from multiple methodological angles: "
-                "hierarchy, continuous semantic landscape, affinity matrices, longitudinal evolution, and author radars.</p>"
+                "hierarchy, continuous semantic landscape, affinity matrices, longitudinal evolution, and author radars. "
+                "Following the visual display principles of "
+                "<a href=\"https://www.edwardtufte.com/tufte/books_vdqi\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Tufte, E. R. (1983). The Visual Display of Quantitative Information. Graphics Press.\">quantitative information design [Tufte, 1983] ↗</a>, "
+                "the suite implements <a href=\"https://doi.org/10.1109/INFVIS.2000.885091\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Stasko, J., & Zhang, E. (2000). Focus+Context Display and Navigation Techniques for Enhancing Radial, Space-Filling Hierarchy Visualizations. InfoVis.\">Radial Sunburst Trees [Stasko & Zhang, 2000] ↗</a>, "
+                "<a href=\"https://doi.org/10.1007/978-3-7091-6783-0_4\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Bruls, M., et al. (2000). Squarified Treemaps. Eurographics.\">Squarified Treemaps [Bruls et al., 2000] ↗</a>, "
+                "and <a href=\"https://doi.org/10.1109/2945.981848\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Havre, S., et al. (2002). ThemeRiver: Visualizing Thematic Changes in Large Document Collections. IEEE TVCG.\">ThemeRivers [Havre et al., 2002] ↗</a>.</p>"
                 "<p>Every visualization is delivered in both <strong>300 DPI publication-grade vector/PNG formats</strong> and "
                 "<strong>100% self-contained standalone HTML/SVG web applications</strong> with zero external CDN dependencies.</p>"
             ),
@@ -453,8 +1023,88 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "<strong>The Complete Visual Laboratory:</strong> All 10 deliverables below are fully interactive, embed their datasets directly as JSON, "
                 "and operate entirely offline in any modern browser."
             ),
-            "mathTitle": "Visual Analytics Ecosystem",
-            "math": "Topic_Model  ⟶  { Hierarchy (Dendrogram, Sunburst), Semantic (UMAP Map, Heatmaps), Dynamics (Streamgraphs, Radars) }",
+            "mathTitle": "Multi-Perspective Visual Transformation Pipeline",
+            "mathML": """
+              <math display="block">
+                <mtable columnalign="left" displaystyle="true">
+                  <mtr>
+                    <mtd>
+                      <msub><mi mathvariant="script">V</mi><mtext>portfolio</mtext></msub>
+                      <mo>=</mo>
+                      <mfenced open="{" close="}">
+                        <msub><mi mathvariant="script">G</mi><mtext>dendrogram</mtext></msub>
+                        <mo>,</mo>
+                        <mspace width="0.2em"/>
+                        <msub><mi mathvariant="script">M</mi><mtext>UMAP 2D</mtext></msub>
+                        <mo>,</mo>
+                        <mspace width="0.2em"/>
+                        <msub><mi mathvariant="script">H</mi><mtext>affinity</mtext></msub>
+                        <mo>,</mo>
+                        <mspace width="0.2em"/>
+                        <msub><mi mathvariant="script">S</mi><mtext>sunburst</mtext></msub>
+                        <mo>,</mo>
+                        <mspace width="0.2em"/>
+                        <msub><mi mathvariant="script">T</mi><mtext>treemap</mtext></msub>
+                        <mo>,</mo>
+                        <mspace width="0.2em"/>
+                        <msub><mi mathvariant="script">R</mi><mtext>radar</mtext></msub>
+                        <mo>,</mo>
+                        <mspace width="0.2em"/>
+                        <msub><mi mathvariant="script">D</mi><mtext>temporal</mtext></msub>
+                      </mfenced>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <mtext>Engine</mtext><mo>:</mo>
+                      <mspace width="1em"/>
+                      <mtext>Native Vector SVG</mtext>
+                      <mo>+</mo>
+                      <mtext>Zero CDN</mtext>
+                      <mspace width="1.5em"/>
+                      <mo>⟹</mo>
+                      <mspace width="1.5em"/>
+                      <mtext>100% Deterministic & Offline</mtext>
+                    </mtd>
+                  </mtr>
+                </mtable>
+              </math>
+            """,
+            "mathLatex": r"\mathcal{V}_{\text{portfolio}} = \{ \mathcal{G}_{\text{dendrogram}}, \mathcal{M}_{\text{UMAP 2D}}, \mathcal{H}_{\text{affinity}}, \mathcal{S}_{\text{sunburst}}, \mathcal{T}_{\text{treemap}}, \mathcal{R}_{\text{radar}}, \mathcal{D}_{\text{temporal}} \}, \quad \text{Engine: Native SVG} + \text{Zero CDN} \implies \text{100\% Offline}",
+            "citations": [
+                {
+                    "term": "Quantitative Information Visualization",
+                    "authors": "Tufte, Edward R.",
+                    "year": "1983",
+                    "title": "The Visual Display of Quantitative Information",
+                    "venue": "Graphics Press",
+                    "url": "https://www.edwardtufte.com/tufte/books_vdqi"
+                },
+                {
+                    "term": "Radial Space-Filling Sunburst Trees",
+                    "authors": "Stasko, John, & Zhang, Eugene",
+                    "year": "2000",
+                    "title": "Focus+Context Display and Navigation Techniques for Enhancing Radial, Space-Filling Hierarchy Visualizations",
+                    "venue": "IEEE Symposium on Information Visualization (InfoVis 2000)",
+                    "url": "https://doi.org/10.1109/INFVIS.2000.885091"
+                },
+                {
+                    "term": "Squarified Treemaps",
+                    "authors": "Bruls, Mark, Huizing, Kees, & van Wijk, Jarke J.",
+                    "year": "2000",
+                    "title": "Squarified Treemaps",
+                    "venue": "Data Visualization 2000 (Eurographics / IEEE VGTC)",
+                    "url": "https://doi.org/10.1007/978-3-7091-6783-0_4"
+                },
+                {
+                    "term": "ThemeRiver Temporal Visualization",
+                    "authors": "Havre, Susan, Hetzler, Elizabeth, Whitney, Paul, & Nowell, Lucy",
+                    "year": "2002",
+                    "title": "ThemeRiver: Visualizing Thematic Changes in Large Document Collections",
+                    "venue": "IEEE Transactions on Visualization and Computer Graphics, 8(1), 9–20",
+                    "url": "https://doi.org/10.1109/2945.981848"
+                }
+            ],
             "params": [
                 {"name": "Total Dashboards", "val": "10 Deliverables", "desc": "Complete visual analytics portfolio"},
                 {"name": "Dependency Architecture", "val": "100% Offline SVG/HTML", "desc": "Zero external CDN scripts or remote styles"},
@@ -508,6 +1158,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       --shadow-md: 0 8px 24px rgba(0,0,0,0.45);
       --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-math: "Cambria Math", "KaTeX_Main", "Latin Modern Math", "STIX Two Math", serif;
     }
 
     *, *::before, *::after {
@@ -878,6 +1529,24 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       color: #34D399;
     }
 
+    /* Scientific Citation Link */
+    .cite-link {
+      color: var(--text-accent);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--text-accent);
+      padding: 0 2px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .cite-link:hover {
+      color: #FFFFFF;
+      background: rgba(56, 189, 248, 0.18);
+      border-bottom-style: solid;
+      border-radius: 2px;
+    }
+
     /* Step Content Grid */
     .step-grid {
       display: grid;
@@ -910,6 +1579,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       color: var(--text-dim);
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
     }
 
@@ -937,26 +1607,136 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       margin: 12px 0;
     }
 
-    .callout.warning {
-      background: rgba(245, 158, 11, 0.08);
-      border-left-color: var(--accent-amber);
-    }
-
     .callout strong {
       color: #FFFFFF;
     }
 
-    /* Math Box */
-    .math-box {
+    /* Proper Math Formulation Box (MathML + Typography) */
+    .math-card {
       background: #090E1A;
       border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      padding: 16px;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .math-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .math-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-accent);
+    }
+
+    .toggle-latex-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 11px;
       font-family: var(--font-mono);
-      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-latex-btn:hover {
+      color: #FFFFFF;
+      border-color: var(--border-light);
+    }
+
+    .mathml-container {
+      font-family: var(--font-math);
+      font-size: 17px;
+      color: #F8FAFC;
+      line-height: 1.8;
+      overflow-x: auto;
+      padding: 10px 4px;
+    }
+
+    .mathml-container math {
+      display: block;
+      margin: 0 auto;
+    }
+
+    .latex-source-box {
+      display: none;
+      background: #050811;
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
       color: #38BDF8;
       overflow-x: auto;
-      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    /* Scientific Citations Bibliography Section */
+    .citations-section {
+      background: rgba(14, 22, 38, 0.7);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .citations-header {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .citation-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .citation-entry {
+      background: var(--bg-surface);
+      border-left: 2px solid var(--text-accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12px;
+    }
+
+    .cite-concept {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cite-biblio {
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .cite-biblio a {
+      color: var(--text-accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .cite-biblio a:hover {
+      text-decoration: underline;
     }
 
     /* Parameters Table */
@@ -996,7 +1776,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 480px;
+      max-height: 520px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -1312,6 +2092,15 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       if (currentStep < STEPS.length - 1) goToStep(currentStep + 1);
     }
 
+    // Toggle LaTeX code box
+    function toggleLatex(btn) {
+      const box = document.getElementById('latexBox');
+      if (!box) return;
+      const isVisible = (box.style.display === 'block');
+      box.style.display = isVisible ? 'none' : 'block';
+      btn.textContent = isVisible ? 'View LaTeX Source' : 'Hide LaTeX Source';
+    }
+
     // Keyboard shortcuts
     window.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') nextStep();
@@ -1388,6 +2177,17 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         `).join('') + `</div>`;
       }
 
+      // Build Citations Entries
+      const citationEntries = (s.citations || []).map(c => `
+        <div class="citation-entry">
+          <div class="cite-concept">${c.term}</div>
+          <div class="cite-biblio">
+            ${c.authors} (${c.year}). <em>${c.title}</em>. ${c.venue}.
+            <br><a href="${c.url}" target="_blank" rel="noopener noreferrer">${c.url} ↗</a>
+          </div>
+        </div>
+      `).join('');
+
       viewer.innerHTML = `
         <div class="step-header-banner">
           <div class="step-title-group">
@@ -1407,15 +2207,32 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
           <!-- Left Column: Problem, Theory, Math -->
           <div style="display: flex; flex-direction: column; gap: 20px;">
             <div class="info-card">
-              <div class="card-title">1. Theoretical Context & Problem Addressed</div>
+              <div class="card-title">
+                <span>1. Theoretical Context & Problem Addressed</span>
+              </div>
               <div class="prose">${s.rationale}</div>
               <div class="callout">${s.callout}</div>
             </div>
 
-            <div class="info-card">
-              <div class="card-title">2. Mathematical Formulation & Algorithmic Principle</div>
-              <div style="font-size: 12px; color: var(--text-dim); margin-bottom: -6px;">${s.mathTitle}</div>
-              <div class="math-box">${s.math}</div>
+            <div class="math-card">
+              <div class="math-header">
+                <span class="math-title">2. Mathematical Formulation & Algorithmic Principle</span>
+                <button class="toggle-latex-btn" onclick="toggleLatex(this)">View LaTeX Source</button>
+              </div>
+              <div style="font-size: 12px; color: var(--text-dim); margin-bottom: 4px;">${s.mathTitle}</div>
+              <div class="mathml-container">
+                ${s.mathML}
+              </div>
+              <div id="latexBox" class="latex-source-box">${s.mathLatex}</div>
+            </div>
+
+            <div class="citations-section">
+              <div class="citations-header">
+                <span>📚 Scientific References & Seminal Primary Literature</span>
+              </div>
+              <div class="citation-list">
+                ${citationEntries}
+              </div>
             </div>
 
             <div class="info-card">
@@ -1479,7 +2296,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
 
 
 def main():
-    logger.info("Generating Topic Discovery Step-by-Step Explainer HTML...")
+    logger.info("Generating Topic Discovery Step-by-Step Explainer HTML with MathML & Scientific References...")
     ctx = load_live_context()
     steps = build_steps_data(ctx)
 
