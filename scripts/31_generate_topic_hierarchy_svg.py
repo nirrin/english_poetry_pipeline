@@ -497,6 +497,50 @@ for f_name, f_col in families:
     fam_x += f_w + 12
 svg_lines.append('</g>')
 
+# 10. Embedded Interactive SVG Pan-Zoom Controller
+svg_lines.append('''<script type="application/ecmascript"><![CDATA[
+(function() {
+  const svg = document.documentElement;
+  let vb = svg.viewBox.baseVal;
+  let isDown = false, startX = 0, startY = 0;
+  svg.style.cursor = 'grab';
+  svg.addEventListener('wheel', function(e) {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 0.88 : 1.14;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return;
+    const cursor = pt.matrixTransform(ctm.inverse());
+    vb.x = cursor.x - (cursor.x - vb.x) * factor;
+    vb.y = cursor.y - (cursor.y - vb.y) * factor;
+    vb.width *= factor;
+    vb.height *= factor;
+  }, { passive: false });
+  svg.addEventListener('mousedown', function(e) {
+    if (e.button !== 0) return;
+    isDown = true;
+    svg.style.cursor = 'grabbing';
+    startX = e.clientX; startY = e.clientY;
+  });
+  window.addEventListener('mousemove', function(e) {
+    if (!isDown) return;
+    const dx = (e.clientX - startX) * (vb.width / svg.clientWidth);
+    const dy = (e.clientY - startY) * (vb.height / svg.clientHeight);
+    vb.x -= dx;
+    vb.y -= dy;
+    startX = e.clientX; startY = e.clientY;
+  });
+  window.addEventListener('mouseup', function() {
+    isDown = false;
+    svg.style.cursor = 'grab';
+  });
+  svg.addEventListener('dblclick', function() {
+    vb.x = 0; vb.y = 0; vb.width = 2600; vb.height = 1750;
+  });
+})();
+]]></script>''')
+
 svg_lines.append('</svg>')
 
 # Write out SVG

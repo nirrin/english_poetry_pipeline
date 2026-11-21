@@ -1114,6 +1114,12 @@ def render_html_page(payload: Dict[str, Any]) -> str:
           <p class="viz-desc" id="streamDesc">Layered temporal trajectories showing relative market share of poetic traditions per decade.</p>
         </div>
         <div style="display: flex; align-items: center; gap: 8px;">
+          <div class="stream-zoom-toolbar" style="display: inline-flex; align-items: center; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-sm); overflow: hidden;">
+            <button class="control-btn" onclick="streamZoom.zoomOut()" style="border: none; border-right: 1px solid var(--border-subtle); padding: 4px 10px;" title="Zoom Out">−</button>
+            <span id="streamZoomBadge" style="font-family: var(--font-mono); font-size: 11px; color: var(--text-bright); padding: 4px 8px; border-right: 1px solid var(--border-subtle); min-width: 46px; text-align: center;">100%</span>
+            <button class="control-btn" onclick="streamZoom.zoomIn()" style="border: none; border-right: 1px solid var(--border-subtle); padding: 4px 10px;" title="Zoom In">+</button>
+            <button class="control-btn" onclick="streamZoom.reset()" style="border: none; padding: 4px 10px;" title="Reset Zoom">↺</button>
+          </div>
           <button class="control-btn" id="streamSoloResetBtn" style="border: 1px solid var(--border-subtle);">Reset Solos</button>
         </div>
       </div>
@@ -1370,7 +1376,10 @@ def render_html_page(payload: Dict[str, Any]) -> str:
       // Scrubber line
       const scrubberHtml = `<line id="scrubberLine" x1="0" y1="${{padT}}" x2="0" y2="${{H - padB}}" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4,4" class="hidden" />`;
 
-      svg.innerHTML = gridHtml + pathsHtml + scrubberHtml;
+      svg.innerHTML = `<g id="streamPanZoomGroup">${{gridHtml}}${{pathsHtml}}${{scrubberHtml}}</g>`;
+      if (typeof streamZoom !== 'undefined' && streamZoom) {{
+        streamZoom.updateTransform(false);
+      }}
 
       // Mouse Scrubbing on SVG
       svg.onmousemove = (e) => {{
@@ -1748,6 +1757,87 @@ def render_html_page(payload: Dict[str, Any]) -> str:
 
     window.addEventListener('resize', () => {{
       if (currentView === 'stream') renderStreamgraph();
+    }});
+
+    // Streamgraph Pan-Zoom Controller
+    class StreamZoom {{
+      constructor() {{
+        this.container = document.getElementById('streamContainer');
+        this.badge = document.getElementById('streamZoomBadge');
+        this.scale = 1.0;
+        this.tx = 0;
+        this.ty = 0;
+        this.isDragging = false;
+        this.startX = 0;
+        this.startY = 0;
+        this.minScale = 0.5;
+        this.maxScale = 6.0;
+
+        if (!this.container) return;
+        this.initEvents();
+      }}
+
+      getGroup() {{
+        return document.getElementById('streamPanZoomGroup');
+      }}
+
+      updateTransform(smooth = false) {{
+        const g = this.getGroup();
+        if (!g) return;
+        g.style.transition = smooth ? 'transform 0.25s ease-out' : 'none';
+        g.style.transform = `translate(${{this.tx}}px, ${{this.ty}}px) scale(${{this.scale}})`;
+        g.style.transformOrigin = '700px 240px';
+        if (this.badge) this.badge.textContent = Math.round(this.scale * 100) + '%';
+      }}
+
+      zoomAt(factor) {{
+        const oldScale = this.scale;
+        let newScale = Math.min(Math.max(this.scale * factor, this.minScale), this.maxScale);
+        if (newScale === oldScale) return;
+        this.scale = newScale;
+        this.updateTransform(false);
+      }}
+
+      zoomIn() {{ this.zoomAt(1.25); }}
+      zoomOut() {{ this.zoomAt(0.8); }}
+      reset() {{
+        this.scale = 1.0;
+        this.tx = 0;
+        this.ty = 0;
+        this.updateTransform(true);
+      }}
+
+      initEvents() {{
+        this.container.addEventListener('wheel', (e) => {{
+          e.preventDefault();
+          const factor = e.deltaY < 0 ? 1.12 : 0.89;
+          this.zoomAt(factor);
+        }}, {{ passive: false }});
+
+        this.container.addEventListener('mousedown', (e) => {{
+          if (e.button !== 0) return;
+          this.isDragging = true;
+          this.startX = e.clientX - this.tx;
+          this.startY = e.clientY - this.ty;
+        }});
+
+        window.addEventListener('mousemove', (e) => {{
+          if (!this.isDragging) return;
+          this.tx = e.clientX - this.startX;
+          this.ty = e.clientY - this.startY;
+          this.updateTransform(false);
+        }});
+
+        window.addEventListener('mouseup', () => {{
+          this.isDragging = false;
+        }});
+      }}
+    }}
+
+    let streamZoom;
+
+    window.addEventListener('DOMContentLoaded', () => {{
+      streamZoom = new StreamZoom();
     }});
 
     // Initial load

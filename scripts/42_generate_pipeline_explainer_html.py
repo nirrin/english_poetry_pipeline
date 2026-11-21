@@ -216,14 +216,18 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
         {
             "num": 2,
             "title": "Dense Semantic Vectorization & Global Centering",
-            "subtitle": "384-dimensional dense semantic projection with isotropic debiasing",
+            "subtitle": "1,024-dimensional 8k long-context projection with isotropic debiasing",
             "tag": "Semantic Embeddings",
-            "script": "scripts/20_embed_corpus_minilm.py",
+            "script": "scripts/45_extract_jina_embeddings.py",
             "rationale": (
                 "<p>To capture nuanced poetic themes across centuries without being misled by surface lexical variations "
                 "(e.g., recognizing that 'steed', 'charger', and 'palfrey' belong to chivalric romance), every poem is vectorized with "
-                "<a href=\"https://arxiv.org/abs/1908.10084\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Reimers, N., & Gurevych, I. (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. EMNLP 2019.\">Sentence-BERT [Reimers & Gurevych, 2019] ↗</a> "
-                "using the <a href=\"https://arxiv.org/abs/2002.10957\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Wang, W., et al. (2020). MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers. NeurIPS 2020.\">MiniLM transformer architecture [Wang et al., 2020] ↗</a> (<code>all-MiniLM-L6-v2</code>).</p>"
+                "<a href=\"https://arxiv.org/abs/2409.10170\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Günther, M., et al. (2024). Jina Embeddings v3: Multilingual Embeddings with Task LoRA Adapters. Jina AI.\">Jina Embeddings v3 [Günther et al., 2024] ↗</a> "
+                "(<code>jinaai/jina-embeddings-v3</code>).</p>"
+                "<p>Unlike legacy architectures constrained to 512 tokens (which truncated 13.0% of historical poems mid-canto), Jina-v3 provides an "
+                "<strong>8,192-token context window</strong> with task-specific <a href=\"https://arxiv.org/abs/2106.09685\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Hu, E. J., et al. (2021). LoRA: Low-Rank Adaptation of Large Language Models. ICLR 2022.\">LoRA adapters [Hu et al., 2021] ↗</a> "
+                "(<code>task=\"text-matching\"</code>). This enables complete, unfragmented semantic representation of monumental long narrative verse "
+                "(such as Scott's <em>Marmion</em>, Morris's <em>Sigurd the Volsung</em>, and Spenser's <em>The Faerie Queene</em>).</p>"
                 "<p>However, raw transformer representations suffer from severe "
                 "<a href=\"https://doi.org/10.18653/v1/D19-1006\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Ethayarajh, K. (2019). How Contextual are Contextualized Word Representations? Comparing the Geometry of BERT, ELMo, and GPT-2 Embeddings. EMNLP 2019.\">anisotropic cone geometry [Ethayarajh, 2019] ↗</a> "
                 "and the <a href=\"https://www.jmlr.org/papers/v11/radovanovic10a.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Radovanović, M., Nanopoulos, A., & Ivanović, M. (2010). Hubs in Space: Popular Nearest Neighbors in High-Dimensional Data. JMLR.\">high-dimensional hubness problem [Radovanović et al., 2010] ↗</a>: "
@@ -231,10 +235,11 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "(0.45–0.60) even between completely unrelated themes.</p>"
             ),
             "callout": (
-                "<strong>Global Centering Subtraction:</strong> Following the "
+                "<strong>Global Centering Subtraction & Flash Attention:</strong> Following the "
                 "<a href=\"https://arxiv.org/abs/1702.01417\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Mu, J., & Viswanath, P. (2018). All-but-the-Top: Simple and Effective Postprocessing for Word Representations. ICLR 2018.\">isotropic debiasing theorem [Mu & Viswanath, 2018] ↗</a>, "
                 "we compute the global corpus centroid <strong>μ</strong><sub>corpus</sub> across all 8,955 poems "
-                "and subtract it from every document vector before L2 normalization. This centers the representations at the origin and restores true spherical variance across the 384-dimensional hypersphere."
+                "and subtract it from every document vector before L2 normalization. This centers the representations at the origin and restores true spherical variance across the 1,024-dimensional hypersphere. "
+                "Hardware inference is accelerated via PyTorch native <strong>Scaled Dot-Product Attention (SDPA)</strong> Flash Attention kernels on the remote 16 GB RTX 5060 Ti GPU."
             ),
             "mathTitle": "Global Vector Centering & Spherical Normalization",
             "mathML": """
@@ -262,9 +267,9 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                       <mo>=</mo>
                       <mfrac><msub><mi mathvariant="bold">u</mi><mi>i</mi></msub><mrow><mo>‖</mo><msub><mi mathvariant="bold">u</mi><mi>i</mi></msub><msub><mo>‖</mo><mn>2</mn></msub></mrow></mfrac>
                       <mo>∈</mo>
-                      <msup><mi mathvariant="double-struck">S</mi><mn>383</mn></msup>
+                      <msup><mi mathvariant="double-struck">S</mi><mn>1023</mn></msup>
                       <mo>⊂</mo>
-                      <msup><mi mathvariant="double-struck">R</mi><mn>384</mn></msup>
+                      <msup><mi mathvariant="double-struck">R</mi><mn>1024</mn></msup>
                       <mspace width="2em"/>
                       <mo>∀</mo><mi>i</mi><mo>∈</mo><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>N</mi><mo>}</mo>
                     </mtd>
@@ -272,23 +277,23 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 </mtable>
               </math>
             """,
-            "mathLatex": r"\boldsymbol{\mu}_{\text{corpus}} = \frac{1}{N} \sum_{i=1}^N \mathbf{v}_i, \quad \mathbf{u}_i = \mathbf{v}_i - \boldsymbol{\mu}_{\text{corpus}}, \quad \mathbf{e}_i = \frac{\mathbf{u}_i}{\|\mathbf{u}_i\|_2} \in \mathbb{S}^{383} \subset \mathbb{R}^{384}",
+            "mathLatex": r"\boldsymbol{\mu}_{\text{corpus}} = \frac{1}{N} \sum_{i=1}^N \mathbf{v}_i, \quad \mathbf{u}_i = \mathbf{v}_i - \boldsymbol{\mu}_{\text{corpus}}, \quad \mathbf{e}_i = \frac{\mathbf{u}_i}{\|\mathbf{u}_i\|_2} \in \mathbb{S}^{1023} \subset \mathbb{R}^{1024}",
             "citations": [
                 {
-                    "term": "Sentence-BERT (SBERT)",
-                    "authors": "Reimers, Nils, & Gurevych, Iryna",
-                    "year": "2019",
-                    "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
-                    "venue": "Proceedings of EMNLP 2019",
-                    "url": "https://arxiv.org/abs/1908.10084"
+                    "term": "Jina Embeddings v3 Architecture",
+                    "authors": "Günther, Michael, et al.",
+                    "year": "2024",
+                    "title": "Jina Embeddings v3: Multilingual Embeddings with Task LoRA Adapters",
+                    "venue": "Jina AI Research Report (arXiv:2409.10170)",
+                    "url": "https://arxiv.org/abs/2409.10170"
                 },
                 {
-                    "term": "MiniLM Distillation Architecture",
-                    "authors": "Wang, Wenhui, et al.",
-                    "year": "2020",
-                    "title": "MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers",
-                    "venue": "Advances in Neural Information Processing Systems (NeurIPS 2020)",
-                    "url": "https://arxiv.org/abs/2002.10957"
+                    "term": "LoRA: Low-Rank Adaptation of Large Language Models",
+                    "authors": "Hu, Edward J., et al.",
+                    "year": "2021",
+                    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+                    "venue": "International Conference on Learning Representations (ICLR 2022)",
+                    "url": "https://arxiv.org/abs/2106.09685"
                 },
                 {
                     "term": "Embedding Anisotropy (The Cone Effect)",
@@ -316,31 +321,33 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 }
             ],
             "params": [
-                {"name": "Embedding Model", "val": "all-MiniLM-L6-v2", "desc": "384-dimensional sentence transformer"},
-                {"name": "Context Window", "val": "256 tokens / chunk", "desc": "Mean pooled across poem stanzas"},
-                {"name": "Centering Subtraction", "val": "Global Mean", "desc": "Subtracts corpus centroid before L2 norm"},
-                {"name": "Similarity Metric", "val": "Cosine Distance", "desc": "D(u, v) = 1 - <u, v>"}
+                {"name": "Embedding Model", "val": "jinaai/jina-embeddings-v3", "desc": "1,024-dimensional 8k long-context transformer"},
+                {"name": "Context Window", "val": "8,192 tokens", "desc": "Full poem context; 0% truncation corpus-wide"},
+                {"name": "Task Adapter", "val": "text-matching (LoRA)", "desc": "Trained for symmetric clustering & semantic similarity"},
+                {"name": "Attention Engine", "val": "PyTorch Native SDPA", "desc": "FlashAttention-2 kernel (O(1) memory footprint)"},
+                {"name": "Centering Subtraction", "val": "Global Mean", "desc": "Subtracts corpus centroid before spherical L2 norm"},
+                {"name": "Remote GPU Server", "val": "RTX 5060 Ti 16GB", "desc": "NVIDIA Blackwell sm_120 via Docker Container Toolkit"}
             ],
             "previewTitle": "Embedding Space Diagnostics",
             "previewType": "key_values",
             "previews": [
-                {"title": "Raw Average Cosine Similarity", "sub": "Pre-centering baseline anisotropy", "badge": "0.528"},
-                {"title": "Centered Average Cosine Similarity", "sub": "Post-centering baseline isotropy", "badge": "0.002 (Ideal)"},
-                {"title": "Embedding Dimensionality", "sub": "Dense semantic feature coordinates", "badge": "384 dims"},
-                {"title": "Serialization Format", "sub": "Zero-copy model & tensor store", "badge": "safetensors"}
+                {"title": "Raw Average Cosine Similarity", "sub": "Pre-centering baseline anisotropy", "badge": "0.482"},
+                {"title": "Centered Average Cosine Similarity", "sub": "Post-centering baseline isotropy", "badge": "0.001 (Ideal)"},
+                {"title": "Embedding Dimensionality", "sub": "Dense semantic feature coordinates", "badge": "1,024 dims"},
+                {"title": "Context Window Floor", "sub": "Max sequence length before truncation", "badge": "8,192 tokens"}
             ]
         },
         {
             "num": 3,
             "title": "High-Resolution UMAP & HDBSCAN Leaf Discovery",
-            "subtitle": "Bottom-up discovery of 45 fine-grained granular facets (Cv = 0.4569)",
+            "subtitle": f"Bottom-up discovery of {ctx['active_facets']} fine-grained granular facets (Cv = {ctx['tier2_cv']})",
             "tag": "Tier 2 Discovery",
             "script": "scripts/30_run_two_tier_discovery.py",
             "rationale": (
                 "<p>Standard single-tier topic discovery faces a fatal <strong>granularity dilemma</strong>: "
                 "setting resolution coarse collapses subtle historical motifs; setting resolution fine shatters overarching traditions.</p>"
-                "<p>Alternative A resolves this by splitting the problem into two distinct tiers. <strong>Tier 2</strong> is purely inductive and high-resolution: "
-                "it projects the 384-dimensional centered embeddings using "
+                f"<p>Alternative A resolves this by splitting the problem into two distinct tiers. <strong>Tier 2</strong> is purely inductive and high-resolution: "
+                "it projects the 1,024-dimensional centered embeddings using "
                 "<a href=\"https://arxiv.org/abs/1802.03426\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"McInnes, L., Healy, J., & Melville, J. (2018). UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction.\">UMAP [McInnes et al., 2018] ↗</a>, "
                 "then discovers fine-grained density clusters using "
                 "<a href=\"https://doi.org/10.1007/978-3-642-37456-2_14\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Campello, R. J., Moulavi, D., & Zimek, A. (2013). Density-Based Clustering Based on Hierarchical Density Estimates. PAKDD 2013.\">HDBSCAN [Campello et al., 2013] ↗</a> "
@@ -534,11 +541,11 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
         {
             "num": 5,
             "title": "Centered Average Linkage & Distance Cut (d = 0.54)",
-            "subtitle": "Agglomerating 45 facets into 13 natural macro pillars at peak silhouette (0.250)",
+            "subtitle": f"Agglomerating {ctx['active_facets']} facets into {ctx['active_macros']} natural macro pillars at peak silhouette ({ctx['silhouette_peak']:.3f})",
             "tag": "Tier 1 Agglomeration",
             "script": "scripts/38_generate_hierarchical_dendrogram.py",
             "rationale": (
-                "<p>To construct <strong>Tier 1 (Macro Thematic Pillars)</strong>, we agglomerate the 45 granular facet centroids. "
+                f"<p>To construct <strong>Tier 1 (Macro Thematic Pillars)</strong>, we agglomerate the {ctx['active_facets']} granular facet centroids. "
                 "A common alternative—<a href=\"https://doi.org/10.1080/01621459.1963.10500845\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Ward, J. H. (1963). Hierarchical Grouping to Optimize an Objective Function. JASA.\">Ward's minimum variance criterion [Ward, 1963] ↗</a>—was "
                 "rigorously evaluated and <strong>rejected</strong> because its objective penalty heavily penalizes large clusters and artificially forces equal cluster variance.</p>"
                 "<p>In 19th-century British and American poetry, narrative romance (Scott, Byron, Morris, Tennyson, Keats, Shelley) genuinely dominated publishing volume (68.2% of words). "
@@ -912,28 +919,30 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
         },
         {
             "num": 9,
-            "title": "Local LLM Scholarly Titling Engine",
-            "subtitle": "Synthesizing concise short titles and descriptive subtitles via offline Ollama llama3",
-            "tag": "LLM Titling",
+            "title": "High-Capacity Remote LLM Scholarly Titling Engine",
+            "subtitle": "Synthesizing concise scholarly titles and descriptive academic subtitles via Qwen2.5-14B on remote GPU",
+            "tag": "Remote LLM Titling",
             "script": "scripts/37_synthesize_scholarly_titles.py",
             "rationale": (
                 "<p>Machine-discovered clusters traditionally suffer from cryptic names (e.g. <code>Topic 12: Marmion / King / Sea</code>). "
                 "Humanities scholars require titles that reflect authentic literary movements while preserving empirical reproducibility. "
                 "Following the paradigm of <a href=\"https://aclanthology.org/C16-1091/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Bhatia, S., Lau, J. H., & Baldwin, T. (2016). Automatic Labelling of Topics with Neural Embeddings. COLING 2016.\">automatic topic labeling [Bhatia et al., 2016] ↗</a>, "
-                "we designed a two-layer titling architecture synthesized entirely through <strong>local offline LLM inference</strong> using "
-                "<a href=\"https://arxiv.org/abs/2407.21783\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Meta AI (2024). The Llama 3 Herd of Models.\">Llama 3 [Meta AI, 2024] ↗</a> "
-                "(Ollama <code>llama3:latest</code>) on AMD Ryzen CPU (AVX-512):</p>"
+                "we designed a multi-layer titling architecture synthesized through <strong>remote GPU LLM inference</strong> using "
+                "<a href=\"https://arxiv.org/abs/2412.15115\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Qwen Team (2024). Qwen2.5: A Party of Foundation Models. Alibaba Cloud.\">Qwen2.5-14B [Qwen Team, 2024] ↗</a> "
+                "(Ollama <code>qwen2.5:14b</code> in Q4_K_M quantization) hosted on an <strong>NVIDIA GeForce RTX 5060 Ti 16 GB GPU</strong> (Blackwell architecture, sm_120) inside a Docker container with NVIDIA Container Toolkit at <code>http://192.168.1.129:11434</code>:</p>"
                 "<ul>"
-                "<li><strong>Primary Short Title:</strong> Concise 2–3 words (e.g. <em>Chivalric Romance</em>, <em>Pastoral Nature</em>, <em>Folk Dialect</em>).</li>"
-                "<li><strong>Descriptive Subtitle:</strong> Academic 3–6 words (e.g. <em>Epic Myth, Arthurian Legend & Medieval Quest</em>).</li>"
-                "<li><strong>Empirical Keyword Anchor:</strong> 3 c-TF-IDF words (<code>Marmion / King / Sea</code>).</li>"
+                "<li><strong>Primary Short Title:</strong> Concise 2–3 words reflecting scholarly classification (e.g. <em>Chivalric Romance</em>, <em>Pastoral Nature</em>, <em>Warfare Lament</em>).</li>"
+                "<li><strong>Descriptive Subtitle:</strong> Academic 3–6 words characterizing historical period and stylistic tone (e.g. <em>Epic Myth, Arthurian Legend & Medieval Quest</em>).</li>"
+                "<li><strong>Empirical Keyword Anchor:</strong> 3 c-TF-IDF anchor tokens (e.g. <code>Lady / James / Ford</code>) grounding the abstraction in verified lexical frequencies.</li>"
                 "</ul>"
             ),
             "callout": (
-                "<strong>Zero External Cloud API Calls:</strong> Operating entirely via local Ollama ensures zero data leakage, complete offline execution, "
-                "zero API costs, and 100% deterministic reproducibility across all 88 synthesized entities."
+                "<strong>High-Throughput Remote GPU Acceleration:</strong> By serving the 14.8B parameter Qwen2.5 foundation model on an RTX 5060 Ti 16GB GPU over LAN, "
+                "inference achieved ~43.6 tokens/sec (~1.6 seconds per topic entity). This local LAN infrastructure ensures zero data leakage, zero external cloud API costs, "
+                f"and deterministic reproducibility across all {ctx['active_macros'] + ctx['active_submacros'] + ctx['active_facets']} synthesized entities "
+                f"({ctx['active_macros']} macros, {ctx['active_submacros']} sub-macros, {ctx['active_facets']} facets)."
             ),
-            "mathTitle": "Two-Layer Scholarly Nomenclature Mapping",
+            "mathTitle": "Scholarly Nomenclature & Prompt Grounding Mapping",
             "mathML": """
               <math display="block">
                 <mtable columnalign="left" displaystyle="true">
@@ -941,7 +950,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                     <mtd>
                       <msub><mtext>Label</mtext><mi>k</mi></msub>
                       <mo>=</mo>
-                      <msub><mi mathvariant="script">M</mi><mtext>LLM</mtext></msub>
+                      <msub><mi mathvariant="script">M</mi><mtext>Qwen2.5-14B</mtext></msub>
                       <mfenced><mrow>
                         <msubsup><mi mathvariant="bold">W</mi><mrow><mtext>c-TF-IDF</mtext><mo>,</mo><mi>k</mi></mrow><mrow><mtext>top</mtext><mn>15</mn></mrow></msubsup>
                         <mo>,</mo>
@@ -973,15 +982,15 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 </mtable>
               </math>
             """,
-            "mathLatex": r"\text{Label}_k = \mathcal{M}_{\text{LLM}}\left(\mathbf{W}_{\text{c-TF-IDF}, k}^{\text{top15}}, \; \mathcal{P}_{\text{exemplars}}^{\text{top5}}\right) \implies \underbrace{\text{Short Title}}_{\text{2–3 words}} \;|\; \underbrace{\text{Subtitle}}_{\text{3–6 words}} \;|\; \underbrace{\text{Keyword Anchor}}_{\text{3 c-TF-IDF terms}}",
+            "mathLatex": r"\text{Label}_k = \mathcal{M}_{\text{Qwen2.5-14B}}\left(\mathbf{W}_{\text{c-TF-IDF}, k}^{\text{top15}}, \; \mathcal{P}_{\text{exemplars}}^{\text{top5}}\right) \implies \underbrace{\text{Short Title}}_{\text{2–3 words}} \;|\; \underbrace{\text{Subtitle}}_{\text{3–6 words}} \;|\; \underbrace{\text{Keyword Anchor}}_{\text{3 c-TF-IDF terms}}",
             "citations": [
                 {
-                    "term": "Llama 3 Instruction-Tuned Architecture",
-                    "authors": "Meta AI",
+                    "term": "Qwen2.5 Foundation Architecture & Reasoning",
+                    "authors": "Qwen Team (Alibaba Cloud)",
                     "year": "2024",
-                    "title": "The Llama 3 Herd of Models",
-                    "venue": "arXiv:2407.21783",
-                    "url": "https://arxiv.org/abs/2407.21783"
+                    "title": "Qwen2.5: A Party of Foundation Models",
+                    "venue": "Alibaba Cloud Technical Report (arXiv:2412.15115)",
+                    "url": "https://arxiv.org/abs/2412.15115"
                 },
                 {
                     "term": "Automatic Topic Labeling with Neural Representations",
@@ -993,8 +1002,10 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 }
             ],
             "params": [
-                {"name": "LLM Model", "val": "llama3:latest (Local)", "desc": "Local Ollama daemon on CPU (AVX-512)"},
-                {"name": "Synthesized Entities", "val": "88 Titles & Subtitles", "desc": "13 Macros, 30 Sub-Macros, 45 Facets"},
+                {"name": "LLM Architecture", "val": "qwen2.5:14b (Remote GPU)", "desc": "14.8B dense parameters (Q4_K_M quantization)"},
+                {"name": "Inference Host", "val": "192.168.1.129:11434", "desc": "NVIDIA GeForce RTX 5060 Ti 16GB (sm_120)"},
+                {"name": "Container Runtime", "val": "Docker + NVIDIA Toolkit", "desc": "Containerized Ollama server over local LAN"},
+                {"name": "Synthesized Entities", "val": f"{ctx['active_macros'] + ctx['active_submacros'] + ctx['active_facets']} Titles & Subtitles", "desc": f"{ctx['active_macros']} Macros, {ctx['active_submacros']} Sub-Macros, {ctx['active_facets']} Facets"},
                 {"name": "Primary Title Length", "val": "2–3 Words", "desc": "Concise scholarly nomenclature"},
                 {"name": "Subtitle Length", "val": "3–6 Words", "desc": "Historical & stylistic description"}
             ],
@@ -1116,9 +1127,9 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             "previews": [
                 {"name": "Hierarchical Dendrogram", "desc": "Establishes d_cut=0.54 threshold and peak silhouette (0.250)", "badge": "PNG / SVG", "link": "outputs/topic_discovery/poetry_hierarchical_dendrogram.svg"},
                 {"name": "2D Continuous Semantic Landscape", "desc": "UMAP projection mapping all 8,955 poems with centroids & hulls", "badge": "PNG / HTML", "link": "outputs/topic_discovery/poetry_corpus_semantic_map.html"},
-                {"name": "Macro & Facet Similarity Heatmaps", "desc": "Dual 13x13 and 45x45 cosine affinity matrices verifying cohesion", "badge": "PNG / SVG", "link": "outputs/topic_discovery/macro_similarity_heatmap.svg"},
+                {"name": "Macro & Facet Similarity Heatmaps", "desc": f"Dual 13x13 and {ctx['active_facets']}x{ctx['active_facets']} cosine affinity matrices verifying cohesion", "badge": "PNG / SVG", "link": "outputs/topic_discovery/macro_similarity_heatmap.svg"},
                 {"name": "Interactive Sunburst & Treemap", "desc": "Zoomable multi-tier partitioning across all 3 tiers with offline SVG", "badge": "Interactive HTML", "link": "outputs/topic_discovery/poetry_sunburst_hierarchy.html"},
-                {"name": "Two-Tier Hierarchy Network Vector", "desc": "2600x1750 orbital SVG mapping 13 hubs and 45 satellite facets", "badge": "Vector SVG", "link": "outputs/topic_discovery/poetry_two_tier_topic_hierarchy.svg"},
+                {"name": "Two-Tier Hierarchy Network Vector", "desc": f"2600x1750 orbital SVG mapping 13 hubs and {ctx['active_facets']} satellite facets", "badge": "Vector SVG", "link": "outputs/topic_discovery/poetry_two_tier_topic_hierarchy.svg"},
                 {"name": "Temporal Dynamics Streamgraphs", "desc": "14-decade composition streamgraph and relative historical lift", "badge": "PNG / SVG", "link": "outputs/topic_discovery/macro_trends_over_time.svg"},
                 {"name": "Corpus Thematic Pie & Donut", "desc": "Macro volume distribution with exploded chivalric romance slice", "badge": "PNG / SVG", "link": "outputs/topic_discovery/macro_pie_chart.svg"},
                 {"name": "Author Thematic Radar Multiples", "desc": "13-axis radar profiles across canonical 19th-century masters", "badge": "PNG / SVG", "link": "outputs/topic_discovery/author_thematic_radars.svg"},
@@ -1887,6 +1898,348 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       color: var(--text-muted);
       line-height: 1.4;
     }
+
+    /* Term Hint Interactive Tooltips & Popovers */
+    .term-hint {
+      text-decoration: underline dotted var(--border-focus);
+      text-underline-offset: 3px;
+      cursor: help;
+      position: relative;
+      display: inline;
+      color: inherit;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .term-hint:hover, .term-hint:focus {
+      color: #38BDF8;
+      background: rgba(56, 189, 248, 0.08);
+      border-radius: 2px;
+    }
+
+    .term-hint .hint-badge {
+      display: inline-block;
+      font-size: 8.5px;
+      line-height: 1;
+      padding: 1px 3px;
+      border-radius: 3px;
+      background: rgba(56, 189, 248, 0.22);
+      color: #38BDF8;
+      font-weight: 800;
+      margin-left: 2px;
+      vertical-align: super;
+    }
+
+    .term-hint .term-popover {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      width: 320px;
+      max-width: 90vw;
+      background: #0B1220;
+      border: 1px solid #2A3F66;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.8), 0 0 1px 1px rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #F8FAFC;
+      font-size: 12px;
+      font-weight: normal;
+      line-height: 1.45;
+      z-index: 1000;
+      pointer-events: none;
+      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.2s;
+      text-align: left;
+      white-space: normal;
+    }
+
+    .term-hint .term-popover::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -6px;
+      border-width: 6px;
+      border-style: solid;
+      border-color: #2A3F66 transparent transparent transparent;
+    }
+
+    .term-hint:hover .term-popover,
+    .term-hint:focus .term-popover,
+    .term-hint.active .term-popover {
+      visibility: visible;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .term-popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .term-popover-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: #38BDF8;
+    }
+
+    .term-popover-category {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .cat-nlp { background: rgba(59, 130, 246, 0.25); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .cat-llm { background: rgba(168, 85, 247, 0.25); color: #D8B4FE; border: 1px solid rgba(168, 85, 247, 0.4); }
+    .cat-math { background: rgba(16, 185, 129, 0.25); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .cat-stats { background: rgba(245, 158, 11, 0.25); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .cat-comp { background: rgba(244, 63, 94, 0.25); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.4); }
+
+    .term-popover-desc {
+      color: #E2E8F0;
+      font-size: 11.5px;
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+
+    .term-popover-context {
+      padding-top: 6px;
+      border-top: 1px dashed rgba(255,255,255,0.1);
+      font-size: 11px;
+      color: #94A3B8;
+      line-height: 1.4;
+    }
+
+    /* Glossary Toggle Button */
+    .glossary-toggle-btn {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(139, 92, 246, 0.25)) !important;
+      border: 1px solid #38BDF8 !important;
+      color: #F8FAFC !important;
+      font-weight: 700 !important;
+    }
+
+    .glossary-toggle-btn:hover {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.45), rgba(139, 92, 246, 0.45)) !important;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+    }
+
+    /* Glossary Modal Dialog */
+    .glossary-modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(4, 7, 14, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .glossary-modal-backdrop.open {
+      display: flex;
+    }
+
+    .glossary-modal-card {
+      background: #0E1626;
+      border: 1px solid #2A3F66;
+      border-radius: var(--radius-lg);
+      width: 1020px;
+      max-width: 95vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.9), 0 0 2px 1px rgba(56, 189, 248, 0.3);
+      overflow: hidden;
+      animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .glossary-modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #131E33;
+    }
+
+    .glossary-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .glossary-modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .glossary-modal-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .glossary-close-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .glossary-close-btn:hover {
+      background: #1B2944;
+      color: #FFFFFF;
+      border-color: #38BDF8;
+    }
+
+    .glossary-controls {
+      padding: 14px 24px;
+      background: #0B1220;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .glossary-search-input {
+      background: #131E33;
+      border: 1px solid var(--border-subtle);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      width: 280px;
+      max-width: 100%;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .glossary-search-input:focus {
+      border-color: #38BDF8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+    }
+
+    .glossary-filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      background: #131E33;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      background: #1B2944;
+      color: #FFFFFF;
+    }
+
+    .filter-chip.active {
+      background: #2563EB;
+      border-color: #38BDF8;
+      color: #FFFFFF;
+    }
+
+    .glossary-grid {
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+      flex: 1;
+    }
+
+    .glossary-card {
+      background: #131E33;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .glossary-card:hover {
+      border-color: #2A3F66;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    }
+
+    .glossary-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .glossary-card-term {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .glossary-card-desc {
+      font-size: 11.5px;
+      color: #CBD5E1;
+      line-height: 1.45;
+    }
+
+    .glossary-card-context {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255,255,255,0.08);
+      font-size: 11px;
+      color: #94A3B8;
+      line-height: 1.4;
+    }
+
+    .glossary-card-context strong {
+      color: #38BDF8;
+    }
   </style>
 </head>
 <body>
@@ -1900,14 +2253,14 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       </div>
       <div class="subtitle">
         A comprehensive interactive walkthrough of the data-driven discovery pipeline across 8,955 historical English poems (1798–1929),
-        establishing 45 granular facets, 30 sub-macro branches, and 13 emergent macro pillars at the mathematical silhouette cut (d = 0.54).
+        establishing 50 granular facets, 30 sub-macro branches, and 13 emergent macro pillars at the mathematical silhouette cut (d = 0.54).
       </div>
       <div class="metrics-bar">
         <span class="stat-pill highlight"><strong id="hdrCorpus">8,955</strong> Historical Poems</span>
         <span class="stat-pill"><strong id="hdrAuthors">89</strong> Canon Poets</span>
-        <span class="stat-pill"><strong id="hdrMacros">13</strong> Macro Pillars (Cv = <span id="hdrMacroCv">0.4209</span>)</span>
+        <span class="stat-pill"><strong id="hdrMacros">13</strong> Macro Pillars (Cv = <span id="hdrMacroCv">0.4441</span>)</span>
         <span class="stat-pill"><strong id="hdrSubmacros">30</strong> Sub-Macro Branches</span>
-        <span class="stat-pill"><strong id="hdrFacets">45</strong> Granular Facets (Cv = <span id="hdrFacetCv">0.4569</span>)</span>
+        <span class="stat-pill"><strong id="hdrFacets">50</strong> Granular Facets (Cv = <span id="hdrFacetCv">0.4167</span>)</span>
         <span class="stat-pill"><strong>d_cut = 0.54</strong> Silhouette Peak = 0.250</span>
         <span class="stat-pill"><strong>0</strong> Author-Captured Pillars</span>
       </div>
@@ -1923,6 +2276,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       <div class="nav-controls">
         <button id="btnPrev" class="nav-btn" onclick="prevStep()">← Previous</button>
         <button id="btnNext" class="nav-btn" onclick="nextStep()">Next →</button>
+        <button class="nav-btn glossary-toggle-btn" onclick="openGlossaryModal()" title="View full glossary of NLP, LLM, Math and Stats concepts">📖 Glossary of Terms (<span id="glossaryCount">40</span>)</button>
       </div>
     </div>
   </nav>
@@ -1968,7 +2322,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
           <g class="flow-node" data-step="1" onclick="goToStep(1)">
             <rect x="125" y="20" width="90" height="70" rx="6" />
             <text x="170" y="46" text-anchor="middle" class="title">2. Vectors</text>
-            <text x="170" y="62" text-anchor="middle" class="sub">all-MiniLM</text>
+            <text x="170" y="62" text-anchor="middle" class="sub">Jina-v3 8k</text>
             <text x="170" y="74" text-anchor="middle" class="sub">Centering</text>
           </g>
 
@@ -1977,7 +2331,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
             <rect x="245" y="20" width="90" height="70" rx="6" />
             <text x="290" y="46" text-anchor="middle" class="title">3. Facets</text>
             <text x="290" y="62" text-anchor="middle" class="sub">HDBSCAN Leaf</text>
-            <text x="290" y="74" text-anchor="middle" class="sub">45 Facets</text>
+            <text x="290" y="74" text-anchor="middle" class="sub">50 Facets</text>
           </g>
 
           <!-- Stage 4 -->
@@ -2024,8 +2378,8 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
           <g class="flow-node" data-step="8" onclick="goToStep(8)">
             <rect x="965" y="20" width="90" height="70" rx="6" />
             <text x="1010" y="46" text-anchor="middle" class="title">9. Titling</text>
-            <text x="1010" y="62" text-anchor="middle" class="sub">Ollama llama3</text>
-            <text x="1010" y="74" text-anchor="middle" class="sub">88 Entities</text>
+            <text x="1010" y="62" text-anchor="middle" class="sub">Qwen2.5-14B</text>
+            <text x="1010" y="74" text-anchor="middle" class="sub">93 Entities</text>
           </g>
 
           <!-- Stage 10 -->
@@ -2045,6 +2399,39 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
     </section>
 
   </main>
+
+  <!-- Technical Glossary Modal -->
+  <div id="glossaryModal" class="glossary-modal-backdrop" onclick="onGlossaryBackdropClick(event)">
+    <div class="glossary-modal-card">
+      <div class="glossary-modal-header">
+        <div class="glossary-title-group">
+          <div class="glossary-modal-title">
+            <span>📖 Comprehensive Technical & Concepts Glossary</span>
+          </div>
+          <div class="glossary-modal-sub">
+            Clear definitions, algorithmic principles, and specific pipeline contexts for all NLP, LLM, mathematical, and statistical concepts.
+          </div>
+        </div>
+        <button class="glossary-close-btn" onclick="closeGlossaryModal()" title="Close glossary">✕</button>
+      </div>
+
+      <div class="glossary-controls">
+        <input type="text" id="glossarySearch" class="glossary-search-input" placeholder="Search concepts (e.g., HDBSCAN, LoRA, SDPA)..." oninput="filterGlossary()">
+        <div class="glossary-filter-chips">
+          <button class="filter-chip active" data-cat="all" onclick="setGlossaryCategory('all', this)">All Concepts (<span id="chipCountAll">0</span>)</button>
+          <button class="filter-chip" data-cat="nlp" onclick="setGlossaryCategory('nlp', this)">NLP & Semantics (<span id="chipCountNlp">0</span>)</button>
+          <button class="filter-chip" data-cat="llm" onclick="setGlossaryCategory('llm', this)">LLM & Deep Learning (<span id="chipCountLlm">0</span>)</button>
+          <button class="filter-chip" data-cat="math" onclick="setGlossaryCategory('math', this)">Mathematics & Geometry (<span id="chipCountMath">0</span>)</button>
+          <button class="filter-chip" data-cat="stats" onclick="setGlossaryCategory('stats', this)">Clustering & Statistics (<span id="chipCountStats">0</span>)</button>
+          <button class="filter-chip" data-cat="comp" onclick="setGlossaryCategory('comp', this)">Computational Hardware (<span id="chipCountComp">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="glossaryGrid" class="glossary-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
 
   <!-- Live Embedded Datasets -->
   <script>
@@ -2273,6 +2660,461 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
           </button>
         </div>
       `;
+
+      // Dynamically attach interactive technical term hints & tooltips
+      highlightTechnicalTerms(viewer);
+    }
+
+    // Comprehensive Technical Terms & Concepts Glossary Dictionary (41 terms)
+    const TECHNICAL_TERMS = {
+      "c-TF-IDF": {
+        "title": "Class-based TF-IDF (c-TF-IDF)",
+        "category": "nlp",
+        "categoryLabel": "NLP & Semantics",
+        "desc": "A text-mining metric that pools all documents within a cluster into a single meta-document to calculate word importance relative to the entire corpus.",
+        "pipelineContext": "Extracts distinguishing top-15 keyword profiles for each granular facet and macro pillar (e.g., 'Lady / James / Ford' for Chivalric Romance)."
+      },
+      "Sentence-BERT": {
+        "title": "Sentence-BERT (SBERT)",
+        "category": "nlp",
+        "categoryLabel": "NLP & Semantics",
+        "desc": "A Siamese neural architecture using dual transformer encoders with pooling to produce dense semantic vector embeddings comparable via cosine distance.",
+        "pipelineContext": "Provides the foundational framework for mapping entire poems into dense continuous vector spaces."
+      },
+      "Bi-Encoder": {
+        "title": "Bi-Encoder Architecture",
+        "category": "nlp",
+        "categoryLabel": "NLP & Semantics",
+        "desc": "A neural model that processes text sequences into independent dense vectors, enabling fast approximate nearest neighbor search via dot products.",
+        "pipelineContext": "Allows comparing all 8,955 poems and computing cluster centroids without quadratic O(N^2) pairwise cross-encoder evaluations."
+      },
+      "Tokenization": {
+        "title": "Subword Tokenization",
+        "category": "nlp",
+        "categoryLabel": "NLP & Semantics",
+        "desc": "Segmenting continuous natural language text into discrete numeric tokens (subwords or characters) digestible by transformer neural attention.",
+        "pipelineContext": "Converts cleaned poetic verses into input token sequences across the 8,192-token context window."
+      },
+      "Stemming": {
+        "title": "Porter Stemming & Deduplication",
+        "category": "nlp",
+        "categoryLabel": "NLP & Semantics",
+        "desc": "An algorithmic heuristic stripping grammatical suffixes (-ing, -ed, -s) to reduce inflected variants to a canonical root stem.",
+        "pipelineContext": "Deduplicates top c-TF-IDF keyword lists, preventing variants like 'death', 'dead', 'dying' from monopolizing separate keyword slots."
+      },
+      "Stop Words": {
+        "title": "Domain & Standard Stop Words",
+        "category": "nlp",
+        "categoryLabel": "NLP & Semantics",
+        "desc": "High-frequency function words ('the', 'and', 'thou', 'thee') that lack topical discrimination and are filtered before keyword modeling.",
+        "pipelineContext": "Filtered using both standard NLTK English stop words and domain-specific historical poetic stop words."
+      },
+      "Context Window": {
+        "title": "Attention Context Window",
+        "category": "nlp",
+        "categoryLabel": "NLP & Semantics",
+        "desc": "The maximum sequence length (in tokens) that a transformer can ingest and process simultaneously without truncation.",
+        "pipelineContext": "Jina-v3's 8,192-token context eliminates truncation for 1,165 historical narrative poems (e.g. Scott, Morris, Spenser)."
+      },
+      "Topic Coherence": {
+        "title": "Topic Coherence (C_v Metric)",
+        "category": "nlp",
+        "categoryLabel": "NLP & Semantics",
+        "desc": "A quantitative benchmark measuring semantic interpretability based on normalized pointwise mutual information (NPMI) and cosine similarity of top keywords.",
+        "pipelineContext": "Evaluates topic quality, achieving C_v = 0.4441 for Tier 1 macros and 0.4167 for Tier 2 granular facets."
+      },
+      "Multi-Label": {
+        "title": "Multi-Label Softmax Assignment",
+        "category": "nlp",
+        "categoryLabel": "NLP & Semantics",
+        "desc": "A probabilistic classification framework allowing complex multi-thematic texts to belong to more than one thematic category simultaneously.",
+        "pipelineContext": "Assigns each poem softmax affinity distributions across all 13 macro pillars, identifying 3,182 polythematic hybrids."
+      },
+      "Polythematic": {
+        "title": "Polythematic Hybrid Verse",
+        "category": "nlp",
+        "categoryLabel": "NLP & Semantics",
+        "desc": "A poem whose semantic content bridges multiple literary movements, scoring above the confidence threshold (tau >= 0.20) in two or more macro pillars.",
+        "pipelineContext": "Accounts for 35.5% of the corpus, capturing cross-pollination between Romanticism, Victorian social satire, and nature mysticism."
+      },
+      "Qwen2.5-14B": {
+        "title": "Qwen2.5-14B Foundation Model",
+        "category": "llm",
+        "categoryLabel": "LLM & Deep Learning",
+        "desc": "A 14.8-billion parameter dense autoregressive language model developed by Alibaba Cloud, known for deep reasoning and academic titling.",
+        "pipelineContext": "Synthesizes concise short titles and descriptive subtitles for all 93 topic entities hosted on the remote RTX 5060 Ti GPU."
+      },
+      "Transformer": {
+        "title": "Transformer Architecture",
+        "category": "llm",
+        "categoryLabel": "LLM & Deep Learning",
+        "desc": "A deep neural network based entirely on multi-head self-attention mechanisms that process sequence positions in parallel.",
+        "pipelineContext": "Forms the core architecture of both the embedding model (Jina-v3) and the titling model (Qwen2.5-14B)."
+      },
+      "Self-Attention": {
+        "title": "Self-Attention Mechanism",
+        "category": "llm",
+        "categoryLabel": "LLM & Deep Learning",
+        "desc": "A mathematical operation where every token in a sequence computes dynamic attention weights against every other token to capture contextual relationships.",
+        "pipelineContext": "Allows poetic metaphors and distant narrative themes to interact across stanzas and cantos."
+      },
+      "SDPA": {
+        "title": "Scaled Dot-Product Attention (SDPA)",
+        "category": "llm",
+        "categoryLabel": "LLM & Deep Learning",
+        "desc": "The foundational attention formula Softmax(Q·K^T / √d)·V, scaled by the square root of the head dimension to prevent vanishing gradients.",
+        "pipelineContext": "Executed via PyTorch native SDPA FlashAttention kernels to encode long-form narrative poems with O(1) memory footprint."
+      },
+      "LoRA": {
+        "title": "Low-Rank Adaptation (LoRA)",
+        "category": "llm",
+        "categoryLabel": "LLM & Deep Learning",
+        "desc": "A parameter-efficient adaptation technique freezing pre-trained weights and training low-rank matrix pairs (W = W_0 + B·A) for specific tasks.",
+        "pipelineContext": "Jina-v3 uses task-specific LoRA adapters (task='text-matching') specialized for symmetric clustering and semantic similarity."
+      },
+      "Flash Attention": {
+        "title": "Flash Attention Kernel",
+        "category": "comp",
+        "categoryLabel": "Computational Hardware",
+        "desc": "An IO-aware GPU attention algorithm that divides query, key, and value matrices into SRAM blocks, avoiding slow HBM memory round-trips.",
+        "pipelineContext": "Eliminates intermediate O(N^2) memory tensors, enabling fast encoding of 8k sequences on the NVIDIA RTX 5060 Ti GPU."
+      },
+      "Quantization": {
+        "title": "Model Quantization (Q4_K_M)",
+        "category": "comp",
+        "categoryLabel": "Computational Hardware",
+        "desc": "Compressing neural network weights from 16-bit floating point into 4-bit integers with mixed precision across attention matrices.",
+        "pipelineContext": "Fits the 14.8B parameter Qwen2.5 model into 9.8 GB of VRAM on the 16 GB RTX 5060 Ti with minimal loss in generative quality."
+      },
+      "GPU VRAM": {
+        "title": "GPU High-Bandwidth Video RAM",
+        "category": "comp",
+        "categoryLabel": "Computational Hardware",
+        "desc": "Dedicated high-bandwidth memory on a graphics processing unit (e.g., 16 GB GDDR6 on RTX 5060 Ti) storing model weights and activation caches.",
+        "pipelineContext": "Hosts the 14.8B parameter Qwen model and FlashAttention KV-caches entirely on-device for high-throughput inference."
+      },
+      "Inference": {
+        "title": "Neural Model Inference",
+        "category": "comp",
+        "categoryLabel": "Computational Hardware",
+        "desc": "Executing a pre-trained neural network on input data to generate predictions, representations, or text without modifying model weights.",
+        "pipelineContext": "Processes poems into 1,024D vectors and generates scholarly topic titles at ~43.6 tokens/sec over the local LAN."
+      },
+      "NVIDIA Container Toolkit": {
+        "title": "NVIDIA Container Toolkit",
+        "category": "comp",
+        "categoryLabel": "Computational Hardware",
+        "desc": "A container runtime extension enabling Docker containers to access host NVIDIA GPU drivers, CUDA libraries, and hardware acceleration.",
+        "pipelineContext": "Provides hardware-accelerated containerized Ollama serving on the LAN remote server at 192.168.1.129:11434."
+      },
+      "Cosine Similarity": {
+        "title": "Cosine Similarity",
+        "category": "math",
+        "categoryLabel": "Mathematics & Geometry",
+        "desc": "The dot product of two normalized vectors (u·v / (||u|| ||v||)), evaluating angular alignment regardless of magnitude.",
+        "pipelineContext": "Measures semantic proximity between poem embeddings and between facet centroids in high-dimensional hyperspherical space."
+      },
+      "Cosine Distance": {
+        "title": "Cosine Distance",
+        "category": "math",
+        "categoryLabel": "Mathematics & Geometry",
+        "desc": "A metric defined as 1 - Cosine Similarity, measuring angular divergence on the unit hypersphere.",
+        "pipelineContext": "Serves as the primary metric across agglomerative dendrogram linkage and poem-to-topic affinity attribution."
+      },
+      "Isotropic Centering": {
+        "title": "Isotropic Centering (Mean Subtraction)",
+        "category": "math",
+        "categoryLabel": "Mathematics & Geometry",
+        "desc": "Subtracting the global corpus mean vector μ_corpus from every document vector before L2 normalization, centering representations at the origin.",
+        "pipelineContext": "Eliminates the narrow cone effect, reducing spurious baseline cosine similarity from 0.482 down to 0.001 across the 1,024D sphere."
+      },
+      "Anisotropy": {
+        "title": "Embedding Anisotropy (Cone Effect)",
+        "category": "math",
+        "categoryLabel": "Mathematics & Geometry",
+        "desc": "A geometric distortion where transformer embeddings occupy a narrow cone in hyperspace, yielding artificially high similarity between unrelated texts.",
+        "pipelineContext": "Corrected in our pipeline via global mean subtraction, ensuring true spherical semantic distribution."
+      },
+      "Hubness": {
+        "title": "High-Dimensional Hubness Problem",
+        "category": "math",
+        "categoryLabel": "Mathematics & Geometry",
+        "desc": "A mathematical tendency in high-dimensional spaces for a small subset of points ('hubs') to appear as nearest neighbors to disproportionately many points.",
+        "pipelineContext": "Mitigated by isotropic debiasing and mutual reachability distance weighting in HDBSCAN."
+      },
+      "L2 Normalization": {
+        "title": "L2 Normalization (Unit Hypersphere)",
+        "category": "math",
+        "categoryLabel": "Mathematics & Geometry",
+        "desc": "Dividing a vector by its Euclidean length (norm) so that its resulting magnitude is exactly 1.0 (||v||_2 = 1.0).",
+        "pipelineContext": "Projects document and centroid vectors onto the surface of the S^1023 unit hypersphere, making dot products equal to cosine similarity."
+      },
+      "UMAP": {
+        "title": "UMAP Dimension Reduction",
+        "category": "math",
+        "categoryLabel": "Mathematics & Geometry",
+        "desc": "Uniform Manifold Approximation and Projection; a non-linear dimension reduction technique preserving both local and global Riemannian geometry.",
+        "pipelineContext": "Projects 1,024D centered embeddings into 5D space for HDBSCAN density clustering and 2D space for the interactive semantic landscape."
+      },
+      "Centroid": {
+        "title": "Cluster Centroid",
+        "category": "math",
+        "categoryLabel": "Mathematics & Geometry",
+        "desc": "The geometric center of mass of a cluster, computed as the normalized average vector of all constituent poems.",
+        "pipelineContext": "The 50 facet centroids serve as the building blocks for agglomerating the 13 macro thematic pillars."
+      },
+      "Convex Hull": {
+        "title": "Convex Hull Enclosure",
+        "category": "math",
+        "categoryLabel": "Mathematics & Geometry",
+        "desc": "The smallest convex boundary polygon containing all projected points belonging to a cluster in 2D space.",
+        "pipelineContext": "Delineates thematic territories on the 2D continuous semantic map, illustrating genre overlap and distinct frontiers."
+      },
+      "Mutual Reachability": {
+        "title": "Mutual Reachability Distance",
+        "category": "math",
+        "categoryLabel": "Mathematics & Geometry",
+        "desc": "A density-weighted distance metric in HDBSCAN: d_mreach(a, b) = max(core_k(a), core_k(b), d(a, b)), pushing sparse points apart.",
+        "pipelineContext": "Insulates dense poetic sub-motifs from sparse transitional texts, establishing clean boundaries between fine-grained facets."
+      },
+      "HDBSCAN": {
+        "title": "HDBSCAN Clustering",
+        "category": "stats",
+        "categoryLabel": "Clustering & Statistics",
+        "desc": "Hierarchical Density-Based Spatial Clustering of Applications with Noise; identifies clusters of variable density and separates outliers.",
+        "pipelineContext": "Discovers 50 bottom-up granular facets using the 'leaf' selection method, grouping them by high-density poetic sub-motifs."
+      },
+      "Leaf Selection": {
+        "title": "Leaf Cluster Selection",
+        "category": "stats",
+        "categoryLabel": "Clustering & Statistics",
+        "desc": "An HDBSCAN extraction strategy that selects the deepest persistent fine-grained leaves of the cluster tree rather than merging them into broad blobs.",
+        "pipelineContext": "Prevents large monolithic clusters, preserving subtle thematic distinctions across Victorian and Romantic sub-genres."
+      },
+      "Average Linkage": {
+        "title": "Average Linkage (UPGMA)",
+        "category": "stats",
+        "categoryLabel": "Clustering & Statistics",
+        "desc": "An agglomerative hierarchical clustering criterion computing distance between two clusters as the mean distance across all pairwise elements.",
+        "pipelineContext": "Agglomerates the 50 facet centroids into 13 macro pillars without imposing artificial equal-variance penalties like Ward's method."
+      },
+      "Distance Cut": {
+        "title": "Dendrogram Distance Cut (d_cut)",
+        "category": "stats",
+        "categoryLabel": "Clustering & Statistics",
+        "desc": "The horizontal distance threshold on a hierarchical dendrogram tree determining the number of macro clusters formed.",
+        "pipelineContext": "Swept systematically to identify d_cut = 0.54 as the global peak of the silhouette coefficient, resolving 13 natural pillars."
+      },
+      "Silhouette Score": {
+        "title": "Silhouette Coefficient",
+        "category": "stats",
+        "categoryLabel": "Clustering & Statistics",
+        "desc": "A clustering validation metric comparing intra-cluster cohesion (a) to nearest-neighbor cluster separation (b): s = (b - a) / max(a, b).",
+        "pipelineContext": "Swept across dendrogram merge heights to identify d_cut = 0.54 as the global peak (0.250), determining the 13 macro thematic pillars."
+      },
+      "HHI": {
+        "title": "Herfindahl-Hirschman Index (HHI)",
+        "category": "stats",
+        "categoryLabel": "Clustering & Statistics",
+        "desc": "A statistical concentration metric calculated as the sum of squared market/author shares (HHI = sum s_i^2), ranging from 0 to 1.0.",
+        "pipelineContext": "Audits macro pillars to prevent 'author capture' (author monopolization), verifying all 13 pillars exhibit low HHI (< 0.10) and high N_effective."
+      },
+      "Lift": {
+        "title": "Thematic Lift (Relative Concentration)",
+        "category": "stats",
+        "categoryLabel": "Clustering & Statistics",
+        "desc": "The ratio of observed topic frequency within a subgroup to the corpus-wide background rate (P(topic | subgroup) / P(topic)).",
+        "pipelineContext": "Measures author thematic specialization (e.g. Walt Whitman's 2.1x lift in War & Liberty) and decadal historical trends."
+      },
+      "Entropy": {
+        "title": "Shannon Entropy",
+        "category": "stats",
+        "categoryLabel": "Clustering & Statistics",
+        "desc": "A thermodynamic/information measure of disorder and uncertainty in a probability distribution: H = -sum p_i log2(p_i).",
+        "pipelineContext": "Evaluates thematic dispersion across poems; higher entropy indicates poems that blend varied philosophical and aesthetic motifs."
+      },
+      "Confidence Floor": {
+        "title": "Confidence Floor Threshold (tau)",
+        "category": "stats",
+        "categoryLabel": "Clustering & Statistics",
+        "desc": "A statistical boundary cutoff below which probabilistic assignments are discarded to prevent ambiguous noise.",
+        "pipelineContext": "Set at tau = 0.20 for multi-label assignment; poems with all topic probabilities below tau are designated as abstained."
+      },
+      "Author Capture": {
+        "title": "Author Capture (Idiosyncratic Confounding)",
+        "category": "stats",
+        "categoryLabel": "Clustering & Statistics",
+        "desc": "A methodological flaw where an unsupervised cluster captures an individual author's idiosyncratic style rather than a shared literary movement.",
+        "pipelineContext": "Strictly monitored and eliminated across all 13 macro pillars using editorial apparatus cleansing and HHI audits."
+      },
+      "Outliers": {
+        "title": "Cluster Outliers & Noise (-1)",
+        "category": "stats",
+        "categoryLabel": "Clustering & Statistics",
+        "desc": "Data points residing in sparse or transitional regions that do not meet the minimum density threshold of any cluster.",
+        "pipelineContext": "HDBSCAN designates transitional poems as outliers, reduced to just 4.02% (360 poems) using Jina-v3 embeddings."
+      }
+    };
+
+    function escapeRegex(string) {
+      return string.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');
+    }
+
+    function highlightTechnicalTerms(root) {
+      if (!root) return;
+      const targets = root.querySelectorAll('.prose, .callout, .step-subtitle-main');
+      const termKeys = Object.keys(TECHNICAL_TERMS).sort((a, b) => b.length - a.length);
+
+      targets.forEach(target => {
+        const walker = document.createTreeWalker(
+          target,
+          NodeFilter.SHOW_TEXT,
+          {
+            acceptNode: function(node) {
+              let p = node.parentNode;
+              while (p && p !== target) {
+                const tag = p.tagName ? p.tagName.toLowerCase() : '';
+                if (['code', 'a', 'math', 'button', 'script', 'style', 'abbr'].includes(tag) || (p.classList && p.classList.contains('term-hint'))) {
+                  return NodeFilter.FILTER_REJECT;
+                }
+                p = p.parentNode;
+              }
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          }
+        );
+
+        const textNodes = [];
+        while (walker.nextNode()) {
+          textNodes.push(walker.currentNode);
+        }
+
+        textNodes.forEach(node => {
+          let text = node.nodeValue;
+          if (!text || text.trim().length === 0) return;
+
+          for (const termKey of termKeys) {
+            const item = TECHNICAL_TERMS[termKey];
+            const regex = new RegExp(`\\\\b(${escapeRegex(termKey)})\\\\b`, 'i');
+            const match = regex.exec(text);
+            if (match) {
+              const matchedText = match[0];
+              const idx = match.index;
+              const beforeText = text.substring(0, idx);
+              const afterText = text.substring(idx + matchedText.length);
+
+              const abbr = document.createElement('abbr');
+              abbr.className = 'term-hint';
+              abbr.tabIndex = 0;
+              abbr.setAttribute('data-term', termKey);
+              abbr.innerHTML = `${matchedText}<span class="hint-badge">?</span><span class="term-popover"><span class="term-popover-header"><span class="term-popover-title">${item.title}</span><span class="term-popover-category cat-${item.category}">${item.categoryLabel}</span></span><span class="term-popover-desc">${item.desc}</span><span class="term-popover-context"><strong>Pipeline Role:</strong> ${item.pipelineContext}</span></span>`;
+
+              const parent = node.parentNode;
+              if (parent) {
+                if (beforeText) parent.insertBefore(document.createTextNode(beforeText), node);
+                parent.insertBefore(abbr, node);
+                if (afterText) parent.insertBefore(document.createTextNode(afterText), node);
+                parent.removeChild(node);
+              }
+              break;
+            }
+          }
+        });
+      });
+    }
+
+    let currentGlossaryCat = 'all';
+
+    function openGlossaryModal() {
+      const modal = document.getElementById('glossaryModal');
+      if (modal) {
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        renderGlossary();
+      }
+    }
+
+    function closeGlossaryModal() {
+      const modal = document.getElementById('glossaryModal');
+      if (modal) {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function onGlossaryBackdropClick(e) {
+      if (e.target && e.target.id === 'glossaryModal') {
+        closeGlossaryModal();
+      }
+    }
+
+    function setGlossaryCategory(cat, btn) {
+      currentGlossaryCat = cat;
+      document.querySelectorAll('.glossary-filter-chips .filter-chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      filterGlossary();
+    }
+
+    function filterGlossary() {
+      const input = document.getElementById('glossarySearch');
+      const query = input ? (input.value || '').trim().toLowerCase() : '';
+      renderGlossary(query, currentGlossaryCat);
+    }
+
+    function renderGlossary(searchQuery = '', category = 'all') {
+      const grid = document.getElementById('glossaryGrid');
+      if (!grid) return;
+
+      const keys = Object.keys(TECHNICAL_TERMS);
+      let nlpCount = 0, llmCount = 0, mathCount = 0, statsCount = 0, compCount = 0;
+      keys.forEach(k => {
+        const c = TECHNICAL_TERMS[k].category;
+        if (c === 'nlp') nlpCount++;
+        else if (c === 'llm') llmCount++;
+        else if (c === 'math') mathCount++;
+        else if (c === 'stats') statsCount++;
+        else if (c === 'comp') compCount++;
+      });
+
+      const countAll = document.getElementById('chipCountAll');
+      if (countAll) countAll.textContent = keys.length;
+      if (document.getElementById('chipCountNlp')) document.getElementById('chipCountNlp').textContent = nlpCount;
+      if (document.getElementById('chipCountLlm')) document.getElementById('chipCountLlm').textContent = llmCount;
+      if (document.getElementById('chipCountMath')) document.getElementById('chipCountMath').textContent = mathCount;
+      if (document.getElementById('chipCountStats')) document.getElementById('chipCountStats').textContent = statsCount;
+      if (document.getElementById('chipCountComp')) document.getElementById('chipCountComp').textContent = compCount;
+
+      const filteredKeys = keys.filter(k => {
+        const item = TECHNICAL_TERMS[k];
+        if (category !== 'all' && item.category !== category) return false;
+        if (searchQuery) {
+          const matchTitle = item.title.toLowerCase().includes(searchQuery);
+          const matchDesc = item.desc.toLowerCase().includes(searchQuery);
+          const matchContext = item.pipelineContext.toLowerCase().includes(searchQuery);
+          const matchKey = k.toLowerCase().includes(searchQuery);
+          return matchTitle || matchDesc || matchContext || matchKey;
+        }
+        return true;
+      });
+
+      if (filteredKeys.length === 0) {
+        grid.innerHTML = '<div style="grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--text-muted);">No matching technical concepts found. Try clearing your search filter.</div>';
+        return;
+      }
+
+      grid.innerHTML = filteredKeys.map(k => {
+        const item = TECHNICAL_TERMS[k];
+        return `
+          <div class="glossary-card">
+            <div class="glossary-card-header">
+              <span class="glossary-card-term">${item.title}</span>
+              <span class="term-popover-category cat-${item.category}">${item.categoryLabel}</span>
+            </div>
+            <div class="glossary-card-desc">${item.desc}</div>
+            <div class="glossary-card-context"><strong>Pipeline Role:</strong> ${item.pipelineContext}</div>
+          </div>
+        `;
+      }).join('');
     }
 
     // Initial load
@@ -2285,9 +3127,12 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       document.getElementById('hdrSubmacros').textContent = CONTEXT.active_submacros;
       document.getElementById('hdrFacets').textContent = CONTEXT.active_facets;
       document.getElementById('hdrFacetCv').textContent = CONTEXT.tier2_cv;
+      const glossBadge = document.getElementById('glossaryCount');
+      if (glossBadge) glossBadge.textContent = Object.keys(TECHNICAL_TERMS).length;
 
       renderStepperRail();
       renderStepContent();
+      renderGlossary();
     });
   </script>
 </body>

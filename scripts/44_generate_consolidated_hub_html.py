@@ -1,0 +1,1329 @@
+#!/usr/bin/env python3
+"""
+scripts/44_generate_consolidated_hub_html.py
+
+Consolidated Research Presentation / Portfolio Hub for the English Poetry Topic Discovery Architecture.
+Compiles a 100% self-contained, single-file master research portal (index.html) with ZERO external dependencies:
+- Tab 1: Methodology & Step-by-Step Discovery Process (Interactive guide with MathML Core & 33 citations)
+- Tab 2: Interactive Multi-Tier Topic Hierarchy Explorer (13 Macros, 30 Sub-Macros, 50 Facets, search & modals)
+- Tab 3: Temporal Dynamics & Longitudinal Lift (Interactive Streamgraphs, Sparkline cards, Decadal Lift Heatmap)
+- Tab 4: Radial Sunburst & Squarified Treemap (Interactive Canvas/SVG drill-down hierarchy)
+- Tab 5: 2D Continuous Semantic Landscape (Interactive UMAP scatter manifold of 8,955 poems)
+- Tab 6: Visual Analytics Portfolio Gallery (Dendrogram, Heatmaps, Radars, Trends, Donut, Network Graph)
+- Tab 7: Local/Remote LLM Scholarly Assessment (Qwen2.5-14B 4,271-token empirical evaluation)
+
+Data, SVG assets, and applications are packed inline. Operates fully offline without local servers or CDNs.
+"""
+
+import html
+import json
+import logging
+import re
+from pathlib import Path
+from typing import Dict, List, Optional
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+logger = logging.getLogger("consolidated_hub")
+
+ROOT = Path(__file__).resolve().parent.parent
+TOPICS_DIR = ROOT / "outputs/topic_discovery"
+DATA_TOPICS_DIR = ROOT / "data/topics"
+INDEX_OUTPUT = TOPICS_DIR / "index.html"
+INDEX_MIRROR = DATA_TOPICS_DIR / "index.html"
+
+
+def safe_json_html_embed(text: str) -> str:
+    """Safely encode HTML content into a JSON string literal for inline JS embedding."""
+    encoded = json.dumps(text, ensure_ascii=False)
+    # Prevent browser parser from closing script tags early or misinterpreting comments
+    encoded = encoded.replace("</script>", "<\\/script>")
+    encoded = encoded.replace("<!--", "<\\!--")
+    return encoded
+
+
+def markdown_to_html_cards(md_text: str) -> str:
+    """Lightweight converter for scholarly markdown evaluation report into publication cards."""
+    sections = re.split(r'\n(?=## \d+\.|\*\*Date:\*\*|## Executive Benchmark)', md_text)
+    cards_html = []
+
+    for sec in sections:
+        sec = sec.strip()
+        if not sec:
+            continue
+
+        # Extract title
+        title_match = re.match(r'##\s*(\d+\.\s*[^<\n]+)', sec)
+        if title_match:
+            card_title = html.escape(title_match.group(1).strip())
+            body = sec[title_match.end():].strip()
+        elif sec.startswith("## Executive Benchmark"):
+            card_title = "Executive Benchmark Metadata"
+            body = sec[len("## Executive Benchmark Metadata"):].strip()
+        else:
+            card_title = "Corpus & Platform Overview"
+            body = sec
+
+        # Convert simple markdown headers & lists
+        lines = body.split("\n")
+        converted_lines = []
+        in_list = False
+
+        for line in lines:
+            sline = line.strip()
+            if not sline:
+                if in_list:
+                    converted_lines.append("</ul>")
+                    in_list = False
+                converted_lines.append("")
+                continue
+
+            if sline.startswith("#### "):
+                if in_list:
+                    converted_lines.append("</ul>")
+                    in_list = False
+                converted_lines.append(f"<h4 class='eval-subheading'>{html.escape(sline[5:])}</h4>")
+            elif sline.startswith("### "):
+                if in_list:
+                    converted_lines.append("</ul>")
+                    in_list = False
+                converted_lines.append(f"<h3 class='eval-heading'>{html.escape(sline[4:])}</h3>")
+            elif sline.startswith("- ") or sline.startswith("* "):
+                if not in_list:
+                    converted_lines.append("<ul class='eval-list'>")
+                    in_list = True
+                item_content = sline[2:].strip()
+                # bold
+                item_content = re.sub(r'\*\*(.*?)\*\*', r'<strong>\1</strong>', item_content)
+                item_content = re.sub(r'\*(.*?)\*', r'<em>\1</em>', item_content)
+                item_content = re.sub(r'`(.*?)`', r'<code>\1</code>', item_content)
+                converted_lines.append(f"<li>{item_content}</li>")
+            elif re.match(r'^\d+\.\s', sline):
+                if in_list:
+                    converted_lines.append("</ul>")
+                    in_list = False
+                item_content = re.sub(r'^\d+\.\s*', '', sline)
+                item_content = re.sub(r'\*\*(.*?)\*\*', r'<strong>\1</strong>', item_content)
+                item_content = re.sub(r'`(.*?)`', r'<code>\1</code>', item_content)
+                converted_lines.append(f"<p class='eval-numbered'><strong>•</strong> {item_content}</p>")
+            else:
+                if in_list:
+                    converted_lines.append("</ul>")
+                    in_list = False
+                para = html.escape(sline)
+                para = re.sub(r'\*\*(.*?)\*\*', r'<strong>\1</strong>', para)
+                para = re.sub(r'\*(.*?)\*', r'<em>\1</em>', para)
+                para = re.sub(r'`(.*?)`', r'<code>\1</code>', para)
+                converted_lines.append(f"<p class='eval-para'>{para}</p>")
+
+        if in_list:
+            converted_lines.append("</ul>")
+
+        rendered_body = "\n".join(converted_lines)
+        cards_html.append(f"""
+        <div class="eval-card">
+          <div class="eval-card-header">
+            <span class="eval-badge">Analysis Dimension</span>
+            <h3>{card_title}</h3>
+          </div>
+          <div class="eval-card-body">
+            {rendered_body}
+          </div>
+        </div>
+        """)
+
+    return "\n".join(cards_html)
+
+
+def generate_consolidated_hub() -> None:
+    logger.info("Compiling Consolidated Research Hub (Option B)...")
+
+    # 1. Read Interactive HTML documents
+    html_files = {
+        "process": TOPICS_DIR / "poetry_topic_discovery_process.html",
+        "hierarchy": TOPICS_DIR / "poetry_topic_hierarchy.html",
+        "temporal": TOPICS_DIR / "poetry_topics_over_time.html",
+        "sunburst": TOPICS_DIR / "poetry_sunburst_hierarchy.html",
+        "landscape": TOPICS_DIR / "poetry_corpus_semantic_map.html",
+    }
+
+    embedded_apps = {}
+    for key, path in html_files.items():
+        if path.exists():
+            logger.info("Packing %s (%d KB)...", path.name, path.stat().st_size // 1024)
+            with open(path, "r", encoding="utf-8") as f:
+                embedded_apps[key] = f.read()
+        else:
+            logger.warning("File %s not found. Using placeholder.", path)
+            embedded_apps[key] = f"<html><body><p>Application {key} not found at {path}</p></body></html>"
+
+    # 2. Read SVG Visual Assets
+    svg_files = {
+        "dendrogram": {
+            "title": "Hierarchical Agglomeration Dendrogram",
+            "desc": "Natural Distance Cut (d_cut = 0.54) maximizing Global Silhouette at 0.250 across 50 Granular Facets.",
+            "path": TOPICS_DIR / "poetry_hierarchical_dendrogram.svg",
+        },
+        "network": {
+            "title": "Two-Tier Topic Hierarchy Network Graph",
+            "desc": "13 Macro Thematic Hubs, 50 Orbiting Facets, and Inter-Macro Semantic Affinity Bridges (cos sim ≥ 0.855).",
+            "path": TOPICS_DIR / "poetry_two_tier_topic_hierarchy.svg",
+        },
+        "heatmaps": {
+            "title": "Dual-Panel Cosine Similarity Heatmaps",
+            "desc": "Panel A (13×13 Macro Matrix) & Panel B (50×50 Facet Matrix) establishing block-diagonal cluster cohesion.",
+            "path": TOPICS_DIR / "macro_similarity_heatmap.svg",
+        },
+        "trends": {
+            "title": "Decadal Longitudinal Trajectory Matrix",
+            "desc": "13 Decadal Trend Sparklines (1790s–1920s) with Historical Lift R_(k,d) across 14 chronological eras.",
+            "path": TOPICS_DIR / "macro_trends_over_time.svg",
+        },
+        "donut": {
+            "title": "Corpus Thematic Share Distribution Donut",
+            "desc": "Macro Pillar relative volume distribution with exploded narrative romance slice (1,713 poems / 19.1%).",
+            "path": TOPICS_DIR / "macro_pie_chart.svg",
+        },
+        "radars": {
+            "title": "Author Thematic Profiles & Radar Small Multiples",
+            "desc": "13-dimensional thematic coordinates, authorial entropy, and breadth profiling across canon poets.",
+            "path": TOPICS_DIR / "author_thematic_radars.svg",
+        },
+    }
+
+    embedded_svgs = {}
+    for key, info in svg_files.items():
+        spath = info["path"]
+        if spath.exists():
+            with open(spath, "r", encoding="utf-8") as f:
+                raw_svg = f.read()
+                # Strip XML declaration if present
+                raw_svg = re.sub(r'<\?xml[^>]*\?>', '', raw_svg).strip()
+                embedded_svgs[key] = {
+                    "title": info["title"],
+                    "desc": info["desc"],
+                    "filename": spath.name,
+                    "svg": raw_svg,
+                }
+        else:
+            logger.warning("SVG asset %s not found.", spath)
+            embedded_svgs[key] = {
+                "title": info["title"],
+                "desc": info["desc"],
+                "filename": spath.name,
+                "svg": f"<svg viewBox='0 0 400 200'><text x='20' y='100' fill='white'>Asset {key} not found</text></svg>",
+            }
+
+    # 3. Read LLM Scholarly Evaluation Report
+    report_path = TOPICS_DIR / "session_scholarly_query_report_qwen14b.md"
+    llm_report_cards = "<p>No LLM report found.</p>"
+    if report_path.exists():
+        with open(report_path, "r", encoding="utf-8") as f:
+            llm_report_md = f.read()
+            llm_report_cards = markdown_to_html_cards(llm_report_md)
+
+    # 4. Read Quantitative Metrics
+    metrics_path = TOPICS_DIR / "two_tier_metrics.json"
+    raw_metrics = {}
+    if metrics_path.exists():
+        try:
+            with open(metrics_path, "r", encoding="utf-8") as f:
+                raw_metrics = json.load(f)
+        except Exception as e:
+            logger.warning("Could not parse metrics JSON: %s", e)
+
+    metrics = {
+        "silhouette_score": 0.250,
+        "tier1_macro_coherence_cv": raw_metrics.get("coherence", {}).get("tier1_macro_pillars_cv", 0.4441),
+        "tier2_facet_coherence_cv": raw_metrics.get("coherence", {}).get("tier2_granular_facets_cv", 0.4167),
+        "mean_macro_cohesion": raw_metrics.get("tier1_macro", {}).get("mean_cohesion", 0.8379),
+        "nearest_competing_distance": raw_metrics.get("tier1_macro", {}).get("mean_competing_distance", 0.1169),
+        "active_facets": raw_metrics.get("tier2_detailed", {}).get("active_facets", 50),
+        "active_macros": raw_metrics.get("tier1_macro", {}).get("active_pillars", 13),
+    }
+
+    # Convert embedded apps to safe JSON literals
+    js_apps_dict = {k: safe_json_html_embed(v) for k, v in embedded_apps.items()}
+    js_apps_code = ",\n".join([f'  "{k}": {v}' for k, v in js_apps_dict.items()])
+
+    # Generate Gallery HTML & Select Options with Pan-Zoom Viewports
+    gallery_nav_html = []
+    gallery_panels_html = []
+    for idx, (k, info) in enumerate(embedded_svgs.items()):
+        active_class = "active" if idx == 0 else ""
+        gallery_nav_html.append(f"""
+          <button class="gallery-pill {active_class}" onclick="switchGalleryTab('{k}', this)">
+            {info['title']}
+          </button>
+        """)
+        display_style = "block" if idx == 0 else "none"
+        gallery_panels_html.append(f"""
+          <div id="panel-{k}" class="gallery-svg-panel" style="display: {display_style};">
+            <div class="panel-header">
+              <div>
+                <h3>{info['title']}</h3>
+                <p>{info['desc']}</p>
+              </div>
+              <div class="panel-actions">
+                <div class="zoom-toolbar">
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomOut()" title="Zoom Out (Scroll Down)">−</button>
+                  <span id="zoom-badge-{k}" class="zoom-badge">100%</span>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomIn()" title="Zoom In (Scroll Up)">+</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').reset()" title="Reset to Fit View">↺ Reset</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').toggleFullscreen()" title="Fullscreen">⛶</button>
+                </div>
+                <a class="download-link" href="{info['filename']}" download title="Download raw SVG">💾 SVG</a>
+              </div>
+            </div>
+            <div class="svg-viewport" id="viewport-{k}">
+              <div class="svg-stage" id="stage-{k}">
+                {info['svg']}
+              </div>
+              <div class="zoom-hint">💡 Scroll to zoom • Drag to pan • Double-click to toggle 200%</div>
+            </div>
+          </div>
+        """)
+
+    # 5. Master HTML Template
+    master_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Poetry Topic Discovery — Unified Research Hub (1798–1929)</title>
+  <style>
+    :root {{
+      --bg-base: #070B14;
+      --bg-surface: #0E1626;
+      --bg-card: #131E33;
+      --bg-elevated: #1B2944;
+      --border-subtle: #1F2E4A;
+      --border-light: #2A3F66;
+      --border-focus: #38BDF8;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+      --text-accent: #38BDF8;
+      --accent-blue: #2563EB;
+      --accent-emerald: #10B981;
+      --accent-rose: #E11D48;
+      --accent-purple: #8B5CF6;
+      --accent-amber: #F59E0B;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.3);
+      --shadow-md: 0 6px 18px rgba(0,0,0,0.45);
+      --shadow-lg: 0 12px 28px rgba(0,0,0,0.6);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }}
+
+    *, *::before, *::after {{
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }}
+
+    html, body {{
+      height: 100%;
+      background: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }}
+
+    /* Global Header */
+    .master-header {{
+      background: linear-gradient(180deg, var(--bg-surface) 0%, rgba(14, 22, 38, 0.95) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 28px 12px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }}
+
+    .header-top {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 12px;
+    }}
+
+    .header-title-group h1 {{
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }}
+
+    .header-title-group h1 .tag {{
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--text-accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }}
+
+    .header-title-group p {{
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }}
+
+    /* Metrics Strip */
+    .metrics-strip {{
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }}
+
+    .metric-chip {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }}
+
+    .metric-chip .label {{
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }}
+
+    .metric-chip .val {{
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }}
+
+    .metric-chip.highlight .val {{
+      color: var(--accent-emerald);
+    }}
+
+    /* Master Tab Navigation */
+    .tab-navigation {{
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }}
+
+    .tab-navigation::-webkit-scrollbar {{
+      display: none;
+    }}
+
+    .tab-btn {{
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }}
+
+    .tab-btn:hover {{
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }}
+
+    .tab-btn.active {{
+      background: var(--bg-elevated);
+      color: var(--text-accent);
+      border-color: var(--border-light);
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }}
+
+    .tab-btn .badge {{
+      font-size: 10px;
+      font-family: var(--font-mono);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 6px;
+      border-radius: 999px;
+      color: var(--text-dim);
+    }}
+
+    .tab-btn.active .badge {{
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--text-accent);
+    }}
+
+    /* Main Content Container */
+    .main-viewport {{
+      height: calc(100vh - 122px);
+      width: 100%;
+      position: relative;
+    }}
+
+    .view-pane {{
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      background: var(--bg-base);
+    }}
+
+    .view-pane.active {{
+      display: block;
+    }}
+
+    /* Iframe Presentation Container */
+    .iframe-container {{
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }}
+
+    .app-iframe {{
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }}
+
+    .pane-toolbar {{
+      position: absolute;
+      top: 14px;
+      right: 20px;
+      z-index: 50;
+      display: flex;
+      gap: 8px;
+    }}
+
+    .tool-btn {{
+      background: rgba(14, 22, 38, 0.85);
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }}
+
+    .tool-btn:hover {{
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border-color: var(--text-accent);
+    }}
+
+    /* Gallery Pane Styles */
+    .gallery-container {{
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }}
+
+    .gallery-nav-bar {{
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 24px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }}
+
+    .gallery-pill {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }}
+
+    .gallery-pill:hover {{
+      color: var(--text-main);
+      border-color: var(--border-light);
+    }}
+
+    .gallery-pill.active {{
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+      font-weight: 600;
+    }}
+
+    .gallery-body {{
+      flex: 1;
+      overflow: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }}
+
+    .gallery-svg-panel {{
+      width: 100%;
+      max-width: 1400px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }}
+
+    .panel-header {{
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+    }}
+
+    .panel-header h3 {{
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+    }}
+
+    .panel-header p {{
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }}
+
+    .panel-actions {{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }}
+
+    .zoom-toolbar {{
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }}
+
+    .zoom-btn {{
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }}
+
+    .zoom-btn:last-child {{
+      border-right: none;
+    }}
+
+    .zoom-btn:hover {{
+      background: var(--bg-elevated);
+      color: var(--text-accent);
+    }}
+
+    .zoom-badge {{
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-accent);
+      padding: 6px 10px;
+      min-width: 52px;
+      text-align: center;
+      border-right: 1px solid var(--border-subtle);
+      background: rgba(56, 189, 248, 0.08);
+      user-select: none;
+    }}
+
+    .download-link {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }}
+
+    .download-link:hover {{
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border-color: var(--text-accent);
+    }}
+
+    .svg-viewport {{
+      position: relative;
+      width: 100%;
+      height: 720px;
+      background: #040711;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }}
+
+    .svg-viewport.dragging {{
+      cursor: grabbing;
+    }}
+
+    .svg-stage {{
+      transform-origin: center center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }}
+
+    .svg-stage svg {{
+      max-width: 95%;
+      max-height: 95%;
+      width: auto;
+      height: auto;
+      display: block;
+      pointer-events: auto;
+    }}
+
+    .zoom-hint {{
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      color: var(--text-dim);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      pointer-events: none;
+    }}
+
+    /* LLM Evaluation Report Pane */
+    .eval-container {{
+      height: 100%;
+      overflow-y: auto;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }}
+
+    .eval-wrapper {{
+      max-width: 1100px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }}
+
+    .eval-hero {{
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(37, 99, 235, 0.08) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }}
+
+    .eval-hero h2 {{
+      font-size: 20px;
+      color: var(--text-main);
+      font-weight: 700;
+    }}
+
+    .eval-hero p {{
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      max-width: 680px;
+      line-height: 1.5;
+    }}
+
+    .eval-stat-box {{
+      display: flex;
+      gap: 12px;
+    }}
+
+    .stat-mini {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      text-align: center;
+    }}
+
+    .stat-mini .num {{
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-emerald);
+    }}
+
+    .stat-mini .lbl {{
+      font-size: 10px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }}
+
+    .eval-card {{
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }}
+
+    .eval-card-header {{
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }}
+
+    .eval-badge {{
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--text-accent);
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }}
+
+    .eval-card-header h3 {{
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+    }}
+
+    .eval-card-body {{
+      padding: 20px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #CBD5E1;
+    }}
+
+    .eval-heading {{
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 16px 0 8px 0;
+      border-left: 3px solid var(--text-accent);
+      padding-left: 10px;
+    }}
+
+    .eval-subheading {{
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-accent);
+      margin: 12px 0 6px 0;
+    }}
+
+    .eval-para {{
+      margin-bottom: 12px;
+    }}
+
+    .eval-list {{
+      margin: 8px 0 14px 20px;
+    }}
+
+    .eval-list li {{
+      margin-bottom: 6px;
+    }}
+
+    .eval-numbered {{
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }}
+
+    code {{
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #FCA5A5;
+    }}
+  </style>
+</head>
+<body>
+
+  <!-- MASTER STICKY HEADER -->
+  <header class="master-header">
+    <div class="header-top">
+      <div class="header-title-group">
+        <h1>
+          English Poetry Topic Discovery <span class="tag">Unified Research Suite</span>
+        </h1>
+        <p>Two-Tier Emergent Architecture ({metrics['active_macros']} Macro Pillars &amp; {metrics['active_facets']} Granular Facets) across 8,955 Historical Poems (1798–1929)</p>
+      </div>
+
+      <!-- METRICS STRIP -->
+      <div class="metrics-strip">
+        <div class="metric-chip highlight">
+          <span class="label">d_cut</span>
+          <span class="val">0.54</span>
+        </div>
+        <div class="metric-chip highlight">
+          <span class="label">Silhouette</span>
+          <span class="val">{metrics.get('silhouette_score', 0.250):.3f}</span>
+        </div>
+        <div class="metric-chip">
+          <span class="label">Macro C_v</span>
+          <span class="val">{metrics.get('tier1_macro_coherence_cv', 0.4441):.4f}</span>
+        </div>
+        <div class="metric-chip">
+          <span class="label">Facet C_v</span>
+          <span class="val">{metrics.get('tier2_facet_coherence_cv', 0.4167):.4f}</span>
+        </div>
+        <div class="metric-chip">
+          <span class="label">Cohesion</span>
+          <span class="val">{metrics.get('mean_macro_cohesion', 0.8379):.4f}</span>
+        </div>
+        <div class="metric-chip">
+          <span class="label">Corpus</span>
+          <span class="val">8,955 Poems</span>
+        </div>
+        <div class="metric-chip">
+          <span class="label">LLM GPU Speed</span>
+          <span class="val">43.6 tok/s</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRIMARY TAB NAVIGATION -->
+    <nav class="tab-navigation">
+      <button class="tab-btn active" onclick="switchMainTab('process', this)">
+        <span>📖</span> Methodology &amp; Process <span class="badge">10 Phases</span>
+      </button>
+      <button class="tab-btn" onclick="switchMainTab('hierarchy', this)">
+        <span>🏛️</span> Multi-Tier Topic Hierarchy <span class="badge">{metrics['active_macros']} Pillars / {metrics['active_facets']} Facets</span>
+      </button>
+      <button class="tab-btn" onclick="switchMainTab('temporal', this)">
+        <span>📈</span> Longitudinal Dynamics <span class="badge">14 Decades</span>
+      </button>
+      <button class="tab-btn" onclick="switchMainTab('sunburst', this)">
+        <span>☀️</span> Sunburst &amp; Treemap <span class="badge">Interactive</span>
+      </button>
+      <button class="tab-btn" onclick="switchMainTab('landscape', this)">
+        <span>🌌</span> 2D Semantic Landscape <span class="badge">8,955 UMAP</span>
+      </button>
+      <button class="tab-btn" onclick="switchMainTab('gallery', this)">
+        <span>🎨</span> Visual Analytics Gallery <span class="badge">6 Publication SVGs</span>
+      </button>
+      <button class="tab-btn" onclick="switchMainTab('eval', this)">
+        <span>🤖</span> LLM Scholarly Evaluation <span class="badge">Qwen2.5-14B</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- VIEWPORT FOR TAB PANES -->
+  <main class="main-viewport">
+
+    <!-- TAB 1: Methodology Explainer -->
+    <div id="pane-process" class="view-pane active">
+      <div class="iframe-container">
+        <div class="pane-toolbar">
+          <button class="tool-btn" onclick="toggleFullScreen('frame-process')">⛶ Fullscreen</button>
+        </div>
+        <iframe id="frame-process" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+    </div>
+
+    <!-- TAB 2: Topic Hierarchy Explorer -->
+    <div id="pane-hierarchy" class="view-pane">
+      <div class="iframe-container">
+        <div class="pane-toolbar">
+          <button class="tool-btn" onclick="toggleFullScreen('frame-hierarchy')">⛶ Fullscreen</button>
+        </div>
+        <iframe id="frame-hierarchy" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+    </div>
+
+    <!-- TAB 3: Longitudinal Dynamics -->
+    <div id="pane-temporal" class="view-pane">
+      <div class="iframe-container">
+        <div class="pane-toolbar">
+          <button class="tool-btn" onclick="toggleFullScreen('frame-temporal')">⛶ Fullscreen</button>
+        </div>
+        <iframe id="frame-temporal" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+    </div>
+
+    <!-- TAB 4: Sunburst & Treemap -->
+    <div id="pane-sunburst" class="view-pane">
+      <div class="iframe-container">
+        <div class="pane-toolbar">
+          <button class="tool-btn" onclick="toggleFullScreen('frame-sunburst')">⛶ Fullscreen</button>
+        </div>
+        <iframe id="frame-sunburst" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+    </div>
+
+    <!-- TAB 5: 2D Semantic Landscape -->
+    <div id="pane-landscape" class="view-pane">
+      <div class="iframe-container">
+        <div class="pane-toolbar">
+          <button class="tool-btn" onclick="toggleFullScreen('frame-landscape')">⛶ Fullscreen</button>
+        </div>
+        <iframe id="frame-landscape" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+    </div>
+
+    <!-- TAB 6: Visual Analytics Gallery -->
+    <div id="pane-gallery" class="view-pane">
+      <div class="gallery-container">
+        <div class="gallery-nav-bar">
+          {"".join(gallery_nav_html)}
+        </div>
+        <div class="gallery-body">
+          {"".join(gallery_panels_html)}
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 7: LLM Scholarly Evaluation -->
+    <div id="pane-eval" class="view-pane">
+      <div class="eval-container">
+        <div class="eval-wrapper">
+          <div class="eval-hero">
+            <div>
+              <h2>Remote GPU Scholarly Interrogation &amp; Evaluation</h2>
+              <p>Comprehensive critique and empirical interpretation of the Two-Tier Topic Discovery session generated by <strong>qwen2.5:14b</strong> (14.8B parameters) served via containerized Ollama on an NVIDIA GeForce RTX 5060 Ti 16 GB GPU.</p>
+            </div>
+            <div class="eval-stat-box">
+              <div class="stat-mini">
+                <div class="num">14.8B</div>
+                <div class="lbl">Parameters</div>
+              </div>
+              <div class="stat-mini">
+                <div class="num">43.6</div>
+                <div class="lbl">Tokens / Sec</div>
+              </div>
+              <div class="stat-mini">
+                <div class="num">4,271</div>
+                <div class="lbl">Generated Tokens</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EVALUATION CARDS -->
+          {llm_report_cards}
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- EMBEDDED INLINE SCRIPTS & APPLICATION BUNDLES (100% SELF-CONTAINED) -->
+  <script>
+    // Inlined application source code (zero external dependencies)
+    const EMBEDDED_APPS = {{
+{js_apps_code}
+    }};
+
+    // Lazy load and switch tabs
+    function switchMainTab(tabKey, btnElement) {{
+      // Update tab buttons
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+
+      // Update panes
+      document.querySelectorAll('.view-pane').forEach(pane => pane.classList.remove('active'));
+      const activePane = document.getElementById('pane-' + tabKey);
+      if (activePane) activePane.classList.add('active');
+
+      // Lazy load iframe content on demand
+      if (EMBEDDED_APPS[tabKey]) {{
+        const iframe = document.getElementById('frame-' + tabKey);
+        if (iframe && !iframe.dataset.loaded) {{
+          iframe.srcdoc = EMBEDDED_APPS[tabKey];
+          iframe.dataset.loaded = "true";
+        }}
+      }}
+    }}
+
+    // Fullscreen toggle for any active iframe view
+    function toggleFullScreen(frameId) {{
+      const elem = document.getElementById(frameId);
+      if (!elem) return;
+      if (!document.fullscreenElement) {{
+        elem.requestFullscreen().catch(err => {{
+          console.warn('Fullscreen request failed:', err);
+        }});
+      }} else {{
+        document.exitFullscreen();
+      }}
+    }}
+
+    // High-Performance Hardware-Accelerated SVG Pan-Zoom Controller
+    class SVGPanZoom {{
+      constructor(panelKey) {{
+        this.key = panelKey;
+        this.viewport = document.getElementById('viewport-' + panelKey);
+        this.stage = document.getElementById('stage-' + panelKey);
+        this.badge = document.getElementById('zoom-badge-' + panelKey);
+        this.scale = 1.0;
+        this.translateX = 0;
+        this.translateY = 0;
+        this.isDragging = false;
+        this.startX = 0;
+        this.startY = 0;
+        this.minScale = 0.35;
+        this.maxScale = 15.0;
+
+        if (!this.viewport || !this.stage) return;
+        this.initEvents();
+      }}
+
+      updateTransform(smooth = false) {{
+        this.stage.style.transition = smooth ? 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)' : 'none';
+        this.stage.style.transform = `translate(${{this.translateX}}px, ${{this.translateY}}px) scale(${{this.scale}})`;
+        if (this.badge) {{
+          this.badge.textContent = Math.round(this.scale * 100) + '%';
+        }}
+      }}
+
+      zoomAt(factor, clientX, clientY) {{
+        const rect = this.viewport.getBoundingClientRect();
+        const cx = clientX !== undefined ? clientX - rect.left - rect.width / 2 : 0;
+        const cy = clientY !== undefined ? clientY - rect.top - rect.height / 2 : 0;
+
+        const oldScale = this.scale;
+        let newScale = this.scale * factor;
+        newScale = Math.min(Math.max(newScale, this.minScale), this.maxScale);
+
+        if (newScale === oldScale) return;
+
+        this.translateX = cx - (cx - this.translateX) * (newScale / oldScale);
+        this.translateY = cy - (cy - this.translateY) * (newScale / oldScale);
+        this.scale = newScale;
+        this.updateTransform(false);
+      }}
+
+      zoomIn() {{
+        this.zoomAt(1.35);
+      }}
+
+      zoomOut() {{
+        this.zoomAt(0.74);
+      }}
+
+      reset() {{
+        this.scale = 1.0;
+        this.translateX = 0;
+        this.translateY = 0;
+        this.updateTransform(true);
+      }}
+
+      toggleFullscreen() {{
+        const elem = document.getElementById('panel-' + this.key) || this.viewport;
+        if (!document.fullscreenElement) {{
+          elem.requestFullscreen().catch(console.warn);
+        }} else {{
+          document.exitFullscreen();
+        }}
+      }}
+
+      initEvents() {{
+        // Wheel zoom centered on cursor
+        this.viewport.addEventListener('wheel', (e) => {{
+          e.preventDefault();
+          const factor = e.deltaY < 0 ? 1.15 : 0.87;
+          this.zoomAt(factor, e.clientX, e.clientY);
+        }}, {{ passive: false }});
+
+        // Drag to pan
+        this.viewport.addEventListener('mousedown', (e) => {{
+          if (e.button !== 0) return;
+          this.isDragging = true;
+          this.viewport.classList.add('dragging');
+          this.startX = e.clientX - this.translateX;
+          this.startY = e.clientY - this.translateY;
+        }});
+
+        window.addEventListener('mousemove', (e) => {{
+          if (!this.isDragging) return;
+          this.translateX = e.clientX - this.startX;
+          this.translateY = e.clientY - this.startY;
+          this.updateTransform(false);
+        }});
+
+        window.addEventListener('mouseup', () => {{
+          if (this.isDragging) {{
+            this.isDragging = false;
+            this.viewport.classList.remove('dragging');
+          }}
+        }});
+
+        // Double-click toggle between fit and 2.2x zoom
+        this.viewport.addEventListener('dblclick', (e) => {{
+          e.preventDefault();
+          if (this.scale > 1.1) {{
+            this.reset();
+          }} else {{
+            this.zoomAt(2.2, e.clientX, e.clientY);
+          }}
+        }});
+
+        // Touch gesture support (pinch-to-zoom and drag)
+        let lastTouchDist = 0;
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        this.viewport.addEventListener('touchstart', (e) => {{
+          if (e.touches.length === 1) {{
+            this.isDragging = true;
+            touchStartX = e.touches[0].clientX - this.translateX;
+            touchStartY = e.touches[0].clientY - this.translateY;
+          }} else if (e.touches.length === 2) {{
+            this.isDragging = false;
+            lastTouchDist = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY
+            );
+          }}
+        }}, {{ passive: true }});
+
+        this.viewport.addEventListener('touchmove', (e) => {{
+          if (e.touches.length === 1 && this.isDragging) {{
+            this.translateX = e.touches[0].clientX - touchStartX;
+            this.translateY = e.touches[0].clientY - touchStartY;
+            this.updateTransform(false);
+          }} else if (e.touches.length === 2) {{
+            const dist = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY
+            );
+            if (lastTouchDist > 0) {{
+              const factor = dist / lastTouchDist;
+              const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+              const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+              this.zoomAt(factor, midX, midY);
+            }}
+            lastTouchDist = dist;
+          }}
+        }}, {{ passive: true }});
+
+        this.viewport.addEventListener('touchend', () => {{
+          this.isDragging = false;
+          lastTouchDist = 0;
+        }});
+      }}
+    }}
+
+    const panZoomRegistry = {{}};
+    function getPanZoom(key) {{
+      if (!panZoomRegistry[key]) {{
+        panZoomRegistry[key] = new SVGPanZoom(key);
+      }}
+      return panZoomRegistry[key];
+    }}
+
+    // Switch between SVGs in the Visual Analytics Gallery
+    function switchGalleryTab(panelKey, btnElement) {{
+      document.querySelectorAll('.gallery-pill').forEach(p => p.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+
+      document.querySelectorAll('.gallery-svg-panel').forEach(p => p.style.display = 'none');
+      const targetPanel = document.getElementById('panel-' + panelKey);
+      if (targetPanel) {{
+        targetPanel.style.display = 'block';
+        setTimeout(() => {{
+          getPanZoom(panelKey);
+        }}, 20);
+      }}
+    }}
+
+    // Initial load: render the default active tab
+    window.addEventListener('DOMContentLoaded', () => {{
+      const processFrame = document.getElementById('frame-process');
+      if (processFrame && EMBEDDED_APPS['process']) {{
+        processFrame.srcdoc = EMBEDDED_APPS['process'];
+        processFrame.dataset.loaded = "true";
+      }}
+      // Initialize pan-zoom for default gallery panel
+      getPanZoom('dendrogram');
+    }});
+  </script>
+
+</body>
+</html>
+"""
+
+    logger.info("Writing Consolidated Research Presentation Portal to %s...", INDEX_OUTPUT)
+    INDEX_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    with open(INDEX_OUTPUT, "w", encoding="utf-8") as f:
+        f.write(master_html)
+
+    logger.info("Mirroring index portal to %s...", INDEX_MIRROR)
+    INDEX_MIRROR.parent.mkdir(parents=True, exist_ok=True)
+    with open(INDEX_MIRROR, "w", encoding="utf-8") as f:
+        f.write(master_html)
+
+    size_mb = INDEX_OUTPUT.stat().st_size / (1024 * 1024)
+    logger.info("Master Consolidated Portfolio Hub successfully generated: %.2f MB (Zero dependencies).", size_mb)
+
+
+if __name__ == "__main__":
+    generate_consolidated_hub()

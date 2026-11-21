@@ -30,6 +30,8 @@ data/topics/*_scores_long.csv
 .DS_Store
 Thumbs.db
 *.log
+.env
+.env.*
 
 # Isolated local research runs and immutable source snapshots
 data/runs/

@@ -160,6 +160,18 @@ def main():
     parser.add_argument("--target-macro-pillars", type=int, default=12)
     parser.add_argument("--distance-threshold", type=float, default=0.54, help="Natural distance threshold cut on centered centroids (default: 0.54 for peak silhouette)")
     parser.add_argument("--outlier-threshold", type=float, default=0.50)
+    parser.add_argument(
+        "--embeddings-path",
+        type=Path,
+        default=None,
+        help="Path to precomputed embeddings npy file (defaults to cache_dir / parsed_poems_embeddings.npy)",
+    )
+    parser.add_argument(
+        "--embedding-model-name",
+        type=str,
+        default="all-MiniLM-L6-v2",
+        help="Embedding model identifier for metadata and computing missing embeddings",
+    )
     args = parser.parse_args()
 
     args.cache_dir.mkdir(parents=True, exist_ok=True)
@@ -176,17 +188,21 @@ def main():
     df["decade"] = df["first_publication_year"].apply(extract_decade)
 
     # 2. Embedding generation or loading
-    embeddings_path = args.cache_dir / "parsed_poems_embeddings.npy"
-    embedding_model_name = "all-MiniLM-L6-v2"
-    logger.info("Initializing SentenceTransformer('%s') on %s ...", embedding_model_name, args.device)
-    embedding_model = SentenceTransformer(embedding_model_name, device=args.device)
-    embedding_model.max_seq_length = 512
-
+    embeddings_path = (
+        args.embeddings_path
+        if args.embeddings_path is not None
+        else (args.cache_dir / "parsed_poems_embeddings.npy")
+    )
+    embedding_model_name = args.embedding_model_name
     if embeddings_path.exists():
         logger.info("Found cached embeddings at %s. Loading...", embeddings_path)
         embeddings = np.load(embeddings_path)
         logger.info("Loaded embeddings with shape: %s", embeddings.shape)
+        embedding_model = None
     else:
+        logger.info("Initializing SentenceTransformer('%s') on %s ...", embedding_model_name, args.device)
+        embedding_model = SentenceTransformer(embedding_model_name, device=args.device, trust_remote_code=True)
+        embedding_model.max_seq_length = 8192
         logger.info("Encoding %d poems using %s...", len(docs), args.device)
         t0 = time.time()
         embeddings = embedding_model.encode(
@@ -561,7 +577,7 @@ def main():
 
         dec_row = {
             "pillar_id": pid,
-            "title": SCHOLARLY_MACRO_TITLES[pid],
+            "title": SCHOLARLY_MACRO_TITLES.get(pid, f"Macro Pillar {pid}: {macro_labels.get(pid, '')}"),
             "keywords": macro_labels[pid],
             "total_poems": int(np.sum(primary_macro_ids == pid)),
         }

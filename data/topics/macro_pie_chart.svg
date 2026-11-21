@@ -16,113 +16,115 @@
   <text x="0" y="24" font-size="14" font-weight="500" fill="#94A3B8">Relative Proportions of 12 Macro Thematic Pillars across 8,955 Historical English Poems • Primary Assignments and Calibrated Priors</text>
 </g>
 <g id="donut_chart">
-  <path d="M 520.00 260.00 A 360 360 0 0 1 855.79 490.21 L 715.88 544.29 A 210 210 0 0 0 520.00 410.00 Z" fill="#E11D48" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 0: Chivalric Romance, Epic Myth &amp; Narrative Saga
-Keywords: Marmion / King / Sea
-Primary Poems: 1,713 (19.1%)
-Corpus Prior Pr: 0.1431
-Intra-Pillar Cohesion: 0.9181
-Nearest Competing Distance: 0.1249
-Member Granular Facets: 8</title></path>
-  <path d="M 855.79 490.21 A 360 360 0 0 1 867.54 713.90 L 722.73 674.78 A 210 210 0 0 0 715.88 544.29 Z" fill="#84CC16" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 4: Realist Epitaphs &amp; Victorian Social Satire
-Keywords: Spoon River / Person / Young Lady
-Primary Poems: 902 (10.1%)
-Corpus Prior Pr: 0.0841
-Intra-Pillar Cohesion: 0.8120
-Nearest Competing Distance: 0.1547
+  <path d="M 520.00 260.00 A 360 360 0 0 1 757.22 349.21 L 658.38 462.04 A 210 210 0 0 0 520.00 410.00 Z" fill="#4F46E5" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 12: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith
+Keywords: Wind / Spring / Bird
+Primary Poems: 1,025 (11.4%)
+Corpus Prior Pr: 0.0907
+Intra-Pillar Cohesion: 0.7982
+Nearest Competing Distance: 0.0998
+Member Granular Facets: 10</title></path>
+  <path d="M 757.22 349.21 A 360 360 0 0 1 869.84 535.08 L 724.07 570.46 A 210 210 0 0 0 658.38 462.04 Z" fill="#E11D48" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 0: Chivalric Romance, Epic Myth &amp; Narrative Saga
+Keywords: Lady / James / Ford
+Primary Poems: 874 (9.8%)
+Corpus Prior Pr: 0.0867
+Intra-Pillar Cohesion: 0.8679
+Nearest Competing Distance: 0.1437
+Member Granular Facets: 3</title></path>
+  <path d="M 869.84 535.08 A 360 360 0 0 1 858.25 743.22 L 717.32 691.88 A 210 210 0 0 0 724.07 570.46 Z" fill="#B45309" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 1: Dialect, Oral Ballad &amp; Vernacular Monologue
+Keywords: Spoon / Letter / Poet
+Primary Poems: 837 (9.3%)
+Corpus Prior Pr: 0.0853
+Intra-Pillar Cohesion: 0.8273
+Nearest Competing Distance: 0.1245
 Member Granular Facets: 2</title></path>
-  <path d="M 867.54 713.90 A 360 360 0 0 1 754.15 893.45 L 656.58 779.51 A 210 210 0 0 0 722.73 674.78 Z" fill="#B45309" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 1: Dialect, Oral Ballad &amp; Vernacular Monologue
-Keywords: Right / Jes / Yer
-Primary Poems: 853 (9.5%)
-Corpus Prior Pr: 0.1050
-Intra-Pillar Cohesion: 0.8513
-Nearest Competing Distance: 0.1249
-Member Granular Facets: 3</title></path>
-  <path d="M 754.15 893.45 A 360 360 0 0 1 582.79 974.48 L 556.62 826.78 A 210 210 0 0 0 656.58 779.51 Z" fill="#EC4899" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 9: Romantic Passion, Roses &amp; Aesthetic Lyricism
-Keywords: Love / Roses / Kiss
-Primary Poems: 759 (8.5%)
-Corpus Prior Pr: 0.0762
-Intra-Pillar Cohesion: 0.8590
-Nearest Competing Distance: 0.1098
-Member Granular Facets: 3</title></path>
-  <path d="M 582.79 974.48 A 360 360 0 0 1 396.14 958.02 L 447.75 817.18 A 210 210 0 0 0 556.62 826.78 Z" fill="#10B981" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 5: Seasonal Pastoral, Orchards &amp; Arboreal Lyric
-Keywords: Spring / Sing Song / Tree
-Primary Poems: 750 (8.4%)
-Corpus Prior Pr: 0.0786
-Intra-Pillar Cohesion: 0.8400
-Nearest Competing Distance: 0.0954
-Member Granular Facets: 4</title></path>
-  <path d="M 396.14 958.02 A 360 360 0 0 1 256.64 865.45 L 366.38 763.18 A 210 210 0 0 0 447.75 817.18 Z" fill="#0284C7" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 6: Nocturne, Cosmos, Mountain Sublime &amp; Waterways
-Keywords: Stars / Dream / Averted Eye
-Primary Poems: 669 (7.5%)
-Corpus Prior Pr: 0.0732
-Intra-Pillar Cohesion: 0.8394
-Nearest Competing Distance: 0.0954
-Member Granular Facets: 6</title></path>
-  <path d="M 256.64 865.45 A 360 360 0 0 1 176.45 727.58 L 319.60 682.76 A 210 210 0 0 0 366.38 763.18 Z" fill="#8B5CF6" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 10: Elegiac Mourning, Faith &amp; Memento Mori
-Keywords: Sorrow / Immortality / Camerado
-Primary Poems: 637 (7.1%)
-Corpus Prior Pr: 0.0662
-Intra-Pillar Cohesion: 0.8686
-Nearest Competing Distance: 0.0957
+  <path d="M 858.25 743.22 A 360 360 0 0 1 740.65 904.46 L 648.71 785.93 A 210 210 0 0 0 717.32 691.88 Z" fill="#D946EF" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 8: Aesthetic Personas, Decadence &amp; Theatrical Portraiture
+Keywords: Moon / Night / Osseo
+Primary Poems: 801 (8.9%)
+Corpus Prior Pr: 0.0822
+Intra-Pillar Cohesion: 0.8133
+Nearest Competing Distance: 0.1039
 Member Granular Facets: 5</title></path>
-  <path d="M 176.45 727.58 A 360 360 0 0 1 160.97 593.56 L 310.57 604.58 A 210 210 0 0 0 319.60 682.76 Z" fill="#0D9488" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 7: Oceanic Voyages &amp; Pelagic Maritime
-Keywords: Sea / Ship / Sail
-Primary Poems: 537 (6.0%)
-Corpus Prior Pr: 0.0712
-Intra-Pillar Cohesion: 1.0000
-Nearest Competing Distance: 0.1569
-Member Granular Facets: 1</title></path>
-  <path d="M 160.97 593.56 A 360 360 0 0 1 191.06 473.71 L 328.12 534.67 A 210 210 0 0 0 310.57 604.58 Z" fill="#4F46E5" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 12: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith
-Keywords: Christ / Divine / Sonnet
-Primary Poems: 492 (5.5%)
-Corpus Prior Pr: 0.0642
-Intra-Pillar Cohesion: 0.8708
-Nearest Competing Distance: 0.0957
+  <path d="M 740.65 904.46 A 360 360 0 0 1 562.43 977.49 L 544.75 828.54 A 210 210 0 0 0 648.71 785.93 Z" fill="#0284C7" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 6: Nocturne, Cosmos, Mountain Sublime &amp; Waterways
+Keywords: Love / Youth / Year
+Primary Poems: 772 (8.6%)
+Corpus Prior Pr: 0.0799
+Intra-Pillar Cohesion: 0.8296
+Nearest Competing Distance: 0.0914
+Member Granular Facets: 5</title></path>
+  <path d="M 562.43 977.49 A 360 360 0 0 1 378.27 950.93 L 437.33 813.04 A 210 210 0 0 0 544.75 828.54 Z" fill="#F97316" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 2: War, Liberty, Abolition &amp; Pioneer Spirit
+Keywords: Soldier / Freedom / States
+Primary Poems: 745 (8.3%)
+Corpus Prior Pr: 0.0819
+Intra-Pillar Cohesion: 0.8217
+Nearest Competing Distance: 0.1237
 Member Granular Facets: 3</title></path>
-  <path d="M 191.06 473.71 A 360 360 0 0 1 256.49 374.72 L 366.29 476.92 A 210 210 0 0 0 328.12 534.67 Z" fill="#F59E0B" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 11: Avian Lyric, Harmonious Music &amp; Choral Hymns
-Keywords: Song / Music / Banner
-Primary Poems: 472 (5.3%)
-Corpus Prior Pr: 0.0607
-Intra-Pillar Cohesion: 0.9101
-Nearest Competing Distance: 0.0999
-Member Granular Facets: 4</title></path>
-  <path d="M 256.49 374.72 A 360 360 0 0 1 340.26 308.08 L 415.15 438.05 A 210 210 0 0 0 366.29 476.92 Z" fill="#F97316" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 2: War, Liberty, Abolition &amp; Pioneer Spirit
-Keywords: Freedom / Battle / Pioneers
-Primary Poems: 425 (4.8%)
-Corpus Prior Pr: 0.0608
-Intra-Pillar Cohesion: 0.8427
-Nearest Competing Distance: 0.1469
+  <path d="M 378.27 950.93 A 360 360 0 0 1 233.34 837.78 L 352.78 747.04 A 210 210 0 0 0 437.33 813.04 Z" fill="#0D9488" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 7: Oceanic Voyages &amp; Pelagic Maritime
+Keywords: Sea / Ship / Waves
+Primary Poems: 736 (8.2%)
+Corpus Prior Pr: 0.0832
+Intra-Pillar Cohesion: 0.9110
+Nearest Competing Distance: 0.1676
 Member Granular Facets: 2</title></path>
-  <path d="M 340.26 308.08 A 360 360 0 0 1 436.40 269.84 L 471.23 415.74 A 210 210 0 0 0 415.15 438.05 Z" fill="#D946EF" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 8: Aesthetic Personas, Decadence &amp; Theatrical Portraiture
-Keywords: Helen / Doll / Pierrot
-Primary Poems: 411 (4.6%)
-Corpus Prior Pr: 0.0586
-Intra-Pillar Cohesion: 0.8671
-Nearest Competing Distance: 0.1098
+  <path d="M 233.34 837.78 A 360 360 0 0 1 164.40 676.09 L 312.56 652.72 A 210 210 0 0 0 352.78 747.04 Z" fill="#84CC16" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 4: Realist Epitaphs &amp; Victorian Social Satire
+Keywords: Person / Dont / Wolf
+Primary Poems: 703 (7.8%)
+Corpus Prior Pr: 0.0764
+Intra-Pillar Cohesion: 0.8121
+Nearest Competing Distance: 0.1240
+Member Granular Facets: 4</title></path>
+  <path d="M 164.40 676.09 A 360 360 0 0 1 171.37 530.25 L 316.63 567.65 A 210 210 0 0 0 312.56 652.72 Z" fill="#10B981" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 5: Seasonal Pastoral, Orchards &amp; Arboreal Lyric
+Keywords: God / Prayer / Fiddler
+Primary Poems: 582 (6.5%)
+Corpus Prior Pr: 0.0702
+Intra-Pillar Cohesion: 0.8358
+Nearest Competing Distance: 0.0914
+Member Granular Facets: 6</title></path>
+  <path d="M 171.37 530.25 A 360 360 0 0 1 223.53 415.78 L 347.06 500.87 A 210 210 0 0 0 316.63 567.65 Z" fill="#F59E0B" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 11: Avian Lyric, Harmonious Music &amp; Choral Hymns
+Keywords: Music / Christmas / Song
+Primary Poems: 501 (5.6%)
+Corpus Prior Pr: 0.0670
+Intra-Pillar Cohesion: 0.8337
+Nearest Competing Distance: 0.1225
+Member Granular Facets: 2</title></path>
+  <path d="M 223.53 415.78 A 360 360 0 0 1 308.03 329.02 L 396.35 450.26 A 210 210 0 0 0 347.06 500.87 Z" fill="#8B5CF6" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 10: Elegiac Mourning, Faith &amp; Memento Mori
+Keywords: House / Dead / Return
+Primary Poems: 482 (5.4%)
+Corpus Prior Pr: 0.0667
+Intra-Pillar Cohesion: 0.8281
+Nearest Competing Distance: 0.1035
 Member Granular Facets: 3</title></path>
-  <path d="M 436.40 269.84 A 360 360 0 0 1 520.23 260.00 L 520.13 410.00 A 210 210 0 0 0 471.23 415.74 Z" fill="#9333EA" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 3: Italian Renaissance Verse Tragedy &amp; Mythic Drama
-Keywords: Beatrice / Rome / Lucretia
-Primary Poems: 335 (3.7%)
-Corpus Prior Pr: 0.0579
-Intra-Pillar Cohesion: 1.0000
-Nearest Competing Distance: 0.1384
-Member Granular Facets: 1</title></path>
-  <text x="681.2" y="380.9" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M0</text>
-  <text x="681.2" y="395.9" font-size="11" font-weight="700" fill="#FECDD3" text-anchor="middle">19.1%</text>
-  <text x="804.6" y="601.1" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M4</text>
-  <text x="804.6" y="616.1" font-size="11" font-weight="700" fill="#D9F99D" text-anchor="middle">10.1%</text>
-  <text x="761.0" y="768.2" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M1</text>
-  <text x="761.0" y="783.2" font-size="11" font-weight="700" fill="#FDE68A" text-anchor="middle">9.5%</text>
-  <text x="641.8" y="873.6" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M9</text>
-  <text x="641.8" y="888.6" font-size="11" font-weight="700" fill="#FBCFE8" text-anchor="middle">8.5%</text>
-  <text x="495.0" y="899.9" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M5</text>
-  <text x="495.0" y="914.9" font-size="11" font-weight="700" fill="#A7F3D0" text-anchor="middle">8.4%</text>
-  <text x="362.4" y="853.5" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M6</text>
-  <text x="362.4" y="868.5" font-size="11" font-weight="700" fill="#BAE6FD" text-anchor="middle">7.5%</text>
-  <text x="273.6" y="759.3" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M10</text>
-  <text x="273.6" y="774.3" font-size="11" font-weight="700" fill="#DDD6FE" text-anchor="middle">7.1%</text>
-  <text x="236.9" y="648.7" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M7</text>
-  <text x="236.9" y="663.7" font-size="11" font-weight="700" fill="#99F6E4" text-anchor="middle">6.0%</text>
+  <path d="M 308.03 329.02 A 360 360 0 0 1 408.97 277.55 L 455.23 420.24 A 210 210 0 0 0 396.35 450.26 Z" fill="#EC4899" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 9: Romantic Passion, Roses &amp; Aesthetic Lyricism
+Keywords: Hills / Home / Road
+Primary Poems: 450 (5.0%)
+Corpus Prior Pr: 0.0655
+Intra-Pillar Cohesion: 0.8635
+Nearest Competing Distance: 0.0998
+Member Granular Facets: 2</title></path>
+  <path d="M 408.97 277.55 A 360 360 0 0 1 520.00 260.00 L 520.00 410.00 A 210 210 0 0 0 455.23 420.24 Z" fill="#9333EA" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice"><title>Macro 3: Italian Renaissance Verse Tragedy &amp; Mythic Drama
+Keywords: Human / King / Beatrice
+Primary Poems: 447 (5.0%)
+Corpus Prior Pr: 0.0645
+Intra-Pillar Cohesion: 0.8503
+Nearest Competing Distance: 0.1240
+Member Granular Facets: 3</title></path>
+  <text x="620.3" y="349.2" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M12</text>
+  <text x="620.3" y="364.2" font-size="11" font-weight="700" fill="#C7D2FE" text-anchor="middle">11.4%</text>
+  <text x="763.7" y="468.3" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M0</text>
+  <text x="763.7" y="483.3" font-size="11" font-weight="700" fill="#FECDD3" text-anchor="middle">9.8%</text>
+  <text x="804.6" y="631.8" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M1</text>
+  <text x="804.6" y="646.8" font-size="11" font-weight="700" fill="#FDE68A" text-anchor="middle">9.3%</text>
+  <text x="750.3" y="784.0" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M8</text>
+  <text x="750.3" y="799.0" font-size="11" font-weight="700" fill="#F5D0FE" text-anchor="middle">8.9%</text>
+  <text x="628.1" y="879.7" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M6</text>
+  <text x="628.1" y="894.7" font-size="11" font-weight="700" fill="#BAE6FD" text-anchor="middle">8.6%</text>
+  <text x="479.3" y="898.1" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M2</text>
+  <text x="479.3" y="913.1" font-size="11" font-weight="700" fill="#FED7AA" text-anchor="middle">8.3%</text>
+  <text x="344.6" y="840.6" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M7</text>
+  <text x="344.6" y="855.6" font-size="11" font-weight="700" fill="#99F6E4" text-anchor="middle">8.2%</text>
+  <text x="257.8" y="727.8" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M4</text>
+  <text x="257.8" y="742.8" font-size="11" font-weight="700" fill="#D9F99D" text-anchor="middle">7.8%</text>
+  <text x="235.3" y="602.4" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M5</text>
+  <text x="235.3" y="617.4" font-size="11" font-weight="700" fill="#A7F3D0" text-anchor="middle">6.5%</text>
   <circle cx="520" cy="620" r="208" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
   <text x="520" y="598" font-size="36" font-weight="800" fill="#F8FAFC" text-anchor="middle">8,955</text>
   <text x="520" y="624" font-size="11" font-weight="700" fill="#94A3B8" text-anchor="middle" letter-spacing="1.5">HISTORICAL POEMS</text>
@@ -134,224 +136,224 @@ Member Granular Facets: 1</title></path>
   <text x="0" y="20" font-size="12" font-weight="400" fill="#64748B">Hover over any card or donut slice to inspect underlying thematic metadata</text>
   <g class="legend-card" transform="translate(0, 45)">
     <rect width="455" height="76" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">
-      <title>Macro 0: Chivalric Romance, Epic Myth &amp; Narrative Saga
-Empirical Anchor: Marmion / King / Sea
-Primary Poems: 1,713 (19.1%)
-Corpus Prior Pr: 0.1431
-Intra-Pillar Cohesion: 0.9181
-Nearest Competing Distance: 0.1249</title>
+      <title>Macro 12: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith
+Empirical Anchor: Wind / Spring / Bird
+Primary Poems: 1,025 (11.4%)
+Corpus Prior Pr: 0.0907
+Intra-Pillar Cohesion: 0.7982
+Nearest Competing Distance: 0.0998</title>
     </rect>
-    <rect x="0" y="0" width="8" height="76" rx="4" fill="#E11D48"/>
-    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M0: Chivalric Romance, Epic Myth &amp; N...</text>
-    <text x="22" y="42" font-size="10" font-weight="500" fill="#FECDD3">[Marmion / King / Sea]</text>
-    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">8 Facets • Cohesion 0.918</text>
-    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">19.1%</text>
-    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">1,713 poems</text>
-    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.1431</text>
+    <rect x="0" y="0" width="8" height="76" rx="4" fill="#4F46E5"/>
+    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M12: Sacred Devotion, Italianate Sonn...</text>
+    <text x="22" y="42" font-size="10" font-weight="500" fill="#C7D2FE">[Wind / Spring / Bird]</text>
+    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">10 Facets • Cohesion 0.798</text>
+    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">11.4%</text>
+    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">1,025 poems</text>
+    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0907</text>
   </g>
   <g class="legend-card" transform="translate(475, 45)">
     <rect width="455" height="76" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">
-      <title>Macro 4: Realist Epitaphs &amp; Victorian Social Satire
-Empirical Anchor: Spoon River / Person / Young Lady
-Primary Poems: 902 (10.1%)
-Corpus Prior Pr: 0.0841
-Intra-Pillar Cohesion: 0.8120
-Nearest Competing Distance: 0.1547</title>
+      <title>Macro 0: Chivalric Romance, Epic Myth &amp; Narrative Saga
+Empirical Anchor: Lady / James / Ford
+Primary Poems: 874 (9.8%)
+Corpus Prior Pr: 0.0867
+Intra-Pillar Cohesion: 0.8679
+Nearest Competing Distance: 0.1437</title>
     </rect>
-    <rect x="0" y="0" width="8" height="76" rx="4" fill="#84CC16"/>
-    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M4: Realist Epitaphs &amp; Victorian Soc...</text>
-    <text x="22" y="42" font-size="10" font-weight="500" fill="#D9F99D">[Spoon River / Person / Young Lady]</text>
-    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">2 Facets • Cohesion 0.812</text>
-    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">10.1%</text>
-    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">902 poems</text>
-    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0841</text>
+    <rect x="0" y="0" width="8" height="76" rx="4" fill="#E11D48"/>
+    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M0: Chivalric Romance, Epic Myth &amp; N...</text>
+    <text x="22" y="42" font-size="10" font-weight="500" fill="#FECDD3">[Lady / James / Ford]</text>
+    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">3 Facets • Cohesion 0.868</text>
+    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">9.8%</text>
+    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">874 poems</text>
+    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0867</text>
   </g>
   <g class="legend-card" transform="translate(0, 135)">
     <rect width="455" height="76" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">
       <title>Macro 1: Dialect, Oral Ballad &amp; Vernacular Monologue
-Empirical Anchor: Right / Jes / Yer
-Primary Poems: 853 (9.5%)
-Corpus Prior Pr: 0.1050
-Intra-Pillar Cohesion: 0.8513
-Nearest Competing Distance: 0.1249</title>
+Empirical Anchor: Spoon / Letter / Poet
+Primary Poems: 837 (9.3%)
+Corpus Prior Pr: 0.0853
+Intra-Pillar Cohesion: 0.8273
+Nearest Competing Distance: 0.1245</title>
     </rect>
     <rect x="0" y="0" width="8" height="76" rx="4" fill="#B45309"/>
     <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M1: Dialect, Oral Ballad &amp; Vernacula...</text>
-    <text x="22" y="42" font-size="10" font-weight="500" fill="#FDE68A">[Right / Jes / Yer]</text>
-    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">3 Facets • Cohesion 0.851</text>
-    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">9.5%</text>
-    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">853 poems</text>
-    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.1050</text>
+    <text x="22" y="42" font-size="10" font-weight="500" fill="#FDE68A">[Spoon / Letter / Poet]</text>
+    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">2 Facets • Cohesion 0.827</text>
+    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">9.3%</text>
+    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">837 poems</text>
+    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0853</text>
   </g>
   <g class="legend-card" transform="translate(475, 135)">
     <rect width="455" height="76" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">
-      <title>Macro 9: Romantic Passion, Roses &amp; Aesthetic Lyricism
-Empirical Anchor: Love / Roses / Kiss
-Primary Poems: 759 (8.5%)
-Corpus Prior Pr: 0.0762
-Intra-Pillar Cohesion: 0.8590
-Nearest Competing Distance: 0.1098</title>
+      <title>Macro 8: Aesthetic Personas, Decadence &amp; Theatrical Portraiture
+Empirical Anchor: Moon / Night / Osseo
+Primary Poems: 801 (8.9%)
+Corpus Prior Pr: 0.0822
+Intra-Pillar Cohesion: 0.8133
+Nearest Competing Distance: 0.1039</title>
     </rect>
-    <rect x="0" y="0" width="8" height="76" rx="4" fill="#EC4899"/>
-    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M9: Romantic Passion, Roses &amp; Aesthe...</text>
-    <text x="22" y="42" font-size="10" font-weight="500" fill="#FBCFE8">[Love / Roses / Kiss]</text>
-    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">3 Facets • Cohesion 0.859</text>
-    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">8.5%</text>
-    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">759 poems</text>
-    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0762</text>
+    <rect x="0" y="0" width="8" height="76" rx="4" fill="#D946EF"/>
+    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M8: Aesthetic Personas, Decadence &amp; ...</text>
+    <text x="22" y="42" font-size="10" font-weight="500" fill="#F5D0FE">[Moon / Night / Osseo]</text>
+    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">5 Facets • Cohesion 0.813</text>
+    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">8.9%</text>
+    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">801 poems</text>
+    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0822</text>
   </g>
   <g class="legend-card" transform="translate(0, 225)">
     <rect width="455" height="76" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">
-      <title>Macro 5: Seasonal Pastoral, Orchards &amp; Arboreal Lyric
-Empirical Anchor: Spring / Sing Song / Tree
-Primary Poems: 750 (8.4%)
-Corpus Prior Pr: 0.0786
-Intra-Pillar Cohesion: 0.8400
-Nearest Competing Distance: 0.0954</title>
-    </rect>
-    <rect x="0" y="0" width="8" height="76" rx="4" fill="#10B981"/>
-    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M5: Seasonal Pastoral, Orchards &amp; Ar...</text>
-    <text x="22" y="42" font-size="10" font-weight="500" fill="#A7F3D0">[Spring / Sing Song / Tree]</text>
-    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">4 Facets • Cohesion 0.840</text>
-    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">8.4%</text>
-    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">750 poems</text>
-    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0786</text>
-  </g>
-  <g class="legend-card" transform="translate(475, 225)">
-    <rect width="455" height="76" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">
       <title>Macro 6: Nocturne, Cosmos, Mountain Sublime &amp; Waterways
-Empirical Anchor: Stars / Dream / Averted Eye
-Primary Poems: 669 (7.5%)
-Corpus Prior Pr: 0.0732
-Intra-Pillar Cohesion: 0.8394
-Nearest Competing Distance: 0.0954</title>
+Empirical Anchor: Love / Youth / Year
+Primary Poems: 772 (8.6%)
+Corpus Prior Pr: 0.0799
+Intra-Pillar Cohesion: 0.8296
+Nearest Competing Distance: 0.0914</title>
     </rect>
     <rect x="0" y="0" width="8" height="76" rx="4" fill="#0284C7"/>
     <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M6: Nocturne, Cosmos, Mountain Subli...</text>
-    <text x="22" y="42" font-size="10" font-weight="500" fill="#BAE6FD">[Stars / Dream / Averted Eye]</text>
-    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">6 Facets • Cohesion 0.839</text>
-    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">7.5%</text>
-    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">669 poems</text>
-    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0732</text>
+    <text x="22" y="42" font-size="10" font-weight="500" fill="#BAE6FD">[Love / Youth / Year]</text>
+    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">5 Facets • Cohesion 0.830</text>
+    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">8.6%</text>
+    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">772 poems</text>
+    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0799</text>
+  </g>
+  <g class="legend-card" transform="translate(475, 225)">
+    <rect width="455" height="76" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">
+      <title>Macro 2: War, Liberty, Abolition &amp; Pioneer Spirit
+Empirical Anchor: Soldier / Freedom / States
+Primary Poems: 745 (8.3%)
+Corpus Prior Pr: 0.0819
+Intra-Pillar Cohesion: 0.8217
+Nearest Competing Distance: 0.1237</title>
+    </rect>
+    <rect x="0" y="0" width="8" height="76" rx="4" fill="#F97316"/>
+    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M2: War, Liberty, Abolition &amp; Pionee...</text>
+    <text x="22" y="42" font-size="10" font-weight="500" fill="#FED7AA">[Soldier / Freedom / States]</text>
+    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">3 Facets • Cohesion 0.822</text>
+    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">8.3%</text>
+    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">745 poems</text>
+    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0819</text>
   </g>
   <g class="legend-card" transform="translate(0, 315)">
     <rect width="455" height="76" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">
-      <title>Macro 10: Elegiac Mourning, Faith &amp; Memento Mori
-Empirical Anchor: Sorrow / Immortality / Camerado
-Primary Poems: 637 (7.1%)
-Corpus Prior Pr: 0.0662
-Intra-Pillar Cohesion: 0.8686
-Nearest Competing Distance: 0.0957</title>
-    </rect>
-    <rect x="0" y="0" width="8" height="76" rx="4" fill="#8B5CF6"/>
-    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M10: Elegiac Mourning, Faith &amp; Mement...</text>
-    <text x="22" y="42" font-size="10" font-weight="500" fill="#DDD6FE">[Sorrow / Immortality / Camerado]</text>
-    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">5 Facets • Cohesion 0.869</text>
-    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">7.1%</text>
-    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">637 poems</text>
-    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0662</text>
-  </g>
-  <g class="legend-card" transform="translate(475, 315)">
-    <rect width="455" height="76" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">
       <title>Macro 7: Oceanic Voyages &amp; Pelagic Maritime
-Empirical Anchor: Sea / Ship / Sail
-Primary Poems: 537 (6.0%)
-Corpus Prior Pr: 0.0712
-Intra-Pillar Cohesion: 1.0000
-Nearest Competing Distance: 0.1569</title>
+Empirical Anchor: Sea / Ship / Waves
+Primary Poems: 736 (8.2%)
+Corpus Prior Pr: 0.0832
+Intra-Pillar Cohesion: 0.9110
+Nearest Competing Distance: 0.1676</title>
     </rect>
     <rect x="0" y="0" width="8" height="76" rx="4" fill="#0D9488"/>
     <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M7: Oceanic Voyages &amp; Pelagic Maritime</text>
-    <text x="22" y="42" font-size="10" font-weight="500" fill="#99F6E4">[Sea / Ship / Sail]</text>
-    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">1 Facet • Cohesion 1.000</text>
-    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">6.0%</text>
-    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">537 poems</text>
-    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0712</text>
+    <text x="22" y="42" font-size="10" font-weight="500" fill="#99F6E4">[Sea / Ship / Waves]</text>
+    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">2 Facets • Cohesion 0.911</text>
+    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">8.2%</text>
+    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">736 poems</text>
+    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0832</text>
+  </g>
+  <g class="legend-card" transform="translate(475, 315)">
+    <rect width="455" height="76" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">
+      <title>Macro 4: Realist Epitaphs &amp; Victorian Social Satire
+Empirical Anchor: Person / Dont / Wolf
+Primary Poems: 703 (7.8%)
+Corpus Prior Pr: 0.0764
+Intra-Pillar Cohesion: 0.8121
+Nearest Competing Distance: 0.1240</title>
+    </rect>
+    <rect x="0" y="0" width="8" height="76" rx="4" fill="#84CC16"/>
+    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M4: Realist Epitaphs &amp; Victorian Soc...</text>
+    <text x="22" y="42" font-size="10" font-weight="500" fill="#D9F99D">[Person / Dont / Wolf]</text>
+    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">4 Facets • Cohesion 0.812</text>
+    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">7.8%</text>
+    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">703 poems</text>
+    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0764</text>
   </g>
   <g class="legend-card" transform="translate(0, 405)">
     <rect width="455" height="76" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">
-      <title>Macro 12: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith
-Empirical Anchor: Christ / Divine / Sonnet
-Primary Poems: 492 (5.5%)
-Corpus Prior Pr: 0.0642
-Intra-Pillar Cohesion: 0.8708
-Nearest Competing Distance: 0.0957</title>
+      <title>Macro 5: Seasonal Pastoral, Orchards &amp; Arboreal Lyric
+Empirical Anchor: God / Prayer / Fiddler
+Primary Poems: 582 (6.5%)
+Corpus Prior Pr: 0.0702
+Intra-Pillar Cohesion: 0.8358
+Nearest Competing Distance: 0.0914</title>
     </rect>
-    <rect x="0" y="0" width="8" height="76" rx="4" fill="#4F46E5"/>
-    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M12: Sacred Devotion, Italianate Sonn...</text>
-    <text x="22" y="42" font-size="10" font-weight="500" fill="#C7D2FE">[Christ / Divine / Sonnet]</text>
-    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">3 Facets • Cohesion 0.871</text>
-    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">5.5%</text>
-    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">492 poems</text>
-    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0642</text>
+    <rect x="0" y="0" width="8" height="76" rx="4" fill="#10B981"/>
+    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M5: Seasonal Pastoral, Orchards &amp; Ar...</text>
+    <text x="22" y="42" font-size="10" font-weight="500" fill="#A7F3D0">[God / Prayer / Fiddler]</text>
+    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">6 Facets • Cohesion 0.836</text>
+    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">6.5%</text>
+    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">582 poems</text>
+    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0702</text>
   </g>
   <g class="legend-card" transform="translate(475, 405)">
     <rect width="455" height="76" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">
       <title>Macro 11: Avian Lyric, Harmonious Music &amp; Choral Hymns
-Empirical Anchor: Song / Music / Banner
-Primary Poems: 472 (5.3%)
-Corpus Prior Pr: 0.0607
-Intra-Pillar Cohesion: 0.9101
-Nearest Competing Distance: 0.0999</title>
+Empirical Anchor: Music / Christmas / Song
+Primary Poems: 501 (5.6%)
+Corpus Prior Pr: 0.0670
+Intra-Pillar Cohesion: 0.8337
+Nearest Competing Distance: 0.1225</title>
     </rect>
     <rect x="0" y="0" width="8" height="76" rx="4" fill="#F59E0B"/>
     <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M11: Avian Lyric, Harmonious Music &amp; ...</text>
-    <text x="22" y="42" font-size="10" font-weight="500" fill="#FDE68A">[Song / Music / Banner]</text>
-    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">4 Facets • Cohesion 0.910</text>
-    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">5.3%</text>
-    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">472 poems</text>
-    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0607</text>
+    <text x="22" y="42" font-size="10" font-weight="500" fill="#FDE68A">[Music / Christmas / Song]</text>
+    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">2 Facets • Cohesion 0.834</text>
+    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">5.6%</text>
+    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">501 poems</text>
+    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0670</text>
   </g>
   <g class="legend-card" transform="translate(0, 495)">
     <rect width="455" height="76" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">
-      <title>Macro 2: War, Liberty, Abolition &amp; Pioneer Spirit
-Empirical Anchor: Freedom / Battle / Pioneers
-Primary Poems: 425 (4.8%)
-Corpus Prior Pr: 0.0608
-Intra-Pillar Cohesion: 0.8427
-Nearest Competing Distance: 0.1469</title>
+      <title>Macro 10: Elegiac Mourning, Faith &amp; Memento Mori
+Empirical Anchor: House / Dead / Return
+Primary Poems: 482 (5.4%)
+Corpus Prior Pr: 0.0667
+Intra-Pillar Cohesion: 0.8281
+Nearest Competing Distance: 0.1035</title>
     </rect>
-    <rect x="0" y="0" width="8" height="76" rx="4" fill="#F97316"/>
-    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M2: War, Liberty, Abolition &amp; Pionee...</text>
-    <text x="22" y="42" font-size="10" font-weight="500" fill="#FED7AA">[Freedom / Battle / Pioneers]</text>
-    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">2 Facets • Cohesion 0.843</text>
-    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">4.8%</text>
-    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">425 poems</text>
-    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0608</text>
+    <rect x="0" y="0" width="8" height="76" rx="4" fill="#8B5CF6"/>
+    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M10: Elegiac Mourning, Faith &amp; Mement...</text>
+    <text x="22" y="42" font-size="10" font-weight="500" fill="#DDD6FE">[House / Dead / Return]</text>
+    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">3 Facets • Cohesion 0.828</text>
+    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">5.4%</text>
+    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">482 poems</text>
+    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0667</text>
   </g>
   <g class="legend-card" transform="translate(475, 495)">
     <rect width="455" height="76" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">
-      <title>Macro 8: Aesthetic Personas, Decadence &amp; Theatrical Portraiture
-Empirical Anchor: Helen / Doll / Pierrot
-Primary Poems: 411 (4.6%)
-Corpus Prior Pr: 0.0586
-Intra-Pillar Cohesion: 0.8671
-Nearest Competing Distance: 0.1098</title>
+      <title>Macro 9: Romantic Passion, Roses &amp; Aesthetic Lyricism
+Empirical Anchor: Hills / Home / Road
+Primary Poems: 450 (5.0%)
+Corpus Prior Pr: 0.0655
+Intra-Pillar Cohesion: 0.8635
+Nearest Competing Distance: 0.0998</title>
     </rect>
-    <rect x="0" y="0" width="8" height="76" rx="4" fill="#D946EF"/>
-    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M8: Aesthetic Personas, Decadence &amp; ...</text>
-    <text x="22" y="42" font-size="10" font-weight="500" fill="#F5D0FE">[Helen / Doll / Pierrot]</text>
-    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">3 Facets • Cohesion 0.867</text>
-    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">4.6%</text>
-    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">411 poems</text>
-    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0586</text>
+    <rect x="0" y="0" width="8" height="76" rx="4" fill="#EC4899"/>
+    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M9: Romantic Passion, Roses &amp; Aesthe...</text>
+    <text x="22" y="42" font-size="10" font-weight="500" fill="#FBCFE8">[Hills / Home / Road]</text>
+    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">2 Facets • Cohesion 0.864</text>
+    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">5.0%</text>
+    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">450 poems</text>
+    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0655</text>
   </g>
   <g class="legend-card" transform="translate(0, 585)">
     <rect width="455" height="76" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">
       <title>Macro 3: Italian Renaissance Verse Tragedy &amp; Mythic Drama
-Empirical Anchor: Beatrice / Rome / Lucretia
-Primary Poems: 335 (3.7%)
-Corpus Prior Pr: 0.0579
-Intra-Pillar Cohesion: 1.0000
-Nearest Competing Distance: 0.1384</title>
+Empirical Anchor: Human / King / Beatrice
+Primary Poems: 447 (5.0%)
+Corpus Prior Pr: 0.0645
+Intra-Pillar Cohesion: 0.8503
+Nearest Competing Distance: 0.1240</title>
     </rect>
     <rect x="0" y="0" width="8" height="76" rx="4" fill="#9333EA"/>
     <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M3: Italian Renaissance Verse Traged...</text>
-    <text x="22" y="42" font-size="10" font-weight="500" fill="#E9D5FF">[Beatrice / Rome / Lucretia]</text>
-    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">1 Facet • Cohesion 1.000</text>
-    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">3.7%</text>
-    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">335 poems</text>
-    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0579</text>
+    <text x="22" y="42" font-size="10" font-weight="500" fill="#E9D5FF">[Human / King / Beatrice]</text>
+    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">3 Facets • Cohesion 0.850</text>
+    <text x="437" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">5.0%</text>
+    <text x="437" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">447 poems</text>
+    <text x="437" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: 0.0645</text>
   </g>
 </g>
 </svg>

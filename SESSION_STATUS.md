@@ -1,12 +1,75 @@
-# Session Status — 2026-11-21 (End of Session)
+# Session Status — 2026-11-21 (Updated)
 
 ## Current Objective
 
-Execute, validate, document, and present the **Two-Tier Topic Discovery Architecture** across the historical English poetry corpus (`data/corpus/parsed_poems.parquet`, 8,955 poems, 89 authors, 1798–1929) adopting **Centered Average Linkage with a Natural Distance Cut ($d_{\text{cut}} = 0.54$)**, yielding **13 natural emergent macro pillars** at the global peak silhouette score of **0.250**, coupled with **30 sub-macros**, **45 granular facets**, **local LLM scholarly two-layer titling**, **4 multi-perspective visual analytics**, and an **interactive step-by-step pipeline explainer with native MathML Core typography and canonical scientific citations**.
+Execute, validate, document, and present the **Two-Tier Topic Discovery Architecture** across the historical English poetry corpus (`data/corpus/parsed_poems.parquet`, 8,955 poems, 89 authors, 1798–1929) upgraded with **Jina-v3 8k Long-Context Embeddings (`jinaai/jina-embeddings-v3`)**, adopting **Centered Average Linkage**, yielding **13 natural emergent macro pillars**, **50 granular facets**, **Qwen2.5-14B remote GPU scholarly titling & evaluation**, **10 multi-perspective visual analytics**, and an **interactive single-file zero-dependency presentation hub (`index.html`) with universal vector zoom & pan and in-text technical concept tooltips**.
 
 ---
 
 ## Completed in this Session
+
+1. **Remote Qwen2.5-14B Scholarly Titling Engine**:
+   - Deployed **`qwen2.5:14b`** (14.8B parameters, Q4_K_M) on remote LAN GPU machine (`192.168.1.129:11434`, NVIDIA GeForce RTX 5060 Ti 16 GB, Blackwell architecture `sm_120`, containerized Ollama via Docker with NVIDIA Container Toolkit).
+   - Synthesized authentic academic titles and subtitles for all **93 topic entities** (13 macros, 30 sub-macros, 50 facets) in 154 seconds (~1.6s per entity, ~43.6 tokens/sec).
+   - Applied titles to [data/topics/synthesized_scholarly_titles.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/synthesized_scholarly_titles.csv), [data/topics/two_tier_macro_catalog.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/two_tier_macro_catalog.csv), [data/topics/two_tier_submacro_catalog.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/two_tier_submacro_catalog.csv), [data/topics/two_tier_detailed_catalog.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/two_tier_detailed_catalog.csv), and `two_tier_assignments_all.parquet`.
+
+2. **Methodology & Process Page ("index.html" Tab 1) Hardware & Model Upgrades**:
+   - Updated [scripts/42_generate_pipeline_explainer_html.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/42_generate_pipeline_explainer_html.py):
+     - Step 2: Documented `jinaai/jina-embeddings-v3` (1,024D, 8,192 token context, PyTorch native SDPA FlashAttention, 0% truncation across 1,165 historical poems, isotropic centering).
+     - Step 9: Documented `qwen2.5:14b` (14.8B parameters, remote LAN GPU machine on RTX 5060 Ti 16GB, Docker + NVIDIA Container Toolkit, zero cloud leakage, deterministic titling across 93 entities).
+     - SVG Flowchart: Updated Stage 2 to `Jina-v3 8k`, Stage 3 to `50 Facets`, and Stage 9 to `Qwen2.5-14B` (93 Entities).
+     - Step 10 & Metrics: Fully synchronized with 50 granular facets, 13 macro pillars ($C_v = 0.4441$), and 30 sub-macros.
+
+3. **Interactive NLP / LLM / Statistical / Mathematical / Computational Concept Hints**:
+   - Implemented an interactive inline tooltip and hint engine:
+     - Embedded a curated dictionary of **41 technical concepts** across 5 domains (NLP & Semantics, LLM & Deep Learning, Mathematics & Geometry, Clustering & Statistics, Computational Hardware).
+     - Text-walker automatically annotates technical terms in step narratives with `<abbr class="term-hint" tabindex="0">Term<span class="hint-badge">?</span><span class="term-popover">...</span></abbr>`.
+     - Hovering or focusing displays a glassmorphic popover with title, domain category badge, plain-language definition, and exact pipeline role.
+     - Added a dedicated slide-over / modal **Technical Terms Glossary** with category pill filters (`All`, `NLP`, `LLM`, `Mathematics`, `Clustering & Stats`, `Hardware`) and instant live search filtering.
+
+4. **Consolidated Research Presentation Portal (`index.html`) — Option B**:
+   - Re-compiled [scripts/44_generate_consolidated_hub_html.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/44_generate_consolidated_hub_html.py) into [outputs/topic_discovery/index.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/index.html) (11.25 MB, mirrored to `data/topics/index.html`).
+   - 100% self-contained single-file portal with zero external network or CDN dependencies.
+   - Packs 7 integrated tab views: Methodology (with the interactive hint engine), Topic Hierarchy, Longitudinal Lift, Sunburst & Treemap, 2D Semantic Landscape, Portfolio Gallery, and Qwen2.5-14B LLM Assessment.
+
+5. **Re-rendered All 10 Visual Analytics Dashboards**:
+   - Re-generated SVG figures and interactive HTML applications reflecting all 50 facets and Qwen2.5-14B titles.
+
+6. **Test Suite Verification**:
+   - `pytest -m "not corpus and not integration" -q`: **234 passed**, 0 regressions.
+
+---
+
+## Completed in this Session
+
+1. **Option A: 8k Long-Context Embedding Upgrade (`jinaai/jina-embeddings-v3`)**:
+   - Replaced legacy `all-MiniLM-L6-v2` (384 dimensions, truncated at 512 tokens) with `jinaai/jina-embeddings-v3` (1,024 dimensions, up to 8,192 tokens).
+   - Eliminated truncation across 1,165 poems (13.0% of corpus previously truncated mid-poem), capturing full narrative arcs in long epics up to 8,192 tokens.
+   - Enhanced model attention with PyTorch native Scaled Dot-Product Attention (SDPA) and length-bucketed dynamic batching, achieving 24.7 poems/second throughput and encoding all 8,955 poems in 363.3s with zero NaNs/Infs and strict spherical unit norms.
+   - Cached normalized embeddings to [data/cache/parsed_poems_embeddings_jina_v3.npy](file:///var/home/nir/workspace/english_poetry_pipeline/data/cache/parsed_poems_embeddings_jina_v3.npy) (36.6 MB).
+   - Re-ran two-tier topic discovery:
+     - **Macro Topic Coherence ($C_v$) improved to 0.4441** (vs. 0.4209 with MiniLM, a gain of +0.0232).
+     - **Outliers reduced to 360 poems (4.02%)**, down from 523 (5.84%).
+     - **Active granular facets expanded from 45 to 50 topics**.
+
+2. **Remote GPU Deployment & Scholarly Interrogation (RTX 5060 Ti 16GB)**:
+   - Configured Docker with NVIDIA Container Toolkit on remote host (`192.168.1.129`).
+   - Ran Ollama container (`ollama/ollama:latest`) natively supporting CUDA 13.2 / Blackwell `sm_120`.
+   - Deployed **`qwen2.5:14b`** (14.8B parameters, 9.0 GB, Q4_K_M) 100% in vRAM at 43.6 tokens/sec.
+   - Created [scripts/43_query_session_results_llm.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/43_query_session_results_llm.py) and generated a 4,271-token empirical evaluation across 5 critical dimensions in [outputs/topic_discovery/session_scholarly_query_report_qwen14b.md](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/session_scholarly_query_report_qwen14b.md).
+
+3. **Consolidated Research Presentation Portal (`index.html`) — Option B**:
+   - Created [scripts/44_generate_consolidated_hub_html.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/44_generate_consolidated_hub_html.py).
+   - Generated [outputs/topic_discovery/index.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/index.html) (11.27 MB, mirrored to `data/topics/index.html`).
+   - 100% self-contained single-file portal with zero external network or CDN dependencies.
+   - Packs 7 integrated tab views: Methodology, Topic Hierarchy, Longitudinal Lift, Sunburst & Treemap, 2D Semantic Landscape, Portfolio Gallery, and Qwen2.5-14B LLM Assessment.
+
+4. **Universal Vector Zoom & Pan Engine for All Visualizations**:
+   - Implemented `SVGPanZoom` engine across all publication figures with `−`, `100%`, `+`, `↺ Reset`, `⛶ Fullscreen`, mouse wheel zoom, click-drag pan, and double-click zoom.
+   - Updated standalone HTML visualizers (`poetry_sunburst_hierarchy.html`, `poetry_topics_over_time.html`, `poetry_two_tier_topic_hierarchy.svg`).
+
+5. **Test Suite Verification**:
+   - `pytest -m "not corpus and not integration" -q`: **234 passed**, 0 regressions.
 
 1. **Mathematical Exploration: Natural Distance Cut vs. Ward's Method**:
    - Evaluated Ward's minimum-variance agglomeration ($\Delta \text{ESS} = \frac{n_A n_B}{n_A + n_B} \|\mathbf{m}_A - \mathbf{m}_B\|^2$) and confirmed that Ward has a strong mathematical prior toward equal-mass spherical clusters, artificially fragmenting genuine high-volume historical genres (like 19th-century chivalric romance) and forcing disparate short lyrical motifs together.
@@ -114,6 +177,51 @@ Execute, validate, document, and present the **Two-Tier Topic Discovery Architec
      - **Embedding Backbone (High ROI)**: Moving from `all-MiniLM-L6-v2` (512 tokens) to `jina-embeddings-v3` / `gte-Qwen2-7B-instruct` (8,192 tokens) eliminates truncation on 2,100 long narrative poems in Macro 5, captures full narrative arcs, and retains 19th-century archaic vocabulary.
      - **Generative LLM (Marginal ROI)**: Moving from 8B to 70B yields incremental phrasing refinements for the 88 topic titles, but cannot alter the underlying cluster geometry.
      - **Hardware Blueprint**: 16 GB GPU vRAM memory allocation and PyTorch/cuML migration steps cataloged.
+
+9. **Remote GPU Deployment & 14.8B Parameter LLM Session Query Engine**:
+   - **Hardware Platform Connected**: Remote machine (`192.168.1.129`, RTX 5060 Ti 16 GB vRAM, CUDA 13.2 / Compute 12.0) connected via Docker with NVIDIA Container Toolkit support.
+   - **Containerized Ollama Serving**: Launched `ollama/ollama:latest` container with `--gpus all` mapping port 11434 (`ollama`).
+   - **High-Capacity Model Loaded**: Pulled `qwen2.5:14b` (14.8B parameters, Q4_K_M, 8.98 GB disk footprint), fully offloaded to GPU vRAM (~9,194 MiB allocated, leaving ~7 GB headroom for context and activations).
+   - **Inference Benchmark**: Achieved an average throughput of **43.6 tokens/second** on the RTX 5060 Ti GPU (~1.5–1.8s per scholarly entity vs 10–15s on CPU).
+   - **Session Results Query Engine** ([scripts/43_query_session_results_llm.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/43_query_session_results_llm.py)):
+     - Implemented an interactive/streaming query engine that connects to the remote GPU host and interrogates the session's empirical data products across 5 core research dimensions:
+       1. *Empirical & Historical Validation of the 13 Macro Thematic Pillars* (validating historical ground truth and non-equal-mass distribution).
+       2. *Historical Decadal Trajectories & The Great Thematic Shifts (1790s–1920s)* (analyzing the decline of Chivalric Romance and the explosion of Realist Epitaphs and Vernacular Balladry).
+       3. *Thematic Hybridity & Boundary Versification* (interpreting 3,182 polythematic and 1,418 boundary poems, including Christina Rossetti's sacred/romantic synthesis and Whitman's pelagic/cosmic bridge).
+       4. *Author Thematic Diversity: Specialization vs. Polythematic Breadth* (contrasting high-entropy poets like Whitman/Shelley against hyper-specialized poets like Masters/Lear).
+       5. *Critical Computational Appraisal: Two-Tier Architecture & Future Directions* (evaluating hierarchical agglomeration over LDA/BERTopic, and quantifying the benefit of long-context embeddings).
+     - Full scholarly assessment compiled and saved to [outputs/topic_discovery/session_scholarly_query_report_qwen14b.md](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/session_scholarly_query_report_qwen14b.md) (4,271 generated tokens).
+
+10. **Consolidated Research Presentation / Portfolio Hub (100% Standalone Single-File with Zero Dependencies)**:
+    - **Zero-Dependency Architecture**:
+      - Updated [scripts/39_generate_semantic_landscape.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/39_generate_semantic_landscape.py) with `include_plotlyjs=True`, embedding the Plotly JS engine inline and eliminating the external CDN dependency.
+      - Verified that all HTML artifacts across the workspace contain zero external network dependencies (no remote CDNs, CSS, or fonts; fully offline-functional).
+    - **Single-File Master Research Portal Generator** ([scripts/44_generate_consolidated_hub_html.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/44_generate_consolidated_hub_html.py)):
+      - Inlines and consolidates all research products into a single self-contained document [outputs/topic_discovery/index.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/index.html) (10.8 MB) mirrored to [data/topics/index.html](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/index.html).
+      - **7 Integrated Navigation Views**:
+        1. *Methodology & Process*: Interactive 10-step topic discovery walkthrough with native MathML Core typography and 33 peer-reviewed citations.
+        2. *Multi-Tier Topic Hierarchy*: Interactive 3-tier browser (13 Macros $\to$ 30 Sub-Macros $\to$ 45 Facets) with instant client-side search, sorting, and exemplar inspect modals.
+        3. *Longitudinal Dynamics*: Interactive SVG streamgraphs, sparklines, historical decadal lift ($R_{k,d}$) heatmaps, and decade dossiers across 14 chronological eras (1790s–1920s).
+        4. *Radial Sunburst & Squarified Treemap*: Dual-mode interactive canvas/SVG drill-down hierarchy tree.
+        5. *2D Continuous Semantic Landscape*: Interactive UMAP projection mapping all 8,955 poems with hover cards and macro boundaries.
+        6. *Visual Analytics Gallery*: Interactive tabbed gallery showcasing all 6 publication-grade SVG figures (Hierarchical Dendrogram, Two-Tier Network Graph, Similarity Heatmaps, Decadal Trends, Macro Donut, Author Thematic Radars).
+        7. *LLM Scholarly Evaluation*: Publication cards presenting the complete 4,271-token empirical evaluation generated by `qwen2.5:14b` on the RTX 5060 Ti GPU.
+      - **Zero Dependencies**: Entire dataset, vector projections, SVGs, and sub-applications are bundled directly inside the single file; opens immediately via `file://` with no web server or internet connection required.
+    - **Unit Test Suite**: Passed all 234 unit tests with zero regressions (`234 passed in 29.20s`).
+
+11. **Universal Zoom & Pan Engine for All Graphs**:
+    - **Visual Analytics Gallery (Master Portal)**:
+      - Embedded an interactive hardware-accelerated SVG Pan-Zoom controller (`SVGPanZoom`) in [scripts/44_generate_consolidated_hub_html.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/44_generate_consolidated_hub_html.py).
+      - Every publication figure (Dendrogram, Network Graph, Similarity Heatmaps, Decadal Trajectories, Macro Donut, Author Thematic Radars) is now fully zoomable from $0.35\times$ to $15.0\times$ with vector sharpness.
+      - Includes floating HUD controls: `Zoom In (+)` button, `Zoom Out (-)` button, `Reset (↺)` button, dynamic zoom percentage badge (`100%`, `175%`, etc.), `Fullscreen (⛶)` toggle, and raw SVG download.
+      - Full gesture support: mouse wheel zoom centered at cursor position, click-and-drag panning, double-click zoom toggle, and touch pinch-to-zoom.
+    - **Hierarchical Sunburst & Treemap**:
+      - Updated [scripts/41_generate_sunburst_hierarchy.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/41_generate_sunburst_hierarchy.py) with dedicated canvas zoom buttons and wheel/drag zoom on `#chartSvg`.
+    - **Longitudinal Dynamics Streamgraph**:
+      - Updated [scripts/36_generate_temporal_html.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/36_generate_temporal_html.py) with streamgraph zoom toolbar and mouse wheel/drag pan.
+    - **Standalone Network SVG**:
+      - Updated [scripts/31_generate_topic_hierarchy_svg.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/31_generate_topic_hierarchy_svg.py) to embed native SVG DOM pan-zoom script, making `poetry_two_tier_topic_hierarchy.svg` directly zoomable when opened standalone in any browser.
+    - **Unit Test Suite**: All 234 unit tests pass with zero regressions (`234 passed in 29.10s`).
 
 ---
 
@@ -242,16 +350,18 @@ The topic discovery pipeline ([scripts/30_run_two_tier_discovery.py](file:///var
 - [outputs/topic_discovery/poetry_sunburst_hierarchy.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_sunburst_hierarchy.html) & [data/topics/poetry_sunburst_hierarchy.html](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/poetry_sunburst_hierarchy.html) (Interactive dual-mode Sunburst and Treemap application exploring the three hierarchical tiers)
 - [scripts/42_generate_pipeline_explainer_html.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/42_generate_pipeline_explainer_html.py) (Dynamic HTML web page generator synthesizing an interactive step-by-step walkthrough of the entire 10-phase topic discovery pipeline with SVG flowcharts and mathematical formulations)
 - [outputs/topic_discovery/poetry_topic_discovery_process.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_topic_discovery_process.html) & [data/topics/poetry_topic_discovery_process.html](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/poetry_topic_discovery_process.html) (Interactive 10-step topic discovery architecture explainer application)
+- [scripts/43_query_session_results_llm.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/43_query_session_results_llm.py) (LLM session results query engine connecting to remote RTX 5060 Ti GPU Ollama container)
+- [outputs/topic_discovery/session_scholarly_query_report_qwen14b.md](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/session_scholarly_query_report_qwen14b.md) (Comprehensive 5-dimension scholarly synthesis and validation report generated by `qwen2.5:14b`)
+- [scripts/44_generate_consolidated_hub_html.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/44_generate_consolidated_hub_html.py) (Master presentation portal generator compiling the 100% self-contained research hub)
+- [outputs/topic_discovery/index.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/index.html) & [data/topics/index.html](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/index.html) (Consolidated single-file Research Presentation & Portfolio Hub with 7 views and zero external dependencies)
 
 ---
 
-## Next Steps / Active Roadmap (For Next Session)
+## Next Steps / Active Roadmap
 
-1. **Remote GPU (16 GB) Experimentation (Optional)**:
-   - Follow [REMOTE.md](file:///var/home/nir/workspace/english_poetry_pipeline/REMOTE.md) to test long-context embedding models (`jina-embeddings-v3` / `gte-Qwen2-7B-instruct` with 8,192 tokens) on a remote GPU to evaluate classification lift on long narrative verse in Macro 5.
-2. **Scheduled Deletion of Dead / Inactive Code**:
-   - Execute cleanup of the 34 cataloged items in [DEAD.md](file:///var/home/nir/workspace/english_poetry_pipeline/DEAD.md) upon explicit user confirmation, freeing ~19.0 MB of workspace storage.
-3. **Consolidated Research Presentation / Portfolio Hub**:
-   - Link all 6 interactive HTML applications and dashboards (`poetry_topic_discovery_process.html`, `poetry_topic_hierarchy.html`, `poetry_topics_over_time.html`, `poetry_sunburst_hierarchy.html`, `poetry_corpus_semantic_map.html`, and SVG dashboards) under a single index portal.
-4. **Downstream Retrieval & Thematic Semantic Search (RAG)**:
+1. **Remote GPU Embedding Scaling (Long Context)**:
+   - Run long-context embedding extraction (`jina-embeddings-v3`, 8,192 tokens) on the remote GPU host to evaluate elimination of truncation on the 2,100 long poems in Macro 0.
+2. **Downstream Retrieval & Thematic Semantic Search (RAG)**:
    - Build a query interface leveraging calibrated 13-dimensional continuous affinity vectors, polythematic tags, and author profiles for thematic comparative querying.
+3. **Scheduled Deletion of Dead / Inactive Code**:
+   - Execute cleanup of the 34 cataloged items in [DEAD.md](file:///var/home/nir/workspace/english_poetry_pipeline/DEAD.md) upon explicit user confirmation, freeing ~19.0 MB of workspace storage.

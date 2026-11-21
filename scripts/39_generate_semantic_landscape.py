@@ -34,8 +34,9 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 CATALOG_MACRO = DATA_DIR / "two_tier_macro_catalog.csv"
 ASSIGN_PARQUET = DATA_DIR / "two_tier_assignments_all.parquet"
-EMB_NPY = CACHE_DIR / "parsed_poems_embeddings.npy"
-COORDS_NPY = CACHE_DIR / "umap_2d_embeddings.npy"
+EMB_NPY_JINA = CACHE_DIR / "parsed_poems_embeddings_jina_v3.npy"
+EMB_NPY = EMB_NPY_JINA if EMB_NPY_JINA.exists() else (CACHE_DIR / "parsed_poems_embeddings.npy")
+COORDS_NPY = CACHE_DIR / "umap_2d_embeddings_jina_v3.npy" if EMB_NPY == EMB_NPY_JINA else (CACHE_DIR / "umap_2d_embeddings.npy")
 
 PNG_PATH = OUTPUT_DIR / "poetry_corpus_semantic_map.png"
 HTML_PATH = OUTPUT_DIR / "poetry_corpus_semantic_map.html"
@@ -118,7 +119,7 @@ def generate_static_png(
             continue
         cx, cy = macro_centroids_2d[mid]
         col = PALETTE.get(mid, "#38BDF8")
-        stitle = str(mr["macro_short_title"]).strip() if pd.notna(mr.get("macro_short_title")) else str(mr["macro_title"])
+        stitle = str(mr["macro_short_title"]).strip() if ("macro_short_title" in mr and pd.notna(mr["macro_short_title"])) else str(mr["macro_title"])
 
         # Glowing outer halo
         ax.scatter(cx, cy, s=360, color=col, alpha=0.3, zorder=6, edgecolors="none")
@@ -184,10 +185,11 @@ def generate_static_png(
     ax.grid(color="#334155", linestyle=":", linewidth=0.6, alpha=0.5)
 
     # Custom legend
-    legend_elements = [
-        mpatches.Patch(color=PALETTE[mid], label=f"M{mid:02d}: {mr['macro_short_title']}")
-        for mid, mr in macro_df.sort_values("macro_id").iterrows()
-    ]
+    legend_elements = []
+    for mid, mr in macro_df.sort_values("macro_id").iterrows():
+        mid = int(mr["macro_id"])
+        title_label = str(mr["macro_short_title"]).strip() if ("macro_short_title" in mr and pd.notna(mr["macro_short_title"])) else str(mr["macro_title"])
+        legend_elements.append(mpatches.Patch(color=PALETTE.get(mid, "#38BDF8"), label=f"M{mid:02d}: {title_label}"))
     leg = ax.legend(
         handles=legend_elements,
         loc="lower right",
@@ -224,7 +226,7 @@ def generate_interactive_html(
     # Add each Macro as a separate interactive trace
     for mid, mr in macro_df.sort_values("macro_id").iterrows():
         mid = int(mr["macro_id"])
-        stitle = str(mr["macro_short_title"]).strip() if pd.notna(mr.get("macro_short_title")) else str(mr["macro_title"])
+        stitle = str(mr["macro_short_title"]).strip() if ("macro_short_title" in mr and pd.notna(mr["macro_short_title"])) else str(mr["macro_title"])
         col = PALETTE.get(mid, "#38BDF8")
         m_df = df[df["primary_macro_id"] == mid]
 
@@ -299,9 +301,11 @@ def generate_interactive_html(
         margin=dict(l=60, r=260, t=90, b=60),
     )
 
-    logger.info("Saving Interactive HTML to %s...", HTML_PATH)
-    fig.write_html(str(HTML_PATH), include_plotlyjs="cdn")
-    logger.info("Semantic Landscape visualizations complete.")
+    logger.info("Saving Interactive HTML to %s (fully self-contained, zero CDN dependencies)...", HTML_PATH)
+    fig.write_html(str(HTML_PATH), include_plotlyjs=True)
+    mirror_path = DATA_DIR / "poetry_corpus_semantic_map.html"
+    fig.write_html(str(mirror_path), include_plotlyjs=True)
+    logger.info("Semantic Landscape visualizations complete (mirrored to %s).", mirror_path)
 
 
 def main():

@@ -1,30 +1,30 @@
 {
   "corpus_size": 8955,
   "unique_authors": 89,
-  "embedding_model": "all-MiniLM-L6-v2",
+  "embedding_model": "jinaai/jina-embeddings-v3",
   "coherence": {
-    "tier2_granular_facets_cv": 0.4569,
-    "tier1_macro_pillars_cv": 0.4209
+    "tier2_granular_facets_cv": 0.4167,
+    "tier1_macro_pillars_cv": 0.4441
   },
   "tier2_detailed": {
-    "active_facets": 45,
-    "raw_outliers": 5391,
-    "final_outliers": 523,
-    "outlier_pct": 5.84
+    "active_facets": 50,
+    "raw_outliers": 5252,
+    "final_outliers": 360,
+    "outlier_pct": 4.02
   },
   "tier1_macro": {
     "active_pillars": 13,
-    "target_pillars": 12,
-    "mean_cohesion": 0.883,
-    "mean_competing_distance": 0.1191
+    "target_pillars": 13,
+    "mean_cohesion": 0.8379,
+    "mean_competing_distance": 0.1169
   },
   "scoring_distribution": {
-    "abstained_poems": 1990,
-    "abstained_pct": 22.22,
-    "mean_active_themes_per_poem": 0.94,
-    "mean_primary_macro_probability": 0.4896,
-    "mean_primary_facet_probability": 0.389,
-    "mean_macro_entropy": 2.2703
+    "abstained_poems": 3249,
+    "abstained_pct": 36.28,
+    "mean_active_themes_per_poem": 0.44,
+    "mean_primary_macro_probability": 0.4117,
+    "mean_primary_facet_probability": 0.3965,
+    "mean_macro_entropy": 2.666
   },
   "reflection_audits": {
     "author_captured_pillars": [],
@@ -32,144 +32,144 @@
       {
         "pillar_id": 0,
         "title": "Chivalric Romance, Epic Myth & Narrative Saga",
-        "keywords": "Marmion / King / Sea",
-        "poems": 1713,
-        "top_author": "Felicia Hemans",
-        "top_author_share": 0.167,
-        "hhi": 0.0468,
-        "n_effective": 21.39,
+        "keywords": "Lady / James / Ford",
+        "poems": 874,
+        "top_author": "Thomas Hardy",
+        "top_author_share": 0.0904,
+        "hhi": 0.0314,
+        "n_effective": 31.81,
         "is_author_captured": false
       },
       {
         "pillar_id": 1,
         "title": "Dialect, Oral Ballad & Vernacular Monologue",
-        "keywords": "Right / Jes / Yer",
-        "poems": 853,
-        "top_author": "Paul Laurence Dunbar",
-        "top_author_share": 0.1829,
-        "hhi": 0.0572,
-        "n_effective": 17.5,
+        "keywords": "Spoon / Letter / Poet",
+        "poems": 837,
+        "top_author": "Edgar Lee Masters",
+        "top_author_share": 0.1386,
+        "hhi": 0.0473,
+        "n_effective": 21.15,
         "is_author_captured": false
       },
       {
         "pillar_id": 2,
         "title": "War, Liberty, Abolition & Pioneer Spirit",
-        "keywords": "Freedom / Battle / Pioneers",
-        "poems": 425,
-        "top_author": "John Greenleaf Whittier",
-        "top_author_share": 0.2,
-        "hhi": 0.0734,
-        "n_effective": 13.62,
+        "keywords": "Soldier / Freedom / States",
+        "poems": 745,
+        "top_author": "Walt Whitman",
+        "top_author_share": 0.1718,
+        "hhi": 0.067,
+        "n_effective": 14.92,
         "is_author_captured": false
       },
       {
         "pillar_id": 3,
         "title": "Italian Renaissance Verse Tragedy & Mythic Drama",
-        "keywords": "Beatrice / Rome / Lucretia",
-        "poems": 335,
+        "keywords": "Human / King / Beatrice",
+        "poems": 447,
         "top_author": "Felicia Hemans",
-        "top_author_share": 0.1672,
-        "hhi": 0.0577,
-        "n_effective": 17.33,
+        "top_author_share": 0.1812,
+        "hhi": 0.0578,
+        "n_effective": 17.3,
         "is_author_captured": false
       },
       {
         "pillar_id": 4,
         "title": "Realist Epitaphs & Victorian Social Satire",
-        "keywords": "Spoon River / Person / Young Lady",
-        "poems": 902,
-        "top_author": "Edgar Lee Masters",
-        "top_author_share": 0.1918,
-        "hhi": 0.0771,
-        "n_effective": 12.98,
+        "keywords": "Person / Dont / Wolf",
+        "poems": 703,
+        "top_author": "Edward Lear",
+        "top_author_share": 0.111,
+        "hhi": 0.0322,
+        "n_effective": 31.04,
         "is_author_captured": false
       },
       {
         "pillar_id": 5,
         "title": "Seasonal Pastoral, Orchards & Arboreal Lyric",
-        "keywords": "Spring / Sing Song / Tree",
-        "poems": 750,
+        "keywords": "God / Prayer / Fiddler",
+        "poems": 582,
         "top_author": "Emily Dickinson",
-        "top_author_share": 0.136,
-        "hhi": 0.041,
-        "n_effective": 24.37,
+        "top_author_share": 0.1048,
+        "hhi": 0.0423,
+        "n_effective": 23.62,
         "is_author_captured": false
       },
       {
         "pillar_id": 6,
         "title": "Nocturne, Cosmos, Mountain Sublime & Waterways",
-        "keywords": "Stars / Dream / Averted Eye",
-        "poems": 669,
+        "keywords": "Love / Youth / Year",
+        "poems": 772,
         "top_author": "Sara Teasdale",
-        "top_author_share": 0.1046,
-        "hhi": 0.0359,
-        "n_effective": 27.85,
+        "top_author_share": 0.1114,
+        "hhi": 0.0392,
+        "n_effective": 25.51,
         "is_author_captured": false
       },
       {
         "pillar_id": 7,
         "title": "Oceanic Voyages & Pelagic Maritime",
-        "keywords": "Sea / Ship / Sail",
-        "poems": 537,
-        "top_author": "Walt Whitman",
-        "top_author_share": 0.1155,
-        "hhi": 0.0464,
-        "n_effective": 21.54,
+        "keywords": "Sea / Ship / Waves",
+        "poems": 736,
+        "top_author": "Felicia Hemans",
+        "top_author_share": 0.0747,
+        "hhi": 0.0327,
+        "n_effective": 30.57,
         "is_author_captured": false
       },
       {
         "pillar_id": 8,
         "title": "Aesthetic Personas, Decadence & Theatrical Portraiture",
-        "keywords": "Helen / Doll / Pierrot",
-        "poems": 411,
-        "top_author": "Thomas Hardy",
-        "top_author_share": 0.1095,
-        "hhi": 0.038,
-        "n_effective": 26.31,
+        "keywords": "Moon / Night / Osseo",
+        "poems": 801,
+        "top_author": "Sara Teasdale",
+        "top_author_share": 0.1011,
+        "hhi": 0.0324,
+        "n_effective": 30.87,
         "is_author_captured": false
       },
       {
         "pillar_id": 9,
         "title": "Romantic Passion, Roses & Aesthetic Lyricism",
-        "keywords": "Love / Roses / Kiss",
-        "poems": 759,
-        "top_author": "Sara Teasdale",
-        "top_author_share": 0.1397,
-        "hhi": 0.0431,
-        "n_effective": 23.22,
+        "keywords": "Hills / Home / Road",
+        "poems": 450,
+        "top_author": "Felicia Hemans",
+        "top_author_share": 0.2356,
+        "hhi": 0.072,
+        "n_effective": 13.88,
         "is_author_captured": false
       },
       {
         "pillar_id": 10,
         "title": "Elegiac Mourning, Faith & Memento Mori",
-        "keywords": "Sorrow / Immortality / Camerado",
-        "poems": 637,
-        "top_author": "Emily Dickinson",
-        "top_author_share": 0.1036,
-        "hhi": 0.0408,
-        "n_effective": 24.51,
+        "keywords": "House / Dead / Return",
+        "poems": 482,
+        "top_author": "Thomas Hardy",
+        "top_author_share": 0.0892,
+        "hhi": 0.0397,
+        "n_effective": 25.18,
         "is_author_captured": false
       },
       {
         "pillar_id": 11,
         "title": "Avian Lyric, Harmonious Music & Choral Hymns",
-        "keywords": "Song / Music / Banner",
-        "poems": 472,
+        "keywords": "Music / Christmas / Song",
+        "poems": 501,
         "top_author": "Felicia Hemans",
-        "top_author_share": 0.197,
-        "hhi": 0.0644,
-        "n_effective": 15.52,
+        "top_author_share": 0.1218,
+        "hhi": 0.0436,
+        "n_effective": 22.92,
         "is_author_captured": false
       },
       {
         "pillar_id": 12,
         "title": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
-        "keywords": "Christ / Divine / Sonnet",
-        "poems": 492,
+        "keywords": "Wind / Spring / Bird",
+        "poems": 1025,
         "top_author": "Felicia Hemans",
-        "top_author_share": 0.1911,
-        "hhi": 0.0614,
-        "n_effective": 16.29,
+        "top_author_share": 0.0771,
+        "hhi": 0.0349,
+        "n_effective": 28.64,
         "is_author_captured": false
       }
     ],
@@ -179,539 +179,546 @@
         "title_i": "Chivalric Romance, Epic Myth & Narrative Saga",
         "pillar_j": 1,
         "title_j": "Dialect, Oral Ballad & Vernacular Monologue",
-        "cosine_similarity": 0.8751
+        "cosine_similarity": 0.8383
       },
       {
         "pillar_i": 0,
         "title_i": "Chivalric Romance, Epic Myth & Narrative Saga",
         "pillar_j": 2,
         "title_j": "War, Liberty, Abolition & Pioneer Spirit",
-        "cosine_similarity": 0.8531
+        "cosine_similarity": 0.7576
       },
       {
         "pillar_i": 0,
         "title_i": "Chivalric Romance, Epic Myth & Narrative Saga",
         "pillar_j": 3,
         "title_j": "Italian Renaissance Verse Tragedy & Mythic Drama",
-        "cosine_similarity": 0.8616
+        "cosine_similarity": 0.8469
       },
       {
         "pillar_i": 0,
         "title_i": "Chivalric Romance, Epic Myth & Narrative Saga",
         "pillar_j": 4,
         "title_j": "Realist Epitaphs & Victorian Social Satire",
-        "cosine_similarity": 0.7009
+        "cosine_similarity": 0.8317
       },
       {
         "pillar_i": 0,
         "title_i": "Chivalric Romance, Epic Myth & Narrative Saga",
         "pillar_j": 5,
         "title_j": "Seasonal Pastoral, Orchards & Arboreal Lyric",
-        "cosine_similarity": 0.7867
+        "cosine_similarity": 0.8091
       },
       {
         "pillar_i": 0,
         "title_i": "Chivalric Romance, Epic Myth & Narrative Saga",
         "pillar_j": 6,
         "title_j": "Nocturne, Cosmos, Mountain Sublime & Waterways",
-        "cosine_similarity": 0.814
+        "cosine_similarity": 0.8563
       },
       {
         "pillar_i": 0,
         "title_i": "Chivalric Romance, Epic Myth & Narrative Saga",
         "pillar_j": 7,
         "title_j": "Oceanic Voyages & Pelagic Maritime",
-        "cosine_similarity": 0.7274
+        "cosine_similarity": 0.7275
       },
       {
         "pillar_i": 0,
         "title_i": "Chivalric Romance, Epic Myth & Narrative Saga",
         "pillar_j": 8,
         "title_j": "Aesthetic Personas, Decadence & Theatrical Portraiture",
-        "cosine_similarity": 0.7877
+        "cosine_similarity": 0.7948
       },
       {
         "pillar_i": 0,
         "title_i": "Chivalric Romance, Epic Myth & Narrative Saga",
         "pillar_j": 9,
         "title_j": "Romantic Passion, Roses & Aesthetic Lyricism",
-        "cosine_similarity": 0.7918
+        "cosine_similarity": 0.7778
       },
       {
         "pillar_i": 0,
         "title_i": "Chivalric Romance, Epic Myth & Narrative Saga",
         "pillar_j": 10,
         "title_j": "Elegiac Mourning, Faith & Memento Mori",
-        "cosine_similarity": 0.8161
+        "cosine_similarity": 0.8551
       },
       {
         "pillar_i": 0,
         "title_i": "Chivalric Romance, Epic Myth & Narrative Saga",
         "pillar_j": 11,
         "title_j": "Avian Lyric, Harmonious Music & Choral Hymns",
-        "cosine_similarity": 0.8511
+        "cosine_similarity": 0.7679
       },
       {
         "pillar_i": 0,
         "title_i": "Chivalric Romance, Epic Myth & Narrative Saga",
         "pillar_j": 12,
         "title_j": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
-        "cosine_similarity": 0.8336
+        "cosine_similarity": 0.7992
       },
       {
         "pillar_i": 1,
         "title_i": "Dialect, Oral Ballad & Vernacular Monologue",
         "pillar_j": 2,
         "title_j": "War, Liberty, Abolition & Pioneer Spirit",
-        "cosine_similarity": 0.7537
+        "cosine_similarity": 0.8563
       },
       {
         "pillar_i": 1,
         "title_i": "Dialect, Oral Ballad & Vernacular Monologue",
         "pillar_j": 3,
         "title_j": "Italian Renaissance Verse Tragedy & Mythic Drama",
-        "cosine_similarity": 0.7088
+        "cosine_similarity": 0.8402
       },
       {
         "pillar_i": 1,
         "title_i": "Dialect, Oral Ballad & Vernacular Monologue",
         "pillar_j": 4,
         "title_j": "Realist Epitaphs & Victorian Social Satire",
-        "cosine_similarity": 0.6689
+        "cosine_similarity": 0.8477
       },
       {
         "pillar_i": 1,
         "title_i": "Dialect, Oral Ballad & Vernacular Monologue",
         "pillar_j": 5,
         "title_j": "Seasonal Pastoral, Orchards & Arboreal Lyric",
-        "cosine_similarity": 0.6797
+        "cosine_similarity": 0.8755
       },
       {
         "pillar_i": 1,
         "title_i": "Dialect, Oral Ballad & Vernacular Monologue",
         "pillar_j": 6,
         "title_j": "Nocturne, Cosmos, Mountain Sublime & Waterways",
-        "cosine_similarity": 0.6508
+        "cosine_similarity": 0.8432
+      },
+      {
+        "pillar_i": 1,
+        "title_i": "Dialect, Oral Ballad & Vernacular Monologue",
+        "pillar_j": 7,
+        "title_j": "Oceanic Voyages & Pelagic Maritime",
+        "cosine_similarity": 0.7181
       },
       {
         "pillar_i": 1,
         "title_i": "Dialect, Oral Ballad & Vernacular Monologue",
         "pillar_j": 8,
         "title_j": "Aesthetic Personas, Decadence & Theatrical Portraiture",
-        "cosine_similarity": 0.6861
+        "cosine_similarity": 0.7413
       },
       {
         "pillar_i": 1,
         "title_i": "Dialect, Oral Ballad & Vernacular Monologue",
         "pillar_j": 9,
         "title_j": "Romantic Passion, Roses & Aesthetic Lyricism",
-        "cosine_similarity": 0.6697
+        "cosine_similarity": 0.7648
       },
       {
         "pillar_i": 1,
         "title_i": "Dialect, Oral Ballad & Vernacular Monologue",
         "pillar_j": 10,
         "title_j": "Elegiac Mourning, Faith & Memento Mori",
-        "cosine_similarity": 0.6607
+        "cosine_similarity": 0.828
       },
       {
         "pillar_i": 1,
         "title_i": "Dialect, Oral Ballad & Vernacular Monologue",
         "pillar_j": 11,
         "title_j": "Avian Lyric, Harmonious Music & Choral Hymns",
-        "cosine_similarity": 0.7314
+        "cosine_similarity": 0.7831
       },
       {
         "pillar_i": 1,
         "title_i": "Dialect, Oral Ballad & Vernacular Monologue",
         "pillar_j": 12,
         "title_j": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
-        "cosine_similarity": 0.6674
+        "cosine_similarity": 0.7551
       },
       {
         "pillar_i": 2,
         "title_i": "War, Liberty, Abolition & Pioneer Spirit",
         "pillar_j": 3,
         "title_j": "Italian Renaissance Verse Tragedy & Mythic Drama",
-        "cosine_similarity": 0.8389
+        "cosine_similarity": 0.8678
       },
       {
         "pillar_i": 2,
         "title_i": "War, Liberty, Abolition & Pioneer Spirit",
         "pillar_j": 4,
         "title_j": "Realist Epitaphs & Victorian Social Satire",
-        "cosine_similarity": 0.8027
+        "cosine_similarity": 0.8289
       },
       {
         "pillar_i": 2,
         "title_i": "War, Liberty, Abolition & Pioneer Spirit",
         "pillar_j": 5,
         "title_j": "Seasonal Pastoral, Orchards & Arboreal Lyric",
-        "cosine_similarity": 0.738
+        "cosine_similarity": 0.8763
       },
       {
         "pillar_i": 2,
         "title_i": "War, Liberty, Abolition & Pioneer Spirit",
         "pillar_j": 6,
         "title_j": "Nocturne, Cosmos, Mountain Sublime & Waterways",
-        "cosine_similarity": 0.7667
+        "cosine_similarity": 0.8049
       },
       {
         "pillar_i": 2,
         "title_i": "War, Liberty, Abolition & Pioneer Spirit",
         "pillar_j": 7,
         "title_j": "Oceanic Voyages & Pelagic Maritime",
-        "cosine_similarity": 0.7115
+        "cosine_similarity": 0.789
       },
       {
         "pillar_i": 2,
         "title_i": "War, Liberty, Abolition & Pioneer Spirit",
         "pillar_j": 8,
         "title_j": "Aesthetic Personas, Decadence & Theatrical Portraiture",
-        "cosine_similarity": 0.75
+        "cosine_similarity": 0.7808
       },
       {
         "pillar_i": 2,
         "title_i": "War, Liberty, Abolition & Pioneer Spirit",
         "pillar_j": 9,
         "title_j": "Romantic Passion, Roses & Aesthetic Lyricism",
-        "cosine_similarity": 0.7313
+        "cosine_similarity": 0.8657
       },
       {
         "pillar_i": 2,
         "title_i": "War, Liberty, Abolition & Pioneer Spirit",
         "pillar_j": 10,
         "title_j": "Elegiac Mourning, Faith & Memento Mori",
-        "cosine_similarity": 0.8364
+        "cosine_similarity": 0.8075
       },
       {
         "pillar_i": 2,
         "title_i": "War, Liberty, Abolition & Pioneer Spirit",
         "pillar_j": 11,
         "title_j": "Avian Lyric, Harmonious Music & Choral Hymns",
+        "cosine_similarity": 0.817
+      },
+      {
+        "pillar_i": 2,
+        "title_i": "War, Liberty, Abolition & Pioneer Spirit",
+        "pillar_j": 12,
+        "title_j": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
+        "cosine_similarity": 0.7954
+      },
+      {
+        "pillar_i": 3,
+        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
+        "pillar_j": 4,
+        "title_j": "Realist Epitaphs & Victorian Social Satire",
+        "cosine_similarity": 0.876
+      },
+      {
+        "pillar_i": 3,
+        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
+        "pillar_j": 5,
+        "title_j": "Seasonal Pastoral, Orchards & Arboreal Lyric",
+        "cosine_similarity": 0.8673
+      },
+      {
+        "pillar_i": 3,
+        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
+        "pillar_j": 6,
+        "title_j": "Nocturne, Cosmos, Mountain Sublime & Waterways",
+        "cosine_similarity": 0.8411
+      },
+      {
+        "pillar_i": 3,
+        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
+        "pillar_j": 7,
+        "title_j": "Oceanic Voyages & Pelagic Maritime",
+        "cosine_similarity": 0.8088
+      },
+      {
+        "pillar_i": 3,
+        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
+        "pillar_j": 8,
+        "title_j": "Aesthetic Personas, Decadence & Theatrical Portraiture",
+        "cosine_similarity": 0.8397
+      },
+      {
+        "pillar_i": 3,
+        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
+        "pillar_j": 9,
+        "title_j": "Romantic Passion, Roses & Aesthetic Lyricism",
+        "cosine_similarity": 0.8493
+      },
+      {
+        "pillar_i": 3,
+        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
+        "pillar_j": 10,
+        "title_j": "Elegiac Mourning, Faith & Memento Mori",
+        "cosine_similarity": 0.8664
+      },
+      {
+        "pillar_i": 3,
+        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
+        "pillar_j": 11,
+        "title_j": "Avian Lyric, Harmonious Music & Choral Hymns",
+        "cosine_similarity": 0.8476
+      },
+      {
+        "pillar_i": 3,
+        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
+        "pillar_j": 12,
+        "title_j": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
+        "cosine_similarity": 0.8419
+      },
+      {
+        "pillar_i": 4,
+        "title_i": "Realist Epitaphs & Victorian Social Satire",
+        "pillar_j": 5,
+        "title_j": "Seasonal Pastoral, Orchards & Arboreal Lyric",
+        "cosine_similarity": 0.8094
+      },
+      {
+        "pillar_i": 4,
+        "title_i": "Realist Epitaphs & Victorian Social Satire",
+        "pillar_j": 6,
+        "title_j": "Nocturne, Cosmos, Mountain Sublime & Waterways",
+        "cosine_similarity": 0.7855
+      },
+      {
+        "pillar_i": 4,
+        "title_i": "Realist Epitaphs & Victorian Social Satire",
+        "pillar_j": 7,
+        "title_j": "Oceanic Voyages & Pelagic Maritime",
+        "cosine_similarity": 0.7888
+      },
+      {
+        "pillar_i": 4,
+        "title_i": "Realist Epitaphs & Victorian Social Satire",
+        "pillar_j": 8,
+        "title_j": "Aesthetic Personas, Decadence & Theatrical Portraiture",
+        "cosine_similarity": 0.7931
+      },
+      {
+        "pillar_i": 4,
+        "title_i": "Realist Epitaphs & Victorian Social Satire",
+        "pillar_j": 9,
+        "title_j": "Romantic Passion, Roses & Aesthetic Lyricism",
+        "cosine_similarity": 0.8491
+      },
+      {
+        "pillar_i": 4,
+        "title_i": "Realist Epitaphs & Victorian Social Satire",
+        "pillar_j": 10,
+        "title_j": "Elegiac Mourning, Faith & Memento Mori",
+        "cosine_similarity": 0.8567
+      },
+      {
+        "pillar_i": 4,
+        "title_i": "Realist Epitaphs & Victorian Social Satire",
+        "pillar_j": 11,
+        "title_j": "Avian Lyric, Harmonious Music & Choral Hymns",
+        "cosine_similarity": 0.8028
+      },
+      {
+        "pillar_i": 4,
+        "title_i": "Realist Epitaphs & Victorian Social Satire",
+        "pillar_j": 12,
+        "title_j": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
         "cosine_similarity": 0.8315
       },
       {
-        "pillar_i": 2,
-        "title_i": "War, Liberty, Abolition & Pioneer Spirit",
-        "pillar_j": 12,
-        "title_j": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
-        "cosine_similarity": 0.8505
-      },
-      {
-        "pillar_i": 3,
-        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
-        "pillar_j": 4,
-        "title_j": "Realist Epitaphs & Victorian Social Satire",
-        "cosine_similarity": 0.7315
-      },
-      {
-        "pillar_i": 3,
-        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
-        "pillar_j": 5,
-        "title_j": "Seasonal Pastoral, Orchards & Arboreal Lyric",
-        "cosine_similarity": 0.7125
-      },
-      {
-        "pillar_i": 3,
-        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
-        "pillar_j": 6,
-        "title_j": "Nocturne, Cosmos, Mountain Sublime & Waterways",
-        "cosine_similarity": 0.7619
-      },
-      {
-        "pillar_i": 3,
-        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
-        "pillar_j": 7,
-        "title_j": "Oceanic Voyages & Pelagic Maritime",
-        "cosine_similarity": 0.6773
-      },
-      {
-        "pillar_i": 3,
-        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
-        "pillar_j": 8,
-        "title_j": "Aesthetic Personas, Decadence & Theatrical Portraiture",
-        "cosine_similarity": 0.7826
-      },
-      {
-        "pillar_i": 3,
-        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
-        "pillar_j": 9,
-        "title_j": "Romantic Passion, Roses & Aesthetic Lyricism",
-        "cosine_similarity": 0.7217
-      },
-      {
-        "pillar_i": 3,
-        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
-        "pillar_j": 10,
-        "title_j": "Elegiac Mourning, Faith & Memento Mori",
-        "cosine_similarity": 0.784
-      },
-      {
-        "pillar_i": 3,
-        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
-        "pillar_j": 11,
-        "title_j": "Avian Lyric, Harmonious Music & Choral Hymns",
-        "cosine_similarity": 0.796
-      },
-      {
-        "pillar_i": 3,
-        "title_i": "Italian Renaissance Verse Tragedy & Mythic Drama",
-        "pillar_j": 12,
-        "title_j": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
-        "cosine_similarity": 0.8356
-      },
-      {
-        "pillar_i": 4,
-        "title_i": "Realist Epitaphs & Victorian Social Satire",
-        "pillar_j": 5,
-        "title_j": "Seasonal Pastoral, Orchards & Arboreal Lyric",
-        "cosine_similarity": 0.7644
-      },
-      {
-        "pillar_i": 4,
-        "title_i": "Realist Epitaphs & Victorian Social Satire",
-        "pillar_j": 6,
-        "title_j": "Nocturne, Cosmos, Mountain Sublime & Waterways",
-        "cosine_similarity": 0.7544
-      },
-      {
-        "pillar_i": 4,
-        "title_i": "Realist Epitaphs & Victorian Social Satire",
-        "pillar_j": 7,
-        "title_j": "Oceanic Voyages & Pelagic Maritime",
-        "cosine_similarity": 0.6855
-      },
-      {
-        "pillar_i": 4,
-        "title_i": "Realist Epitaphs & Victorian Social Satire",
-        "pillar_j": 8,
-        "title_j": "Aesthetic Personas, Decadence & Theatrical Portraiture",
-        "cosine_similarity": 0.8453
-      },
-      {
-        "pillar_i": 4,
-        "title_i": "Realist Epitaphs & Victorian Social Satire",
-        "pillar_j": 9,
-        "title_j": "Romantic Passion, Roses & Aesthetic Lyricism",
-        "cosine_similarity": 0.7115
-      },
-      {
-        "pillar_i": 4,
-        "title_i": "Realist Epitaphs & Victorian Social Satire",
-        "pillar_j": 10,
-        "title_j": "Elegiac Mourning, Faith & Memento Mori",
-        "cosine_similarity": 0.8054
-      },
-      {
-        "pillar_i": 4,
-        "title_i": "Realist Epitaphs & Victorian Social Satire",
-        "pillar_j": 11,
-        "title_j": "Avian Lyric, Harmonious Music & Choral Hymns",
-        "cosine_similarity": 0.7114
-      },
-      {
-        "pillar_i": 4,
-        "title_i": "Realist Epitaphs & Victorian Social Satire",
-        "pillar_j": 12,
-        "title_j": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
-        "cosine_similarity": 0.7507
-      },
-      {
         "pillar_i": 5,
         "title_i": "Seasonal Pastoral, Orchards & Arboreal Lyric",
         "pillar_j": 6,
         "title_j": "Nocturne, Cosmos, Mountain Sublime & Waterways",
-        "cosine_similarity": 0.9046
+        "cosine_similarity": 0.9086
       },
       {
         "pillar_i": 5,
         "title_i": "Seasonal Pastoral, Orchards & Arboreal Lyric",
         "pillar_j": 7,
         "title_j": "Oceanic Voyages & Pelagic Maritime",
-        "cosine_similarity": 0.7689
+        "cosine_similarity": 0.8016
       },
       {
         "pillar_i": 5,
         "title_i": "Seasonal Pastoral, Orchards & Arboreal Lyric",
         "pillar_j": 8,
         "title_j": "Aesthetic Personas, Decadence & Theatrical Portraiture",
-        "cosine_similarity": 0.7979
+        "cosine_similarity": 0.8713
       },
       {
         "pillar_i": 5,
         "title_i": "Seasonal Pastoral, Orchards & Arboreal Lyric",
         "pillar_j": 9,
         "title_j": "Romantic Passion, Roses & Aesthetic Lyricism",
-        "cosine_similarity": 0.8149
+        "cosine_similarity": 0.863
       },
       {
         "pillar_i": 5,
         "title_i": "Seasonal Pastoral, Orchards & Arboreal Lyric",
         "pillar_j": 10,
         "title_j": "Elegiac Mourning, Faith & Memento Mori",
-        "cosine_similarity": 0.8071
+        "cosine_similarity": 0.8965
       },
       {
         "pillar_i": 5,
         "title_i": "Seasonal Pastoral, Orchards & Arboreal Lyric",
         "pillar_j": 11,
         "title_j": "Avian Lyric, Harmonious Music & Choral Hymns",
-        "cosine_similarity": 0.8466
+        "cosine_similarity": 0.8599
       },
       {
         "pillar_i": 5,
         "title_i": "Seasonal Pastoral, Orchards & Arboreal Lyric",
         "pillar_j": 12,
         "title_j": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
-        "cosine_similarity": 0.7821
+        "cosine_similarity": 0.852
       },
       {
         "pillar_i": 6,
         "title_i": "Nocturne, Cosmos, Mountain Sublime & Waterways",
         "pillar_j": 7,
         "title_j": "Oceanic Voyages & Pelagic Maritime",
-        "cosine_similarity": 0.8431
+        "cosine_similarity": 0.758
       },
       {
         "pillar_i": 6,
         "title_i": "Nocturne, Cosmos, Mountain Sublime & Waterways",
         "pillar_j": 8,
         "title_j": "Aesthetic Personas, Decadence & Theatrical Portraiture",
-        "cosine_similarity": 0.8171
+        "cosine_similarity": 0.8574
       },
       {
         "pillar_i": 6,
         "title_i": "Nocturne, Cosmos, Mountain Sublime & Waterways",
         "pillar_j": 9,
         "title_j": "Romantic Passion, Roses & Aesthetic Lyricism",
-        "cosine_similarity": 0.8219
+        "cosine_similarity": 0.8368
       },
       {
         "pillar_i": 6,
         "title_i": "Nocturne, Cosmos, Mountain Sublime & Waterways",
         "pillar_j": 10,
         "title_j": "Elegiac Mourning, Faith & Memento Mori",
-        "cosine_similarity": 0.8646
+        "cosine_similarity": 0.8694
       },
       {
         "pillar_i": 6,
         "title_i": "Nocturne, Cosmos, Mountain Sublime & Waterways",
         "pillar_j": 11,
         "title_j": "Avian Lyric, Harmonious Music & Choral Hymns",
-        "cosine_similarity": 0.8777
+        "cosine_similarity": 0.8333
       },
       {
         "pillar_i": 6,
         "title_i": "Nocturne, Cosmos, Mountain Sublime & Waterways",
         "pillar_j": 12,
         "title_j": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
-        "cosine_similarity": 0.8146
+        "cosine_similarity": 0.8599
       },
       {
         "pillar_i": 7,
         "title_i": "Oceanic Voyages & Pelagic Maritime",
         "pillar_j": 8,
         "title_j": "Aesthetic Personas, Decadence & Theatrical Portraiture",
-        "cosine_similarity": 0.7295
+        "cosine_similarity": 0.8128
       },
       {
         "pillar_i": 7,
         "title_i": "Oceanic Voyages & Pelagic Maritime",
         "pillar_j": 9,
         "title_j": "Romantic Passion, Roses & Aesthetic Lyricism",
-        "cosine_similarity": 0.7567
+        "cosine_similarity": 0.8324
       },
       {
         "pillar_i": 7,
         "title_i": "Oceanic Voyages & Pelagic Maritime",
         "pillar_j": 10,
         "title_j": "Elegiac Mourning, Faith & Memento Mori",
-        "cosine_similarity": 0.777
+        "cosine_similarity": 0.7944
       },
       {
         "pillar_i": 7,
         "title_i": "Oceanic Voyages & Pelagic Maritime",
         "pillar_j": 11,
         "title_j": "Avian Lyric, Harmonious Music & Choral Hymns",
-        "cosine_similarity": 0.8165
+        "cosine_similarity": 0.7782
       },
       {
         "pillar_i": 7,
         "title_i": "Oceanic Voyages & Pelagic Maritime",
         "pillar_j": 12,
         "title_j": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
-        "cosine_similarity": 0.7361
+        "cosine_similarity": 0.8133
       },
       {
         "pillar_i": 8,
         "title_i": "Aesthetic Personas, Decadence & Theatrical Portraiture",
         "pillar_j": 9,
         "title_j": "Romantic Passion, Roses & Aesthetic Lyricism",
-        "cosine_similarity": 0.8902
+        "cosine_similarity": 0.8573
       },
       {
         "pillar_i": 8,
         "title_i": "Aesthetic Personas, Decadence & Theatrical Portraiture",
         "pillar_j": 10,
         "title_j": "Elegiac Mourning, Faith & Memento Mori",
-        "cosine_similarity": 0.8514
+        "cosine_similarity": 0.8893
       },
       {
         "pillar_i": 8,
         "title_i": "Aesthetic Personas, Decadence & Theatrical Portraiture",
         "pillar_j": 11,
         "title_j": "Avian Lyric, Harmonious Music & Choral Hymns",
-        "cosine_similarity": 0.8064
+        "cosine_similarity": 0.8564
       },
       {
         "pillar_i": 8,
         "title_i": "Aesthetic Personas, Decadence & Theatrical Portraiture",
         "pillar_j": 12,
         "title_j": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
-        "cosine_similarity": 0.8431
+        "cosine_similarity": 0.8961
       },
       {
         "pillar_i": 9,
         "title_i": "Romantic Passion, Roses & Aesthetic Lyricism",
         "pillar_j": 10,
         "title_j": "Elegiac Mourning, Faith & Memento Mori",
-        "cosine_similarity": 0.8736
+        "cosine_similarity": 0.8849
       },
       {
         "pillar_i": 9,
         "title_i": "Romantic Passion, Roses & Aesthetic Lyricism",
         "pillar_j": 11,
         "title_j": "Avian Lyric, Harmonious Music & Choral Hymns",
-        "cosine_similarity": 0.8748
+        "cosine_similarity": 0.8366
       },
       {
         "pillar_i": 9,
         "title_i": "Romantic Passion, Roses & Aesthetic Lyricism",
         "pillar_j": 12,
         "title_j": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
-        "cosine_similarity": 0.8589
+        "cosine_similarity": 0.9002
       },
       {
         "pillar_i": 10,
         "title_i": "Elegiac Mourning, Faith & Memento Mori",
         "pillar_j": 11,
         "title_j": "Avian Lyric, Harmonious Music & Choral Hymns",
-        "cosine_similarity": 0.8689
+        "cosine_similarity": 0.8359
       },
       {
         "pillar_i": 10,
         "title_i": "Elegiac Mourning, Faith & Memento Mori",
         "pillar_j": 12,
         "title_j": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
-        "cosine_similarity": 0.9043
+        "cosine_similarity": 0.8703
       },
       {
         "pillar_i": 11,
         "title_i": "Avian Lyric, Harmonious Music & Choral Hymns",
         "pillar_j": 12,
         "title_j": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
-        "cosine_similarity": 0.9001
+        "cosine_similarity": 0.8775
       }
     ]
   },
@@ -719,184 +726,184 @@
     {
       "macro_id": 0,
       "macro_title": "Chivalric Romance, Epic Myth & Narrative Saga",
-      "macro_keywords_summary": "Marmion / King / Sea",
-      "poem_count": 1713,
-      "percentage": 19.13,
-      "corpus_prior_probability": 0.1431,
-      "mean_primary_probability": 0.5745,
-      "cohesion_score": 0.9181,
-      "nearest_competing_distance": 0.1249,
-      "member_facet_count": 8,
-      "top_keywords": "marmion, king, sea, endymion, god, spirit, romney, light, katie, heaven, green, sigurd, ship, forest, panthea, leigh, celia, human, flowers, sword, ships, hiawatha, marian, max, tree",
-      "member_facet_ids": "1, 8, 9, 22, 26, 28, 33, 38"
+      "macro_keywords_summary": "Lady / James / Ford",
+      "poem_count": 874,
+      "percentage": 9.76,
+      "corpus_prior_probability": 0.0867,
+      "mean_primary_probability": 0.4411,
+      "cohesion_score": 0.8679,
+      "nearest_competing_distance": 0.1437,
+      "member_facet_count": 3,
+      "top_keywords": "lady, james, ford, faustine, married, johnnie, huh, elmer, paul, mary, woman, yer, widow, marguerite, cedar tree, lazarus, jake, dont, young lady, spoon river, girl, spoon, martha, hair, aint",
+      "member_facet_ids": "8, 43, 48"
     },
     {
       "macro_id": 1,
       "macro_title": "Dialect, Oral Ballad & Vernacular Monologue",
-      "macro_keywords_summary": "Right / Jes / Yer",
-      "poem_count": 853,
-      "percentage": 9.53,
-      "corpus_prior_probability": 0.105,
-      "mean_primary_probability": 0.672,
-      "cohesion_score": 0.8513,
-      "nearest_competing_distance": 0.1249,
-      "member_facet_count": 3,
-      "top_keywords": "right, jes, yer, ain, black, huh, half, hit, jest, people, spense, matter, dis, goin, doubt, wid, soldier, better, kin, ther, took, den, bloomin, door, roun",
-      "member_facet_ids": "0, 4, 25"
+      "macro_keywords_summary": "Spoon / Letter / Poet",
+      "poem_count": 837,
+      "percentage": 9.35,
+      "corpus_prior_probability": 0.0853,
+      "mean_primary_probability": 0.388,
+      "cohesion_score": 0.8273,
+      "nearest_competing_distance": 0.1245,
+      "member_facet_count": 2,
+      "top_keywords": "spoon, letter, spoon river, poet, county, small, peoria, poets, money, eugene, rev, teresa, river, greek, judge, crispin, peet, poetry, advised, artist",
+      "member_facet_ids": "22, 28"
     },
     {
       "macro_id": 2,
       "macro_title": "War, Liberty, Abolition & Pioneer Spirit",
-      "macro_keywords_summary": "Freedom / Battle / Pioneers",
-      "poem_count": 425,
-      "percentage": 4.75,
-      "corpus_prior_probability": 0.0608,
-      "mean_primary_probability": 0.4671,
-      "cohesion_score": 0.8427,
-      "nearest_competing_distance": 0.1469,
-      "member_facet_count": 2,
-      "top_keywords": "freedom, battle, pioneers, england, slavery, soldier, slave, war, flag, hamilton, boys home, burr, soldiers, liberty, fight, union, march, honour, massachusetts",
-      "member_facet_ids": "10, 12"
+      "macro_keywords_summary": "Soldier / Freedom / States",
+      "poem_count": 745,
+      "percentage": 8.32,
+      "corpus_prior_probability": 0.0819,
+      "mean_primary_probability": 0.4537,
+      "cohesion_score": 0.8217,
+      "nearest_competing_distance": 0.1237,
+      "member_facet_count": 3,
+      "top_keywords": "soldier, freedom, states, soldiers, freedoms, america, pioneers, liberty, hampshire, war, slavery, lands, battle, flag, announce, march, slave, served, guns, free, persons, fight, pennant, idea, army",
+      "member_facet_ids": "0, 4, 40"
     },
     {
       "macro_id": 3,
       "macro_title": "Italian Renaissance Verse Tragedy & Mythic Drama",
-      "macro_keywords_summary": "Beatrice / Rome / Lucretia",
-      "poem_count": 335,
-      "percentage": 3.74,
-      "corpus_prior_probability": 0.0579,
-      "mean_primary_probability": 0.479,
-      "cohesion_score": 1.0,
-      "nearest_competing_distance": 0.1384,
-      "member_facet_count": 1,
-      "top_keywords": "beatrice, rome, lucretia, cyclops, ulysses, attila, silenus, sohrab, roman, cyprian",
-      "member_facet_ids": "14"
+      "macro_keywords_summary": "Human / King / Beatrice",
+      "poem_count": 447,
+      "percentage": 4.99,
+      "corpus_prior_probability": 0.0645,
+      "mean_primary_probability": 0.4028,
+      "cohesion_score": 0.8503,
+      "nearest_competing_distance": 0.124,
+      "member_facet_count": 3,
+      "top_keywords": "human, king, beatrice, blood, sigurd, pro, spirit, kings, rome, heaven, knight, gon, oer, light, hall, elm, air, queen, lucretia, young, lord, een, romney, lancelot, sword",
+      "member_facet_ids": "16, 23, 25"
     },
     {
       "macro_id": 4,
       "macro_title": "Realist Epitaphs & Victorian Social Satire",
-      "macro_keywords_summary": "Spoon River / Person / Young Lady",
-      "poem_count": 902,
-      "percentage": 10.07,
-      "corpus_prior_probability": 0.0841,
-      "mean_primary_probability": 0.4662,
-      "cohesion_score": 0.812,
-      "nearest_competing_distance": 0.1547,
-      "member_facet_count": 2,
-      "top_keywords": "spoon river, person, spoon, young lady, river, lady, county, conduct, money, tea garden, judge, lady gentleman, court house, nose, peoria, purchased, cedar tree, professor, pantier, peru",
-      "member_facet_ids": "6, 7"
+      "macro_keywords_summary": "Person / Dont / Wolf",
+      "poem_count": 703,
+      "percentage": 7.85,
+      "corpus_prior_probability": 0.0764,
+      "mean_primary_probability": 0.388,
+      "cohesion_score": 0.8121,
+      "nearest_competing_distance": 0.124,
+      "member_facet_count": 4,
+      "top_keywords": "person, dont, wolf, hiawatha, snuffbox, hes, dustman, wigwam, conduct, hed, brudder, paupukkeewis, derry, dog, possum, minnehaha, peru, yer, door, chibiabos, nose, didnt, run, water, rushed",
+      "member_facet_ids": "14, 36, 39, 46"
     },
     {
       "macro_id": 5,
       "macro_title": "Seasonal Pastoral, Orchards & Arboreal Lyric",
-      "macro_keywords_summary": "Spring / Sing Song / Tree",
-      "poem_count": 750,
-      "percentage": 8.38,
-      "corpus_prior_probability": 0.0786,
-      "mean_primary_probability": 0.4687,
-      "cohesion_score": 0.84,
-      "nearest_competing_distance": 0.0954,
-      "member_facet_count": 4,
-      "top_keywords": "spring, sing song, tree, fruit, winter, bird, trees, peach, autumn, nest, garden, bottle, apple, leaves, summer, robin, orchard, daisies, april, sing, wind, caged, wood, hesperides, year",
-      "member_facet_ids": "2, 29, 34, 37"
+      "macro_keywords_summary": "God / Prayer / Fiddler",
+      "poem_count": 582,
+      "percentage": 6.5,
+      "corpus_prior_probability": 0.0702,
+      "mean_primary_probability": 0.3382,
+      "cohesion_score": 0.8358,
+      "nearest_competing_distance": 0.0914,
+      "member_facet_count": 6,
+      "top_keywords": "god, prayer, fiddler, flame, hope, graham, christ, howdy, vanity vanities, stars, joys, souls, spirit, lord, bettah, vanities, white poppy, heavenly, sin, yosef, prudence, light, joy, heaven, rabbi",
+      "member_facet_ids": "11, 24, 26, 34, 47, 49"
     },
     {
       "macro_id": 6,
       "macro_title": "Nocturne, Cosmos, Mountain Sublime & Waterways",
-      "macro_keywords_summary": "Stars / Dream / Averted Eye",
-      "poem_count": 669,
-      "percentage": 7.47,
-      "corpus_prior_probability": 0.0732,
-      "mean_primary_probability": 0.4071,
-      "cohesion_score": 0.8394,
-      "nearest_competing_distance": 0.0954,
-      "member_facet_count": 6,
-      "top_keywords": "stars, dream, averted eye, river, mountain, bim, moon, dreams, eternity, water, hills, hemlocks, night, aedh, swans, mountains, wonderland, dawn, dreamed, window, rivers, valley, floods, star, sleep",
-      "member_facet_ids": "5, 20, 30, 39, 40, 43"
+      "macro_keywords_summary": "Love / Youth / Year",
+      "poem_count": 772,
+      "percentage": 8.62,
+      "corpus_prior_probability": 0.0799,
+      "mean_primary_probability": 0.4033,
+      "cohesion_score": 0.8296,
+      "nearest_competing_distance": 0.0914,
+      "member_facet_count": 5,
+      "top_keywords": "love, loves, youth, year, years, age, woe love, loved, lips, kiss, lovahs, felise, year thats, lover, ladys lips, phyllis, yesterday, lovers, jump, young, forget, year ago, youths, ago, huh",
+      "member_facet_ids": "29, 32, 37, 38, 42"
     },
     {
       "macro_id": 7,
       "macro_title": "Oceanic Voyages & Pelagic Maritime",
-      "macro_keywords_summary": "Sea / Ship / Sail",
-      "poem_count": 537,
-      "percentage": 6.0,
-      "corpus_prior_probability": 0.0712,
-      "mean_primary_probability": 0.5341,
-      "cohesion_score": 1.0,
-      "nearest_competing_distance": 0.1569,
-      "member_facet_count": 1,
-      "top_keywords": "sea, ship, sail, waves, ships, sailor, shore, port, wind, ocean",
-      "member_facet_ids": "3"
+      "macro_keywords_summary": "Sea / Ship / Waves",
+      "poem_count": 736,
+      "percentage": 8.22,
+      "corpus_prior_probability": 0.0832,
+      "mean_primary_probability": 0.5441,
+      "cohesion_score": 0.911,
+      "nearest_competing_distance": 0.1676,
+      "member_facet_count": 2,
+      "top_keywords": "sea, ship, waves, sail, tide, ships, sand, sails, ocean, bay, fish, sailors, captain, waters, sword sea, shore, boat, shores",
+      "member_facet_ids": "15, 31"
     },
     {
       "macro_id": 8,
       "macro_title": "Aesthetic Personas, Decadence & Theatrical Portraiture",
-      "macro_keywords_summary": "Helen / Doll / Pierrot",
-      "poem_count": 411,
-      "percentage": 4.59,
-      "corpus_prior_probability": 0.0586,
-      "mean_primary_probability": 0.4002,
-      "cohesion_score": 0.8671,
-      "nearest_competing_distance": 0.1098,
-      "member_facet_count": 3,
-      "top_keywords": "helen, doll, pierrot, jamie, eulalie, lad, grandma, lady, praise, weave sunlight, mamma, reviewers, sunlight hair, chatter, fool, aunt, stork, lads, died, hair, bos, hammer, indolent, emily sparks, goldy",
-      "member_facet_ids": "32, 36, 42"
+      "macro_keywords_summary": "Moon / Night / Osseo",
+      "poem_count": 801,
+      "percentage": 8.94,
+      "corpus_prior_probability": 0.0822,
+      "mean_primary_probability": 0.4156,
+      "cohesion_score": 0.8133,
+      "nearest_competing_distance": 0.1039,
+      "member_facet_count": 5,
+      "top_keywords": "moon, night, osseo, dream, sleep, dreams, stars, sun, sleep comes, robartes, goodnight, dawn, mandy lou, wake, comin moon, vigil, tods, dye, comes soothe, comin, nightingale, sunset, lou, ere sleep, moons",
+      "member_facet_ids": "2, 10, 19, 27, 33"
     },
     {
       "macro_id": 9,
       "macro_title": "Romantic Passion, Roses & Aesthetic Lyricism",
-      "macro_keywords_summary": "Love / Roses / Kiss",
-      "poem_count": 759,
-      "percentage": 8.48,
-      "corpus_prior_probability": 0.0762,
-      "mean_primary_probability": 0.4489,
-      "cohesion_score": 0.859,
-      "nearest_competing_distance": 0.1098,
-      "member_facet_count": 3,
-      "top_keywords": "love, roses, kiss, dreams love, rose, lips, love speak, song, petals, lover, loved, dong, lovers, flower, kisses, dreams, red roses, ding dong, lad, love true, garden, does love, night, ding, beauty",
-      "member_facet_ids": "17, 19, 21"
+      "macro_keywords_summary": "Hills / Home / Road",
+      "poem_count": 450,
+      "percentage": 5.03,
+      "corpus_prior_probability": 0.0655,
+      "mean_primary_probability": 0.3555,
+      "cohesion_score": 0.8635,
+      "nearest_competing_distance": 0.0998,
+      "member_facet_count": 2,
+      "top_keywords": "hills, home, road, agnes, mountain, boys home, mountains, lullaby, trail, farewell, alps, hushaby, roads, return, clang, brother, ride, goodbye, rocks, gone home",
+      "member_facet_ids": "1, 41"
     },
     {
       "macro_id": 10,
       "macro_title": "Elegiac Mourning, Faith & Memento Mori",
-      "macro_keywords_summary": "Sorrow / Immortality / Camerado",
-      "poem_count": 637,
-      "percentage": 7.11,
-      "corpus_prior_probability": 0.0662,
-      "mean_primary_probability": 0.3739,
-      "cohesion_score": 0.8686,
-      "nearest_competing_distance": 0.0957,
-      "member_facet_count": 5,
-      "top_keywords": "sorrow, immortality, camerado, mori, dawn, death, pain, strength, memento, flame, memory, grief, live, hate, past, strange, tears, immortal, fate, forget, hour, despair, surely die, bouquet, wonder",
-      "member_facet_ids": "11, 23, 31, 35, 41"
+      "macro_keywords_summary": "House / Dead / Return",
+      "poem_count": 482,
+      "percentage": 5.38,
+      "corpus_prior_probability": 0.0667,
+      "mean_primary_probability": 0.3433,
+      "cohesion_score": 0.8281,
+      "nearest_competing_distance": 0.1035,
+      "member_facet_count": 3,
+      "top_keywords": "house, dead, return, door, grave, lyonnesse, room, death, eulalie, ghosts, tomb, desert meet, wall, dust, unknown, haunted, funeral, wonderland, ghost, grief, trodden, place, memory, sky, cellar",
+      "member_facet_ids": "5, 13, 45"
     },
     {
       "macro_id": 11,
       "macro_title": "Avian Lyric, Harmonious Music & Choral Hymns",
-      "macro_keywords_summary": "Song / Music / Banner",
-      "poem_count": 472,
-      "percentage": 5.27,
-      "corpus_prior_probability": 0.0607,
-      "mean_primary_probability": 0.4011,
-      "cohesion_score": 0.9101,
-      "nearest_competing_distance": 0.0999,
-      "member_facet_count": 4,
-      "top_keywords": "song, music, sing, banner, bird, songs, lark, jubilate, voice, pennant, hey, drums, dud, singing, star west, save queen, nightingale, voices, god save, land, skylark, harp, sang, inure, hills",
-      "member_facet_ids": "15, 24, 27, 44"
+      "macro_keywords_summary": "Music / Christmas / Song",
+      "poem_count": 501,
+      "percentage": 5.59,
+      "corpus_prior_probability": 0.067,
+      "mean_primary_probability": 0.3909,
+      "cohesion_score": 0.8337,
+      "nearest_competing_distance": 0.1225,
+      "member_facet_count": 2,
+      "top_keywords": "music, christmas, song, bells, songs, noel, sing, joseph, singing, bell, sings, dancer, lyre, chimes, sang, wid, melody, banjo, strain, deys",
+      "member_facet_ids": "3, 17"
     },
     {
       "macro_id": 12,
       "macro_title": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
-      "macro_keywords_summary": "Christ / Divine / Sonnet",
-      "poem_count": 492,
-      "percentage": 5.49,
-      "corpus_prior_probability": 0.0642,
-      "mean_primary_probability": 0.4155,
-      "cohesion_score": 0.8708,
-      "nearest_competing_distance": 0.0957,
-      "member_facet_count": 3,
-      "top_keywords": "christ, divine, sonnet, god, holy, poet, hast, meanings, calvary, prayer, heavenly, que, sin, eros, dante, amor, lord, written age, father, spirit, guido, heir, mother, lyre, heaven",
-      "member_facet_ids": "13, 16, 18"
+      "macro_keywords_summary": "Wind / Spring / Bird",
+      "poem_count": 1025,
+      "percentage": 11.45,
+      "corpus_prior_probability": 0.0907,
+      "mean_primary_probability": 0.4128,
+      "cohesion_score": 0.7982,
+      "nearest_competing_distance": 0.0998,
+      "member_facet_count": 10,
+      "top_keywords": "wind, spring, bird, snow, summer, roses, tree, autumn, garden, liza, winter, flowers, rain, april, coo, june, rose, maple, november, lil, leaves, trees, year, christus, sap",
+      "member_facet_ids": "6, 7, 9, 12, 18, 20, 21, 30, 35, 44"
     }
   ]
 }

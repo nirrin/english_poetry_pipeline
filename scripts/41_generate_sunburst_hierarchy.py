@@ -608,6 +608,48 @@ def render_html_page(data: Dict[str, Any]) -> str:
       gap: 8px;
     }}
 
+    .canvas-zoom-toolbar {{
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }}
+
+    .zoom-btn-mini {{
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }}
+
+    .zoom-btn-mini:last-child {{
+      border-right: none;
+    }}
+
+    .zoom-btn-mini:hover {{
+      background: var(--bg-elevated);
+      color: var(--text-accent);
+    }}
+
+    .zoom-badge-mini {{
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-accent);
+      padding: 4px 8px;
+      border-right: 1px solid var(--border-subtle);
+      user-select: none;
+      min-width: 48px;
+      text-align: center;
+    }}
+
     .canvas-hint {{
       font-size: 12px;
       color: var(--text-muted);
@@ -1008,11 +1050,19 @@ def render_html_page(data: Dict[str, Any]) -> str:
         <div id="canvasTitle" class="canvas-title">
           <span>Radial Sunburst Partitioning</span>
         </div>
-        <div class="canvas-hint">Click any segment to zoom in; click center circle or breadcrumbs to zoom out.</div>
+        <div class="canvas-zoom-toolbar">
+          <button class="zoom-btn-mini" onclick="chartPanZoom.zoomOut()" title="Zoom Out (Scroll Down)">−</button>
+          <span id="chartZoomBadge" class="zoom-badge-mini">100%</span>
+          <button class="zoom-btn-mini" onclick="chartPanZoom.zoomIn()" title="Zoom In (Scroll Up)">+</button>
+          <button class="zoom-btn-mini" onclick="chartPanZoom.reset()" title="Reset Canvas">↺</button>
+        </div>
+        <div class="canvas-hint">Click slice to drill down; mouse wheel to zoom; drag to pan.</div>
       </div>
-      <div class="chart-container">
+      <div class="chart-container" id="chartContainer" style="cursor: grab;">
         <svg id="chartSvg" class="chart-svg" viewBox="-480 -480 960 960">
-          <g id="viewportGroup"></g>
+          <g id="panZoomGroup">
+            <g id="viewportGroup"></g>
+          </g>
         </svg>
       </div>
     </div>
@@ -1577,11 +1627,95 @@ def render_html_page(data: Dict[str, Any]) -> str:
       TOOLTIP.style.display = 'none';
     }}
 
+    // Universal Pan-Zoom for Sunburst / Treemap Canvas
+    class ChartPanZoom {{
+      constructor() {{
+        this.container = document.getElementById('chartContainer');
+        this.svg = document.getElementById('chartSvg');
+        this.group = document.getElementById('panZoomGroup');
+        this.badge = document.getElementById('chartZoomBadge');
+        this.scale = 1.0;
+        this.tx = 0;
+        this.ty = 0;
+        this.isDragging = false;
+        this.startX = 0;
+        this.startY = 0;
+        this.minScale = 0.5;
+        this.maxScale = 8.0;
+
+        if (!this.svg || !this.group) return;
+        this.initEvents();
+      }}
+
+      updateTransform(smooth = false) {{
+        this.group.style.transition = smooth ? 'transform 0.25s ease-out' : 'none';
+        this.group.style.transform = `translate(${{this.tx}}px, ${{this.ty}}px) scale(${{this.scale}})`;
+        if (this.badge) this.badge.textContent = Math.round(this.scale * 100) + '%';
+      }}
+
+      zoomAt(factor, clientX, clientY) {{
+        const rect = this.container.getBoundingClientRect();
+        const cx = clientX !== undefined ? clientX - rect.left - rect.width / 2 : 0;
+        const cy = clientY !== undefined ? clientY - rect.top - rect.height / 2 : 0;
+
+        const oldScale = this.scale;
+        let newScale = Math.min(Math.max(this.scale * factor, this.minScale), this.maxScale);
+        if (newScale === oldScale) return;
+
+        this.tx = cx - (cx - this.tx) * (newScale / oldScale);
+        this.ty = cy - (cy - this.ty) * (newScale / oldScale);
+        this.scale = newScale;
+        this.updateTransform(false);
+      }}
+
+      zoomIn() {{ this.zoomAt(1.25); }}
+      zoomOut() {{ this.zoomAt(0.8); }}
+      reset() {{
+        this.scale = 1.0;
+        this.tx = 0;
+        this.ty = 0;
+        this.updateTransform(true);
+      }}
+
+      initEvents() {{
+        this.container.addEventListener('wheel', (e) => {{
+          e.preventDefault();
+          const factor = e.deltaY < 0 ? 1.12 : 0.89;
+          this.zoomAt(factor, e.clientX, e.clientY);
+        }}, {{ passive: false }});
+
+        this.container.addEventListener('mousedown', (e) => {{
+          if (e.button !== 0) return;
+          this.isDragging = true;
+          this.container.style.cursor = 'grabbing';
+          this.startX = e.clientX - this.tx;
+          this.startY = e.clientY - this.ty;
+        }});
+
+        window.addEventListener('mousemove', (e) => {{
+          if (!this.isDragging) return;
+          this.tx = e.clientX - this.startX;
+          this.ty = e.clientY - this.startY;
+          this.updateTransform(false);
+        }});
+
+        window.addEventListener('mouseup', () => {{
+          if (this.isDragging) {{
+            this.isDragging = false;
+            this.container.style.cursor = 'grab';
+          }}
+        }});
+      }}
+    }}
+
+    let chartPanZoom;
+
     // Initialization
     window.addEventListener('DOMContentLoaded', () => {{
       updateBreadcrumbs();
       selectNode('root');
       renderSunburst();
+      chartPanZoom = new ChartPanZoom();
     }});
   </script>
 </body>
