@@ -45,7 +45,8 @@
 
     /* Container */
     .container {
-      max-width: 1440px;
+      max-width: 1720px;
+      width: 96%;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -786,81 +787,141 @@
       color: #FFFFFF;
     }
 
-    /* Statistical Metrics Guide Card */
-    details.metrics-guide-card {
+    /* Two-Column Responsive Layout */
+    .hierarchy-main-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 460px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .hierarchy-main-layout.collapsed-sidebar {
+      grid-template-columns: 1fr;
+    }
+
+    .tree-column {
+      min-width: 0;
+    }
+
+    /* Dedicated Sticky Sidebar for Mathematical & Statistical Guide */
+    .hierarchy-sidebar {
+      position: sticky;
+      top: 76px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-light) transparent;
+      padding-right: 4px;
+      transition: opacity 0.2s ease;
+    }
+
+    .hierarchy-sidebar.hidden-sidebar {
+      display: none !important;
+    }
+
+    .hierarchy-sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .hierarchy-sidebar::-webkit-scrollbar-thumb {
+      background: var(--border-light);
+      border-radius: 4px;
+    }
+
+    @media (max-width: 1360px) {
+      .hierarchy-main-layout {
+        grid-template-columns: minmax(0, 1fr) 420px;
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .hierarchy-main-layout {
+        grid-template-columns: 1fr;
+      }
+      .hierarchy-sidebar {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+        margin-top: 24px;
+      }
+    }
+
+    /* Statistical Metrics Guide Panel (Sidebar Mode) */
+    .metrics-guide-panel {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
       overflow: hidden;
-      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
     }
 
-    details.metrics-guide-card:hover {
-      border-color: var(--border-light);
-    }
-
-    summary.metrics-guide-summary {
-      list-style: none;
-      cursor: pointer;
+    .metrics-guide-header {
       padding: 16px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.06) 0%, transparent 100%);
+      gap: 12px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.08) 0%, rgba(14, 22, 38, 0.95) 100%);
+      border-bottom: 1px solid var(--border-subtle);
       user-select: none;
-    }
-
-    summary.metrics-guide-summary::-webkit-details-marker {
-      display: none;
     }
 
     .guide-summary-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .guide-icon {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
+      line-height: 1;
     }
 
     .guide-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: #FFFFFF;
       margin: 0;
+      line-height: 1.25;
     }
 
     .guide-subtitle {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
-    .guide-toggle-btn {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-bright);
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      white-space: nowrap;
+    .guide-close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1.2rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .guide-close-btn:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .guide-body {
-      padding: 20px;
-      border-top: 1px solid var(--border-subtle);
-      background: rgba(7, 11, 20, 0.5);
+      padding: 16px;
+      background: rgba(7, 11, 20, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    .guide-sidebar-stack {
+      display: flex;
+      flex-direction: column;
       gap: 16px;
     }
 
@@ -872,24 +933,35 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .guide-item:hover {
+      border-color: var(--border-light);
+      box-shadow: var(--shadow-sm);
     }
 
     .guide-item-header {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .guide-item-header h4 {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: #FFFFFF;
       margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .guide-tag {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.70rem;
       font-weight: 700;
       text-transform: uppercase;
       padding: 3px 8px;
@@ -909,14 +981,16 @@
 
     .guide-item math[display="block"] {
       display: block;
-      margin: 8px 0 12px;
-      padding: 10px 14px;
-      background: rgba(0, 0, 0, 0.45);
+      margin: 6px 0 10px;
+      padding: 10px 12px;
+      background: rgba(0, 0, 0, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-sm);
       overflow-x: auto;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
+      line-height: 1.4;
       color: #F1F5F9;
+      scrollbar-width: thin;
     }
 
     .guide-item math[display="inline"] {
@@ -926,7 +1000,7 @@
     }
 
     .guide-item p {
-      font-size: 0.82rem;
+      font-size: 0.80rem;
       color: var(--text-muted);
       line-height: 1.5;
       margin: 0;
@@ -1037,7 +1111,7 @@
 
         <!-- Accordion Toggles -->
         <div class="btn-group">
-          <button class="control-btn" id="toggleGuideBtn" onclick="toggleMetricsGuide()">📐 Metrics Guide</button>
+          <button class="control-btn active" id="toggleGuideBtn" onclick="toggleMetricsGuide()">📐 Metrics Guide</button>
           <button class="control-btn" id="expandAllBtn">Expand All</button>
           <button class="control-btn" id="collapseAllBtn">Collapse All</button>
         </div>
@@ -1047,154 +1121,12 @@
     </div>
   </div>
 
-  <!-- Main Hierarchical Tree Container -->
+  <!-- Main Hierarchical Tree & Math Guide Container -->
   <main class="container">
-
-    <!-- Statistical Metrics & Mathematical Notation Guide Banner -->
-    <details class="metrics-guide-card" id="metricsGuideCard" open>
-      <summary class="metrics-guide-summary">
-        <div class="guide-summary-left">
-          <span class="guide-icon">📐</span>
-          <div>
-            <h3 class="guide-title">Statistical Metrics &amp; Mathematical Notation Guide</h3>
-            <div class="guide-subtitle">Definitions, continuous formulations, and interpretations for Corpus Prior, Intra-Pillar Cohesion, Macro Conditional Share, and Sub-Macro Aggregation</div>
-          </div>
-        </div>
-        <span class="guide-toggle-btn">Toggle Explanations ▼</span>
-      </summary>
-      <div class="guide-body">
-        <div class="guide-grid">
-          <!-- Card 1: Corpus Prior -->
-          <div class="guide-item">
-            <div class="guide-item-header">
-              <span class="guide-tag tag-prior">Corpus Prior</span>
-              <h4>Corpus Prior Probability <math display="inline"><mo>Pr</mo><mo>(</mo><mi>M</mi><mo>)</mo></math> &amp; <math display="inline"><mo>Pr</mo><mo>(</mo><mi>F</mi><mo>)</mo></math></h4>
-            </div>
-            <math display="block">
-              <mtable columnalign="left" displaystyle="true">
-                <mtr>
-                  <mtd>
-                    <mo>Pr</mo><mo>(</mo><msub><mi>M</mi><mi>k</mi></msub><mo>)</mo>
-                    <mo>=</mo>
-                    <mfrac><mn>1</mn><mi>N</mi></mfrac>
-                    <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
-                    <mfrac>
-                      <mrow><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><mi>k</mi></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>macro</mtext></msub></mrow></mfenced></mrow>
-                      <mrow><munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>0</mn></mrow><mn>12</mn></munderover><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><mi>m</mi></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>macro</mtext></msub></mrow></mfenced></mrow>
-                    </mfrac>
-                  </mtd>
-                </mtr>
-                <mtr>
-                  <mtd>
-                    <mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mi>j</mi></msub><mo>)</mo>
-                    <mo>=</mo>
-                    <mfrac><mn>1</mn><mi>N</mi></mfrac>
-                    <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
-                    <mfrac>
-                      <mrow><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><msub><mi>F</mi><mi>j</mi></msub></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>facet</mtext></msub></mrow></mfenced></mrow>
-                      <mrow><munderover><mo>∑</mo><mrow><mi>f</mi><mo>=</mo><mn>0</mn></mrow><mn>49</mn></munderover><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><msub><mi>F</mi><mi>f</mi></msub></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>facet</mtext></msub></mrow></mfenced></mrow>
-                    </mfrac>
-                  </mtd>
-                </mtr>
-              </mtable>
-            </math>
-            <p><strong>What it measures:</strong> The unconditioned expected probability mass of drawing a poem associated with Macro Pillar <math display="inline"><msub><mi>M</mi><mi>k</mi></msub></math> or Granular Facet <math display="inline"><msub><mi>F</mi><mi>j</mi></msub></math> across all <math display="inline"><mi>N</mi><mo>=</mo><mn>8,955</mn></math> poems (calibrated at <math display="inline"><msub><mi>τ</mi><mtext>macro</mtext></msub><mo>=</mo><mn>0.10</mn></math> and <math display="inline"><msub><mi>τ</mi><mtext>facet</mtext></msub><mo>=</mo><mn>0.08</mn></math>).</p>
-            <p><strong>Contrast with Discrete Count %:</strong> Discrete share (<math display="inline"><msub><mi>N</mi><mi>k</mi></msub><mo>/</mo><mi>N</mi></math>) tallies only poems where Macro <math display="inline"><mi>k</mi></math> is the single discrete <math display="inline"><mo>arg</mo><mo>max</mo></math> winner. The Corpus Prior integrates continuous softmax affinities across the entire corpus, capturing secondary affinities of polythematic verses and downweighting abstentions.</p>
-          </div>
-
-          <!-- Card 2: Cohesion -->
-          <div class="guide-item">
-            <div class="guide-item-header">
-              <span class="guide-tag tag-cohesion">Cohesion</span>
-              <h4>Intra-Pillar Semantic Cohesion</h4>
-            </div>
-            <math display="block">
-              <mrow>
-                <mtext>Cohesion</mtext><mo>(</mo><msub><mi>M</mi><mi>k</mi></msub><mo>)</mo>
-                <mo>=</mo>
-                <mfrac>
-                  <mn>2</mn>
-                  <mrow><mo>|</mo><msub><mi>F</mi><mi>k</mi></msub><mo>|</mo><mo>·</mo><mo>(</mo><mo>|</mo><msub><mi>F</mi><mi>k</mi></msub><mo>|</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow>
-                </mfrac>
-                <munder><mo>∑</mo><mrow><msub><mi>f</mi><mi>i</mi></msub><mo>&lt;</mo><msub><mi>f</mi><mi>j</mi></msub><mo>∈</mo><msub><mi>F</mi><mi>k</mi></msub></mrow></munder>
-                <mo>cos</mo><mfenced><mrow><msub><mi mathvariant="bold">c</mi><msub><mi>f</mi><mi>i</mi></msub></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><msub><mi>f</mi><mi>j</mi></msub></msub></mrow></mfenced>
-                <mspace width="1em"/>
-                <mo>∈</mo>
-                <mo>[</mo><mn>0.0</mn><mo>,</mo><mspace width="0.2em"/><mn>1.0</mn><mo>]</mo>
-              </mrow>
-            </math>
-            <p><strong>What it measures:</strong> The average pairwise cosine similarity between all constituent granular facet centroids belonging to Macro Pillar <math display="inline"><msub><mi>M</mi><mi>k</mi></msub></math> in 1,024-dimensional Jina-v3 semantic space (<math display="inline"><mn>1.0</mn></math> for single-facet pillars).</p>
-            <p><strong>Interpretation:</strong> Ranges from <math display="inline"><mn>0.0</mn></math> to <math display="inline"><mn>1.0</mn></math> (corpus mean = <math display="inline"><mn>0.838</mn></math>). High values (<math display="inline"><mn>0.82</mn></math> to <math display="inline"><mn>0.89</mn></math>) prove that constituent sub-movements occupy a tight, contiguous geometric basin on the unit hypersphere, validating that the pillar represents a cohesive literary tradition.</p>
-          </div>
-
-          <!-- Card 3: Macro Cond -->
-          <div class="guide-item">
-            <div class="guide-item-header">
-              <span class="guide-tag tag-cond">Macro Cond</span>
-              <h4>Conditional Probability in Macro <math display="inline"><mo>Pr</mo><mo>(</mo><mi>F</mi><mo>∣</mo><mi>M</mi><mo>)</mo></math></h4>
-            </div>
-            <math display="block">
-              <mrow>
-                <mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mi>j</mi></msub><mo>∣</mo><msub><mi>M</mi><mi>k</mi></msub><mo>)</mo>
-                <mo>=</mo>
-                <mfrac>
-                  <mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mi>j</mi></msub><mo>)</mo></mrow>
-                  <mrow><munder><mo>∑</mo><mrow><mi>f</mi><mo>∈</mo><msub><mi>M</mi><mi>k</mi></msub></mrow></munder><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mi>f</mi></msub><mo>)</mo></mrow>
-                </mfrac>
-                <mo>,</mo>
-                <mspace width="2em"/>
-                <munder><mo>∑</mo><mrow><mi>f</mi><mo>∈</mo><msub><mi>M</mi><mi>k</mi></msub></mrow></munder><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mi>f</mi></msub><mo>∣</mo><msub><mi>M</mi><mi>k</mi></msub><mo>)</mo>
-                <mo>≡</mo>
-                <mn>1.000</mn>
-                <mspace width="0.4em"/>
-                <mo>(</mo><mn>100</mn><mo>%</mo><mo>)</mo>
-              </mrow>
-            </math>
-            <p><strong>What it measures:</strong> The relative proportion of thematic probability mass that a granular facet contributes to its parent macro pillar.</p>
-            <p><strong>Interpretation:</strong> Across all constituent facets of any given macro pillar, <math display="inline"><mtext>macro cond</mtext></math> sums to exactly <math display="inline"><mn>100.0</mn><mo>%</mo></math>. For example, <math display="inline"><mn>58.8</mn><mo>%</mo></math> indicates that this facet accounts for <math display="inline"><mn>58.8</mn><mo>%</mo></math> of its parent macro pillar's total volume.</p>
-          </div>
-
-          <!-- Card 4: Share > 100% -->
-          <div class="guide-item">
-            <div class="guide-item-header">
-              <span class="guide-tag tag-share">Share &gt; 100%</span>
-              <h4>Why Sub-Macro Share Sometimes Exceeds <math display="inline"><mn>100</mn><mo>%</mo></math></h4>
-            </div>
-            <math display="block">
-              <mtable columnalign="left" displaystyle="true">
-                <mtr>
-                  <mtd>
-                    <mtext>Share</mtext><mo>(</mo><msub><mi>S</mi><mi>a</mi></msub><mo>)</mo>
-                    <mo>=</mo>
-                    <munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>S</mi><mi>a</mi></msub></mrow></munder>
-                    <mo>Pr</mo><mfenced><mrow><msub><mi>F</mi><mi>j</mi></msub><mo>∣</mo><msub><mi>M</mi><mrow><mtext>parent</mtext><mo>(</mo><mi>j</mi><mo>)</mo></mrow></msub></mrow></mfenced>
-                    <mspace width="1.5em"/>
-                    <mo>[</mo><mtext>Disjoint Denominators</mtext><mo>]</mo>
-                  </mtd>
-                </mtr>
-                <mtr>
-                  <mtd>
-                    <mtext>Example M0.A</mtext><mo>:</mo>
-                    <mspace width="0.5em"/>
-                    <munder><munder><mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>1</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>9</mn></msub><mo>)</mo></mrow><mo>⏟</mo></munder><mrow><mn>58.8</mn><mo>%</mo></mrow></munder>
-                    <mo>+</mo>
-                    <munder><munder><mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>8</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>0</mn></msub><mo>)</mo></mrow><mo>⏟</mo></munder><mrow><mn>36.7</mn><mo>%</mo></mrow></munder>
-                    <mo>+</mo>
-                    <munder><munder><mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>9</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>12</mn></msub><mo>)</mo></mrow><mo>⏟</mo></munder><mrow><mn>8.4</mn><mo>%</mo></mrow></munder>
-                    <mo>=</mo>
-                    <mn>103.8</mn><mo>%</mo>
-                  </mtd>
-                </mtr>
-              </mtable>
-            </math>
-            <p><strong>1. Cross-Macro Conditioning:</strong> In the sub-macro catalog, exploratory sub-genres (such as M0.A <em>Chivalric Romance &amp; Ballad Saga</em>) synthesize fine-grained facets that span related poetic traditions across multiple macro clusters. Because each facet's conditional probability was computed relative to its own parent cluster's denominator (<math display="inline"><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>1</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>9</mn></msub><mo>)</mo><mo>=</mo><mn>58.8</mn><mo>%</mo></math>, <math display="inline"><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>8</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><mn>36.7</mn><mo>%</mo></math>, <math display="inline"><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>9</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>12</mn></msub><mo>)</mo><mo>=</mo><mn>8.4</mn><mo>%</mo></math>), summing across differing conditioning sets produces a total not mathematically bounded by <math display="inline"><mn>100</mn><mo>%</mo></math>.</p>
-            <p><strong>2. Polythematic Multi-Label Overlap:</strong> In continuous topic discovery, <math display="inline"><mn>35.5</mn><mo>%</mo></math> of poems (<math display="inline"><mn>3,182</mn></math> poems) bridge multiple literary movements. When poems possess dual membership across intersecting sub-genres, cumulative poem count across sub-macros can naturally exceed the single-label discrete count of the parent pillar.</p>
-          </div>
-        </div>
-      </div>
-    </details>
-
-    <div class="tree-container" id="treeContainer">
+    <div class="hierarchy-main-layout">
+      <!-- Left Column: Hierarchical Tree Container -->
+      <section class="tree-column">
+        <div class="tree-container" id="treeContainer">
 
       <!-- MACRO CARD 0 -->
       <details open class="macro-card" data-macro-id="0" data-poem-count="874" data-cohesion="0.8679" data-prior="0.0867" style="--pillar-color: #E11D48; --pillar-light: #FDA4AF; --pillar-dark: #9F1239;">
@@ -7077,7 +7009,178 @@
         </div><!-- /.macro-body -->
       </details><!-- /.macro-card -->
 
-    </div><!-- /#treeContainer -->
+        </div><!-- /#treeContainer -->
+      </section><!-- /.tree-column -->
+
+      <!-- Right Column: Dedicated Sticky Mathematical Notation & Statistical Metric Guide -->
+      <aside class="hierarchy-sidebar" id="hierarchySidebar">
+        <div class="metrics-guide-panel" id="metricsGuideCard">
+          <div class="metrics-guide-header">
+            <div class="guide-summary-left">
+              <span class="guide-icon">📐</span>
+              <div>
+                <h3 class="guide-title">Metric &amp; Math Notation Guide</h3>
+                <div class="guide-subtitle">Definitions, continuous formulations &amp; interpretations</div>
+              </div>
+            </div>
+            <button class="guide-close-btn" onclick="toggleMetricsGuide()" title="Hide Metric Guide" aria-label="Close sidebar">✕</button>
+          </div>
+          <div class="guide-body">
+            <div class="guide-sidebar-stack">
+
+              <!-- Card 1: Corpus Prior -->
+              <div class="guide-item">
+                <div class="guide-item-header">
+                  <span class="guide-tag tag-prior">Corpus Prior</span>
+                  <h4>Corpus Prior Probability <math display="inline"><mo>Pr</mo><mo>(</mo><mi>M</mi><mo>)</mo></math> &amp; <math display="inline"><mo>Pr</mo><mo>(</mo><mi>F</mi><mo>)</mo></math></h4>
+                </div>
+                <math display="block">
+                  <mtable columnalign="left" displaystyle="true">
+                    <mtr>
+                      <mtd>
+                        <mo>Pr</mo><mo>(</mo><msub><mi>M</mi><mi>k</mi></msub><mo>)</mo>
+                        <mo>=</mo>
+                        <mfrac><mn>1</mn><mi>N</mi></mfrac>
+                        <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+                        <mfrac>
+                          <mrow><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><mi>k</mi></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>macro</mtext></msub></mrow></mfenced></mrow>
+                          <mrow><munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>0</mn></mrow><mn>12</mn></munderover><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><mi>m</mi></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>macro</mtext></msub></mrow></mfenced></mrow>
+                        </mfrac>
+                      </mtd>
+                    </mtr>
+                    <mtr>
+                      <mtd style="padding-top: 8px;">
+                        <mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mi>j</mi></msub><mo>)</mo>
+                        <mo>=</mo>
+                        <mfrac><mn>1</mn><mi>N</mi></mfrac>
+                        <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+                        <mfrac>
+                          <mrow><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><msub><mi>F</mi><mi>j</mi></msub></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>facet</mtext></msub></mrow></mfenced></mrow>
+                          <mrow><munderover><mo>∑</mo><mrow><mi>f</mi><mo>=</mo><mn>0</mn></mrow><mn>49</mn></munderover><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><msub><mi>F</mi><mi>f</mi></msub></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>facet</mtext></msub></mrow></mfenced></mrow>
+                        </mfrac>
+                      </mtd>
+                    </mtr>
+                  </mtable>
+                </math>
+                <p><strong>What it measures:</strong> The continuous expected probability mass of drawing a poem associated with Macro Pillar <math display="inline"><msub><mi>M</mi><mi>k</mi></msub></math> or Granular Facet <math display="inline"><msub><mi>F</mi><mi>j</mi></msub></math> across all <math display="inline"><mi>N</mi><mo>=</mo><mn>8,955</mn></math> poems (calibrated at <math display="inline"><msub><mi>τ</mi><mtext>macro</mtext></msub><mo>=</mo><mn>0.10</mn></math> and <math display="inline"><msub><mi>τ</mi><mtext>facet</mtext></msub><mo>=</mo><mn>0.08</mn></math>).</p>
+                <p><strong>Contrast with Discrete Count %:</strong> Discrete share (<math display="inline"><msub><mi>N</mi><mi>k</mi></msub><mo>/</mo><mi>N</mi></math>) tallies only poems where Macro <math display="inline"><mi>k</mi></math> is the single discrete <math display="inline"><mo>arg</mo><mo>max</mo></math> winner. The Corpus Prior integrates continuous softmax affinities across the entire corpus, capturing secondary affinities of polythematic verses and downweighting abstentions.</p>
+              </div>
+
+              <!-- Card 2: Cohesion -->
+              <div class="guide-item">
+                <div class="guide-item-header">
+                  <span class="guide-tag tag-cohesion">Cohesion</span>
+                  <h4>Intra-Pillar Semantic Cohesion</h4>
+                </div>
+                <math display="block">
+                  <mtable columnalign="left" displaystyle="true">
+                    <mtr>
+                      <mtd>
+                        <mtext>Cohesion</mtext><mo>(</mo><msub><mi>M</mi><mi>k</mi></msub><mo>)</mo>
+                        <mo>=</mo>
+                        <mfrac>
+                          <mn>2</mn>
+                          <mrow><mo>|</mo><msub><mi>F</mi><mi>k</mi></msub><mo>|</mo><mo>·</mo><mo>(</mo><mo>|</mo><msub><mi>F</mi><mi>k</mi></msub><mo>|</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow>
+                        </mfrac>
+                        <munder><mo>∑</mo><mrow><msub><mi>f</mi><mi>i</mi></msub><mo>&lt;</mo><msub><mi>f</mi><mi>j</mi></msub><mo>∈</mo><msub><mi>F</mi><mi>k</mi></msub></mrow></munder>
+                        <mo>cos</mo><mfenced><mrow><msub><mi mathvariant="bold">c</mi><msub><mi>f</mi><mi>i</mi></msub></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><msub><mi>f</mi><mi>j</mi></msub></msub></mrow></mfenced>
+                      </mtd>
+                    </mtr>
+                    <mtr>
+                      <mtd style="padding-top: 6px;">
+                        <mtext style="font-size:0.82em; color:var(--text-dim);">Bounds: </mtext>
+                        <mtext>Cohesion</mtext><mo>∈</mo><mo>[</mo><mn>0.0</mn><mo>,</mo><mspace width="0.2em"/><mn>1.0</mn><mo>]</mo>
+                        <mspace width="0.6em"/>
+                        <mo>(</mo><mn>1.0</mn><mtext> if </mtext><mo>|</mo><msub><mi>F</mi><mi>k</mi></msub><mo>|</mo><mo>=</mo><mn>1</mn><mo>)</mo>
+                      </mtd>
+                    </mtr>
+                  </mtable>
+                </math>
+                <p><strong>What it measures:</strong> The average pairwise cosine similarity between all constituent granular facet centroids belonging to Macro Pillar <math display="inline"><msub><mi>M</mi><mi>k</mi></msub></math> in 1,024-dimensional Jina-v3 semantic space (<math display="inline"><mn>1.0</mn></math> for single-facet pillars).</p>
+                <p><strong>Interpretation:</strong> Ranges from <math display="inline"><mn>0.0</mn></math> to <math display="inline"><mn>1.0</mn></math> (corpus mean = <math display="inline"><mn>0.838</mn></math>). High values (<math display="inline"><mn>0.82</mn></math> to <math display="inline"><mn>0.89</mn></math>) prove that constituent sub-movements occupy a tight, contiguous geometric basin on the unit hypersphere, validating that the pillar represents a cohesive literary tradition.</p>
+              </div>
+
+              <!-- Card 3: Macro Cond -->
+              <div class="guide-item">
+                <div class="guide-item-header">
+                  <span class="guide-tag tag-cond">Macro Cond</span>
+                  <h4>Conditional Probability in Macro <math display="inline"><mo>Pr</mo><mo>(</mo><mi>F</mi><mo>∣</mo><mi>M</mi><mo>)</mo></math></h4>
+                </div>
+                <math display="block">
+                  <mtable columnalign="left" displaystyle="true">
+                    <mtr>
+                      <mtd>
+                        <mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mi>j</mi></msub><mo>∣</mo><msub><mi>M</mi><mi>k</mi></msub><mo>)</mo>
+                        <mo>=</mo>
+                        <mfrac>
+                          <mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mi>j</mi></msub><mo>)</mo></mrow>
+                          <mrow><munder><mo>∑</mo><mrow><mi>f</mi><mo>∈</mo><msub><mi>M</mi><mi>k</mi></msub></mrow></munder><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mi>f</mi></msub><mo>)</mo></mrow>
+                        </mfrac>
+                      </mtd>
+                    </mtr>
+                    <mtr>
+                      <mtd style="padding-top: 6px;">
+                        <munder><mo>∑</mo><mrow><mi>f</mi><mo>∈</mo><msub><mi>M</mi><mi>k</mi></msub></mrow></munder><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mi>f</mi></msub><mo>∣</mo><msub><mi>M</mi><mi>k</mi></msub><mo>)</mo>
+                        <mo>≡</mo>
+                        <mn>1.000</mn>
+                        <mspace width="0.4em"/>
+                        <mo>(</mo><mn>100.0</mn><mo>%</mo><mo>)</mo>
+                      </mtd>
+                    </mtr>
+                  </mtable>
+                </math>
+                <p><strong>What it measures:</strong> The relative proportion of thematic probability mass that a granular facet contributes to its parent macro pillar.</p>
+                <p><strong>Interpretation:</strong> Across all constituent facets of any given macro pillar, <math display="inline"><mtext>macro cond</mtext></math> sums to exactly <math display="inline"><mn>100.0</mn><mo>%</mo></math>. For example, <math display="inline"><mn>58.8</mn><mo>%</mo></math> indicates that this facet accounts for <math display="inline"><mn>58.8</mn><mo>%</mo></math> of its parent macro pillar's total volume.</p>
+              </div>
+
+              <!-- Card 4: Share > 100% -->
+              <div class="guide-item">
+                <div class="guide-item-header">
+                  <span class="guide-tag tag-share">Share &gt; 100%</span>
+                  <h4>Why Sub-Macro Share Sometimes Exceeds <math display="inline"><mn>100</mn><mo>%</mo></math></h4>
+                </div>
+                <math display="block">
+                  <mtable columnalign="left" displaystyle="true">
+                    <mtr>
+                      <mtd>
+                        <mtext>Share</mtext><mo>(</mo><msub><mi>S</mi><mi>a</mi></msub><mo>)</mo>
+                        <mo>=</mo>
+                        <munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>S</mi><mi>a</mi></msub></mrow></munder>
+                        <mo>Pr</mo><mfenced><mrow><msub><mi>F</mi><mi>j</mi></msub><mo>∣</mo><msub><mi>M</mi><mrow><mtext>parent</mtext><mo>(</mo><mi>j</mi><mo>)</mo></mrow></msub></mrow></mfenced>
+                      </mtd>
+                    </mtr>
+                    <mtr>
+                      <mtd style="padding-top: 4px;">
+                        <mtext style="font-size:0.80em; color:var(--text-dim);">[Disjoint Conditioning Denominators]</mtext>
+                      </mtd>
+                    </mtr>
+                    <mtr>
+                      <mtd style="padding-top: 8px;">
+                        <mtext>Example M0.A</mtext><mo>:</mo>
+                      </mtd>
+                    </mtr>
+                    <mtr>
+                      <mtd style="padding-top: 4px;">
+                        <munder><munder><mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>1</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>9</mn></msub><mo>)</mo></mrow><mo>⏟</mo></munder><mrow><mn>58.8</mn><mo>%</mo></mrow></munder>
+                        <mo>+</mo>
+                        <munder><munder><mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>8</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>0</mn></msub><mo>)</mo></mrow><mo>⏟</mo></munder><mrow><mn>36.7</mn><mo>%</mo></mrow></munder>
+                        <mo>+</mo>
+                        <munder><munder><mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>9</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>12</mn></msub><mo>)</mo></mrow><mo>⏟</mo></munder><mrow><mn>8.4</mn><mo>%</mo></mrow></munder>
+                        <mo>=</mo>
+                        <mn>103.8</mn><mo>%</mo>
+                      </mtd>
+                    </mtr>
+                  </mtable>
+                </math>
+                <p><strong>1. Cross-Macro Conditioning:</strong> In the sub-macro catalog, exploratory sub-genres (such as M0.A <em>Chivalric Romance &amp; Ballad Saga</em>) synthesize fine-grained facets that span related poetic traditions across multiple macro clusters. Because each facet's conditional probability was computed relative to its own parent cluster's denominator (<math display="inline"><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>1</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>9</mn></msub><mo>)</mo><mo>=</mo><mn>58.8</mn><mo>%</mo></math>, <math display="inline"><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>8</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><mn>36.7</mn><mo>%</mo></math>, <math display="inline"><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>9</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>12</mn></msub><mo>)</mo><mo>=</mo><mn>8.4</mn><mo>%</mo></math>), summing across differing conditioning sets produces a total not mathematically bounded by <math display="inline"><mn>100</mn><mo>%</mo></math>.</p>
+                <p><strong>2. Polythematic Multi-Label Overlap:</strong> In continuous topic discovery, <math display="inline"><mn>35.5</mn><mo>%</mo></math> of poems (<math display="inline"><mn>3,182</mn></math> poems) bridge multiple literary movements. When poems possess dual membership across intersecting sub-genres, cumulative poem count across sub-macros can naturally exceed the single-label discrete count of the parent pillar.</p>
+              </div>
+
+            </div><!-- /.guide-sidebar-stack -->
+          </div><!-- /.guide-body -->
+        </div><!-- /.metrics-guide-panel -->
+      </aside><!-- /#hierarchySidebar -->
+    </div><!-- /.hierarchy-main-layout -->
   </main>
 
   <!-- Detailed Facet Modal Dialog -->
@@ -7212,8 +7315,14 @@
     }
 
     function toggleMetricsGuide() {
-      const g = document.getElementById('metricsGuideCard');
-      if (g) g.open = !g.open;
+      const sidebar = document.getElementById('hierarchySidebar');
+      const layout = document.querySelector('.hierarchy-main-layout');
+      const btn = document.getElementById('toggleGuideBtn');
+      if (sidebar && layout) {
+        const isHidden = sidebar.classList.toggle('hidden-sidebar');
+        layout.classList.toggle('collapsed-sidebar', isHidden);
+        if (btn) btn.classList.toggle('active', !isHidden);
+      }
     }
 
     // Search and Real-time Filter
