@@ -143,7 +143,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             "tag": "Data Preparation",
             "script": "scripts/10_parse_gutenberg_poetry.py",
             "rationale": (
-                "<p>Standard topic models deployed on historical literary corpora encounter severe <strong>editorial capture</strong>. "
+                "<p>Topic models applied to historical literary corpora can encounter <strong>editorial capture</strong>. "
                 "19th-century poetry collections digitized from Project Gutenberg or Victorian anthologies contain extensive "
                 "<a href=\"https://press.princeton.edu/books/hardcover/9780691015187/the-textual-condition\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"McGann, J. (1991). The Textual Condition. Princeton University Press.\">editorial apparatus [McGann, 1991] ↗</a>: "
                 "posthumous compilation prefaces, volume markers, canto headers, and bracketed editor commentary "
@@ -152,11 +152,11 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "In early single-tier experiments, Percy Bysshe Shelley's poetry collapsed into an isolated editorial island where 'Shelley' was essentially a topic of its own.</p>"
             ),
             "callout": (
-                "<strong>The Cleansing Architecture:</strong> Rigorous "
-                "<a href=\"https://nlp.stanford.edu/IR-book/html/htmledition/tokenization-1.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Manning, C. D., Raghavan, P., & Schütze, H. (2008). Introduction to Information Retrieval. Cambridge University Press.\">text normalization regex filters [Manning et al., 2008] ↗</a> "
-                "banished all bracketed commentary, editorial footnotes, and publication headers before vectorization. "
-                "As a result, Shelley's 302 poems distributed organically across 10 genuine literary traditions "
-                "(Chivalric Romance, Renaissance Verse Tragedy, Sacred Sonnets, Elegies, etc.) with <strong>zero author-captured pillars</strong> corpus-wide."
+                "<strong>Normalization Filter:</strong> Regular expression filters "
+                "<a href=\"https://nlp.stanford.edu/IR-book/html/htmledition/tokenization-1.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Manning, C. D., Raghavan, P., & Schütze, H. (2008). Introduction to Information Retrieval. Cambridge University Press.\">[Manning et al., 2008] ↗</a> "
+                "removed bracketed commentary, editorial footnotes, and volume headers prior to vectorization. "
+                "Following this step, Shelley's 302 poems distributed across 10 distinct thematic categories "
+                "(including narrative romance, verse tragedy, and elegies), avoiding author-specific clustering artifacts."
             ),
             "mathTitle": "Editorial Apparatus Cleansing Set-Theoretic Filter",
             "mathML": """
@@ -236,9 +236,9 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "(<code>jinaai/jina-embeddings-v3</code>).</p>"
                 "<p>Unlike legacy architectures constrained to 512 tokens (which truncated 13.0% of historical poems mid-canto), Jina-v3 provides an "
                 "<strong>8,192-token context window</strong> with task-specific <a href=\"https://arxiv.org/abs/2106.09685\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Hu, E. J., et al. (2021). LoRA: Low-Rank Adaptation of Large Language Models. ICLR 2022.\">LoRA adapters [Hu et al., 2021] ↗</a> "
-                "(<code>task=\"text-matching\"</code>). This enables complete, unfragmented semantic representation of monumental long narrative verse "
+                "(<code>task=\"text-matching\"</code>). This enables complete semantic representation of long narrative verse "
                 "(such as Scott's <em>Marmion</em>, Morris's <em>Sigurd the Volsung</em>, and Spenser's <em>The Faerie Queene</em>).</p>"
-                "<p>However, raw transformer representations suffer from severe "
+                "<p>However, raw transformer representations exhibit "
                 "<a href=\"https://doi.org/10.18653/v1/D19-1006\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Ethayarajh, K. (2019). How Contextual are Contextualized Word Representations? Comparing the Geometry of BERT, ELMo, and GPT-2 Embeddings. EMNLP 2019.\">anisotropic cone geometry [Ethayarajh, 2019] ↗</a> "
                 "and the <a href=\"https://www.jmlr.org/papers/v11/radovanovic10a.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Radovanović, M., Nanopoulos, A., & Ivanović, M. (2010). Hubs in Space: Popular Nearest Neighbors in High-Dimensional Data. JMLR.\">high-dimensional hubness problem [Radovanović et al., 2010] ↗</a>: "
                 "embeddings collapse into a narrow cone in the high-dimensional vector space, creating an artificially high baseline cosine similarity "
@@ -348,8 +348,8 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             ],
             "io_spec": {
                 "work": "William Morris — The Story of Sigurd the Volsung and the Fall of the Niblungs (1876, Book I)",
-                "input_type": "Normalized Monumental Narrative Verse (2,450 Tokens)",
-                "input_desc": "Expansive heroic epic describing the hall of the Volsungs and the golden sword Branstock, exceeding legacy 512-token limits.",
+                "input_type": "Normalized Long Narrative Verse (2,450 Tokens)",
+                "input_desc": "Heroic epic narrative describing the hall of the Volsungs, exceeding legacy 512-token sequence limits.",
                 "input_sample": "There was a dwelling of Kings ere the world was waxen old;\nDukes were the door-wards there, and the roofs were thatched with gold...\nIn the midst of that hall of the Volsungs there stood an apple-tree great,\nWhose boughs were the hall-roof\'s timber, and the hall-folk held their state...",
                 "output_type": "Centered Unit Hypersphere Embedding e_i ∈ S^1023 ⊂ R^1024",
                 "output_desc": "Encoded via Jina-v3 8k window with task=\'text-matching\', centered by μ_corpus, and L2 normalized (||e_i||_2 = 1.0).",
@@ -364,8 +364,8 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             "tag": "Tier 2 Discovery",
             "script": "scripts/30_run_two_tier_discovery.py",
             "rationale": (
-                "<p>Standard single-tier topic discovery faces a fatal <strong>granularity dilemma</strong>: "
-                "setting resolution coarse collapses subtle historical motifs; setting resolution fine shatters overarching traditions.</p>"
+                "<p>Single-tier topic models encounter a trade-off in granularity: "
+                "setting coarse resolution can merge distinct sub-genres, whereas setting fine resolution risks fragmenting broader traditions.</p>"
                 f"<p>Alternative A resolves this by splitting the problem into two distinct tiers. <strong>Tier 2</strong> is purely inductive and high-resolution: "
                 "it projects the 1,024-dimensional centered embeddings using "
                 "<a href=\"https://arxiv.org/abs/1802.03426\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"McInnes, L., Healy, J., & Melville, J. (2018). UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction.\">UMAP [McInnes et al., 2018] ↗</a>, "
@@ -374,7 +374,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "with the <a href=\"https://doi.org/10.1109/ICDMW.2017.12\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"McInnes, L., & Healy, J. (2017). Accelerated Hierarchical Density Based Clustering. IEEE ICDMW 2017.\">'leaf' cluster selection method [McInnes & Healy, 2017] ↗</a>.</p>"
             ),
             "callout": (
-                "<strong>Why 'leaf' HDBSCAN?</strong> The default 'eom' (Excess of Mass) method aggressively merges neighboring sub-clusters into massive monolithic blobs. "
+                "<strong>Cluster Selection Strategy:</strong> The default 'eom' (Excess of Mass) method tends to merge neighboring sub-clusters into large aggregate clusters. "
                 "The 'leaf' method extracts clusters from the deepest persistent leaves of the cluster tree, preserving fine sub-motifs "
                 "(e.g., separating Whitman's <em>Sea-Drift</em> pelagic verse from Byron's naval romance). "
                 "Coherence is evaluated using the <a href=\"https://doi.org/10.1145/2684822.2685324\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Röder, M., Both, A., & Hinneburg, A. (2015). Exploring the Space of Topic Coherence Measures. WSDM 2015.\">Gensim C_v metric [Röder et al., 2015] ↗</a>."
@@ -482,7 +482,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "Standard TF-IDF treats each document independently; "
                 "<a href=\"https://arxiv.org/abs/2203.05794\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Grootendorst, M. (2022). BERTopic: Neural topic modeling with a class-based TF-IDF procedure.\">class-based TF-IDF (c-TF-IDF) [Grootendorst, 2022] ↗</a> "
                 "treats all poems assigned to cluster <em>c</em> as a single aggregated mega-document.</p>"
-                "<p>To prevent length bias from massive narrative poems (e.g., Scott's <em>Marmion</em>, Byron's <em>Don Juan</em>), we incorporate the "
+                "<p>To account for document length variance across narrative poems (e.g., Scott's <em>Marmion</em>, Byron's <em>Don Juan</em>), we incorporate the "
                 "<a href=\"https://trec.nist.gov/pubs/trec3/papers/city.ps.gz\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Robertson, S. E., et al. (1994). Okapi at TREC-3. NIST Special Publication 500-225.\">Okapi BM25 frequency smoothing model [Robertson et al., 1994] ↗</a>.</p>"
             ),
             "callout": (
@@ -586,10 +586,11 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             "script": "scripts/38_generate_hierarchical_dendrogram.py",
             "rationale": (
                 f"<p>To construct <strong>Tier 1 (Macro Thematic Pillars)</strong>, we agglomerate the {ctx['active_facets']} granular facet centroids. "
-                "A common alternative—<a href=\"https://doi.org/10.1080/01621459.1963.10500845\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Ward, J. H. (1963). Hierarchical Grouping to Optimize an Objective Function. JASA.\">Ward's minimum variance criterion [Ward, 1963] ↗</a>—was "
-                "rigorously evaluated and <strong>rejected</strong> because its objective penalty heavily penalizes large clusters and artificially forces equal cluster variance.</p>"
-                "<p>In 19th-century British and American poetry, narrative romance (Scott, Byron, Morris, Tennyson, Keats, Shelley) genuinely dominated publishing volume (68.2% of words). "
-                "Ward would artificially fracture narrative romance into unnatural pieces while forcing disparate small lyrical motifs into arbitrary unions.</p>"
+                "Ward's minimum variance criterion "
+                "<a href=\"https://doi.org/10.1080/01621459.1963.10500845\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Ward, J. H. (1963). Hierarchical Grouping to Optimize an Objective Function. JASA.\">[Ward, 1963] ↗</a> "
+                "was evaluated but not adopted, as its objective function penalizes cluster variance and tends to produce clusters of roughly equal scale.</p>"
+                "<p>In 19th-century British and American poetry, narrative romance represents an asymmetric share of published volume (approximately 19.1% of poems and 68.2% of words in the corpus). "
+                "Applying Ward's criterion divided this continuous genre into smaller units while grouping unrelated lyrical forms together.</p>"
                 "<p><strong>High-Dimensional Metric Re-evaluation:</strong> With the architectural upgrade from 384D MiniLM to 1,024D Jina-v3 embeddings, the geometric phenomenon of "
                 "<a href=\"https://en.wikipedia.org/wiki/Concentration_of_measure\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Measure concentration in high-dimensional Euclidean and spherical geometry\">measure concentration ↗</a> "
                 "causes pairwise cosine distances between cluster centroids to expand by approximately 1.13×. Re-evaluating the silhouette sweep across merge heights reveals that the natural distance cut "
@@ -600,7 +601,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "<a href=\"https://en.wikipedia.org/wiki/UPGMA\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Sokal, R. R., & Michener, C. D. (1958). A statistical method for evaluating systematic relationships. Univ. Kans. Sci. Bull.\">Average Linkage (UPGMA) [Sokal & Michener, 1958] ↗</a>. "
                 "Sweeping the distance cut threshold across the 1,024D parameter space confirms that <strong>d<sub>cut</sub> = 0.61</strong> matches the global plateau of the "
                 "<a href=\"https://doi.org/10.1016/0377-0427(87)90125-7\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. JCAM.\">Silhouette Coefficient [Rousseeuw, 1987] ↗</a> (<strong>0.185</strong>), "
-                "cleanly resolving <strong>13 Natural Macro Pillars</strong> with high cohesion (0.8379)."
+                "yielding <strong>13 Macro Thematic Pillars</strong> with mean cohesion 0.8379."
             ),
             "mathTitle": "Centered Average Linkage & 1,024D Calibrated Silhouette Maximization",
             "mathML": """
@@ -638,7 +639,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             "mathLatex": r"d(A, B) = \frac{1}{|A| \cdot |B|} \sum_{\mathbf{c}_i \in A, \mathbf{c}_j \in B} (1 - \langle \mathbf{c}_i, \mathbf{c}_j \rangle), \quad d_{\text{cut}}^* = \underset{d}{\arg\max} \; s(d) = 0.61 \implies s(0.61) = 0.185 \; (K=13)",
             "citations": [
                 {
-                    "term": "Ward's Minimum Variance Criterion (Evaluated & Rejected)",
+                    "term": "Ward's Minimum Variance Criterion (Evaluated Alternative)",
                     "authors": "Ward, Joe H.",
                     "year": "1963",
                     "title": "Hierarchical Grouping to Optimize an Objective Function",
@@ -689,7 +690,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             "tag": "Tier 1.5 Architecture",
             "script": "data/topics/two_tier_submacro_catalog.csv",
             "rationale": (
-                "<p><strong>Two-Tier Algorithmic Engine vs. Three-Tier Literary Taxonomy:</strong> A crucial architectural clarity must be emphasized. "
+                "<p><strong>Two-Tier Algorithmic Engine vs. Three-Tier Literary Taxonomy:</strong> An architectural distinction exists between the computational process and the resulting classification. "
                 "The <em>computational engine</em> operates in two distinct phases: bottom-up leaf HDBSCAN facet discovery (Tier 2) and top-down agglomerative linkage (Tier 1). "
                 "However, the <em>resulting literary taxonomy</em> is an explicit <strong>Three-Tier Hierarchical Ontology</strong>: "
                 "<strong>Level 1 (13 Macro Pillars)</strong> &rarr; <strong>Level 2 (30 Sub-Macro Movements)</strong> &rarr; <strong>Level 3 (50 Granular Facets)</strong> &rarr; <strong>Base (8,955 Historical Poems)</strong>.</p>"
@@ -779,7 +780,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             "io_spec": {
                 "work": "Felicia Hemans (Records of Woman, 1828) & John Keats (Endymion, 1818)",
                 "input_type": "Macro Pillar M0 Centroid & Constituent Facets (1,713 Poems)",
-                "input_desc": "A massive narrative cluster representing 19.13% of the historical corpus, containing distinct stylistic currents.",
+                "input_desc": "A narrative cluster representing 19.13% of the historical corpus, containing distinct stylistic currents.",
                 "input_sample": "Macro Pillar M0: 1,713 poems across 8 constituent granular facets.\nSample Verses:\n  - Keats: \'A thing of beauty is a joy for ever: / Its loveliness increases...\'\n  - Hemans: \'Her dark eyes flashing through their tears... Arabella Stuart...\'",
                 "output_type": "Tripartite Sub-Macro Decomposition (Level 2 of Three-Tier Hierarchy)",
                 "output_desc": "Decomposes the high-volume romance pillar into three coherent aesthetic movements, establishing the intermediate tier.",
@@ -877,7 +878,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 }
             ],
             "params": [
-                {"name": "Abstention Threshold", "val": "S < 0.45", "desc": "Rigorous non-forcing of ambiguous poems"},
+                {"name": "Abstention Threshold", "val": "S < 0.45", "desc": "Designates poems with low topic margin as unassigned"},
                 {"name": "Confident Active Threshold", "val": "S >= 0.55", "desc": "Confidently present thematic motifs"},
                 {"name": "Mean Active Themes", "val": "0.94 / poem", "desc": "Across corpus (including abstentions)"},
                 {"name": "Polythematic Hybrids", "val": "3,182 poems", "desc": "Dual-active tags with margin gap < 0.08"}
@@ -1118,7 +1119,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             "tag": "Visual Delivery",
             "script": "outputs/topic_discovery/",
             "rationale": (
-                "<p>A rigorous topic model requires rich visual analytics that illuminate the corpus from multiple methodological angles: "
+                "<p>Topic analysis benefits from visual analytics that present the corpus across multiple perspectives: "
                 "hierarchy, continuous semantic landscape, affinity matrices, longitudinal evolution, and author radars. "
                 "Following the visual display principles of "
                 "<a href=\"https://www.edwardtufte.com/tufte/books_vdqi\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Tufte, E. R. (1983). The Visual Display of Quantitative Information. Graphics Press.\">quantitative information design [Tufte, 1983] ↗</a>, "
@@ -3199,7 +3200,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         "category": "stats",
         "categoryLabel": "Clustering & Statistics",
         "desc": "A methodological flaw where an unsupervised cluster captures an individual author's idiosyncratic style rather than a shared literary movement.",
-        "pipelineContext": "Strictly monitored and eliminated across all 13 macro pillars using editorial apparatus cleansing and HHI audits."
+        "pipelineContext": "Monitored across all 13 macro pillars using editorial apparatus filtering and HHI audits to prevent single-author dominance."
       },
       "Outliers": {
         "title": "Cluster Outliers & Noise (-1)",
