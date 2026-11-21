@@ -38,19 +38,19 @@ SVG_PATH = OUTPUT_DIR / "macro_similarity_heatmap.svg"
 
 # Project Official 13-Macro Color Palette
 PALETTE = {
-    0: "#E11D48",   # Rose Red
-    1: "#B45309",   # Amber/Brown
-    2: "#F97316",   # Orange
-    3: "#9333EA",   # Purple
-    4: "#84CC16",   # Lime
-    5: "#10B981",   # Emerald
-    6: "#0284C7",   # Sky Blue
-    7: "#0D9488",   # Teal
-    8: "#D946EF",   # Fuchsia
-    9: "#EC4899",   # Pink
-    10: "#64748B",  # Slate
-    11: "#EAB308",  # Gold
-    12: "#6366F1",  # Indigo
+    1: "#E11D48",   # Rose Red
+    2: "#B45309",   # Amber/Brown
+    3: "#F97316",   # Orange
+    4: "#9333EA",   # Purple
+    5: "#84CC16",   # Lime
+    6: "#10B981",   # Emerald
+    7: "#0284C7",   # Sky Blue
+    8: "#0D9488",   # Teal
+    9: "#D946EF",   # Fuchsia
+    10: "#EC4899",  # Pink
+    11: "#64748B",  # Slate
+    12: "#EAB308",  # Gold
+    13: "#6366F1",  # Indigo
 }
 
 
@@ -66,7 +66,7 @@ def compute_centroids(
     for _, r in macro_df.sort_values("macro_id").iterrows():
         mid = int(r["macro_id"])
         stitle = str(r["macro_short_title"]).strip() if pd.notna(r.get("macro_short_title")) else str(r["macro_title"])
-        macro_labels.append(f"M{mid:02d}: {stitle}")
+        macro_labels.append(f"M{mid}: {stitle}")
 
         idx = assign_df[assign_df["primary_macro_id"] == mid].index
         c = np.mean(embeddings[idx], axis=0) if len(idx) > 0 else np.zeros(embeddings.shape[1])
@@ -82,7 +82,7 @@ def compute_centroids(
         fid = int(r["facet_id"])
         mid = int(r["parent_macro_id"])
         stitle = str(r["short_title"]).strip() if pd.notna(r.get("short_title")) else f"Facet {fid}"
-        facet_labels.append(f"F{fid:02d} (M{mid}): {stitle}")
+        facet_labels.append(f"F{fid} (M{mid}): {stitle}")
 
         idx = assign_df[assign_df["primary_facet_id"] == fid].index
         c = np.mean(embeddings[idx], axis=0) if len(idx) > 0 else np.zeros(embeddings.shape[1])
@@ -143,7 +143,7 @@ def generate_heatmap_figure(
 
     # Color tick labels by macro palette
     for idx, (x_lbl, y_lbl) in enumerate(zip(ax1.get_xticklabels(), ax1.get_yticklabels())):
-        col = PALETTE.get(idx, "#38BDF8")
+        col = PALETTE.get(idx + 1, "#38BDF8")
         x_lbl.set_color(col)
         x_lbl.set_fontweight("bold")
         y_lbl.set_color(col)

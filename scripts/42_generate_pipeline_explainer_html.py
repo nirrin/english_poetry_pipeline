@@ -721,15 +721,15 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "The <em>computational engine</em> operates in two unsupervised stages: bottom-up leaf HDBSCAN facet discovery (Tier 2) and top-down centered agglomerative linkage (Tier 1). "
                 "However, the <em>resulting literary taxonomy</em> forms an explicit <strong>Three-Tier Hierarchical Ontology</strong>:</p>"
                 "<ul>"
-                "<li><strong>Level 1 (13 Macro Thematic Pillars):</strong> Broad cultural currents spanning the 8,955 historical poems (ranging from 447 poems in Italian Verse Tragedy to 1,025 poems in Sacred Devotion, with Macro 0 comprising 874 poems / 9.76%).</li>"
-                "<li><strong>Level 2 (30 Sub-Macro Movements):</strong> An intermediate taxonomic layer of 30 aesthetic movements bridging broad macro currents and granular facets corpus-wide. Each macro pillar branches into 1 to 3 coherent movements. In Macro 0 (Chivalric Romance, Epic Myth &amp; Narrative Saga), for instance, the branch structures into: "
+                "<li><strong>Level 1 (13 Macro Thematic Pillars):</strong> Broad cultural currents spanning the 8,955 historical poems (ranging from 447 poems in Italian Verse Tragedy to 1,025 poems in Sacred Devotion, with Macro 1 comprising 874 poems / 9.76%).</li>"
+                "<li><strong>Level 2 (30 Sub-Macro Movements):</strong> An intermediate taxonomic layer of 30 aesthetic movements bridging broad macro currents and granular facets corpus-wide. Each macro pillar branches into 1 to 3 coherent movements. In Macro 1 (Chivalric Romance, Epic Myth &amp; Narrative Saga), for instance, the branch structures into: "
                 "<ul>"
-                "<li><strong>M0.A Chivalric Romance, Heroic Epic &amp; Ballad Saga:</strong> Chivalric quests and heroic sagas (Facets 1, 8, 9; exemplars: Walter Scott, William Morris).</li>"
-                "<li><strong>M0.B Classical Hellenic Myth, Romantic Idealism &amp; Celestial Odes:</strong> Visionary and mythic romance (Facets 22, 33; exemplars: John Keats, P. B. Shelley).</li>"
-                "<li><strong>M0.C Victorian Verse Novel &amp; Dramatic Persona:</strong> Dramatic monologues and social verse (Facets 26, 28, 38; exemplars: Elizabeth Barrett Browning, Shelley).</li>"
+                "<li><strong>M1.A Chivalric Romance, Heroic Epic &amp; Ballad Saga:</strong> Chivalric quests and heroic sagas (Facets 2, 9, 10; exemplars: Walter Scott, William Morris).</li>"
+                "<li><strong>M1.B Classical Hellenic Myth, Romantic Idealism &amp; Celestial Odes:</strong> Visionary and mythic romance (Facets 23, 34; exemplars: John Keats, P. B. Shelley).</li>"
+                "<li><strong>M1.C Victorian Verse Novel &amp; Dramatic Persona:</strong> Dramatic monologues and social verse (Facets 27, 29, 39; exemplars: Elizabeth Barrett Browning, Shelley).</li>"
                 "</ul>"
-                "Similarly, Macro 1 (Dialect &amp; Oral Ballad) branches into Colloquial Monologues (<code>M1.A</code>), Folk Dialect (<code>M1.B</code>), and Soldier Balladry (<code>M1.C</code>).</li>"
-                "<li><strong>Level 3 (50 Granular Poetic Facets):</strong> Highly focused poetic sub-motifs discovered inductively through leaf density clustering (e.g., F1 Armored Battles, F8 Arthurian Camelot, F24 Mortality &amp; Eternity).</li>"
+                "Similarly, Macro 2 (Dialect &amp; Oral Ballad) branches into Colloquial Monologues (<code>M2.A</code>), Folk Dialect (<code>M2.B</code>), and Soldier Balladry (<code>M2.C</code>).</li>"
+                "<li><strong>Level 3 (50 Granular Poetic Facets):</strong> Highly focused poetic sub-motifs discovered inductively through leaf density clustering (e.g., F2 Marmion &amp; Summer Meadows, F9 Norse Saga &amp; Chivalric Sword, F24 Eternity &amp; Immortality).</li>"
                 "</ul>"
                 "<p>Following hierarchical topic modeling principles "
                 "<a href=\"https://proceedings.neurips.cc/paper/2003/hash/7b41bfa5085866de84a44b9b940954b0-Abstract.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Blei, D. M., et al. (2003). Hierarchical Topic Models and the Nested Chinese Restaurant Process. NeurIPS 2003.\">[Blei et al., 2003] ↗</a>, "
@@ -799,22 +799,22 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 {"name": "Granular Facets", "val": str(ctx['active_facets']), "desc": "Leaf density clusters"},
                 {"name": "Relational Mapping", "val": "two_tier_submacro_catalog.csv", "desc": "Parent-child relational crosswalk"}
             ],
-            "previewTitle": "Macro 0 Sub-Genre Movements",
+            "previewTitle": "Macro 1 Sub-Genre Movements",
             "previewType": "key_values",
             "previews": [
-                {"title": "M0.A: Chivalric Romance & Ballad Saga", "sub": "Facets F1, F8, F9 (Scott, Morris)", "badge": "884 Poems in Branch"},
-                {"title": "M0.B: Classical Myth & Romantic Idealism", "sub": "Facets F22, F33 (Keats, Shelley)", "badge": "200 Poems in Branch"},
-                {"title": "M0.C: Victorian Verse Novel & Dramatic Persona", "sub": "Facets F26, F28, F38 (E.B. Browning, Shelley)", "badge": "421 Poems in Branch"},
-                {"title": "Macro 0 Primary Corpus Volume", "sub": "Chivalric Romance, Epic Myth & Narrative Saga", "badge": "874 Poems (9.8%)"}
+                {"title": "M1.A: Chivalric Romance & Ballad Saga", "sub": "Facets F2, F9, F10 (Scott, Morris)", "badge": "884 Poems in Branch"},
+                {"title": "M1.B: Classical Myth & Romantic Idealism", "sub": "Facets F23, F34 (Keats, Shelley)", "badge": "200 Poems in Branch"},
+                {"title": "M1.C: Victorian Verse Novel & Dramatic Persona", "sub": "Facets F27, F29, F39 (E.B. Browning, Shelley)", "badge": "421 Poems in Branch"},
+                {"title": "Macro 1 Primary Corpus Volume", "sub": "Chivalric Romance, Epic Myth & Narrative Saga", "badge": "874 Poems (9.8%)"}
             ],
             "io_spec": {
                 "work": "Sir Walter Scott (Marmion, 1808), John Keats (Endymion, 1818) & E.B. Browning (Aurora Leigh, 1856)",
-                "input_type": "Macro Pillar M0 Centroid & Constituent Facets (874 Primary Poems)",
+                "input_type": "Macro Pillar M1 Centroid & Constituent Facets (874 Primary Poems)",
                 "input_desc": "Thematic pillar encompassing medieval romance, mythic idealism, and verse novel monologues (9.76% of corpus).",
-                "input_sample": "Macro Pillar M0: 874 primary poems (9.8% of corpus)\\nSample Verses:\\n  - Scott: \\'Day set on Norham\\'s castled steep...\\'\\n  - Keats: \\'A thing of beauty is a joy for ever: / Its loveliness increases...\\'\\n  - E.B. Browning: \\'Of writing many books there is no end... Aurora Leigh...\\'",
+                "input_sample": "Macro Pillar M1: 874 primary poems (9.8% of corpus)\\nSample Verses:\\n  - Scott: \\'Day set on Norham\\'s castled steep...\\'\\n  - Keats: \\'A thing of beauty is a joy for ever: / Its loveliness increases...\\'\\n  - E.B. Browning: \\'Of writing many books there is no end... Aurora Leigh...\\'",
                 "output_type": "Corpus-Wide Intermediate Decomposition (Level 2 of Three-Tier Hierarchy)",
-                "output_desc": "Decomposes Macro 0 into three aesthetic movements, mirrored by 30 movements across all 13 pillars.",
-                "output_sample": "M0 Movement Decomposition:\\n  ├── M0.A Chivalric Romance, Heroic Epic & Ballad Saga (Facets 1, 8, 9; Scott, Morris)\\n  ├── M0.B Classical Hellenic Myth & Romantic Idealism (Facets 22, 33; Keats, Shelley)\\n  └── M0.C Victorian Verse Novel & Dramatic Persona (Facets 26, 28, 38; E.B. Browning, Shelley)\\nCorpus Hierarchy: 13 Macros → 30 Sub-Macros → 50 Facets → 8,955 Poems",
+                "output_desc": "Decomposes Macro 1 into three aesthetic movements, mirrored by 30 movements across all 13 pillars.",
+                "output_sample": "M1 Movement Decomposition:\\n  ├── M1.A Chivalric Romance, Heroic Epic & Ballad Saga (Facets 2, 9, 10; Scott, Morris)\\n  ├── M1.B Classical Hellenic Myth & Romantic Idealism (Facets 23, 34; Keats, Shelley)\\n  └── M1.C Victorian Verse Novel & Dramatic Persona (Facets 27, 29, 39; E.B. Browning, Shelley)\\nCorpus Hierarchy: 13 Macros → 30 Sub-Macros → 50 Facets → 8,955 Poems",
                 "takeaway": "Establishes an intermediate movement layer across the entire corpus, ensuring nuanced thematic transitions between broad macro traditions and specific leaf facets."
             },
         },
@@ -2520,6 +2520,36 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       color: #38BDF8;
     }
 
+    .glossary-card-literary {
+      font-size: 11.5px;
+      color: #E2E8F0;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid #38BDF8;
+      padding: 6px 10px;
+      border-radius: 4px;
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    .glossary-card-literary strong {
+      color: #38BDF8;
+    }
+
+    .glossary-card-example {
+      font-size: 11.5px;
+      color: #FDE68A;
+      background: rgba(245, 158, 11, 0.08);
+      border-left: 3px solid #F59E0B;
+      padding: 6px 10px;
+      border-radius: 4px;
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    .glossary-card-example strong {
+      color: #FCD34D;
+    }
+
     /* Concrete Input / Output Specification Card */
     .io-card {
       background: var(--bg-surface);
@@ -2751,7 +2781,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
             <rect x="605" y="20" width="90" height="70" rx="6" />
             <text x="650" y="46" text-anchor="middle" class="title">6. Sub-Macros</text>
             <text x="650" y="62" text-anchor="middle" class="sub">30 Movements</text>
-            <text x="650" y="74" text-anchor="middle" class="sub">M0.A / B / C</text>
+            <text x="650" y="74" text-anchor="middle" class="sub">M1.A / B / C</text>
           </g>
 
           <!-- Stage 7 -->
@@ -3109,331 +3139,8 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       highlightTechnicalTerms(viewer);
     }
 
-    // Comprehensive Technical Terms & Concepts Glossary Dictionary (41 terms)
-    const TECHNICAL_TERMS = {
-      "c-TF-IDF": {
-        "title": "Class-based TF-IDF (c-TF-IDF)",
-        "category": "nlp",
-        "categoryLabel": "NLP & Semantics",
-        "desc": "A text-mining metric that pools all documents within a cluster into a single meta-document to calculate word importance relative to the entire corpus.",
-        "pipelineContext": "Extracts distinguishing top-15 keyword profiles for each granular facet and macro pillar (e.g., 'Lady / James / Ford' for Chivalric Romance)."
-      },
-      "Sentence-BERT": {
-        "title": "Sentence-BERT (SBERT)",
-        "category": "nlp",
-        "categoryLabel": "NLP & Semantics",
-        "desc": "A Siamese neural architecture using dual transformer encoders with pooling to produce dense semantic vector embeddings comparable via cosine distance.",
-        "pipelineContext": "Provides the foundational framework for mapping entire poems into dense continuous vector spaces."
-      },
-      "Bi-Encoder": {
-        "title": "Bi-Encoder Architecture",
-        "category": "nlp",
-        "categoryLabel": "NLP & Semantics",
-        "desc": "A neural model that processes text sequences into independent dense vectors, enabling fast approximate nearest neighbor search via dot products.",
-        "pipelineContext": "Allows comparing all 8,955 poems and computing cluster centroids without quadratic O(N^2) pairwise cross-encoder evaluations."
-      },
-      "Tokenization": {
-        "title": "Subword Tokenization",
-        "category": "nlp",
-        "categoryLabel": "NLP & Semantics",
-        "desc": "Segmenting continuous natural language text into discrete numeric tokens (subwords or characters) digestible by transformer neural attention.",
-        "pipelineContext": "Converts cleaned poetic verses into input token sequences across the 8,192-token context window."
-      },
-      "Stemming": {
-        "title": "Porter Stemming & Deduplication",
-        "category": "nlp",
-        "categoryLabel": "NLP & Semantics",
-        "desc": "An algorithmic heuristic stripping grammatical suffixes (-ing, -ed, -s) to reduce inflected variants to a canonical root stem.",
-        "pipelineContext": "Deduplicates top c-TF-IDF keyword lists, preventing variants like 'death', 'dead', 'dying' from monopolizing separate keyword slots."
-      },
-      "Stop Words": {
-        "title": "Domain & Standard Stop Words",
-        "category": "nlp",
-        "categoryLabel": "NLP & Semantics",
-        "desc": "High-frequency function words ('the', 'and', 'thou', 'thee') that lack topical discrimination and are filtered before keyword modeling.",
-        "pipelineContext": "Filtered using both standard NLTK English stop words and domain-specific historical poetic stop words."
-      },
-      "Context Window": {
-        "title": "Attention Context Window",
-        "category": "nlp",
-        "categoryLabel": "NLP & Semantics",
-        "desc": "The maximum sequence length (in tokens) that a transformer can ingest and process simultaneously without truncation.",
-        "pipelineContext": "Jina-v3's 8,192-token context eliminates truncation for 1,165 historical narrative poems (e.g. Scott, Morris, Spenser)."
-      },
-      "Topic Coherence": {
-        "title": "Topic Coherence (C_v Metric)",
-        "category": "nlp",
-        "categoryLabel": "NLP & Semantics",
-        "desc": "A quantitative benchmark measuring semantic interpretability based on normalized pointwise mutual information (NPMI) and cosine similarity of top keywords.",
-        "pipelineContext": "Evaluates topic quality, achieving C_v = 0.4441 for Tier 1 macros and 0.4167 for Tier 2 granular facets."
-      },
-      "Multi-Label": {
-        "title": "Multi-Label Softmax Assignment",
-        "category": "nlp",
-        "categoryLabel": "NLP & Semantics",
-        "desc": "A probabilistic classification framework allowing complex multi-thematic texts to belong to more than one thematic category simultaneously.",
-        "pipelineContext": "Assigns each poem softmax affinity distributions across all 13 macro pillars, identifying 3,182 polythematic hybrids."
-      },
-      "Polythematic": {
-        "title": "Polythematic Hybrid Verse",
-        "category": "nlp",
-        "categoryLabel": "NLP & Semantics",
-        "desc": "A poem whose semantic content bridges multiple literary movements, scoring above the confidence threshold (tau >= 0.20) in two or more macro pillars.",
-        "pipelineContext": "Accounts for 35.5% of the corpus, capturing cross-pollination between Romanticism, Victorian social satire, and nature mysticism."
-      },
-      "Qwen2.5-14B": {
-        "title": "Qwen2.5-14B Foundation Model",
-        "category": "llm",
-        "categoryLabel": "LLM & Deep Learning",
-        "desc": "A 14.8-billion parameter dense autoregressive language model developed by Alibaba Cloud, known for deep reasoning and academic titling.",
-        "pipelineContext": "Synthesizes concise short titles and descriptive subtitles for all 93 topic entities hosted on the remote RTX 5060 Ti GPU."
-      },
-      "Transformer": {
-        "title": "Transformer Architecture",
-        "category": "llm",
-        "categoryLabel": "LLM & Deep Learning",
-        "desc": "A deep neural network based entirely on multi-head self-attention mechanisms that process sequence positions in parallel.",
-        "pipelineContext": "Forms the core architecture of both the embedding model (Jina-v3) and the titling model (Qwen2.5-14B)."
-      },
-      "Self-Attention": {
-        "title": "Self-Attention Mechanism",
-        "category": "llm",
-        "categoryLabel": "LLM & Deep Learning",
-        "desc": "A mathematical operation where every token in a sequence computes dynamic attention weights against every other token to capture contextual relationships.",
-        "pipelineContext": "Allows poetic metaphors and distant narrative themes to interact across stanzas and cantos."
-      },
-      "SDPA": {
-        "title": "Scaled Dot-Product Attention (SDPA)",
-        "category": "llm",
-        "categoryLabel": "LLM & Deep Learning",
-        "desc": "The foundational attention formula Softmax(Q·K^T / √d)·V, scaled by the square root of the head dimension to prevent vanishing gradients.",
-        "pipelineContext": "Executed via PyTorch native SDPA FlashAttention kernels to encode long-form narrative poems with O(1) memory footprint."
-      },
-      "LoRA": {
-        "title": "Low-Rank Adaptation (LoRA)",
-        "category": "llm",
-        "categoryLabel": "LLM & Deep Learning",
-        "desc": "A parameter-efficient adaptation technique freezing pre-trained weights and training low-rank matrix pairs (W = W_0 + B·A) for specific tasks.",
-        "pipelineContext": "Jina-v3 uses task-specific LoRA adapters (task='text-matching') specialized for symmetric clustering and semantic similarity."
-      },
-      "Flash Attention": {
-        "title": "Flash Attention Kernel",
-        "category": "comp",
-        "categoryLabel": "Computational Hardware",
-        "desc": "An IO-aware GPU attention algorithm that divides query, key, and value matrices into SRAM blocks, avoiding slow HBM memory round-trips.",
-        "pipelineContext": "Eliminates intermediate O(N^2) memory tensors, enabling fast encoding of 8k sequences on the NVIDIA RTX 5060 Ti GPU."
-      },
-      "Quantization": {
-        "title": "Model Quantization (Q4_K_M)",
-        "category": "comp",
-        "categoryLabel": "Computational Hardware",
-        "desc": "Compressing neural network weights from 16-bit floating point into 4-bit integers with mixed precision across attention matrices.",
-        "pipelineContext": "Fits the 14.8B parameter Qwen2.5 model into 9.8 GB of VRAM on the 16 GB RTX 5060 Ti with minimal loss in generative quality."
-      },
-      "GPU VRAM": {
-        "title": "GPU High-Bandwidth Video RAM",
-        "category": "comp",
-        "categoryLabel": "Computational Hardware",
-        "desc": "Dedicated high-bandwidth memory on a graphics processing unit (e.g., 16 GB GDDR6 on RTX 5060 Ti) storing model weights and activation caches.",
-        "pipelineContext": "Hosts the 14.8B parameter Qwen model and FlashAttention KV-caches entirely on-device for high-throughput inference."
-      },
-      "Inference": {
-        "title": "Neural Model Inference",
-        "category": "comp",
-        "categoryLabel": "Computational Hardware",
-        "desc": "Executing a pre-trained neural network on input data to generate predictions, representations, or text without modifying model weights.",
-        "pipelineContext": "Processes poems into 1,024D vectors and generates scholarly topic titles at ~43.6 tokens/sec over the local LAN."
-      },
-      "NVIDIA Container Toolkit": {
-        "title": "NVIDIA Container Toolkit",
-        "category": "comp",
-        "categoryLabel": "Computational Hardware",
-        "desc": "A container runtime extension enabling Docker containers to access host NVIDIA GPU drivers, CUDA libraries, and hardware acceleration.",
-        "pipelineContext": "Provides hardware-accelerated containerized Ollama serving on the LAN remote server at 192.168.1.129:11434."
-      },
-      "Cosine Similarity": {
-        "title": "Cosine Similarity",
-        "category": "math",
-        "categoryLabel": "Mathematics & Geometry",
-        "desc": "The dot product of two normalized vectors (u·v / (||u|| ||v||)), evaluating angular alignment regardless of magnitude.",
-        "pipelineContext": "Measures semantic proximity between poem embeddings and between facet centroids in high-dimensional hyperspherical space."
-      },
-      "Cosine Distance": {
-        "title": "Cosine Distance",
-        "category": "math",
-        "categoryLabel": "Mathematics & Geometry",
-        "desc": "A metric defined as 1 - Cosine Similarity, measuring angular divergence on the unit hypersphere.",
-        "pipelineContext": "Serves as the primary metric across agglomerative dendrogram linkage and poem-to-topic affinity attribution."
-      },
-      "Isotropic Centering": {
-        "title": "Isotropic Centering (Mean Subtraction)",
-        "category": "math",
-        "categoryLabel": "Mathematics & Geometry",
-        "desc": "Subtracting the global corpus mean vector μ_corpus from every document vector before L2 normalization, centering representations at the origin.",
-        "pipelineContext": "Eliminates the narrow cone effect, reducing spurious baseline cosine similarity from 0.482 down to 0.001 across the 1,024D sphere."
-      },
-      "Anisotropy": {
-        "title": "Embedding Anisotropy (Cone Effect)",
-        "category": "math",
-        "categoryLabel": "Mathematics & Geometry",
-        "desc": "A geometric distortion where transformer embeddings occupy a narrow cone in hyperspace, yielding artificially high similarity between unrelated texts.",
-        "pipelineContext": "Corrected in our pipeline via global mean subtraction, ensuring true spherical semantic distribution."
-      },
-      "Hubness": {
-        "title": "High-Dimensional Hubness Problem",
-        "category": "math",
-        "categoryLabel": "Mathematics & Geometry",
-        "desc": "A mathematical tendency in high-dimensional spaces for a small subset of points ('hubs') to appear as nearest neighbors to disproportionately many points.",
-        "pipelineContext": "Mitigated by isotropic debiasing and mutual reachability distance weighting in HDBSCAN."
-      },
-      "L2 Normalization": {
-        "title": "L2 Normalization (Unit Hypersphere)",
-        "category": "math",
-        "categoryLabel": "Mathematics & Geometry",
-        "desc": "Dividing a vector by its Euclidean length (norm) so that its resulting magnitude is exactly 1.0 (||v||_2 = 1.0).",
-        "pipelineContext": "Projects document and centroid vectors onto the surface of the S^1023 unit hypersphere, making dot products equal to cosine similarity."
-      },
-      "UMAP": {
-        "title": "UMAP Dimension Reduction",
-        "category": "math",
-        "categoryLabel": "Mathematics & Geometry",
-        "desc": "Uniform Manifold Approximation and Projection; a non-linear dimension reduction technique preserving both local and global Riemannian geometry.",
-        "pipelineContext": "Projects 1,024D centered embeddings into 5D space for HDBSCAN density clustering and 2D space for the interactive semantic landscape."
-      },
-      "Centroid": {
-        "title": "Cluster Centroid",
-        "category": "math",
-        "categoryLabel": "Mathematics & Geometry",
-        "desc": "The geometric center of mass of a cluster, computed as the normalized average vector of all constituent poems.",
-        "pipelineContext": "The 50 facet centroids serve as the building blocks for agglomerating the 13 macro thematic pillars."
-      },
-      "Convex Hull": {
-        "title": "Convex Hull Enclosure",
-        "category": "math",
-        "categoryLabel": "Mathematics & Geometry",
-        "desc": "The smallest convex boundary polygon containing all projected points belonging to a cluster in 2D space.",
-        "pipelineContext": "Delineates thematic territories on the 2D continuous semantic map, illustrating genre overlap and distinct frontiers."
-      },
-      "Mutual Reachability": {
-        "title": "Mutual Reachability Distance",
-        "category": "math",
-        "categoryLabel": "Mathematics & Geometry",
-        "desc": "A density-weighted distance metric in HDBSCAN: d_mreach(a, b) = max(core_k(a), core_k(b), d(a, b)), pushing sparse points apart.",
-        "pipelineContext": "Insulates dense poetic sub-motifs from sparse transitional texts, establishing clean boundaries between fine-grained facets."
-      },
-      "HDBSCAN": {
-        "title": "HDBSCAN Clustering",
-        "category": "stats",
-        "categoryLabel": "Clustering & Statistics",
-        "desc": "Hierarchical Density-Based Spatial Clustering of Applications with Noise; identifies clusters of variable density and separates outliers.",
-        "pipelineContext": "Discovers 50 bottom-up granular facets using the 'leaf' selection method, grouping them by high-density poetic sub-motifs."
-      },
-      "Leaf Selection": {
-        "title": "Leaf Cluster Selection",
-        "category": "stats",
-        "categoryLabel": "Clustering & Statistics",
-        "desc": "An HDBSCAN extraction strategy that selects the deepest persistent fine-grained leaves of the cluster tree rather than merging them into broad blobs.",
-        "pipelineContext": "Prevents large monolithic clusters, preserving subtle thematic distinctions across Victorian and Romantic sub-genres."
-      },
-      "Average Linkage": {
-        "title": "Average Linkage (UPGMA)",
-        "category": "stats",
-        "categoryLabel": "Clustering & Statistics",
-        "desc": "An agglomerative hierarchical clustering criterion computing distance between two clusters as the mean distance across all pairwise elements.",
-        "pipelineContext": "Agglomerates the 50 facet centroids into 13 macro pillars without imposing artificial equal-variance penalties like Ward's method."
-      },
-      "Distance Cut": {
-        "title": "Dendrogram Distance Cut (d_cut)",
-        "category": "stats",
-        "categoryLabel": "Clustering & Statistics",
-        "desc": "The horizontal distance threshold on a hierarchical dendrogram tree determining the number of macro clusters formed.",
-        "pipelineContext": "Swept systematically across 1,024D Jina-v3 space to identify d_cut = 0.61 as the calibrated silhouette peak, cleanly resolving 13 natural macro pillars."
-      },
-      "Silhouette Score": {
-        "title": "Silhouette Coefficient",
-        "category": "stats",
-        "categoryLabel": "Clustering & Statistics",
-        "desc": "A clustering validation metric comparing intra-cluster cohesion (a) to nearest-neighbor cluster separation (b): s = (b - a) / max(a, b).",
-        "pipelineContext": "Swept across dendrogram merge heights to identify d_cut = 0.61 as the optimal separation peak (0.185) across the 1,024D hypersphere."
-      },
-      "HHI": {
-        "title": "Herfindahl-Hirschman Index (HHI)",
-        "category": "stats",
-        "categoryLabel": "Clustering & Statistics",
-        "desc": "A statistical concentration metric calculated as the sum of squared market/author shares (HHI = sum s_i^2), ranging from 0 to 1.0.",
-        "pipelineContext": "Audits macro pillars to prevent 'author capture' (author monopolization), verifying all 13 pillars exhibit low HHI (< 0.10) and high N_effective."
-      },
-      "Lift": {
-        "title": "Thematic Lift (Relative Concentration)",
-        "category": "stats",
-        "categoryLabel": "Clustering & Statistics",
-        "desc": "The ratio of observed topic frequency within a subgroup to the corpus-wide background rate (P(topic | subgroup) / P(topic)).",
-        "pipelineContext": "Measures author thematic specialization (e.g. Walt Whitman's 2.1x lift in War & Liberty) and decadal historical trends."
-      },
-      "Entropy": {
-        "title": "Shannon Entropy",
-        "category": "stats",
-        "categoryLabel": "Clustering & Statistics",
-        "desc": "A thermodynamic/information measure of disorder and uncertainty in a probability distribution: H = -sum p_i log2(p_i).",
-        "pipelineContext": "Evaluates thematic dispersion across poems; higher entropy indicates poems that blend varied philosophical and aesthetic motifs."
-      },
-      "Confidence Floor": {
-        "title": "Confidence Floor Threshold (tau)",
-        "category": "stats",
-        "categoryLabel": "Clustering & Statistics",
-        "desc": "A statistical boundary cutoff below which probabilistic assignments are discarded to prevent ambiguous noise.",
-        "pipelineContext": "Set at tau = 0.20 for multi-label assignment; poems with all topic probabilities below tau are designated as abstained."
-      },
-      "Author Capture": {
-        "title": "Author Capture (Idiosyncratic Confounding)",
-        "category": "stats",
-        "categoryLabel": "Clustering & Statistics",
-        "desc": "A methodological flaw where an unsupervised cluster captures an individual author's idiosyncratic style rather than a shared literary movement.",
-        "pipelineContext": "Monitored across all 13 macro pillars using editorial apparatus filtering and HHI audits to prevent single-author dominance."
-      },
-      "Outliers": {
-        "title": "Cluster Outliers & Noise (-1)",
-        "category": "stats",
-        "categoryLabel": "Clustering & Statistics",
-        "desc": "Data points residing in sparse or transitional regions that do not meet the minimum density threshold of any cluster.",
-        "pipelineContext": "HDBSCAN designates transitional poems as outliers, reduced to just 4.02% (360 poems) using Jina-v3 embeddings."
-      },
-      "Cross-Validation": {
-        "title": "Grouped Cross-Validation (Leave-Authors-Out)",
-        "category": "stats",
-        "categoryLabel": "Clustering & Statistics",
-        "desc": "A statistical resampling protocol partitioning data by groups (poets) to evaluate whether discovered patterns generalize to unseen authors.",
-        "pipelineContext": "Splits 89 authors into 5 holdout folds to verify that macro pillars do not depend on the presence of specific poets."
-      },
-      "Adjusted Rand Index": {
-        "title": "Adjusted Rand Index (ARI)",
-        "category": "stats",
-        "categoryLabel": "Clustering & Statistics",
-        "desc": "A chance-corrected metric measuring agreement between two clusterings (ranging from -1.0 to 1.0, where 1.0 indicates identical partitions).",
-        "pipelineContext": "Measures partition stability under 80% bootstrap subsampling (ARI = 0.9407) and out-of-fold author cross-validation (ARI = 0.7395)."
-      },
-      "Cluster Stability": {
-        "title": "Cluster Stability & Perturbation Invariance",
-        "category": "stats",
-        "categoryLabel": "Clustering & Statistics",
-        "desc": "The property of an unsupervised algorithm to discover consistent partitions under data subsampling and hyperparameter perturbations.",
-        "pipelineContext": "The gold standard for validating unsupervised topic models without external ground-truth labels."
-      },
-      "Bootstrap Resampling": {
-        "title": "Bootstrap Subsampling Protocol",
-        "category": "stats",
-        "categoryLabel": "Clustering & Statistics",
-        "desc": "Repeatedly sampling random subsets of data (e.g. 80%) to quantify variability and partition agreement across independent runs.",
-        "pipelineContext": "Executes 10 independent pairs of 80% subsamples to measure partition reproducibility across all 13 macro pillars."
-      },
-      "Centroid Drift": {
-        "title": "Macro Centroid Cosine Drift",
-        "category": "math",
-        "categoryLabel": "Mathematics & Geometry",
-        "desc": "The geometric displacement 1 - cos(c_fold, c_full) between a cluster center computed on a subset and its true corpus position.",
-        "pipelineContext": "Remains negligible (0.0040 drift, 0.9960 cosine similarity) when holding out entire author cohorts."
-      }
-    };
+    // Comprehensive Technical Terms & Concepts Glossary Dictionary (48 terms loaded dynamically)
+    const TECHNICAL_TERMS = __GLOSSARY_JSON__;
 
     function escapeRegex(string) {
       return string.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');
@@ -3486,7 +3193,14 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
               abbr.className = 'term-hint';
               abbr.tabIndex = 0;
               abbr.setAttribute('data-term', termKey);
-              abbr.innerHTML = `${matchedText}<span class="hint-badge">?</span><span class="term-popover"><span class="term-popover-header"><span class="term-popover-title">${item.title}</span><span class="term-popover-category cat-${item.category}">${item.categoryLabel}</span></span><span class="term-popover-desc">${item.desc}</span><span class="term-popover-context"><strong>Pipeline Role:</strong> ${item.pipelineContext}</span></span>`;
+              abbr.style.cursor = 'pointer';
+              const popoverLiterary = item.literaryExplanation ? `<div class="term-popover-context" style="color:#7DD3FC; margin-top:4px;"><strong>📘 Literary:</strong> ${item.literaryExplanation}</div>` : '';
+              const popoverExample = item.example ? `<div class="term-popover-context" style="color:#FDE68A; margin-top:4px;"><strong>💡 Example:</strong> ${item.example}</div>` : '';
+              abbr.innerHTML = `${matchedText}<span class="hint-badge">?</span><span class="term-popover"><span class="term-popover-header"><span class="term-popover-title">${item.title}</span><span class="term-popover-category cat-${item.category}">${item.categoryLabel}</span></span><span class="term-popover-desc">${item.desc}</span>${popoverLiterary}${popoverExample}<span class="term-popover-context"><strong>Pipeline Role:</strong> ${item.pipelineContext}</span><div style="margin-top:6px; font-size:10px; color:#38BDF8; text-align:right;">Click to view in Glossary →</div></span>`;
+              abbr.onclick = (e) => {
+                e.stopPropagation();
+                openGlossaryModal(termKey);
+              };
 
               const parent = node.parentNode;
               if (parent) {
@@ -3504,12 +3218,21 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
 
     let currentGlossaryCat = 'all';
 
-    function openGlossaryModal() {
+    function openGlossaryModal(termKey) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'OPEN_GLOSSARY', term: termKey || null }, '*');
+      }
       const modal = document.getElementById('glossaryModal');
       if (modal) {
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
-        renderGlossary();
+        if (termKey) {
+          const input = document.getElementById('glossarySearch');
+          if (input) input.value = termKey;
+          renderGlossary(termKey.toLowerCase(), 'all');
+        } else {
+          renderGlossary();
+        }
       }
     }
 
@@ -3567,11 +3290,13 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         const item = TECHNICAL_TERMS[k];
         if (category !== 'all' && item.category !== category) return false;
         if (searchQuery) {
-          const matchTitle = item.title.toLowerCase().includes(searchQuery);
-          const matchDesc = item.desc.toLowerCase().includes(searchQuery);
-          const matchContext = item.pipelineContext.toLowerCase().includes(searchQuery);
+          const matchTitle = (item.title || '').toLowerCase().includes(searchQuery);
+          const matchDesc = (item.desc || '').toLowerCase().includes(searchQuery);
+          const matchContext = (item.pipelineContext || '').toLowerCase().includes(searchQuery);
+          const matchLit = (item.literaryExplanation || '').toLowerCase().includes(searchQuery);
+          const matchEx = (item.example || '').toLowerCase().includes(searchQuery);
           const matchKey = k.toLowerCase().includes(searchQuery);
-          return matchTitle || matchDesc || matchContext || matchKey;
+          return matchTitle || matchDesc || matchContext || matchLit || matchEx || matchKey;
         }
         return true;
       });
@@ -3583,6 +3308,14 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
 
       grid.innerHTML = filteredKeys.map(k => {
         const item = TECHNICAL_TERMS[k];
+        const literaryHtml = item.literaryExplanation ? `
+          <div class="glossary-card-literary">
+            <strong>📘 Literary Significance:</strong> ${item.literaryExplanation}
+          </div>` : '';
+        const exampleHtml = item.example ? `
+          <div class="glossary-card-example">
+            <strong>💡 Corpus Example:</strong> ${item.example}
+          </div>` : '';
         return `
           <div class="glossary-card">
             <div class="glossary-card-header">
@@ -3590,11 +3323,28 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
               <span class="term-popover-category cat-${item.category}">${item.categoryLabel}</span>
             </div>
             <div class="glossary-card-desc">${item.desc}</div>
+            ${literaryHtml}
+            ${exampleHtml}
             <div class="glossary-card-context"><strong>Pipeline Role:</strong> ${item.pipelineContext}</div>
           </div>
         `;
       }).join('');
     }
+
+    // Keyboard and cross-frame event listeners
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeGlossaryModal();
+      } else if ((e.key === 'g' || e.key === 'G') && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        openGlossaryModal();
+      }
+    });
+
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'OPEN_GLOSSARY') {
+        openGlossaryModal(e.data.term);
+      }
+    });
 
     // Initial load
     window.addEventListener('DOMContentLoaded', () => {
@@ -3627,7 +3377,17 @@ def main():
     ctx_json = json.dumps(ctx, ensure_ascii=False)
     steps_json = json.dumps(steps, ensure_ascii=False)
 
-    html_content = HTML_TEMPLATE.replace("__CONTEXT_JSON__", ctx_json).replace("__STEPS_JSON__", steps_json)
+    glossary_path = Path("data/topics/technical_glossary_terms.json")
+    if not glossary_path.exists():
+        glossary_path = TOPICS_DIR / "technical_glossary_terms.json"
+    glossary_json = glossary_path.read_text(encoding="utf-8") if glossary_path.exists() else "{}"
+
+    html_content = (
+        HTML_TEMPLATE
+        .replace("__CONTEXT_JSON__", ctx_json)
+        .replace("__STEPS_JSON__", steps_json)
+        .replace("__GLOSSARY_JSON__", glossary_json)
+    )
 
     logger.info("Writing explainer HTML to %s (%d bytes)...", OUTPUT_HTML, len(html_content))
     OUTPUT_HTML.write_text(html_content, encoding="utf-8")

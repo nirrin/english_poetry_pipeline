@@ -24,67 +24,67 @@ logger = logging.getLogger("HierarchyHTML")
 
 # Default color palette for Macro Pillars (13 clusters)
 DEFAULT_COLOR_PALETTE = {
-    0: {"base": "#E11D48", "light": "#FDA4AF", "dark": "#9F1239", "family": "Heroic & Romance"},
-    1: {"base": "#B45309", "light": "#FDE68A", "dark": "#78350F", "family": "Dialect & Ballad"},
-    2: {"base": "#F97316", "light": "#FDBA74", "dark": "#C2410C", "family": "Martial & Liberty"},
-    3: {"base": "#9333EA", "light": "#E9D5FF", "dark": "#6B21A8", "family": "Tragedy & Drama"},
-    4: {"base": "#84CC16", "light": "#BEF264", "dark": "#4D7C0F", "family": "Realism & Satire"},
-    5: {"base": "#10B981", "light": "#6EE7B7", "dark": "#047857", "family": "Nature & Pastoral"},
-    6: {"base": "#0284C7", "light": "#7DD3FC", "dark": "#0369A1", "family": "Cosmos & Waterways"},
-    7: {"base": "#0D9488", "light": "#5EEAD4", "dark": "#0F766E", "family": "Maritime Voyages"},
-    8: {"base": "#D946EF", "light": "#F5D0FE", "dark": "#A21CAF", "family": "Aestheticism & Decadence"},
-    9: {"base": "#EC4899", "light": "#FBCFE8", "dark": "#BE185D", "family": "Love & Lyric"},
-    10: {"base": "#8B5CF6", "light": "#C4B5FD", "dark": "#5B21B6", "family": "Devotion & Elegy"},
-    11: {"base": "#F59E0B", "light": "#FCD34D", "dark": "#B45309", "family": "Music & Birdsong"},
-    12: {"base": "#4F46E5", "light": "#C7D2FE", "dark": "#3730A3", "family": "Sacred Devotion & Sonnets"},
+    1: {"base": "#E11D48", "light": "#FDA4AF", "dark": "#9F1239", "family": "Heroic & Romance"},
+    2: {"base": "#B45309", "light": "#FDE68A", "dark": "#78350F", "family": "Dialect & Ballad"},
+    3: {"base": "#F97316", "light": "#FDBA74", "dark": "#C2410C", "family": "Martial & Liberty"},
+    4: {"base": "#9333EA", "light": "#E9D5FF", "dark": "#6B21A8", "family": "Tragedy & Drama"},
+    5: {"base": "#84CC16", "light": "#BEF264", "dark": "#4D7C0F", "family": "Realism & Satire"},
+    6: {"base": "#10B981", "light": "#6EE7B7", "dark": "#047857", "family": "Nature & Pastoral"},
+    7: {"base": "#0284C7", "light": "#7DD3FC", "dark": "#0369A1", "family": "Cosmos & Waterways"},
+    8: {"base": "#0D9488", "light": "#5EEAD4", "dark": "#0F766E", "family": "Maritime Voyages"},
+    9: {"base": "#D946EF", "light": "#F5D0FE", "dark": "#A21CAF", "family": "Aestheticism & Decadence"},
+    10: {"base": "#EC4899", "light": "#FBCFE8", "dark": "#BE185D", "family": "Love & Lyric"},
+    11: {"base": "#8B5CF6", "light": "#C4B5FD", "dark": "#5B21B6", "family": "Devotion & Elegy"},
+    12: {"base": "#F59E0B", "light": "#FCD34D", "dark": "#B45309", "family": "Music & Birdsong"},
+    13: {"base": "#4F46E5", "light": "#C7D2FE", "dark": "#3730A3", "family": "Sacred Devotion & Sonnets"},
 }
 
 FACET_DESCRIPTIVE_TITLES = {
-    0: "Victorian Colloquial & Dramatic",
-    1: "Marmion & Summer Meadows",
-    2: "Seasonal Cycle: Spring & Autumn",
-    3: "Ocean Voyages & Sails",
-    4: "African-American Dialect",
-    5: "Starlight & Moonlit Night",
-    6: "Spoon River Cemetery Epitaphs",
-    7: "Lear Nonsense & Society Manners",
-    8: "Norse Saga & Chivalric Sword",
-    9: "Coastal Bay & Anchorage",
-    10: "Abolition, Freedom & Pioneers",
-    11: "Elegiac Grief & Mourning",
-    12: "Battlefields & Soldier Lads",
-    13: "Divine Grace & Sacred Hymn",
-    14: "Classical Drama & Roman Tragedy",
-    15: "National Banners & Marching Song",
-    16: "Italianate Sonnets & Dante",
-    17: "Romantic Passion & Kisses",
-    18: "Calvary, Christ & Prayer",
-    19: "Songs of Enduring Love",
-    20: "Visions & Shadowy Dreams",
-    21: "Roses, Petals & Gardens",
-    22: "Endymion & Forest Epics",
-    23: "Eternity & Immortality",
-    24: "Skylarks & Nightingales",
-    25: "Barrack-Room Ballads",
-    26: "Shelleyan Spirit & Panthea",
-    27: "Sacred Choirs & Jubilate",
-    28: "Aurora Leigh & Victorian Marriage",
-    29: "Caged Birds & Robin Song",
-    30: "Eternity & Cosmic Solitude",
-    31: "Whitmanesque Comradeship",
-    32: "Sunlit Youth & Family",
-    33: "Ideal Light & Sublime Spirit",
-    34: "Orchard Trees & Woodlands",
-    35: "Memento Mori & Reflection",
-    36: "Decadent Doll & Eulalie",
-    37: "Autumn Fruit & Hesperides",
-    38: "Sensuous Love & Katie",
-    39: "Rivers, Streams & Swans",
-    40: "Mountain Heights & Trails",
-    41: "Memory, Dawn & Wonder",
-    42: "Aesthetic Pierrot & Youth",
-    43: "Wilderness & Wonderland",
-    44: "Choral Ballads & Song",
+    1: "Victorian Colloquial & Dramatic",
+    2: "Marmion & Summer Meadows",
+    3: "Seasonal Cycle: Spring & Autumn",
+    4: "Ocean Voyages & Sails",
+    5: "African-American Dialect",
+    6: "Starlight & Moonlit Night",
+    7: "Spoon River Cemetery Epitaphs",
+    8: "Lear Nonsense & Society Manners",
+    9: "Norse Saga & Chivalric Sword",
+    10: "Coastal Bay & Anchorage",
+    11: "Abolition, Freedom & Pioneers",
+    12: "Elegiac Grief & Mourning",
+    13: "Battlefields & Soldier Lads",
+    14: "Divine Grace & Sacred Hymn",
+    15: "Classical Drama & Roman Tragedy",
+    16: "National Banners & Marching Song",
+    17: "Italianate Sonnets & Dante",
+    18: "Romantic Passion & Kisses",
+    19: "Calvary, Christ & Prayer",
+    20: "Songs of Enduring Love",
+    21: "Visions & Shadowy Dreams",
+    22: "Roses, Petals & Gardens",
+    23: "Endymion & Forest Epics",
+    24: "Eternity & Immortality",
+    25: "Skylarks & Nightingales",
+    26: "Barrack-Room Ballads",
+    27: "Shelleyan Spirit & Panthea",
+    28: "Sacred Choirs & Jubilate",
+    29: "Aurora Leigh & Victorian Marriage",
+    30: "Caged Birds & Robin Song",
+    31: "Eternity & Cosmic Solitude",
+    32: "Whitmanesque Comradeship",
+    33: "Sunlit Youth & Family",
+    34: "Ideal Light & Sublime Spirit",
+    35: "Orchard Trees & Woodlands",
+    36: "Memento Mori & Reflection",
+    37: "Decadent Doll & Eulalie",
+    38: "Autumn Fruit & Hesperides",
+    39: "Sensuous Love & Katie",
+    40: "Rivers, Streams & Swans",
+    41: "Mountain Heights & Trails",
+    42: "Memory, Dawn & Wonder",
+    43: "Aesthetic Pierrot & Youth",
+    44: "Wilderness & Wonderland",
+    45: "Choral Ballads & Song",
 }
 
 
@@ -1308,6 +1308,37 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
     .tag-cond {{ background: rgba(168, 85, 247, 0.15); color: #C084FC; border: 1px solid rgba(168, 85, 247, 0.3); }}
     .tag-share {{ background: rgba(251, 146, 60, 0.15); color: #FB923C; border: 1px solid rgba(251, 146, 60, 0.3); }}
 
+    .guide-tag {{
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }}
+    .guide-tag:hover {{
+      transform: translateY(-1px);
+      filter: brightness(1.25);
+    }}
+
+    .guide-glossary-btn {{
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38BDF8;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }}
+    .guide-glossary-btn:hover {{
+      background: rgba(56, 189, 248, 0.28);
+      border-color: #38BDF8;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }}
+
     .guide-item math {{
       font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", KaTeX_Math, serif;
       letter-spacing: 0;
@@ -1421,7 +1452,7 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="search" id="treeSearch" class="search-input" placeholder="Search themes, keywords, poets, or IDs (e.g., 'Marmion', 'Shelley', 'M0.A', 'F12')..." autocomplete="off">
+          <input type="search" id="treeSearch" class="search-input" placeholder="Search themes, keywords, poets, or IDs (e.g., 'Marmion', 'Shelley', 'M1.A', 'F12')..." autocomplete="off">
         </div>
 
         <!-- Level View Mode -->
@@ -1436,7 +1467,7 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
         <div style="display: flex; align-items: center; gap: 8px;">
           <label for="sortSelect" class="status-counter">Sort:</label>
           <select id="sortSelect" class="select-styled">
-            <option value="canonical">Canonical (Macro 0–12)</option>
+            <option value="canonical">Canonical (Macro 1–13)</option>
             <option value="count-desc">Poem Count (Highest First)</option>
             <option value="cohesion-desc">Cohesion Score (Highest First)</option>
             <option value="prior-desc">Corpus Prior Share</option>
@@ -1667,7 +1698,10 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
                 <div class="guide-subtitle">Definitions, continuous formulations &amp; interpretations</div>
               </div>
             </div>
-            <button class="guide-close-btn" onclick="toggleMetricsGuide()" title="Hide Metric Guide" aria-label="Close sidebar">✕</button>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="guide-glossary-btn" onclick="openGlossaryTerm()" title="Open Comprehensive Scientific &amp; Literary Glossary (Shortcut: Press 'G')">📖 Full Glossary</button>
+              <button class="guide-close-btn" onclick="toggleMetricsGuide()" title="Hide Metric Guide" aria-label="Close sidebar">✕</button>
+            </div>
           </div>
           <div class="guide-body">
             <div class="guide-sidebar-stack">
@@ -1675,7 +1709,7 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
               <!-- Card 1: Corpus Prior -->
               <div class="guide-item">
                 <div class="guide-item-header">
-                  <span class="guide-tag tag-prior">Corpus Prior</span>
+                  <span class="guide-tag tag-prior" onclick="openGlossaryTerm('Corpus Prior')" title="Click to view Corpus Prior in Glossary">Corpus Prior 📖</span>
                   <h4>Corpus Prior Probability <math display="inline"><mo>Pr</mo><mo>(</mo><mi>M</mi><mo>)</mo></math> &amp; <math display="inline"><mo>Pr</mo><mo>(</mo><mi>F</mi><mo>)</mo></math></h4>
                 </div>
                 <math display="block">
@@ -1688,7 +1722,7 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
                         <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
                         <mfrac>
                           <mrow><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><mi>k</mi></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>macro</mtext></msub></mrow></mfenced></mrow>
-                          <mrow><munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>0</mn></mrow><mn>12</mn></munderover><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><mi>m</mi></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>macro</mtext></msub></mrow></mfenced></mrow>
+                          <mrow><munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mn>13</mn></munderover><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><mi>m</mi></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>macro</mtext></msub></mrow></mfenced></mrow>
                         </mfrac>
                       </mtd>
                     </mtr>
@@ -1700,7 +1734,7 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
                         <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
                         <mfrac>
                           <mrow><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><msub><mi>F</mi><mi>j</mi></msub></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>facet</mtext></msub></mrow></mfenced></mrow>
-                          <mrow><munderover><mo>∑</mo><mrow><mi>f</mi><mo>=</mo><mn>0</mn></mrow><mn>49</mn></munderover><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><msub><mi>F</mi><mi>f</mi></msub></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>facet</mtext></msub></mrow></mfenced></mrow>
+                          <mrow><munderover><mo>∑</mo><mrow><mi>f</mi><mo>=</mo><mn>1</mn></mrow><mn>50</mn></munderover><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><msub><mi>F</mi><mi>f</mi></msub></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>facet</mtext></msub></mrow></mfenced></mrow>
                         </mfrac>
                       </mtd>
                     </mtr>
@@ -1713,7 +1747,7 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
               <!-- Card 2: Cohesion -->
               <div class="guide-item">
                 <div class="guide-item-header">
-                  <span class="guide-tag tag-cohesion">Cohesion</span>
+                  <span class="guide-tag tag-cohesion" onclick="openGlossaryTerm('Cohesion')" title="Click to view Cohesion in Glossary">Cohesion 📖</span>
                   <h4>Intra-Pillar Semantic Cohesion</h4>
                 </div>
                 <math display="block">
@@ -1747,7 +1781,7 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
               <!-- Card 3: Macro Cond -->
               <div class="guide-item">
                 <div class="guide-item-header">
-                  <span class="guide-tag tag-cond">Macro Cond</span>
+                  <span class="guide-tag tag-cond" onclick="openGlossaryTerm('Macro Cond')" title="Click to view Macro Cond in Glossary">Macro Cond 📖</span>
                   <h4>Conditional Probability in Macro <math display="inline"><mo>Pr</mo><mo>(</mo><mi>F</mi><mo>∣</mo><mi>M</mi><mo>)</mo></math></h4>
                 </div>
                 <math display="block">
@@ -1780,7 +1814,7 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
               <!-- Card 4: Share > 100% -->
               <div class="guide-item">
                 <div class="guide-item-header">
-                  <span class="guide-tag tag-share">Share &gt; 100%</span>
+                  <span class="guide-tag tag-share" onclick="openGlossaryTerm('Sub-Macro Share > 100%')" title="Click to view Sub-Macro Share > 100% in Glossary">Share &gt; 100% 📖</span>
                   <h4>Why Sub-Macro Share Sometimes Exceeds <math display="inline"><mn>100</mn><mo>%</mo></math></h4>
                 </div>
                 <math display="block">
@@ -1800,23 +1834,23 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
                     </mtr>
                     <mtr>
                       <mtd style="padding-top: 8px;">
-                        <mtext>Example M0.A</mtext><mo>:</mo>
+                        <mtext>Example M1.A</mtext><mo>:</mo>
                       </mtd>
                     </mtr>
                     <mtr>
                       <mtd style="padding-top: 4px;">
-                        <munder><munder><mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>1</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>9</mn></msub><mo>)</mo></mrow><mo>⏟</mo></munder><mrow><mn>58.8</mn><mo>%</mo></mrow></munder>
+                        <munder><munder><mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>2</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>10</mn></msub><mo>)</mo></mrow><mo>⏟</mo></munder><mrow><mn>58.8</mn><mo>%</mo></mrow></munder>
                         <mo>+</mo>
-                        <munder><munder><mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>8</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>0</mn></msub><mo>)</mo></mrow><mo>⏟</mo></munder><mrow><mn>36.7</mn><mo>%</mo></mrow></munder>
+                        <munder><munder><mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>9</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>1</mn></msub><mo>)</mo></mrow><mo>⏟</mo></munder><mrow><mn>36.7</mn><mo>%</mo></mrow></munder>
                         <mo>+</mo>
-                        <munder><munder><mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>9</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>12</mn></msub><mo>)</mo></mrow><mo>⏟</mo></munder><mrow><mn>8.4</mn><mo>%</mo></mrow></munder>
+                        <munder><munder><mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>10</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>13</mn></msub><mo>)</mo></mrow><mo>⏟</mo></munder><mrow><mn>8.4</mn><mo>%</mo></mrow></munder>
                         <mo>=</mo>
                         <mn>103.8</mn><mo>%</mo>
                       </mtd>
                     </mtr>
                   </mtable>
                 </math>
-                <p><strong>1. Cross-Macro Conditioning:</strong> In the sub-macro catalog, exploratory sub-genres (such as M0.A <em>Chivalric Romance &amp; Ballad Saga</em>) synthesize fine-grained facets that span related poetic traditions across multiple macro clusters. Because each facet's conditional probability was computed relative to its own parent cluster's denominator (<math display="inline"><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>1</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>9</mn></msub><mo>)</mo><mo>=</mo><mn>58.8</mn><mo>%</mo></math>, <math display="inline"><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>8</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><mn>36.7</mn><mo>%</mo></math>, <math display="inline"><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>9</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>12</mn></msub><mo>)</mo><mo>=</mo><mn>8.4</mn><mo>%</mo></math>), summing across differing conditioning sets produces a total not mathematically bounded by <math display="inline"><mn>100</mn><mo>%</mo></math>.</p>
+                <p><strong>1. Cross-Macro Conditioning:</strong> In the sub-macro catalog, exploratory sub-genres (such as M1.A <em>Chivalric Romance &amp; Ballad Saga</em>) synthesize fine-grained facets that span related poetic traditions across multiple macro clusters. Because each facet's conditional probability was computed relative to its own parent cluster's denominator (<math display="inline"><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>2</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>10</mn></msub><mo>)</mo><mo>=</mo><mn>58.8</mn><mo>%</mo></math>, <math display="inline"><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>9</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>1</mn></msub><mo>)</mo><mo>=</mo><mn>36.7</mn><mo>%</mo></math>, <math display="inline"><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>10</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>13</mn></msub><mo>)</mo><mo>=</mo><mn>8.4</mn><mo>%</mo></math>), summing across differing conditioning sets produces a total not mathematically bounded by <math display="inline"><mn>100</mn><mo>%</mo></math>.</p>
                 <p><strong>2. Polythematic Multi-Label Overlap:</strong> In continuous topic discovery, <math display="inline"><mn>35.5</mn><mo>%</mo></math> of poems (<math display="inline"><mn>3,182</mn></math> poems) bridge multiple literary movements. When poems possess dual membership across intersecting sub-genres, cumulative poem count across sub-macros can naturally exceed the single-label discrete count of the parent pillar.</p>
               </div>
 
@@ -1831,7 +1865,7 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
   <dialog id="detailModal">
     <div class="modal-header">
       <div class="modal-title-wrap">
-        <span class="facet-id-badge" id="modalFacetBadge">F0</span>
+        <span class="facet-id-badge" id="modalFacetBadge">F1</span>
         <div>
           <h3 style="font-size: 1.25rem; font-weight: 700; color: #FFFFFF;" id="modalFacetTitle">Facet Title</h3>
           <div style="font-size: 0.9rem; color: #cbd5e1; font-weight: 500; margin-top: 3px;" id="modalFacetSubtitle"></div>
@@ -1848,7 +1882,7 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
       <div>
         <div class="modal-section-title">Hierarchy Location & Classification</div>
         <div style="font-size: 0.9rem; color: var(--text-muted);" id="modalHierarchyPath">
-          Macro Pillar 0 &gt; Sub-Macro Branch M0.A
+          Macro Pillar 1 &gt; Sub-Macro Branch M1.A
         </div>
       </div>
 
@@ -2087,6 +2121,18 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
       }});
 
       cards.forEach(card => treeContainer.appendChild(card));
+    }});
+
+    function openGlossaryTerm(term) {{
+      if (window.parent && window.parent !== window) {{
+        window.parent.postMessage({{ type: 'OPEN_GLOSSARY', term: term || null }}, '*');
+      }}
+    }}
+
+    window.addEventListener('keydown', (e) => {{
+      if ((e.key === 'g' || e.key === 'G') && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) {{
+        openGlossaryTerm();
+      }}
     }});
   </script>
 

@@ -36,6 +36,7 @@ Thumbs.db
 # Isolated local research runs and immutable source snapshots
 data/runs/
 data/drafts/
+data/topics/backup_0based/
 
 # Local Python build artifacts
 build/

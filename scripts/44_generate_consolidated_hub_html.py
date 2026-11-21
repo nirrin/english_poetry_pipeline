@@ -152,7 +152,7 @@ def render_stability_cv_card(stability_data: Dict[str, Any], pillar_df: Any) -> 
         for _, r in pillar_df.iterrows():
             rows.append(f"""
             <tr>
-              <td style="padding: 8px 12px;"><strong>M{int(r['macro_id']):02d}</strong></td>
+              <td style="padding: 8px 12px;"><strong>M{int(r['macro_id'])}</strong></td>
               <td style="padding: 8px 12px; color: #F1F5F9;">{r['macro_title']}</td>
               <td style="padding: 8px 12px; text-align: right;">{int(r['poem_count']):,}</td>
               <td style="padding: 8px 12px; text-align: right;">{float(r['percentage']):.1f}%</td>
@@ -272,7 +272,7 @@ def generate_consolidated_hub() -> None:
         },
         "donut": {
             "title": "Corpus Thematic Share Distribution Donut",
-            "desc": "Macro Pillar relative volume distribution across all 13 pillars, showing balanced proportions (874 poems / 9.8% in Macro 0).",
+            "desc": "Macro Pillar relative volume distribution across all 13 pillars, showing balanced proportions (874 poems / 9.8% in Macro 1).",
             "path": TOPICS_DIR / "macro_pie_chart.svg",
         },
         "radars": {
@@ -386,6 +386,47 @@ def generate_consolidated_hub() -> None:
     js_apps_dict = {k: safe_json_html_embed(v) for k, v in embedded_apps.items()}
     js_apps_code = ",\n".join([f'  "{k}": {v}' for k, v in js_apps_dict.items()])
 
+    # Load Technical Glossary Terms (51 terms with literary explanations and corpus examples)
+    glossary_path = TOPICS_DIR / "technical_glossary_terms.json"
+    if not glossary_path.exists():
+        glossary_path = Path("data/topics/technical_glossary_terms.json")
+    glossary_data = {}
+    if glossary_path.exists():
+        try:
+            with open(glossary_path, "r", encoding="utf-8") as f:
+                glossary_data = json.load(f)
+        except Exception as e:
+            logger.warning("Could not parse glossary JSON: %s", e)
+    glossary_json_str = json.dumps(glossary_data, ensure_ascii=False)
+    glossary_count = len(glossary_data)
+
+    # Precompute Macro Legend Sidebar for Gallery Viewer
+    macro_catalog_path = TOPICS_DIR / "two_tier_macro_catalog.csv"
+    macro_legend_items = []
+    if macro_catalog_path.exists():
+        try:
+            m_df = pd.read_csv(macro_catalog_path)
+            palette = {
+                1: "#E11D48", 2: "#B45309", 3: "#F97316", 4: "#9333EA",
+                5: "#84CC16", 6: "#10B981", 7: "#0284C7", 8: "#0D9488",
+                9: "#D946EF", 10: "#EC4899", 11: "#8B5CF6", 12: "#F59E0B", 13: "#4F46E5"
+            }
+            for _, mr in m_df.sort_values("macro_id").iterrows():
+                mid = int(mr["macro_id"])
+                col = palette.get(mid, "#38BDF8")
+                title = str(mr.get("macro_short_title", mr.get("macro_title", ""))).strip()
+                pct = float(mr.get("corpus_prior_probability", 0.0)) * 100
+                macro_legend_items.append(f"""
+                  <div class="gallery-legend-item" data-macro-id="{mid}" onclick="selectGalleryMacro({mid})" title="Click to filter/highlight Macro {mid}: {html.escape(title)}">
+                    <span class="gallery-legend-pill" style="background: {col};">M{mid}</span>
+                    <span class="gallery-legend-label" title="{html.escape(title)} ({pct:.1f}%)">{html.escape(title)}</span>
+                    <span class="gallery-legend-share">{pct:.1f}%</span>
+                  </div>
+                """)
+        except Exception as e:
+            logger.warning("Could not load macro catalog for gallery legend: %s", e)
+    macro_legend_html = "".join(macro_legend_items)
+
     # Generate Gallery HTML & Select Options with Pan-Zoom Viewports
     gallery_nav_html = []
     gallery_panels_html = []
@@ -415,11 +456,25 @@ def generate_consolidated_hub() -> None:
                 <a class="download-link" href="{info['filename']}" download title="Download raw SVG">💾 SVG</a>
               </div>
             </div>
-            <div class="svg-viewport" id="viewport-{k}">
-              <div class="svg-stage" id="stage-{k}">
-                {info['svg']}
+            <div class="gallery-viewport-layout">
+              <div class="svg-viewport" id="viewport-{k}">
+                <div class="svg-stage" id="stage-{k}">
+                  {info['svg']}
+                </div>
+                <div class="zoom-hint">💡 Scroll to zoom • Drag to pan • Double-click to toggle 200%</div>
               </div>
-              <div class="zoom-hint">💡 Scroll to zoom • Drag to pan • Double-click to toggle 200%</div>
+              <aside class="gallery-legend-sidebar">
+                <div class="gallery-legend-header">
+                  <span class="gallery-legend-title">Macro Key</span>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="gallery-legend-sub gallery-legend-status-badge">M1–M13</span>
+                    <button class="gallery-reset-btn" onclick="selectGalleryMacro(null)" title="Reset selection and show all macros">All</button>
+                  </div>
+                </div>
+                <div class="gallery-legend-list">
+                  {macro_legend_html}
+                </div>
+              </aside>
             </div>
           </div>
         """)
@@ -891,6 +946,151 @@ def generate_consolidated_hub() -> None:
       pointer-events: none;
     }}
 
+    /* Gallery Viewport Layout with Persistent Right Sidebar Legend */
+    .gallery-viewport-layout {{
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 16px;
+      align-items: stretch;
+    }}
+
+    @media (max-width: 1150px) {{
+      .gallery-viewport-layout {{
+        grid-template-columns: 1fr;
+      }}
+    }}
+
+    .gallery-legend-sidebar {{
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      height: 720px;
+      overflow: hidden;
+    }}
+
+    .gallery-legend-header {{
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+    }}
+
+    .gallery-legend-title {{
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }}
+
+    .gallery-legend-sub {{
+      font-size: 11px;
+      color: var(--text-dim);
+    }}
+
+    .gallery-legend-list {{
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }}
+
+    .gallery-legend-item {{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }}
+
+    .gallery-legend-item:hover {{
+      border-color: #38BDF8;
+      background: var(--bg-elevated);
+      transform: translateX(2px);
+    }}
+
+    .gallery-legend-item.selected {{
+      background: rgba(56, 189, 248, 0.22) !important;
+      border-color: #38BDF8 !important;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45) !important;
+      transform: translateX(4px);
+    }}
+
+    .gallery-legend-item.selected .gallery-legend-label {{
+      color: #FFFFFF !important;
+      font-weight: 700;
+    }}
+
+    .gallery-legend-item.dimmed {{
+      opacity: 0.35;
+    }}
+
+    .gallery-reset-btn {{
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-transform: uppercase;
+    }}
+
+    .gallery-reset-btn:hover {{
+      background: rgba(56, 189, 248, 0.25);
+      border-color: #38BDF8;
+      color: #FFFFFF;
+    }}
+
+    .gallery-legend-status-badge {{
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 2px 6px;
+      border-radius: 3px;
+    }}
+
+    .gallery-legend-pill {{
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #FFFFFF;
+      min-width: 32px;
+      text-align: center;
+      flex-shrink: 0;
+    }}
+
+    .gallery-legend-label {{
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }}
+
+    .gallery-legend-share {{
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 600;
+      flex-shrink: 0;
+    }}
+
     /* LLM Evaluation Report Pane */
     .eval-container {{
       height: 100%;
@@ -1360,6 +1560,272 @@ def generate_consolidated_hub() -> None:
       justify-content: space-between;
       align-items: center;
     }}
+
+    /* GLOBAL GLOSSARY MODAL (100% Offline, Single-File Architecture) */
+    .btn-global-glossary {{
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(139, 92, 246, 0.25));
+      border: 1px solid #38BDF8;
+      color: #F8FAFC;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      margin-left: 4px;
+    }}
+    .btn-global-glossary:hover {{
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.45), rgba(139, 92, 246, 0.45));
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+      transform: translateY(-1px);
+    }}
+
+    .metric-chip.clickable {{
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }}
+    .metric-chip.clickable:hover {{
+      border-color: #38BDF8;
+      background: rgba(56, 189, 248, 0.12);
+      transform: translateY(-1px);
+    }}
+    .metric-chip.clickable:active {{
+      transform: translateY(0);
+    }}
+
+    .global-glossary-backdrop {{
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(4, 7, 14, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }}
+    .global-glossary-backdrop.open {{
+      display: flex;
+    }}
+
+    .global-glossary-card {{
+      background: #0E1626;
+      border: 1px solid #2A3F66;
+      border-radius: var(--radius-lg);
+      width: 1060px;
+      max-width: 96vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.9), 0 0 2px 1px rgba(56, 189, 248, 0.35);
+      overflow: hidden;
+      animation: glossaryModalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }}
+    @keyframes glossaryModalIn {{
+      from {{ opacity: 0; transform: scale(0.96) translateY(12px); }}
+      to {{ opacity: 1; transform: scale(1) translateY(0); }}
+    }}
+
+    .global-glossary-header {{
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #131E33;
+    }}
+    .global-glossary-title-group {{
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }}
+    .global-glossary-title {{
+      font-size: 19px;
+      font-weight: 800;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }}
+    .glossary-count-pill {{
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.18);
+      color: #38BDF8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }}
+    .global-glossary-sub {{
+      font-size: 12px;
+      color: var(--text-muted);
+    }}
+
+    .global-glossary-close {{
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }}
+    .global-glossary-close:hover {{
+      background: #1B2944;
+      color: #FFFFFF;
+      border-color: #38BDF8;
+    }}
+
+    .global-glossary-controls {{
+      padding: 14px 24px;
+      background: #0B1220;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }}
+    .global-glossary-search {{
+      background: #131E33;
+      border: 1px solid var(--border-subtle);
+      color: #FFFFFF;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      width: 340px;
+      max-width: 100%;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }}
+    .global-glossary-search:focus {{
+      border-color: #38BDF8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+    }}
+
+    .global-glossary-chips {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }}
+
+    .global-glossary-body {{
+      padding: 24px;
+      overflow-y: auto;
+      max-height: calc(90vh - 150px);
+      background: #070B14;
+    }}
+    .global-glossary-grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+      gap: 16px;
+    }}
+    @media (max-width: 900px) {{
+      .global-glossary-grid {{
+        grid-template-columns: 1fr;
+      }}
+    }}
+
+    .global-glossary-item {{
+      background: #0E1626;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }}
+    .global-glossary-item:hover {{
+      border-color: #2A3F66;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    }}
+    .global-glossary-item.highlight-match {{
+      border-color: #38BDF8 !important;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.4) !important;
+      background: #111D33 !important;
+    }}
+
+    .global-glossary-item-header {{
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }}
+    .global-glossary-item-title {{
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }}
+    .global-glossary-category-pill {{
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }}
+    .cat-nlp {{ background: rgba(59, 130, 246, 0.22); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.4); }}
+    .cat-llm {{ background: rgba(168, 85, 247, 0.22); color: #D8B4FE; border: 1px solid rgba(168, 85, 247, 0.4); }}
+    .cat-math {{ background: rgba(16, 185, 129, 0.22); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.4); }}
+    .cat-stats {{ background: rgba(245, 158, 11, 0.22); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.4); }}
+    .cat-comp {{ background: rgba(244, 63, 94, 0.22); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.4); }}
+
+    .global-glossary-desc {{
+      font-size: 12.5px;
+      color: #CBD5E1;
+      line-height: 1.5;
+    }}
+    .global-glossary-literary {{
+      font-size: 12px;
+      color: #E2E8F0;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid #38BDF8;
+      padding: 8px 12px;
+      border-radius: 4px;
+      line-height: 1.5;
+    }}
+    .global-glossary-literary strong {{
+      color: #38BDF8;
+    }}
+    .global-glossary-example {{
+      font-size: 12px;
+      color: #FDE68A;
+      background: rgba(245, 158, 11, 0.08);
+      border-left: 3px solid #F59E0B;
+      padding: 8px 12px;
+      border-radius: 4px;
+      line-height: 1.5;
+    }}
+    .global-glossary-example strong {{
+      color: #FCD34D;
+    }}
+    .global-glossary-context {{
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255,255,255,0.08);
+      font-size: 11.5px;
+      color: #94A3B8;
+      line-height: 1.45;
+    }}
+    .global-glossary-context strong {{
+      color: #38BDF8;
+    }}
   </style>
 </head>
 <body>
@@ -1376,34 +1842,38 @@ def generate_consolidated_hub() -> None:
 
       <!-- METRICS STRIP -->
       <div class="metrics-strip">
-        <div class="metric-chip highlight">
+        <div class="metric-chip highlight clickable" onclick="openGlobalGlossary('d_cut')" title="Click to view d_cut definition in Glossary (Shortcut: Press 'G')">
           <span class="label">d_cut</span>
           <span class="val">{metrics.get('distance_cut', 0.61):.2f}</span>
+          <span style="font-size: 9px; color: #38BDF8; margin-left: 2px;">📖</span>
         </div>
-        <div class="metric-chip highlight">
+        <div class="metric-chip highlight clickable" onclick="openGlobalGlossary('Silhouette')" title="Click to view Silhouette definition in Glossary (Shortcut: Press 'G')">
           <span class="label">Silhouette</span>
           <span class="val">{metrics.get('silhouette_score', 0.185):.3f}</span>
+          <span style="font-size: 9px; color: #38BDF8; margin-left: 2px;">📖</span>
         </div>
-        <div class="metric-chip">
+        <div class="metric-chip clickable" onclick="openGlobalGlossary('Macro C_v')" title="Click to view Macro C_v definition in Glossary (Shortcut: Press 'G')">
           <span class="label">Macro C_v</span>
           <span class="val">{metrics.get('tier1_macro_coherence_cv', 0.4441):.4f}</span>
+          <span style="font-size: 9px; color: #38BDF8; margin-left: 2px;">📖</span>
         </div>
-        <div class="metric-chip">
+        <div class="metric-chip clickable" onclick="openGlobalGlossary('Facet C_v')" title="Click to view Facet C_v definition in Glossary (Shortcut: Press 'G')">
           <span class="label">Facet C_v</span>
           <span class="val">{metrics.get('tier2_facet_coherence_cv', 0.4167):.4f}</span>
+          <span style="font-size: 9px; color: #38BDF8; margin-left: 2px;">📖</span>
         </div>
-        <div class="metric-chip">
+        <div class="metric-chip clickable" onclick="openGlobalGlossary('Cohesion')" title="Click to view Cohesion definition in Glossary (Shortcut: Press 'G')">
           <span class="label">Cohesion</span>
           <span class="val">{metrics.get('mean_macro_cohesion', 0.8379):.4f}</span>
+          <span style="font-size: 9px; color: #38BDF8; margin-left: 2px;">📖</span>
         </div>
-        <div class="metric-chip">
+        <div class="metric-chip clickable" onclick="openGlobalGlossary('Corpus Prior')" title="Click to view Corpus Prior definition in Glossary (Shortcut: Press 'G')">
           <span class="label">Corpus</span>
           <span class="val">8,955 Poems</span>
         </div>
-        <div class="metric-chip">
-          <span class="label">LLM GPU Speed</span>
-          <span class="val">43.6 tok/s</span>
-        </div>
+        <button class="btn-global-glossary" onclick="openGlobalGlossary()" title="Open Comprehensive Scientific &amp; Literary Glossary (Shortcut: Press 'G')">
+          📖 Glossary (<span id="hubGlossaryCount">{glossary_count}</span>)
+        </button>
       </div>
     </div>
 
@@ -1596,6 +2066,40 @@ def generate_consolidated_hub() -> None:
           <div class="books-table-footer" id="booksTableFooter">
             <span id="books-footer-showing">Showing 150 of 150 volumes</span>
             <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);">data/corpus/parsed_poems.parquet</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLOBAL GLOSSARY MODAL (Accessible from any screen, child iframe, or keyboard shortcut 'G') -->
+    <div id="globalGlossaryModal" class="global-glossary-backdrop" onclick="onGlobalGlossaryBackdrop(event)">
+      <div class="global-glossary-card">
+        <div class="global-glossary-header">
+          <div class="global-glossary-title-group">
+            <div class="global-glossary-title">
+              <span>📖 Comprehensive Scientific &amp; Literary Glossary</span>
+              <span class="glossary-count-pill"><span id="glossaryModalCount">{glossary_count}</span> Concepts</span>
+            </div>
+            <div class="global-glossary-sub">Rigorous mathematical formulations, literary significance &amp; concrete 19th-century poem examples</div>
+          </div>
+          <button class="global-glossary-close" onclick="closeGlobalGlossary()" title="Close Glossary (Esc)">✕</button>
+        </div>
+
+        <div class="global-glossary-controls">
+          <input type="search" id="globalGlossarySearch" class="global-glossary-search" placeholder="Search concepts, formulas, poets, or metrics (e.g. d_cut, silhouette, c-TF-IDF, lift)..." oninput="filterGlobalGlossary()" autocomplete="off">
+          <div class="global-glossary-chips">
+            <button class="filter-chip active" onclick="setGlobalGlossaryCat('all', this)">All (<span id="hubCountAll">{glossary_count}</span>)</button>
+            <button class="filter-chip" onclick="setGlobalGlossaryCat('nlp', this)">NLP &amp; Semantics (<span id="hubCountNlp">0</span>)</button>
+            <button class="filter-chip" onclick="setGlobalGlossaryCat('stats', this)">Statistics &amp; Clusters (<span id="hubCountStats">0</span>)</button>
+            <button class="filter-chip" onclick="setGlobalGlossaryCat('math', this)">Mathematics &amp; Geometry (<span id="hubCountMath">0</span>)</button>
+            <button class="filter-chip" onclick="setGlobalGlossaryCat('llm', this)">LLM &amp; Attention (<span id="hubCountLlm">0</span>)</button>
+            <button class="filter-chip" onclick="setGlobalGlossaryCat('comp', this)">Computational &amp; GPU (<span id="hubCountComp">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="global-glossary-body">
+          <div id="globalGlossaryGrid" class="global-glossary-grid">
+            <!-- Rendered dynamically -->
           </div>
         </div>
       </div>
@@ -1994,9 +2498,336 @@ def generate_consolidated_hub() -> None:
         targetPanel.style.display = 'block';
         setTimeout(() => {{
           getPanZoom(panelKey);
+          applyMacroSelectionToSVGs(selectedGalleryMacroId);
         }}, 20);
       }}
     }}
+
+    // Interactive Macro Key Selection across all 6 Gallery Visualizations
+    let selectedGalleryMacroId = null;
+
+    function selectGalleryMacro(mid) {{
+      if (selectedGalleryMacroId === mid) {{
+        mid = null;
+      }}
+      selectedGalleryMacroId = mid;
+
+      // Update sidebar items state
+      document.querySelectorAll('.gallery-legend-item').forEach(item => {{
+        const itemMid = parseInt(item.dataset.macroId);
+        if (mid === null) {{
+          item.classList.remove('selected', 'dimmed');
+        }} else if (itemMid === mid) {{
+          item.classList.add('selected');
+          item.classList.remove('dimmed');
+        }} else {{
+          item.classList.remove('selected');
+          item.classList.add('dimmed');
+        }}
+      }});
+
+      // Update header status text
+      document.querySelectorAll('.gallery-legend-status-badge').forEach(badge => {{
+        badge.textContent = mid ? `Selected: M${{mid}}` : 'M1–M13';
+      }});
+
+      applyMacroSelectionToSVGs(mid);
+    }}
+
+    function applyMacroSelectionToSVGs(mid) {{
+      const facetToMacro = {{
+        1: 3, 2: 10, 3: 9, 4: 12, 5: 3, 6: 11, 7: 13, 8: 13, 9: 1, 10: 13,
+        11: 9, 12: 6, 13: 13, 14: 11, 15: 5, 16: 8, 17: 4, 18: 12, 19: 13, 20: 9,
+        21: 13, 22: 13, 23: 2, 24: 4, 25: 6, 26: 4, 27: 6, 28: 9, 29: 2, 30: 7,
+        31: 13, 32: 8, 33: 7, 34: 9, 35: 6, 36: 13, 37: 5, 38: 7, 39: 7, 40: 5,
+        41: 3, 42: 10, 43: 7, 44: 1, 45: 13, 46: 11, 47: 5, 48: 6, 49: 1, 50: 6
+      }};
+
+      // 1. Two-Tier Network Graph: #stage-network
+      const networkStage = document.getElementById('stage-network');
+      if (networkStage) {{
+        networkStage.querySelectorAll('.macro-node, .facet-node, .tree-edge, .macro-halo').forEach(el => {{
+          const elMid = parseInt(el.dataset.macroId);
+          if (mid === null) {{
+            el.style.opacity = '';
+            el.style.filter = '';
+          }} else if (elMid === mid) {{
+            el.style.opacity = '1.0';
+            el.style.filter = 'drop-shadow(0 0 12px rgba(56, 189, 248, 0.85))';
+          }} else {{
+            el.style.opacity = '0.12';
+            el.style.filter = '';
+          }}
+        }});
+      }}
+
+      // 2. Corpus Thematic Donut: #stage-donut
+      const donutStage = document.getElementById('stage-donut');
+      if (donutStage) {{
+        donutStage.querySelectorAll('.donut-slice, .donut-label, .legend-card').forEach(el => {{
+          const elMid = parseInt(el.dataset.macroId);
+          if (mid === null) {{
+            el.style.opacity = '';
+            el.style.filter = '';
+            el.style.transform = '';
+          }} else if (elMid === mid) {{
+            el.style.opacity = '1.0';
+            el.style.filter = 'drop-shadow(0 0 14px rgba(255, 255, 255, 0.85))';
+            if (el.classList.contains('donut-slice')) {{
+              el.style.transform = 'scale(1.04)';
+            }}
+          }} else {{
+            el.style.opacity = '0.15';
+            el.style.filter = '';
+            el.style.transform = '';
+          }}
+        }});
+      }}
+
+      // 3. Decadal Longitudinal Trajectory Matrix: #stage-trends
+      const trendsStage = document.getElementById('stage-trends');
+      if (trendsStage) {{
+        trendsStage.querySelectorAll('.line-series, .data-point, .legend-item, .heatmap-cell, .heatmap-row-label').forEach(el => {{
+          const elMid = parseInt(el.dataset.macroId);
+          if (mid === null) {{
+            el.style.opacity = '';
+            el.style.strokeWidth = '';
+            el.style.filter = '';
+          }} else if (elMid === mid) {{
+            el.style.opacity = '1.0';
+            if (el.classList.contains('line-series')) {{
+              el.style.strokeWidth = '4.5';
+              el.style.filter = 'drop-shadow(0 0 8px rgba(56, 189, 248, 0.9))';
+            }}
+          }} else {{
+            el.style.opacity = '0.12';
+            if (el.classList.contains('line-series')) {{
+              el.style.strokeWidth = '1';
+            }}
+            el.style.filter = '';
+          }}
+        }});
+      }}
+
+      // 4. Author Radars: #stage-radars
+      const radarsStage = document.getElementById('stage-radars');
+      if (radarsStage) {{
+        radarsStage.querySelectorAll('.spoke, .axis-label, .author-row').forEach(el => {{
+          const elMid = parseInt(el.dataset.macroId);
+          if (mid === null) {{
+            el.style.opacity = '';
+            el.style.stroke = '';
+            el.style.strokeWidth = '';
+            el.style.fontWeight = '';
+            el.style.fill = '';
+          }} else if (elMid === mid) {{
+            el.style.opacity = '1.0';
+            if (el.classList.contains('spoke')) {{
+              el.style.stroke = '#38BDF8';
+              el.style.strokeWidth = '3';
+            }} else if (el.classList.contains('axis-label')) {{
+              el.style.fill = '#38BDF8';
+              el.style.fontWeight = '800';
+            }}
+          }} else {{
+            el.style.opacity = '0.18';
+          }}
+        }});
+      }}
+
+      // 5. Hierarchical Dendrogram: #stage-dendrogram
+      const dendroStage = document.getElementById('stage-dendrogram');
+      if (dendroStage) {{{{
+        dendroStage.querySelectorAll('g[id^="xtick_"]').forEach(tick => {{{{
+          let tickMid = parseInt(tick.dataset.macroId);
+          if (isNaN(tickMid)) {{{{
+            const txt = tick.textContent || '';
+            const m = txt.match(/F(\\d+)/);
+            if (m) {{{{
+              const fid = parseInt(m[1]);
+              tickMid = facetToMacro[fid];
+              tick.dataset.macroId = tickMid;
+            }}}}
+          }}}}
+          if (mid === null) {{{{
+            tick.style.opacity = '';
+            tick.style.filter = '';
+          }}}} else if (tickMid === mid) {{{{
+            tick.style.opacity = '1.0';
+            tick.style.filter = 'drop-shadow(0 0 8px rgba(56, 189, 248, 0.9))';
+          }}}} else {{{{
+            tick.style.opacity = '0.15';
+            tick.style.filter = '';
+          }}}}
+        }}}});
+      }}}}
+
+      // 6. Dual-Panel Cosine Similarity Heatmaps: #stage-heatmaps
+      const heatmapsStage = document.getElementById('stage-heatmaps');
+      if (heatmapsStage) {{{{
+        heatmapsStage.querySelectorAll('g[id^="xtick_"], g[id^="ytick_"]').forEach(tick => {{{{
+          const txt = (tick.textContent || '').trim();
+          const m = txt.match(/^M(\\d+)$/);
+          if (m) {{{{
+            const tickMid = parseInt(m[1]);
+            if (mid === null) {{{{
+              tick.style.opacity = '';
+              tick.style.filter = '';
+            }}}} else if (tickMid === mid) {{{{
+              tick.style.opacity = '1.0';
+              tick.style.filter = 'drop-shadow(0 0 8px rgba(56, 189, 248, 0.9))';
+            }}}} else {{{{
+              tick.style.opacity = '0.18';
+              tick.style.filter = '';
+            }}}}
+          }}}}
+        }}}});
+      }}}}
+    }}
+
+    // Technical Glossary Data (51 terms loaded from data/topics/technical_glossary_terms.json)
+    const TECHNICAL_GLOSSARY = {glossary_json_str};
+    let currentGlobalGlossaryCat = 'all';
+
+    function openGlobalGlossary(termKey) {{
+      const modal = document.getElementById('globalGlossaryModal');
+      if (modal) {{
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (termKey) {{
+          const searchInput = document.getElementById('globalGlossarySearch');
+          if (searchInput) searchInput.value = termKey;
+          renderGlobalGlossary(termKey.toLowerCase(), 'all', termKey);
+        }} else {{
+          renderGlobalGlossary();
+        }}
+      }}
+    }}
+
+    function closeGlobalGlossary() {{
+      const modal = document.getElementById('globalGlossaryModal');
+      if (modal) {{
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }}
+    }}
+
+    function onGlobalGlossaryBackdrop(e) {{
+      if (e.target && e.target.id === 'globalGlossaryModal') {{
+        closeGlobalGlossary();
+      }}
+    }}
+
+    function setGlobalGlossaryCat(cat, btn) {{
+      currentGlobalGlossaryCat = cat;
+      document.querySelectorAll('.global-glossary-chips .filter-chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      filterGlobalGlossary();
+    }}
+
+    function filterGlobalGlossary() {{
+      const input = document.getElementById('globalGlossarySearch');
+      const query = input ? (input.value || '').trim().toLowerCase() : '';
+      renderGlobalGlossary(query, currentGlobalGlossaryCat);
+    }}
+
+    function renderGlobalGlossary(searchQuery = '', category = 'all', exactHighlightKey = null) {{
+      const grid = document.getElementById('globalGlossaryGrid');
+      if (!grid) return;
+
+      const keys = Object.keys(TECHNICAL_GLOSSARY);
+      let nlpCount = 0, statsCount = 0, mathCount = 0, llmCount = 0, compCount = 0;
+      keys.forEach(k => {{
+        const c = TECHNICAL_GLOSSARY[k].category;
+        if (c === 'nlp') nlpCount++;
+        else if (c === 'stats') statsCount++;
+        else if (c === 'math') mathCount++;
+        else if (c === 'llm') llmCount++;
+        else if (c === 'comp') compCount++;
+      }});
+
+      const hubAll = document.getElementById('hubCountAll');
+      if (hubAll) hubAll.textContent = keys.length;
+      if (document.getElementById('hubCountNlp')) document.getElementById('hubCountNlp').textContent = nlpCount;
+      if (document.getElementById('hubCountStats')) document.getElementById('hubCountStats').textContent = statsCount;
+      if (document.getElementById('hubCountMath')) document.getElementById('hubCountMath').textContent = mathCount;
+      if (document.getElementById('hubCountLlm')) document.getElementById('hubCountLlm').textContent = llmCount;
+      if (document.getElementById('hubCountComp')) document.getElementById('hubCountComp').textContent = compCount;
+
+      const filteredKeys = keys.filter(k => {{
+        const item = TECHNICAL_GLOSSARY[k];
+        if (category !== 'all' && item.category !== category) return false;
+        if (searchQuery) {{
+          const matchTitle = (item.title || '').toLowerCase().includes(searchQuery);
+          const matchDesc = (item.desc || '').toLowerCase().includes(searchQuery);
+          const matchContext = (item.pipelineContext || '').toLowerCase().includes(searchQuery);
+          const matchLit = (item.literaryExplanation || '').toLowerCase().includes(searchQuery);
+          const matchEx = (item.example || '').toLowerCase().includes(searchQuery);
+          const matchKey = k.toLowerCase().includes(searchQuery);
+          return matchTitle || matchDesc || matchContext || matchLit || matchEx || matchKey;
+        }}
+        return true;
+      }});
+
+      if (filteredKeys.length === 0) {{
+        grid.innerHTML = '<div style="grid-column: 1 / -1; padding: 48px; text-align: center; color: var(--text-muted); font-size: 14px;">No matching technical concepts or literary terms found. Try clearing your search query.</div>';
+        return;
+      }}
+
+      if (searchQuery) {{
+        filteredKeys.sort((a, b) => {{
+          const aKey = a.toLowerCase();
+          const bKey = b.toLowerCase();
+          const aExact = aKey === searchQuery ? -1 : (aKey.startsWith(searchQuery) ? 0 : 1);
+          const bExact = bKey === searchQuery ? -1 : (bKey.startsWith(searchQuery) ? 0 : 1);
+          return aExact - bExact;
+        }});
+      }}
+
+      grid.innerHTML = filteredKeys.map(k => {{
+        const item = TECHNICAL_GLOSSARY[k];
+        const isMatched = exactHighlightKey && (k.toLowerCase() === exactHighlightKey.toLowerCase() || item.title.toLowerCase().includes(exactHighlightKey.toLowerCase()));
+        const highlightClass = isMatched ? 'highlight-match' : '';
+        const litBlock = item.literaryExplanation ? `<div class="global-glossary-literary"><strong>📘 Literary Significance:</strong> ${{item.literaryExplanation}}</div>` : '';
+        const exBlock = item.example ? `<div class="global-glossary-example"><strong>💡 Corpus Example:</strong> ${{item.example}}</div>` : '';
+        return `
+          <div class="global-glossary-item ${{highlightClass}}" id="glossary-item-${{k.replace(/[^a-zA-Z0-9]/g, '_')}}">
+            <div class="global-glossary-item-header">
+              <span class="global-glossary-item-title">${{item.title}}</span>
+              <span class="global-glossary-category-pill cat-${{item.category}}">${{item.categoryLabel}}</span>
+            </div>
+            <div class="global-glossary-desc">${{item.desc}}</div>
+            ${{litBlock}}
+            ${{exBlock}}
+            <div class="global-glossary-context"><strong>Pipeline Role:</strong> ${{item.pipelineContext}}</div>
+          </div>
+        `;
+      }}).join('');
+
+      if (exactHighlightKey) {{
+        setTimeout(() => {{
+          const firstHighlight = grid.querySelector('.highlight-match');
+          if (firstHighlight) {{
+            firstHighlight.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+          }}
+        }}, 60);
+      }}
+    }}
+
+    // Global keyboard and cross-frame event listeners
+    window.addEventListener('keydown', (e) => {{
+      if (e.key === 'Escape') {{
+        closeGlobalGlossary();
+      }} else if ((e.key === 'g' || e.key === 'G') && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) {{
+        openGlobalGlossary();
+      }}
+    }});
+
+    window.addEventListener('message', (e) => {{
+      if (e.data && e.data.type === 'OPEN_GLOSSARY') {{
+        openGlobalGlossary(e.data.term);
+      }}
+    }});
 
     // Initial load: render the default active tab
     window.addEventListener('DOMContentLoaded', () => {{
@@ -2009,6 +2840,8 @@ def generate_consolidated_hub() -> None:
       getPanZoom('dendrogram');
       // Initialize books catalog
       initBooksCatalog();
+      // Initialize global glossary
+      renderGlobalGlossary();
     }});
   </script>
 

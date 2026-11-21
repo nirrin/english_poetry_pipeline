@@ -1,14 +1,14 @@
 macro_id,macro_title,poem_count,percentage,subsample_agreement_pct,centroid_cosine_similarity,centroid_cosine_drift,top20_keyword_jaccard,stability_status
-0,"Chivalric Romance, Epic Myth & Narrative Saga",874,9.76,97.1,0.99873,0.00127,0.9065,STABLE
-1,"Dialect, Oral Ballad & Vernacular Monologue",837,9.35,96.2,0.99863,0.00137,0.8543,STABLE
-2,"War, Liberty, Abolition & Pioneer Spirit",745,8.32,97.7,0.99888,0.00112,0.9065,STABLE
-3,Italian Renaissance Verse Tragedy & Mythic Drama,447,4.99,97.8,0.99799,0.00201,0.9238,STABLE
-4,Realist Epitaphs & Victorian Social Satire,703,7.85,96.9,0.9985,0.0015,0.8355,STABLE
-5,"Seasonal Pastoral, Orchards & Arboreal Lyric",582,6.5,97.7,0.99805,0.00195,0.8528,STABLE
-6,"Nocturne, Cosmos, Mountain Sublime & Waterways",772,8.62,96.8,0.99865,0.00135,0.8874,STABLE
-7,Oceanic Voyages & Pelagic Maritime,736,8.22,96.7,0.99888,0.00112,0.8543,STABLE
-8,"Aesthetic Personas, Decadence & Theatrical Portraiture",801,8.94,97.5,0.99882,0.00118,0.8701,STABLE
-9,"Romantic Passion, Roses & Aesthetic Lyricism",450,5.03,97.1,0.99769,0.00231,0.837,STABLE
-10,"Elegiac Mourning, Faith & Memento Mori",482,5.38,98.0,0.99761,0.00239,0.8387,STABLE
-11,"Avian Lyric, Harmonious Music & Choral Hymns",501,5.59,96.6,0.9978,0.0022,0.8545,STABLE
-12,"Sacred Devotion, Italianate Sonnets & Calvary Faith",1025,11.45,97.3,0.99911,0.00089,0.8892,STABLE
+1,"Chivalric Romance, Epic Myth & Narrative Saga",874,9.76,97.1,0.99873,0.00127,0.9065,STABLE
+2,"Dialect, Oral Ballad & Vernacular Monologue",837,9.35,96.2,0.99863,0.00137,0.8543,STABLE
+3,"War, Liberty, Abolition & Pioneer Spirit",745,8.32,97.7,0.99888,0.00112,0.9065,STABLE
+4,Italian Renaissance Verse Tragedy & Mythic Drama,447,4.99,97.8,0.99799,0.00201,0.9238,STABLE
+5,Realist Epitaphs & Victorian Social Satire,703,7.85,96.9,0.9985,0.0015,0.8355,STABLE
+6,"Seasonal Pastoral, Orchards & Arboreal Lyric",582,6.5,97.7,0.99805,0.00195,0.8528,STABLE
+7,"Nocturne, Cosmos, Mountain Sublime & Waterways",772,8.62,96.8,0.99865,0.00135,0.8874,STABLE
+8,Oceanic Voyages & Pelagic Maritime,736,8.22,96.7,0.99888,0.00112,0.8543,STABLE
+9,"Aesthetic Personas, Decadence & Theatrical Portraiture",801,8.94,97.5,0.99882,0.00118,0.8701,STABLE
+10,"Romantic Passion, Roses & Aesthetic Lyricism",450,5.03,97.1,0.99769,0.00231,0.837,STABLE
+11,"Elegiac Mourning, Faith & Memento Mori",482,5.38,98.0,0.99761,0.00239,0.8387,STABLE
+12,"Avian Lyric, Harmonious Music & Choral Hymns",501,5.59,96.6,0.9978,0.0022,0.8545,STABLE
+13,"Sacred Devotion, Italianate Sonnets & Calvary Faith",1025,11.45,97.3,0.99911,0.00089,0.8892,STABLE

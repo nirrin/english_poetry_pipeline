@@ -41,21 +41,21 @@ COORDS_NPY = CACHE_DIR / "umap_2d_embeddings_jina_v3.npy" if EMB_NPY == EMB_NPY_
 PNG_PATH = OUTPUT_DIR / "poetry_corpus_semantic_map.png"
 HTML_PATH = OUTPUT_DIR / "poetry_corpus_semantic_map.html"
 
-# Project Official 13-Macro Color Palette
+# Project Official 13-Macro Color Palette (1-based: M1..M13)
 PALETTE = {
-    0: "#E11D48",   # Rose Red: Epic Quest
-    1: "#B45309",   # Amber/Brown: Colloquial Voices
-    2: "#F97316",   # Orange: Liberty's Call
-    3: "#9333EA",   # Purple: Roman Revival
-    4: "#84CC16",   # Lime: Midwestern Reflections
-    5: "#10B981",   # Emerald: Seasonal Solace
-    6: "#0284C7",   # Sky Blue: Celestial Longing
-    7: "#0D9488",   # Teal: Maritime Odyssey
-    8: "#D946EF",   # Fuchsia: Domestic Masquerade
-    9: "#EC4899",   # Pink: Ethereal Eros
-    10: "#64748B",  # Slate: Mortal Longing
-    11: "#EAB308",  # Gold: Celestial Harmony
-    12: "#6366F1",  # Indigo: Heavenly Quest
+    1: "#E11D48",   # Rose Red: Epic Quest
+    2: "#B45309",   # Amber/Brown: Colloquial Voices
+    3: "#F97316",   # Orange: Liberty's Call
+    4: "#9333EA",   # Purple: Roman Revival
+    5: "#84CC16",   # Lime: Midwestern Reflections
+    6: "#10B981",   # Emerald: Seasonal Solace
+    7: "#0284C7",   # Sky Blue: Celestial Longing
+    8: "#0D9488",   # Teal: Maritime Odyssey
+    9: "#D946EF",   # Fuchsia: Domestic Masquerade
+    10: "#EC4899",  # Pink: Ethereal Eros
+    11: "#64748B",  # Slate: Mortal Longing
+    12: "#EAB308",  # Gold: Celestial Harmony
+    13: "#6366F1",  # Indigo: Heavenly Quest
 }
 
 
@@ -129,7 +129,7 @@ def generate_static_png(
 
         # Label callout
         ax.annotate(
-            f"M{mid:02d}: {stitle}\n({mr['poem_count']} poems)",
+            f"M{mid}: {stitle}\n({mr['poem_count']} poems)",
             xy=(cx, cy),
             xytext=(cx, cy + 0.35),
             fontsize=8.5,
@@ -184,17 +184,17 @@ def generate_static_png(
     ax.tick_params(colors="#94A3B8")
     ax.grid(color="#334155", linestyle=":", linewidth=0.6, alpha=0.5)
 
-    # Custom legend
+    # Custom legend (placed outside the graph on the right side)
     legend_elements = []
-    for mid, mr in macro_df.sort_values("macro_id").iterrows():
+    for _, mr in macro_df.sort_values("macro_id").iterrows():
         mid = int(mr["macro_id"])
         title_label = str(mr["macro_short_title"]).strip() if ("macro_short_title" in mr and pd.notna(mr["macro_short_title"])) else str(mr["macro_title"])
-        legend_elements.append(mpatches.Patch(color=PALETTE.get(mid, "#38BDF8"), label=f"M{mid:02d}: {title_label}"))
+        legend_elements.append(mpatches.Patch(color=PALETTE.get(mid, "#38BDF8"), label=f"M{mid}: {title_label}"))
     leg = ax.legend(
         handles=legend_elements,
-        loc="lower right",
-        bbox_to_anchor=(0.99, 0.02),
-        ncol=2,
+        loc="center left",
+        bbox_to_anchor=(1.01, 0.5),
+        ncol=1,
         frameon=True,
         facecolor="#0F172A",
         edgecolor="#475569",
@@ -206,7 +206,7 @@ def generate_static_png(
     for text in leg.get_texts():
         text.set_color("#E2E8F0")
 
-    plt.tight_layout()
+    plt.subplots_adjust(left=0.06, right=0.76, top=0.92, bottom=0.08)
     logger.info("Saving PNG map to %s...", PNG_PATH)
     fig.savefig(PNG_PATH, dpi=300, facecolor=fig.get_facecolor(), edgecolor="none")
     plt.close(fig)
@@ -255,7 +255,7 @@ def generate_interactive_html(
                 x=m_df["x"],
                 y=m_df["y"],
                 mode="markers",
-                name=f"M{mid:02d}: {stitle} ({len(m_df)})",
+                name=f"M{mid}: {stitle} ({len(m_df)})",
                 marker=dict(
                     size=4.5,
                     color=col,
@@ -277,14 +277,17 @@ def generate_interactive_html(
         paper_bgcolor="#0F172A",
         plot_bgcolor="#1E293B",
         hovermode="closest",
+        margin=dict(r=260, t=80, b=50, l=50),
         legend=dict(
             title=dict(text="<b>Macro Thematic Pillars</b>", font=dict(color="#F8FAFC", size=12)),
             font=dict(color="#E2E8F0", size=11),
             bgcolor="rgba(15, 23, 42, 0.9)",
             bordercolor="#475569",
             borderwidth=1,
-            x=1.01,
-            y=0.99,
+            x=1.02,
+            y=1.0,
+            xanchor="left",
+            yanchor="top",
         ),
         xaxis=dict(
             title=dict(text="UMAP Dimension 1", font=dict(color="#CBD5E1", size=12)),
@@ -298,7 +301,6 @@ def generate_interactive_html(
             zerolinecolor="#475569",
             tickfont=dict(color="#94A3B8"),
         ),
-        margin=dict(l=60, r=260, t=90, b=60),
     )
 
     logger.info("Saving Interactive HTML to %s (fully self-contained, zero CDN dependencies)...", HTML_PATH)

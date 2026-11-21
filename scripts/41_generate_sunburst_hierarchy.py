@@ -45,19 +45,19 @@ OUTPUT_HTML = OUTPUT_DIR / "poetry_sunburst_hierarchy.html"
 MIRROR_HTML = DATA_DIR / "poetry_sunburst_hierarchy.html"
 
 COLOR_PALETTE = {
-    0: {"base": "#E11D48", "light": "#FDA4AF", "dark": "#9F1239", "name": "Heroic & Romance"},
-    1: {"base": "#B45309", "light": "#FDE68A", "dark": "#78350F", "name": "Dialect & Ballad"},
-    2: {"base": "#F97316", "light": "#FDBA74", "dark": "#C2410C", "name": "Martial & Liberty"},
-    3: {"base": "#9333EA", "light": "#E9D5FF", "dark": "#6B21A8", "name": "Tragedy & Drama"},
-    4: {"base": "#84CC16", "light": "#BEF264", "dark": "#4D7C0F", "name": "Realism & Satire"},
-    5: {"base": "#10B981", "light": "#6EE7B7", "dark": "#047857", "name": "Nature & Pastoral"},
-    6: {"base": "#0284C7", "light": "#7DD3FC", "dark": "#0369A1", "name": "Cosmos & Waterways"},
-    7: {"base": "#0D9488", "light": "#5EEAD4", "dark": "#0F766E", "name": "Maritime Voyages"},
-    8: {"base": "#D946EF", "light": "#F5D0FE", "dark": "#A21CAF", "name": "Aestheticism & Decadence"},
-    9: {"base": "#EC4899", "light": "#FBCFE8", "dark": "#BE185D", "name": "Love & Lyric"},
-    10: {"base": "#8B5CF6", "light": "#C4B5FD", "dark": "#5B21B6", "name": "Devotion & Elegy"},
-    11: {"base": "#F59E0B", "light": "#FCD34D", "dark": "#B45309", "name": "Music & Birdsong"},
-    12: {"base": "#4F46E5", "light": "#C7D2FE", "dark": "#3730A3", "name": "Sacred Devotion & Sonnets"},
+    1: {"base": "#E11D48", "light": "#FDA4AF", "dark": "#9F1239", "name": "Heroic & Romance"},
+    2: {"base": "#B45309", "light": "#FDE68A", "dark": "#78350F", "name": "Dialect & Ballad"},
+    3: {"base": "#F97316", "light": "#FDBA74", "dark": "#C2410C", "name": "Martial & Liberty"},
+    4: {"base": "#9333EA", "light": "#E9D5FF", "dark": "#6B21A8", "name": "Tragedy & Drama"},
+    5: {"base": "#84CC16", "light": "#BEF264", "dark": "#4D7C0F", "name": "Realism & Satire"},
+    6: {"base": "#10B981", "light": "#6EE7B7", "dark": "#047857", "name": "Nature & Pastoral"},
+    7: {"base": "#0284C7", "light": "#7DD3FC", "dark": "#0369A1", "name": "Cosmos & Waterways"},
+    8: {"base": "#0D9488", "light": "#5EEAD4", "dark": "#0F766E", "name": "Maritime Voyages"},
+    9: {"base": "#D946EF", "light": "#F5D0FE", "dark": "#A21CAF", "name": "Aestheticism & Decadence"},
+    10: {"base": "#EC4899", "light": "#FBCFE8", "dark": "#BE185D", "name": "Love & Lyric"},
+    11: {"base": "#8B5CF6", "light": "#C4B5FD", "dark": "#5B21B6", "name": "Devotion & Elegy"},
+    12: {"base": "#F59E0B", "light": "#FCD34D", "dark": "#B45309", "name": "Music & Birdsong"},
+    13: {"base": "#4F46E5", "light": "#C7D2FE", "dark": "#3730A3", "name": "Sacred Devotion & Sonnets"},
 }
 
 

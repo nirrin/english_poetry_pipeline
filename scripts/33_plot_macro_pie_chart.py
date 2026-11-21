@@ -29,19 +29,19 @@ MACRO_CSV = DATA_DIR / "two_tier_macro_catalog.csv"
 df_macro = pd.read_csv(MACRO_CSV)
 
 COLOR_PALETTE = {
-    0: {"base": "#E11D48", "light": "#FECDD3", "name": "Chivalric Romance & Epic"},
-    1: {"base": "#B45309", "light": "#FDE68A", "name": "Dialect & Oral Ballad"},
-    2: {"base": "#F97316", "light": "#FED7AA", "name": "War, Liberty & Pioneers"},
-    3: {"base": "#9333EA", "light": "#E9D5FF", "name": "Italian Verse Tragedy"},
-    4: {"base": "#84CC16", "light": "#D9F99D", "name": "Realist Epitaphs & Satire"},
-    5: {"base": "#10B981", "light": "#A7F3D0", "name": "Seasonal Pastoral & Orchards"},
-    6: {"base": "#0284C7", "light": "#BAE6FD", "name": "Nocturne, Cosmos & Waters"},
-    7: {"base": "#0D9488", "light": "#99F6E4", "name": "Oceanic Maritime Voyages"},
-    8: {"base": "#D946EF", "light": "#F5D0FE", "name": "Aestheticism & Decadence"},
-    9: {"base": "#EC4899", "light": "#FBCFE8", "name": "Romantic Passion & Roses"},
-    10: {"base": "#8B5CF6", "light": "#DDD6FE", "name": "Elegiac Mourning & Faith"},
-    11: {"base": "#F59E0B", "light": "#FDE68A", "name": "Avian Lyric & Melody"},
-    12: {"base": "#4F46E5", "light": "#C7D2FE", "name": "Sacred Devotion & Sonnets"},
+    1: {"base": "#E11D48", "light": "#FECDD3", "name": "Chivalric Romance & Epic"},
+    2: {"base": "#B45309", "light": "#FDE68A", "name": "Dialect & Oral Ballad"},
+    3: {"base": "#F97316", "light": "#FED7AA", "name": "War, Liberty & Pioneers"},
+    4: {"base": "#9333EA", "light": "#E9D5FF", "name": "Italian Verse Tragedy"},
+    5: {"base": "#84CC16", "light": "#D9F99D", "name": "Realist Epitaphs & Satire"},
+    6: {"base": "#10B981", "light": "#A7F3D0", "name": "Seasonal Pastoral & Orchards"},
+    7: {"base": "#0284C7", "light": "#BAE6FD", "name": "Nocturne, Cosmos & Waters"},
+    8: {"base": "#0D9488", "light": "#99F6E4", "name": "Oceanic Maritime Voyages"},
+    9: {"base": "#D946EF", "light": "#F5D0FE", "name": "Aestheticism & Decadence"},
+    10: {"base": "#EC4899", "light": "#FBCFE8", "name": "Romantic Passion & Roses"},
+    11: {"base": "#8B5CF6", "light": "#DDD6FE", "name": "Elegiac Mourning & Faith"},
+    12: {"base": "#F59E0B", "light": "#FDE68A", "name": "Avian Lyric & Melody"},
+    13: {"base": "#4F46E5", "light": "#C7D2FE", "name": "Sacred Devotion & Sonnets"},
 }
 
 TOTAL_POEMS = df_macro["poem_count"].sum()
@@ -69,7 +69,7 @@ labels_short = [f"M{r['macro_id']}: {r['macro_title']}" for _, r in df_sorted.it
 colors = [COLOR_PALETTE[int(r["macro_id"])]["base"] for _, r in df_sorted.iterrows()]
 
 # Explode largest slice (Chivalric Romance) slightly
-explode = [0.04 if int(r["macro_id"]) == 5 else 0.0 for _, r in df_sorted.iterrows()]
+explode = [0.04 if int(r["macro_id"]) == 1 else 0.0 for _, r in df_sorted.iterrows()]
 
 wedges, texts, autotexts = ax1.pie(
     counts,
@@ -229,7 +229,7 @@ for _, r in df_sorted.iterrows():
     )
     
     slice_elements.append(
-        f'  <path d="{path_d}" fill="{col}" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice">'
+        f'  <path d="{path_d}" fill="{col}" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="{pid}">'
         f'<title>{tooltip}</title></path>'
     )
     
@@ -239,10 +239,10 @@ for _, r in df_sorted.iterrows():
         tx = CX + r_mid * math.cos(mid_angle)
         ty = CY + r_mid * math.sin(mid_angle)
         label_elements.append(
-            f'  <text x="{tx:.1f}" y="{ty-4:.1f}" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">M{pid}</text>'
+            f'  <text x="{tx:.1f}" y="{ty-4:.1f}" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="{pid}">M{pid}</text>'
         )
         label_elements.append(
-            f'  <text x="{tx:.1f}" y="{ty+11:.1f}" font-size="11" font-weight="700" fill="{col_light}" text-anchor="middle">{r["percentage"]:.1f}%</text>'
+            f'  <text x="{tx:.1f}" y="{ty+11:.1f}" font-size="11" font-weight="700" fill="{col_light}" text-anchor="middle" class="donut-label" data-macro-id="{pid}">{r["percentage"]:.1f}%</text>'
         )
 
 # Append Donut Slices
@@ -295,7 +295,7 @@ for idx, r in df_sorted.iterrows():
         f"Nearest Competing Distance: {r['nearest_competing_distance']:.4f}"
     )
     
-    svg_lines.append(f'  <g class="legend-card" transform="translate({card_x}, {card_y})">')
+    svg_lines.append(f'  <g class="legend-card" data-macro-id="{pid}" transform="translate({card_x}, {card_y})">')
     svg_lines.append(f'    <rect width="{CARD_W}" height="{CARD_H}" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">')
     svg_lines.append(f'      <title>{card_tooltip}</title>')
     svg_lines.append('    </rect>')

@@ -53,67 +53,67 @@ ERA_MAP = {
 }
 
 DEFAULT_COLOR_PALETTE = {
-    0: {"base": "#E11D48", "light": "#FDA4AF", "dark": "#9F1239", "family": "Heroic & Romance"},
-    1: {"base": "#B45309", "light": "#FDE68A", "dark": "#78350F", "family": "Dialect & Ballad"},
-    2: {"base": "#F97316", "light": "#FDBA74", "dark": "#C2410C", "family": "Martial & Liberty"},
-    3: {"base": "#9333EA", "light": "#E9D5FF", "dark": "#6B21A8", "family": "Tragedy & Drama"},
-    4: {"base": "#84CC16", "light": "#BEF264", "dark": "#4D7C0F", "family": "Realism & Satire"},
-    5: {"base": "#10B981", "light": "#6EE7B7", "dark": "#047857", "family": "Nature & Pastoral"},
-    6: {"base": "#0284C7", "light": "#7DD3FC", "dark": "#0369A1", "family": "Cosmos & Waterways"},
-    7: {"base": "#0D9488", "light": "#5EEAD4", "dark": "#0F766E", "family": "Maritime Voyages"},
-    8: {"base": "#D946EF", "light": "#F5D0FE", "dark": "#A21CAF", "family": "Aestheticism & Decadence"},
-    9: {"base": "#EC4899", "light": "#FBCFE8", "dark": "#BE185D", "family": "Love & Lyric"},
-    10: {"base": "#8B5CF6", "light": "#C4B5FD", "dark": "#5B21B6", "family": "Devotion & Elegy"},
-    11: {"base": "#F59E0B", "light": "#FCD34D", "dark": "#B45309", "family": "Music & Birdsong"},
-    12: {"base": "#4F46E5", "light": "#C7D2FE", "dark": "#3730A3", "family": "Sacred Devotion & Sonnets"},
+    1: {"base": "#E11D48", "light": "#FDA4AF", "dark": "#9F1239", "family": "Heroic & Romance"},
+    2: {"base": "#B45309", "light": "#FDE68A", "dark": "#78350F", "family": "Dialect & Ballad"},
+    3: {"base": "#F97316", "light": "#FDBA74", "dark": "#C2410C", "family": "Martial & Liberty"},
+    4: {"base": "#9333EA", "light": "#E9D5FF", "dark": "#6B21A8", "family": "Tragedy & Drama"},
+    5: {"base": "#84CC16", "light": "#BEF264", "dark": "#4D7C0F", "family": "Realism & Satire"},
+    6: {"base": "#10B981", "light": "#6EE7B7", "dark": "#047857", "family": "Nature & Pastoral"},
+    7: {"base": "#0284C7", "light": "#7DD3FC", "dark": "#0369A1", "family": "Cosmos & Waterways"},
+    8: {"base": "#0D9488", "light": "#5EEAD4", "dark": "#0F766E", "family": "Maritime Voyages"},
+    9: {"base": "#D946EF", "light": "#F5D0FE", "dark": "#A21CAF", "family": "Aestheticism & Decadence"},
+    10: {"base": "#EC4899", "light": "#FBCFE8", "dark": "#BE185D", "family": "Love & Lyric"},
+    11: {"base": "#8B5CF6", "light": "#C4B5FD", "dark": "#5B21B6", "family": "Devotion & Elegy"},
+    12: {"base": "#F59E0B", "light": "#FCD34D", "dark": "#B45309", "family": "Music & Birdsong"},
+    13: {"base": "#4F46E5", "light": "#C7D2FE", "dark": "#3730A3", "family": "Sacred Devotion & Sonnets"},
 }
 
 FACET_DESCRIPTIVE_TITLES = {
-    0: "Victorian Colloquial & Dramatic",
-    1: "Marmion & Summer Meadows",
-    2: "Seasonal Cycle: Spring & Autumn",
-    3: "Ocean Voyages & Sails",
-    4: "African-American Dialect",
-    5: "Starlight & Moonlit Night",
-    6: "Spoon River Cemetery Epitaphs",
-    7: "Lear Nonsense & Society Manners",
-    8: "Norse Saga & Chivalric Sword",
-    9: "Coastal Bay & Anchorage",
-    10: "Abolition, Freedom & Pioneers",
-    11: "Elegiac Grief & Mourning",
-    12: "Battlefields & Soldier Lads",
-    13: "Divine Grace & Sacred Hymn",
-    14: "Classical Drama & Roman Tragedy",
-    15: "National Banners & Marching Song",
-    16: "Italianate Sonnets & Dante",
-    17: "Romantic Passion & Kisses",
-    18: "Calvary, Christ & Prayer",
-    19: "Songs of Enduring Love",
-    20: "Visions & Shadowy Dreams",
-    21: "Roses, Petals & Gardens",
-    22: "Endymion & Forest Epics",
-    23: "Eternity & Immortality",
-    24: "Skylarks & Nightingales",
-    25: "Barrack-Room Ballads",
-    26: "Shelleyan Spirit & Panthea",
-    27: "Sacred Choirs & Jubilate",
-    28: "Aurora Leigh & Victorian Marriage",
-    29: "Caged Birds & Robin Song",
-    30: "Eternity & Cosmic Solitude",
-    31: "Whitmanesque Comradeship",
-    32: "Sunlit Youth & Family",
-    33: "Ideal Light & Sublime Spirit",
-    34: "Orchard Trees & Woodlands",
-    35: "Memento Mori & Reflection",
-    36: "Decadent Doll & Eulalie",
-    37: "Autumn Fruit & Hesperides",
-    38: "Sensuous Love & Katie",
-    39: "Rivers, Streams & Swans",
-    40: "Mountain Heights & Trails",
-    41: "Memory, Dawn & Wonder",
-    42: "Aesthetic Pierrot & Youth",
-    43: "Wilderness & Wonderland",
-    44: "Choral Ballads & Song",
+    1: "Victorian Colloquial & Dramatic",
+    2: "Marmion & Summer Meadows",
+    3: "Seasonal Cycle: Spring & Autumn",
+    4: "Ocean Voyages & Sails",
+    5: "African-American Dialect",
+    6: "Starlight & Moonlit Night",
+    7: "Spoon River Cemetery Epitaphs",
+    8: "Lear Nonsense & Society Manners",
+    9: "Norse Saga & Chivalric Sword",
+    10: "Coastal Bay & Anchorage",
+    11: "Abolition, Freedom & Pioneers",
+    12: "Elegiac Grief & Mourning",
+    13: "Battlefields & Soldier Lads",
+    14: "Divine Grace & Sacred Hymn",
+    15: "Classical Drama & Roman Tragedy",
+    16: "National Banners & Marching Song",
+    17: "Italianate Sonnets & Dante",
+    18: "Romantic Passion & Kisses",
+    19: "Calvary, Christ & Prayer",
+    20: "Songs of Enduring Love",
+    21: "Visions & Shadowy Dreams",
+    22: "Roses, Petals & Gardens",
+    23: "Endymion & Forest Epics",
+    24: "Eternity & Immortality",
+    25: "Skylarks & Nightingales",
+    26: "Barrack-Room Ballads",
+    27: "Shelleyan Spirit & Panthea",
+    28: "Sacred Choirs & Jubilate",
+    29: "Aurora Leigh & Victorian Marriage",
+    30: "Caged Birds & Robin Song",
+    31: "Eternity & Cosmic Solitude",
+    32: "Whitmanesque Comradeship",
+    33: "Sunlit Youth & Family",
+    34: "Ideal Light & Sublime Spirit",
+    35: "Orchard Trees & Woodlands",
+    36: "Memento Mori & Reflection",
+    37: "Decadent Doll & Eulalie",
+    38: "Autumn Fruit & Hesperides",
+    39: "Sensuous Love & Katie",
+    40: "Rivers, Streams & Swans",
+    41: "Mountain Heights & Trails",
+    42: "Memory, Dawn & Wonder",
+    43: "Aesthetic Pierrot & Youth",
+    44: "Wilderness & Wonderland",
+    45: "Choral Ballads & Song",
 }
 
 
@@ -788,15 +788,53 @@ def render_html_page(payload: Dict[str, Any]) -> str:
       line-height: 1.35;
     }}
 
+    /* Streamgraph Layout with Legend Outside on Right */
+    .stream-layout-wrap {{
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 16px;
+      align-items: stretch;
+      margin-top: 10px;
+    }}
+
+    @media (max-width: 1024px) {{
+      .stream-layout-wrap {{
+        grid-template-columns: 1fr;
+      }}
+    }}
+
+    .stream-legend-sidebar {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      max-height: 480px;
+    }}
+
+    .stream-legend-header {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+    }}
+
     /* Legend */
     .stream-legend {{
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-      max-height: 140px;
+      flex-direction: column;
+      gap: 6px;
       overflow-y: auto;
-      padding: 4px;
+      padding-right: 4px;
+      flex: 1;
     }}
 
     .legend-chip {{
@@ -1099,6 +1137,9 @@ def render_html_page(payload: Dict[str, Any]) -> str:
             <option value="lift-desc">Max Historical Lift</option>
           </select>
         </div>
+
+        <!-- Glossary Shortcut Button -->
+        <button class="control-btn" onclick="openGlossaryTerm('Lift')" style="background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.35); color: #38BDF8;" title="Open Scientific Glossary (Shortcut: Press 'G')">📖 Glossary</button>
       </div>
     </div>
   </div>
@@ -1124,23 +1165,31 @@ def render_html_page(payload: Dict[str, Any]) -> str:
         </div>
       </div>
 
-      <div class="stream-container" id="streamContainer">
-        <svg id="streamSvg" class="stream-svg" viewBox="0 0 1400 480" preserveAspectRatio="none"></svg>
-        <div id="chartTooltip">
-          <div class="tt-header">
-            <span class="tt-title" id="ttTitle">Topic Title</span>
-            <span class="tt-badge" id="ttBadge">M0</span>
+      <div class="stream-layout-wrap">
+        <div class="stream-container" id="streamContainer">
+          <svg id="streamSvg" class="stream-svg" viewBox="0 0 1400 480" preserveAspectRatio="none"></svg>
+          <div id="chartTooltip">
+            <div class="tt-header">
+              <span class="tt-title" id="ttTitle">Topic Title</span>
+              <span class="tt-badge" id="ttBadge">M1</span>
+            </div>
+            <div class="tt-row"><span>Decade:</span><strong id="ttDecade">1820s</strong></div>
+            <div class="tt-row"><span>Metric Value:</span><strong id="ttValue">17.3% (296 poems)</strong></div>
+            <div class="tt-row"><span>Historical Lift:</span><strong id="ttLift">2.24×</strong></div>
+            <div class="tt-row"><span>Top Poet:</span><strong id="ttAuthor">Felicia Hemans</strong></div>
+            <div class="tt-sample" id="ttSample"><em>O’CONNOR’S CHILD.</em> (1828)</div>
           </div>
-          <div class="tt-row"><span>Decade:</span><strong id="ttDecade">1820s</strong></div>
-          <div class="tt-row"><span>Metric Value:</span><strong id="ttValue">17.3% (296 poems)</strong></div>
-          <div class="tt-row"><span>Historical Lift:</span><strong id="ttLift">2.24×</strong></div>
-          <div class="tt-row"><span>Top Poet:</span><strong id="ttAuthor">Felicia Hemans</strong></div>
-          <div class="tt-sample" id="ttSample"><em>O’CONNOR’S CHILD.</em> (1828)</div>
         </div>
-      </div>
 
-      <!-- Interactive Topic Legend -->
-      <div class="stream-legend" id="streamLegend"></div>
+        <!-- Interactive Topic Legend Outside on Right -->
+        <aside class="stream-legend-sidebar">
+          <div class="stream-legend-header">
+            <span>Color Key &amp; Filter</span>
+            <span style="font-size: 0.72rem; color: var(--text-dim); font-weight: normal;">Click to isolate</span>
+          </div>
+          <div class="stream-legend" id="streamLegend"></div>
+        </aside>
+      </div>
     </section>
 
     <!-- VIEW 2: Lift Heatmap Matrix -->
@@ -1838,6 +1887,18 @@ def render_html_page(payload: Dict[str, Any]) -> str:
 
     window.addEventListener('DOMContentLoaded', () => {{
       streamZoom = new StreamZoom();
+    }});
+
+    function openGlossaryTerm(term) {{
+      if (window.parent && window.parent !== window) {{
+        window.parent.postMessage({{ type: 'OPEN_GLOSSARY', term: term || null }}, '*');
+      }}
+    }}
+
+    window.addEventListener('keydown', (e) => {{
+      if ((e.key === 'g' || e.key === 'G') && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) {{
+        openGlossaryTerm('Lift');
+      }}
     }});
 
     // Initial load

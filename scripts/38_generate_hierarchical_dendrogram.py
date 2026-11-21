@@ -40,21 +40,21 @@ EMB_NPY = ROOT / "data/cache/parsed_poems_embeddings.npy"
 PNG_PATH = OUTPUT_DIR / "poetry_hierarchical_dendrogram.png"
 SVG_PATH = OUTPUT_DIR / "poetry_hierarchical_dendrogram.svg"
 
-# Project Official 13-Macro Color Palette
+# Project Official 13-Macro Color Palette (1-based: M1..M13)
 PALETTE = {
-    0: "#E11D48",   # Rose Red: Epic Quest
-    1: "#B45309",   # Amber/Brown: Colloquial Voices
-    2: "#F97316",   # Orange: Liberty's Call
-    3: "#9333EA",   # Purple: Roman Revival
-    4: "#84CC16",   # Lime: Midwestern Reflections
-    5: "#10B981",   # Emerald: Seasonal Solace
-    6: "#0284C7",   # Sky Blue: Celestial Longing
-    7: "#0D9488",   # Teal: Maritime Odyssey
-    8: "#D946EF",   # Fuchsia: Domestic Masquerade
-    9: "#EC4899",   # Pink: Ethereal Eros
-    10: "#64748B",  # Slate: Mortal Longing
-    11: "#EAB308",  # Gold: Celestial Harmony
-    12: "#6366F1",  # Indigo: Heavenly Quest
+    1: "#E11D48",   # Rose Red: Epic Quest
+    2: "#B45309",   # Amber/Brown: Colloquial Voices
+    3: "#F97316",   # Orange: Liberty's Call
+    4: "#9333EA",   # Purple: Roman Revival
+    5: "#84CC16",   # Lime: Midwestern Reflections
+    6: "#10B981",   # Emerald: Seasonal Solace
+    7: "#0284C7",   # Sky Blue: Celestial Longing
+    8: "#0D9488",   # Teal: Maritime Odyssey
+    9: "#D946EF",   # Fuchsia: Domestic Masquerade
+    10: "#EC4899",  # Pink: Ethereal Eros
+    11: "#64748B",  # Slate: Mortal Longing
+    12: "#EAB308",  # Gold: Celestial Harmony
+    13: "#6366F1",  # Indigo: Heavenly Quest
 }
 
 
@@ -81,7 +81,7 @@ def compute_linkage_matrix(
         fid = int(r["facet_id"])
         mid = int(r["parent_macro_id"])
         stitle = str(r["short_title"]).strip() if pd.notna(r.get("short_title")) else f"Facet {fid}"
-        labels.append(f"F{fid:02d}: {stitle}")
+        labels.append(f"F{fid}: {stitle}")
         facet_to_macro[fid] = mid
 
         idx = assign_df[assign_df["primary_facet_id"] == fid].index
@@ -184,34 +184,35 @@ def generate_dendrogram_plot(
     ax.grid(color="#334155", linestyle=":", linewidth=0.8, alpha=0.7)
     ax.set_ylim(0.0, max(Z[:, 2]) * 1.08)
 
-    # Construct Legend for 13 Macro Pillars
+    # Construct Legend for 13 Macro Pillars (placed outside the graph on the right side)
     macro_patches = []
     for _, mr in macro_df.sort_values("macro_id").iterrows():
         mid = int(mr["macro_id"])
         stitle = str(mr["macro_short_title"]).strip() if pd.notna(mr.get("macro_short_title")) else str(mr["macro_title"])
         col = PALETTE.get(mid, "#38BDF8")
-        patch = mpatches.Patch(color=col, label=f"M{mid:02d}: {stitle} ({mr['poem_count']} poems)")
+        patch = mpatches.Patch(color=col, label=f"M{mid}: {stitle} ({mr['poem_count']} poems)")
         macro_patches.append(patch)
 
     cut_line_handle = Line2D([0], [0], color="#F43F5E", linestyle="--", linewidth=2.2, label=f"Distance Cut d={cut_threshold:.2f}")
     all_handles = [cut_line_handle] + macro_patches
 
+    # Place legend OUTSIDE the graph on the right side so zooming in doesn't lose it
     leg = ax.legend(
         handles=all_handles,
-        loc="upper right",
-        bbox_to_anchor=(0.99, 0.98),
+        loc="center left",
+        bbox_to_anchor=(1.01, 0.5),
         frameon=True,
         facecolor="#0F172A",
         edgecolor="#475569",
-        fontsize=8.5,
-        title="Taxonomy & Macro Pillars",
-        title_fontsize=10,
+        fontsize=9,
+        title="13 Macro Pillars",
+        title_fontsize=10.5,
     )
     plt.setp(leg.get_title(), color="#F8FAFC", fontweight="bold")
     for text in leg.get_texts():
         text.set_color("#E2E8F0")
 
-    plt.tight_layout()
+    plt.subplots_adjust(left=0.05, right=0.78, top=0.92, bottom=0.20)
 
     # Save PNG and SVG
     logger.info("Saving PNG dendrogram to %s...", PNG_PATH)

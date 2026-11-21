@@ -38,11 +38,12 @@ def compute_author_profiles_and_hybrids(
     """Calculate 12-dimensional continuous macro posteriors and author signatures."""
     logger.info("Computing isotropic centered macro affinities and posteriors...")
     corpus_mean = np.mean(embs, axis=0, keepdims=True)
-    n_macros = len(macro_cat)
+    macro_ids = sorted(macro_cat["macro_id"].unique().tolist())
+    n_macros = len(macro_ids)
 
     # Compute normalized macro centroids
     macro_centroids = []
-    for mid in range(n_macros):
+    for mid in macro_ids:
         idx = df[df["primary_macro_id"] == mid].index
         c = embs[idx].mean(axis=0) if len(idx) > 0 else np.zeros(embs.shape[1], dtype=np.float32)
         macro_centroids.append(c / (np.linalg.norm(c) + 1e-9))
@@ -119,13 +120,15 @@ def compute_author_profiles_and_hybrids(
         mean_p = macro_probs[idx].mean(axis=0)
         
         # Dominant & Secondary Macro
-        ranked_mids = np.argsort(-mean_p)
-        top1_mid = int(ranked_mids[0])
-        top2_mid = int(ranked_mids[1])
-        top1_share = float(mean_p[top1_mid])
-        top2_share = float(mean_p[top2_mid])
+        ranked_indices = np.argsort(-mean_p)
+        top1_idx = int(ranked_indices[0])
+        top2_idx = int(ranked_indices[1])
+        top1_mid = int(macro_ids[top1_idx])
+        top2_mid = int(macro_ids[top2_idx])
+        top1_share = float(mean_p[top1_idx])
+        top2_share = float(mean_p[top2_idx])
 
-        # Shannon Entropy across 12 macros (bits)
+        # Shannon Entropy across 13 macros (bits)
         ent = float(-np.sum(mean_p * np.log2(np.clip(mean_p, 1e-12, 1.0))))
         norm_ent = float(ent / np.log2(n_macros))
 
@@ -158,8 +161,8 @@ def compute_author_profiles_and_hybrids(
             "hybrid_poems_count": author_hybrids_count,
             "hybrid_poems_percentage": round(hybrid_rate * 100, 2),
         }
-        for mid in range(n_macros):
-            rec[f"M{mid}_prob"] = round(float(mean_p[mid]), 4)
+        for p_idx, mid in enumerate(macro_ids):
+            rec[f"M{mid}_prob"] = round(float(mean_p[p_idx]), 4)
             rec[f"M{mid}_title"] = macro_titles[mid]
 
         author_records.append(rec)
@@ -201,7 +204,7 @@ def render_radar_png(author_df: pd.DataFrame, macro_cat: pd.DataFrame, out_path:
         ("Emily Dickinson", "#EC4899", "Dickinson (Pithy Persona, H=3.28)"),
     ]
 
-    prob_cols = [f"M{i}_prob" for i in range(n_macros)]
+    prob_cols = [f"M{i}_prob" for i in macro_cat.sort_values("macro_id")["macro_id"]]
 
     for poet_name, color, label in archetypes:
         p_row = author_df[author_df["author"] == poet_name]
@@ -312,16 +315,18 @@ def render_radar_svg(author_df: pd.DataFrame, macro_cat: pd.DataFrame, out_path:
         svg_lines.append(f'<text x="{cx + 5}" y="{cy - r + 12}" fill="#64748B" font-size="9">{pct}</text>')
 
     # Draw Spokes & Labels
+    macro_ids = macro_cat.sort_values("macro_id")["macro_id"].tolist()
     for mid in range(n_macros):
         ang = angles[mid]
+        actual_mid = macro_ids[mid]
         x_end = cx + r_max * np.cos(ang)
         y_end = cy + r_max * np.sin(ang)
-        svg_lines.append(f'<line x1="{cx}" y1="{cy}" x2="{x_end:.1f}" y2="{y_end:.1f}" class="spoke"/>')
+        svg_lines.append(f'<line x1="{cx}" y1="{cy}" x2="{x_end:.1f}" y2="{y_end:.1f}" class="spoke" data-macro-id="{actual_mid}"/>')
         
         # Label offset
         x_lbl = cx + (r_max + 38) * np.cos(ang)
         y_lbl = cy + (r_max + 38) * np.sin(ang)
-        svg_lines.append(f'<text x="{x_lbl:.1f}" y="{y_lbl:.1f}" class="axis-label">{short_titles[mid]}</text>')
+        svg_lines.append(f'<text x="{x_lbl:.1f}" y="{y_lbl:.1f}" class="axis-label" data-macro-id="{actual_mid}">{short_titles[mid]}</text>')
 
     # 4 Canonical Overlaid Poets
     active_poets = [
@@ -331,7 +336,7 @@ def render_radar_svg(author_df: pd.DataFrame, macro_cat: pd.DataFrame, out_path:
         ("Emily Dickinson", "#EC4899", "Emily Dickinson (Pithy Persona)"),
     ]
 
-    prob_cols = [f"M{i}_prob" for i in range(n_macros)]
+    prob_cols = [f"M{i}_prob" for i in macro_cat.sort_values("macro_id")["macro_id"]]
 
     for poet_name, color, label in active_poets:
         p_row = author_df[author_df["author"] == poet_name]
@@ -382,6 +387,7 @@ def render_radar_svg(author_df: pd.DataFrame, macro_cat: pd.DataFrame, out_path:
             continue
         y_r = y_t + 42 + idx * 42
         r_data = p_row.iloc[0]
+        dom_mid = int(r_data.get("dominant_macro_id", 0))
         
         # Highlight color for overlaid poets
         p_color = "#38BDF8"
@@ -390,8 +396,9 @@ def render_radar_svg(author_df: pd.DataFrame, macro_cat: pd.DataFrame, out_path:
                 p_color = ocol
                 break
 
-        svg_lines.append(f'<circle cx="{card_x + 35}" cy="{y_r - 4}" r="5" fill="{p_color}"/>')
-        svg_lines.append(f'<text x="{card_x + 48}" y="{y_r}" fill="#F1F5F9" font-size="12" font-weight="600">{p_name[:16]}</text>')
+        svg_lines.append(f'<g class="author-row" data-macro-id="{dom_mid}">')
+        svg_lines.append(f'  <circle cx="{card_x + 35}" cy="{y_r - 4}" r="5" fill="{p_color}"/>')
+        svg_lines.append(f'  <text x="{card_x + 48}" y="{y_r}" fill="#F1F5F9" font-size="12" font-weight="600">{p_name[:16]}</text>')
         dom_title = r_data["dominant_macro_title"]
         if "Chivalric" in dom_title: dom_title = "Chivalric Saga"
         elif "Nocturne" in dom_title: dom_title = "Nocturne Sublime"
@@ -401,10 +408,11 @@ def render_radar_svg(author_df: pd.DataFrame, macro_cat: pd.DataFrame, out_path:
         elif "Victorian" in dom_title: dom_title = "Nonsense / Satire"
         elif "Seasonal" in dom_title: dom_title = "Seasonal Pastoral"
 
-        svg_lines.append(f'<text x="{card_x + 180}" y="{y_r}" fill="#CBD5E1" font-size="11">{dom_title} ({r_data["dominant_macro_share"]*100:.0f}%)</text>')
-        svg_lines.append(f'<text x="{card_x + 370}" y="{y_r}" fill="#38BDF8" font-size="11" font-weight="600">{r_data["author_thematic_entropy"]:.2f} b</text>')
+        svg_lines.append(f'  <text x="{card_x + 180}" y="{y_r}" fill="#CBD5E1" font-size="11">{dom_title} ({r_data["dominant_macro_share"]*100:.0f}%)</text>')
+        svg_lines.append(f'  <text x="{card_x + 370}" y="{y_r}" fill="#38BDF8" font-size="11" font-weight="600">{r_data["author_thematic_entropy"]:.2f} b</text>')
         tier_short = r_data["breadth_tier"].split()[0]
-        svg_lines.append(f'<text x="{card_x + 460}" y="{y_r}" fill="#A855F7" font-size="11">{tier_short}</text>')
+        svg_lines.append(f'  <text x="{card_x + 460}" y="{y_r}" fill="#A855F7" font-size="11">{tier_short}</text>')
+        svg_lines.append('</g>')
 
     # Footer note in Card
     svg_lines.append(f'<text x="{card_x + 25}" y="710" fill="#64748B" font-size="11">Legend:</text>')

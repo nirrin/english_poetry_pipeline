@@ -23,37 +23,37 @@
 
 The 13 macro pillars discovered through the unsupervised topic discovery pipeline offer a nuanced and insightful categorization of 19th-century British and American poetry. From a literary-historical perspective, several of these macro pillars align with established literary traditions and themes, while others may reflect more specific or localized trends within the corpus.
 
-- **Macro 0 (Epic Quest)**: This pillar, with its keywords such as "marmion," "king," "sea," and "god," reflects the enduring influence of epic and chivalric romance traditions in 19th-century poetry. The prominence of "sea" and "ship" suggests a maritime influence, which was prevalent in Romantic and Victorian literature, often symbolizing journeys of the soul or exploration of the unknown. The inclusion of "spirit" and "ka" (possibly referring to the Egyptian concept of the soul) indicates a broader interest in spiritual and mythological themes, which were common in the Romantic period.
+- **Macro 1 (Epic Quest)**: This pillar, with its keywords such as "marmion," "king," "sea," and "god," reflects the enduring influence of epic and chivalric romance traditions in 19th-century poetry. The prominence of "sea" and "ship" suggests a maritime influence, which was prevalent in Romantic and Victorian literature, often symbolizing journeys of the soul or exploration of the unknown. The inclusion of "spirit" and "ka" (possibly referring to the Egyptian concept of the soul) indicates a broader interest in spiritual and mythological themes, which were common in the Romantic period.
 
-- **Macro 1 (Colloquial Voices)**: This pillar, with its focus on colloquial language and regional dialects, reflects the rise of realism and the interest in capturing the authentic voices of the people. This aligns with the literary movements such as the American Realists and the English Victorian novelists who sought to depict everyday life and speech patterns.
+- **Macro 2 (Colloquial Voices)**: This pillar, with its focus on colloquial language and regional dialects, reflects the rise of realism and the interest in capturing the authentic voices of the people. This aligns with the literary movements such as the American Realists and the English Victorian novelists who sought to depict everyday life and speech patterns.
 
-- **Macro 2 (Liberty's Call)**: This pillar, with keywords like "freedom," "battle," and "slavery," reflects the political and social upheavals of the 19th century, including the American Civil War and the abolitionist movement. The inclusion of "pioneers" and "soldier" also speaks to the expansionist and nationalist themes prevalent in American literature of the time.
+- **Macro 3 (Liberty's Call)**: This pillar, with keywords like "freedom," "battle," and "slavery," reflects the political and social upheavals of the 19th century, including the American Civil War and the abolitionist movement. The inclusion of "pioneers" and "soldier" also speaks to the expansionist and nationalist themes prevalent in American literature of the time.
 
-- **Macro 3 (Roman Revival)**: This pillar, with its focus on Roman themes such as "lucretia," "ulysses," and "attila," reflects the neoclassical revival and the Romantic interest in classical antiquity. This is a well-established literary tradition, particularly in the early 19th century, where poets like Lord Byron and Percy Bysshe Shelley drew heavily from Roman and Greek mythology.
+- **Macro 4 (Roman Revival)**: This pillar, with its focus on Roman themes such as "lucretia," "ulysses," and "attila," reflects the neoclassical revival and the Romantic interest in classical antiquity. This is a well-established literary tradition, particularly in the early 19th century, where poets like Lord Byron and Percy Bysshe Shelley drew heavily from Roman and Greek mythology.
 
-- **Macro 4 (Midwestern Reflections)**: This pillar, with its focus on "Spoon River Anthology" and local themes, reflects the regionalist movement in American literature, particularly in the Midwest. This is a genuine literary tradition that emerged in the late 19th and early 20th centuries, emphasizing the unique cultural and social characteristics of specific regions.
+- **Macro 5 (Midwestern Reflections)**: This pillar, with its focus on "Spoon River Anthology" and local themes, reflects the regionalist movement in American literature, particularly in the Midwest. This is a genuine literary tradition that emerged in the late 19th and early 20th centuries, emphasizing the unique cultural and social characteristics of specific regions.
 
-- **Macro 5 (Seasonal Solace)**: This pillar, with its focus on seasonal imagery and nature, reflects the Romantic and Victorian interest in the natural world and the changing seasons. This is a well-established literary tradition, with poets like Wordsworth and Keats contributing significantly to this theme.
+- **Macro 6 (Seasonal Solace)**: This pillar, with its focus on seasonal imagery and nature, reflects the Romantic and Victorian interest in the natural world and the changing seasons. This is a well-established literary tradition, with poets like Wordsworth and Keats contributing significantly to this theme.
 
-- **Macro 6 (Celestial Longing)**: This pillar, with its focus on celestial imagery and the divine, reflects the Romantic and Transcendentalist interest in the sublime and the divine. This is a genuine literary tradition, particularly in American literature, where poets like Walt Whitman and Emily Dickinson explored themes of the divine and the natural world.
+- **Macro 7 (Celestial Longing)**: This pillar, with its focus on celestial imagery and the divine, reflects the Romantic and Transcendentalist interest in the sublime and the divine. This is a genuine literary tradition, particularly in American literature, where poets like Walt Whitman and Emily Dickinson explored themes of the divine and the natural world.
 
-- **Macro 7 (Maritime Odyssey)**: This pillar, with its focus on maritime themes, reflects the Romantic and Victorian interest in the sea and exploration. This is a well-established literary tradition, with poets like Coleridge and Tennyson contributing significantly to this theme.
+- **Macro 8 (Maritime Odyssey)**: This pillar, with its focus on maritime themes, reflects the Romantic and Victorian interest in the sea and exploration. This is a well-established literary tradition, with poets like Coleridge and Tennyson contributing significantly to this theme.
 
-- **Macro 8 (Domestic Masquerade)**: This pillar, with its focus on domestic and theatrical themes, reflects the Victorian interest in the domestic sphere and the theatricality of life. This is a genuine literary tradition, particularly in the works of poets like Christina Rossetti and Elizabeth Barrett Browning.
+- **Macro 9 (Domestic Masquerade)**: This pillar, with its focus on domestic and theatrical themes, reflects the Victorian interest in the domestic sphere and the theatricality of life. This is a genuine literary tradition, particularly in the works of poets like Christina Rossetti and Elizabeth Barrett Browning.
 
-- **Macro 9 (Ethereal Eros)**: This pillar, with its focus on love and romantic themes, reflects the Romantic and Victorian interest in love and the sublime. This is a well-established literary tradition, with poets like Keats and Shelley contributing significantly to this theme.
+- **Macro 20 (Ethereal Eros)**: This pillar, with its focus on love and romantic themes, reflects the Romantic and Victorian interest in love and the sublime. This is a well-established literary tradition, with poets like Keats and Shelley contributing significantly to this theme.
 
-- **Macro 10 (Mortal Longing)**: This pillar, with its focus on mortality and the human condition, reflects the Romantic and Victorian interest in the human experience and the struggle with mortality. This is a genuine literary tradition, with poets like Wordsworth and Tennyson contributing significantly to this theme.
+- **Macro 21 (Mortal Longing)**: This pillar, with its focus on mortality and the human condition, reflects the Romantic and Victorian interest in the human experience and the struggle with mortality. This is a genuine literary tradition, with poets like Wordsworth and Tennyson contributing significantly to this theme.
 
-- **Macro 11 (Celestial Harmony)**: This pillar, with its focus on music and the divine, reflects the Romantic and Transcendentalist interest in the divine and the natural world. This is a genuine literary tradition, particularly in American literature, where poets like Whitman and Dickinson explored themes of the divine and the natural world.
+- **Macro 22 (Celestial Harmony)**: This pillar, with its focus on music and the divine, reflects the Romantic and Transcendentalist interest in the divine and the natural world. This is a genuine literary tradition, particularly in American literature, where poets like Whitman and Dickinson explored themes of the divine and the natural world.
 
-- **Macro 12 (Heavenly Quest)**: This pillar, with its focus on religious and spiritual themes, reflects the
+- **Macro 23 (Heavenly Quest)**: This pillar, with its focus on religious and spiritual themes, reflects the
 
 ---
 
 ## 2. Historical Decadal Trajectories & The Great Thematic Shifts (1790s–1920s)
 
-*Prompt Focus:* Analyze the empirical decadal lift trajectories R_(k,d) discovered in our 130-year corpus:  Empirical Peak & Trough Trajectories: - Macro 0 (Chivalric Romance, Epic Myth & Narr): P...
+*Prompt Focus:* Analyze the empirical decadal lift trajectories R_(k,d) discovered in our 130-year corpus:  Empirical Peak & Trough Trajectories: - Macro 1 (Chivalric Romance, Epic Myth & Narr): P...
 
 
 **Scholarly Synthesis (qwen2.5:14b):**

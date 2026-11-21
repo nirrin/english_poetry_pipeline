@@ -29,7 +29,7 @@
     "mean_pairwise_nmi": 0.9305,
     "per_pillar_subsampling": [
       {
-        "macro_id": 0,
+        "macro_id": 1,
         "subsample_agreement_rate": 0.971,
         "centroid_cosine_drift": 0.00127,
         "centroid_cosine_similarity": 0.99873
@@ -417,7 +417,7 @@
   },
   "pillar_summary": [
     {
-      "macro_id": 0,
+      "macro_id": 1,
       "macro_title": "Chivalric Romance, Epic Myth & Narrative Saga",
       "poem_count": 874,
       "percentage": 9.76,
@@ -428,7 +428,7 @@
       "stability_status": "STABLE"
     },
     {
-      "macro_id": 1,
+      "macro_id": 2,
       "macro_title": "Dialect, Oral Ballad & Vernacular Monologue",
       "poem_count": 837,
       "percentage": 9.35,
@@ -439,7 +439,7 @@
       "stability_status": "STABLE"
     },
     {
-      "macro_id": 2,
+      "macro_id": 3,
       "macro_title": "War, Liberty, Abolition & Pioneer Spirit",
       "poem_count": 745,
       "percentage": 8.32,
@@ -450,7 +450,7 @@
       "stability_status": "STABLE"
     },
     {
-      "macro_id": 3,
+      "macro_id": 4,
       "macro_title": "Italian Renaissance Verse Tragedy & Mythic Drama",
       "poem_count": 447,
       "percentage": 4.99,
@@ -461,7 +461,7 @@
       "stability_status": "STABLE"
     },
     {
-      "macro_id": 4,
+      "macro_id": 5,
       "macro_title": "Realist Epitaphs & Victorian Social Satire",
       "poem_count": 703,
       "percentage": 7.85,
@@ -472,7 +472,7 @@
       "stability_status": "STABLE"
     },
     {
-      "macro_id": 5,
+      "macro_id": 6,
       "macro_title": "Seasonal Pastoral, Orchards & Arboreal Lyric",
       "poem_count": 582,
       "percentage": 6.5,
@@ -483,7 +483,7 @@
       "stability_status": "STABLE"
     },
     {
-      "macro_id": 6,
+      "macro_id": 7,
       "macro_title": "Nocturne, Cosmos, Mountain Sublime & Waterways",
       "poem_count": 772,
       "percentage": 8.62,
@@ -494,7 +494,7 @@
       "stability_status": "STABLE"
     },
     {
-      "macro_id": 7,
+      "macro_id": 8,
       "macro_title": "Oceanic Voyages & Pelagic Maritime",
       "poem_count": 736,
       "percentage": 8.22,
@@ -505,7 +505,7 @@
       "stability_status": "STABLE"
     },
     {
-      "macro_id": 8,
+      "macro_id": 9,
       "macro_title": "Aesthetic Personas, Decadence & Theatrical Portraiture",
       "poem_count": 801,
       "percentage": 8.94,
@@ -516,7 +516,7 @@
       "stability_status": "STABLE"
     },
     {
-      "macro_id": 9,
+      "macro_id": 10,
       "macro_title": "Romantic Passion, Roses & Aesthetic Lyricism",
       "poem_count": 450,
       "percentage": 5.03,
@@ -527,7 +527,7 @@
       "stability_status": "STABLE"
     },
     {
-      "macro_id": 10,
+      "macro_id": 11,
       "macro_title": "Elegiac Mourning, Faith & Memento Mori",
       "poem_count": 482,
       "percentage": 5.38,
@@ -538,7 +538,7 @@
       "stability_status": "STABLE"
     },
     {
-      "macro_id": 11,
+      "macro_id": 12,
       "macro_title": "Avian Lyric, Harmonious Music & Choral Hymns",
       "poem_count": 501,
       "percentage": 5.59,
@@ -549,7 +549,7 @@
       "stability_status": "STABLE"
     },
     {
-      "macro_id": 12,
+      "macro_id": 13,
       "macro_title": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
       "poem_count": 1025,
       "percentage": 11.45,
