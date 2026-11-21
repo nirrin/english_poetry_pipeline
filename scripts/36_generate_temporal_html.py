@@ -570,6 +570,27 @@ def render_html_page(payload: Dict[str, Any]) -> str:
       display: flex;
       flex-direction: column;
       gap: 2px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+      position: relative;
+    }}
+
+    .era-pill:hover {{
+      background: var(--bg-elevated);
+      border-color: #38BDF8;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.15);
+    }}
+
+    .era-pill.active {{
+      background: rgba(56, 189, 248, 0.12) !important;
+      border-color: #38BDF8 !important;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35) !important;
+    }}
+
+    .era-pill.active .era-pill-title {{
+      color: #38BDF8;
     }}
 
     .era-pill-title {{
@@ -584,6 +605,46 @@ def render_html_page(payload: Dict[str, Any]) -> str:
       font-family: var(--font-mono);
       font-size: 0.76rem;
       color: var(--text-muted);
+    }}
+
+    .era-pill-badge {{
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.2s ease;
+    }}
+
+    .era-pill.active .era-pill-badge {{
+      background: #38BDF8;
+      color: #070B14;
+      border-color: #38BDF8;
+    }}
+
+    .stream-era-toolbar {{
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }}
+
+    .stream-era-label {{
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }}
 
     /* Sticky Control Toolbar */
@@ -1073,26 +1134,46 @@ def render_html_page(payload: Dict[str, Any]) -> str:
       </p>
 
       <!-- Eras Timeline Ribbon -->
-      <div class="eras-ribbon">
-        <div class="era-pill">
-          <span class="era-pill-title">Romantic Era</span>
+      <div class="eras-ribbon" id="erasRibbon">
+        <div class="era-pill active" data-era="all" onclick="selectEra('all', this)" title="Show entire corpus timeline (1798–1929)">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span class="era-pill-title">All Eras (1798–1929)</span>
+            <span class="era-pill-badge">Active</span>
+          </div>
+          <span class="era-pill-span">14 Decades · 8,955 poems</span>
+          <span style="font-size: 0.72rem; color: var(--text-dim);">Full Longitudinal Trajectory</span>
+        </div>
+        <div class="era-pill" data-era="romantic" onclick="selectEra('romantic', this)" title="Filter graph to Romantic Era (1790s–1830s)">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span class="era-pill-title">Romantic Era</span>
+            <span class="era-pill-badge">Filter</span>
+          </div>
           <span class="era-pill-span">1790s – 1830s · 1,017 poems</span>
-          <span style="font-size: 0.72rem; color: var(--text-dim);">Chivalric Saga & Hellenic Myth Surge</span>
+          <span style="font-size: 0.72rem; color: var(--text-dim);">Chivalric Saga &amp; Hellenic Myth Surge</span>
         </div>
-        <div class="era-pill">
-          <span class="era-pill-title">Early & Mid-Victorian</span>
+        <div class="era-pill" data-era="mid-victorian" onclick="selectEra('mid-victorian', this)" title="Filter graph to Early &amp; Mid-Victorian (1840s–1870s)">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span class="era-pill-title">Early &amp; Mid-Victorian</span>
+            <span class="era-pill-badge">Filter</span>
+          </div>
           <span class="era-pill-span">1840s – 1870s · 1,611 poems</span>
-          <span style="font-size: 0.72rem; color: var(--text-dim);">Social Verse Novels, Martial Ballads & Faith</span>
+          <span style="font-size: 0.72rem; color: var(--text-dim);">Social Verse Novels, Martial Ballads &amp; Faith</span>
         </div>
-        <div class="era-pill">
-          <span class="era-pill-title">Late Victorian & Decadent</span>
+        <div class="era-pill" data-era="late-victorian" onclick="selectEra('late-victorian', this)" title="Filter graph to Late Victorian &amp; Decadent (1880s–1900s)">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span class="era-pill-title">Late Victorian &amp; Decadent</span>
+            <span class="era-pill-badge">Filter</span>
+          </div>
           <span class="era-pill-span">1880s – 1900s · 2,409 poems</span>
-          <span style="font-size: 0.72rem; color: var(--text-dim);">Aestheticism, Pierrot, Dolls & Rose Lyrics</span>
+          <span style="font-size: 0.72rem; color: var(--text-dim);">Aestheticism, Pierrot, Dolls &amp; Rose Lyrics</span>
         </div>
-        <div class="era-pill">
-          <span class="era-pill-title">Early Modernism</span>
+        <div class="era-pill" data-era="modernism" onclick="selectEra('modernism', this)" title="Filter graph to Early Modernism (1910s–1920s)">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span class="era-pill-title">Early Modernism</span>
+            <span class="era-pill-badge">Filter</span>
+          </div>
           <span class="era-pill-span">1910s – 1920s · 3,918 poems</span>
-          <span style="font-size: 0.72rem; color: var(--text-dim);">Colloquial Dialect, Spoon River Realism & Nocturnes</span>
+          <span style="font-size: 0.72rem; color: var(--text-dim);">Colloquial Dialect, Spoon River Realism &amp; Nocturnes</span>
         </div>
       </div>
     </div>
@@ -1163,6 +1244,19 @@ def render_html_page(payload: Dict[str, Any]) -> str:
           </div>
           <button class="control-btn" id="streamSoloResetBtn" style="border: 1px solid var(--border-subtle);">Reset Solos</button>
         </div>
+      </div>
+
+      <!-- Era Quick-Filter Bar inside Streamgraph View -->
+      <div class="stream-era-toolbar">
+        <span class="stream-era-label">Filter Era:</span>
+        <div class="btn-group" id="streamEraBtnGroup">
+          <button class="control-btn active" data-era="all" onclick="selectEra('all')">All Eras (1798–1929)</button>
+          <button class="control-btn" data-era="romantic" onclick="selectEra('romantic')">Romantic Era (1790s–1830s)</button>
+          <button class="control-btn" data-era="mid-victorian" onclick="selectEra('mid-victorian')">Mid-Victorian (1840s–1870s)</button>
+          <button class="control-btn" data-era="late-victorian" onclick="selectEra('late-victorian')">Late Victorian (1880s–1900s)</button>
+          <button class="control-btn" data-era="modernism" onclick="selectEra('modernism')">Early Modernism (1910s–1920s)</button>
+        </div>
+        <button class="control-btn" id="streamEraResetBtn" onclick="selectEra('all')" style="display: none; border-color: rgba(56, 189, 248, 0.4); color: #38BDF8;" title="Reset to full 14-decade timeline">↺ Reset Full Timeline</button>
       </div>
 
       <div class="stream-layout-wrap">
@@ -1255,6 +1349,106 @@ def render_html_page(payload: Dict[str, Any]) -> str:
     let currentSort = 'canonical';
     let soloTopicId = null;
     let selectedDecade = '1820s';
+    let selectedEraKey = 'all';
+
+    const ERAS_CONFIG = {{
+      'all': {{
+        name: 'All Eras (1798–1929)',
+        span: '1790s–1920s',
+        desc: '14 Decades · 8,955 poems',
+        decades: DECADES
+      }},
+      'romantic': {{
+        name: 'Romantic Era',
+        span: '1790s–1830s',
+        desc: '5 Decades (1790s–1830s) · 1,017 poems',
+        decades: ['1790s', '1800s', '1810s', '1820s', '1830s']
+      }},
+      'mid-victorian': {{
+        name: 'Early & Mid-Victorian',
+        span: '1840s–1870s',
+        desc: '4 Decades (1840s–1870s) · 1,611 poems',
+        decades: ['1840s', '1850s', '1860s', '1870s']
+      }},
+      'late-victorian': {{
+        name: 'Late Victorian & Decadent',
+        span: '1880s–1900s',
+        desc: '3 Decades (1880s–1900s) · 2,409 poems',
+        decades: ['1880s', '1890s', '1900s']
+      }},
+      'modernism': {{
+        name: 'Early Modernism',
+        span: '1910s–1920s',
+        desc: '2 Decades (1910s–1920s) · 3,918 poems',
+        decades: ['1910s', '1920s']
+      }}
+    }};
+
+    function getActiveDecades() {{
+      if (selectedEraKey !== 'all' && ERAS_CONFIG[selectedEraKey]) {{
+        return ERAS_CONFIG[selectedEraKey].decades;
+      }}
+      return DECADES;
+    }}
+
+    function selectEra(eraKey) {{
+      if (selectedEraKey === eraKey && eraKey !== 'all') {{
+        eraKey = 'all';
+      }}
+      selectedEraKey = eraKey;
+
+      // Update Ribbon Era Pills
+      document.querySelectorAll('#erasRibbon .era-pill').forEach(pill => {{
+        const pillEra = pill.dataset.era;
+        const badge = pill.querySelector('.era-pill-badge');
+        if (pillEra === eraKey) {{
+          pill.classList.add('active');
+          if (badge) badge.textContent = 'Active';
+        }} else {{
+          pill.classList.remove('active');
+          if (badge) badge.textContent = (pillEra === 'all' ? 'All' : 'Filter');
+        }}
+      }});
+
+      // Update Streamgraph Toolbar Era Buttons
+      document.querySelectorAll('#streamEraBtnGroup .control-btn').forEach(btn => {{
+        if (btn.dataset.era === eraKey) {{
+          btn.classList.add('active');
+        }} else {{
+          btn.classList.remove('active');
+        }}
+      }});
+
+      // Show/hide reset button
+      const resetBtn = document.getElementById('streamEraResetBtn');
+      if (resetBtn) {{
+        resetBtn.style.display = (eraKey !== 'all') ? 'inline-flex' : 'none';
+      }}
+
+      // Update Streamgraph Title and Description
+      const titleEl = document.getElementById('streamTitle');
+      const descEl = document.getElementById('streamDesc');
+      const eraConf = ERAS_CONFIG[eraKey] || ERAS_CONFIG['all'];
+      if (titleEl) {{
+        titleEl.textContent = eraKey === 'all' 
+          ? 'Corpus Composition Streamgraph (1798–1929)' 
+          : `Corpus Composition Streamgraph — ${{eraConf.name}} (${{eraConf.span}})`;
+      }}
+      if (descEl) {{
+        descEl.textContent = eraKey === 'all'
+          ? 'Layered temporal trajectories showing relative market share of poetic traditions per decade.'
+          : `Filtered strictly to ${{eraConf.desc}}. Graph X-axis limited to ${{eraConf.decades.length}} chronological decades. Click "All Eras" to reset.`;
+      }}
+
+      // Re-render views
+      if (currentView === 'stream') {{
+        renderStreamgraph();
+      }} else if (currentView === 'heatmap') {{
+        renderHeatmap();
+      }} else if (currentView === 'sparklines') {{
+        renderSparklines();
+      }}
+    }}
 
     // Elements
     const streamSvg = document.getElementById('streamSvg');
@@ -1316,7 +1510,8 @@ def render_html_page(payload: Dict[str, Any]) -> str:
       const chartW = W - padL - padR;
       const chartH = H - padT - padB;
 
-      const numD = DECADES.length;
+      const activeDecades = getActiveDecades();
+      const numD = activeDecades.length;
       const xStep = chartW / (numD - 1);
 
       // Compute matrix [decade_idx][item_idx]
@@ -1324,7 +1519,7 @@ def render_html_page(payload: Dict[str, Any]) -> str:
       const colTotals = new Array(numD).fill(0);
 
       for (let dIdx = 0; dIdx < numD; dIdx++) {{
-        const d = DECADES[dIdx];
+        const d = activeDecades[dIdx];
         const col = [];
         let sumVal = 0;
         for (let i = 0; i < items.length; i++) {{
@@ -1373,7 +1568,7 @@ def render_html_page(payload: Dict[str, Any]) -> str:
       for (let dIdx = 0; dIdx < numD; dIdx++) {{
         const x = padL + dIdx * xStep;
         gridHtml += `<line x1="${{x}}" y1="${{padT}}" x2="${{x}}" y2="${{H - padB}}" stroke="#1E293B" stroke-dasharray="3,3" />`;
-        gridHtml += `<text x="${{x}}" y="${{H - padB + 22}}" fill="#94A3B8" font-size="12" font-family="var(--font-mono)" text-anchor="middle">${{DECADES[dIdx]}}</text>`;
+        gridHtml += `<text x="${{x}}" y="${{H - padB + 22}}" fill="#94A3B8" font-size="12" font-family="var(--font-mono)" text-anchor="middle">${{activeDecades[dIdx]}}</text>`;
       }}
 
       // Y Axis labels
@@ -1444,9 +1639,10 @@ def render_html_page(payload: Dict[str, Any]) -> str:
         }}
 
         // Snap to nearest decade
+        const activeDecades = getActiveDecades();
         const dIdx = Math.max(0, Math.min(numD - 1, Math.round((svgX - padL) / xStep)));
         const snapX = padL + dIdx * xStep;
-        const dName = DECADES[dIdx];
+        const dName = activeDecades[dIdx];
 
         const scrubber = document.getElementById('scrubberLine');
         scrubber.setAttribute('x1', snapX);
@@ -1530,8 +1726,9 @@ def render_html_page(payload: Dict[str, Any]) -> str:
     // RENDER VIEW 2: Heatmap Matrix
     function renderHeatmap() {{
       const items = getActiveItems();
+      const activeDecades = getActiveDecades();
       heatmapHeaderRow.innerHTML = '<th class="th-topic">Thematic Tradition & Code</th><th>Total</th><th>Peak Era</th>' +
-        DECADES.map(d => `<th>${{d}}</th>`).join('');
+        activeDecades.map(d => `<th>${{d}}</th>`).join('');
 
       heatmapBody.innerHTML = '';
 
@@ -1548,7 +1745,7 @@ def render_html_page(payload: Dict[str, Any]) -> str:
           <td><span class="spark-peak-badge">${{it.peak_decade}}</span></td>
         `;
 
-        DECADES.forEach(d => {{
+        activeDecades.forEach(d => {{
           const dData = it.decades[d] || {{ count: 0, pct: 0, lift: 0, top_author: '—' }};
           const lift = dData.lift;
           const cnt = dData.count;
@@ -1596,14 +1793,15 @@ def render_html_page(payload: Dict[str, Any]) -> str:
         card.style.setProperty('--topic-color', it.color);
 
         // Build mini sparkline SVG
+        const activeDecades = getActiveDecades();
         const w = 300;
         const h = 70;
         const pts = [];
         let maxV = 0.01;
-        DECADES.forEach((d, idx) => {{
+        activeDecades.forEach((d, idx) => {{
           const v = it.decades[d] ? it.decades[d][currentMetric] : 0;
           if (v > maxV) maxV = v;
-          pts.push({{ x: (idx / (DECADES.length - 1)) * w, v }});
+          pts.push({{ x: (idx / (activeDecades.length - 1)) * w, v }});
         }});
 
         let pathD = `M 0,${{h}} `;
