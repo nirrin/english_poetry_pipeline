@@ -160,7 +160,7 @@ def generate_consolidated_hub() -> None:
     svg_files = {
         "dendrogram": {
             "title": "Hierarchical Agglomeration Dendrogram",
-            "desc": "Natural Distance Cut (d_cut = 0.54) maximizing Global Silhouette at 0.250 across 50 Granular Facets.",
+            "desc": "Natural Distance Cut (d_cut = 0.61 in 1,024D Jina-v3 space) naturally producing the 13 Emergent Macro Pillars at peak silhouette (0.185).",
             "path": TOPICS_DIR / "poetry_hierarchical_dendrogram.svg",
         },
         "network": {
@@ -232,7 +232,8 @@ def generate_consolidated_hub() -> None:
             logger.warning("Could not parse metrics JSON: %s", e)
 
     metrics = {
-        "silhouette_score": 0.250,
+        "silhouette_score": 0.185,
+        "distance_cut": 0.61,
         "tier1_macro_coherence_cv": raw_metrics.get("coherence", {}).get("tier1_macro_pillars_cv", 0.4441),
         "tier2_facet_coherence_cv": raw_metrics.get("coherence", {}).get("tier2_granular_facets_cv", 0.4167),
         "mean_macro_cohesion": raw_metrics.get("tier1_macro", {}).get("mean_cohesion", 0.8379),
@@ -240,6 +241,36 @@ def generate_consolidated_hub() -> None:
         "active_facets": raw_metrics.get("tier2_detailed", {}).get("active_facets", 50),
         "active_macros": raw_metrics.get("tier1_macro", {}).get("active_pillars", 13),
     }
+
+    # 5. Extract Poetry Books Catalog Metadata from Corpus
+    corpus_path = ROOT / "data/corpus/parsed_poems.parquet"
+    books_data = []
+    if corpus_path.exists():
+        try:
+            import pandas as pd
+            corpus_df = pd.read_parquet(corpus_path)
+            books_df = corpus_df.groupby("gutenberg_id").agg({
+                "title": "first",
+                "author": "first",
+                "country": "first",
+                "first_publication_year": "first",
+                "poem_title": "count"
+            }).rename(columns={"poem_title": "poem_count"}).reset_index()
+            books_df = books_df.sort_values(["first_publication_year", "author", "title"])
+            for _, r in books_df.iterrows():
+                books_data.append({
+                    "id": str(r["gutenberg_id"]),
+                    "title": str(r["title"]).strip(),
+                    "author": str(r["author"]).strip(),
+                    "year": str(r["first_publication_year"]).strip(),
+                    "location": str(r["country"]).strip(),
+                    "poem_count": int(r["poem_count"]),
+                    "url": f"https://www.gutenberg.org/ebooks/{r['gutenberg_id']}"
+                })
+        except Exception as e:
+            logger.warning("Could not load books catalog from parquet: %s", e)
+
+    books_data_json = json.dumps(books_data, ensure_ascii=False)
 
     # Convert embedded apps to safe JSON literals
     js_apps_dict = {k: safe_json_html_embed(v) for k, v in embedded_apps.items()}
@@ -904,6 +935,321 @@ def generate_consolidated_hub() -> None:
       border-radius: 4px;
       color: #FCA5A5;
     }}
+
+    /* Books Catalog Styles */
+    .books-container {{
+      height: 100%;
+      overflow-y: auto;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }}
+
+    .books-wrapper {{
+      max-width: 1400px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }}
+
+    .books-hero {{
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(139, 92, 246, 0.08) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }}
+
+    .books-hero h2 {{
+      font-size: 20px;
+      color: var(--text-main);
+      font-weight: 700;
+    }}
+
+    .books-hero p {{
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      max-width: 720px;
+      line-height: 1.5;
+    }}
+
+    .books-hero-stats {{
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }}
+
+    .books-toolbar {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+    }}
+
+    .books-search-box {{
+      position: relative;
+      flex: 1;
+      min-width: 280px;
+      max-width: 500px;
+      display: flex;
+      align-items: center;
+    }}
+
+    .books-search-box .search-icon {{
+      position: absolute;
+      left: 12px;
+      color: var(--text-dim);
+      font-size: 14px;
+      pointer-events: none;
+    }}
+
+    .books-search-input {{
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-size: 13px;
+      padding: 8px 36px 8px 34px;
+      outline: none;
+      transition: all 0.2s ease;
+    }}
+
+    .books-search-input:focus {{
+      border-color: var(--text-accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }}
+
+    .clear-search-btn {{
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 13px;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }}
+
+    .clear-search-btn:hover {{
+      color: var(--text-main);
+    }}
+
+    .books-loc-filters {{
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }}
+
+    .loc-chip {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }}
+
+    .loc-chip:hover {{
+      color: var(--text-main);
+      border-color: var(--border-light);
+    }}
+
+    .loc-chip.active {{
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+      font-weight: 600;
+    }}
+
+    .books-table-wrapper {{
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }}
+
+    .books-table {{
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }}
+
+    .books-table th {{
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      user-select: none;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }}
+
+    .books-table th:hover {{
+      color: var(--text-main);
+    }}
+
+    .books-table th .sort-indicator {{
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-left: 4px;
+    }}
+
+    .books-table td {{
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(31, 46, 74, 0.6);
+      color: #CBD5E1;
+      vertical-align: middle;
+    }}
+
+    .books-table tr:hover td {{
+      background: rgba(30, 41, 59, 0.4);
+    }}
+
+    .book-title-cell {{
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }}
+
+    .book-title-text {{
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 13px;
+    }}
+
+    .book-id-tag {{
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }}
+
+    .book-loc-pill {{
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: #E2E8F0;
+      white-space: nowrap;
+    }}
+
+    .book-loc-pill.loc-england {{
+      border-color: rgba(56, 189, 248, 0.3);
+      color: #7DD3FC;
+      background: rgba(56, 189, 248, 0.08);
+    }}
+
+    .book-loc-pill.loc-united-states,
+    .book-loc-pill.loc-us {{
+      border-color: rgba(16, 185, 129, 0.3);
+      color: #6EE7B7;
+      background: rgba(16, 185, 129, 0.08);
+    }}
+
+    .book-loc-pill.loc-scotland {{
+      border-color: rgba(139, 92, 246, 0.3);
+      color: #C4B5FD;
+      background: rgba(139, 92, 246, 0.08);
+    }}
+
+    .book-loc-pill.loc-ireland {{
+      border-color: rgba(245, 158, 11, 0.3);
+      color: #FCD34D;
+      background: rgba(245, 158, 11, 0.08);
+    }}
+
+    .book-loc-pill.loc-canada {{
+      border-color: rgba(244, 63, 94, 0.3);
+      color: #FDA4AF;
+      background: rgba(244, 63, 94, 0.08);
+    }}
+
+    .poem-count-cell {{
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }}
+
+    .poem-count-val {{
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--text-main);
+      min-width: 32px;
+      text-align: right;
+    }}
+
+    .poem-count-bar-bg {{
+      width: 50px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }}
+
+    .poem-count-bar-fill {{
+      height: 100%;
+      background: linear-gradient(90deg, #38BDF8, #818CF8);
+      border-radius: 999px;
+    }}
+
+    .gutenberg-link {{
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--text-accent);
+      text-decoration: none;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }}
+
+    .gutenberg-link:hover {{
+      background: var(--bg-elevated);
+      border-color: var(--text-accent);
+      color: #FFFFFF;
+    }}
+
+    .books-table-footer {{
+      padding: 12px 18px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-dim);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }}
   </style>
 </head>
 <body>
@@ -915,18 +1261,18 @@ def generate_consolidated_hub() -> None:
         <h1>
           English Poetry Topic Discovery <span class="tag">Unified Research Suite</span>
         </h1>
-        <p>Two-Tier Emergent Architecture ({metrics['active_macros']} Macro Pillars &amp; {metrics['active_facets']} Granular Facets) across 8,955 Historical Poems (1798–1929)</p>
+        <p>Two-Tier Discovery Architecture → Three-Tier Literary Taxonomy ({metrics['active_macros']} Macro Pillars, 30 Sub-Macros &amp; {metrics['active_facets']} Granular Facets) across 8,955 Historical Poems (1798–1929)</p>
       </div>
 
       <!-- METRICS STRIP -->
       <div class="metrics-strip">
         <div class="metric-chip highlight">
           <span class="label">d_cut</span>
-          <span class="val">0.54</span>
+          <span class="val">{metrics.get('distance_cut', 0.61):.2f}</span>
         </div>
         <div class="metric-chip highlight">
           <span class="label">Silhouette</span>
-          <span class="val">{metrics.get('silhouette_score', 0.250):.3f}</span>
+          <span class="val">{metrics.get('silhouette_score', 0.185):.3f}</span>
         </div>
         <div class="metric-chip">
           <span class="label">Macro C_v</span>
@@ -973,6 +1319,9 @@ def generate_consolidated_hub() -> None:
       </button>
       <button class="tab-btn" onclick="switchMainTab('eval', this)">
         <span>🤖</span> LLM Scholarly Evaluation <span class="badge">Qwen2.5-14B</span>
+      </button>
+      <button class="tab-btn" onclick="switchMainTab('books', this)">
+        <span>📚</span> Poetry Books Catalog <span class="badge">150 Volumes</span>
       </button>
     </nav>
   </header>
@@ -1073,6 +1422,72 @@ def generate_consolidated_hub() -> None:
       </div>
     </div>
 
+    <!-- TAB 8: Poetry Books Catalog -->
+    <div id="pane-books" class="view-pane">
+      <div class="books-container">
+        <div class="books-wrapper">
+          <div class="books-hero">
+            <div>
+              <h2>Historical Poetry Books &amp; Volumes Catalog</h2>
+              <p>Complete census of all <strong>150 historical volumes</strong> (8,955 poems across 89 canonical authors, 1798–1929) ingested and normalized from <strong>Project Gutenberg</strong>. Filter by author, title, publication year, or geographic location.</p>
+            </div>
+            <div class="books-hero-stats">
+              <div class="stat-mini">
+                <div class="num" id="stat-books-count">150</div>
+                <div class="lbl">Volumes</div>
+              </div>
+              <div class="stat-mini">
+                <div class="num" id="stat-poems-count">8,955</div>
+                <div class="lbl">Total Poems</div>
+              </div>
+              <div class="stat-mini">
+                <div class="num" id="stat-authors-count">89</div>
+                <div class="lbl">Authors</div>
+              </div>
+              <div class="stat-mini">
+                <div class="num">1798–1929</div>
+                <div class="lbl">Historical Span</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="books-toolbar">
+            <div class="books-search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="booksSearchInput" class="books-search-input" placeholder="Search by book title, author name, Gutenberg ID, or year..." oninput="handleBooksFilter()">
+              <button class="clear-search-btn" onclick="clearBooksSearch()" title="Clear search">✕</button>
+            </div>
+            <div class="books-loc-filters" id="booksLocFilters">
+              <!-- Location Filter Chips generated dynamically -->
+            </div>
+          </div>
+
+          <div class="books-table-wrapper">
+            <table class="books-table" id="booksTable">
+              <thead>
+                <tr>
+                  <th onclick="sortBooksTable('index')" style="width: 50px; cursor: pointer;"># <span class="sort-indicator" id="sort-index">↕</span></th>
+                  <th onclick="sortBooksTable('title')" style="cursor: pointer;">Book Title <span class="sort-indicator" id="sort-title">↕</span></th>
+                  <th onclick="sortBooksTable('author')" style="width: 220px; cursor: pointer;">Author <span class="sort-indicator" id="sort-author">↕</span></th>
+                  <th onclick="sortBooksTable('year')" style="width: 130px; cursor: pointer; text-align: center;">Year <span class="sort-indicator" id="sort-year">↕</span></th>
+                  <th onclick="sortBooksTable('location')" style="width: 140px; cursor: pointer;">Location <span class="sort-indicator" id="sort-location">↕</span></th>
+                  <th onclick="sortBooksTable('poem_count')" style="width: 130px; cursor: pointer; text-align: right;">Poems <span class="sort-indicator" id="sort-poem_count">↕</span></th>
+                  <th style="width: 140px; text-align: center;">Project Gutenberg</th>
+                </tr>
+              </thead>
+              <tbody id="booksTableBody">
+                <!-- Rows injected via JS -->
+              </tbody>
+            </table>
+          </div>
+          <div class="books-table-footer" id="booksTableFooter">
+            <span id="books-footer-showing">Showing 150 of 150 volumes</span>
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);">data/corpus/parsed_poems.parquet</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <!-- EMBEDDED INLINE SCRIPTS & APPLICATION BUNDLES (100% SELF-CONTAINED) -->
@@ -1101,6 +1516,181 @@ def generate_consolidated_hub() -> None:
           iframe.dataset.loaded = "true";
         }}
       }}
+
+      // Refresh books catalog table if switching to books tab
+      if (tabKey === 'books') {{
+        applyBooksFiltersAndSort();
+      }}
+    }}
+
+    // Books Catalog Data & Interactive Handlers
+    const BOOKS_DATA = {books_data_json};
+    let activeLocFilter = 'All';
+    let currentSortCol = 'year';
+    let currentSortAsc = true;
+    let filteredBooks = [...BOOKS_DATA];
+
+    function getCountryClass(loc) {{
+      const l = (loc || '').toLowerCase();
+      if (l.includes('england') || l.includes('britain') || l.includes('uk')) return 'loc-england';
+      if (l.includes('united states') || l.includes('us') || l.includes('america')) return 'loc-us';
+      if (l.includes('scotland')) return 'loc-scotland';
+      if (l.includes('ireland')) return 'loc-ireland';
+      if (l.includes('canada')) return 'loc-canada';
+      return '';
+    }}
+
+    function initBooksCatalog() {{
+      const locSet = new Set();
+      BOOKS_DATA.forEach(b => {{
+        if (b.location && b.location !== 'Unknown') locSet.add(b.location);
+      }});
+      const locs = ['All', ...Array.from(locSet).sort()];
+      const locFilterContainer = document.getElementById('booksLocFilters');
+      if (locFilterContainer) {{
+        locFilterContainer.innerHTML = locs.map(loc => `
+          <button class="loc-chip ${{loc === activeLocFilter ? 'active' : ''}}" onclick="filterBooksByLocation('${{loc}}', this)">
+            ${{loc}}
+          </button>
+        `).join('');
+      }}
+      applyBooksFiltersAndSort();
+    }}
+
+    function filterBooksByLocation(loc, btnElement) {{
+      activeLocFilter = loc;
+      document.querySelectorAll('.loc-chip').forEach(c => c.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+      applyBooksFiltersAndSort();
+    }}
+
+    function handleBooksFilter() {{
+      applyBooksFiltersAndSort();
+    }}
+
+    function clearBooksSearch() {{
+      const input = document.getElementById('booksSearchInput');
+      if (input) {{
+        input.value = '';
+        applyBooksFiltersAndSort();
+      }}
+    }}
+
+    function sortBooksTable(col) {{
+      if (currentSortCol === col) {{
+        currentSortAsc = !currentSortAsc;
+      }} else {{
+        currentSortCol = col;
+        currentSortAsc = true;
+      }}
+      document.querySelectorAll('.sort-indicator').forEach(ind => ind.textContent = '↕');
+      const activeInd = document.getElementById('sort-' + col);
+      if (activeInd) activeInd.textContent = currentSortAsc ? '▲' : '▼';
+      applyBooksFiltersAndSort();
+    }}
+
+    function applyBooksFiltersAndSort() {{
+      const query = (document.getElementById('booksSearchInput')?.value || '').toLowerCase().trim();
+      filteredBooks = BOOKS_DATA.filter(b => {{
+        const matchesLoc = (activeLocFilter === 'All') || (b.location === activeLocFilter);
+        if (!matchesLoc) return false;
+        if (!query) return true;
+        return (
+          b.title.toLowerCase().includes(query) ||
+          b.author.toLowerCase().includes(query) ||
+          b.year.toLowerCase().includes(query) ||
+          b.location.toLowerCase().includes(query) ||
+          b.id.includes(query)
+        );
+      }});
+
+      filteredBooks.sort((a, b) => {{
+        let valA, valB;
+        if (currentSortCol === 'index') {{
+          valA = BOOKS_DATA.indexOf(a);
+          valB = BOOKS_DATA.indexOf(b);
+        }} else if (currentSortCol === 'poem_count') {{
+          valA = a.poem_count;
+          valB = b.poem_count;
+        }} else {{
+          valA = (a[currentSortCol] || '').toString().toLowerCase();
+          valB = (b[currentSortCol] || '').toString().toLowerCase();
+        }}
+        if (valA < valB) return currentSortAsc ? -1 : 1;
+        if (valA > valB) return currentSortAsc ? 1 : -1;
+        return 0;
+      }});
+
+      renderBooksTableBody();
+    }}
+
+    function renderBooksTableBody() {{
+      const tbody = document.getElementById('booksTableBody');
+      const footerShowing = document.getElementById('books-footer-showing');
+      const statBooks = document.getElementById('stat-books-count');
+      const statPoems = document.getElementById('stat-poems-count');
+      const statAuthors = document.getElementById('stat-authors-count');
+
+      if (!tbody) return;
+
+      const totalPoemsFiltered = filteredBooks.reduce((sum, b) => sum + b.poem_count, 0);
+      const uniqueAuthorsFiltered = new Set(filteredBooks.map(b => b.author)).size;
+
+      if (statBooks) statBooks.textContent = filteredBooks.length.toLocaleString();
+      if (statPoems) statPoems.textContent = totalPoemsFiltered.toLocaleString();
+      if (statAuthors) statAuthors.textContent = uniqueAuthorsFiltered.toLocaleString();
+      if (footerShowing) {{
+        footerShowing.textContent = `Showing ${{filteredBooks.length}} of ${{BOOKS_DATA.length}} volumes (${{totalPoemsFiltered.toLocaleString()}} poems)`;
+      }}
+
+      if (filteredBooks.length === 0) {{
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 40px; color: var(--text-dim);">
+              No poetry volumes matched the current search and filter criteria.
+            </td>
+          </tr>
+        `;
+        return;
+      }}
+
+      const maxPoems = Math.max(...BOOKS_DATA.map(b => b.poem_count), 1);
+
+      tbody.innerHTML = filteredBooks.map((b, idx) => {{
+        const locClass = getCountryClass(b.location);
+        const barPct = Math.round((b.poem_count / maxPoems) * 100);
+        return `
+          <tr>
+            <td style="color: var(--text-dim); font-family: var(--font-mono); font-size: 11px;">${{idx + 1}}</td>
+            <td>
+              <div class="book-title-cell">
+                <span class="book-title-text">${{b.title}}</span>
+                <span class="book-id-tag">Gutenberg #${{b.id}}</span>
+              </div>
+            </td>
+            <td><strong style="color: var(--text-main);">${{b.author}}</strong></td>
+            <td style="text-align: center; font-family: var(--font-mono);">${{b.year}}</td>
+            <td>
+              <span class="book-loc-pill ${{locClass}}">
+                ${{b.location}}
+              </span>
+            </td>
+            <td>
+              <div class="poem-count-cell">
+                <span class="poem-count-val">${{b.poem_count}}</span>
+                <div class="poem-count-bar-bg" title="${{b.poem_count}} poems">
+                  <div class="poem-count-bar-fill" style="width: ${{barPct}}%;"></div>
+                </div>
+              </div>
+            </td>
+            <td style="text-align: center;">
+              <a href="${{b.url}}" target="_blank" rel="noopener noreferrer" class="gutenberg-link" title="Open ebook #${{b.id}} on Project Gutenberg">
+                <span>📖</span> #${{b.id}} ↗
+              </a>
+            </td>
+          </tr>
+        `;
+      }}).join('');
     }}
 
     // Fullscreen toggle for any active iframe view
@@ -1304,6 +1894,8 @@ def generate_consolidated_hub() -> None:
       }}
       // Initialize pan-zoom for default gallery panel
       getPanZoom('dendrogram');
+      // Initialize books catalog
+      initBooksCatalog();
     }});
   </script>
 

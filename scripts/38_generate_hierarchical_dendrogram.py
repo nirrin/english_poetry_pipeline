@@ -3,9 +3,9 @@
 scripts/38_generate_hierarchical_dendrogram.py
 
 Generates publication-grade Hierarchical Dendrogram visualizations for the English Poetry Topic Hierarchy:
-- Reconstructs the exact Centered Average Linkage agglomeration tree across all 45 Granular Facets.
-- Visually establishes the mathematical foundation of the Natural Distance Cut (d_cut = 0.54)
-  which produces the global peak silhouette score (0.250) and 13 natural emergent Macro Pillars.
+- Reconstructs the exact Centered Average Linkage agglomeration tree across all 50 Granular Facets.
+- Visually establishes the mathematical foundation of the Natural Distance Cut (d_cut = 0.61 in 1,024D Jina-v3 space)
+  which naturally produces the 13 emergent Macro Thematic Pillars at peak silhouette (0.185).
 - Color-codes leaf labels by their parent Macro Pillar using the project's official palette.
 - Outputs high-resolution 300 DPI PNG and scalable vector SVG.
 """
@@ -114,7 +114,7 @@ def generate_dendrogram_plot(
     labels: List[str],
     facet_to_macro: Dict[int, int],
     macro_df: pd.DataFrame,
-    cut_threshold: float = 0.54,
+    cut_threshold: float = 0.61,
 ) -> None:
     logger.info("Rendering hierarchical dendrogram figure (cut = %.2f)...", cut_threshold)
     plt.style.use("seaborn-v0_8-whitegrid" if "seaborn-v0_8-whitegrid" in plt.style.available else "default")
@@ -146,21 +146,21 @@ def generate_dendrogram_plot(
         lbl.set_fontweight("bold")
         lbl.set_fontsize(9)
 
-    # Draw the Natural Cut Threshold line (d_cut = 0.54)
+    # Draw the Natural Cut Threshold line (d_cut = 0.61 in 1,024D)
     ax.axhline(
         y=cut_threshold,
         color="#F43F5E",
         linestyle="--",
         linewidth=2.2,
         zorder=10,
-        label=f"Natural Distance Cut (d_cut = {cut_threshold:.2f}, Peak Silhouette = 0.250)",
+        label=f"Natural Distance Cut (d_cut = {cut_threshold:.2f}, 1,024D Calibration, 13 Macro Pillars)",
     )
 
     # Add annotation banner for the threshold line
     ax.text(
         x=20,
         y=cut_threshold + 0.012,
-        s=f"Natural Distance Threshold Cut ($d_{{cut}} = {cut_threshold:.2f}$) → Global Peak Silhouette = 0.250 (13 Emergent Macro Pillars)",
+        s=f"Natural Distance Threshold Cut ($d_{{cut}} = {cut_threshold:.2f}$) in 1,024D Space → 13 Emergent Macro Pillars (Silhouette = 0.185)",
         color="#FFE4E6",
         fontsize=11,
         fontweight="bold",
@@ -225,7 +225,7 @@ def generate_dendrogram_plot(
 def main():
     macro_df, facet_df, assign_df, embeddings = load_data()
     Z, centered, labels, facet_to_macro = compute_linkage_matrix(facet_df, assign_df, embeddings)
-    generate_dendrogram_plot(Z, labels, facet_to_macro, macro_df, cut_threshold=0.54)
+    generate_dendrogram_plot(Z, labels, facet_to_macro, macro_df, cut_threshold=0.61)
 
 
 if __name__ == "__main__":
