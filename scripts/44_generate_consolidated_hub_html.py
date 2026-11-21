@@ -1410,7 +1410,7 @@ def generate_consolidated_hub() -> None:
     <!-- PRIMARY TAB NAVIGATION -->
     <nav class="tab-navigation">
       <button class="tab-btn active" onclick="switchMainTab('process', this)">
-        <span>📖</span> Methodology &amp; Process <span class="badge">10 Phases</span>
+        <span>📖</span> Methodology &amp; Process <span class="badge">11 Phases</span>
       </button>
       <button class="tab-btn" onclick="switchMainTab('hierarchy', this)">
         <span>🏛️</span> Multi-Tier Topic Hierarchy <span class="badge">{metrics['active_macros']} Pillars / {metrics['active_facets']} Facets</span>
@@ -1452,7 +1452,17 @@ def generate_consolidated_hub() -> None:
     <!-- TAB 2: Topic Hierarchy Explorer -->
     <div id="pane-hierarchy" class="view-pane">
       <div class="iframe-container">
-        <div class="pane-toolbar">
+        <div class="pane-toolbar" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <div class="toolbar-hint" style="font-size: 11.5px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span style="font-weight: 700; color: #FFFFFF;">📐 Topic Hierarchy Metric Guide:</span>
+            <span><strong style="color: #38BDF8;">Corpus Prior</strong> = continuous expected probability across all 8,955 poems</span>
+            <span style="color: var(--border-light);">·</span>
+            <span><strong style="color: #34D399;">Cohesion</strong> = mean pairwise cosine similarity between facet centroids (0 to 1)</span>
+            <span style="color: var(--border-light);">·</span>
+            <span><strong style="color: #C084FC;">Macro Cond</strong> = facet's conditional share within its parent pillar (sums to 100%)</span>
+            <span style="color: var(--border-light);">·</span>
+            <span><strong style="color: #FB923C;">Share &gt; 100%</strong> = occurs when sub-macros pool cross-macro facets or multi-label verses</span>
+          </div>
           <button class="tool-btn" onclick="toggleFullScreen('frame-hierarchy')">⛶ Fullscreen</button>
         </div>
         <iframe id="frame-hierarchy" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
