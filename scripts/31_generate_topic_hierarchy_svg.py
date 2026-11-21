@@ -424,80 +424,8 @@ for _, m_row in macro_df.iterrows():
     svg_lines.append('  </g>')
 svg_lines.append('</g>')
 
-# 7. Probability Scale Legend (Top Left Corner)
-svg_lines.append('<g id="legend_probability" transform="translate(60, 195)">')
-svg_lines.append('  <rect width="320" height="150" rx="10" fill="#0F172A" fill-opacity="0.9" stroke="#334155" stroke-width="1"/>')
-svg_lines.append('  <text x="16" y="24" font-size="12" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">NODE PROBABILITY SCALE</text>')
-svg_lines.append('  <text x="16" y="39" font-size="9.5" font-weight="400" fill="#64748B">Area ∝ Corpus Prior Probability Pr(Topic)</text>')
-
-# Reference circles
-scale_points = [
-    (0.20, "20% (Macro 1)", 38),
-    (0.10, "10% (Macro 7/11)", 105),
-    (0.05, "5% (Mid Macro)", 175),
-    (0.02, "2% (Avg Facet)", 245),
-    (0.01, "1% (Min Facet)", 295)
-]
-for p_val, p_lbl, cx in scale_points:
-    r = calc_radius(p_val)
-    svg_lines.append(f'  <circle cx="{cx}" cy="90" r="{r:.1f}" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="2,2"/>')
-    svg_lines.append(f'  <circle cx="{cx}" cy="90" r="2" fill="#38BDF8"/>')
-    svg_lines.append(f'  <text x="{cx}" y="132" font-size="9" font-weight="600" fill="#94A3B8" text-anchor="middle">{int(p_val*100)}%</text>')
-svg_lines.append('</g>')
-
-# 8. Network Legend (Top Right Corner)
-svg_lines.append('<g id="legend_network" transform="translate(2180, 45)">')
-svg_lines.append('  <rect width="360" height="175" rx="10" fill="#0F172A" fill-opacity="0.9" stroke="#334155" stroke-width="1"/>')
-svg_lines.append('  <text x="16" y="24" font-size="12" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">RELATIONSHIP &amp; TIER LEGEND</text>')
-
-# Row 1: Macro Hub
-svg_lines.append('  <circle cx="30" cy="52" r="16" fill="#E11D48" stroke="#FFFFFF" stroke-width="2"/>')
-svg_lines.append('  <text x="58" y="50" font-size="11" font-weight="600" fill="#F1F5F9">Tier 1 Macro Pillar (Center Hub)</text>')
-svg_lines.append('  <text x="58" y="63" font-size="9.5" font-weight="400" fill="#64748B">Sized by Corpus Prior Pr(M) ∈ [1.7%, 23.3%]</text>')
-
-# Row 2: Facet Node
-svg_lines.append('  <circle cx="30" cy="88" r="9" fill="#FDA4AF" stroke="#E11D48" stroke-width="1.5"/>')
-svg_lines.append('  <text x="58" y="86" font-size="11" font-weight="600" fill="#F1F5F9">Tier 2 Detailed Facet (Satellite)</text>')
-svg_lines.append('  <text x="58" y="99" font-size="9.5" font-weight="400" fill="#64748B">Sized by Corpus Prior Pr(F) ∈ [1.0%, 3.7%]</text>')
-
-# Row 3: Hierarchical link
-svg_lines.append('  <line x1="16" y1="124" x2="44" y2="124" stroke="#E11D48" stroke-width="3" stroke-linecap="round"/>')
-svg_lines.append('  <text x="58" y="122" font-size="11" font-weight="600" fill="#F1F5F9">Hierarchy Link (Macro → Facet)</text>')
-svg_lines.append('  <text x="58" y="135" font-size="9.5" font-weight="400" fill="#64748B">Thickness ∝ Conditional Pr(F | M) ∈ [6.1%, 100%]</text>')
-
-# Row 4: Semantic bridge
-svg_lines.append('  <line x1="16" y1="156" x2="44" y2="156" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4,4"/>')
-svg_lines.append('  <text x="58" y="154" font-size="11" font-weight="600" fill="#F1F5F9">Inter-Macro Semantic Bridge</text>')
-svg_lines.append('  <text x="58" y="167" font-size="9.5" font-weight="400" fill="#64748B">Pairwise Centroid Cosine Similarity s ≥ 0.855</text>')
-svg_lines.append('</g>')
-
-# 9. Bottom Thematic Family Bar
-svg_lines.append('<g id="legend_thematic_families" transform="translate(160, 1690)">')
-families = [
-    ("Heroic & Romance", "#E11D48"),
-    ("Dialect & Ballad", "#B45309"),
-    ("Martial & Liberty", "#F97316"),
-    ("Tragedy & Drama", "#9333EA"),
-    ("Realism & Satire", "#84CC16"),
-    ("Nature & Pastoral", "#10B981"),
-    ("Cosmos & Waterways", "#0284C7"),
-    ("Maritime Voyages", "#0D9488"),
-    ("Aestheticism & Decadence", "#D946EF"),
-    ("Love & Lyric", "#EC4899"),
-    ("Devotion & Elegy", "#8B5CF6"),
-    ("Music & Birdsong", "#F59E0B"),
-    ("Sacred Devotion & Sonnets", "#4F46E5"),
-]
-fam_x = 0
-for f_name, f_col in families:
-    f_w = len(f_name) * 6.5 + 32
-    svg_lines.append(f'  <g transform="translate({fam_x}, 0)">')
-    svg_lines.append(f'    <circle cx="10" cy="10" r="6" fill="{f_col}"/>')
-    fam_title = html.escape(f_name)
-    svg_lines.append(f'    <text x="22" y="14" font-size="11" font-weight="600" fill="#CBD5E1">{fam_title}</text>')
-    svg_lines.append('  </g>')
-    fam_x += f_w + 12
-svg_lines.append('</g>')
+# In-canvas legends dropped to allow zooming without losing or obstructing nodes;
+# Relationship Legend, Tier Scale & Macro Keys are placed in the gallery sidebar outside the zoom viewport.
 
 # 10. Embedded Interactive SVG Pan-Zoom Controller
 svg_lines.append('''<script type="application/ecmascript"><![CDATA[

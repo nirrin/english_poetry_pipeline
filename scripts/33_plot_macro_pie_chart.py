@@ -150,7 +150,7 @@ print(f"Saved publication PNG donut chart to {png_path} ({png_path.stat().st_siz
 # ==============================================================================
 print("Generating interactive standalone SVG donut dashboard...")
 
-SVG_W = 2000
+SVG_W = 1200
 SVG_H = 1200
 
 svg_lines = []
@@ -164,23 +164,21 @@ svg_lines.append('''  <filter id="shadow" x="-20%" y="-20%" width="140%" height=
   </filter>''')
 svg_lines.append('''  <style>
     .donut-slice { transition: transform 0.25s ease, opacity 0.2s ease, filter 0.2s ease; cursor: pointer; }
-    .donut-slice:hover { opacity: 0.92; filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.4)); transform: scale(1.025); transform-origin: 520px 620px; }
-    .legend-card { transition: transform 0.2s ease, fill-opacity 0.2s ease; cursor: pointer; }
-    .legend-card:hover { transform: translateX(6px); }
+    .donut-slice:hover { opacity: 0.92; filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.4)); transform: scale(1.025); transform-origin: 600px 630px; }
   </style>''')
 svg_lines.append('</defs>')
 
 # Header
 svg_lines.append('<g id="header" transform="translate(60, 65)">')
 svg_lines.append('  <text x="0" y="0" font-size="28" font-weight="800" fill="#F8FAFC" letter-spacing="-0.5">CORPUS THEMATIC DISTRIBUTION (1798–1929)</text>')
-svg_lines.append('  <text x="0" y="24" font-size="14" font-weight="500" fill="#94A3B8">Relative Proportions of 12 Macro Thematic Pillars across 8,955 Historical English Poems • Primary Assignments and Calibrated Priors</text>')
+svg_lines.append('  <text x="0" y="24" font-size="14" font-weight="500" fill="#94A3B8">Relative Proportions of 13 Macro Thematic Pillars across 8,955 Historical English Poems • Primary Assignments &amp; Priors</text>')
 svg_lines.append('</g>')
 
-# Donut Geometry Settings
-CX = 520
-CY = 620
-R_OUT = 360
-R_IN = 210
+# Donut Geometry Settings (Centered cleanly without in-graph legend)
+CX = 600
+CY = 630
+R_OUT = 420
+R_IN = 250
 
 # Calculate Slices
 current_angle = -math.pi / 2  # Start at 12 o'clock
@@ -254,68 +252,11 @@ svg_lines.extend(label_elements)
 svg_lines.append(f'  <circle cx="{CX}" cy="{CY}" r="{R_IN-2}" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>')
 svg_lines.append(f'  <text x="{CX}" y="{CY-22}" font-size="36" font-weight="800" fill="#F8FAFC" text-anchor="middle">8,955</text>')
 svg_lines.append(f'  <text x="{CX}" y="{CY+4}" font-size="11" font-weight="700" fill="#94A3B8" text-anchor="middle" letter-spacing="1.5">HISTORICAL POEMS</text>')
-svg_lines.append(f'  <text x="{CX}" y="{CY+26}" font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">12 Macro Pillars</text>')
-svg_lines.append(f'  <text x="{CX}" y="{CY+44}" font-size="10" font-weight="600" fill="#38BDF8" text-anchor="middle">Mean Cohesion = 0.892</text>')
+svg_lines.append(f'  <text x="{CX}" y="{CY+26}" font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">13 Macro Thematic Pillars</text>')
+svg_lines.append(f'  <text x="{CX}" y="{CY+44}" font-size="10" font-weight="600" fill="#38BDF8" text-anchor="middle">Mean Cohesion = 0.838</text>')
 svg_lines.append('</g>')
 
-# ------------------------------------------------------------------------------
-# Right Panel: Interactive Macro Detail Cards (2 Columns x 6 Rows)
-# ------------------------------------------------------------------------------
-PANEL_X = 1000
-PANEL_Y = 140
-PANEL_W = 940
-CARD_W = 455
-CARD_H = 76
-
-svg_lines.append(f'<g id="cards_panel" transform="translate({PANEL_X}, {PANEL_Y})">')
-svg_lines.append('  <text x="0" y="0" font-size="18" font-weight="700" fill="#F8FAFC">Macro Thematic Pillars Breakdown</text>')
-svg_lines.append('  <text x="0" y="20" font-size="12" font-weight="400" fill="#64748B">Hover over any card or donut slice to inspect underlying thematic metadata</text>')
-
-for idx, r in df_sorted.iterrows():
-    pid = int(r["macro_id"])
-    col = COLOR_PALETTE[pid]["base"]
-    col_light = COLOR_PALETTE[pid]["light"]
-    
-    col_idx = idx % 2
-    row_idx = idx // 2
-    
-    card_x = col_idx * (CARD_W + 20)
-    card_y = 45 + row_idx * (CARD_H + 14)
-    
-    raw_title = r["macro_title"]
-    title_display = html.escape(raw_title if len(raw_title) <= 34 else raw_title[:32] + "...")
-    kw_anchor = html.escape(str(r["macro_keywords_summary"]))
-    
-    card_tooltip = html.escape(
-        f"Macro {pid}: {raw_title}\n"
-        f"Empirical Anchor: {r['macro_keywords_summary']}\n"
-        f"Primary Poems: {r['poem_count']:,} ({r['percentage']:.1f}%)\n"
-        f"Corpus Prior Pr: {r['corpus_prior_probability']:.4f}\n"
-        f"Intra-Pillar Cohesion: {r['cohesion_score']:.4f}\n"
-        f"Nearest Competing Distance: {r['nearest_competing_distance']:.4f}"
-    )
-    
-    svg_lines.append(f'  <g class="legend-card" data-macro-id="{pid}" transform="translate({card_x}, {card_y})">')
-    svg_lines.append(f'    <rect width="{CARD_W}" height="{CARD_H}" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" filter="url(#shadow)">')
-    svg_lines.append(f'      <title>{card_tooltip}</title>')
-    svg_lines.append('    </rect>')
-    
-    # Left color strip
-    svg_lines.append(f'    <rect x="0" y="0" width="8" height="{CARD_H}" rx="4" fill="{col}"/>')
-    
-    # Text content
-    svg_lines.append(f'    <text x="22" y="24" font-size="12" font-weight="700" fill="#F8FAFC">M{pid}: {title_display}</text>')
-    svg_lines.append(f'    <text x="22" y="42" font-size="10" font-weight="500" fill="{col_light}">[{kw_anchor}]</text>')
-    svg_lines.append(f'    <text x="22" y="60" font-size="9.5" font-weight="500" fill="#94A3B8">{r["member_facet_count"]} Facet{"s" if r["member_facet_count"] > 1 else ""} • Cohesion {r["cohesion_score"]:.3f}</text>')
-    
-    # Right-aligned stats
-    svg_lines.append(f'    <text x="{CARD_W - 18}" y="24" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="end">{r["percentage"]:.1f}%</text>')
-    svg_lines.append(f'    <text x="{CARD_W - 18}" y="42" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="end">{r["poem_count"]:,} poems</text>')
-    svg_lines.append(f'    <text x="{CARD_W - 18}" y="60" font-size="9.5" font-weight="700" fill="#38BDF8" text-anchor="end">Pr: {r["corpus_prior_probability"]:.4f}</text>')
-    
-    svg_lines.append('  </g>')
-
-svg_lines.append('</g>')
+# In-figure cards panel dropped per user request (interactive Macro Key is hosted in gallery sidebar)
 svg_lines.append('</svg>')
 
 svg_content = "\n".join(svg_lines)

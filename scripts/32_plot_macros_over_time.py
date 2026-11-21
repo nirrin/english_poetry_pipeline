@@ -140,8 +140,7 @@ ax1.annotate("Modernist / Realist Diversification\n(Spoon River & Dialect Surge)
              arrowprops=dict(facecolor="#FBBF24", shrink=0.05, width=1.5, headwidth=6),
              fontsize=10, fontweight="bold", color="#FBBF24", ha="center")
 
-ax1.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), frameon=True, facecolor="#0F172A",
-           edgecolor="#334155", fontsize=10, title="Macro Thematic Pillars", title_fontsize=11)
+# In-figure legend dropped per user request (interactive Macro Key is hosted in gallery sidebar)
 
 # ------------------------------------------------------------------------------
 # Panel B: Relative Historical Enrichment Lift R_{k, d} Heatmap
@@ -272,7 +271,7 @@ svg_lines.append('</g>')
 # ------------------------------------------------------------------------------
 CHART_X = 60
 CHART_Y = 130
-CHART_W = 1420
+CHART_W = 2280
 CHART_H = 720
 
 svg_lines.append(f'<g id="line_chart" transform="translate({CHART_X}, {CHART_Y})">')
@@ -330,40 +329,7 @@ for pid in df_macro.sort_values("macro_id")["macro_id"].tolist():
 
 svg_lines.append('</g>')
 
-# ------------------------------------------------------------------------------
-# Right Panel: Interactive Macro Legend & Key Metrics Cards
-# ------------------------------------------------------------------------------
-LEG_X = 1510
-LEG_Y = 130
-LEG_W = 830
-LEG_H = 720
-
-svg_lines.append(f'<g id="legend_panel" transform="translate({LEG_X}, {LEG_Y})">')
-svg_lines.append(f'  <rect width="{LEG_W}" height="{LEG_H}" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" filter="url(#shadow)"/>')
-svg_lines.append('  <text x="24" y="38" font-size="16" font-weight="700" fill="#F8FAFC">Macro Thematic Pillars &amp; Historical Anchors</text>')
-svg_lines.append('  <text x="24" y="56" font-size="11" font-weight="400" fill="#64748B">Click/hover to inspect macro details, corpus shares, and canonical poets</text>')
-
-card_spacing = (LEG_H - 90) / n_macros
-card_h = min(44, card_spacing - 6)
-
-for idx, r in df_macro.iterrows():
-    pid = int(r["macro_id"])
-    col = COLOR_PALETTE[pid]["base"]
-    col_light = COLOR_PALETTE[pid]["light"]
-    item_y = 80 + idx * card_spacing
-    
-    svg_lines.append(f'  <g class="legend-item" data-macro-id="{pid}" transform="translate(24, {item_y:.1f})">')
-    svg_lines.append(f'    <rect width="{LEG_W - 48}" height="{card_h:.1f}" rx="8" fill="#1E293B" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>')
-    svg_lines.append(f'    <circle cx="20" cy="{card_h/2:.1f}" r="7" fill="{col}"/>')
-    svg_lines.append(f'    <text x="36" y="{card_h/2 - 2:.1f}" font-size="11.5" font-weight="700" fill="#F8FAFC">M{pid}: {html.escape(r["macro_title"])}</text>')
-    svg_lines.append(f'    <text x="36" y="{card_h/2 + 12:.1f}" font-size="9.5" font-weight="500" fill="{col_light}">[{html.escape(r["macro_keywords_summary"])}]</text>')
-    
-    # Prior and Count
-    svg_lines.append(f'    <text x="{LEG_W - 65}" y="{card_h/2 - 2:.1f}" font-size="11" font-weight="700" fill="#CBD5E1" text-anchor="end">{r["corpus_prior_probability"]*100:.1f}%</text>')
-    svg_lines.append(f'    <text x="{LEG_W - 65}" y="{card_h/2 + 11:.1f}" font-size="9" font-weight="500" fill="#64748B" text-anchor="end">{r["poem_count"]:,} poems</text>')
-    svg_lines.append('  </g>')
-
-svg_lines.append('</g>')
+# In-figure legend dropped per user request (interactive Macro Key is hosted in gallery sidebar)
 
 # ------------------------------------------------------------------------------
 # Bottom Panel: Relative Historical Enrichment Heatmap Matrix

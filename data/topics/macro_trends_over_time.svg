@@ -19,728 +19,619 @@
   <text x="0" y="24" font-size="14" font-weight="500" fill="#94A3B8">Decadal Dynamics of 13 Macro Thematic Pillars across 8,955 Canonical Poems • Normalized Market Shares and Relative Historical Enrichment</text>
 </g>
 <g id="line_chart" transform="translate(60, 130)">
-  <rect width="1420" height="720" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect width="2280" height="720" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" filter="url(#shadow)"/>
   <text x="30" y="38" font-size="16" font-weight="700" fill="#F8FAFC">A. Decadal Thematic Trajectories (% Share within Decade)</text>
   <text x="30" y="56" font-size="11" font-weight="400" fill="#64748B">Shows how the thematic landscape shifted from Romantic Epic &amp; Odes to Victorian Whimsy and Modern Realism</text>
-  <line x1="70" y1="660.0" x2="1370" y2="660.0" stroke="#334155" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+  <line x1="70" y1="660.0" x2="2230" y2="660.0" stroke="#334155" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.5"/>
   <text x="58" y="664.0" font-size="11" font-weight="500" fill="#94A3B8" text-anchor="end">0%</text>
-  <line x1="70" y1="517.5" x2="1370" y2="517.5" stroke="#334155" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+  <line x1="70" y1="517.5" x2="2230" y2="517.5" stroke="#334155" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.5"/>
   <text x="58" y="521.5" font-size="11" font-weight="500" fill="#94A3B8" text-anchor="end">20%</text>
-  <line x1="70" y1="375.0" x2="1370" y2="375.0" stroke="#334155" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+  <line x1="70" y1="375.0" x2="2230" y2="375.0" stroke="#334155" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.5"/>
   <text x="58" y="379.0" font-size="11" font-weight="500" fill="#94A3B8" text-anchor="end">40%</text>
-  <line x1="70" y1="232.5" x2="1370" y2="232.5" stroke="#334155" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+  <line x1="70" y1="232.5" x2="2230" y2="232.5" stroke="#334155" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.5"/>
   <text x="58" y="236.5" font-size="11" font-weight="500" fill="#94A3B8" text-anchor="end">60%</text>
-  <line x1="70" y1="90.0" x2="1370" y2="90.0" stroke="#334155" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+  <line x1="70" y1="90.0" x2="2230" y2="90.0" stroke="#334155" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.5"/>
   <text x="58" y="94.0" font-size="11" font-weight="500" fill="#94A3B8" text-anchor="end">80%</text>
   <line x1="70.0" y1="90" x2="70.0" y2="660" stroke="#1E293B" stroke-width="1"/>
   <text x="70.0" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1790s</text>
-  <line x1="170.0" y1="90" x2="170.0" y2="660" stroke="#1E293B" stroke-width="1"/>
-  <text x="170.0" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1800s</text>
-  <line x1="270.0" y1="90" x2="270.0" y2="660" stroke="#1E293B" stroke-width="1"/>
-  <text x="270.0" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1810s</text>
-  <line x1="370.0" y1="90" x2="370.0" y2="660" stroke="#1E293B" stroke-width="1"/>
-  <text x="370.0" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1820s</text>
-  <line x1="470.0" y1="90" x2="470.0" y2="660" stroke="#1E293B" stroke-width="1"/>
-  <text x="470.0" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1830s</text>
-  <line x1="570.0" y1="90" x2="570.0" y2="660" stroke="#1E293B" stroke-width="1"/>
-  <text x="570.0" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1840s</text>
-  <line x1="670.0" y1="90" x2="670.0" y2="660" stroke="#1E293B" stroke-width="1"/>
-  <text x="670.0" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1850s</text>
-  <line x1="770.0" y1="90" x2="770.0" y2="660" stroke="#1E293B" stroke-width="1"/>
-  <text x="770.0" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1860s</text>
-  <line x1="870.0" y1="90" x2="870.0" y2="660" stroke="#1E293B" stroke-width="1"/>
-  <text x="870.0" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1870s</text>
-  <line x1="970.0" y1="90" x2="970.0" y2="660" stroke="#1E293B" stroke-width="1"/>
-  <text x="970.0" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1880s</text>
-  <line x1="1070.0" y1="90" x2="1070.0" y2="660" stroke="#1E293B" stroke-width="1"/>
-  <text x="1070.0" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1890s</text>
-  <line x1="1170.0" y1="90" x2="1170.0" y2="660" stroke="#1E293B" stroke-width="1"/>
-  <text x="1170.0" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1900s</text>
-  <line x1="1270.0" y1="90" x2="1270.0" y2="660" stroke="#1E293B" stroke-width="1"/>
-  <text x="1270.0" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1910s</text>
-  <line x1="1370.0" y1="90" x2="1370.0" y2="660" stroke="#1E293B" stroke-width="1"/>
-  <text x="1370.0" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1920s</text>
+  <line x1="236.2" y1="90" x2="236.2" y2="660" stroke="#1E293B" stroke-width="1"/>
+  <text x="236.2" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1800s</text>
+  <line x1="402.3" y1="90" x2="402.3" y2="660" stroke="#1E293B" stroke-width="1"/>
+  <text x="402.3" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1810s</text>
+  <line x1="568.5" y1="90" x2="568.5" y2="660" stroke="#1E293B" stroke-width="1"/>
+  <text x="568.5" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1820s</text>
+  <line x1="734.6" y1="90" x2="734.6" y2="660" stroke="#1E293B" stroke-width="1"/>
+  <text x="734.6" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1830s</text>
+  <line x1="900.8" y1="90" x2="900.8" y2="660" stroke="#1E293B" stroke-width="1"/>
+  <text x="900.8" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1840s</text>
+  <line x1="1066.9" y1="90" x2="1066.9" y2="660" stroke="#1E293B" stroke-width="1"/>
+  <text x="1066.9" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1850s</text>
+  <line x1="1233.1" y1="90" x2="1233.1" y2="660" stroke="#1E293B" stroke-width="1"/>
+  <text x="1233.1" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1860s</text>
+  <line x1="1399.2" y1="90" x2="1399.2" y2="660" stroke="#1E293B" stroke-width="1"/>
+  <text x="1399.2" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1870s</text>
+  <line x1="1565.4" y1="90" x2="1565.4" y2="660" stroke="#1E293B" stroke-width="1"/>
+  <text x="1565.4" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1880s</text>
+  <line x1="1731.5" y1="90" x2="1731.5" y2="660" stroke="#1E293B" stroke-width="1"/>
+  <text x="1731.5" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1890s</text>
+  <line x1="1897.7" y1="90" x2="1897.7" y2="660" stroke="#1E293B" stroke-width="1"/>
+  <text x="1897.7" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1900s</text>
+  <line x1="2063.8" y1="90" x2="2063.8" y2="660" stroke="#1E293B" stroke-width="1"/>
+  <text x="2063.8" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1910s</text>
+  <line x1="2230.0" y1="90" x2="2230.0" y2="660" stroke="#1E293B" stroke-width="1"/>
+  <text x="2230.0" y="682" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">1920s</text>
   <!-- Macro 1 Path -->
-  <path d="M 70.0,498.1 L 170.0,554.2 L 270.0,660.0 L 370.0,622.1 L 470.0,637.7 L 570.0,572.8 L 670.0,642.7 L 770.0,598.6 L 870.0,584.2 L 970.0,597.8 L 1070.0,583.9 L 1170.0,581.3 L 1270.0,579.6 L 1370.0,581.8" fill="none" stroke="#E11D48" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="1"/>
+  <path d="M 70.0,498.1 L 236.2,554.2 L 402.3,660.0 L 568.5,622.1 L 734.6,637.7 L 900.8,572.8 L 1066.9,642.7 L 1233.1,598.6 L 1399.2,584.2 L 1565.4,597.8 L 1731.5,583.9 L 1897.7,581.3 L 2063.8,579.6 L 2230.0,581.8" fill="none" stroke="#E11D48" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="1"/>
   <circle cx="70.0" cy="498.1" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
     <title>Macro 1: Chivalric Romance, Epic Myth &amp; Narrative Saga&amp;#10;Decade: 1790s&amp;#10;Share in Decade: 22.7%&amp;#10;Relative Enrichment Lift: 2.23x</title>
   </circle>
-  <circle cx="170.0" cy="554.2" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
+  <circle cx="236.2" cy="554.2" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
     <title>Macro 1: Chivalric Romance, Epic Myth &amp; Narrative Saga&amp;#10;Decade: 1800s&amp;#10;Share in Decade: 14.9%&amp;#10;Relative Enrichment Lift: 1.36x</title>
   </circle>
-  <circle cx="270.0" cy="660.0" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
+  <circle cx="402.3" cy="660.0" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
     <title>Macro 1: Chivalric Romance, Epic Myth &amp; Narrative Saga&amp;#10;Decade: 1810s&amp;#10;Share in Decade: 0.0%&amp;#10;Relative Enrichment Lift: 0.00x</title>
   </circle>
-  <circle cx="370.0" cy="622.1" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
+  <circle cx="568.5" cy="622.1" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
     <title>Macro 1: Chivalric Romance, Epic Myth &amp; Narrative Saga&amp;#10;Decade: 1820s&amp;#10;Share in Decade: 5.3%&amp;#10;Relative Enrichment Lift: 0.58x</title>
   </circle>
-  <circle cx="470.0" cy="637.7" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
+  <circle cx="734.6" cy="637.7" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
     <title>Macro 1: Chivalric Romance, Epic Myth &amp; Narrative Saga&amp;#10;Decade: 1830s&amp;#10;Share in Decade: 3.1%&amp;#10;Relative Enrichment Lift: 0.41x</title>
   </circle>
-  <circle cx="570.0" cy="572.8" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
+  <circle cx="900.8" cy="572.8" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
     <title>Macro 1: Chivalric Romance, Epic Myth &amp; Narrative Saga&amp;#10;Decade: 1840s&amp;#10;Share in Decade: 12.2%&amp;#10;Relative Enrichment Lift: 1.86x</title>
   </circle>
-  <circle cx="670.0" cy="642.7" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
+  <circle cx="1066.9" cy="642.7" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
     <title>Macro 1: Chivalric Romance, Epic Myth &amp; Narrative Saga&amp;#10;Decade: 1850s&amp;#10;Share in Decade: 2.4%&amp;#10;Relative Enrichment Lift: 0.32x</title>
   </circle>
-  <circle cx="770.0" cy="598.6" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
+  <circle cx="1233.1" cy="598.6" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
     <title>Macro 1: Chivalric Romance, Epic Myth &amp; Narrative Saga&amp;#10;Decade: 1860s&amp;#10;Share in Decade: 8.6%&amp;#10;Relative Enrichment Lift: 0.89x</title>
   </circle>
-  <circle cx="870.0" cy="584.2" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
+  <circle cx="1399.2" cy="584.2" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
     <title>Macro 1: Chivalric Romance, Epic Myth &amp; Narrative Saga&amp;#10;Decade: 1870s&amp;#10;Share in Decade: 10.6%&amp;#10;Relative Enrichment Lift: 1.17x</title>
   </circle>
-  <circle cx="970.0" cy="597.8" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
+  <circle cx="1565.4" cy="597.8" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
     <title>Macro 1: Chivalric Romance, Epic Myth &amp; Narrative Saga&amp;#10;Decade: 1880s&amp;#10;Share in Decade: 8.7%&amp;#10;Relative Enrichment Lift: 1.02x</title>
   </circle>
-  <circle cx="1070.0" cy="583.9" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
+  <circle cx="1731.5" cy="583.9" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
     <title>Macro 1: Chivalric Romance, Epic Myth &amp; Narrative Saga&amp;#10;Decade: 1890s&amp;#10;Share in Decade: 10.7%&amp;#10;Relative Enrichment Lift: 0.86x</title>
   </circle>
-  <circle cx="1170.0" cy="581.3" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
+  <circle cx="1897.7" cy="581.3" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
     <title>Macro 1: Chivalric Romance, Epic Myth &amp; Narrative Saga&amp;#10;Decade: 1900s&amp;#10;Share in Decade: 11.0%&amp;#10;Relative Enrichment Lift: 1.11x</title>
   </circle>
-  <circle cx="1270.0" cy="579.6" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
+  <circle cx="2063.8" cy="579.6" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
     <title>Macro 1: Chivalric Romance, Epic Myth &amp; Narrative Saga&amp;#10;Decade: 1910s&amp;#10;Share in Decade: 11.3%&amp;#10;Relative Enrichment Lift: 1.16x</title>
   </circle>
-  <circle cx="1370.0" cy="581.8" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
+  <circle cx="2230.0" cy="581.8" r="4" fill="#E11D48" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="1">
     <title>Macro 1: Chivalric Romance, Epic Myth &amp; Narrative Saga&amp;#10;Decade: 1920s&amp;#10;Share in Decade: 11.0%&amp;#10;Relative Enrichment Lift: 1.11x</title>
   </circle>
   <!-- Macro 2 Path -->
-  <path d="M 70.0,627.6 L 170.0,610.6 L 270.0,511.6 L 370.0,658.7 L 470.0,648.9 L 570.0,638.2 L 670.0,597.4 L 770.0,623.1 L 870.0,607.8 L 970.0,637.3 L 1070.0,608.2 L 1170.0,614.1 L 1270.0,591.3 L 1370.0,588.5" fill="none" stroke="#B45309" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="2"/>
+  <path d="M 70.0,627.6 L 236.2,610.6 L 402.3,511.6 L 568.5,658.7 L 734.6,648.9 L 900.8,638.2 L 1066.9,597.4 L 1233.1,623.1 L 1399.2,607.8 L 1565.4,637.3 L 1731.5,608.2 L 1897.7,614.1 L 2063.8,591.3 L 2230.0,588.5" fill="none" stroke="#B45309" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="2"/>
   <circle cx="70.0" cy="627.6" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
     <title>Macro 2: Dialect, Oral Ballad &amp; Vernacular Monologue&amp;#10;Decade: 1790s&amp;#10;Share in Decade: 4.5%&amp;#10;Relative Enrichment Lift: 0.47x</title>
   </circle>
-  <circle cx="170.0" cy="610.6" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
+  <circle cx="236.2" cy="610.6" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
     <title>Macro 2: Dialect, Oral Ballad &amp; Vernacular Monologue&amp;#10;Decade: 1800s&amp;#10;Share in Decade: 6.9%&amp;#10;Relative Enrichment Lift: 0.84x</title>
   </circle>
-  <circle cx="270.0" cy="511.6" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
+  <circle cx="402.3" cy="511.6" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
     <title>Macro 2: Dialect, Oral Ballad &amp; Vernacular Monologue&amp;#10;Decade: 1810s&amp;#10;Share in Decade: 20.8%&amp;#10;Relative Enrichment Lift: 2.14x</title>
   </circle>
-  <circle cx="370.0" cy="658.7" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
+  <circle cx="568.5" cy="658.7" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
     <title>Macro 2: Dialect, Oral Ballad &amp; Vernacular Monologue&amp;#10;Decade: 1820s&amp;#10;Share in Decade: 0.2%&amp;#10;Relative Enrichment Lift: 0.08x</title>
   </circle>
-  <circle cx="470.0" cy="648.9" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
+  <circle cx="734.6" cy="648.9" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
     <title>Macro 2: Dialect, Oral Ballad &amp; Vernacular Monologue&amp;#10;Decade: 1830s&amp;#10;Share in Decade: 1.6%&amp;#10;Relative Enrichment Lift: 0.14x</title>
   </circle>
-  <circle cx="570.0" cy="638.2" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
+  <circle cx="900.8" cy="638.2" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
     <title>Macro 2: Dialect, Oral Ballad &amp; Vernacular Monologue&amp;#10;Decade: 1840s&amp;#10;Share in Decade: 3.1%&amp;#10;Relative Enrichment Lift: 0.21x</title>
   </circle>
-  <circle cx="670.0" cy="597.4" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
+  <circle cx="1066.9" cy="597.4" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
     <title>Macro 2: Dialect, Oral Ballad &amp; Vernacular Monologue&amp;#10;Decade: 1850s&amp;#10;Share in Decade: 8.8%&amp;#10;Relative Enrichment Lift: 1.38x</title>
   </circle>
-  <circle cx="770.0" cy="623.1" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
+  <circle cx="1233.1" cy="623.1" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
     <title>Macro 2: Dialect, Oral Ballad &amp; Vernacular Monologue&amp;#10;Decade: 1860s&amp;#10;Share in Decade: 5.2%&amp;#10;Relative Enrichment Lift: 0.58x</title>
   </circle>
-  <circle cx="870.0" cy="607.8" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
+  <circle cx="1399.2" cy="607.8" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
     <title>Macro 2: Dialect, Oral Ballad &amp; Vernacular Monologue&amp;#10;Decade: 1870s&amp;#10;Share in Decade: 7.3%&amp;#10;Relative Enrichment Lift: 0.76x</title>
   </circle>
-  <circle cx="970.0" cy="637.3" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
+  <circle cx="1565.4" cy="637.3" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
     <title>Macro 2: Dialect, Oral Ballad &amp; Vernacular Monologue&amp;#10;Decade: 1880s&amp;#10;Share in Decade: 3.2%&amp;#10;Relative Enrichment Lift: 0.47x</title>
   </circle>
-  <circle cx="1070.0" cy="608.2" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
+  <circle cx="1731.5" cy="608.2" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
     <title>Macro 2: Dialect, Oral Ballad &amp; Vernacular Monologue&amp;#10;Decade: 1890s&amp;#10;Share in Decade: 7.3%&amp;#10;Relative Enrichment Lift: 1.24x</title>
   </circle>
-  <circle cx="1170.0" cy="614.1" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
+  <circle cx="1897.7" cy="614.1" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
     <title>Macro 2: Dialect, Oral Ballad &amp; Vernacular Monologue&amp;#10;Decade: 1900s&amp;#10;Share in Decade: 6.4%&amp;#10;Relative Enrichment Lift: 0.90x</title>
   </circle>
-  <circle cx="1270.0" cy="591.3" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
+  <circle cx="2063.8" cy="591.3" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
     <title>Macro 2: Dialect, Oral Ballad &amp; Vernacular Monologue&amp;#10;Decade: 1910s&amp;#10;Share in Decade: 9.6%&amp;#10;Relative Enrichment Lift: 1.26x</title>
   </circle>
-  <circle cx="1370.0" cy="588.5" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
+  <circle cx="2230.0" cy="588.5" r="4" fill="#B45309" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="2">
     <title>Macro 2: Dialect, Oral Ballad &amp; Vernacular Monologue&amp;#10;Decade: 1920s&amp;#10;Share in Decade: 10.0%&amp;#10;Relative Enrichment Lift: 1.34x</title>
   </circle>
   <!-- Macro 3 Path -->
-  <path d="M 70.0,660.0 L 170.0,526.0 L 270.0,600.6 L 370.0,603.2 L 470.0,582.1 L 570.0,645.5 L 670.0,493.8 L 770.0,570.9 L 870.0,604.4 L 970.0,500.8 L 1070.0,601.1 L 1170.0,616.3 L 1270.0,610.7 L 1370.0,643.2" fill="none" stroke="#F97316" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="3"/>
+  <path d="M 70.0,660.0 L 236.2,526.0 L 402.3,600.6 L 568.5,603.2 L 734.6,582.1 L 900.8,645.5 L 1066.9,493.8 L 1233.1,570.9 L 1399.2,604.4 L 1565.4,500.8 L 1731.5,601.1 L 1897.7,616.3 L 2063.8,610.7 L 2230.0,643.2" fill="none" stroke="#F97316" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="3"/>
   <circle cx="70.0" cy="660.0" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
     <title>Macro 3: War, Liberty, Abolition &amp; Pioneer Spirit&amp;#10;Decade: 1790s&amp;#10;Share in Decade: 0.0%&amp;#10;Relative Enrichment Lift: 0.00x</title>
   </circle>
-  <circle cx="170.0" cy="526.0" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
+  <circle cx="236.2" cy="526.0" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
     <title>Macro 3: War, Liberty, Abolition &amp; Pioneer Spirit&amp;#10;Decade: 1800s&amp;#10;Share in Decade: 18.8%&amp;#10;Relative Enrichment Lift: 2.54x</title>
   </circle>
-  <circle cx="270.0" cy="600.6" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
+  <circle cx="402.3" cy="600.6" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
     <title>Macro 3: War, Liberty, Abolition &amp; Pioneer Spirit&amp;#10;Decade: 1810s&amp;#10;Share in Decade: 8.3%&amp;#10;Relative Enrichment Lift: 0.96x</title>
   </circle>
-  <circle cx="370.0" cy="603.2" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
+  <circle cx="568.5" cy="603.2" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
     <title>Macro 3: War, Liberty, Abolition &amp; Pioneer Spirit&amp;#10;Decade: 1820s&amp;#10;Share in Decade: 8.0%&amp;#10;Relative Enrichment Lift: 0.92x</title>
   </circle>
-  <circle cx="470.0" cy="582.1" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
+  <circle cx="734.6" cy="582.1" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
     <title>Macro 3: War, Liberty, Abolition &amp; Pioneer Spirit&amp;#10;Decade: 1830s&amp;#10;Share in Decade: 10.9%&amp;#10;Relative Enrichment Lift: 1.28x</title>
   </circle>
-  <circle cx="570.0" cy="645.5" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
+  <circle cx="900.8" cy="645.5" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
     <title>Macro 3: War, Liberty, Abolition &amp; Pioneer Spirit&amp;#10;Decade: 1840s&amp;#10;Share in Decade: 2.0%&amp;#10;Relative Enrichment Lift: 0.12x</title>
   </circle>
-  <circle cx="670.0" cy="493.8" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
+  <circle cx="1066.9" cy="493.8" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
     <title>Macro 3: War, Liberty, Abolition &amp; Pioneer Spirit&amp;#10;Decade: 1850s&amp;#10;Share in Decade: 23.3%&amp;#10;Relative Enrichment Lift: 2.60x</title>
   </circle>
-  <circle cx="770.0" cy="570.9" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
+  <circle cx="1233.1" cy="570.9" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
     <title>Macro 3: War, Liberty, Abolition &amp; Pioneer Spirit&amp;#10;Decade: 1860s&amp;#10;Share in Decade: 12.5%&amp;#10;Relative Enrichment Lift: 1.47x</title>
   </circle>
-  <circle cx="870.0" cy="604.4" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
+  <circle cx="1399.2" cy="604.4" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
     <title>Macro 3: War, Liberty, Abolition &amp; Pioneer Spirit&amp;#10;Decade: 1870s&amp;#10;Share in Decade: 7.8%&amp;#10;Relative Enrichment Lift: 0.94x</title>
   </circle>
-  <circle cx="970.0" cy="500.8" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
+  <circle cx="1565.4" cy="500.8" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
     <title>Macro 3: War, Liberty, Abolition &amp; Pioneer Spirit&amp;#10;Decade: 1880s&amp;#10;Share in Decade: 22.3%&amp;#10;Relative Enrichment Lift: 2.20x</title>
   </circle>
-  <circle cx="1070.0" cy="601.1" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
+  <circle cx="1731.5" cy="601.1" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
     <title>Macro 3: War, Liberty, Abolition &amp; Pioneer Spirit&amp;#10;Decade: 1890s&amp;#10;Share in Decade: 8.3%&amp;#10;Relative Enrichment Lift: 0.95x</title>
   </circle>
-  <circle cx="1170.0" cy="616.3" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
+  <circle cx="1897.7" cy="616.3" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
     <title>Macro 3: War, Liberty, Abolition &amp; Pioneer Spirit&amp;#10;Decade: 1900s&amp;#10;Share in Decade: 6.1%&amp;#10;Relative Enrichment Lift: 0.72x</title>
   </circle>
-  <circle cx="1270.0" cy="610.7" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
+  <circle cx="2063.8" cy="610.7" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
     <title>Macro 3: War, Liberty, Abolition &amp; Pioneer Spirit&amp;#10;Decade: 1910s&amp;#10;Share in Decade: 6.9%&amp;#10;Relative Enrichment Lift: 0.71x</title>
   </circle>
-  <circle cx="1370.0" cy="643.2" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
+  <circle cx="2230.0" cy="643.2" r="4" fill="#F97316" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="3">
     <title>Macro 3: War, Liberty, Abolition &amp; Pioneer Spirit&amp;#10;Decade: 1920s&amp;#10;Share in Decade: 2.4%&amp;#10;Relative Enrichment Lift: 0.40x</title>
   </circle>
   <!-- Macro 4 Path -->
-  <path d="M 70.0,660.0 L 170.0,638.8 L 270.0,422.5 L 370.0,571.6 L 470.0,626.6 L 570.0,609.1 L 670.0,595.2 L 770.0,574.0 L 870.0,628.0 L 970.0,631.2 L 1070.0,640.7 L 1170.0,596.6 L 1270.0,628.0 L 1370.0,637.7" fill="none" stroke="#9333EA" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="4"/>
+  <path d="M 70.0,660.0 L 236.2,638.8 L 402.3,422.5 L 568.5,571.6 L 734.6,626.6 L 900.8,609.1 L 1066.9,595.2 L 1233.1,574.0 L 1399.2,628.0 L 1565.4,631.2 L 1731.5,640.7 L 1897.7,596.6 L 2063.8,628.0 L 2230.0,637.7" fill="none" stroke="#9333EA" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="4"/>
   <circle cx="70.0" cy="660.0" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
     <title>Macro 4: Italian Renaissance Verse Tragedy &amp; Mythic Drama&amp;#10;Decade: 1790s&amp;#10;Share in Decade: 0.0%&amp;#10;Relative Enrichment Lift: 0.00x</title>
   </circle>
-  <circle cx="170.0" cy="638.8" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
+  <circle cx="236.2" cy="638.8" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
     <title>Macro 4: Italian Renaissance Verse Tragedy &amp; Mythic Drama&amp;#10;Decade: 1800s&amp;#10;Share in Decade: 3.0%&amp;#10;Relative Enrichment Lift: 0.47x</title>
   </circle>
-  <circle cx="270.0" cy="422.5" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
+  <circle cx="402.3" cy="422.5" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
     <title>Macro 4: Italian Renaissance Verse Tragedy &amp; Mythic Drama&amp;#10;Decade: 1810s&amp;#10;Share in Decade: 33.3%&amp;#10;Relative Enrichment Lift: 6.41x</title>
   </circle>
-  <circle cx="370.0" cy="571.6" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
+  <circle cx="568.5" cy="571.6" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
     <title>Macro 4: Italian Renaissance Verse Tragedy &amp; Mythic Drama&amp;#10;Decade: 1820s&amp;#10;Share in Decade: 12.4%&amp;#10;Relative Enrichment Lift: 2.49x</title>
   </circle>
-  <circle cx="470.0" cy="626.6" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
+  <circle cx="734.6" cy="626.6" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
     <title>Macro 4: Italian Renaissance Verse Tragedy &amp; Mythic Drama&amp;#10;Decade: 1830s&amp;#10;Share in Decade: 4.7%&amp;#10;Relative Enrichment Lift: 1.07x</title>
   </circle>
-  <circle cx="570.0" cy="609.1" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
+  <circle cx="900.8" cy="609.1" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
     <title>Macro 4: Italian Renaissance Verse Tragedy &amp; Mythic Drama&amp;#10;Decade: 1840s&amp;#10;Share in Decade: 7.1%&amp;#10;Relative Enrichment Lift: 0.69x</title>
   </circle>
-  <circle cx="670.0" cy="595.2" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
+  <circle cx="1066.9" cy="595.2" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
     <title>Macro 4: Italian Renaissance Verse Tragedy &amp; Mythic Drama&amp;#10;Decade: 1850s&amp;#10;Share in Decade: 9.1%&amp;#10;Relative Enrichment Lift: 1.39x</title>
   </circle>
-  <circle cx="770.0" cy="574.0" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
+  <circle cx="1233.1" cy="574.0" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
     <title>Macro 4: Italian Renaissance Verse Tragedy &amp; Mythic Drama&amp;#10;Decade: 1860s&amp;#10;Share in Decade: 12.1%&amp;#10;Relative Enrichment Lift: 2.06x</title>
   </circle>
-  <circle cx="870.0" cy="628.0" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
+  <circle cx="1399.2" cy="628.0" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
     <title>Macro 4: Italian Renaissance Verse Tragedy &amp; Mythic Drama&amp;#10;Decade: 1870s&amp;#10;Share in Decade: 4.5%&amp;#10;Relative Enrichment Lift: 1.04x</title>
   </circle>
-  <circle cx="970.0" cy="631.2" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
+  <circle cx="1565.4" cy="631.2" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
     <title>Macro 4: Italian Renaissance Verse Tragedy &amp; Mythic Drama&amp;#10;Decade: 1880s&amp;#10;Share in Decade: 4.0%&amp;#10;Relative Enrichment Lift: 0.81x</title>
   </circle>
-  <circle cx="1070.0" cy="640.7" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
+  <circle cx="1731.5" cy="640.7" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
     <title>Macro 4: Italian Renaissance Verse Tragedy &amp; Mythic Drama&amp;#10;Decade: 1890s&amp;#10;Share in Decade: 2.7%&amp;#10;Relative Enrichment Lift: 0.47x</title>
   </circle>
-  <circle cx="1170.0" cy="596.6" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
+  <circle cx="1897.7" cy="596.6" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
     <title>Macro 4: Italian Renaissance Verse Tragedy &amp; Mythic Drama&amp;#10;Decade: 1900s&amp;#10;Share in Decade: 8.9%&amp;#10;Relative Enrichment Lift: 1.65x</title>
   </circle>
-  <circle cx="1270.0" cy="628.0" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
+  <circle cx="2063.8" cy="628.0" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
     <title>Macro 4: Italian Renaissance Verse Tragedy &amp; Mythic Drama&amp;#10;Decade: 1910s&amp;#10;Share in Decade: 4.5%&amp;#10;Relative Enrichment Lift: 0.74x</title>
   </circle>
-  <circle cx="1370.0" cy="637.7" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
+  <circle cx="2230.0" cy="637.7" r="4" fill="#9333EA" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="4">
     <title>Macro 4: Italian Renaissance Verse Tragedy &amp; Mythic Drama&amp;#10;Decade: 1920s&amp;#10;Share in Decade: 3.1%&amp;#10;Relative Enrichment Lift: 0.66x</title>
   </circle>
   <!-- Macro 5 Path -->
-  <path d="M 70.0,433.3 L 170.0,589.5 L 270.0,660.0 L 370.0,642.3 L 470.0,609.9 L 570.0,609.1 L 670.0,614.7 L 770.0,635.4 L 870.0,622.9 L 970.0,613.0 L 1070.0,633.6 L 1170.0,620.7 L 1270.0,623.7 L 1370.0,622.0" fill="none" stroke="#84CC16" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="5"/>
+  <path d="M 70.0,433.3 L 236.2,589.5 L 402.3,660.0 L 568.5,642.3 L 734.6,609.9 L 900.8,609.1 L 1066.9,614.7 L 1233.1,635.4 L 1399.2,622.9 L 1565.4,613.0 L 1731.5,633.6 L 1897.7,620.7 L 2063.8,623.7 L 2230.0,622.0" fill="none" stroke="#84CC16" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="5"/>
   <circle cx="70.0" cy="433.3" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
     <title>Macro 5: Realist Epitaphs &amp; Victorian Social Satire&amp;#10;Decade: 1790s&amp;#10;Share in Decade: 31.8%&amp;#10;Relative Enrichment Lift: 4.43x</title>
   </circle>
-  <circle cx="170.0" cy="589.5" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
+  <circle cx="236.2" cy="589.5" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
     <title>Macro 5: Realist Epitaphs &amp; Victorian Social Satire&amp;#10;Decade: 1800s&amp;#10;Share in Decade: 9.9%&amp;#10;Relative Enrichment Lift: 1.19x</title>
   </circle>
-  <circle cx="270.0" cy="660.0" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
+  <circle cx="402.3" cy="660.0" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
     <title>Macro 5: Realist Epitaphs &amp; Victorian Social Satire&amp;#10;Decade: 1810s&amp;#10;Share in Decade: 0.0%&amp;#10;Relative Enrichment Lift: 0.00x</title>
   </circle>
-  <circle cx="370.0" cy="642.3" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
+  <circle cx="568.5" cy="642.3" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
     <title>Macro 5: Realist Epitaphs &amp; Victorian Social Satire&amp;#10;Decade: 1820s&amp;#10;Share in Decade: 2.5%&amp;#10;Relative Enrichment Lift: 0.41x</title>
   </circle>
-  <circle cx="470.0" cy="609.9" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
+  <circle cx="734.6" cy="609.9" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
     <title>Macro 5: Realist Epitaphs &amp; Victorian Social Satire&amp;#10;Decade: 1830s&amp;#10;Share in Decade: 7.0%&amp;#10;Relative Enrichment Lift: 0.85x</title>
   </circle>
-  <circle cx="570.0" cy="609.1" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
+  <circle cx="900.8" cy="609.1" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
     <title>Macro 5: Realist Epitaphs &amp; Victorian Social Satire&amp;#10;Decade: 1840s&amp;#10;Share in Decade: 7.1%&amp;#10;Relative Enrichment Lift: 4.93x</title>
   </circle>
-  <circle cx="670.0" cy="614.7" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
+  <circle cx="1066.9" cy="614.7" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
     <title>Macro 5: Realist Epitaphs &amp; Victorian Social Satire&amp;#10;Decade: 1850s&amp;#10;Share in Decade: 6.4%&amp;#10;Relative Enrichment Lift: 0.84x</title>
   </circle>
-  <circle cx="770.0" cy="635.4" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
+  <circle cx="1233.1" cy="635.4" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
     <title>Macro 5: Realist Epitaphs &amp; Victorian Social Satire&amp;#10;Decade: 1860s&amp;#10;Share in Decade: 3.4%&amp;#10;Relative Enrichment Lift: 0.82x</title>
   </circle>
-  <circle cx="870.0" cy="622.9" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
+  <circle cx="1399.2" cy="622.9" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
     <title>Macro 5: Realist Epitaphs &amp; Victorian Social Satire&amp;#10;Decade: 1870s&amp;#10;Share in Decade: 5.2%&amp;#10;Relative Enrichment Lift: 0.82x</title>
   </circle>
-  <circle cx="970.0" cy="613.0" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
+  <circle cx="1565.4" cy="613.0" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
     <title>Macro 5: Realist Epitaphs &amp; Victorian Social Satire&amp;#10;Decade: 1880s&amp;#10;Share in Decade: 6.6%&amp;#10;Relative Enrichment Lift: 1.17x</title>
   </circle>
-  <circle cx="1070.0" cy="633.6" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
+  <circle cx="1731.5" cy="633.6" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
     <title>Macro 5: Realist Epitaphs &amp; Victorian Social Satire&amp;#10;Decade: 1890s&amp;#10;Share in Decade: 3.7%&amp;#10;Relative Enrichment Lift: 0.81x</title>
   </circle>
-  <circle cx="1170.0" cy="620.7" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
+  <circle cx="1897.7" cy="620.7" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
     <title>Macro 5: Realist Epitaphs &amp; Victorian Social Satire&amp;#10;Decade: 1900s&amp;#10;Share in Decade: 5.5%&amp;#10;Relative Enrichment Lift: 0.97x</title>
   </circle>
-  <circle cx="1270.0" cy="623.7" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
+  <circle cx="2063.8" cy="623.7" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
     <title>Macro 5: Realist Epitaphs &amp; Victorian Social Satire&amp;#10;Decade: 1910s&amp;#10;Share in Decade: 5.1%&amp;#10;Relative Enrichment Lift: 0.93x</title>
   </circle>
-  <circle cx="1370.0" cy="622.0" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
+  <circle cx="2230.0" cy="622.0" r="4" fill="#84CC16" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="5">
     <title>Macro 5: Realist Epitaphs &amp; Victorian Social Satire&amp;#10;Decade: 1920s&amp;#10;Share in Decade: 5.3%&amp;#10;Relative Enrichment Lift: 1.11x</title>
   </circle>
   <!-- Macro 6 Path -->
-  <path d="M 70.0,627.6 L 170.0,617.7 L 270.0,630.3 L 370.0,603.2 L 470.0,626.6 L 570.0,471.0 L 670.0,601.7 L 770.0,620.1 L 870.0,628.0 L 970.0,605.4 L 1070.0,616.4 L 1170.0,627.2 L 1270.0,626.7 L 1370.0,626.5" fill="none" stroke="#10B981" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="6"/>
+  <path d="M 70.0,627.6 L 236.2,617.7 L 402.3,630.3 L 568.5,603.2 L 734.6,626.6 L 900.8,471.0 L 1066.9,601.7 L 1233.1,620.1 L 1399.2,628.0 L 1565.4,605.4 L 1731.5,616.4 L 1897.7,627.2 L 2063.8,626.7 L 2230.0,626.5" fill="none" stroke="#10B981" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="6"/>
   <circle cx="70.0" cy="627.6" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
     <title>Macro 6: Seasonal Pastoral, Orchards &amp; Arboreal Lyric&amp;#10;Decade: 1790s&amp;#10;Share in Decade: 4.5%&amp;#10;Relative Enrichment Lift: 0.67x</title>
   </circle>
-  <circle cx="170.0" cy="617.7" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
+  <circle cx="236.2" cy="617.7" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
     <title>Macro 6: Seasonal Pastoral, Orchards &amp; Arboreal Lyric&amp;#10;Decade: 1800s&amp;#10;Share in Decade: 5.9%&amp;#10;Relative Enrichment Lift: 0.72x</title>
   </circle>
-  <circle cx="270.0" cy="630.3" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
+  <circle cx="402.3" cy="630.3" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
     <title>Macro 6: Seasonal Pastoral, Orchards &amp; Arboreal Lyric&amp;#10;Decade: 1810s&amp;#10;Share in Decade: 4.2%&amp;#10;Relative Enrichment Lift: 0.62x</title>
   </circle>
-  <circle cx="370.0" cy="603.2" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
+  <circle cx="568.5" cy="603.2" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
     <title>Macro 6: Seasonal Pastoral, Orchards &amp; Arboreal Lyric&amp;#10;Decade: 1820s&amp;#10;Share in Decade: 8.0%&amp;#10;Relative Enrichment Lift: 1.25x</title>
   </circle>
-  <circle cx="470.0" cy="626.6" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
+  <circle cx="734.6" cy="626.6" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
     <title>Macro 6: Seasonal Pastoral, Orchards &amp; Arboreal Lyric&amp;#10;Decade: 1830s&amp;#10;Share in Decade: 4.7%&amp;#10;Relative Enrichment Lift: 0.72x</title>
   </circle>
-  <circle cx="570.0" cy="471.0" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
+  <circle cx="900.8" cy="471.0" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
     <title>Macro 6: Seasonal Pastoral, Orchards &amp; Arboreal Lyric&amp;#10;Decade: 1840s&amp;#10;Share in Decade: 26.5%&amp;#10;Relative Enrichment Lift: 1.96x</title>
   </circle>
-  <circle cx="670.0" cy="601.7" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
+  <circle cx="1066.9" cy="601.7" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
     <title>Macro 6: Seasonal Pastoral, Orchards &amp; Arboreal Lyric&amp;#10;Decade: 1850s&amp;#10;Share in Decade: 8.2%&amp;#10;Relative Enrichment Lift: 1.40x</title>
   </circle>
-  <circle cx="770.0" cy="620.1" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
+  <circle cx="1233.1" cy="620.1" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
     <title>Macro 6: Seasonal Pastoral, Orchards &amp; Arboreal Lyric&amp;#10;Decade: 1860s&amp;#10;Share in Decade: 5.6%&amp;#10;Relative Enrichment Lift: 0.84x</title>
   </circle>
-  <circle cx="870.0" cy="628.0" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
+  <circle cx="1399.2" cy="628.0" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
     <title>Macro 6: Seasonal Pastoral, Orchards &amp; Arboreal Lyric&amp;#10;Decade: 1870s&amp;#10;Share in Decade: 4.5%&amp;#10;Relative Enrichment Lift: 0.85x</title>
   </circle>
-  <circle cx="970.0" cy="605.4" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
+  <circle cx="1565.4" cy="605.4" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
     <title>Macro 6: Seasonal Pastoral, Orchards &amp; Arboreal Lyric&amp;#10;Decade: 1880s&amp;#10;Share in Decade: 7.7%&amp;#10;Relative Enrichment Lift: 1.32x</title>
   </circle>
-  <circle cx="1070.0" cy="616.4" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
+  <circle cx="1731.5" cy="616.4" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
     <title>Macro 6: Seasonal Pastoral, Orchards &amp; Arboreal Lyric&amp;#10;Decade: 1890s&amp;#10;Share in Decade: 6.1%&amp;#10;Relative Enrichment Lift: 1.36x</title>
   </circle>
-  <circle cx="1170.0" cy="627.2" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
+  <circle cx="1897.7" cy="627.2" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
     <title>Macro 6: Seasonal Pastoral, Orchards &amp; Arboreal Lyric&amp;#10;Decade: 1900s&amp;#10;Share in Decade: 4.6%&amp;#10;Relative Enrichment Lift: 0.62x</title>
   </circle>
-  <circle cx="1270.0" cy="626.7" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
+  <circle cx="2063.8" cy="626.7" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
     <title>Macro 6: Seasonal Pastoral, Orchards &amp; Arboreal Lyric&amp;#10;Decade: 1910s&amp;#10;Share in Decade: 4.7%&amp;#10;Relative Enrichment Lift: 0.80x</title>
   </circle>
-  <circle cx="1370.0" cy="626.5" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
+  <circle cx="2230.0" cy="626.5" r="4" fill="#10B981" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="6">
     <title>Macro 6: Seasonal Pastoral, Orchards &amp; Arboreal Lyric&amp;#10;Decade: 1920s&amp;#10;Share in Decade: 4.7%&amp;#10;Relative Enrichment Lift: 0.77x</title>
   </circle>
   <!-- Macro 7 Path -->
-  <path d="M 70.0,660.0 L 170.0,652.9 L 270.0,660.0 L 370.0,622.1 L 470.0,621.0 L 570.0,601.8 L 670.0,601.7 L 770.0,552.5 L 870.0,570.7 L 970.0,552.4 L 1070.0,619.4 L 1170.0,618.5 L 1270.0,597.7 L 1370.0,566.2" fill="none" stroke="#0284C7" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="7"/>
+  <path d="M 70.0,660.0 L 236.2,652.9 L 402.3,660.0 L 568.5,622.1 L 734.6,621.0 L 900.8,601.8 L 1066.9,601.7 L 1233.1,552.5 L 1399.2,570.7 L 1565.4,552.4 L 1731.5,619.4 L 1897.7,618.5 L 2063.8,597.7 L 2230.0,566.2" fill="none" stroke="#0284C7" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="7"/>
   <circle cx="70.0" cy="660.0" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
     <title>Macro 7: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&amp;#10;Decade: 1790s&amp;#10;Share in Decade: 0.0%&amp;#10;Relative Enrichment Lift: 0.00x</title>
   </circle>
-  <circle cx="170.0" cy="652.9" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
+  <circle cx="236.2" cy="652.9" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
     <title>Macro 7: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&amp;#10;Decade: 1800s&amp;#10;Share in Decade: 1.0%&amp;#10;Relative Enrichment Lift: 0.18x</title>
   </circle>
-  <circle cx="270.0" cy="660.0" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
+  <circle cx="402.3" cy="660.0" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
     <title>Macro 7: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&amp;#10;Decade: 1810s&amp;#10;Share in Decade: 0.0%&amp;#10;Relative Enrichment Lift: 0.00x</title>
   </circle>
-  <circle cx="370.0" cy="622.1" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
+  <circle cx="568.5" cy="622.1" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
     <title>Macro 7: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&amp;#10;Decade: 1820s&amp;#10;Share in Decade: 5.3%&amp;#10;Relative Enrichment Lift: 0.64x</title>
   </circle>
-  <circle cx="470.0" cy="621.0" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
+  <circle cx="734.6" cy="621.0" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
     <title>Macro 7: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&amp;#10;Decade: 1830s&amp;#10;Share in Decade: 5.5%&amp;#10;Relative Enrichment Lift: 0.70x</title>
   </circle>
-  <circle cx="570.0" cy="601.8" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
+  <circle cx="900.8" cy="601.8" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
     <title>Macro 7: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&amp;#10;Decade: 1840s&amp;#10;Share in Decade: 8.2%&amp;#10;Relative Enrichment Lift: 0.51x</title>
   </circle>
-  <circle cx="670.0" cy="601.7" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
+  <circle cx="1066.9" cy="601.7" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
     <title>Macro 7: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&amp;#10;Decade: 1850s&amp;#10;Share in Decade: 8.2%&amp;#10;Relative Enrichment Lift: 0.83x</title>
   </circle>
-  <circle cx="770.0" cy="552.5" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
+  <circle cx="1233.1" cy="552.5" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
     <title>Macro 7: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&amp;#10;Decade: 1860s&amp;#10;Share in Decade: 15.1%&amp;#10;Relative Enrichment Lift: 1.83x</title>
   </circle>
-  <circle cx="870.0" cy="570.7" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
+  <circle cx="1399.2" cy="570.7" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
     <title>Macro 7: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&amp;#10;Decade: 1870s&amp;#10;Share in Decade: 12.5%&amp;#10;Relative Enrichment Lift: 1.36x</title>
   </circle>
-  <circle cx="970.0" cy="552.4" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
+  <circle cx="1565.4" cy="552.4" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
     <title>Macro 7: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&amp;#10;Decade: 1880s&amp;#10;Share in Decade: 15.1%&amp;#10;Relative Enrichment Lift: 1.64x</title>
   </circle>
-  <circle cx="1070.0" cy="619.4" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
+  <circle cx="1731.5" cy="619.4" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
     <title>Macro 7: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&amp;#10;Decade: 1890s&amp;#10;Share in Decade: 5.7%&amp;#10;Relative Enrichment Lift: 0.71x</title>
   </circle>
-  <circle cx="1170.0" cy="618.5" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
+  <circle cx="1897.7" cy="618.5" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
     <title>Macro 7: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&amp;#10;Decade: 1900s&amp;#10;Share in Decade: 5.8%&amp;#10;Relative Enrichment Lift: 0.77x</title>
   </circle>
-  <circle cx="1270.0" cy="597.7" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
+  <circle cx="2063.8" cy="597.7" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
     <title>Macro 7: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&amp;#10;Decade: 1910s&amp;#10;Share in Decade: 8.7%&amp;#10;Relative Enrichment Lift: 0.94x</title>
   </circle>
-  <circle cx="1370.0" cy="566.2" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
+  <circle cx="2230.0" cy="566.2" r="4" fill="#0284C7" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="7">
     <title>Macro 7: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&amp;#10;Decade: 1920s&amp;#10;Share in Decade: 13.2%&amp;#10;Relative Enrichment Lift: 1.30x</title>
   </circle>
   <!-- Macro 8 Path -->
-  <path d="M 70.0,595.2 L 170.0,624.7 L 270.0,600.6 L 370.0,598.1 L 470.0,598.8 L 570.0,652.7 L 670.0,562.8 L 770.0,607.8 L 870.0,592.6 L 970.0,596.3 L 1070.0,551.4 L 1170.0,576.9 L 1270.0,591.7 L 1370.0,580.7" fill="none" stroke="#0D9488" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="8"/>
+  <path d="M 70.0,595.2 L 236.2,624.7 L 402.3,600.6 L 568.5,598.1 L 734.6,598.8 L 900.8,652.7 L 1066.9,562.8 L 1233.1,607.8 L 1399.2,592.6 L 1565.4,596.3 L 1731.5,551.4 L 1897.7,576.9 L 2063.8,591.7 L 2230.0,580.7" fill="none" stroke="#0D9488" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="8"/>
   <circle cx="70.0" cy="595.2" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
     <title>Macro 8: Oceanic Voyages &amp; Pelagic Maritime&amp;#10;Decade: 1790s&amp;#10;Share in Decade: 9.1%&amp;#10;Relative Enrichment Lift: 1.06x</title>
   </circle>
-  <circle cx="170.0" cy="624.7" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
+  <circle cx="236.2" cy="624.7" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
     <title>Macro 8: Oceanic Voyages &amp; Pelagic Maritime&amp;#10;Decade: 1800s&amp;#10;Share in Decade: 5.0%&amp;#10;Relative Enrichment Lift: 0.57x</title>
   </circle>
-  <circle cx="270.0" cy="600.6" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
+  <circle cx="402.3" cy="600.6" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
     <title>Macro 8: Oceanic Voyages &amp; Pelagic Maritime&amp;#10;Decade: 1810s&amp;#10;Share in Decade: 8.3%&amp;#10;Relative Enrichment Lift: 0.97x</title>
   </circle>
-  <circle cx="370.0" cy="598.1" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
+  <circle cx="568.5" cy="598.1" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
     <title>Macro 8: Oceanic Voyages &amp; Pelagic Maritime&amp;#10;Decade: 1820s&amp;#10;Share in Decade: 8.7%&amp;#10;Relative Enrichment Lift: 0.99x</title>
   </circle>
-  <circle cx="470.0" cy="598.8" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
+  <circle cx="734.6" cy="598.8" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
     <title>Macro 8: Oceanic Voyages &amp; Pelagic Maritime&amp;#10;Decade: 1830s&amp;#10;Share in Decade: 8.6%&amp;#10;Relative Enrichment Lift: 0.89x</title>
   </circle>
-  <circle cx="570.0" cy="652.7" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
+  <circle cx="900.8" cy="652.7" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
     <title>Macro 8: Oceanic Voyages &amp; Pelagic Maritime&amp;#10;Decade: 1840s&amp;#10;Share in Decade: 1.0%&amp;#10;Relative Enrichment Lift: 0.18x</title>
   </circle>
-  <circle cx="670.0" cy="562.8" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
+  <circle cx="1066.9" cy="562.8" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
     <title>Macro 8: Oceanic Voyages &amp; Pelagic Maritime&amp;#10;Decade: 1850s&amp;#10;Share in Decade: 13.6%&amp;#10;Relative Enrichment Lift: 1.32x</title>
   </circle>
-  <circle cx="770.0" cy="607.8" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
+  <circle cx="1233.1" cy="607.8" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
     <title>Macro 8: Oceanic Voyages &amp; Pelagic Maritime&amp;#10;Decade: 1860s&amp;#10;Share in Decade: 7.3%&amp;#10;Relative Enrichment Lift: 0.78x</title>
   </circle>
-  <circle cx="870.0" cy="592.6" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
+  <circle cx="1399.2" cy="592.6" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
     <title>Macro 8: Oceanic Voyages &amp; Pelagic Maritime&amp;#10;Decade: 1870s&amp;#10;Share in Decade: 9.5%&amp;#10;Relative Enrichment Lift: 0.93x</title>
   </circle>
-  <circle cx="970.0" cy="596.3" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
+  <circle cx="1565.4" cy="596.3" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
     <title>Macro 8: Oceanic Voyages &amp; Pelagic Maritime&amp;#10;Decade: 1880s&amp;#10;Share in Decade: 8.9%&amp;#10;Relative Enrichment Lift: 0.97x</title>
   </circle>
-  <circle cx="1070.0" cy="551.4" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
+  <circle cx="1731.5" cy="551.4" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
     <title>Macro 8: Oceanic Voyages &amp; Pelagic Maritime&amp;#10;Decade: 1890s&amp;#10;Share in Decade: 15.2%&amp;#10;Relative Enrichment Lift: 1.29x</title>
   </circle>
-  <circle cx="1170.0" cy="576.9" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
+  <circle cx="1897.7" cy="576.9" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
     <title>Macro 8: Oceanic Voyages &amp; Pelagic Maritime&amp;#10;Decade: 1900s&amp;#10;Share in Decade: 11.7%&amp;#10;Relative Enrichment Lift: 1.10x</title>
   </circle>
-  <circle cx="1270.0" cy="591.7" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
+  <circle cx="2063.8" cy="591.7" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
     <title>Macro 8: Oceanic Voyages &amp; Pelagic Maritime&amp;#10;Decade: 1910s&amp;#10;Share in Decade: 9.6%&amp;#10;Relative Enrichment Lift: 0.91x</title>
   </circle>
-  <circle cx="1370.0" cy="580.7" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
+  <circle cx="2230.0" cy="580.7" r="4" fill="#0D9488" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="8">
     <title>Macro 8: Oceanic Voyages &amp; Pelagic Maritime&amp;#10;Decade: 1920s&amp;#10;Share in Decade: 11.1%&amp;#10;Relative Enrichment Lift: 1.03x</title>
   </circle>
   <!-- Macro 9 Path -->
-  <path d="M 70.0,627.6 L 170.0,624.7 L 270.0,630.3 L 370.0,606.9 L 470.0,587.6 L 570.0,572.8 L 670.0,627.6 L 770.0,623.1 L 870.0,597.7 L 970.0,613.0 L 1070.0,591.0 L 1170.0,572.6 L 1270.0,576.6 L 1370.0,576.2" fill="none" stroke="#D946EF" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="9"/>
+  <path d="M 70.0,627.6 L 236.2,624.7 L 402.3,630.3 L 568.5,606.9 L 734.6,587.6 L 900.8,572.8 L 1066.9,627.6 L 1233.1,623.1 L 1399.2,597.7 L 1565.4,613.0 L 1731.5,591.0 L 1897.7,572.6 L 2063.8,576.6 L 2230.0,576.2" fill="none" stroke="#D946EF" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="9"/>
   <circle cx="70.0" cy="627.6" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
     <title>Macro 9: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&amp;#10;Decade: 1790s&amp;#10;Share in Decade: 4.5%&amp;#10;Relative Enrichment Lift: 0.49x</title>
   </circle>
-  <circle cx="170.0" cy="624.7" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
+  <circle cx="236.2" cy="624.7" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
     <title>Macro 9: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&amp;#10;Decade: 1800s&amp;#10;Share in Decade: 5.0%&amp;#10;Relative Enrichment Lift: 0.61x</title>
   </circle>
-  <circle cx="270.0" cy="630.3" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
+  <circle cx="402.3" cy="630.3" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
     <title>Macro 9: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&amp;#10;Decade: 1810s&amp;#10;Share in Decade: 4.2%&amp;#10;Relative Enrichment Lift: 0.89x</title>
   </circle>
-  <circle cx="370.0" cy="606.9" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
+  <circle cx="568.5" cy="606.9" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
     <title>Macro 9: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&amp;#10;Decade: 1820s&amp;#10;Share in Decade: 7.4%&amp;#10;Relative Enrichment Lift: 0.74x</title>
   </circle>
-  <circle cx="470.0" cy="587.6" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
+  <circle cx="734.6" cy="587.6" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
     <title>Macro 9: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&amp;#10;Decade: 1830s&amp;#10;Share in Decade: 10.2%&amp;#10;Relative Enrichment Lift: 1.04x</title>
   </circle>
-  <circle cx="570.0" cy="572.8" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
+  <circle cx="900.8" cy="572.8" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
     <title>Macro 9: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&amp;#10;Decade: 1840s&amp;#10;Share in Decade: 12.2%&amp;#10;Relative Enrichment Lift: 0.77x</title>
   </circle>
-  <circle cx="670.0" cy="627.6" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
+  <circle cx="1066.9" cy="627.6" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
     <title>Macro 9: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&amp;#10;Decade: 1850s&amp;#10;Share in Decade: 4.5%&amp;#10;Relative Enrichment Lift: 0.56x</title>
   </circle>
-  <circle cx="770.0" cy="623.1" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
+  <circle cx="1233.1" cy="623.1" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
     <title>Macro 9: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&amp;#10;Decade: 1860s&amp;#10;Share in Decade: 5.2%&amp;#10;Relative Enrichment Lift: 0.75x</title>
   </circle>
-  <circle cx="870.0" cy="597.7" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
+  <circle cx="1399.2" cy="597.7" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
     <title>Macro 9: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&amp;#10;Decade: 1870s&amp;#10;Share in Decade: 8.7%&amp;#10;Relative Enrichment Lift: 0.85x</title>
   </circle>
-  <circle cx="970.0" cy="613.0" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
+  <circle cx="1565.4" cy="613.0" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
     <title>Macro 9: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&amp;#10;Decade: 1880s&amp;#10;Share in Decade: 6.6%&amp;#10;Relative Enrichment Lift: 0.67x</title>
   </circle>
-  <circle cx="1070.0" cy="591.0" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
+  <circle cx="1731.5" cy="591.0" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
     <title>Macro 9: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&amp;#10;Decade: 1890s&amp;#10;Share in Decade: 9.7%&amp;#10;Relative Enrichment Lift: 0.92x</title>
   </circle>
-  <circle cx="1170.0" cy="572.6" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
+  <circle cx="1897.7" cy="572.6" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
     <title>Macro 9: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&amp;#10;Decade: 1900s&amp;#10;Share in Decade: 12.3%&amp;#10;Relative Enrichment Lift: 1.23x</title>
   </circle>
-  <circle cx="1270.0" cy="576.6" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
+  <circle cx="2063.8" cy="576.6" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
     <title>Macro 9: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&amp;#10;Decade: 1910s&amp;#10;Share in Decade: 11.7%&amp;#10;Relative Enrichment Lift: 1.23x</title>
   </circle>
-  <circle cx="1370.0" cy="576.2" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
+  <circle cx="2230.0" cy="576.2" r="4" fill="#D946EF" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="9">
     <title>Macro 9: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&amp;#10;Decade: 1920s&amp;#10;Share in Decade: 11.8%&amp;#10;Relative Enrichment Lift: 1.21x</title>
   </circle>
   <!-- Macro 10 Path -->
-  <path d="M 70.0,627.6 L 170.0,589.5 L 270.0,630.3 L 370.0,538.7 L 470.0,576.5 L 570.0,609.1 L 670.0,640.6 L 770.0,629.3 L 870.0,629.7 L 970.0,628.2 L 1070.0,613.3 L 1170.0,629.4 L 1270.0,639.2 L 1370.0,638.8" fill="none" stroke="#EC4899" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="10"/>
+  <path d="M 70.0,627.6 L 236.2,589.5 L 402.3,630.3 L 568.5,538.7 L 734.6,576.5 L 900.8,609.1 L 1066.9,640.6 L 1233.1,629.3 L 1399.2,629.7 L 1565.4,628.2 L 1731.5,613.3 L 1897.7,629.4 L 2063.8,639.2 L 2230.0,638.8" fill="none" stroke="#EC4899" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="10"/>
   <circle cx="70.0" cy="627.6" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
     <title>Macro 10: Romantic Passion, Roses &amp; Aesthetic Lyricism&amp;#10;Decade: 1790s&amp;#10;Share in Decade: 4.5%&amp;#10;Relative Enrichment Lift: 0.87x</title>
   </circle>
-  <circle cx="170.0" cy="589.5" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
+  <circle cx="236.2" cy="589.5" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
     <title>Macro 10: Romantic Passion, Roses &amp; Aesthetic Lyricism&amp;#10;Decade: 1800s&amp;#10;Share in Decade: 9.9%&amp;#10;Relative Enrichment Lift: 1.71x</title>
   </circle>
-  <circle cx="270.0" cy="630.3" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
+  <circle cx="402.3" cy="630.3" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
     <title>Macro 10: Romantic Passion, Roses &amp; Aesthetic Lyricism&amp;#10;Decade: 1810s&amp;#10;Share in Decade: 4.2%&amp;#10;Relative Enrichment Lift: 0.80x</title>
   </circle>
-  <circle cx="370.0" cy="538.7" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
+  <circle cx="568.5" cy="538.7" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
     <title>Macro 10: Romantic Passion, Roses &amp; Aesthetic Lyricism&amp;#10;Decade: 1820s&amp;#10;Share in Decade: 17.0%&amp;#10;Relative Enrichment Lift: 3.05x</title>
   </circle>
-  <circle cx="470.0" cy="576.5" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
+  <circle cx="734.6" cy="576.5" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
     <title>Macro 10: Romantic Passion, Roses &amp; Aesthetic Lyricism&amp;#10;Decade: 1830s&amp;#10;Share in Decade: 11.7%&amp;#10;Relative Enrichment Lift: 2.39x</title>
   </circle>
-  <circle cx="570.0" cy="609.1" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
+  <circle cx="900.8" cy="609.1" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
     <title>Macro 10: Romantic Passion, Roses &amp; Aesthetic Lyricism&amp;#10;Decade: 1840s&amp;#10;Share in Decade: 7.1%&amp;#10;Relative Enrichment Lift: 0.78x</title>
   </circle>
-  <circle cx="670.0" cy="640.6" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
+  <circle cx="1066.9" cy="640.6" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
     <title>Macro 10: Romantic Passion, Roses &amp; Aesthetic Lyricism&amp;#10;Decade: 1850s&amp;#10;Share in Decade: 2.7%&amp;#10;Relative Enrichment Lift: 0.65x</title>
   </circle>
-  <circle cx="770.0" cy="629.3" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
+  <circle cx="1233.1" cy="629.3" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
     <title>Macro 10: Romantic Passion, Roses &amp; Aesthetic Lyricism&amp;#10;Decade: 1860s&amp;#10;Share in Decade: 4.3%&amp;#10;Relative Enrichment Lift: 0.64x</title>
   </circle>
-  <circle cx="870.0" cy="629.7" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
+  <circle cx="1399.2" cy="629.7" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
     <title>Macro 10: Romantic Passion, Roses &amp; Aesthetic Lyricism&amp;#10;Decade: 1870s&amp;#10;Share in Decade: 4.3%&amp;#10;Relative Enrichment Lift: 0.96x</title>
   </circle>
-  <circle cx="970.0" cy="628.2" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
+  <circle cx="1565.4" cy="628.2" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
     <title>Macro 10: Romantic Passion, Roses &amp; Aesthetic Lyricism&amp;#10;Decade: 1880s&amp;#10;Share in Decade: 4.5%&amp;#10;Relative Enrichment Lift: 0.99x</title>
   </circle>
-  <circle cx="1070.0" cy="613.3" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
+  <circle cx="1731.5" cy="613.3" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
     <title>Macro 10: Romantic Passion, Roses &amp; Aesthetic Lyricism&amp;#10;Decade: 1890s&amp;#10;Share in Decade: 6.6%&amp;#10;Relative Enrichment Lift: 1.09x</title>
   </circle>
-  <circle cx="1170.0" cy="629.4" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
+  <circle cx="1897.7" cy="629.4" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
     <title>Macro 10: Romantic Passion, Roses &amp; Aesthetic Lyricism&amp;#10;Decade: 1900s&amp;#10;Share in Decade: 4.3%&amp;#10;Relative Enrichment Lift: 0.76x</title>
   </circle>
-  <circle cx="1270.0" cy="639.2" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
+  <circle cx="2063.8" cy="639.2" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
     <title>Macro 10: Romantic Passion, Roses &amp; Aesthetic Lyricism&amp;#10;Decade: 1910s&amp;#10;Share in Decade: 2.9%&amp;#10;Relative Enrichment Lift: 0.66x</title>
   </circle>
-  <circle cx="1370.0" cy="638.8" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
+  <circle cx="2230.0" cy="638.8" r="4" fill="#EC4899" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="10">
     <title>Macro 10: Romantic Passion, Roses &amp; Aesthetic Lyricism&amp;#10;Decade: 1920s&amp;#10;Share in Decade: 3.0%&amp;#10;Relative Enrichment Lift: 0.66x</title>
   </circle>
   <!-- Macro 11 Path -->
-  <path d="M 70.0,627.6 L 170.0,617.7 L 270.0,660.0 L 370.0,622.1 L 470.0,587.6 L 570.0,638.2 L 670.0,642.7 L 770.0,626.2 L 870.0,628.0 L 970.0,632.7 L 1070.0,624.5 L 1170.0,614.1 L 1270.0,614.6 L 1370.0,623.1" fill="none" stroke="#8B5CF6" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="11"/>
+  <path d="M 70.0,627.6 L 236.2,617.7 L 402.3,660.0 L 568.5,622.1 L 734.6,587.6 L 900.8,638.2 L 1066.9,642.7 L 1233.1,626.2 L 1399.2,628.0 L 1565.4,632.7 L 1731.5,624.5 L 1897.7,614.1 L 2063.8,614.6 L 2230.0,623.1" fill="none" stroke="#8B5CF6" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="11"/>
   <circle cx="70.0" cy="627.6" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
     <title>Macro 11: Elegiac Mourning, Faith &amp; Memento Mori&amp;#10;Decade: 1790s&amp;#10;Share in Decade: 4.5%&amp;#10;Relative Enrichment Lift: 0.81x</title>
   </circle>
-  <circle cx="170.0" cy="617.7" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
+  <circle cx="236.2" cy="617.7" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
     <title>Macro 11: Elegiac Mourning, Faith &amp; Memento Mori&amp;#10;Decade: 1800s&amp;#10;Share in Decade: 5.9%&amp;#10;Relative Enrichment Lift: 0.87x</title>
   </circle>
-  <circle cx="270.0" cy="660.0" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
+  <circle cx="402.3" cy="660.0" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
     <title>Macro 11: Elegiac Mourning, Faith &amp; Memento Mori&amp;#10;Decade: 1810s&amp;#10;Share in Decade: 0.0%&amp;#10;Relative Enrichment Lift: 0.00x</title>
   </circle>
-  <circle cx="370.0" cy="622.1" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
+  <circle cx="568.5" cy="622.1" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
     <title>Macro 11: Elegiac Mourning, Faith &amp; Memento Mori&amp;#10;Decade: 1820s&amp;#10;Share in Decade: 5.3%&amp;#10;Relative Enrichment Lift: 1.08x</title>
   </circle>
-  <circle cx="470.0" cy="587.6" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
+  <circle cx="734.6" cy="587.6" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
     <title>Macro 11: Elegiac Mourning, Faith &amp; Memento Mori&amp;#10;Decade: 1830s&amp;#10;Share in Decade: 10.2%&amp;#10;Relative Enrichment Lift: 1.73x</title>
   </circle>
-  <circle cx="570.0" cy="638.2" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
+  <circle cx="900.8" cy="638.2" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
     <title>Macro 11: Elegiac Mourning, Faith &amp; Memento Mori&amp;#10;Decade: 1840s&amp;#10;Share in Decade: 3.1%&amp;#10;Relative Enrichment Lift: 0.27x</title>
   </circle>
-  <circle cx="670.0" cy="642.7" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
+  <circle cx="1066.9" cy="642.7" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
     <title>Macro 11: Elegiac Mourning, Faith &amp; Memento Mori&amp;#10;Decade: 1850s&amp;#10;Share in Decade: 2.4%&amp;#10;Relative Enrichment Lift: 0.79x</title>
   </circle>
-  <circle cx="770.0" cy="626.2" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
+  <circle cx="1233.1" cy="626.2" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
     <title>Macro 11: Elegiac Mourning, Faith &amp; Memento Mori&amp;#10;Decade: 1860s&amp;#10;Share in Decade: 4.7%&amp;#10;Relative Enrichment Lift: 0.90x</title>
   </circle>
-  <circle cx="870.0" cy="628.0" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
+  <circle cx="1399.2" cy="628.0" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
     <title>Macro 11: Elegiac Mourning, Faith &amp; Memento Mori&amp;#10;Decade: 1870s&amp;#10;Share in Decade: 4.5%&amp;#10;Relative Enrichment Lift: 0.71x</title>
   </circle>
-  <circle cx="970.0" cy="632.7" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
+  <circle cx="1565.4" cy="632.7" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
     <title>Macro 11: Elegiac Mourning, Faith &amp; Memento Mori&amp;#10;Decade: 1880s&amp;#10;Share in Decade: 3.8%&amp;#10;Relative Enrichment Lift: 0.61x</title>
   </circle>
-  <circle cx="1070.0" cy="624.5" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
+  <circle cx="1731.5" cy="624.5" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
     <title>Macro 11: Elegiac Mourning, Faith &amp; Memento Mori&amp;#10;Decade: 1890s&amp;#10;Share in Decade: 5.0%&amp;#10;Relative Enrichment Lift: 1.19x</title>
   </circle>
-  <circle cx="1170.0" cy="614.1" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
+  <circle cx="1897.7" cy="614.1" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
     <title>Macro 11: Elegiac Mourning, Faith &amp; Memento Mori&amp;#10;Decade: 1900s&amp;#10;Share in Decade: 6.4%&amp;#10;Relative Enrichment Lift: 1.08x</title>
   </circle>
-  <circle cx="1270.0" cy="614.6" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
+  <circle cx="2063.8" cy="614.6" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
     <title>Macro 11: Elegiac Mourning, Faith &amp; Memento Mori&amp;#10;Decade: 1910s&amp;#10;Share in Decade: 6.4%&amp;#10;Relative Enrichment Lift: 1.20x</title>
   </circle>
-  <circle cx="1370.0" cy="623.1" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
+  <circle cx="2230.0" cy="623.1" r="4" fill="#8B5CF6" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="11">
     <title>Macro 11: Elegiac Mourning, Faith &amp; Memento Mori&amp;#10;Decade: 1920s&amp;#10;Share in Decade: 5.2%&amp;#10;Relative Enrichment Lift: 0.83x</title>
   </circle>
   <!-- Macro 12 Path -->
-  <path d="M 70.0,660.0 L 170.0,645.9 L 270.0,630.3 L 370.0,593.0 L 470.0,654.4 L 570.0,645.5 L 670.0,612.5 L 770.0,644.6 L 870.0,599.4 L 970.0,646.4 L 1070.0,619.4 L 1170.0,603.2 L 1270.0,616.3 L 1370.0,631.0" fill="none" stroke="#F59E0B" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="12"/>
+  <path d="M 70.0,660.0 L 236.2,645.9 L 402.3,630.3 L 568.5,593.0 L 734.6,654.4 L 900.8,645.5 L 1066.9,612.5 L 1233.1,644.6 L 1399.2,599.4 L 1565.4,646.4 L 1731.5,619.4 L 1897.7,603.2 L 2063.8,616.3 L 2230.0,631.0" fill="none" stroke="#F59E0B" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="12"/>
   <circle cx="70.0" cy="660.0" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
     <title>Macro 12: Avian Lyric, Harmonious Music &amp; Choral Hymns&amp;#10;Decade: 1790s&amp;#10;Share in Decade: 0.0%&amp;#10;Relative Enrichment Lift: 0.00x</title>
   </circle>
-  <circle cx="170.0" cy="645.9" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
+  <circle cx="236.2" cy="645.9" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
     <title>Macro 12: Avian Lyric, Harmonious Music &amp; Choral Hymns&amp;#10;Decade: 1800s&amp;#10;Share in Decade: 2.0%&amp;#10;Relative Enrichment Lift: 0.42x</title>
   </circle>
-  <circle cx="270.0" cy="630.3" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
+  <circle cx="402.3" cy="630.3" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
     <title>Macro 12: Avian Lyric, Harmonious Music &amp; Choral Hymns&amp;#10;Decade: 1810s&amp;#10;Share in Decade: 4.2%&amp;#10;Relative Enrichment Lift: 0.71x</title>
   </circle>
-  <circle cx="370.0" cy="593.0" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
+  <circle cx="568.5" cy="593.0" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
     <title>Macro 12: Avian Lyric, Harmonious Music &amp; Choral Hymns&amp;#10;Decade: 1820s&amp;#10;Share in Decade: 9.4%&amp;#10;Relative Enrichment Lift: 1.63x</title>
   </circle>
-  <circle cx="470.0" cy="654.4" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
+  <circle cx="734.6" cy="654.4" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
     <title>Macro 12: Avian Lyric, Harmonious Music &amp; Choral Hymns&amp;#10;Decade: 1830s&amp;#10;Share in Decade: 0.8%&amp;#10;Relative Enrichment Lift: 0.36x</title>
   </circle>
-  <circle cx="570.0" cy="645.5" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
+  <circle cx="900.8" cy="645.5" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
     <title>Macro 12: Avian Lyric, Harmonious Music &amp; Choral Hymns&amp;#10;Decade: 1840s&amp;#10;Share in Decade: 2.0%&amp;#10;Relative Enrichment Lift: 0.26x</title>
   </circle>
-  <circle cx="670.0" cy="612.5" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
+  <circle cx="1066.9" cy="612.5" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
     <title>Macro 12: Avian Lyric, Harmonious Music &amp; Choral Hymns&amp;#10;Decade: 1850s&amp;#10;Share in Decade: 6.7%&amp;#10;Relative Enrichment Lift: 1.04x</title>
   </circle>
-  <circle cx="770.0" cy="644.6" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
+  <circle cx="1233.1" cy="644.6" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
     <title>Macro 12: Avian Lyric, Harmonious Music &amp; Choral Hymns&amp;#10;Decade: 1860s&amp;#10;Share in Decade: 2.2%&amp;#10;Relative Enrichment Lift: 0.40x</title>
   </circle>
-  <circle cx="870.0" cy="599.4" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
+  <circle cx="1399.2" cy="599.4" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
     <title>Macro 12: Avian Lyric, Harmonious Music &amp; Choral Hymns&amp;#10;Decade: 1870s&amp;#10;Share in Decade: 8.5%&amp;#10;Relative Enrichment Lift: 1.39x</title>
   </circle>
-  <circle cx="970.0" cy="646.4" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
+  <circle cx="1565.4" cy="646.4" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
     <title>Macro 12: Avian Lyric, Harmonious Music &amp; Choral Hymns&amp;#10;Decade: 1880s&amp;#10;Share in Decade: 1.9%&amp;#10;Relative Enrichment Lift: 0.40x</title>
   </circle>
-  <circle cx="1070.0" cy="619.4" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
+  <circle cx="1731.5" cy="619.4" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
     <title>Macro 12: Avian Lyric, Harmonious Music &amp; Choral Hymns&amp;#10;Decade: 1890s&amp;#10;Share in Decade: 5.7%&amp;#10;Relative Enrichment Lift: 0.89x</title>
   </circle>
-  <circle cx="1170.0" cy="603.2" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
+  <circle cx="1897.7" cy="603.2" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
     <title>Macro 12: Avian Lyric, Harmonious Music &amp; Choral Hymns&amp;#10;Decade: 1900s&amp;#10;Share in Decade: 8.0%&amp;#10;Relative Enrichment Lift: 1.54x</title>
   </circle>
-  <circle cx="1270.0" cy="616.3" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
+  <circle cx="2063.8" cy="616.3" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
     <title>Macro 12: Avian Lyric, Harmonious Music &amp; Choral Hymns&amp;#10;Decade: 1910s&amp;#10;Share in Decade: 6.1%&amp;#10;Relative Enrichment Lift: 1.12x</title>
   </circle>
-  <circle cx="1370.0" cy="631.0" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
+  <circle cx="2230.0" cy="631.0" r="4" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="12">
     <title>Macro 12: Avian Lyric, Harmonious Music &amp; Choral Hymns&amp;#10;Decade: 1920s&amp;#10;Share in Decade: 4.1%&amp;#10;Relative Enrichment Lift: 0.84x</title>
   </circle>
   <!-- Macro 13 Path -->
-  <path d="M 70.0,562.8 L 170.0,575.3 L 270.0,570.9 L 370.0,585.5 L 470.0,509.7 L 570.0,601.8 L 670.0,634.1 L 770.0,561.7 L 870.0,574.1 L 970.0,613.0 L 1070.0,564.6 L 1170.0,596.6 L 1270.0,571.4 L 1370.0,551.7" fill="none" stroke="#4F46E5" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="13"/>
+  <path d="M 70.0,562.8 L 236.2,575.3 L 402.3,570.9 L 568.5,585.5 L 734.6,509.7 L 900.8,601.8 L 1066.9,634.1 L 1233.1,561.7 L 1399.2,574.1 L 1565.4,613.0 L 1731.5,564.6 L 1897.7,596.6 L 2063.8,571.4 L 2230.0,551.7" fill="none" stroke="#4F46E5" stroke-width="2.5" opacity="0.85" class="line-series" data-macro-id="13"/>
   <circle cx="70.0" cy="562.8" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
     <title>Macro 13: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&amp;#10;Decade: 1790s&amp;#10;Share in Decade: 13.6%&amp;#10;Relative Enrichment Lift: 1.14x</title>
   </circle>
-  <circle cx="170.0" cy="575.3" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
+  <circle cx="236.2" cy="575.3" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
     <title>Macro 13: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&amp;#10;Decade: 1800s&amp;#10;Share in Decade: 11.9%&amp;#10;Relative Enrichment Lift: 1.23x</title>
   </circle>
-  <circle cx="270.0" cy="570.9" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
+  <circle cx="402.3" cy="570.9" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
     <title>Macro 13: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&amp;#10;Decade: 1810s&amp;#10;Share in Decade: 12.5%&amp;#10;Relative Enrichment Lift: 1.05x</title>
   </circle>
-  <circle cx="370.0" cy="585.5" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
+  <circle cx="568.5" cy="585.5" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
     <title>Macro 13: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&amp;#10;Decade: 1820s&amp;#10;Share in Decade: 10.5%&amp;#10;Relative Enrichment Lift: 1.02x</title>
   </circle>
-  <circle cx="470.0" cy="509.7" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
+  <circle cx="734.6" cy="509.7" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
     <title>Macro 13: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&amp;#10;Decade: 1830s&amp;#10;Share in Decade: 21.1%&amp;#10;Relative Enrichment Lift: 1.86x</title>
   </circle>
-  <circle cx="570.0" cy="601.8" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
+  <circle cx="900.8" cy="601.8" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
     <title>Macro 13: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&amp;#10;Decade: 1840s&amp;#10;Share in Decade: 8.2%&amp;#10;Relative Enrichment Lift: 0.39x</title>
   </circle>
-  <circle cx="670.0" cy="634.1" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
+  <circle cx="1066.9" cy="634.1" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
     <title>Macro 13: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&amp;#10;Decade: 1850s&amp;#10;Share in Decade: 3.6%&amp;#10;Relative Enrichment Lift: 0.30x</title>
   </circle>
-  <circle cx="770.0" cy="561.7" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
+  <circle cx="1233.1" cy="561.7" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
     <title>Macro 13: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&amp;#10;Decade: 1860s&amp;#10;Share in Decade: 13.8%&amp;#10;Relative Enrichment Lift: 1.07x</title>
   </circle>
-  <circle cx="870.0" cy="574.1" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
+  <circle cx="1399.2" cy="574.1" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
     <title>Macro 13: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&amp;#10;Decade: 1870s&amp;#10;Share in Decade: 12.1%&amp;#10;Relative Enrichment Lift: 1.15x</title>
   </circle>
-  <circle cx="970.0" cy="613.0" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
+  <circle cx="1565.4" cy="613.0" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
     <title>Macro 13: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&amp;#10;Decade: 1880s&amp;#10;Share in Decade: 6.6%&amp;#10;Relative Enrichment Lift: 0.62x</title>
   </circle>
-  <circle cx="1070.0" cy="564.6" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
+  <circle cx="1731.5" cy="564.6" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
     <title>Macro 13: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&amp;#10;Decade: 1890s&amp;#10;Share in Decade: 13.4%&amp;#10;Relative Enrichment Lift: 1.13x</title>
   </circle>
-  <circle cx="1170.0" cy="596.6" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
+  <circle cx="1897.7" cy="596.6" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
     <title>Macro 13: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&amp;#10;Decade: 1900s&amp;#10;Share in Decade: 8.9%&amp;#10;Relative Enrichment Lift: 0.86x</title>
   </circle>
-  <circle cx="1270.0" cy="571.4" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
+  <circle cx="2063.8" cy="571.4" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
     <title>Macro 13: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&amp;#10;Decade: 1910s&amp;#10;Share in Decade: 12.4%&amp;#10;Relative Enrichment Lift: 1.06x</title>
   </circle>
-  <circle cx="1370.0" cy="551.7" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
+  <circle cx="2230.0" cy="551.7" r="4" fill="#4F46E5" stroke="#0F172A" stroke-width="1.5" class="data-point" data-macro-id="13">
     <title>Macro 13: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&amp;#10;Decade: 1920s&amp;#10;Share in Decade: 15.2%&amp;#10;Relative Enrichment Lift: 1.16x</title>
   </circle>
-</g>
-<g id="legend_panel" transform="translate(1510, 130)">
-  <rect width="830" height="720" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="24" y="38" font-size="16" font-weight="700" fill="#F8FAFC">Macro Thematic Pillars &amp; Historical Anchors</text>
-  <text x="24" y="56" font-size="11" font-weight="400" fill="#64748B">Click/hover to inspect macro details, corpus shares, and canonical poets</text>
-  <g class="legend-item" data-macro-id="1" transform="translate(24, 80.0)">
-    <rect width="782" height="42.5" rx="8" fill="#1E293B" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>
-    <circle cx="20" cy="21.2" r="7" fill="#E11D48"/>
-    <text x="36" y="19.2" font-size="11.5" font-weight="700" fill="#F8FAFC">M1: Chivalric Romance, Epic Myth &amp; Narrative Saga</text>
-    <text x="36" y="33.2" font-size="9.5" font-weight="500" fill="#FECDD3">[Lady / James / Ford]</text>
-    <text x="765" y="19.2" font-size="11" font-weight="700" fill="#CBD5E1" text-anchor="end">8.7%</text>
-    <text x="765" y="32.2" font-size="9" font-weight="500" fill="#64748B" text-anchor="end">874 poems</text>
-  </g>
-  <g class="legend-item" data-macro-id="2" transform="translate(24, 128.5)">
-    <rect width="782" height="42.5" rx="8" fill="#1E293B" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>
-    <circle cx="20" cy="21.2" r="7" fill="#B45309"/>
-    <text x="36" y="19.2" font-size="11.5" font-weight="700" fill="#F8FAFC">M2: Dialect, Oral Ballad &amp; Vernacular Monologue</text>
-    <text x="36" y="33.2" font-size="9.5" font-weight="500" fill="#FDE68A">[Spoon / Letter / Poet]</text>
-    <text x="765" y="19.2" font-size="11" font-weight="700" fill="#CBD5E1" text-anchor="end">8.5%</text>
-    <text x="765" y="32.2" font-size="9" font-weight="500" fill="#64748B" text-anchor="end">837 poems</text>
-  </g>
-  <g class="legend-item" data-macro-id="3" transform="translate(24, 176.9)">
-    <rect width="782" height="42.5" rx="8" fill="#1E293B" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>
-    <circle cx="20" cy="21.2" r="7" fill="#F97316"/>
-    <text x="36" y="19.2" font-size="11.5" font-weight="700" fill="#F8FAFC">M3: War, Liberty, Abolition &amp; Pioneer Spirit</text>
-    <text x="36" y="33.2" font-size="9.5" font-weight="500" fill="#FED7AA">[Soldier / Freedom / States]</text>
-    <text x="765" y="19.2" font-size="11" font-weight="700" fill="#CBD5E1" text-anchor="end">8.2%</text>
-    <text x="765" y="32.2" font-size="9" font-weight="500" fill="#64748B" text-anchor="end">745 poems</text>
-  </g>
-  <g class="legend-item" data-macro-id="4" transform="translate(24, 225.4)">
-    <rect width="782" height="42.5" rx="8" fill="#1E293B" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>
-    <circle cx="20" cy="21.2" r="7" fill="#9333EA"/>
-    <text x="36" y="19.2" font-size="11.5" font-weight="700" fill="#F8FAFC">M4: Italian Renaissance Verse Tragedy &amp; Mythic Drama</text>
-    <text x="36" y="33.2" font-size="9.5" font-weight="500" fill="#E9D5FF">[Human / King / Beatrice]</text>
-    <text x="765" y="19.2" font-size="11" font-weight="700" fill="#CBD5E1" text-anchor="end">6.5%</text>
-    <text x="765" y="32.2" font-size="9" font-weight="500" fill="#64748B" text-anchor="end">447 poems</text>
-  </g>
-  <g class="legend-item" data-macro-id="5" transform="translate(24, 273.8)">
-    <rect width="782" height="42.5" rx="8" fill="#1E293B" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>
-    <circle cx="20" cy="21.2" r="7" fill="#84CC16"/>
-    <text x="36" y="19.2" font-size="11.5" font-weight="700" fill="#F8FAFC">M5: Realist Epitaphs &amp; Victorian Social Satire</text>
-    <text x="36" y="33.2" font-size="9.5" font-weight="500" fill="#D9F99D">[Person / Dont / Wolf]</text>
-    <text x="765" y="19.2" font-size="11" font-weight="700" fill="#CBD5E1" text-anchor="end">7.6%</text>
-    <text x="765" y="32.2" font-size="9" font-weight="500" fill="#64748B" text-anchor="end">703 poems</text>
-  </g>
-  <g class="legend-item" data-macro-id="6" transform="translate(24, 322.3)">
-    <rect width="782" height="42.5" rx="8" fill="#1E293B" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>
-    <circle cx="20" cy="21.2" r="7" fill="#10B981"/>
-    <text x="36" y="19.2" font-size="11.5" font-weight="700" fill="#F8FAFC">M6: Seasonal Pastoral, Orchards &amp; Arboreal Lyric</text>
-    <text x="36" y="33.2" font-size="9.5" font-weight="500" fill="#A7F3D0">[God / Prayer / Fiddler]</text>
-    <text x="765" y="19.2" font-size="11" font-weight="700" fill="#CBD5E1" text-anchor="end">7.0%</text>
-    <text x="765" y="32.2" font-size="9" font-weight="500" fill="#64748B" text-anchor="end">582 poems</text>
-  </g>
-  <g class="legend-item" data-macro-id="7" transform="translate(24, 370.8)">
-    <rect width="782" height="42.5" rx="8" fill="#1E293B" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>
-    <circle cx="20" cy="21.2" r="7" fill="#0284C7"/>
-    <text x="36" y="19.2" font-size="11.5" font-weight="700" fill="#F8FAFC">M7: Nocturne, Cosmos, Mountain Sublime &amp; Waterways</text>
-    <text x="36" y="33.2" font-size="9.5" font-weight="500" fill="#BAE6FD">[Love / Youth / Year]</text>
-    <text x="765" y="19.2" font-size="11" font-weight="700" fill="#CBD5E1" text-anchor="end">8.0%</text>
-    <text x="765" y="32.2" font-size="9" font-weight="500" fill="#64748B" text-anchor="end">772 poems</text>
-  </g>
-  <g class="legend-item" data-macro-id="8" transform="translate(24, 419.2)">
-    <rect width="782" height="42.5" rx="8" fill="#1E293B" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>
-    <circle cx="20" cy="21.2" r="7" fill="#0D9488"/>
-    <text x="36" y="19.2" font-size="11.5" font-weight="700" fill="#F8FAFC">M8: Oceanic Voyages &amp; Pelagic Maritime</text>
-    <text x="36" y="33.2" font-size="9.5" font-weight="500" fill="#99F6E4">[Sea / Ship / Waves]</text>
-    <text x="765" y="19.2" font-size="11" font-weight="700" fill="#CBD5E1" text-anchor="end">8.3%</text>
-    <text x="765" y="32.2" font-size="9" font-weight="500" fill="#64748B" text-anchor="end">736 poems</text>
-  </g>
-  <g class="legend-item" data-macro-id="9" transform="translate(24, 467.7)">
-    <rect width="782" height="42.5" rx="8" fill="#1E293B" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>
-    <circle cx="20" cy="21.2" r="7" fill="#D946EF"/>
-    <text x="36" y="19.2" font-size="11.5" font-weight="700" fill="#F8FAFC">M9: Aesthetic Personas, Decadence &amp; Theatrical Portraiture</text>
-    <text x="36" y="33.2" font-size="9.5" font-weight="500" fill="#F5D0FE">[Moon / Night / Osseo]</text>
-    <text x="765" y="19.2" font-size="11" font-weight="700" fill="#CBD5E1" text-anchor="end">8.2%</text>
-    <text x="765" y="32.2" font-size="9" font-weight="500" fill="#64748B" text-anchor="end">801 poems</text>
-  </g>
-  <g class="legend-item" data-macro-id="10" transform="translate(24, 516.2)">
-    <rect width="782" height="42.5" rx="8" fill="#1E293B" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>
-    <circle cx="20" cy="21.2" r="7" fill="#EC4899"/>
-    <text x="36" y="19.2" font-size="11.5" font-weight="700" fill="#F8FAFC">M10: Romantic Passion, Roses &amp; Aesthetic Lyricism</text>
-    <text x="36" y="33.2" font-size="9.5" font-weight="500" fill="#FBCFE8">[Hills / Home / Road]</text>
-    <text x="765" y="19.2" font-size="11" font-weight="700" fill="#CBD5E1" text-anchor="end">6.6%</text>
-    <text x="765" y="32.2" font-size="9" font-weight="500" fill="#64748B" text-anchor="end">450 poems</text>
-  </g>
-  <g class="legend-item" data-macro-id="11" transform="translate(24, 564.6)">
-    <rect width="782" height="42.5" rx="8" fill="#1E293B" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>
-    <circle cx="20" cy="21.2" r="7" fill="#8B5CF6"/>
-    <text x="36" y="19.2" font-size="11.5" font-weight="700" fill="#F8FAFC">M11: Elegiac Mourning, Faith &amp; Memento Mori</text>
-    <text x="36" y="33.2" font-size="9.5" font-weight="500" fill="#DDD6FE">[House / Dead / Return]</text>
-    <text x="765" y="19.2" font-size="11" font-weight="700" fill="#CBD5E1" text-anchor="end">6.7%</text>
-    <text x="765" y="32.2" font-size="9" font-weight="500" fill="#64748B" text-anchor="end">482 poems</text>
-  </g>
-  <g class="legend-item" data-macro-id="12" transform="translate(24, 613.1)">
-    <rect width="782" height="42.5" rx="8" fill="#1E293B" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>
-    <circle cx="20" cy="21.2" r="7" fill="#F59E0B"/>
-    <text x="36" y="19.2" font-size="11.5" font-weight="700" fill="#F8FAFC">M12: Avian Lyric, Harmonious Music &amp; Choral Hymns</text>
-    <text x="36" y="33.2" font-size="9.5" font-weight="500" fill="#FDE68A">[Music / Christmas / Song]</text>
-    <text x="765" y="19.2" font-size="11" font-weight="700" fill="#CBD5E1" text-anchor="end">6.7%</text>
-    <text x="765" y="32.2" font-size="9" font-weight="500" fill="#64748B" text-anchor="end">501 poems</text>
-  </g>
-  <g class="legend-item" data-macro-id="13" transform="translate(24, 661.5)">
-    <rect width="782" height="42.5" rx="8" fill="#1E293B" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>
-    <circle cx="20" cy="21.2" r="7" fill="#4F46E5"/>
-    <text x="36" y="19.2" font-size="11.5" font-weight="700" fill="#F8FAFC">M13: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith</text>
-    <text x="36" y="33.2" font-size="9.5" font-weight="500" fill="#C7D2FE">[Wind / Spring / Bird]</text>
-    <text x="765" y="19.2" font-size="11" font-weight="700" fill="#CBD5E1" text-anchor="end">9.1%</text>
-    <text x="765" y="32.2" font-size="9" font-weight="500" fill="#64748B" text-anchor="end">1,025 poems</text>
-  </g>
 </g>
 <g id="heatmap_panel" transform="translate(60, 880)">
   <rect width="2280" height="710" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" filter="url(#shadow)"/>

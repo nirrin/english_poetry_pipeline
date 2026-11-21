@@ -184,35 +184,8 @@ def generate_dendrogram_plot(
     ax.grid(color="#334155", linestyle=":", linewidth=0.8, alpha=0.7)
     ax.set_ylim(0.0, max(Z[:, 2]) * 1.08)
 
-    # Construct Legend for 13 Macro Pillars (placed outside the graph on the right side)
-    macro_patches = []
-    for _, mr in macro_df.sort_values("macro_id").iterrows():
-        mid = int(mr["macro_id"])
-        stitle = str(mr["macro_short_title"]).strip() if pd.notna(mr.get("macro_short_title")) else str(mr["macro_title"])
-        col = PALETTE.get(mid, "#38BDF8")
-        patch = mpatches.Patch(color=col, label=f"M{mid}: {stitle} ({mr['poem_count']} poems)")
-        macro_patches.append(patch)
-
-    cut_line_handle = Line2D([0], [0], color="#F43F5E", linestyle="--", linewidth=2.2, label=f"Distance Cut d={cut_threshold:.2f}")
-    all_handles = [cut_line_handle] + macro_patches
-
-    # Place legend OUTSIDE the graph on the right side so zooming in doesn't lose it
-    leg = ax.legend(
-        handles=all_handles,
-        loc="center left",
-        bbox_to_anchor=(1.01, 0.5),
-        frameon=True,
-        facecolor="#0F172A",
-        edgecolor="#475569",
-        fontsize=9,
-        title="13 Macro Pillars",
-        title_fontsize=10.5,
-    )
-    plt.setp(leg.get_title(), color="#F8FAFC", fontweight="bold")
-    for text in leg.get_texts():
-        text.set_color("#E2E8F0")
-
-    plt.subplots_adjust(left=0.05, right=0.78, top=0.92, bottom=0.20)
+    # In-figure legend dropped per user request (interactive Macro Key is hosted in gallery sidebar)
+    plt.subplots_adjust(left=0.05, right=0.97, top=0.92, bottom=0.22)
 
     # Save PNG and SVG
     logger.info("Saving PNG dendrogram to %s...", PNG_PATH)

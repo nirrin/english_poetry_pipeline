@@ -21,6 +21,12 @@ import numpy as np
 import pandas as pd
 from scipy.special import softmax
 
+PALETTE = {
+    1: "#E11D48", 2: "#B45309", 3: "#F97316", 4: "#9333EA",
+    5: "#84CC16", 6: "#10B981", 7: "#0284C7", 8: "#0D9488",
+    9: "#D946EF", 10: "#EC4899", 11: "#8B5CF6", 12: "#F59E0B", 13: "#4F46E5"
+}
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -328,7 +334,10 @@ def render_radar_svg(author_df: pd.DataFrame, macro_cat: pd.DataFrame, out_path:
         y_lbl = cy + (r_max + 38) * np.sin(ang)
         svg_lines.append(f'<text x="{x_lbl:.1f}" y="{y_lbl:.1f}" class="axis-label" data-macro-id="{actual_mid}">{short_titles[mid]}</text>')
 
-    # 4 Canonical Overlaid Poets
+    # Radar Polygons Group
+    svg_lines.append('<g id="radar-polygons-group">')
+
+    # Canonical Overlaid Archetypes
     active_poets = [
         ("Walt Whitman", "#10B981", "Walt Whitman (Universalist)"),
         ("Sara Teasdale", "#38BDF8", "Sara Teasdale (Pure Lyricist)"),
@@ -353,74 +362,77 @@ def render_radar_svg(author_df: pd.DataFrame, macro_cat: pd.DataFrame, out_path:
             raw_title = p_row["dominant_macro_title"].values[0]
             esc_label = html.escape(label)
             esc_title = html.escape(raw_title)
-            svg_lines.append(f'<polygon points="{pts_str}" fill="{color}" stroke="{color}" class="radar-polygon">')
+            slug = poet_name.lower().replace(" ", "_")
+            svg_lines.append(f'<polygon id="radar-poly-{slug}" points="{pts_str}" fill="{color}" stroke="{color}" class="radar-polygon radar-archetype">')
             svg_lines.append(f'  <title>{esc_label}\nPeak: {esc_title} ({p_row["dominant_macro_share"].values[0]*100:.1f}%)\nEntropy: {p_row["author_thematic_entropy"].values[0]:.2f} bits</title>')
             svg_lines.append('</polygon>')
+
+    # Dynamic Author Polygon (Updated interactively when clicking author on the left)
+    svg_lines.append('<polygon id="radar-poly-dynamic" points="" fill="#38BDF8" stroke="#38BDF8" stroke-width="3.5" class="radar-polygon" style="display: none; fill-opacity: 0.35; filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.8));">')
+    svg_lines.append('  <title id="radar-poly-dynamic-title">Selected Author</title>')
+    svg_lines.append('</polygon>')
+    svg_lines.append('</g>')
 
     # Center Origin Dot
     svg_lines.append(f'<circle cx="{cx}" cy="{cy}" r="4" fill="#64748B"/>')
 
-    # Right Side Summary Cards & Metrics Table
+    # Right Side Focused Author Metrics Card
     card_x = 980
-    card_w = 570
-    svg_lines.append(f'<rect x="{card_x}" y="110" width="{card_w}" height="780" class="card"/>')
-    svg_lines.append(f'<text x="{card_x + 25}" y="145" fill="#F8FAFC" font-size="16" font-weight="700">Poet Thematic Archetypes &amp; Entropy Metrics</text>')
-    svg_lines.append(f'<text x="{card_x + 25}" y="170" fill="#94A3B8" font-size="12">Normalized Shannon Entropy H(M) measures multi-tradition breadth</text>')
+    card_w = 580
+    svg_lines.append(f'<g id="author-focus-card" transform="translate({card_x}, 100)">')
+    svg_lines.append(f'  <rect width="{card_w}" height="810" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" class="card"/>')
+    svg_lines.append('  <text id="radar-poet-name" x="25" y="40" fill="#F8FAFC" font-size="22" font-weight="800">Walt Whitman</text>')
+    svg_lines.append('  <text id="radar-poet-meta" x="25" y="65" fill="#94A3B8" font-size="12">1,304 Historical Poems • Shannon Entropy 3.61 bits</text>')
 
-    # Table Header
-    y_t = 210
-    svg_lines.append(f'<rect x="{card_x + 20}" y="{y_t - 20}" width="{card_w - 40}" height="30" fill="#1E293B" rx="6"/>')
-    svg_lines.append(f'<text x="{card_x + 30}" y="{y_t}" fill="#94A3B8" font-size="11" font-weight="600">Poet</text>')
-    svg_lines.append(f'<text x="{card_x + 180}" y="{y_t}" fill="#94A3B8" font-size="11" font-weight="600">Dominant Macro</text>')
-    svg_lines.append(f'<text x="{card_x + 370}" y="{y_t}" fill="#94A3B8" font-size="11" font-weight="600">Entropy</text>')
-    svg_lines.append(f'<text x="{card_x + 460}" y="{y_t}" fill="#94A3B8" font-size="11" font-weight="600">Archetype</text>')
+    # 4 metric tiles
+    svg_lines.append('  <g transform="translate(25, 85)">')
+    # Dominant Tradition
+    svg_lines.append('    <rect x="0" y="0" width="255" height="60" rx="8" fill="#1E293B" stroke="#334155"/>')
+    svg_lines.append('    <text x="14" y="20" fill="#94A3B8" font-size="10" font-weight="700">DOMINANT THEMATIC TRADITION</text>')
+    svg_lines.append('    <text id="radar-poet-dom" x="14" y="44" fill="#F8FAFC" font-size="12" font-weight="700">M3: War &amp; Liberty (14.2%)</text>')
 
-    showcase_poets = [
-        "Walt Whitman", "Thomas Hardy", "Percy Bysshe Shelley", "W. B. Yeats",
-        "Sara Teasdale", "Paul Laurence Dunbar", "Emily Dickinson", "Alfred, Lord Tennyson",
-        "Edgar Lee Masters", "Edward Lear"
-    ]
+    # Secondary Tradition
+    svg_lines.append('    <rect x="275" y="0" width="255" height="60" rx="8" fill="#1E293B" stroke="#334155"/>')
+    svg_lines.append('    <text x="289" y="20" fill="#94A3B8" font-size="10" font-weight="700">SECONDARY THEMATIC CORE</text>')
+    svg_lines.append('    <text id="radar-poet-sec" x="289" y="44" fill="#F8FAFC" font-size="12" font-weight="700">M8: Oceanic Voyages (10.8%)</text>')
 
-    for idx, p_name in enumerate(showcase_poets):
-        p_row = author_df[author_df["author"] == p_name]
-        if p_row.empty:
-            continue
-        y_r = y_t + 42 + idx * 42
-        r_data = p_row.iloc[0]
-        dom_mid = int(r_data.get("dominant_macro_id", 0))
-        
-        # Highlight color for overlaid poets
-        p_color = "#38BDF8"
-        for oname, ocol, _ in active_poets:
-            if oname == p_name:
-                p_color = ocol
-                break
+    # Shannon Entropy
+    svg_lines.append('    <rect x="0" y="72" width="255" height="60" rx="8" fill="#1E293B" stroke="#334155"/>')
+    svg_lines.append('    <text x="14" y="92" fill="#94A3B8" font-size="10" font-weight="700">SHANNON THEMATIC ENTROPY</text>')
+    svg_lines.append('    <text id="radar-poet-entropy" x="14" y="116" fill="#38BDF8" font-size="12" font-weight="700">3.61 bits (Universalist)</text>')
 
-        svg_lines.append(f'<g class="author-row" data-macro-id="{dom_mid}">')
-        svg_lines.append(f'  <circle cx="{card_x + 35}" cy="{y_r - 4}" r="5" fill="{p_color}"/>')
-        svg_lines.append(f'  <text x="{card_x + 48}" y="{y_r}" fill="#F1F5F9" font-size="12" font-weight="600">{p_name[:16]}</text>')
-        dom_title = r_data["dominant_macro_title"]
-        if "Chivalric" in dom_title: dom_title = "Chivalric Saga"
-        elif "Nocturne" in dom_title: dom_title = "Nocturne Sublime"
-        elif "Dialect" in dom_title: dom_title = "Dialect Ballad"
-        elif "Sonnets" in dom_title: dom_title = "Italianate Sonnets"
-        elif "Midwestern" in dom_title: dom_title = "Spoon River Realism"
-        elif "Victorian" in dom_title: dom_title = "Nonsense / Satire"
-        elif "Seasonal" in dom_title: dom_title = "Seasonal Pastoral"
+    # Polythematic Hybrids
+    svg_lines.append('    <rect x="275" y="72" width="255" height="60" rx="8" fill="#1E293B" stroke="#334155"/>')
+    svg_lines.append('    <text x="289" y="92" fill="#94A3B8" font-size="10" font-weight="700">POLYTHEMATIC HYBRID POEMS</text>')
+    svg_lines.append('    <text id="radar-poet-hybrids" x="289" y="116" fill="#A855F7" font-size="12" font-weight="700">628 Poems (48.2%)</text>')
+    svg_lines.append('  </g>')
 
-        svg_lines.append(f'  <text x="{card_x + 180}" y="{y_r}" fill="#CBD5E1" font-size="11">{dom_title} ({r_data["dominant_macro_share"]*100:.0f}%)</text>')
-        svg_lines.append(f'  <text x="{card_x + 370}" y="{y_r}" fill="#38BDF8" font-size="11" font-weight="600">{r_data["author_thematic_entropy"]:.2f} b</text>')
-        tier_short = r_data["breadth_tier"].split()[0]
-        svg_lines.append(f'  <text x="{card_x + 460}" y="{y_r}" fill="#A855F7" font-size="11">{tier_short}</text>')
-        svg_lines.append('</g>')
+    # 13-Macro Breakdown Header
+    svg_lines.append('  <text x="25" y="250" fill="#94A3B8" font-size="11" font-weight="700" letter-spacing="0.5">CONTINUOUS POSTERIOR FINGERPRINT Pr(M | POET)</text>')
 
-    # Footer note in Card
-    svg_lines.append(f'<text x="{card_x + 25}" y="710" fill="#64748B" font-size="11">Legend:</text>')
-    for l_idx, (p_name, col, desc) in enumerate(active_poets):
-        lx = card_x + 25 + (l_idx % 2) * 260
-        ly = 735 + (l_idx // 2) * 26
-        svg_lines.append(f'<rect x="{lx}" y="{ly - 10}" width="14" height="14" fill="{col}" rx="3"/>')
-        svg_lines.append(f'<text x="{lx + 22}" y="{ly + 2}" fill="#E2E8F0" font-size="11">{desc}</text>')
+    # 13 horizontal bars
+    for idx, r in macro_cat.sort_values("macro_id").iterrows():
+        mid = int(r["macro_id"])
+        col = PALETTE.get(mid, "#38BDF8")
+        stitle = str(r["macro_title"]).split(",")[0].split("&")[0].strip()
+        y_b = 270 + (mid - 1) * 38
+
+        # Whitman initial values as default
+        whitman_val = 0.05
+        p_row = author_df[author_df["author"] == "Walt Whitman"]
+        if not p_row.empty:
+            whitman_val = float(p_row[f"M{mid}_prob"].values[0])
+        bar_w = min(280, max(4, int(whitman_val / 0.40 * 280)))
+
+        svg_lines.append(f'  <g class="macro-bar-row" data-macro-id="{mid}">')
+        svg_lines.append(f'    <text x="25" y="{y_b + 14}" fill="#E2E8F0" font-size="10.5" font-weight="600">M{mid}: {html.escape(stitle[:22])}</text>')
+        svg_lines.append(f'    <rect x="200" y="{y_b}" width="280" height="18" rx="4" fill="#1E293B"/>')
+        svg_lines.append(f'    <rect id="macro-bar-{mid}" x="200" y="{y_b}" width="{bar_w}" height="18" rx="4" fill="{col}" data-macro-id="{mid}"/>')
+        svg_lines.append(f'    <text id="macro-pct-{mid}" x="495" y="{y_b + 14}" fill="#CBD5E1" font-size="10.5" font-weight="700">{whitman_val*100:.1f}%</text>')
+        svg_lines.append('  </g>')
+
+    svg_lines.append('  <text x="25" y="785" fill="#64748B" font-size="10.5">💡 Select any author on the left to plot coordinates • Select Macro Key on right to highlight spoke</text>')
+    svg_lines.append('</g>')
 
     svg_lines.append('</svg>')
 

@@ -439,6 +439,33 @@ def generate_consolidated_hub() -> None:
             logger.warning("Could not load macro catalog for gallery legend: %s", e)
     macro_legend_html = "".join(macro_legend_items)
 
+    # Load Author Thematic Profiles for Interactive Radar Selection
+    author_profiles_path = resolve_topic_file("author_thematic_profiles.csv")
+    authors_data = []
+    if author_profiles_path and author_profiles_path.exists():
+        try:
+            a_df = pd.read_csv(author_profiles_path)
+            for _, r in a_df.sort_values("poem_count", ascending=False).iterrows():
+                p_dict = {
+                    "author": str(r["author"]).strip(),
+                    "poem_count": int(r["poem_count"]),
+                    "entropy": round(float(r["author_thematic_entropy"]), 2),
+                    "breadth_tier": str(r["breadth_tier"]).strip(),
+                    "dominant_macro_id": int(r["dominant_macro_id"]),
+                    "dominant_macro_title": str(r["dominant_macro_title"]).strip(),
+                    "dominant_macro_share": round(float(r["dominant_macro_share"]) * 100, 1),
+                    "secondary_macro_id": int(r["secondary_macro_id"]),
+                    "secondary_macro_title": str(r["secondary_macro_title"]).strip(),
+                    "secondary_macro_share": round(float(r["secondary_macro_share"]) * 100, 1),
+                    "hybrid_poems_count": int(r.get("hybrid_poems_count", 0)),
+                    "hybrid_poems_pct": round(float(r.get("hybrid_poems_percentage", 0.0)), 1),
+                    "probs": [round(float(r[f"M{m}_prob"]), 4) for m in range(1, 14)]
+                }
+                authors_data.append(p_dict)
+        except Exception as e:
+            logger.warning("Could not load author profiles for gallery: %s", e)
+    authors_json_str = json.dumps(authors_data, ensure_ascii=False)
+
     # Generate Gallery HTML & Select Options with Pan-Zoom Viewports
     gallery_nav_html = []
     gallery_panels_html = []
@@ -450,7 +477,119 @@ def generate_consolidated_hub() -> None:
           </button>
         """)
         display_style = "block" if idx == 0 else "none"
-        gallery_panels_html.append(f"""
+
+        # Outside relationship & tier legend for Two-Tier Topic Hierarchy Network Graph
+        network_legend_html = ""
+        if k == "network":
+            network_legend_html = """
+                <div class="network-outside-legend">
+                  <div class="network-outside-hdr">Relationship &amp; Tier Legend</div>
+                  <div class="network-legend-grid">
+                    <div class="network-legend-cell">
+                      <span class="net-sym net-hub"></span>
+                      <div>
+                        <div class="net-lbl">Tier 1 Macro Hub</div>
+                        <div class="net-sub">Pr(M) &isin; [1.7%, 23.3%]</div>
+                      </div>
+                    </div>
+                    <div class="network-legend-cell">
+                      <span class="net-sym net-facet"></span>
+                      <div>
+                        <div class="net-lbl">Tier 2 Micro Facet</div>
+                        <div class="net-sub">Pr(F) &isin; [1.0%, 3.7%]</div>
+                      </div>
+                    </div>
+                    <div class="network-legend-cell">
+                      <span class="net-sym net-line-hier"></span>
+                      <div>
+                        <div class="net-lbl">Hierarchy Link (M &rarr; F)</div>
+                        <div class="net-sub">Width &prop; Pr(F|M) &isin; [6.1%, 100%]</div>
+                      </div>
+                    </div>
+                    <div class="network-legend-cell">
+                      <span class="net-sym net-line-bridge"></span>
+                      <div>
+                        <div class="net-lbl">Semantic Bridge</div>
+                        <div class="net-sub">Cosine Sim s &ge; 0.855</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="network-scale-block">
+                    <div class="network-scale-title">Node Probability Scale (Circle Area &prop; Prior)</div>
+                    <div class="network-scale-circles">
+                      <div class="net-scale-item"><span class="scale-dot" style="width:22px; height:22px;"></span><span>20%</span></div>
+                      <div class="net-scale-item"><span class="scale-dot" style="width:16px; height:16px;"></span><span>10%</span></div>
+                      <div class="net-scale-item"><span class="scale-dot" style="width:12px; height:12px;"></span><span>5%</span></div>
+                      <div class="net-scale-item"><span class="scale-dot" style="width:8px; height:8px;"></span><span>2%</span></div>
+                      <div class="net-scale-item"><span class="scale-dot" style="width:5px; height:5px;"></span><span>1%</span></div>
+                    </div>
+                  </div>
+                </div>
+            """
+
+        if k == "radars":
+            gallery_panels_html.append(f"""
+          <div id="panel-{k}" class="gallery-svg-panel" style="display: {display_style};">
+            <div class="panel-header">
+              <div>
+                <h3>{info['title']}</h3>
+                <p>{info['desc']}</p>
+              </div>
+              <div class="panel-actions">
+                <div class="zoom-toolbar">
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomOut()" title="Zoom Out (Scroll Down)">−</button>
+                  <span id="zoom-badge-{k}" class="zoom-badge">100%</span>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomIn()" title="Zoom In (Scroll Up)">+</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').reset()" title="Reset to Fit View">↺ Reset</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').toggleFullscreen()" title="Fullscreen">⛶</button>
+                </div>
+                <a class="download-link" href="{info['filename']}" download title="Download raw SVG">💾 SVG</a>
+              </div>
+            </div>
+            <div class="gallery-viewport-layout author-radar-layout">
+              <aside class="gallery-author-sidebar">
+                <div class="gallery-author-header">
+                  <div>
+                    <div class="gallery-author-title">Select Author</div>
+                    <div class="gallery-author-sub">Plot 13D Radar &amp; Posterior</div>
+                  </div>
+                  <span class="gallery-author-badge" id="gallery-author-badge">{len(authors_data)}</span>
+                </div>
+                <div class="gallery-author-search-box">
+                  <input type="text" id="galleryAuthorSearch" class="gallery-author-search" placeholder="Search author (e.g. Whitman)..." oninput="filterGalleryAuthors(this.value)">
+                </div>
+                <div class="gallery-author-filter-tabs">
+                  <button class="author-filter-tab active" onclick="setAuthorFilter('top15', this)">Top 15</button>
+                  <button class="author-filter-tab" onclick="setAuthorFilter('all', this)">All {len(authors_data)}</button>
+                  <button class="author-filter-tab" onclick="setAuthorFilter('archetypes', this)">Archetypes</button>
+                </div>
+                <div class="gallery-author-list" id="galleryAuthorList">
+                  <!-- Populated dynamically via JS from AUTHORS_DATA -->
+                </div>
+              </aside>
+              <div class="svg-viewport" id="viewport-{k}">
+                <div class="svg-stage" id="stage-{k}">
+                  {info['svg']}
+                </div>
+                <div class="zoom-hint">💡 Select poet on left to plot coordinates • Click spoke/Macro Key on right to inspect • Scroll to zoom</div>
+              </div>
+              <aside class="gallery-legend-sidebar">
+                <div class="gallery-legend-header">
+                  <span class="gallery-legend-title">Macro Key</span>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="gallery-legend-sub gallery-legend-status-badge">M1–M13</span>
+                    <button class="gallery-reset-btn" onclick="selectGalleryMacro(null)" title="Reset selection and show all macros">All</button>
+                  </div>
+                </div>
+                <div class="gallery-legend-list">
+                  {macro_legend_html}
+                </div>
+              </aside>
+            </div>
+          </div>
+            """)
+        else:
+            gallery_panels_html.append(f"""
           <div id="panel-{k}" class="gallery-svg-panel" style="display: {display_style};">
             <div class="panel-header">
               <div>
@@ -476,6 +615,7 @@ def generate_consolidated_hub() -> None:
                 <div class="zoom-hint">💡 Scroll to zoom • Drag to pan • Double-click to toggle 200%</div>
               </div>
               <aside class="gallery-legend-sidebar">
+                {network_legend_html}
                 <div class="gallery-legend-header">
                   <span class="gallery-legend-title">Macro Key</span>
                   <div style="display: flex; align-items: center; gap: 8px;">
@@ -489,7 +629,7 @@ def generate_consolidated_hub() -> None:
               </aside>
             </div>
           </div>
-        """)
+            """)
 
     # 5. Master HTML Template
     master_html = f"""<!DOCTYPE html>
@@ -1101,6 +1241,310 @@ def generate_consolidated_hub() -> None:
       color: var(--text-dim);
       font-weight: 600;
       flex-shrink: 0;
+    }}
+
+    /* 3-Column Layout for Author Thematic Profiles & Radar Small Multiples */
+    .gallery-viewport-layout.author-radar-layout {{
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr) 280px;
+      gap: 16px;
+      align-items: stretch;
+    }}
+
+    @media (max-width: 1400px) {{
+      .gallery-viewport-layout.author-radar-layout {{
+        grid-template-columns: 260px minmax(0, 1fr) 260px;
+      }}
+    }}
+
+    @media (max-width: 1150px) {{
+      .gallery-viewport-layout.author-radar-layout {{
+        grid-template-columns: 1fr;
+      }}
+    }}
+
+    .gallery-author-sidebar {{
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      height: 720px;
+      overflow: hidden;
+    }}
+
+    .gallery-author-header {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+    }}
+
+    .gallery-author-title {{
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }}
+
+    .gallery-author-sub {{
+      font-size: 11px;
+      color: var(--text-dim);
+    }}
+
+    .gallery-author-badge {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--text-accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }}
+
+    .gallery-author-search-box {{
+      margin-bottom: 8px;
+    }}
+
+    .gallery-author-search {{
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-size: 12px;
+      padding: 7px 10px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }}
+
+    .gallery-author-search:focus {{
+      border-color: var(--border-focus);
+    }}
+
+    .gallery-author-filter-tabs {{
+      display: flex;
+      gap: 4px;
+      margin-bottom: 10px;
+    }}
+
+    .author-filter-tab {{
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }}
+
+    .author-filter-tab:hover {{
+      color: var(--text-main);
+      border-color: var(--border-light);
+    }}
+
+    .author-filter-tab.active {{
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      border-color: var(--accent-blue);
+    }}
+
+    .gallery-author-list {{
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+      padding-right: 4px;
+      flex: 1;
+    }}
+
+    .gallery-author-item {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }}
+
+    .gallery-author-item:hover {{
+      background: var(--bg-elevated);
+      border-color: #38BDF8;
+      transform: translateX(2px);
+    }}
+
+    .gallery-author-item.selected {{
+      background: rgba(56, 189, 248, 0.20) !important;
+      border-color: #38BDF8 !important;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+      transform: translateX(4px);
+    }}
+
+    .author-item-info {{
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }}
+
+    .author-item-name {{
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }}
+
+    .gallery-author-item.selected .author-item-name {{
+      color: #FFFFFF;
+      font-weight: 700;
+    }}
+
+    .author-item-meta {{
+      font-size: 10px;
+      color: var(--text-dim);
+    }}
+
+    .author-item-badge {{
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      color: #A855F7;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      white-space: nowrap;
+      font-weight: 600;
+    }}
+
+    /* Network Graph Outside Legend & Node Scale */
+    .network-outside-legend {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      margin-bottom: 12px;
+    }}
+
+    .network-outside-hdr {{
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 4px;
+    }}
+
+    .network-legend-grid {{
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+    }}
+
+    .network-legend-cell {{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }}
+
+    .net-sym {{
+      display: inline-block;
+      flex-shrink: 0;
+    }}
+
+    .net-hub {{
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #E11D48;
+      border: 2px solid #FFFFFF;
+    }}
+
+    .net-facet {{
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #FDA4AF;
+      border: 1.5px solid #E11D48;
+      margin-left: 2px;
+    }}
+
+    .net-line-hier {{
+      width: 18px;
+      height: 3px;
+      background: #E11D48;
+      border-radius: 2px;
+    }}
+
+    .net-line-bridge {{
+      width: 18px;
+      height: 0;
+      border-top: 2px dashed #38BDF8;
+    }}
+
+    .net-lbl {{
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.2;
+    }}
+
+    .net-sub {{
+      font-size: 9.5px;
+      color: var(--text-dim);
+      line-height: 1.2;
+    }}
+
+    .network-scale-block {{
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 6px;
+    }}
+
+    .network-scale-title {{
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }}
+
+    .network-scale-circles {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 0 4px;
+    }}
+
+    .net-scale-item {{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 9px;
+      color: var(--text-dim);
+    }}
+
+    .scale-dot {{
+      display: inline-block;
+      border-radius: 50%;
+      border: 1.5px dashed #38BDF8;
+      background: rgba(56, 189, 248, 0.15);
     }}
 
     /* LLM Evaluation Report Pane */
@@ -2511,6 +2955,9 @@ def generate_consolidated_hub() -> None:
         setTimeout(() => {{
           getPanZoom(panelKey);
           applyMacroSelectionToSVGs(selectedGalleryMacroId);
+          if (panelKey === 'radars') {{
+            selectGalleryAuthor(selectedAuthorName, false);
+          }}
         }}, 20);
       }}
     }}
@@ -2649,39 +3096,199 @@ def generate_consolidated_hub() -> None:
 
       // 5. Hierarchical Dendrogram: #stage-dendrogram
       const dendroStage = document.getElementById('stage-dendrogram');
-      if (dendroStage) {{{{
-        dendroStage.querySelectorAll('[data-macro-id]').forEach(el => {{{{
+      if (dendroStage) {{
+        dendroStage.querySelectorAll('[data-macro-id]').forEach(el => {{
           const elMid = parseInt(el.dataset.macroId);
-          if (mid === null) {{{{
+          if (mid === null) {{
             el.style.opacity = '';
             el.style.filter = '';
-          }}}} else if (elMid === mid) {{{{
+          }} else if (elMid === mid) {{
             el.style.opacity = '1.0';
             el.style.filter = 'drop-shadow(0 0 8px rgba(56, 189, 248, 0.95))';
-          }}}} else {{{{
+          }} else {{
             el.style.opacity = '0.15';
             el.style.filter = '';
-          }}}}
-        }}}});
-      }}}}
+          }}
+        }});
+      }}
 
       // 6. Dual-Panel Cosine Similarity Heatmaps: #stage-heatmaps
       const heatmapsStage = document.getElementById('stage-heatmaps');
-      if (heatmapsStage) {{{{
-        heatmapsStage.querySelectorAll('[data-macro-id]').forEach(el => {{{{
+      if (heatmapsStage) {{
+        heatmapsStage.querySelectorAll('[data-macro-id]').forEach(el => {{
           const elMid = parseInt(el.dataset.macroId);
-          if (mid === null) {{{{
+          if (mid === null) {{
             el.style.opacity = '';
             el.style.filter = '';
-          }}}} else if (elMid === mid) {{{{
+          }} else if (elMid === mid) {{
             el.style.opacity = '1.0';
             el.style.filter = 'drop-shadow(0 0 8px rgba(56, 189, 248, 0.95))';
-          }}}} else {{{{
+          }} else {{
             el.style.opacity = '0.18';
             el.style.filter = '';
-          }}}}
-        }}}});
-      }}}}
+          }}
+        }});
+      }}
+    }}
+
+    // Author Thematic Profiles Data for Interactive Radars
+    const AUTHORS_DATA = {authors_json_str};
+    let currentAuthorFilter = 'top15';
+    let selectedAuthorName = 'Walt Whitman';
+
+    function initAuthorList() {{
+      renderAuthorList(AUTHORS_DATA, currentAuthorFilter);
+      selectGalleryAuthor('Walt Whitman', false);
+    }}
+
+    function renderAuthorList(data, filterMode, searchQuery) {{
+      const listEl = document.getElementById('galleryAuthorList');
+      if (!listEl) return;
+
+      let filtered = [...data];
+      if (searchQuery && searchQuery.trim().length > 0) {{
+        const q = searchQuery.toLowerCase().trim();
+        filtered = filtered.filter(a => a.author.toLowerCase().includes(q));
+      }} else if (filterMode === 'top15') {{
+        filtered = filtered.slice(0, 15);
+      }} else if (filterMode === 'archetypes') {{
+        const canonical = ['Walt Whitman', 'Sara Teasdale', 'Thomas Hardy', 'Percy Bysshe Shelley', 'Emily Dickinson', 'Edgar Lee Masters', 'Paul Laurence Dunbar'];
+        filtered = filtered.filter(a => canonical.includes(a.author));
+      }}
+
+      const badgeEl = document.getElementById('gallery-author-badge');
+      if (badgeEl) badgeEl.textContent = `${{filtered.length}} / ${{data.length}}`;
+
+      let itemsHtml = '';
+      filtered.forEach(a => {{
+        const isSel = a.author === selectedAuthorName ? 'selected' : '';
+        const tier = a.breadth_tier.split('/')[0].trim();
+        const safeName = a.author.replace(/'/g, "\\'");
+        itemsHtml += `
+          <div class="gallery-author-item ${{isSel}}" data-author="${{safeName}}" onclick="selectGalleryAuthor('${{safeName}}')">
+            <div class="author-item-info">
+              <span class="author-item-name" title="${{safeName}}">${{a.author}}</span>
+              <span class="author-item-meta">${{a.poem_count.toLocaleString()}} poems • H: ${{a.entropy}} b</span>
+            </div>
+            <span class="author-item-badge">${{tier}}</span>
+          </div>
+        `;
+      }});
+      listEl.innerHTML = itemsHtml;
+    }}
+
+    function filterGalleryAuthors(query) {{
+      renderAuthorList(AUTHORS_DATA, currentAuthorFilter, query);
+    }}
+
+    function setAuthorFilter(mode, btn) {{
+      currentAuthorFilter = mode;
+      document.querySelectorAll('.author-filter-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const searchInput = document.getElementById('galleryAuthorSearch');
+      const query = searchInput ? searchInput.value : '';
+      renderAuthorList(AUTHORS_DATA, mode, query);
+    }}
+
+    function computeRadarPoints(probs) {{
+      const n = 13;
+      const cx = 500;
+      const cy = 480;
+      const r_max = 320;
+      const pts = [];
+      for (let i = 0; i < n; i++) {{
+        const ang = (i * 2 * Math.PI / n) - (Math.PI / 2);
+        const v = probs[i] || 0.0;
+        const r = r_max * Math.min(1.0, v / 0.40);
+        const px = cx + r * Math.cos(ang);
+        const py = cy + r * Math.sin(ang);
+        pts.push(`${{px.toFixed(1)}},${{py.toFixed(1)}}`);
+      }}
+      return pts.join(' ');
+    }}
+
+    function selectGalleryAuthor(authorName, scrollIntoView = false) {{
+      selectedAuthorName = authorName;
+
+      // Update sidebar list items
+      document.querySelectorAll('.gallery-author-item').forEach(item => {{
+        if (item.dataset.author === authorName) {{
+          item.classList.add('selected');
+          if (scrollIntoView) item.scrollIntoView({{ behavior: 'smooth', block: 'nearest' }});
+        }} else {{
+          item.classList.remove('selected');
+        }}
+      }});
+
+      const author = AUTHORS_DATA.find(a => a.author === authorName);
+      if (!author) return;
+
+      const stage = document.getElementById('stage-radars');
+      if (!stage) return;
+
+      // 1. Calculate and update dynamic radar polygon
+      const ptsStr = computeRadarPoints(author.probs);
+      const poly = stage.querySelector('#radar-poly-dynamic');
+      if (poly) {{
+        poly.setAttribute('points', ptsStr);
+        poly.style.display = 'block';
+        poly.style.opacity = '1.0';
+        const polyTitle = stage.querySelector('#radar-poly-dynamic-title');
+        if (polyTitle) {{
+          polyTitle.textContent = `${{author.author}} (Entropy: ${{author.entropy}} b, Dominant: M${{author.dominant_macro_id}} ${{author.dominant_macro_share}}%)`;
+        }}
+      }}
+
+      // 2. Dim archetypes slightly so the selected author stands out vividly
+      stage.querySelectorAll('.radar-archetype').forEach(arch => {{
+        arch.style.opacity = '0.22';
+      }});
+
+      // 3. Update Author Focus Card texts
+      const nameEl = stage.querySelector('#radar-poet-name');
+      if (nameEl) nameEl.textContent = author.author;
+
+      const metaEl = stage.querySelector('#radar-poet-meta');
+      if (metaEl) {{
+        metaEl.textContent = `${{author.poem_count.toLocaleString()}} Historical Poems • Shannon Entropy ${{author.entropy}} bits`;
+      }}
+
+      const domEl = stage.querySelector('#radar-poet-dom');
+      if (domEl) {{
+        const shortDom = author.dominant_macro_title.split(',')[0].split('&')[0].trim();
+        domEl.textContent = `M${{author.dominant_macro_id}}: ${{shortDom}} (${{author.dominant_macro_share}}%)`;
+      }}
+
+      const secEl = stage.querySelector('#radar-poet-sec');
+      if (secEl) {{
+        const shortSec = author.secondary_macro_title.split(',')[0].split('&')[0].trim();
+        secEl.textContent = `M${{author.secondary_macro_id}}: ${{shortSec}} (${{author.secondary_macro_share}}%)`;
+      }}
+
+      const entEl = stage.querySelector('#radar-poet-entropy');
+      if (entEl) {{
+        const tierShort = author.breadth_tier.split('/')[0].trim();
+        entEl.textContent = `${{author.entropy}} bits (${{tierShort}})`;
+      }}
+
+      const hybEl = stage.querySelector('#radar-poet-hybrids');
+      if (hybEl) {{
+        hybEl.textContent = `${{author.hybrid_poems_count.toLocaleString()}} Poems (${{author.hybrid_poems_pct}}%)`;
+      }}
+
+      // 4. Update 13-macro posterior horizontal bars
+      for (let mid = 1; mid <= 13; mid++) {{
+        const prob = author.probs[mid - 1] || 0.0;
+        const bar = stage.querySelector(`#macro-bar-${{mid}}`);
+        if (bar) {{
+          const barW = Math.min(280, Math.max(4, Math.round((prob / 0.40) * 280)));
+          bar.setAttribute('width', barW);
+        }}
+        const pctEl = stage.querySelector(`#macro-pct-${{mid}}`);
+        if (pctEl) {{
+          pctEl.textContent = `${{(prob * 100).toFixed(1)}}%`;
+        }}
+      }}
     }}
 
     // Technical Glossary Data (51 terms loaded from data/topics/technical_glossary_terms.json)
@@ -2841,6 +3448,8 @@ def generate_consolidated_hub() -> None:
       initBooksCatalog();
       // Initialize global glossary
       renderGlobalGlossary();
+      // Initialize author radar selection
+      initAuthorList();
     }});
   </script>
 
