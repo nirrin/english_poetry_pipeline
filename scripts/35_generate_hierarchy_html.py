@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Generate publication-quality, interactive HTML page displaying the Three-Tier Topic Hierarchy:
-  - Tier 1: Macro Thematic Pillars (13 emergent natural clusters at d_cut = 0.54)
+  - Tier 1: Macro Thematic Pillars (13 emergent natural clusters at d_cut = 0.61)
   - Tier 1.5: Sub-Macro Branches (30 thematic movements & narrative subgenres)
-  - Tier 2: Granular Facets (45 leaf HDBSCAN + c-TF-IDF topics)
+  - Tier 2: Granular Facets (50 leaf HDBSCAN + c-TF-IDF topics)
 
 Dynamic & Standalone: Reads directly from CSV/Parquet catalogs so any topic reclassification
 can be regenerated instantly with zero code changes.
@@ -319,10 +319,10 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
     total_facets = len(facet_data_map)
 
     # Metrics fallback
-    cut_val = metrics.get("macro_cut_value", 0.54)
-    silhouette = metrics.get("macro_silhouette", 0.250)
-    macro_cv = metrics.get("tier1_macro_coherence_cv", 0.4209)
-    facet_cv = metrics.get("tier2_facet_coherence_cv", 0.4569)
+    cut_val = metrics.get("macro_cut_value", 0.61)
+    silhouette = metrics.get("macro_silhouette", 0.185)
+    macro_cv = metrics.get("tier1_macro_coherence_cv", 0.4441)
+    facet_cv = metrics.get("tier2_facet_coherence_cv", 0.4167)
 
     hierarchy_payload = {
         "n_total": total_poems,

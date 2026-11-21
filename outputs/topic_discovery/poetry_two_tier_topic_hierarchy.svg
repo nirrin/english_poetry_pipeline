@@ -254,7 +254,7 @@
 </g>
 <g id="header" transform="translate(60, 45)">
   <text x="0" y="32" font-size="28" font-weight="800" fill="#F8FAFC" letter-spacing="0.5">Two-Tier Topic Discovery Network: Historical English Poetry (1798–1929)</text>
-  <text x="0" y="58" font-size="14" font-weight="400" fill="#94A3B8">Cleaned Historical Corpus • 13 Macro Thematic Pillars &amp; 45 Detailed Facets • Natural Distance Cut d_cut = 0.54</text>
+  <text x="0" y="58" font-size="14" font-weight="400" fill="#94A3B8">Cleaned Historical Corpus • 13 Macro Thematic Pillars &amp; 50 Detailed Facets • Natural Distance Cut d_cut = 0.61</text>
   <g transform="translate(0, 75)">
     <rect width="251.20000000000002" height="26" rx="13" fill="#1E293B" stroke="#334155" stroke-width="1"/>
     <text x="12" y="17" font-size="11" font-weight="500" fill="#64748B">Corpus Scope: <tspan fill="#F1F5F9" font-weight="700">8,955 Cleaned Poems</tspan></text>
@@ -269,15 +269,15 @@
   </g>
   <g transform="translate(738.0000000000001, 75)">
     <rect width="229.6" height="26" rx="13" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="12" y="17" font-size="11" font-weight="500" fill="#64748B">Detailed Facets: <tspan fill="#F1F5F9" font-weight="700">45 Sub-Motifs</tspan></text>
+    <text x="12" y="17" font-size="11" font-weight="500" fill="#64748B">Detailed Facets: <tspan fill="#F1F5F9" font-weight="700">50 Sub-Motifs</tspan></text>
   </g>
   <g transform="translate(981.6000000000001, 75)">
     <rect width="200.8" height="26" rx="13" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="12" y="17" font-size="11" font-weight="500" fill="#64748B">Distance Cut: <tspan fill="#F1F5F9" font-weight="700">d_cut = 0.54</tspan></text>
+    <text x="12" y="17" font-size="11" font-weight="500" fill="#64748B">Distance Cut: <tspan fill="#F1F5F9" font-weight="700">d_cut = 0.61</tspan></text>
   </g>
   <g transform="translate(1196.4, 75)">
     <rect width="200.8" height="26" rx="13" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="12" y="17" font-size="11" font-weight="500" fill="#64748B">Peak Silhouette: <tspan fill="#F1F5F9" font-weight="700">s = 0.250</tspan></text>
+    <text x="12" y="17" font-size="11" font-weight="500" fill="#64748B">Peak Silhouette: <tspan fill="#F1F5F9" font-weight="700">s = 0.185</tspan></text>
   </g>
 </g>
 <g id="inter_macro_bridges">

@@ -168,7 +168,7 @@ def build_hierarchy_dataset() -> Dict[str, Any]:
             "top_authors": top_authors_per_macro.get(mid, []),
             "cohesion_score": round(float(mr.get("cohesion_score", 0.88)), 4),
             "nearest_competing_distance": round(float(mr.get("nearest_competing_distance", 0.12)), 4),
-            "rationale": str(mr.get("rationale", f"Macro Pillar {mid} aggregating emergent thematic facets at d_cut=0.54.")),
+            "rationale": str(mr.get("rationale", f"Macro Pillar {mid} aggregating emergent thematic facets at d_cut=0.61.")),
             "exemplars": [],
         }
 

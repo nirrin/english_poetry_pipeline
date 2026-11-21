@@ -180,7 +180,7 @@ def generate_consolidated_hub() -> None:
         },
         "donut": {
             "title": "Corpus Thematic Share Distribution Donut",
-            "desc": "Macro Pillar relative volume distribution with exploded narrative romance slice (1,713 poems / 19.1%).",
+            "desc": "Macro Pillar relative volume distribution across all 13 pillars, showing balanced proportions (874 poems / 9.8% in Macro 0).",
             "path": TOPICS_DIR / "macro_pie_chart.svg",
         },
         "radars": {

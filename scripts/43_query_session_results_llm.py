@@ -161,18 +161,18 @@ def build_queries(artifacts: Dict[str, Any]) -> List[Dict[str, str]]:
             "system": "You are a senior computational literary historian specializing in 19th-century British and American poetry. Provide a rigorous, evidence-based academic evaluation.",
             "prompt": f"""We executed an unsupervised two-tier topic discovery pipeline on 8,955 poems (1798–1929).
 Mathematical parameters:
-- Centered Average Linkage Agglomeration with natural distance cut d_cut = 0.54.
-- Global peak silhouette score: {metrics.get('silhouette_score', 0.250):.3f}
-- Macro Gensim Topic Coherence C_v: {metrics.get('tier1_macro_coherence_cv', 0.4209):.4f}
-- Facet Gensim Topic Coherence C_v: {metrics.get('tier2_facet_coherence_cv', 0.4569):.4f}
-- Mean Intra-Pillar Cohesion: {metrics.get('mean_macro_cohesion', 0.8830):.4f}
+- Centered Average Linkage Agglomeration with natural distance cut d_cut = 0.61.
+- Global peak silhouette score: {metrics.get('silhouette_score', 0.185):.3f}
+- Macro Gensim Topic Coherence C_v: {metrics.get('tier1_macro_coherence_cv', 0.4441):.4f}
+- Facet Gensim Topic Coherence C_v: {metrics.get('tier2_facet_coherence_cv', 0.4167):.4f}
+- Mean Intra-Pillar Cohesion: {metrics.get('mean_macro_cohesion', 0.8379):.4f}
 
 Discovered 13 Macro Pillars:
 {macro_text}
 
 Evaluate this emergent thematic taxonomy from a literary-historical perspective:
 1. Do these 13 pillars reflect genuine, established literary traditions (e.g. Chivalric Romance, Realist Epitaphs, Pelagic Maritime, Sacred Devotion), or are any of them machine learning artifacts?
-2. Why is the large size of Macro 0 (1,713 poems) historically justified for 19th-century English poetry rather than an imbalance error?
+2. How do the relative volumes of the 13 macro pillars (ranging from 447 poems in Verse Tragedy to 874 in Chivalric Romance and 1,025 in Sacred Devotion) reflect authentic 19th-century publishing patterns?
 3. How does the centered average linkage approach compare to forced equal-cluster methods like k-means or Ward agglomeration?""",
         },
         {
@@ -226,9 +226,9 @@ Interpret these author profiles:
             "title": "Critical Computational Appraisal: Two-Tier Architecture & Future Directions",
             "system": "You are a senior scientific reviewer assessing computational literary studies methodology.",
             "prompt": f"""Review the overall computational architecture:
-- Layer 1: SentenceTransformer dense embeddings (all-MiniLM-L6-v2) + Isotropic center-subtraction whitening.
-- Layer 2: UMAP manifold projection + HDBSCAN density clustering -> 45 Granular Facets.
-- Layer 3: Centered Average Linkage Hierarchical Agglomeration (d_cut = 0.54) -> 13 Emergent Macro Pillars.
+- Layer 1: Jina Embeddings v3 (1,024D, 8,192 context window) + Isotropic center-subtraction whitening.
+- Layer 2: UMAP manifold projection + HDBSCAN density clustering -> 50 Granular Facets.
+- Layer 3: Centered Average Linkage Hierarchical Agglomeration (d_cut = 0.61) -> 13 Emergent Macro Pillars -> 30 Sub-Macro Movements.
 - Layer 4: Calibrated continuous affinities, temperature softmax (tau_M = 0.10), polythematic margin tagging.
 - Layer 5: Publication-grade two-layer titling and multi-perspective visual analytics.
 

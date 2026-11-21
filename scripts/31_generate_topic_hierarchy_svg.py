@@ -258,16 +258,16 @@ svg_lines.append('</g>')
 # 2. Header Section
 svg_lines.append('<g id="header" transform="translate(60, 45)">')
 svg_lines.append('  <text x="0" y="32" font-size="28" font-weight="800" fill="#F8FAFC" letter-spacing="0.5">Two-Tier Topic Discovery Network: Historical English Poetry (1798–1929)</text>')
-svg_lines.append('  <text x="0" y="58" font-size="14" font-weight="400" fill="#94A3B8">Cleaned Historical Corpus • 13 Macro Thematic Pillars &amp; 45 Detailed Facets • Natural Distance Cut d_cut = 0.54</text>')
+svg_lines.append('  <text x="0" y="58" font-size="14" font-weight="400" fill="#94A3B8">Cleaned Historical Corpus • 13 Macro Thematic Pillars &amp; 50 Detailed Facets • Natural Distance Cut d_cut = 0.61</text>')
 
 # Metric Pills
 pills = [
     ("Corpus Scope", "8,955 Cleaned Poems"),
     ("Poets Sampled", "89 Authors"),
     ("Macro Pillars", "13 Natural Pillars"),
-    ("Detailed Facets", "45 Sub-Motifs"),
-    ("Distance Cut", "d_cut = 0.54"),
-    ("Peak Silhouette", "s = 0.250"),
+    ("Detailed Facets", "50 Sub-Motifs"),
+    ("Distance Cut", "d_cut = 0.61"),
+    ("Peak Silhouette", "s = 0.185"),
 ]
 pill_x = 0
 for label, val in pills:

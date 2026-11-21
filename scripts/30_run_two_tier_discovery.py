@@ -158,7 +158,7 @@ def main():
     parser.add_argument("--min-cluster-size", type=int, default=30)
     parser.add_argument("--min-samples", type=int, default=2)
     parser.add_argument("--target-macro-pillars", type=int, default=12)
-    parser.add_argument("--distance-threshold", type=float, default=0.54, help="Natural distance threshold cut on centered centroids (default: 0.54 for peak silhouette)")
+    parser.add_argument("--distance-threshold", type=float, default=0.61, help="Natural distance threshold cut on centered centroids (default: 0.61 for peak silhouette in 1024D Jina-v3 space)")
     parser.add_argument("--outlier-threshold", type=float, default=0.50)
     parser.add_argument(
         "--embeddings-path",
@@ -346,7 +346,7 @@ def main():
         else:
             facet_centroids[fid] = raw_centroids[i]
 
-    # 5. Tier 1: Mathematical Hierarchical Agglomeration (Centered Average Linkage + Natural Distance Cut d_cut = 0.54)
+    # 5. Tier 1: Mathematical Hierarchical Agglomeration (Centered Average Linkage + Natural Distance Cut d_cut = 0.61)
     centroid_matrix = np.vstack([facet_centroids[fid] for fid in active_facet_ids])
     corpus_mean = np.mean(embeddings, axis=0, keepdims=True)
     centered_facet_centroids = (centroid_matrix - corpus_mean) / np.maximum(

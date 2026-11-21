@@ -403,15 +403,15 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                       <mspace width="1.5em"/>
                       <mo>⟹</mo>
                       <mspace width="1.5em"/>
-                      <msub><mi>C</mi><mi>v</mi></msub><mo>=</mo><mn>0.4569</mn>
+                      <msub><mi>C</mi><mi>v</mi></msub><mo>=</mo><mn>0.4167</mn>
                       <mspace width="1em"/>
-                      <mo>(</mo><mi>K</mi><mo>=</mo><mn>45</mn><mtext> Granular Facets</mtext><mo>)</mo>
+                      <mo>(</mo><mi>K</mi><mo>=</mo><mn>50</mn><mtext> Granular Facets</mtext><mo>)</mo>
                     </mtd>
                   </mtr>
                 </mtable>
               </math>
             """,
-            "mathLatex": r"\mathcal{L}_{\text{UMAP}} = \sum_{i \ne j} \left[ w_{ij} \log\left(\frac{w_{ij}}{q_{ij}}\right) + (1 - w_{ij}) \log\left(\frac{1 - w_{ij}}{1 - q_{ij}}\right) \right], \quad \text{Selection} = \text{`leaf'} \implies C_v = 0.4569 \; (K=45)",
+            "mathLatex": r"\mathcal{L}_{\text{UMAP}} = \sum_{i \ne j} \left[ w_{ij} \log\left(\frac{w_{ij}}{q_{ij}}\right) + (1 - w_{ij}) \log\left(\frac{1 - w_{ij}}{1 - q_{ij}}\right) \right], \quad \text{Selection} = \text{`leaf'} \implies C_v = 0.4167 \; (K=50)",
             "citations": [
                 {
                     "term": "UMAP Dimension Reduction",
@@ -685,47 +685,37 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
         },
         {
             "num": 6,
-            "title": "Tier 1.5 Sub-Macro Movement Architecture",
-            "subtitle": "Organic decomposition of high-volume romance into 3 subgenres and 30 corpus movements",
-            "tag": "Tier 1.5 Architecture",
+            "title": "Three-Tier Literary Hierarchy & Sub-Macro Architecture",
+            "subtitle": f"Connecting {ctx['active_macros']} macro pillars to {ctx['active_submacros']} intermediate movements and {ctx['active_facets']} granular facets across {ctx['corpus_size']:,} poems",
+            "tag": "Three-Tier Architecture",
             "script": "data/topics/two_tier_submacro_catalog.csv",
             "rationale": (
                 "<p><strong>Two-Tier Algorithmic Engine vs. Three-Tier Literary Taxonomy:</strong> An architectural distinction exists between the computational process and the resulting classification. "
-                "The <em>computational engine</em> operates in two distinct phases: bottom-up leaf HDBSCAN facet discovery (Tier 2) and top-down agglomerative linkage (Tier 1). "
-                "However, the <em>resulting literary taxonomy</em> is an explicit <strong>Three-Tier Hierarchical Ontology</strong>: "
-                "<strong>Level 1 (13 Macro Pillars)</strong> &rarr; <strong>Level 2 (30 Sub-Macro Movements)</strong> &rarr; <strong>Level 3 (50 Granular Facets)</strong> &rarr; <strong>Base (8,955 Historical Poems)</strong>.</p>"
-                "<p>Rather than imposing artificial egalitarian balancing constraints on the 1,713-poem Macro 0 (Chivalric Romance), the pipeline implements this "
-                "<a href=\"https://proceedings.neurips.cc/paper/2003/hash/7b41bfa5085866de84a44b9b940954b0-Abstract.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Blei, D. M., et al. (2003). Hierarchical Topic Models and the Nested Chinese Restaurant Process. NeurIPS 2003.\">multi-tier hierarchical tree architecture [Blei et al., 2003] ↗</a>. "
-                "Reflecting historical reality where narrative verse dominated publishing volume "
-                "(<a href=\"https://www.versobooks.com/en-gb/products/2157-graphs-maps-trees\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Moretti, F. (2005). Graphs, Maps, Trees: Abstract Models for a Literary History. Verso.\">quantitative book history [Moretti, 2005] ↗</a>), "
-                "Macro 0 is organically decomposed into three distinct literary sub-genres:</p>"
+                "The <em>computational engine</em> operates in two unsupervised stages: bottom-up leaf HDBSCAN facet discovery (Tier 2) and top-down centered agglomerative linkage (Tier 1). "
+                "However, the <em>resulting literary taxonomy</em> forms an explicit <strong>Three-Tier Hierarchical Ontology</strong>:</p>"
                 "<ul>"
-                "<li><strong>M0.A Epic Horizon:</strong> Chivalric quests & Norse sagas (Scott's <em>Marmion</em>, Morris's <em>Sigurd the Volsung</em>, 883 poems).</li>"
-                "<li><strong>M0.B Celestial Quest:</strong> Mythic & visionary romance (Keats's <em>Endymion</em>, Shelley's <em>Prometheus Unbound</em>, 568 poems).</li>"
-                "<li><strong>M0.C Divine Elegy:</strong> Victorian verse novel & mortal faith (Hemans's <em>Records of Woman</em>, E.B. Browning's <em>Aurora Leigh</em>, 837 poems).</li>"
+                "<li><strong>Level 1 (13 Macro Thematic Pillars):</strong> Broad cultural currents spanning the 8,955 historical poems (ranging from 447 poems in Italian Verse Tragedy to 1,025 poems in Sacred Devotion, with Macro 0 comprising 874 poems / 9.76%).</li>"
+                "<li><strong>Level 2 (30 Sub-Macro Movements):</strong> An intermediate taxonomic layer of 30 aesthetic movements bridging broad macro currents and granular facets corpus-wide. Each macro pillar branches into 1 to 3 coherent movements. In Macro 0 (Chivalric Romance, Epic Myth &amp; Narrative Saga), for instance, the branch structures into: "
+                "<ul>"
+                "<li><strong>M0.A Chivalric Romance, Heroic Epic &amp; Ballad Saga:</strong> Chivalric quests and heroic sagas (Facets 1, 8, 9; exemplars: Walter Scott, William Morris).</li>"
+                "<li><strong>M0.B Classical Hellenic Myth, Romantic Idealism &amp; Celestial Odes:</strong> Visionary and mythic romance (Facets 22, 33; exemplars: John Keats, P. B. Shelley).</li>"
+                "<li><strong>M0.C Victorian Verse Novel &amp; Dramatic Persona:</strong> Dramatic monologues and social verse (Facets 26, 28, 38; exemplars: Elizabeth Barrett Browning, Shelley).</li>"
                 "</ul>"
+                "Similarly, Macro 1 (Dialect &amp; Oral Ballad) branches into Colloquial Monologues (<code>M1.A</code>), Folk Dialect (<code>M1.B</code>), and Soldier Balladry (<code>M1.C</code>).</li>"
+                "<li><strong>Level 3 (50 Granular Poetic Facets):</strong> Highly focused poetic sub-motifs discovered inductively through leaf density clustering (e.g., F1 Armored Battles, F8 Arthurian Camelot, F24 Mortality &amp; Eternity).</li>"
+                "</ul>"
+                "<p>Following hierarchical topic modeling principles "
+                "<a href=\"https://proceedings.neurips.cc/paper/2003/hash/7b41bfa5085866de84a44b9b940954b0-Abstract.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Blei, D. M., et al. (2003). Hierarchical Topic Models and the Nested Chinese Restaurant Process. NeurIPS 2003.\">[Blei et al., 2003] ↗</a>, "
+                "this intermediate movement layer prevents taxonomic flattening and captures nuanced transitions between macro historical currents and specific stylistic forms.</p>"
             ),
             "callout": (
-                "<strong>Corpus-Wide Coverage:</strong> This intermediate level expands across the entire corpus into <strong>30 Sub-Macro Branches</strong>, "
-                "providing a natural bridge between macro historical currents and specific stylistic forms."
+                "<strong>Corpus-Wide Coverage:</strong> Across all 13 Macro Pillars, the intermediate level establishes <strong>30 Sub-Macro Aesthetic Movements</strong>, "
+                "averaging 2.3 movements per pillar. This provides a calibrated bridge across the long 19th century without imposing artificial egalitarian constraints on naturally varying poetic genres."
             ),
             "mathTitle": "Three-Tier Tree Relational Decomposition",
             "mathML": """
               <math display="block">
                 <mtable columnalign="left" displaystyle="true">
-                  <mtr>
-                    <mtd>
-                      <msub><mi>M</mi><mn>0</mn></msub>
-                      <mo>=</mo>
-                      <msub><mi>M</mi><mrow><mn>0</mn><mo>.</mo><mtext>A</mtext></mrow></msub>
-                      <mo>∪</mo>
-                      <msub><mi>M</mi><mrow><mn>0</mn><mo>.</mo><mtext>B</mtext></mrow></msub>
-                      <mo>∪</mo>
-                      <msub><mi>M</mi><mrow><mn>0</mn><mo>.</mo><mtext>C</mtext></mrow></msub>
-                      <mspace width="1.5em"/>
-                      <mo>(</mo><mn>1,713</mn><mtext> poems</mtext><mo>,</mo><mspace width="0.4em"/><mn>19.13</mn><mi>%</mi><mtext> of corpus</mtext><mo>)</mo>
-                    </mtd>
-                  </mtr>
                   <mtr>
                     <mtd>
                       <mi mathvariant="script">T</mi>
@@ -737,14 +727,27 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                         <mo>⟶</mo>
                         <mo>{</mo><msub><mi>S</mi><mi>k</mi></msub><msubsup><mo>}</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>30</mn></msubsup>
                         <mo>⟶</mo>
-                        <mo>{</mo><msub><mi>F</mi><mi>j</mi></msub><msubsup><mo>}</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>44</mn></msubsup>
+                        <mo>{</mo><msub><mi>F</mi><mi>j</mi></msub><msubsup><mo>}</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>49</mn></msubsup>
                       </mfenced>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <msub><mi>M</mi><mn>0</mn></msub>
+                      <mo>=</mo>
+                      <msub><mi>M</mi><mrow><mn>0</mn><mo>.</mo><mtext>A</mtext></mrow></msub>
+                      <mo>∪</mo>
+                      <msub><mi>M</mi><mrow><mn>0</mn><mo>.</mo><mtext>B</mtext></mrow></msub>
+                      <mo>∪</mo>
+                      <msub><mi>M</mi><mrow><mn>0</mn><mo>.</mo><mtext>C</mtext></mrow></msub>
+                      <mspace width="1.5em"/>
+                      <mo>(</mo><mn>874</mn><mtext> Primary Poems</mtext><mo>,</mo><mspace width="0.4em"/><mn>9.76</mn><mi>%</mi><mtext> of corpus</mtext><mo>)</mo>
                     </mtd>
                   </mtr>
                 </mtable>
               </math>
             """,
-            "mathLatex": r"M_0 = M_{0.\text{A}} \cup M_{0.\text{B}} \cup M_{0.\text{C}} \; (1,713 \text{ poems}, 19.13\%), \quad \mathcal{T} = \{ \text{Corpus } (8,955) \longrightarrow \{M_p\}_{p=0}^{12} \longrightarrow \{S_k\}_{k=1}^{30} \longrightarrow \{F_j\}_{j=0}^{44} \}",
+            "mathLatex": r"\mathcal{T} = \{ \text{Corpus } (8,955) \longrightarrow \{M_p\}_{p=0}^{12} \longrightarrow \{S_k\}_{k=1}^{30} \longrightarrow \{F_j\}_{j=0}^{49} \}, \quad M_0 = M_{0.\text{A}} \cup M_{0.\text{B}} \cup M_{0.\text{C}} \; (874 \text{ poems}, 9.76\%)",
             "citations": [
                 {
                     "term": "Hierarchical Tree Topic Models",
@@ -755,7 +758,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                     "url": "https://proceedings.neurips.cc/paper/2003/hash/7b41bfa5085866de84a44b9b940954b0-Abstract.html"
                 },
                 {
-                    "term": "Quantitative Literary History & Genre Asymmetry",
+                    "term": "Quantitative Literary History & Genre Distribution",
                     "authors": "Moretti, Franco",
                     "year": "2005",
                     "title": "Graphs, Maps, Trees: Abstract Models for a Literary History",
@@ -765,27 +768,27 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             ],
             "params": [
                 {"name": "Sub-Macro Count", "val": str(ctx['active_submacros']), "desc": "Intermediate movements corpus-wide"},
-                {"name": "Macro 0 Decomposition", "val": "3 Sub-genres", "desc": "M0.A Chivalric, M0.B Mythic, M0.C Verse Novel"},
-                {"name": "Sub-Macro Share", "val": "Balanced", "desc": "Averages 2.97 sub-macros per macro pillar"},
-                {"name": "Relational Mapping", "val": "crosswalk.csv", "desc": "Parent-child relational consistency"}
+                {"name": "Macro Pillars", "val": str(ctx['active_macros']), "desc": "Pillars range from 447 to 1,025 poems"},
+                {"name": "Granular Facets", "val": str(ctx['active_facets']), "desc": "Leaf density clusters"},
+                {"name": "Relational Mapping", "val": "two_tier_submacro_catalog.csv", "desc": "Parent-child relational crosswalk"}
             ],
-            "previewTitle": "Macro 0 Sub-Genre Breakdown",
+            "previewTitle": "Macro 0 Sub-Genre Movements",
             "previewType": "key_values",
             "previews": [
-                {"title": "M0.A: Epic Horizon", "sub": "Facets F1, F8, F9 (Chivalry & Sagas)", "badge": "883 Poems"},
-                {"title": "M0.B: Celestial Quest", "sub": "Facets F22, F33 (Mythic & Primitivism)", "badge": "568 Poems"},
-                {"title": "M0.C: Divine Elegy", "sub": "Facets F26, F28, F38 (Victorian Verse Novels)", "badge": "837 Poems"},
-                {"title": "Total Romance Volume", "sub": "High-volume British & American narrative verse", "badge": "1,713 Poems (19.1%)"}
+                {"title": "M0.A: Chivalric Romance & Ballad Saga", "sub": "Facets F1, F8, F9 (Scott, Morris)", "badge": "884 Poems in Branch"},
+                {"title": "M0.B: Classical Myth & Romantic Idealism", "sub": "Facets F22, F33 (Keats, Shelley)", "badge": "200 Poems in Branch"},
+                {"title": "M0.C: Victorian Verse Novel & Dramatic Persona", "sub": "Facets F26, F28, F38 (E.B. Browning, Shelley)", "badge": "421 Poems in Branch"},
+                {"title": "Macro 0 Primary Corpus Volume", "sub": "Chivalric Romance, Epic Myth & Narrative Saga", "badge": "874 Poems (9.8%)"}
             ],
             "io_spec": {
-                "work": "Felicia Hemans (Records of Woman, 1828) & John Keats (Endymion, 1818)",
-                "input_type": "Macro Pillar M0 Centroid & Constituent Facets (1,713 Poems)",
-                "input_desc": "A narrative cluster representing 19.13% of the historical corpus, containing distinct stylistic currents.",
-                "input_sample": "Macro Pillar M0: 1,713 poems across 8 constituent granular facets.\nSample Verses:\n  - Keats: \'A thing of beauty is a joy for ever: / Its loveliness increases...\'\n  - Hemans: \'Her dark eyes flashing through their tears... Arabella Stuart...\'",
-                "output_type": "Tripartite Sub-Macro Decomposition (Level 2 of Three-Tier Hierarchy)",
-                "output_desc": "Decomposes the high-volume romance pillar into three coherent aesthetic movements, establishing the intermediate tier.",
-                "output_sample": "M0 Decomposition (Three Sub-Macro Movements):\n  ├── M0.A Epic Horizon (883 poems): Chivalric Quests & Heroic Sagas (Scott, Morris)\n  ├── M0.B Celestial Quest (568 poems): Mythic & Visionary Romance (Keats, Shelley)\n  └── M0.C Divine Elegy (837 poems): Domestic Sentimental Verse & Faith (Hemans, E.B. Browning)\nResulting Taxonomy: 13 Macros → 30 Sub-Macros → 50 Facets → 8,955 Poems",
-                "takeaway": "Bridging broad macro currents and granular leaf facets ensures high-volume Victorian verse is neither artificially fractured nor treated as an undifferentiated monolith."
+                "work": "Sir Walter Scott (Marmion, 1808), John Keats (Endymion, 1818) & E.B. Browning (Aurora Leigh, 1856)",
+                "input_type": "Macro Pillar M0 Centroid & Constituent Facets (874 Primary Poems)",
+                "input_desc": "Thematic pillar encompassing medieval romance, mythic idealism, and verse novel monologues (9.76% of corpus).",
+                "input_sample": "Macro Pillar M0: 874 primary poems (9.8% of corpus)\\nSample Verses:\\n  - Scott: \\'Day set on Norham\\'s castled steep...\\'\\n  - Keats: \\'A thing of beauty is a joy for ever: / Its loveliness increases...\\'\\n  - E.B. Browning: \\'Of writing many books there is no end... Aurora Leigh...\\'",
+                "output_type": "Corpus-Wide Intermediate Decomposition (Level 2 of Three-Tier Hierarchy)",
+                "output_desc": "Decomposes Macro 0 into three aesthetic movements, mirrored by 30 movements across all 13 pillars.",
+                "output_sample": "M0 Movement Decomposition:\\n  ├── M0.A Chivalric Romance, Heroic Epic & Ballad Saga (Facets 1, 8, 9; Scott, Morris)\\n  ├── M0.B Classical Hellenic Myth & Romantic Idealism (Facets 22, 33; Keats, Shelley)\\n  └── M0.C Victorian Verse Novel & Dramatic Persona (Facets 26, 28, 38; E.B. Browning, Shelley)\\nCorpus Hierarchy: 13 Macros → 30 Sub-Macros → 50 Facets → 8,955 Poems",
+                "takeaway": "Establishes an intermediate movement layer across the entire corpus, ensuring nuanced thematic transitions between broad macro traditions and specific leaf facets."
             },
         },
         {
@@ -805,7 +808,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             ),
             "callout": (
                 "<strong>Calibrated Affinity Thresholds:</strong> Poems with peak affinity &lt; 0.45 are classified as <em>Theme Abstained</em> "
-                "(22.2% abstention rate, preventing false forced classification of experimental verses). "
+                f"({ctx['abstained_pct']}% abstention rate, preventing forced assignment of ambiguous or experimental verses). "
                 "Poems with affinity &ge; 0.55 are classified as confident active themes. "
                 "Thematic breadth is quantified using <a href=\"https://doi.org/10.1002/j.1538-7305.1948.tb01338.x\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Shannon, C. E. (1948). A Mathematical Theory of Communication. Bell System Technical Journal.\">Shannon Entropy [Shannon, 1948] ↗</a>, "
                 "identifying <strong>3,182 polythematic hybrid poems</strong>."

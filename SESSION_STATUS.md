@@ -73,18 +73,18 @@ Execute, validate, document, and present the **Two-Tier Topic Discovery Architec
 
 1. **Mathematical Exploration: Natural Distance Cut vs. Ward's Method**:
    - Evaluated Ward's minimum-variance agglomeration ($\Delta \text{ESS} = \frac{n_A n_B}{n_A + n_B} \|\mathbf{m}_A - \mathbf{m}_B\|^2$) and confirmed that Ward has a strong mathematical prior toward equal-mass spherical clusters, artificially fragmenting genuine high-volume historical genres (like 19th-century chivalric romance) and forcing disparate short lyrical motifs together.
-   - Evaluated **Centered Average Linkage** ($\tilde{\mathbf{c}} = \frac{\mathbf{c} - \boldsymbol{\mu}}{\|\mathbf{c} - \boldsymbol{\mu}\|}$) across dendrogram cutting thresholds $d \in [0.44, 0.60]$.
-   - Discovered that $d_{\text{cut}} = 0.54$ achieves the **global peak silhouette score of 0.250**, naturally producing **13 macro pillars** ($335 \le N \le 1,713$, Max/Min ratio 5.1x) with only 2 natural singletons (Whitman's Pelagic Maritime, Shelley's Italian Renaissance verse drama *The Cenci*).
-   - Confirmed why narrative chivalric romance naturally clusters at $N = 1,713$: constituent narrative facets merge at $d = 0.3554$, whereas distances to lyric short verse are $0.55–0.75$. The 19th century in Britain and America genuinely prioritized long narrative verse (comprising 68.2% of all words written across the corpus). The user confirmed: *"We must follow the data, even it cause in balance. Let stick with the cut value of 0.54"*.
+   - Evaluated **Centered Average Linkage** ($\tilde{\mathbf{c}} = \frac{\mathbf{c} - \boldsymbol{\mu}}{\|\mathbf{c} - \boldsymbol{\mu}\|}$) in 1,024-dimensional Jina-v3 embedding space.
+   - Identified that $d_{\text{cut}} = 0.61$ achieves the **global peak silhouette score of 0.185**, naturally producing **13 macro pillars** ($447 \le N \le 1,025$, Max/Min ratio 2.3x) across 50 detailed facets.
+   - Confirmed that narrative verse naturally distributes across coherent traditions (Macro 0 Chivalric Romance at $N = 874$, Macro 1 Dialect & Monologue at $N = 837$, Macro 6 Mountain Sublime at $N = 772$, Macro 12 Sacred Devotion at $N = 1,025$).
 
-2. **Codebase Implementation of $d_{\text{cut}} = 0.54$** (All Scripts Updated & Verified):
+2. **Codebase Implementation of $d_{\text{cut}} = 0.61$** (All Scripts Updated & Verified):
    - [scripts/30_run_two_tier_discovery.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/30_run_two_tier_discovery.py):
-     - Added `--distance-threshold 0.54` (default).
+     - Configured `--distance-threshold 0.61` (default).
      - Refined facet centroids across full corpus embeddings to incorporate boundary poems.
      - Implemented centered average linkage with `fcluster(linkage_mat, t=args.distance_threshold, criterion="distance")`.
      - Updated `SCHOLARLY_MACRO_TITLES` for all 13 natural pillars.
-     - Updated Tier 1.5 Sub-Genre export for Macro 0 (`two_tier_narrative_subgenres.csv`).
-     - Executed complete pipeline on GPU: 13 macro pillars, 45 facets, Macro $C_v = 0.4209$, Facet $C_v = 0.4569$, Cohesion = 0.8830, CompDist = 0.1191.
+     - Generated Tier 1.5 Sub-Macro catalog spanning all pillars (`two_tier_submacro_catalog.csv`, 30 movements).
+     - Executed complete pipeline on GPU: 13 macro pillars, 50 facets, 30 sub-macros, Macro $C_v = 0.4441$, Facet $C_v = 0.4167$, Cohesion = 0.8379, CompDist = 0.1169.
    - [scripts/31_generate_topic_hierarchy_svg.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/31_generate_topic_hierarchy_svg.py):
      - Configured coordinates, color palettes, and radiant glow radii for all 13 macro hubs.
      - Implemented general orbital placement for arbitrary facet counts ($n \ge 1$).
@@ -148,7 +148,7 @@ Execute, validate, document, and present the **Two-Tier Topic Discovery Architec
 
 6. **Complementary Multi-Perspective Visual Analytics Portfolio (4 New Modalities)**:
    - **Graph 1: Hierarchical Agglomeration Dendrogram** ([scripts/38_generate_hierarchical_dendrogram.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/38_generate_hierarchical_dendrogram.py)):
-     - Renders high-resolution PNG (300 DPI) and SVG visualizations establishing the empirical $d_{\text{cut}} = 0.54$ cut line (red dashed line) yielding the peak silhouette of 0.250 across all 45 facets.
+     - Renders high-resolution PNG (300 DPI) and SVG visualizations establishing the empirical $d_{\text{cut}} = 0.61$ cut line (red dashed line) yielding the peak silhouette of 0.185 across all 50 facets.
      - Assets: [outputs/topic_discovery/poetry_hierarchical_dendrogram.png](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_hierarchical_dendrogram.png) and [.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_hierarchical_dendrogram.svg).
    - **Graph 2: 2D Continuous Semantic Landscape** ([scripts/39_generate_semantic_landscape.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/39_generate_semantic_landscape.py)):
      - Projects all 8,955 poems onto a 2D UMAP manifold with alpha-blended scatter points, macro cluster centroids, and semi-transparent convex hulls.
@@ -166,7 +166,7 @@ Execute, validate, document, and present the **Two-Tier Topic Discovery Architec
    - **Proper Mathematical Typography (MathML Core & LaTeX)**:
      - Formulations in Section 2 render via native browser MathML (`<math display="block">`) with authentic mathematical signs: horizontal fraction bars (`<mfrac>`), stacked summation bounds ($\sum_{i=1}^N$), set operators ($\setminus$, $\cup$), Euclidean norms ($\|\mathbf{u}_i\|_2$), and subscripts/superscripts.
      - Interactive "View LaTeX Source" toggle on every card allowing scholars to inspect and copy raw LaTeX equations.
-     - Covers set-theoretic apparatus cleansing, global centering & spherical normalization, UMAP fuzzy cross-entropy, BM25-smoothed c-TF-IDF, Centered Average Linkage & Silhouette maximization ($d_{\text{cut}} = 0.54$), 3-tier tree decomposition ($M_0 \to M_{0.A}, M_{0.B}, M_{0.C}$), continuous cosine affinity & Shannon entropy, Herfindahl-Hirschman Index ($HHI$) & Historical Decadal Lift ($R_{k, d}$), two-layer LLM titling mapping, and visual analytics portfolio projections.
+     - Covers set-theoretic apparatus cleansing, global centering & spherical normalization, UMAP fuzzy cross-entropy, BM25-smoothed c-TF-IDF, Centered Average Linkage & Silhouette maximization ($d_{\text{cut}} = 0.61$), 3-tier tree decomposition ($M_0 \to M_{0.A}, M_{0.B}, M_{0.C}$), continuous cosine affinity & Shannon entropy, Herfindahl-Hirschman Index ($HHI$) & Historical Decadal Lift ($R_{k, d}$), two-layer LLM titling mapping, and visual analytics portfolio projections.
    - **Canonical Scientific References**:
      - 33 peer-reviewed citations hyperlinked on first mention to canonical publication venue / DOI / preprint: McGann (1991), Manning et al. (2008), Reimers & Gurevych (2019), Wang et al. (2020), Ethayarajh (2019), Radovanović et al. (2010), Mu & Viswanath (2018), McInnes et al. (2018), Campello et al. (2013), McInnes & Healy (2017), Röder et al. (2015), Grootendorst (2022), Robertson et al. (1994), Bird et al. (2009), Ward (1963), Sokal & Michener (1958), Rousseeuw (1987), Blei et al. (2003), Moretti (2005), Salton et al. (1975), Chow (1970), Shannon (1948), Hirschman (1945), Herfindahl (1950), Laakso & Taagepera (1979), Mimno et al. (2011), Bhatia et al. (2016), Meta AI (2024), Tufte (1983), Stasko & Zhang (2000), Bruls et al. (2000), Havre et al. (2002).
    - **Standalone & Offline-Ready**: 100% self-contained with embedded SVG flowchart, CSS/JS, and zero CDN scripts.
@@ -235,8 +235,8 @@ Standard single-tier topic models (e.g. classical LDA or flat BERTopic) fail whe
 
 To reconcile both scales, our system implements a **Two-Tier Inductive Architecture with Tier 1.5 Decomposition**:
 1. **Tier 2: Detailed Facets ($K = 45$)**: Fine-grained, data-driven sub-motifs, idiosyncratic rhetorical registers, and specialized motifs discovered bottom-up via density clustering in continuous embedding space.
-2. **Tier 1: Macro Pillars ($K = 13$)**: Higher-order, scholarly coherent thematic traditions formed by centered average linkage hierarchical agglomeration at $d_{\text{cut}} = 0.54$ (peak silhouette = 0.250).
-3. **Tier 1.5: Sub-Genre Resolution**: The 1,713-poem narrative romance pillar is organically decomposed into three distinct sub-genres (M0.A Chivalric Romance, M0.B Classical Myth, M0.C Victorian Verse Novel) without imposing artificial top-level splits.
+2. **Tier 1: Macro Pillars ($K = 13$)**: Higher-order, scholarly coherent thematic traditions formed by centered average linkage hierarchical agglomeration at $d_{\text{cut}} = 0.61$ (peak silhouette = 0.185).
+3. **Tier 1.5: Sub-Macro Aesthetic Movements ( = 30$)**: Intermediate thematic movements spanning all 13 pillars (e.g. M0 branches into M0.A Heroic Epic, M0.B Romantic Idealism, M0.C Victorian Verse Novel).
 4. **Two-Layer Titling Paradigm**: To avoid arbitrary or opaque naming, every macro and facet couples:
    - **Layer 1 (Scholarly Humanities Tradition)**: Canonical literary designation recognized by scholars (e.g., *Chivalric Romance, Epic Myth & Narrative Saga*).
    - **Layer 2 (Empirical Anchor Keywords)**: Top 3 distinctive c-TF-IDF keywords (`Marmion / King / Sea`) serving as verifiable empirical ground truth.
@@ -250,26 +250,26 @@ The topic discovery pipeline ([scripts/30_run_two_tier_discovery.py](file:///var
 ```
 [Raw Poems N=8,955]
        │
-       ▼ (SentenceTransformer all-MiniLM-L6-v2 on CUDA GPU)
-[Dense Embeddings e_i ∈ ℝ^384]
+       ▼ (jinaai/jina-embeddings-v3 (1,024D, 8,192 context) on CUDA GPU)
+[Dense Embeddings e_i ∈ ℝ^1024 (jina-embeddings-v3)]
        │
        ▼ (Isotropic Center-Subtraction: e_i - μ, Unit Normalization)
 [Whitened Unit Embeddings ẽ_i]
        │
-       ▼ (UMAP: 384D -> 5D, metric='cosine', n_neighbors=25)
+       ▼ (UMAP: 1,024D -> 5D, metric='cosine', n_neighbors=25)
 [Low-Dimensional Manifold]
        │
        ▼ (HDBSCAN: min_cluster_size=30, min_samples=2, selection='leaf')
-[45 Detailed Facets + Semantic Outlier Reduction (cos sim ≥ 0.50)]
+[50 Detailed Facets + Semantic Outlier Reduction (cos sim ≥ 0.50)]
        │
        ▼ (BM25 c-TF-IDF with CleanCountVectorizer: N-gram & Stem Deduplication)
-[Facet Keyword Profiles & Normalized Centroids C_k ∈ ℝ^384]
+[Facet Keyword Profiles & Normalized Centroids C_k ∈ ℝ^1024]
        │
-       ▼ (Centered Average Linkage Agglomeration with Natural Distance Cut d_cut = 0.54)
-[13 Natural Macro Pillars (Peak Silhouette Score = 0.250)]
+       ▼ (Centered Average Linkage Agglomeration with Natural Distance Cut d_cut = 0.61)
+[13 Natural Macro Pillars (Peak Silhouette Score = 0.185)]
        │
-       ▼ (Tier 1.5 Decomposition for Macro 0 into M0.A, M0.B, M0.C)
-[Narrative Sub-Genre Catalog]
+       ▼ (Tier 1.5 Intermediate Sub-Macro Decomposition: 30 Thematic Movements across all 13 Pillars)
+[30 Sub-Macro Aesthetic Movements (two_tier_submacro_catalog.csv)]
        │
        ▼ (Temperature Softmax Calibration τ_M=0.10, τ_F=0.08)
 [Calibrated Posteriors Pr(M|e), Pr(F|e), Priors Pr(M), Conditional Pr(F|M), Entropy H(M|e)]
@@ -281,16 +281,16 @@ The topic discovery pipeline ([scripts/30_run_two_tier_discovery.py](file:///var
 
 | Metric | Tier 2: Detailed Facets | Tier 1: Macro Pillars |
 | :--- | :--- | :--- |
-| **Topic Count ($K$)** | **45 Detailed Facets** | **13 Macro Thematic Pillars** |
+| **Topic Count ($K$)** | **50 Detailed Facets** | **13 Macro Thematic Pillars** |
 | **Gensim Topic Coherence ($C_v$)** | **0.4569** | **0.4209** |
-| **Intra-Pillar Cohesion** | — | **0.8830** |
-| **Nearest Competing Distance** | — | **0.1191** |
-| **Global Silhouette Score** | — | **0.250** (Peak at $d_{\text{cut}} = 0.54$) |
-| **Corpus Coverage** | 94.16% (523 noise outliers / 5.84%) | 100% continuous multi-label mapping |
-| **Theme Abstention Rate ($< 0.45$)** | — | **22.22%** (Rigorous non-forcing) |
-| **Active Density ($\ge 0.55$)** | — | **0.94 active macro themes / poem** |
-| **Mean Primary Probability** | 38.90% | 48.96% |
-| **Mean Prediction Entropy** | — | **2.2703 bits** |
+| **Intra-Pillar Cohesion** | — | **0.8379** |
+| **Nearest Competing Distance** | — | **0.1169** |
+| **Global Silhouette Score** | — | **0.185** (Peak at {\text{cut}} = 0.61$) |
+| **Corpus Coverage** | 95.98% (360 noise outliers / 4.02%) | 100% continuous multi-label mapping |
+| **Theme Abstention Rate ($< 0.45$)** | — | **36.28%** (Rigorous non-forcing) |
+| **Active Density ($\ge 0.55$)** | — | **0.44 active macro themes / poem** |
+| **Mean Primary Probability** | 39.65% | 41.17% |
+| **Mean Prediction Entropy** | — | **2.6660 bits** |
 
 ---
 
@@ -298,28 +298,28 @@ The topic discovery pipeline ([scripts/30_run_two_tier_discovery.py](file:///var
 
 | Macro ID | Scholarly Canonical Title | Empirical Keyword Anchor | Poems | Corpus Prior $\Pr(M)$ | Cohesion | Facets | Primary Canonical Poets |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **0** | Chivalric Romance, Epic Myth & Narrative Saga | `Marmion / King / Sea` | 1,713 | 0.1431 | 0.9180 | 8 | Scott, Morris, Tennyson, Shelley, Keats |
-| **1** | Dialect, Oral Ballad & Vernacular Monologue | `Right / Jes / Yer` | 853 | 0.1050 | 0.8510 | 3 | Dunbar, Kipling, Thomas Hood, Frost |
-| **2** | War, Liberty, Abolition & Pioneer Spirit | `Freedom / Battle / Pioneers` | 425 | 0.0608 | 0.8430 | 2 | Whittier, Whitman, Hemans, Wordsworth |
-| **3** | Italian Renaissance Verse Tragedy & Mythic Drama | `Beatrice / Rome / Lucretia` | 335 | 0.0579 | 1.0000 | 1 | Shelley (*The Cenci* / Beatrice), Arnold |
-| **4** | Realist Epitaphs & Victorian Social Satire | `Spoon River / Person / Young Lady` | 902 | 0.0841 | 0.8120 | 2 | Masters (*Spoon River*), Lear (*Nonsense*), Dickinson |
-| **5** | Seasonal Pastoral, Orchards & Arboreal Lyric | `Spring / Sing Song / Tree` | 750 | 0.0786 | 0.8400 | 4 | Dickinson, Frost, Teasdale, Keats |
-| **6** | Nocturne, Cosmos, Mountain Sublime & Waterways | `Stars / Dream / Averted Eye` | 669 | 0.0732 | 0.8390 | 6 | Teasdale, Shelley, Dickinson, Yeats, Coleridge |
-| **7** | Oceanic Voyages & Pelagic Maritime | `Sea / Ship / Sail` | 537 | 0.0712 | 1.0000 | 1 | Whitman (*Sea-Drift*), Teasdale, Coleridge |
-| **8** | Aesthetic Personas, Decadence & Theatrical Portraiture | `Helen / Doll / Pierrot` | 411 | 0.0586 | 0.8670 | 3 | Poe, Teasdale, Symons, Dobson, Dowson |
-| **9** | Romantic Passion, Roses & Aesthetic Lyricism | `Love / Roses / Kiss` | 759 | 0.0762 | 0.8590 | 3 | Teasdale, Millay, Dunbar, D.G. Rossetti |
-| **10** | Elegiac Mourning, Faith & Memento Mori | `Sorrow / Immortality / Camerado` | 637 | 0.0662 | 0.8690 | 5 | Wilcox, Hemans, Dickinson, Johnson, Whitman |
-| **11** | Avian Lyric, Harmonious Music & Choral Hymns | `Song / Music / Banner` | 472 | 0.0607 | 0.9100 | 4 | Hemans, Shelley (*Skylark*), Whitman |
-| **12** | Sacred Devotion, Italianate Sonnets & Calvary Faith | `Christ / Divine / Sonnet` | 492 | 0.0642 | 0.8710 | 3 | D.G. Rossetti (*House of Life*), C. Rossetti, Browning |
+| **0** | Chivalric Romance, Epic Myth & Narrative Saga |  | 874 | 0.0867 | 0.8679 | 3 | Hardy, Scott, Morris, Browning |
+| **1** | Dialect, Oral Ballad & Vernacular Monologue |  | 837 | 0.0853 | 0.8273 | 2 | Masters, Dunbar, Kipling, Frost |
+| **2** | War, Liberty, Abolition & Pioneer Spirit |  | 745 | 0.0819 | 0.8217 | 3 | Whitman, Whittier, Lowell, Bryant |
+| **3** | Italian Renaissance Verse Tragedy & Mythic Drama |  | 447 | 0.0645 | 0.8503 | 3 | Hemans, Shelley, Arnold, Swinburne |
+| **4** | Realist Epitaphs & Victorian Social Satire |  | 703 | 0.0764 | 0.8121 | 4 | Lear, Masters, Dickinson, Gilbert |
+| **5** | Seasonal Pastoral, Orchards & Arboreal Lyric |  | 582 | 0.0702 | 0.8358 | 6 | Dickinson, Frost, Teasdale, Bryant |
+| **6** | Nocturne, Cosmos, Mountain Sublime & Waterways |  | 772 | 0.0799 | 0.8296 | 5 | Teasdale, Shelley, Dickinson, Coleridge |
+| **7** | Oceanic Voyages & Pelagic Maritime |  | 736 | 0.0832 | 0.9110 | 2 | Hemans, Whitman, Coleridge, Longfellow |
+| **8** | Aesthetic Personas, Decadence & Theatrical Portraiture |  | 801 | 0.0822 | 0.8133 | 5 | Teasdale, Poe, Symons, Dowson |
+| **9** | Romantic Passion, Roses & Aesthetic Lyricism |  | 450 | 0.0655 | 0.8635 | 2 | Hemans, Teasdale, Millay, Rossetti |
+| **10** | Elegiac Mourning, Faith & Memento Mori |  | 482 | 0.0667 | 0.8281 | 3 | Hardy, Wilcox, Dickinson, Tennyson |
+| **11** | Avian Lyric, Harmonious Music & Choral Hymns |  | 501 | 0.0670 | 0.8337 | 2 | Hemans, Shelley, Whitman, Keats |
+| **12** | Sacred Devotion, Italianate Sonnets & Calvary Faith |  | 1,025 | 0.0907 | 0.7982 | 10 | Hemans, Rossetti, Browning, Hopkins |
 
 ---
 
 ## Files Created / Modified
 
 - [DEAD.md](file:///var/home/nir/workspace/english_poetry_pipeline/DEAD.md) & [DEAD.mt](file:///var/home/nir/workspace/english_poetry_pipeline/DEAD.mt) (Catalog of 34 inactive, legacy, duplicate, and review files slated for future deletion; retained per user instruction)
-- [SESSION_STATUS.md](file:///var/home/nir/workspace/english_poetry_pipeline/SESSION_STATUS.md) (Updated with full project state, theoretical reasoning, building workflow, $d_{\text{cut}} = 0.54$ validation, and mathematical formulations)
+- [SESSION_STATUS.md](file:///var/home/nir/workspace/english_poetry_pipeline/SESSION_STATUS.md) (Updated with full project state, theoretical reasoning, building workflow, $d_{\text{cut}} = 0.61$ validation, and mathematical formulations)
 - [poetry_topic_discovery.md](file:///var/home/nir/workspace/english_poetry_pipeline/poetry_topic_discovery.md) (Updated with distance cut sweep, rejection of Ward, 13 macro catalog, Tier 1.5 sub-genres, and complete visualization inventory)
-- [scripts/30_run_two_tier_discovery.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/30_run_two_tier_discovery.py) (Two-tier discovery script implementing centered average linkage with `--distance-threshold 0.54`, refined facet centroids, and 13-macro catalog export)
+- [scripts/30_run_two_tier_discovery.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/30_run_two_tier_discovery.py) (Two-tier discovery script implementing centered average linkage with `--distance-threshold 0.61`, refined facet centroids, and 13-macro catalog export)
 - [scripts/31_generate_topic_hierarchy_svg.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/31_generate_topic_hierarchy_svg.py) (Network visualization renderer with 13 macro hubs, generalized orbital placement, and dynamic semantic bridges)
 - [scripts/32_plot_macros_over_time.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/32_plot_macros_over_time.py) (Temporal trajectory renderer for PNG and SVG updated to 13 macros and 5x3 small multiples grid)
 - [scripts/33_plot_macro_pie_chart.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/33_plot_macro_pie_chart.py) (Macro pie and donut chart generator for PNG and SVG updated to 13 macros)
@@ -329,7 +329,7 @@ The topic discovery pipeline ([scripts/30_run_two_tier_discovery.py](file:///var
 - [models/poetry_two_tier_safetensors/](file:///var/home/nir/workspace/english_poetry_pipeline/models/poetry_two_tier_safetensors/) (Serialized safetensors model)
 - [data/topics/two_tier_macro_catalog.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/two_tier_macro_catalog.csv) (13 Macro Pillars catalog with two-layer titles and clean keyword anchors)
 - [data/topics/two_tier_narrative_subgenres.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/two_tier_narrative_subgenres.csv) (Tier 1.5 sub-genre catalog decomposing Macro 0 into M0.A Chivalric Romance, M0.B Classical Myth, and M0.C Victorian Verse Novel)
-- [data/topics/two_tier_detailed_catalog.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/two_tier_detailed_catalog.csv) (45 Detailed Facets catalog with cleaned labels)
+- [data/topics/two_tier_detailed_catalog.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/two_tier_detailed_catalog.csv) (50 Detailed Facets catalog with cleaned labels)
 - [data/topics/two_tier_hierarchy_crosswalk.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/two_tier_hierarchy_crosswalk.csv) (Facet-to-macro crosswalk)
 - [data/topics/two_tier_assignments_all.parquet](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/two_tier_assignments_all.parquet) & [data/topics/two_tier_assignments_all.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/two_tier_assignments_all.csv) (Document assignments with scholarly titles and keywords)
 - [data/topics/two_tier_decadal_trends.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/two_tier_decadal_trends.csv) (Decadal trends and historical lift across 1790s–1920s)
@@ -340,8 +340,8 @@ The topic discovery pipeline ([scripts/30_run_two_tier_discovery.py](file:///var
 - [data/topics/polythematic_hybrid_poems.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/polythematic_hybrid_poems.csv) & [data/topics/polythematic_hybrid_poems.parquet](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/polythematic_hybrid_poems.parquet) (3,182 polythematic poems with dual-active tags, boundary margins, and hybrid tradition pairs)
 - [scripts/37_synthesize_scholarly_titles.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/37_synthesize_scholarly_titles.py) (Local LLM titling engine synthesizing short titles [2–3 words] and subtitles [3–6 words] via Ollama `llama3`)
 - [data/topics/synthesized_scholarly_titles.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/synthesized_scholarly_titles.csv) & [.json](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/synthesized_scholarly_titles.json) (Catalog of synthesized scholarly short titles and subtitles for all 88 entities)
-- [scripts/38_generate_hierarchical_dendrogram.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/38_generate_hierarchical_dendrogram.py) (Hierarchical clustering dendrogram renderer establishing $d_{\text{cut}} = 0.54$ threshold line)
-- [outputs/topic_discovery/poetry_hierarchical_dendrogram.png](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_hierarchical_dendrogram.png) & [.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_hierarchical_dendrogram.svg) (High-resolution dendrogram visualization of 45 facets agglomerating into 13 macro pillars)
+- [scripts/38_generate_hierarchical_dendrogram.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/38_generate_hierarchical_dendrogram.py) (Hierarchical clustering dendrogram renderer establishing $d_{\text{cut}} = 0.61$ threshold line)
+- [outputs/topic_discovery/poetry_hierarchical_dendrogram.png](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_hierarchical_dendrogram.png) & [.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_hierarchical_dendrogram.svg) (High-resolution dendrogram visualization of 50 facets agglomerating into 13 macro pillars)
 - [scripts/39_generate_semantic_landscape.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/39_generate_semantic_landscape.py) (2D continuous semantic landscape renderer mapping 8,955 poems via UMAP)
 - [outputs/topic_discovery/poetry_corpus_semantic_map.png](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_corpus_semantic_map.png) & [.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_corpus_semantic_map.html) (2D UMAP projection mapping all 8,955 poems with macro centroids, hulls, and hover details)
 - [scripts/40_generate_similarity_heatmap.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/40_generate_similarity_heatmap.py) (Cosine similarity heatmap renderer for $13 \times 13$ and $45 \times 45$ affinity matrices)
