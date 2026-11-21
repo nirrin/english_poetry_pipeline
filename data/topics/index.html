@@ -1025,17 +1025,7 @@
     <!-- TAB 2: Topic Hierarchy Explorer -->
     <div id="pane-hierarchy" class="view-pane">
       <div class="iframe-container">
-        <div class="pane-toolbar" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
-          <div class="toolbar-hint" style="font-size: 11.5px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-            <span style="font-weight: 700; color: #FFFFFF;">📐 Topic Hierarchy Metric Guide:</span>
-            <span><strong style="color: #38BDF8;">Corpus Prior <math display="inline"><mo>Pr</mo><mo>(</mo><mi>M</mi><mo>)</mo></math></strong> = continuous expected probability across all 8,955 poems</span>
-            <span style="color: var(--border-light);">·</span>
-            <span><strong style="color: #34D399;">Cohesion <math display="inline"><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">c</mi><mi>i</mi></msub><mo>,</mo><msub><mi mathvariant="bold">c</mi><mi>j</mi></msub><mo>)</mo></math></strong> = mean pairwise cosine similarity between facet centroids</span>
-            <span style="color: var(--border-light);">·</span>
-            <span><strong style="color: #C084FC;">Macro Cond <math display="inline"><mo>Pr</mo><mo>(</mo><mi>F</mi><mo>∣</mo><mi>M</mi><mo>)</mo></math></strong> = facet conditional share within its parent pillar (sums to 100%)</span>
-            <span style="color: var(--border-light);">·</span>
-            <span><strong style="color: #FB923C;">Share &gt; 100%</strong> = occurs when sub-macros pool cross-macro facets or multi-label verses</span>
-          </div>
+        <div class="pane-toolbar">
           <button class="tool-btn" onclick="toggleFullScreen('frame-hierarchy')">⛶ Fullscreen</button>
         </div>
         <iframe id="frame-hierarchy" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
