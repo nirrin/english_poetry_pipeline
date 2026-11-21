@@ -1236,15 +1236,27 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
     .tag-cond {{ background: rgba(168, 85, 247, 0.15); color: #C084FC; border: 1px solid rgba(168, 85, 247, 0.3); }}
     .tag-share {{ background: rgba(251, 146, 60, 0.15); color: #FB923C; border: 1px solid rgba(251, 146, 60, 0.3); }}
 
-    .guide-formula {{
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      background: rgba(0, 0, 0, 0.35);
+    .guide-item math {{
+      font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", KaTeX_Math, serif;
+      letter-spacing: 0;
+    }}
+
+    .guide-item math[display="block"] {{
+      display: block;
+      margin: 8px 0 12px;
+      padding: 10px 14px;
+      background: rgba(0, 0, 0, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      color: #E2E8F0;
       overflow-x: auto;
+      font-size: 0.95rem;
+      color: #F1F5F9;
+    }}
+
+    .guide-item math[display="inline"] {{
+      display: inline;
+      font-size: 0.96em;
+      color: var(--text-bright);
     }}
 
     .guide-item p {{
@@ -1390,13 +1402,38 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
           <div class="guide-item">
             <div class="guide-item-header">
               <span class="guide-tag tag-prior">Corpus Prior</span>
-              <h4>Corpus Prior Probability Pr(M) &amp; Pr(F)</h4>
+              <h4>Corpus Prior Probability <math display="inline"><mo>Pr</mo><mo>(</mo><mi>M</mi><mo>)</mo></math> &amp; <math display="inline"><mo>Pr</mo><mo>(</mo><mi>F</mi><mo>)</mo></math></h4>
             </div>
-            <div class="guide-formula">
-              Pr(M_k) = (1/N) ∑_i Softmax(cos(e_i, c_k) / τ)
-            </div>
-            <p><strong>What it measures:</strong> The unconditioned, corpus-wide expected probability mass of drawing a poem associated with Macro Pillar <em>k</em> or Granular Facet <em>j</em> across all 8,955 poems (evaluated with calibrated temperature τ = 0.10 for macros, τ = 0.08 for facets).</p>
-            <p><strong>Contrast with Discrete Count %:</strong> Discrete poem percentage (N_k / N) only tallies poems where Macro <em>k</em> is the single discrete argmax primary topic. The Corpus Prior integrates continuous softmax affinities across the entire corpus, properly capturing polythematic secondary affinities and downweighting abstained verses.</p>
+            <math display="block">
+              <mtable columnalign="left" displaystyle="true">
+                <mtr>
+                  <mtd>
+                    <mo>Pr</mo><mo>(</mo><msub><mi>M</mi><mi>k</mi></msub><mo>)</mo>
+                    <mo>=</mo>
+                    <mfrac><mn>1</mn><mi>N</mi></mfrac>
+                    <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+                    <mfrac>
+                      <mrow><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><mi>k</mi></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>macro</mtext></msub></mrow></mfenced></mrow>
+                      <mrow><munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>0</mn></mrow><mn>12</mn></munderover><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><mi>m</mi></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>macro</mtext></msub></mrow></mfenced></mrow>
+                    </mfrac>
+                  </mtd>
+                </mtr>
+                <mtr>
+                  <mtd>
+                    <mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mi>j</mi></msub><mo>)</mo>
+                    <mo>=</mo>
+                    <mfrac><mn>1</mn><mi>N</mi></mfrac>
+                    <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+                    <mfrac>
+                      <mrow><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><msub><mi>F</mi><mi>j</mi></msub></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>facet</mtext></msub></mrow></mfenced></mrow>
+                      <mrow><munderover><mo>∑</mo><mrow><mi>f</mi><mo>=</mo><mn>0</mn></mrow><mn>49</mn></munderover><mo>exp</mo><mfenced><mrow><mo>cos</mo><mo>(</mo><msub><mi mathvariant="bold">e</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><msub><mi>F</mi><mi>f</mi></msub></msub><mo>)</mo><mo>/</mo><msub><mi>τ</mi><mtext>facet</mtext></msub></mrow></mfenced></mrow>
+                    </mfrac>
+                  </mtd>
+                </mtr>
+              </mtable>
+            </math>
+            <p><strong>What it measures:</strong> The unconditioned expected probability mass of drawing a poem associated with Macro Pillar <math display="inline"><msub><mi>M</mi><mi>k</mi></msub></math> or Granular Facet <math display="inline"><msub><mi>F</mi><mi>j</mi></msub></math> across all <math display="inline"><mi>N</mi><mo>=</mo><mn>8,955</mn></math> poems (calibrated at <math display="inline"><msub><mi>τ</mi><mtext>macro</mtext></msub><mo>=</mo><mn>0.10</mn></math> and <math display="inline"><msub><mi>τ</mi><mtext>facet</mtext></msub><mo>=</mo><mn>0.08</mn></math>).</p>
+            <p><strong>Contrast with Discrete Count %:</strong> Discrete share (<math display="inline"><msub><mi>N</mi><mi>k</mi></msub><mo>/</mo><mi>N</mi></math>) tallies only poems where Macro <math display="inline"><mi>k</mi></math> is the single discrete <math display="inline"><mo>arg</mo><mo>max</mo></math> winner. The Corpus Prior integrates continuous softmax affinities across the entire corpus, capturing secondary affinities of polythematic verses and downweighting abstentions.</p>
           </div>
 
           <!-- Card 2: Cohesion -->
@@ -1405,37 +1442,87 @@ def render_html(tree: List[Dict[str, Any]], facet_data_map: Dict[int, Dict[str, 
               <span class="guide-tag tag-cohesion">Cohesion</span>
               <h4>Intra-Pillar Semantic Cohesion</h4>
             </div>
-            <div class="guide-formula">
-              Cohesion(M_k) = [2 / (|F_k|(|F_k|-1))] ∑_{{i &lt; j}} cos(c_i, c_j)
-            </div>
-            <p><strong>What it measures:</strong> The average pairwise cosine similarity between all constituent granular facet centroids belonging to that macro pillar in 1,024-dimensional Jina-v3 semantic hyperspace (1.0 for single-facet pillars).</p>
-            <p><strong>Interpretation:</strong> Ranges from 0.0 to 1.0 (corpus mean = 0.838). High values (0.82 to 0.89) prove that the constituent sub-movements clustered into the macro pillar occupy a tight, contiguous geometric basin on the unit hypersphere, verifying an authentic unified literary tradition.</p>
+            <math display="block">
+              <mrow>
+                <mtext>Cohesion</mtext><mo>(</mo><msub><mi>M</mi><mi>k</mi></msub><mo>)</mo>
+                <mo>=</mo>
+                <mfrac>
+                  <mn>2</mn>
+                  <mrow><mo>|</mo><msub><mi>F</mi><mi>k</mi></msub><mo>|</mo><mo>·</mo><mo>(</mo><mo>|</mo><msub><mi>F</mi><mi>k</mi></msub><mo>|</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow>
+                </mfrac>
+                <munder><mo>∑</mo><mrow><msub><mi>f</mi><mi>i</mi></msub><mo>&lt;</mo><msub><mi>f</mi><mi>j</mi></msub><mo>∈</mo><msub><mi>F</mi><mi>k</mi></msub></mrow></munder>
+                <mo>cos</mo><mfenced><mrow><msub><mi mathvariant="bold">c</mi><msub><mi>f</mi><mi>i</mi></msub></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">c</mi><msub><mi>f</mi><mi>j</mi></msub></msub></mrow></mfenced>
+                <mspace width="1em"/>
+                <mo>∈</mo>
+                <mo>[</mo><mn>0.0</mn><mo>,</mo><mspace width="0.2em"/><mn>1.0</mn><mo>]</mo>
+              </mrow>
+            </math>
+            <p><strong>What it measures:</strong> The average pairwise cosine similarity between all constituent granular facet centroids belonging to Macro Pillar <math display="inline"><msub><mi>M</mi><mi>k</mi></msub></math> in 1,024-dimensional Jina-v3 semantic space (<math display="inline"><mn>1.0</mn></math> for single-facet pillars).</p>
+            <p><strong>Interpretation:</strong> Ranges from <math display="inline"><mn>0.0</mn></math> to <math display="inline"><mn>1.0</mn></math> (corpus mean = <math display="inline"><mn>0.838</mn></math>). High values (<math display="inline"><mn>0.82</mn></math> to <math display="inline"><mn>0.89</mn></math>) prove that constituent sub-movements occupy a tight, contiguous geometric basin on the unit hypersphere, validating that the pillar represents a cohesive literary tradition.</p>
           </div>
 
           <!-- Card 3: Macro Cond -->
           <div class="guide-item">
             <div class="guide-item-header">
               <span class="guide-tag tag-cond">Macro Cond</span>
-              <h4>Conditional Probability in Macro Pr(F | M)</h4>
+              <h4>Conditional Probability in Macro <math display="inline"><mo>Pr</mo><mo>(</mo><mi>F</mi><mo>∣</mo><mi>M</mi><mo>)</mo></math></h4>
             </div>
-            <div class="guide-formula">
-              Pr(F_j | M_k) = Pr(F_j) / ∑_{{f ∈ M_k}} Pr(F_f)
-            </div>
-            <p><strong>What it measures:</strong> The relative proportion of thematic probability mass that a granular leaf facet contributes to its parent macro pillar.</p>
-            <p><strong>Interpretation:</strong> Across all constituent facets of any given macro pillar, `macro cond` sums to exactly 100.0%. For example, 58.8% macro cond indicates that this specific facet accounts for 58.8% of its parent macro pillar's volume.</p>
+            <math display="block">
+              <mrow>
+                <mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mi>j</mi></msub><mo>∣</mo><msub><mi>M</mi><mi>k</mi></msub><mo>)</mo>
+                <mo>=</mo>
+                <mfrac>
+                  <mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mi>j</mi></msub><mo>)</mo></mrow>
+                  <mrow><munder><mo>∑</mo><mrow><mi>f</mi><mo>∈</mo><msub><mi>M</mi><mi>k</mi></msub></mrow></munder><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mi>f</mi></msub><mo>)</mo></mrow>
+                </mfrac>
+                <mo>,</mo>
+                <mspace width="2em"/>
+                <munder><mo>∑</mo><mrow><mi>f</mi><mo>∈</mo><msub><mi>M</mi><mi>k</mi></msub></mrow></munder><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mi>f</mi></msub><mo>∣</mo><msub><mi>M</mi><mi>k</mi></msub><mo>)</mo>
+                <mo>≡</mo>
+                <mn>1.000</mn>
+                <mspace width="0.4em"/>
+                <mo>(</mo><mn>100</mn><mo>%</mo><mo>)</mo>
+              </mrow>
+            </math>
+            <p><strong>What it measures:</strong> The relative proportion of thematic probability mass that a granular facet contributes to its parent macro pillar.</p>
+            <p><strong>Interpretation:</strong> Across all constituent facets of any given macro pillar, <math display="inline"><mtext>macro cond</mtext></math> sums to exactly <math display="inline"><mn>100.0</mn><mo>%</mo></math>. For example, <math display="inline"><mn>58.8</mn><mo>%</mo></math> indicates that this facet accounts for <math display="inline"><mn>58.8</mn><mo>%</mo></math> of its parent macro pillar's total volume.</p>
           </div>
 
           <!-- Card 4: Share > 100% -->
           <div class="guide-item">
             <div class="guide-item-header">
               <span class="guide-tag tag-share">Share &gt; 100%</span>
-              <h4>Why Sub-Macro Share Sometimes Exceeds 100%</h4>
+              <h4>Why Sub-Macro Share Sometimes Exceeds <math display="inline"><mn>100</mn><mo>%</mo></math></h4>
             </div>
-            <div class="guide-formula">
-              Share(S_a) = ∑_{{j ∈ S_a}} Pr(F_j | M_{{parent(j)}})  [Disjoint Denominators]
-            </div>
-            <p><strong>1. Cross-Macro Conditioning:</strong> In the sub-macro catalog, exploratory sub-genres (such as M0.A Chivalric Romance &amp; Ballad Saga) synthesize fine-grained facets that span related poetic traditions across multiple macro clusters. Because each facet's conditional probability was computed relative to its own parent cluster's denominator (e.g. Pr(F1|M9)=58.8% + Pr(F8|M0)=36.7% + Pr(F9|M12)=8.4% = 103.8%), summing across differing conditioning sets produces a total not mathematically bounded by 100%.</p>
-            <p><strong>2. Polythematic Multi-Label Overlap:</strong> In continuous topic discovery, 35.5% of poems (3,182 poems) bridge multiple literary movements. When poems possess dual membership across intersecting sub-genres, cumulative poem count across sub-macros can naturally exceed the single-label discrete count of the parent pillar.</p>
+            <math display="block">
+              <mtable columnalign="left" displaystyle="true">
+                <mtr>
+                  <mtd>
+                    <mtext>Share</mtext><mo>(</mo><msub><mi>S</mi><mi>a</mi></msub><mo>)</mo>
+                    <mo>=</mo>
+                    <munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>S</mi><mi>a</mi></msub></mrow></munder>
+                    <mo>Pr</mo><mfenced><mrow><msub><mi>F</mi><mi>j</mi></msub><mo>∣</mo><msub><mi>M</mi><mrow><mtext>parent</mtext><mo>(</mo><mi>j</mi><mo>)</mo></mrow></msub></mrow></mfenced>
+                    <mspace width="1.5em"/>
+                    <mo>[</mo><mtext>Disjoint Denominators</mtext><mo>]</mo>
+                  </mtd>
+                </mtr>
+                <mtr>
+                  <mtd>
+                    <mtext>Example M0.A</mtext><mo>:</mo>
+                    <mspace width="0.5em"/>
+                    <munder><munder><mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>1</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>9</mn></msub><mo>)</mo></mrow><mo>⏟</mo></munder><mrow><mn>58.8</mn><mo>%</mo></mrow></munder>
+                    <mo>+</mo>
+                    <munder><munder><mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>8</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>0</mn></msub><mo>)</mo></mrow><mo>⏟</mo></munder><mrow><mn>36.7</mn><mo>%</mo></mrow></munder>
+                    <mo>+</mo>
+                    <munder><munder><mrow><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>9</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>12</mn></msub><mo>)</mo></mrow><mo>⏟</mo></munder><mrow><mn>8.4</mn><mo>%</mo></mrow></munder>
+                    <mo>=</mo>
+                    <mn>103.8</mn><mo>%</mo>
+                  </mtd>
+                </mtr>
+              </mtable>
+            </math>
+            <p><strong>1. Cross-Macro Conditioning:</strong> In the sub-macro catalog, exploratory sub-genres (such as M0.A <em>Chivalric Romance &amp; Ballad Saga</em>) synthesize fine-grained facets that span related poetic traditions across multiple macro clusters. Because each facet's conditional probability was computed relative to its own parent cluster's denominator (<math display="inline"><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>1</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>9</mn></msub><mo>)</mo><mo>=</mo><mn>58.8</mn><mo>%</mo></math>, <math display="inline"><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>8</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><mn>36.7</mn><mo>%</mo></math>, <math display="inline"><mo>Pr</mo><mo>(</mo><msub><mi>F</mi><mn>9</mn></msub><mo>∣</mo><msub><mi>M</mi><mn>12</mn></msub><mo>)</mo><mo>=</mo><mn>8.4</mn><mo>%</mo></math>), summing across differing conditioning sets produces a total not mathematically bounded by <math display="inline"><mn>100</mn><mo>%</mo></math>.</p>
+            <p><strong>2. Polythematic Multi-Label Overlap:</strong> In continuous topic discovery, <math display="inline"><mn>35.5</mn><mo>%</mo></math> of poems (<math display="inline"><mn>3,182</mn></math> poems) bridge multiple literary movements. When poems possess dual membership across intersecting sub-genres, cumulative poem count across sub-macros can naturally exceed the single-label discrete count of the parent pillar.</p>
           </div>
         </div>
       </div>
