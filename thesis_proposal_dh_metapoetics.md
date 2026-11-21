@@ -104,10 +104,65 @@ For each decade $d \in \{1790\text{s}, \dots, 1920\text{s}\}$, the following met
    $$R_{\text{craft/bard}}(d) = \frac{\sum_{i} \mathbb{I}(\text{contains } \mathcal{L}_{\text{craft}})}{\sum_{i} \mathbb{I}(\text{contains } \mathcal{L}_{\text{bard}}) + \epsilon}$$
 3. **Lift and Relative Salience**: Measuring how many times more (or less) frequent meta-poetry is in decade $d$ relative to corpus-wide prior expectations.
 
-### Phase 3: Topic Model Cross-Referencing
-The study leverages the existing two-tier neural topic model generated in the pipeline:
-* **Facet 29 (*Poet’s Artisan / Letter & Poet*)**: Tracing how unsupervised density clustering automatically groups poems focusing on the manual labor of writing.
-* **Macro 12 / Facet 04 (*Avian Lyricism / Bird & Song*)**: Quantifying the presence and eventual decline of the singing bird as a proxy for the poet.
+### Phase 3: Hierarchical Topic Taxonomy Mapping (Macros, Sub-Macros, and Facets)
+The study maps meta-poetic verse directly across the project's two-tier neural topic discovery architecture, identifying the exact structural nodes where authorial self-reflection is concentrated:
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│             HIERARCHICAL MAPPING OF META-POETIC TAXONOMY               │
+├────────────────────────────────────────────────────────────────────────┤
+│ Macro M02: Dialect, Oral Ballad & Vernacular Monologue                 │
+│   └── Sub-Macro M1.C: Victorian Verse Novel & Dramatic Persona         │
+│         └── Facet 29: Poet's Artisan (Letter / Poet / Small)           │
+├────────────────────────────────────────────────────────────────────────┤
+│ Macro M12: Avian Lyric, Harmonious Music & Choral Hymns                │
+│   ├── Sub-Macro M12.A: Romantic Birdsong & Avian Odes                  │
+│   │     └── Facet 04: Avian Lyricism (Bird / Song / Skylark)           │
+│   └── Sub-Macro M12.C: Communal Song & Ballad Refrains                 │
+│         └── Facet 18: Harmonious Choral Lyric (Music / Song / Lyre)    │
+├────────────────────────────────────────────────────────────────────────┤
+│ Macro M09: Aesthetic Personas, Decadence & Theatrical Portraiture      │
+│   └── Sub-Macro M9.C: Bohemian Pierrot & Theatrical Harlequinade       │
+│         └── Facet 28: Sleeping Solace & Aesthetic Isolation            │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+#### 1. Core Meta-Poetic Facets (Fine-Grained Micro-Thematics)
+* **Facet 29: *Poet’s Artisan / Vernacular Monologue & Self-Reflection*** (Label: `Letter / Poet / Small`):
+  * *Parent Macro*: **M02** (*Dialect, Oral Ballad & Vernacular Monologue*)
+  * *Top Keywords*: `poet, letter, small, poets, poetry, artist, crispin, eugene`
+  * *Poem Volume*: 157 poems
+  * *Key Canonical Authors*: Walt Whitman (15), W.B. Yeats (11), Percy Bysshe Shelley (10), Ezra Pound (9), Marianne Moore (8), Edwin Arlington Robinson (8), John Keats.
+  * *Sample Texts*: Keats’ *"Specimen of an Induction to a Poem"*, Whitman’s *"Poets to Come"*, Marianne Moore’s *"Poetry"*.
+  * *Literary Function*: The primary, dedicated meta-poetic cluster in the taxonomy, capturing the manual labor of verse, literary letters, and the identity of the poet.
+* **Facet 18: *Harmonious Choral Lyric / Music & Lyre*** (Label: `Music / Christmas / Song`):
+  * *Parent Macro*: **M12** (*Avian Lyric, Harmonious Music & Choral Hymns*)
+  * *Top Keywords*: `music, song, lyre, songs, sweet, sound, voice, singing, lute, chord`
+  * *Poem Volume*: 114 poems
+  * *Key Canonical Authors*: Paul Laurence Dunbar (22), Walt Whitman (7), Felicia Hemans (5), John Keats.
+  * *Sample Texts*: Whitman’s *"I Hear America Singing"*, Keats’ *"To My Brothers"*.
+  * *Literary Function*: Meta-poetry operating through musical metaphor, performance, the classical lyre, and the lute.
+* **Facet 04: *Romantic Birdsong & Avian Odes*** (Label: `Bird / Coo / Nest`):
+  * *Parent Macro*: **M12** (*Avian Lyric, Harmonious Music & Choral Hymns*)
+  * *Top Keywords*: `bird, song, sing, wing, skylark, nightingale, feathers`
+  * *Key Texts*: Shelley’s *"To a Skylark"*, Keats’ *"Ode to a Nightingale"*.
+  * *Literary Function*: The classical Romantic convention where singing birds serve as immortal, effortless alter-egos highlighting the struggle of human verse.
+
+#### 2. Sub-Macros (Mid-Tier Sub-Genres)
+* **Sub-Macro M1.C: *Victorian Verse Novel & Dramatic Persona*** (Subtitle: *Vanity, Artisan Poet & Temporal Reflection*; Facets 27, 29, 39):
+  * *Exemplars*: Elizabeth Barrett Browning’s *Aurora Leigh* (the definitive Victorian verse novel on the education and vocational struggles of a woman poet).
+* **Sub-Macro M12.A: *Romantic Birdsong & Avian Odes***:
+  * Tracing the transition from Romantic nature music to Victorian/Modernist skepticism.
+* **Sub-Macro M9.C: *Bohemian Pierrot & Theatrical Harlequinade***:
+  * 1890s Decadent meta-verse (Arthur Symons, Ernest Dowson) figuring the poet as a masked theatrical performer (*l'art pour l'art*).
+
+#### 3. Parent Macro Anchors
+* **Macro M02: *Dialect, Oral Ballad & Vernacular Monologue*** (`Spoon / Letter / Poet`):
+  * Anchors modern, secularized, and technical meta-poetry (Whitman, Masters, Pound, Moore).
+* **Macro M12: *Avian Lyric, Harmonious Music & Choral Hymns*** (`Music / Christmas / Song`):
+  * Anchors the classical, musical, and transcendental meta-poetry of the Romantic and Victorian eras.
+* **Macro M09: *Aesthetic Personas, Decadence & Theatrical Portraiture*** (`Moon / Night / Osseo`):
+  * Anchors late-Victorian aesthetic autonomy and the defense of artificiality against industrial utility.
 
 ---
 
