@@ -220,7 +220,31 @@ def generate_dendrogram_plot(
     logger.info("Saving SVG dendrogram to %s...", SVG_PATH)
     fig.savefig(SVG_PATH, format="svg", facecolor=fig.get_facecolor(), edgecolor="none")
     plt.close(fig)
+
+    # Post-process SVG to tag leaf ticks and legend items with data-macro-id
+    logger.info("Tagging dendrogram SVG elements with data-macro-id...")
+    tag_dendrogram_svg(SVG_PATH, facet_to_macro)
+    data_svg_path = DATA_DIR / SVG_PATH.name
+    data_svg_path.write_text(SVG_PATH.read_text(encoding="utf-8"), encoding="utf-8")
     logger.info("Dendrogram visualizations successfully created.")
+
+
+def tag_dendrogram_svg(svg_path: Path, facet_to_macro: Dict[int, int]) -> None:
+    import re
+    text = svg_path.read_text(encoding="utf-8")
+
+    def replace_xtick(m):
+        chunk = m.group(0)
+        gid = m.group(2)
+        fm = re.search(r'<!--\s*F(\d+):', chunk)
+        if fm:
+            fid = int(fm.group(1))
+            mid = facet_to_macro.get(fid, 0)
+            return chunk.replace(f'<g id="{gid}"', f'<g id="{gid}" data-macro-id="{mid}" data-facet-id="{fid}"')
+        return chunk
+
+    text = re.sub(r'(<g id="(xtick_\d+)">[\s\S]*?<!--\s*F\d+:[\s\S]*?</g>\s*</g>)', replace_xtick, text)
+    svg_path.write_text(text, encoding="utf-8")
 
 
 def main():

@@ -201,7 +201,41 @@ def generate_heatmap_figure(
     logger.info("Saving SVG heatmap to %s...", SVG_PATH)
     fig.savefig(SVG_PATH, format="svg", facecolor=fig.get_facecolor(), edgecolor="none", bbox_inches="tight")
     plt.close(fig)
+
+    # Post-process SVG to tag axis ticks with data-macro-id and data-facet-id
+    logger.info("Tagging heatmap SVG elements with data-macro-id...")
+    tag_heatmap_svg(SVG_PATH)
+    data_svg_path = DATA_DIR / SVG_PATH.name
+    data_svg_path.write_text(SVG_PATH.read_text(encoding="utf-8"), encoding="utf-8")
     logger.info("Similarity Heatmap visualizations complete.")
+
+
+def tag_heatmap_svg(svg_path: Path) -> None:
+    import re
+    text = svg_path.read_text(encoding="utf-8")
+
+    def repl_m(m):
+        chunk = m.group(0)
+        gid = m.group(2)
+        mm = re.search(r'<!--\s*M(\d+):', chunk)
+        if mm:
+            mid = int(mm.group(1))
+            return chunk.replace(f'<g id="{gid}"', f'<g id="{gid}" data-macro-id="{mid}"')
+        return chunk
+
+    def repl_f(m):
+        chunk = m.group(0)
+        gid = m.group(2)
+        fm = re.search(r'<!--\s*F(\d+)\s*\(M(\d+)\):', chunk)
+        if fm:
+            fid = int(fm.group(1))
+            mid = int(fm.group(2))
+            return chunk.replace(f'<g id="{gid}"', f'<g id="{gid}" data-macro-id="{mid}" data-facet-id="{fid}"')
+        return chunk
+
+    text = re.sub(r'(<g id="([xy]tick_\d+)">[\s\S]*?<!--\s*M\d+:[\s\S]*?</g>\s*</g>)', repl_m, text)
+    text = re.sub(r'(<g id="([xy]tick_\d+)">[\s\S]*?<!--\s*F\d+\s*\(M\d+\):[\s\S]*?</g>\s*</g>)', repl_f, text)
+    svg_path.write_text(text, encoding="utf-8")
 
 
 def main():

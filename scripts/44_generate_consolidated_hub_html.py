@@ -34,6 +34,14 @@ INDEX_OUTPUT = TOPICS_DIR / "index.html"
 INDEX_MIRROR = DATA_TOPICS_DIR / "index.html"
 
 
+def resolve_topic_file(filename: str) -> Optional[Path]:
+    for d in [TOPICS_DIR, DATA_TOPICS_DIR]:
+        p = d / filename
+        if p.exists():
+            return p
+    return None
+
+
 def safe_json_html_embed(text: str) -> str:
     """Safely encode HTML content into a JSON string literal for inline JS embedding."""
     encoded = json.dumps(text, ensure_ascii=False)
@@ -285,11 +293,17 @@ def generate_consolidated_hub() -> None:
     embedded_svgs = {}
     for key, info in svg_files.items():
         spath = info["path"]
+        if not spath.exists():
+            resolved = resolve_topic_file(spath.name)
+            if resolved:
+                spath = resolved
         if spath.exists():
             with open(spath, "r", encoding="utf-8") as f:
                 raw_svg = f.read()
                 # Strip XML declaration if present
                 raw_svg = re.sub(r'<\?xml[^>]*\?>', '', raw_svg).strip()
+                # Strip embedded scripts from SVG to prevent conflicts with hub pan-zoom controller
+                raw_svg = re.sub(r'<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>', '', raw_svg, flags=re.IGNORECASE).strip()
                 embedded_svgs[key] = {
                     "title": info["title"],
                     "desc": info["desc"],
@@ -306,35 +320,35 @@ def generate_consolidated_hub() -> None:
             }
 
     # 3. Read LLM Scholarly Evaluation Report
-    report_path = TOPICS_DIR / "session_scholarly_query_report_qwen14b.md"
+    report_path = resolve_topic_file("session_scholarly_query_report_qwen14b.md")
     llm_report_cards = "<p>No LLM report found.</p>"
-    if report_path.exists():
+    if report_path and report_path.exists():
         with open(report_path, "r", encoding="utf-8") as f:
             llm_report_md = f.read()
             llm_report_cards = markdown_to_html_cards(llm_report_md)
 
     # 4. Read Quantitative Metrics & Stability CV Metrics
-    metrics_path = TOPICS_DIR / "two_tier_metrics.json"
+    metrics_path = resolve_topic_file("two_tier_metrics.json")
     raw_metrics = {}
-    if metrics_path.exists():
+    if metrics_path and metrics_path.exists():
         try:
             with open(metrics_path, "r", encoding="utf-8") as f:
                 raw_metrics = json.load(f)
         except Exception as e:
             logger.warning("Could not parse metrics JSON: %s", e)
 
-    stability_path = TOPICS_DIR / "stability_cross_validation_metrics.json"
+    stability_path = resolve_topic_file("stability_cross_validation_metrics.json")
     stability_data = {}
-    if stability_path.exists():
+    if stability_path and stability_path.exists():
         try:
             with open(stability_path, "r", encoding="utf-8") as f:
                 stability_data = json.load(f)
         except Exception as e:
             logger.warning("Could not parse stability metrics JSON: %s", e)
 
-    pillar_csv_path = TOPICS_DIR / "stability_pillar_summary.csv"
+    pillar_csv_path = resolve_topic_file("stability_pillar_summary.csv")
     pillar_stability_df = pd.DataFrame()
-    if pillar_csv_path.exists():
+    if pillar_csv_path and pillar_csv_path.exists():
         try:
             pillar_stability_df = pd.read_csv(pillar_csv_path)
         except Exception as e:
@@ -387,11 +401,9 @@ def generate_consolidated_hub() -> None:
     js_apps_code = ",\n".join([f'  "{k}": {v}' for k, v in js_apps_dict.items()])
 
     # Load Technical Glossary Terms (51 terms with literary explanations and corpus examples)
-    glossary_path = TOPICS_DIR / "technical_glossary_terms.json"
-    if not glossary_path.exists():
-        glossary_path = Path("data/topics/technical_glossary_terms.json")
+    glossary_path = resolve_topic_file("technical_glossary_terms.json")
     glossary_data = {}
-    if glossary_path.exists():
+    if glossary_path and glossary_path.exists():
         try:
             with open(glossary_path, "r", encoding="utf-8") as f:
                 glossary_data = json.load(f)
@@ -401,9 +413,9 @@ def generate_consolidated_hub() -> None:
     glossary_count = len(glossary_data)
 
     # Precompute Macro Legend Sidebar for Gallery Viewer
-    macro_catalog_path = TOPICS_DIR / "two_tier_macro_catalog.csv"
+    macro_catalog_path = resolve_topic_file("two_tier_macro_catalog.csv")
     macro_legend_items = []
-    if macro_catalog_path.exists():
+    if macro_catalog_path and macro_catalog_path.exists():
         try:
             m_df = pd.read_csv(macro_catalog_path)
             palette = {
@@ -2638,26 +2650,17 @@ def generate_consolidated_hub() -> None:
       // 5. Hierarchical Dendrogram: #stage-dendrogram
       const dendroStage = document.getElementById('stage-dendrogram');
       if (dendroStage) {{{{
-        dendroStage.querySelectorAll('g[id^="xtick_"]').forEach(tick => {{{{
-          let tickMid = parseInt(tick.dataset.macroId);
-          if (isNaN(tickMid)) {{{{
-            const txt = tick.textContent || '';
-            const m = txt.match(/F(\\d+)/);
-            if (m) {{{{
-              const fid = parseInt(m[1]);
-              tickMid = facetToMacro[fid];
-              tick.dataset.macroId = tickMid;
-            }}}}
-          }}}}
+        dendroStage.querySelectorAll('[data-macro-id]').forEach(el => {{{{
+          const elMid = parseInt(el.dataset.macroId);
           if (mid === null) {{{{
-            tick.style.opacity = '';
-            tick.style.filter = '';
-          }}}} else if (tickMid === mid) {{{{
-            tick.style.opacity = '1.0';
-            tick.style.filter = 'drop-shadow(0 0 8px rgba(56, 189, 248, 0.9))';
+            el.style.opacity = '';
+            el.style.filter = '';
+          }}}} else if (elMid === mid) {{{{
+            el.style.opacity = '1.0';
+            el.style.filter = 'drop-shadow(0 0 8px rgba(56, 189, 248, 0.95))';
           }}}} else {{{{
-            tick.style.opacity = '0.15';
-            tick.style.filter = '';
+            el.style.opacity = '0.15';
+            el.style.filter = '';
           }}}}
         }}}});
       }}}}
@@ -2665,21 +2668,17 @@ def generate_consolidated_hub() -> None:
       // 6. Dual-Panel Cosine Similarity Heatmaps: #stage-heatmaps
       const heatmapsStage = document.getElementById('stage-heatmaps');
       if (heatmapsStage) {{{{
-        heatmapsStage.querySelectorAll('g[id^="xtick_"], g[id^="ytick_"]').forEach(tick => {{{{
-          const txt = (tick.textContent || '').trim();
-          const m = txt.match(/^M(\\d+)$/);
-          if (m) {{{{
-            const tickMid = parseInt(m[1]);
-            if (mid === null) {{{{
-              tick.style.opacity = '';
-              tick.style.filter = '';
-            }}}} else if (tickMid === mid) {{{{
-              tick.style.opacity = '1.0';
-              tick.style.filter = 'drop-shadow(0 0 8px rgba(56, 189, 248, 0.9))';
-            }}}} else {{{{
-              tick.style.opacity = '0.18';
-              tick.style.filter = '';
-            }}}}
+        heatmapsStage.querySelectorAll('[data-macro-id]').forEach(el => {{{{
+          const elMid = parseInt(el.dataset.macroId);
+          if (mid === null) {{{{
+            el.style.opacity = '';
+            el.style.filter = '';
+          }}}} else if (elMid === mid) {{{{
+            el.style.opacity = '1.0';
+            el.style.filter = 'drop-shadow(0 0 8px rgba(56, 189, 248, 0.95))';
+          }}}} else {{{{
+            el.style.opacity = '0.18';
+            el.style.filter = '';
           }}}}
         }}}});
       }}}}

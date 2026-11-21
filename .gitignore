@@ -37,6 +37,7 @@ Thumbs.db
 data/runs/
 data/drafts/
 data/topics/backup_0based/
+scripts/scratch/screenshots/
 
 # Local Python build artifacts
 build/

@@ -1119,7 +1119,8 @@
 </g>
 <script type="application/ecmascript"><![CDATA[
 (function() {
-  const svg = document.documentElement;
+  const svg = (document.currentScript && document.currentScript.closest('svg')) || (document.documentElement.tagName && document.documentElement.tagName.toLowerCase() === 'svg' ? document.documentElement : document.querySelector('svg'));
+  if (!svg || !svg.viewBox || !svg.viewBox.baseVal) return;
   let vb = svg.viewBox.baseVal;
   let isDown = false, startX = 0, startY = 0;
   svg.style.cursor = 'grab';
