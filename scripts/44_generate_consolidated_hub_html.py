@@ -551,12 +551,16 @@ def generate_consolidated_hub() -> None:
                 <div class="gallery-author-header">
                   <div>
                     <div class="gallery-author-title">Select Author</div>
-                    <div class="gallery-author-sub">Plot 13D Radar &amp; Posterior</div>
+                    <div class="gallery-author-sub" id="gallery-author-sub">Archetypes Comparison</div>
                   </div>
-                  <span class="gallery-author-badge" id="gallery-author-badge">{len(authors_data)}</span>
+                  <div style="display: flex; align-items: center; gap: 6px;">
+                    <span class="gallery-author-badge" id="gallery-author-badge" title="Matching authors in catalog">Top 15</span>
+                    <button class="gallery-reset-btn" id="gallery-author-clear-btn" onclick="clearAuthorSelection()" title="Clear author selection and return to 4 canonical archetypes comparison">Clear</button>
+                  </div>
                 </div>
                 <div class="gallery-author-search-box">
-                  <input type="text" id="galleryAuthorSearch" class="gallery-author-search" placeholder="Search author (e.g. Whitman)..." oninput="filterGalleryAuthors(this.value)">
+                  <input type="text" id="galleryAuthorSearch" class="gallery-author-search" placeholder="Search author (e.g. Dickinson)..." oninput="filterGalleryAuthors(this.value)">
+                  <button class="search-clear-btn" id="galleryAuthorSearchClear" onclick="clearAuthorSearch()" title="Clear search input">×</button>
                 </div>
                 <div class="gallery-author-filter-tabs">
                   <button class="author-filter-tab active" onclick="setAuthorFilter('top15', this)">Top 15</button>
@@ -1307,6 +1311,9 @@ def generate_consolidated_hub() -> None:
     }}
 
     .gallery-author-search-box {{
+      position: relative;
+      display: flex;
+      align-items: center;
       margin-bottom: 8px;
     }}
 
@@ -1318,9 +1325,26 @@ def generate_consolidated_hub() -> None:
       border-radius: var(--radius-sm);
       color: var(--text-main);
       font-size: 12px;
-      padding: 7px 10px;
+      padding: 7px 28px 7px 10px;
       outline: none;
       transition: border-color 0.15s ease;
+    }}
+
+    .search-clear-btn {{
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+      display: none;
+    }}
+
+    .search-clear-btn:hover {{
+      color: #FFFFFF;
     }}
 
     .gallery-author-search:focus {{
@@ -2956,7 +2980,11 @@ def generate_consolidated_hub() -> None:
           getPanZoom(panelKey);
           applyMacroSelectionToSVGs(selectedGalleryMacroId);
           if (panelKey === 'radars') {{
-            selectGalleryAuthor(selectedAuthorName, false);
+            if (selectedAuthorName) {{
+              selectGalleryAuthor(selectedAuthorName, false);
+            }} else {{
+              clearAuthorSelection();
+            }}
           }}
         }}, 20);
       }}
@@ -3134,11 +3162,11 @@ def generate_consolidated_hub() -> None:
     // Author Thematic Profiles Data for Interactive Radars
     const AUTHORS_DATA = {authors_json_str};
     let currentAuthorFilter = 'top15';
-    let selectedAuthorName = 'Walt Whitman';
+    let selectedAuthorName = null;
 
     function initAuthorList() {{
       renderAuthorList(AUTHORS_DATA, currentAuthorFilter);
-      selectGalleryAuthor('Walt Whitman', false);
+      clearAuthorSelection();
     }}
 
     function renderAuthorList(data, filterMode, searchQuery) {{
@@ -3146,7 +3174,8 @@ def generate_consolidated_hub() -> None:
       if (!listEl) return;
 
       let filtered = [...data];
-      if (searchQuery && searchQuery.trim().length > 0) {{
+      const hasSearch = searchQuery && searchQuery.trim().length > 0;
+      if (hasSearch) {{
         const q = searchQuery.toLowerCase().trim();
         filtered = filtered.filter(a => a.author.toLowerCase().includes(q));
       }} else if (filterMode === 'top15') {{
@@ -3157,7 +3186,26 @@ def generate_consolidated_hub() -> None:
       }}
 
       const badgeEl = document.getElementById('gallery-author-badge');
-      if (badgeEl) badgeEl.textContent = `${{filtered.length}} / ${{data.length}}`;
+      if (badgeEl) {{
+        if (hasSearch) {{
+          badgeEl.textContent = `${{filtered.length}} match${{filtered.length === 1 ? '' : 'es'}}`;
+          badgeEl.title = `${{filtered.length}} authors matching "${{searchQuery}}"`;
+        }} else if (filterMode === 'top15') {{
+          badgeEl.textContent = 'Top 15';
+          badgeEl.title = 'Showing Top 15 authors by poem count';
+        }} else if (filterMode === 'archetypes') {{
+          badgeEl.textContent = `${{filtered.length}} Archetypes`;
+          badgeEl.title = 'Showing canonical thematic archetype poets';
+        }} else {{
+          badgeEl.textContent = `All ${{data.length}}`;
+          badgeEl.title = `All ${{data.length}} cataloged poets`;
+        }}
+      }}
+
+      const searchClearBtn = document.getElementById('galleryAuthorSearchClear');
+      if (searchClearBtn) {{
+        searchClearBtn.style.display = hasSearch ? 'block' : 'none';
+      }}
 
       let itemsHtml = '';
       filtered.forEach(a => {{
@@ -3179,6 +3227,14 @@ def generate_consolidated_hub() -> None:
 
     function filterGalleryAuthors(query) {{
       renderAuthorList(AUTHORS_DATA, currentAuthorFilter, query);
+    }}
+
+    function clearAuthorSearch() {{
+      const searchInput = document.getElementById('galleryAuthorSearch');
+      if (searchInput) searchInput.value = '';
+      const searchClearBtn = document.getElementById('galleryAuthorSearchClear');
+      if (searchClearBtn) searchClearBtn.style.display = 'none';
+      renderAuthorList(AUTHORS_DATA, currentAuthorFilter, '');
     }}
 
     function setAuthorFilter(mode, btn) {{
@@ -3207,7 +3263,69 @@ def generate_consolidated_hub() -> None:
       return pts.join(' ');
     }}
 
+    function clearAuthorSelection() {{
+      selectedAuthorName = null;
+
+      // 1. Remove selected state from all author items
+      document.querySelectorAll('.gallery-author-item').forEach(item => {{
+        item.classList.remove('selected');
+      }});
+
+      // 2. Hide dynamic radar polygon
+      const stage = document.getElementById('stage-radars');
+      if (stage) {{
+        const poly = stage.querySelector('#radar-poly-dynamic');
+        if (poly) {{
+          poly.style.display = 'none';
+          poly.setAttribute('points', '');
+        }}
+
+        // 3. Restore canonical archetypes to normal opacity
+        stage.querySelectorAll('.radar-archetype').forEach(arch => {{
+          arch.style.opacity = '';
+        }});
+
+        // 4. Reset Author Focus Card to Archetype Overview
+        const nameEl = stage.querySelector('#radar-poet-name');
+        if (nameEl) nameEl.textContent = 'Canonical Archetypes Comparison';
+
+        const metaEl = stage.querySelector('#radar-poet-meta');
+        if (metaEl) {{
+          metaEl.textContent = '4 Canonical Traditions Overlaid (Whitman, Teasdale, Hardy, Shelley)';
+        }}
+
+        const domEl = stage.querySelector('#radar-poet-dom');
+        if (domEl) domEl.textContent = 'Archetypes Comparison';
+
+        const secEl = stage.querySelector('#radar-poet-sec');
+        if (secEl) secEl.textContent = '13-Spoke Baseline';
+
+        const entEl = stage.querySelector('#radar-poet-entropy');
+        if (entEl) entEl.textContent = '2.14 – 3.61 bits';
+
+        const hybEl = stage.querySelector('#radar-poet-hybrids');
+        if (hybEl) hybEl.textContent = '4 Canonical Polygons';
+
+        // 5. Reset bars to neutral state
+        for (let mid = 1; mid <= 13; mid++) {{
+          const bar = stage.querySelector(`#macro-bar-${{mid}}`);
+          if (bar) bar.setAttribute('width', '16');
+          const pctEl = stage.querySelector(`#macro-pct-${{mid}}`);
+          if (pctEl) pctEl.textContent = '—';
+        }}
+      }}
+
+      // 6. Update header subtitle
+      const subEl = document.getElementById('gallery-author-sub');
+      if (subEl) subEl.textContent = 'Archetypes Comparison';
+    }}
+
     function selectGalleryAuthor(authorName, scrollIntoView = false) {{
+      // If clicking already selected author, toggle off (clear selection)
+      if (selectedAuthorName === authorName) {{
+        clearAuthorSelection();
+        return;
+      }}
       selectedAuthorName = authorName;
 
       // Update sidebar list items
@@ -3219,6 +3337,10 @@ def generate_consolidated_hub() -> None:
           item.classList.remove('selected');
         }}
       }});
+
+      // Update header subtitle
+      const subEl = document.getElementById('gallery-author-sub');
+      if (subEl) subEl.textContent = `Selected: ${{authorName}}`;
 
       const author = AUTHORS_DATA.find(a => a.author === authorName);
       if (!author) return;

@@ -103,10 +103,11 @@ def test_hub():
                 # Check default poet name
                 poet_name_el = page.locator("#stage-radars #radar-poet-name")
                 print(f"  Default focused poet: '{poet_name_el.text_content()}'")
+                assert poet_name_el.text_content() == "Canonical Archetypes Comparison"
 
                 # Test clicking an author: Emily Dickinson
                 print("  Clicking Emily Dickinson in author list...")
-                # First let's switch filter to 'All' or search for Dickinson
+                # First let's search for Dickinson
                 search_input = page.locator("#galleryAuthorSearch")
                 search_input.fill("Dickinson")
                 page.wait_for_timeout(300)
@@ -130,6 +131,11 @@ def test_hub():
                 bar_13 = page.locator("#stage-radars #macro-bar-13")
                 print(f"  Dickinson M13 bar width: {bar_13.get_attribute('width')}")
 
+                # Test Clear button
+                page.locator("#gallery-author-clear-btn").click()
+                page.wait_for_timeout(300)
+                assert page.locator("#stage-radars #radar-poet-name").text_content() == "Canonical Archetypes Comparison"
+
                 # Test clicking another author: Walt Whitman
                 search_input.fill("Whitman")
                 page.wait_for_timeout(300)
@@ -143,8 +149,8 @@ def test_hub():
                 poly_pts2 = poly.get_attribute("points")
                 assert poly_pts != poly_pts2, "Polygon points should change when switching authors"
 
-                # Reset search
-                search_input.fill("")
+                # Reset search with clear search button
+                page.locator("#galleryAuthorSearchClear").click()
                 page.wait_for_timeout(200)
 
             # Test selecting M1
@@ -154,7 +160,7 @@ def test_hub():
             page.wait_for_timeout(300)
 
             # Test reset (All)
-            all_btn = page.locator(f"#panel-{stage_key} .gallery-reset-btn")
+            all_btn = page.locator(f"#panel-{stage_key} .gallery-legend-sidebar .gallery-reset-btn")
             all_btn.click()
             page.wait_for_timeout(200)
 
