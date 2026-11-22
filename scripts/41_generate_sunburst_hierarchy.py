@@ -280,6 +280,9 @@ def build_hierarchy_dataset() -> Dict[str, Any]:
 
 def render_html_page(data: Dict[str, Any]) -> str:
     json_data = json.dumps(data, ensure_ascii=False)
+    n_macros = data.get("n_macros", 13)
+    n_submacros = data.get("n_submacros", 35)
+    n_facets = data.get("n_facets", 50)
 
     html_content = f"""<!DOCTYPE html>
 <html lang="en">
@@ -999,9 +1002,9 @@ def render_html_page(data: Dict[str, Any]) -> str:
         </div>
         <div class="stat-badges">
           <span class="stat-badge highlight"><strong>8,955</strong> Poems</span>
-          <span class="stat-badge"><strong>13</strong> Macro Pillars</span>
-          <span class="stat-badge"><strong>30</strong> Sub-Macro Branches</span>
-          <span class="stat-badge"><strong>45</strong> Granular Facets</span>
+          <span class="stat-badge"><strong>{n_macros}</strong> Macro Pillars</span>
+          <span class="stat-badge"><strong>{n_submacros}</strong> Sub-Macro Branches</span>
+          <span class="stat-badge"><strong>{n_facets}</strong> Granular Facets</span>
           <span class="stat-badge"><strong>Offline SVG</strong> 0 External Dependencies</span>
         </div>
       </div>

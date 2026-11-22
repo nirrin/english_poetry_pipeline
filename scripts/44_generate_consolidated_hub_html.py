@@ -5,7 +5,7 @@ scripts/44_generate_consolidated_hub_html.py
 Consolidated Research Presentation / Portfolio Hub for the English Poetry Topic Discovery Architecture.
 Compiles a 100% self-contained, single-file master research portal (index.html) with ZERO external dependencies:
 - Tab 1: Methodology & Step-by-Step Discovery Process (Interactive guide with MathML Core & 33 citations)
-- Tab 2: Interactive Multi-Tier Topic Hierarchy Explorer (13 Macros, 30 Sub-Macros, 50 Facets, search & modals)
+- Tab 2: Interactive Multi-Tier Topic Hierarchy Explorer (13 Macros, 35 Sub-Macros, 50 Facets, search & modals)
 - Tab 3: Temporal Dynamics & Longitudinal Lift (Interactive Streamgraphs, Sparkline cards, Decadal Lift Heatmap)
 - Tab 4: Radial Sunburst & Squarified Treemap (Interactive Canvas/SVG drill-down hierarchy)
 - Tab 5: 2D Continuous Semantic Landscape (Interactive UMAP scatter manifold of 8,955 poems)
@@ -373,6 +373,7 @@ def generate_consolidated_hub() -> None:
 
     stability_cv_card_html = render_stability_cv_card(stability_data, pillar_stability_df)
 
+    submacro_csv_path = resolve_topic_file("two_tier_submacro_catalog.csv")
     metrics = {
         "silhouette_score": 0.185,
         "distance_cut": 0.61,
@@ -382,6 +383,7 @@ def generate_consolidated_hub() -> None:
         "nearest_competing_distance": raw_metrics.get("tier1_macro", {}).get("mean_competing_distance", 0.1169),
         "active_facets": raw_metrics.get("tier2_detailed", {}).get("active_facets", 50),
         "active_macros": raw_metrics.get("tier1_macro", {}).get("active_pillars", 13),
+        "active_submacros": len(pd.read_csv(submacro_csv_path)) if submacro_csv_path and submacro_csv_path.exists() else 35,
     }
 
     # 5. Extract Poetry Books Catalog Metadata from Corpus
@@ -3051,7 +3053,7 @@ def generate_consolidated_hub() -> None:
         <h1>
           English Poetry Topic Discovery <span class="tag">Unified Research Suite</span>
         </h1>
-        <p>Two-Tier Discovery Architecture → Three-Tier Literary Taxonomy ({metrics['active_macros']} Macro Pillars, 30 Sub-Macros &amp; {metrics['active_facets']} Granular Facets) across 8,955 Historical Poems (1798–1929)</p>
+        <p>Two-Tier Discovery Architecture → Three-Tier Literary Taxonomy ({metrics['active_macros']} Macro Pillars, {metrics['active_submacros']} Sub-Macros &amp; {metrics['active_facets']} Granular Facets) across 8,955 Historical Poems (1798–1929)</p>
       </div>
 
       <!-- METRICS STRIP -->

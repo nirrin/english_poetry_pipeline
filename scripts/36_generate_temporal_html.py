@@ -1186,7 +1186,7 @@ def render_html_page(payload: Dict[str, Any]) -> str:
         <!-- Tier Level Selector -->
         <div class="btn-group" id="tierBtnGroup">
           <button class="control-btn active" data-tier="macros">Tier 1 · Macro Pillars (13)</button>
-          <button class="control-btn" data-tier="submacros">Tier 1.5 · Sub-Macros (30)</button>
+          <button class="control-btn" data-tier="submacros">Tier 1.5 · Sub-Macros ({n_submacros})</button>
           <button class="control-btn" data-tier="facets">Tier 2 · Granular Facets (45)</button>
         </div>
 

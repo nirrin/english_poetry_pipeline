@@ -720,13 +720,12 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "However, the <em>resulting literary taxonomy</em> forms an explicit <strong>Three-Tier Hierarchical Ontology</strong>:</p>"
                 "<ul>"
                 "<li><strong>Level 1 (13 Macro Thematic Pillars):</strong> Broad cultural currents spanning the 8,955 historical poems (ranging from 447 poems in Italian Verse Tragedy to 1,025 poems in Sacred Devotion, with Macro 1 comprising 874 poems / 9.76%).</li>"
-                "<li><strong>Level 2 (30 Sub-Macro Movements):</strong> An intermediate taxonomic layer of 30 aesthetic movements bridging broad macro currents and granular facets corpus-wide. Each macro pillar branches into 1 to 3 coherent movements. In Macro 1 (Chivalric Romance, Epic Myth &amp; Narrative Saga), for instance, the branch structures into: "
+                "<li><strong>Level 2 (35 Sub-Macro Movements):</strong> An intermediate taxonomic layer of 35 aesthetic movements bridging broad macro currents and granular facets corpus-wide. Each macro pillar branches into 2 to 4 coherent movements. In Macro 1 (Chivalric Romance, Epic Myth &amp; Narrative Saga), for instance, the branch structures into: "
                 "<ul>"
-                "<li><strong>M1.A Chivalric Romance, Heroic Epic &amp; Ballad Saga:</strong> Chivalric quests and heroic sagas (Facets 2, 9, 10; exemplars: Walter Scott, William Morris).</li>"
-                "<li><strong>M1.B Classical Hellenic Myth, Romantic Idealism &amp; Celestial Odes:</strong> Visionary and mythic romance (Facets 23, 34; exemplars: John Keats, P. B. Shelley).</li>"
-                "<li><strong>M1.C Victorian Verse Novel &amp; Dramatic Persona:</strong> Dramatic monologues and social verse (Facets 27, 29, 39; exemplars: Elizabeth Barrett Browning, Shelley).</li>"
+                "<li><strong>M1.A Chivalric Romance &amp; Feminine Praise:</strong> Chivalric devotion and aesthetic feminine praise (Facet 9; exemplars: Swinburne, Rossetti).</li>"
+                "<li><strong>M1.B Narrative Tragedy &amp; Village Realism:</strong> Rural tragedies, village ballads, and stark vernacular realism (Facets 44, 49; exemplars: Hardy, Wordsworth, Masters).</li>"
                 "</ul>"
-                "Similarly, Macro 2 (Dialect &amp; Oral Ballad) branches into Colloquial Monologues (<code>M2.A</code>), Folk Dialect (<code>M2.B</code>), and Soldier Balladry (<code>M2.C</code>).</li>"
+                "Similarly, Macro 2 (Dialect &amp; Oral Ballad) branches into Midwestern Monologues (<code>M2.A</code>, Facet 23) and The Artisan Poet (<code>M2.B</code>, Facet 29).</li>"
                 "<li><strong>Level 3 (50 Granular Poetic Facets):</strong> Highly focused poetic sub-motifs discovered inductively through leaf density clustering (e.g., F2 Marmion &amp; Summer Meadows, F9 Norse Saga &amp; Chivalric Sword, F24 Eternity &amp; Immortality).</li>"
                 "</ul>"
                 "<p>Following hierarchical topic modeling principles "
@@ -734,8 +733,8 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "this intermediate movement layer prevents taxonomic flattening and captures nuanced transitions between macro historical currents and specific stylistic forms.</p>"
             ),
             "callout": (
-                "<strong>Corpus-Wide Coverage:</strong> Across all 13 Macro Pillars, the intermediate level establishes <strong>30 Sub-Macro Aesthetic Movements</strong>, "
-                "averaging 2.3 movements per pillar. This provides a calibrated bridge across the long 19th century without imposing artificial egalitarian constraints on naturally varying poetic genres."
+                "<strong>Corpus-Wide Coverage:</strong> Across all 13 Macro Pillars, the intermediate level establishes <strong>35 Sub-Macro Aesthetic Movements</strong>, "
+                "averaging 2.7 movements per pillar. This provides a calibrated bridge across the long 19th century without imposing artificial egalitarian constraints on naturally varying poetic genres."
             ),
             "mathTitle": "Three-Tier Tree Relational Decomposition",
             "mathML": """
@@ -800,19 +799,18 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             "previewTitle": "Macro 1 Sub-Genre Movements",
             "previewType": "key_values",
             "previews": [
-                {"title": "M1.A: Chivalric Romance & Ballad Saga", "sub": "Facets F2, F9, F10 (Scott, Morris)", "badge": "884 Poems in Branch"},
-                {"title": "M1.B: Classical Myth & Romantic Idealism", "sub": "Facets F23, F34 (Keats, Shelley)", "badge": "200 Poems in Branch"},
-                {"title": "M1.C: Victorian Verse Novel & Dramatic Persona", "sub": "Facets F27, F29, F39 (E.B. Browning, Shelley)", "badge": "421 Poems in Branch"},
-                {"title": "Macro 1 Primary Corpus Volume", "sub": "Chivalric Romance, Epic Myth & Narrative Saga", "badge": "874 Poems (9.8%)"}
+                {"title": "M1.A: Chivalric Romance & Feminine Praise", "sub": "Facet F9 (Swinburne, Rossetti)", "badge": "361 Poems in Branch"},
+                {"title": "M1.B: Narrative Tragedy & Village Realism", "sub": "Facets F44, F49 (Hardy, Wordsworth, Masters)", "badge": "153 Poems in Branch"},
+                {"title": "Macro 1 Primary Corpus Volume", "sub": "Chivalric Romance, Epic Myth & Narrative Saga", "badge": "514 Primary / 874 Total Poems"}
             ],
             "io_spec": {
-                "work": "Sir Walter Scott (Marmion, 1808), John Keats (Endymion, 1818) & E.B. Browning (Aurora Leigh, 1856)",
-                "input_type": "Macro Pillar M1 Centroid & Constituent Facets (874 Primary Poems)",
-                "input_desc": "Thematic pillar encompassing medieval romance, mythic idealism, and verse novel monologues (9.76% of corpus).",
-                "input_sample": "Macro Pillar M1: 874 primary poems (9.8% of corpus)\\nSample Verses:\\n  - Scott: \\'Day set on Norham\\'s castled steep...\\'\\n  - Keats: \\'A thing of beauty is a joy for ever: / Its loveliness increases...\\'\\n  - E.B. Browning: \\'Of writing many books there is no end... Aurora Leigh...\\'",
+                "work": "Algernon Swinburne, Dante Gabriel Rossetti & Thomas Hardy",
+                "input_type": "Macro Pillar M1 Centroid & Constituent Facets (514 Assigned Poems)",
+                "input_desc": "Thematic pillar encompassing chivalric romance, feminine praise, and village narrative tragedy.",
+                "input_sample": "Macro Pillar M1: 514 primary poems (9.8% of corpus)\\nSample Verses:\\n  - Swinburne: \\'Could you not drink her gaze like wine...\\'/ \\'Faustine...\\'\\n  - Hardy: \\'The Foster-Mother\\'s Tale... / We Are Seven...\\'\\n  - Masters: \\'Spoon River Village Epitaphs...\\'",
                 "output_type": "Corpus-Wide Intermediate Decomposition (Level 2 of Three-Tier Hierarchy)",
-                "output_desc": "Decomposes Macro 1 into three aesthetic movements, mirrored by 30 movements across all 13 pillars.",
-                "output_sample": "M1 Movement Decomposition:\\n  ├── M1.A Chivalric Romance, Heroic Epic & Ballad Saga (Facets 2, 9, 10; Scott, Morris)\\n  ├── M1.B Classical Hellenic Myth & Romantic Idealism (Facets 23, 34; Keats, Shelley)\\n  └── M1.C Victorian Verse Novel & Dramatic Persona (Facets 27, 29, 39; E.B. Browning, Shelley)\\nCorpus Hierarchy: 13 Macros → 30 Sub-Macros → 50 Facets → 8,955 Poems",
+                "output_desc": "Decomposes Macro 1 into two aesthetic movements, mirrored by 35 movements across all 13 pillars.",
+                "output_sample": "M1 Movement Decomposition:\\n  ├── M1.A Chivalric Romance & Feminine Praise (Facet 9; Swinburne, Rossetti)\\n  └── M1.B Narrative Tragedy & Village Realism (Facets 44, 49; Hardy, Masters)\\nCorpus Hierarchy: 13 Macros → 35 Sub-Macros → 50 Facets → 8,955 Poems",
                 "takeaway": "Establishes an intermediate movement layer across the entire corpus, ensuring nuanced thematic transitions between broad macro traditions and specific leaf facets."
             },
         },

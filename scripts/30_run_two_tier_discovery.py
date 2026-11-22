@@ -701,51 +701,56 @@ def main():
     decadal_trends_df.to_csv(trends_path, index=False)
     logger.info("Saved Decadal Trends to %s", trends_path)
 
-    # E. Tier 1.5 Sub-Macro Architecture Decomposition (All 13 Macros)
+    # E. Tier 1.5 Sub-Macro Architecture Decomposition (All 13 Macros, 35 Sub-Macros)
     all_submacros_def = [
-        # Macro 0
-        {"submacro_id": "M0.A", "parent_macro_id": 0, "submacro_title": "Chivalric Romance, Heroic Epic & Ballad Saga", "facet_ids": [1, 8, 9], "key_exemplars": "Sir Walter Scott (Marmion), William Morris (Sigurd the Volsung), chivalric battle balladry"},
-        {"submacro_id": "M0.B", "parent_macro_id": 0, "submacro_title": "Classical Hellenic Myth, Romantic Idealism & Celestial Odes", "facet_ids": [22, 33], "key_exemplars": "John Keats (Endymion), P. B. Shelley (Prometheus Unbound / Celestial Vision)"},
-        {"submacro_id": "M0.C", "parent_macro_id": 0, "submacro_title": "Victorian Verse Novel & Dramatic Persona", "facet_ids": [26, 28, 38], "key_exemplars": "Elizabeth Barrett Browning (Aurora Leigh), Shelley (Panthea), narrative verse monologues"},
-        # Macro 1
-        {"submacro_id": "M1.A", "parent_macro_id": 1, "submacro_title": "Colloquial Dramatic Monologue", "facet_ids": [0], "key_exemplars": "Robert Frost, Thomas Hood, Victorian dramatic monologues"},
-        {"submacro_id": "M1.B", "parent_macro_id": 1, "submacro_title": "African-American Folk Dialect", "facet_ids": [4], "key_exemplars": "Paul Laurence Dunbar (Lyrics of Lowly Life), dialect narratives"},
-        {"submacro_id": "M1.C", "parent_macro_id": 1, "submacro_title": "Barrack-Room Soldier Balladry", "facet_ids": [25], "key_exemplars": "Rudyard Kipling (Barrack-Room Ballads), cockney slang, army verses"},
-        # Macro 2
-        {"submacro_id": "M2.A", "parent_macro_id": 2, "submacro_title": "Abolition, Freedom & Pioneer Spirit", "facet_ids": [10], "key_exemplars": "John Greenleaf Whittier (Voices of Freedom), Walt Whitman (Pioneers! O Pioneers!)"},
-        {"submacro_id": "M2.B", "parent_macro_id": 2, "submacro_title": "Martial Conflict & Battlefield Balladry", "facet_ids": [12], "key_exemplars": "Felicia Hemans, William Wordsworth, martial ballads"},
-        # Macro 3
-        {"submacro_id": "M3.A", "parent_macro_id": 3, "submacro_title": "Classical Verse Drama & Mythic Tragedy", "facet_ids": [14], "key_exemplars": "Percy Bysshe Shelley (The Cenci), Matthew Arnold (Sohrab and Rustum)"},
-        # Macro 4
-        {"submacro_id": "M4.A", "parent_macro_id": 4, "submacro_title": "Midwestern Cemetery Realism & Epitaphs", "facet_ids": [6], "key_exemplars": "Edgar Lee Masters (Spoon River Anthology), gravestone realism"},
-        {"submacro_id": "M4.B", "parent_macro_id": 4, "submacro_title": "Victorian Nonsense & Social Satire", "facet_ids": [7], "key_exemplars": "Edward Lear (Book of Nonsense), Emily Dickinson, Victorian society rhymes"},
-        # Macro 5
-        {"submacro_id": "M5.A", "parent_macro_id": 5, "submacro_title": "Seasonal Rural Cycle & Harvest", "facet_ids": [2, 37], "key_exemplars": "John Keats (To Autumn), Robert Frost, seasonal farm lyrics"},
-        {"submacro_id": "M5.B", "parent_macro_id": 5, "submacro_title": "Arboreal Birdsong & Orchard Reverie", "facet_ids": [29, 34], "key_exemplars": "Christina Rossetti, Emily Dickinson, orchard lyrics"},
-        # Macro 6
-        {"submacro_id": "M6.A", "parent_macro_id": 6, "submacro_title": "Celestial Night, Starlight & Infinity", "facet_ids": [5, 30], "key_exemplars": "Sara Teasdale (Stars), Percy Bysshe Shelley (The Cloud), celestial nocturnes"},
-        {"submacro_id": "M6.B", "parent_macro_id": 6, "submacro_title": "Oneiric Visions & Shadowy Twilight", "facet_ids": [20, 43], "key_exemplars": "W. B. Yeats (Aedh Wishes for the Cloths of Heaven), Walter de la Mare"},
-        {"submacro_id": "M6.C", "parent_macro_id": 6, "submacro_title": "Mountain Sublime & River Waterways", "facet_ids": [39, 40], "key_exemplars": "Percy Bysshe Shelley (Mont Blanc), S. T. Coleridge, mountain and river odes"},
-        # Macro 7
-        {"submacro_id": "M7.A", "parent_macro_id": 7, "submacro_title": "Pelagic Maritime & Ocean Voyages", "facet_ids": [3], "key_exemplars": "Walt Whitman (Sea-Drift / Out of the Cradle), sea chanteys, coastal lyrics"},
-        # Macro 8
-        {"submacro_id": "M8.A", "parent_macro_id": 8, "submacro_title": "Sunlit Youth & Familial Portraiture", "facet_ids": [32], "key_exemplars": "Austin Dobson, Coventry Patmore, Victorian domestic portraits"},
-        {"submacro_id": "M8.B", "parent_macro_id": 8, "submacro_title": "Decadent Ornamental Aestheticism", "facet_ids": [36], "key_exemplars": "Edgar Allan Poe (Eulalie), Arthur Symons, aesthetic decadence"},
-        {"submacro_id": "M8.C", "parent_macro_id": 8, "submacro_title": "Bohemian Pierrot & Theatrical Harlequinade", "facet_ids": [42], "key_exemplars": "Ernest Dowson (The Pierrot of the Minute), Arthur Symons, 1890s bohemian verses"},
-        # Macro 9
-        {"submacro_id": "M9.A", "parent_macro_id": 9, "submacro_title": "Romantic Passion & Enduring Love Songs", "facet_ids": [17, 19], "key_exemplars": "Sara Teasdale (Love Songs), Edna St. Vincent Millay, lyric love verse"},
-        {"submacro_id": "M9.B", "parent_macro_id": 9, "submacro_title": "Roses, Petals & Garden Floral Lyric", "facet_ids": [21], "key_exemplars": "Dante Gabriel Rossetti, Paul Laurence Dunbar, Victorian rose lyrics"},
-        # Macro 10
-        {"submacro_id": "M10.A", "parent_macro_id": 10, "submacro_title": "Elegiac Mourning, Bereavement & Memento Mori", "facet_ids": [11, 35], "key_exemplars": "Ella Wheeler Wilcox, Felicia Hemans, funeral elegies"},
-        {"submacro_id": "M10.B", "parent_macro_id": 10, "submacro_title": "Transcendental Dawn & Immortality of Soul", "facet_ids": [23, 41], "key_exemplars": "Emily Dickinson, Lionel Johnson, transcendental faith"},
-        {"submacro_id": "M10.C", "parent_macro_id": 10, "submacro_title": "Whitmanesque Comradeship & Democratic Soul", "facet_ids": [31], "key_exemplars": "Walt Whitman (Leaves of Grass / Camerado)"},
-        # Macro 11
-        {"submacro_id": "M11.A", "parent_macro_id": 11, "submacro_title": "Romantic Birdsong & Avian Odes", "facet_ids": [24], "key_exemplars": "Percy Bysshe Shelley (To a Skylark), John Keats (Ode to a Nightingale)"},
-        {"submacro_id": "M11.B", "parent_macro_id": 11, "submacro_title": "Choral Anthems, Sacred Choirs & Banners", "facet_ids": [15, 27], "key_exemplars": "Felicia Hemans (Hymns for Childhood), sacred church anthems"},
-        {"submacro_id": "M11.C", "parent_macro_id": 11, "submacro_title": "Communal Song & Ballad Refrains", "facet_ids": [44], "key_exemplars": "Traditional choral refrains, festive ballads, communal singing"},
-        # Macro 12
-        {"submacro_id": "M12.A", "parent_macro_id": 12, "submacro_title": "Sacred Devotion, Divine Grace & Calvary Prayer", "facet_ids": [13, 18], "key_exemplars": "Christina Rossetti, Emily Dickinson, devotional prayers"},
-        {"submacro_id": "M12.B", "parent_macro_id": 12, "submacro_title": "Italianate Sonnets & Dantean Poetics", "facet_ids": [16], "key_exemplars": "Dante Gabriel Rossetti (The House of Life), Elizabeth Barrett Browning"}
+        # Macro 1: Chivalric Romance, Epic Myth & Narrative Saga (Facets: 9, 44, 49)
+        {"submacro_id": "M1.A", "parent_macro_id": 1, "submacro_title": "Chivalric Romance & Feminine Praise", "facet_ids": [9], "key_exemplars": "Aesthetic praise, chivalric balladry, medieval romance (Swinburne, Rossetti)"},
+        {"submacro_id": "M1.B", "parent_macro_id": 1, "submacro_title": "Narrative Tragedy & Village Realism", "facet_ids": [44, 49], "key_exemplars": "Village tragedy, dramatic ballads, rural realism (Hardy, Wordsworth, Masters)"},
+        # Macro 2: Dialect, Oral Ballad & Vernacular Monologue (Facets: 23, 29)
+        {"submacro_id": "M2.A", "parent_macro_id": 2, "submacro_title": "Midwestern Monologue & Cemetery Realism", "facet_ids": [23], "key_exemplars": "Spoon River epitaphs, vernacular realism, cemetery monologues (Edgar Lee Masters)"},
+        {"submacro_id": "M2.B", "parent_macro_id": 2, "submacro_title": "Metapoetic Craft & The Artisan Poet", "facet_ids": [29], "key_exemplars": "Poetic craftsmanship, letter verse, artisan identity (Keats, Moore, Whitman)"},
+        # Macro 3: War, Liberty, Abolition & Pioneer Spirit (Facets: 1, 5, 41)
+        {"submacro_id": "M3.A", "parent_macro_id": 3, "submacro_title": "Martial Conflict & Warfare Lament", "facet_ids": [1], "key_exemplars": "Soldier farewells, battle elegies, military sacrifice (Hemans, Whitman)"},
+        {"submacro_id": "M3.B", "parent_macro_id": 3, "submacro_title": "Abolitionist Patriotism & Folk Dialect", "facet_ids": [5], "key_exemplars": "Abolitionist hymns, freedom odes, African-American vernacular (Whittier, Dunbar)"},
+        {"submacro_id": "M3.C", "parent_macro_id": 3, "submacro_title": "Frontier Democracy & American Vistas", "facet_ids": [41], "key_exemplars": "Whitmanesque patriotism, state anthems, frontier expanse (Walt Whitman)"},
+        # Macro 4: Italian Renaissance Verse Tragedy & Mythic Drama (Facets: 17, 24, 26)
+        {"submacro_id": "M4.A", "parent_macro_id": 4, "submacro_title": "Romantic Titanism & Mythic Revolt", "facet_ids": [17], "key_exemplars": "Shelleyan tragic defiance, Prometheus, humanistic rebellion (P. B. Shelley)"},
+        {"submacro_id": "M4.B", "parent_macro_id": 4, "submacro_title": "Arthurian Epic & Chivalric Chanson", "facet_ids": [24], "key_exemplars": "Tennysonian medievalism, King Arthur, Sigurd the Volsung (Tennyson, Morris)"},
+        {"submacro_id": "M4.C", "parent_macro_id": 4, "submacro_title": "Italianate Verse Tragedy & Renaissance Lament", "facet_ids": [26], "key_exemplars": "The Cenci, Italian verse tragedy, Beatrice Cenci lament (Shelley, Hemans)"},
+        # Macro 5: Realist Epitaphs & Victorian Social Satire (Facets: 15, 37, 40, 47)
+        {"submacro_id": "M5.A", "parent_macro_id": 5, "submacro_title": "Victorian Nonsense & Humorous Caricature", "facet_ids": [15], "key_exemplars": "Edward Lear limericks, absurdist satire, Victorian caricature (Lear, Milne)"},
+        {"submacro_id": "M5.B", "parent_macro_id": 5, "submacro_title": "Vernacular Irony & Social Satire", "facet_ids": [37], "key_exemplars": "Thomas Hood cockney humor, social irony, colloquial verse (Hood, Frost)"},
+        {"submacro_id": "M5.C", "parent_macro_id": 5, "submacro_title": "Mythic Wilderness & Native Legends", "facet_ids": [40, 47], "key_exemplars": "Longfellow (Hiawatha), wilderness pursuit, folklore legends (Longfellow, Whittier)"},
+        # Macro 6: Seasonal Pastoral, Orchards & Arboreal Lyric (Facets: 12, 25, 27, 35, 48, 50)
+        {"submacro_id": "M6.A", "parent_macro_id": 6, "submacro_title": "Devotional Admonition & Sacred Prayer", "facet_ids": [12, 25], "key_exemplars": "Sermonic admonition, prayer soliloquies, divine judgment (Herbert, Dunbar)"},
+        {"submacro_id": "M6.B", "parent_macro_id": 6, "submacro_title": "Moral Wisdom & Philosophical Vanity", "facet_ids": [27], "key_exemplars": "Ecclesiastes themes, vanity of vanities, philosophical reason (Masters, Pope)"},
+        {"submacro_id": "M6.C", "parent_macro_id": 6, "submacro_title": "Celestial Illumination & Transcendental Quest", "facet_ids": [35, 48, 50], "key_exemplars": "Spiritual flame, starlight mysticism, heavenly invocation (Rossetti, Blake)"},
+        # Macro 7: Nocturne, Cosmos, Mountain Sublime & Waterways (Facets: 30, 33, 38, 39, 43)
+        {"submacro_id": "M7.A", "parent_macro_id": 7, "submacro_title": "Erotic Lyrical Love & Sensuous Romance", "facet_ids": [30], "key_exemplars": "Sensuous love lyrics, romantic desire, passionate intimacy (Rossetti, Swinburne)"},
+        {"submacro_id": "M7.B", "parent_macro_id": 7, "submacro_title": "Romantic Parting & Loves Woe", "facet_ids": [38, 43], "key_exemplars": "Parting farewells, unrequited devotion, lovers sorrow (Swinburne, Millay)"},
+        {"submacro_id": "M7.C", "parent_macro_id": 7, "submacro_title": "Temporal Reflection & Memento Mori", "facet_ids": [33, 39], "key_exemplars": "Passing of youth, temporal decay, nostalgic memory (Dobson, Patmore)"},
+        # Macro 8: Oceanic Voyages & Pelagic Maritime (Facets: 16, 32)
+        {"submacro_id": "M8.A", "parent_macro_id": 8, "submacro_title": "Pelagic Navigation & Seafaring Balladry", "facet_ids": [16], "key_exemplars": "Ocean voyages, tall ships, maritime piloting (Coleridge, Masefield)"},
+        {"submacro_id": "M8.B", "parent_macro_id": 8, "submacro_title": "Oceanic Comradeship & Coastal Solitude", "facet_ids": [32], "key_exemplars": "Whitman (Sea-Drift), tide rhythms, oceanic democracy (Walt Whitman)"},
+        # Macro 9: Aesthetic Personas, Decadence & Theatrical Portraiture (Facets: 3, 11, 20, 28, 34)
+        {"submacro_id": "M9.A", "parent_macro_id": 9, "submacro_title": "Nocturnal Starlight & Solar Devotions", "facet_ids": [3, 11], "key_exemplars": "Night reveries, starlight vigils, solar morning odes (Teasdale, Shelley)"},
+        {"submacro_id": "M9.B", "parent_macro_id": 9, "submacro_title": "Somnolent Solace & Dream Visions", "facet_ids": [20, 28], "key_exemplars": "Dreamscapes, sleep consolations, twilight reverie (Poe, De la Mare)"},
+        {"submacro_id": "M9.C", "parent_macro_id": 9, "submacro_title": "Lunar Aestheticism & Theatrical Persona", "facet_ids": [34], "key_exemplars": "Moonlight decadence, Robartes persona, aesthetic symbol (Yeats, Symons)"},
+        # Macro 10: Romantic Passion, Roses & Aesthetic Lyricism (Facets: 2, 42)
+        {"submacro_id": "M10.A", "parent_macro_id": 10, "submacro_title": "Alpine Sublime & Mountain Lyricism", "facet_ids": [2], "key_exemplars": "Mountain paths, Alpine meditation, highland summits (Wordsworth, Coleridge)"},
+        {"submacro_id": "M10.B", "parent_macro_id": 10, "submacro_title": "Domestic Hearth & Nostalgic Lullaby", "facet_ids": [42], "key_exemplars": "Home sweet home, lullabies, domestic bereavement (Stevenson, Dunbar)"},
+        # Macro 11: Elegiac Mourning, Faith & Memento Mori (Facets: 6, 14, 46)
+        {"submacro_id": "M11.A", "parent_macro_id": 11, "submacro_title": "Haunted Mansions & Gothic Dwelling", "facet_ids": [6], "key_exemplars": "Ghostly dwellings, ancestral halls, haunted chambers (Poe, Hardy)"},
+        {"submacro_id": "M11.B", "parent_macro_id": 11, "submacro_title": "Graveyard Poetics & Memento Mori", "facet_ids": [14], "key_exemplars": "Churchyard elegies, tomb contemplations, mortal dust (Gray, Dickinson)"},
+        {"submacro_id": "M11.C", "parent_macro_id": 11, "submacro_title": "Symbolist Grief & Eulogic Desolation", "facet_ids": [46], "key_exemplars": "Lyonnesse, Eulalie, symbolist bereavement, desolate shores (Hardy, Poe)"},
+        # Macro 12: Avian Lyric, Harmonious Music & Choral Hymns (Facets: 4, 18)
+        {"submacro_id": "M12.A", "parent_macro_id": 12, "submacro_title": "Avian Harmony & Pure Musicality", "facet_ids": [4], "key_exemplars": "Birdsong odes, lyre song, skylark melody, pure lyric (Shelley, Keats)"},
+        {"submacro_id": "M12.B", "parent_macro_id": 12, "submacro_title": "Festive Carols & Sacred Chimes", "facet_ids": [18], "key_exemplars": "Christmas bells, Noel carols, yuletide celebration (Rossetti, Tennyson)"},
+        # Macro 13: Sacred Devotion, Italianate Sonnets & Calvary Faith (Facets: 7, 8, 10, 13, 19, 21, 22, 31, 36, 45)
+        {"submacro_id": "M13.A", "parent_macro_id": 13, "submacro_title": "Vernal Renewal & Seasonal Cycle", "facet_ids": [8, 13, 19, 31], "key_exemplars": "Spring renewal, winter silence, summer reverie, autumn elegy (Wordsworth, Keats)"},
+        {"submacro_id": "M13.B", "parent_macro_id": 13, "submacro_title": "Botanical Mysticism & Garden Devotion", "facet_ids": [21, 22, 36], "key_exemplars": "Sacred roses, woodland mysticism, garden devotion (D. G. Rossetti, Dickinson)"},
+        {"submacro_id": "M13.C", "parent_macro_id": 13, "submacro_title": "Nature Theophany & Avian Allegory", "facet_ids": [7, 10], "key_exemplars": "Storm theophany, wind and rain faith, avian allegory (Hopkins, Coleridge)"},
+        {"submacro_id": "M13.D", "parent_macro_id": 13, "submacro_title": "Childhood Pastoral & Nursery Rhyme", "facet_ids": [45], "key_exemplars": "Lullaby choruses, childhood innocence, playful dialect (Stevenson, Field)"}
     ]
 
     submacro_rows = []
@@ -776,8 +781,8 @@ def main():
     submacro_df.to_csv(submacro_path, index=False)
     logger.info("Saved Complete Tier 1.5 Sub-Macro Catalog to %s", submacro_path)
 
-    # Backward-compatible exports for narrative subgenres (Macro 0)
-    macro0_df = submacro_df[submacro_df["parent_macro_id"] == 0].rename(columns={"submacro_id": "subgenre_id", "submacro_title": "subgenre_title"})
+    # Backward-compatible exports for narrative subgenres (Macro 1)
+    macro0_df = submacro_df[submacro_df["parent_macro_id"] == 1].rename(columns={"submacro_id": "subgenre_id", "submacro_title": "subgenre_title"})
     macro0_path = args.output_dir / "two_tier_narrative_subgenres.csv"
     macro0_df.to_csv(macro0_path, index=False)
     macro0_df.to_csv(args.output_dir / "two_tier_macro5_subgenres.csv", index=False)

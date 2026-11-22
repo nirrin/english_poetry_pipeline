@@ -272,10 +272,12 @@ def build_hierarchy_tree(macro_df, submacro_df, facet_df, crosswalk_df, assign_d
             if f["parent_macro_id"] == mid and fid not in assigned_fids
         ]
         if unassigned_facets:
+            facet_titles = ", ".join(f["facet_title"] for f in unassigned_facets)
+            logger.warning("Macro %d has unassigned facets: %s", mid, [f["facet_id"] for f in unassigned_facets])
             m_submacros.append({
                 "submacro_id": f"M{mid}.Other",
                 "parent_macro_id": mid,
-                "submacro_title": f"Complementary Branches of Macro {mid}",
+                "submacro_title": f"Supplementary Facets: {facet_titles}",
                 "facet_ids": [f["facet_id"] for f in unassigned_facets],
                 "poem_count": sum(f["poem_count"] for f in unassigned_facets),
                 "submacro_share_in_macro": round(sum(f["conditional_probability_in_macro"] for f in unassigned_facets), 4),
