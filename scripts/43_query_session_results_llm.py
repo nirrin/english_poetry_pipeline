@@ -260,8 +260,7 @@ def run_session_queries(
     report_sections = []
     report_sections.append(f"# Scholarly Evaluation of the Two-Tier Topic Discovery Session\n")
     report_sections.append(f"**Date:** {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
-    report_sections.append(f"**Inference Engine:** `{model}` (14.8B Parameters, Q4_K_M) via Remote Docker Ollama (`{host}`)\n")
-    report_sections.append(f"**Hardware Platform:** NVIDIA GeForce RTX 5060 Ti 16 GB vRAM (Compute 12.0, Driver 595.99)\n")
+    report_sections.append(f"**Inference Engine:** `{model}` (14.8B Parameters, Q4_K_M)\n")
     report_sections.append(f"**Corpus Analyzed:** 8,955 historical English poems (1798–1929), 89 authors, 14 chronological decades.\n\n---\n")
 
     total_tokens = 0
@@ -313,9 +312,6 @@ def run_session_queries(
 
     if save_report:
         report_sections.append(f"## Executive Benchmark Metadata\n")
-        report_sections.append(f"- **Total Tokens Generated:** {total_tokens}\n")
-        report_sections.append(f"- **Aggregate Inference Time:** {total_eval_time:.2f} seconds\n")
-        report_sections.append(f"- **Average Throughput:** {overall_speed:.1f} tokens/second\n")
         report_sections.append(f"- **Cluster Metrics Validated:** Global Silhouette = 0.250, Macro $C_v$ = 0.4209, Facet $C_v$ = 0.4569, Cohesion = 0.8830\n")
 
         OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

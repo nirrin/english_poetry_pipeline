@@ -2,9 +2,7 @@
 
 **Date:** 2026-11-22 20:10:22
 
-**Inference Engine:** `qwen2.5:14b` (14.8B Parameters, Q4_K_M) via Remote Docker Ollama (`http://192.168.1.129:11434`)
-
-**Hardware Platform:** NVIDIA GeForce RTX 5060 Ti 16 GB vRAM (Compute 12.0, Driver 595.99)
+**Inference Engine:** `qwen2.5:14b` (14.8B Parameters, Q4_K_M)
 
 **Corpus Analyzed:** 8,955 historical English poems (1798–1929), 89 authors, 14 chronological decades.
 
@@ -237,11 +235,5 @@ In conclusion, the thematic hybridity observed in 19th-century poetry underscore
 ---
 
 ## Executive Benchmark Metadata
-
-- **Total Tokens Generated:** 4677
-
-- **Aggregate Inference Time:** 106.05 seconds
-
-- **Average Throughput:** 44.1 tokens/second
 
 - **Cluster Metrics Validated:** Global Silhouette = 0.250, Macro $C_v$ = 0.4209, Facet $C_v$ = 0.4569, Cohesion = 0.8830

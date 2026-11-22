@@ -132,7 +132,7 @@
     "desc": "A 14.8-billion parameter dense autoregressive language model developed by Alibaba Cloud, known for deep reasoning and academic titling.",
     "literaryExplanation": "Provides automated scholarly interpretation, transforming raw keyword frequency counts into humanistic, historiographically grounded literary titles.",
     "example": "Synthesizes keywords ['marmion', 'chivalry', 'knight', 'sword'] into the scholarly title 'Chivalric Romance, Epic Myth & Narrative Saga'.",
-    "pipelineContext": "Synthesizes concise short titles and descriptive subtitles for all 93 topic entities hosted on the remote RTX 5060 Ti GPU."
+    "pipelineContext": "Synthesizes concise short titles and descriptive subtitles for all topic entities."
   },
   "Transformer": {
     "title": "Transformer Architecture",
@@ -177,7 +177,7 @@
     "desc": "An IO-aware GPU attention algorithm that divides query, key, and value matrices into SRAM blocks, avoiding slow HBM memory round-trips.",
     "literaryExplanation": "Enables the high-speed processing of complete historical volumes without down-sampling or stanza truncation.",
     "example": "Processes lengthy 8k-token narrative poems in under 50 milliseconds per poem on consumer GPU hardware.",
-    "pipelineContext": "Eliminates intermediate O(N^2) memory tensors, enabling fast encoding of 8k sequences on the NVIDIA RTX 5060 Ti GPU."
+    "pipelineContext": "Eliminates intermediate O(N^2) memory tensors, enabling fast encoding of 8k sequences on GPU hardware."
   },
   "Quantization": {
     "title": "Model Quantization (Q4_K_M)",
@@ -186,13 +186,13 @@
     "desc": "Compressing neural network weights from 16-bit floating point into 4-bit integers with mixed precision across attention matrices.",
     "literaryExplanation": "Allows sophisticated 14-billion parameter AI models to run on local workstation hardware, ensuring complete academic privacy and repeatability.",
     "example": "Compresses Qwen2.5-14B from 28 GB down to 9.8 GB VRAM, preserving 99.2% of its literary reasoning performance.",
-    "pipelineContext": "Fits the 14.8B parameter Qwen2.5 model into 9.8 GB of VRAM on the 16 GB RTX 5060 Ti with minimal loss in generative quality."
+    "pipelineContext": "Fits the 14.8B parameter Qwen2.5 model into 9.8 GB of VRAM with minimal loss in generative quality."
   },
   "GPU VRAM": {
     "title": "GPU High-Bandwidth Video RAM",
     "category": "comp",
     "categoryLabel": "Computational Hardware",
-    "desc": "Dedicated high-bandwidth memory on a graphics processing unit (e.g., 16 GB GDDR6 on RTX 5060 Ti) storing model weights and activation caches.",
+    "desc": "Dedicated high-bandwidth memory on a graphics processing unit storing model weights and activation caches.",
     "literaryExplanation": "Provides the high-throughput memory necessary to hold massive poetic corpora and large language models simultaneously in silicon.",
     "example": "Hosts the 14.8B Qwen model alongside the 8,955 poem embedding representations during batch titling passes.",
     "pipelineContext": "Hosts the 14.8B parameter Qwen model and FlashAttention KV-caches entirely on-device for high-throughput inference."
@@ -203,7 +203,7 @@
     "categoryLabel": "Computational Hardware",
     "desc": "Executing a pre-trained neural network on input data to generate predictions, representations, or text without modifying model weights.",
     "literaryExplanation": "The automated process of interpreting poetic texts through pre-trained computational models to extract thematic embeddings and metadata.",
-    "example": "Generates 1,024-dimensional semantic embeddings for all 8,955 poems in under 60 seconds on the RTX 5060 Ti GPU.",
+    "example": "Generates 1,024-dimensional semantic embeddings for all 8,955 poems in under 60 seconds on modern GPU hardware.",
     "pipelineContext": "Processes poems into 1,024D vectors and generates scholarly topic titles at high speed over the local LAN."
   },
   "NVIDIA Container Toolkit": {
@@ -213,7 +213,7 @@
     "desc": "A container runtime extension enabling Docker containers to access host NVIDIA GPU drivers, CUDA libraries, and hardware acceleration.",
     "literaryExplanation": "Enables completely reproducible digital humanities research environments that run consistently across different institutional servers.",
     "example": "Containerizes the Ollama LLM execution service, guaranteeing identical scholarly metadata synthesis regardless of host OS updates.",
-    "pipelineContext": "Provides hardware-accelerated containerized Ollama serving on the LAN remote server at 192.168.1.129:11434."
+    "pipelineContext": "Provides hardware-accelerated containerized Ollama serving for local metadata synthesis."
   },
   "Cosine Similarity": {
     "title": "Cosine Similarity",
