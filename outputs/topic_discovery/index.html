@@ -2127,6 +2127,694 @@
     .global-glossary-context strong {
       color: #38BDF8;
     }
+
+
+    /* ==========================================================================
+       B.A. THESIS TAB STYLING
+       ========================================================================== */
+    .thesis-container {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      background: #090d16;
+      color: #e2e8f0;
+      padding: 30px 40px;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .thesis-wrapper {
+      max-width: 1800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* HERO BANNER */
+    .thesis-hero {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 32px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .thesis-hero-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .thesis-eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #38bdf8;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .thesis-title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #f8fafc;
+      margin: 0 0 8px 0;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .thesis-subtitle {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #94a3b8;
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+    .thesis-desc {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin: 0;
+      max-width: 950px;
+    }
+    .thesis-desc strong {
+      color: #f1f5f9;
+    }
+
+    .thesis-hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      min-width: 380px;
+    }
+    .thesis-stat-card {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .thesis-stat-card .num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.1;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .thesis-stat-card .lbl {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .thesis-stat-card .sub {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    /* CONTROLS RIBBON */
+    .thesis-controls-ribbon {
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ctrl-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ctrl-btn-group {
+      display: inline-flex;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .ctrl-btn {
+      background: #1f2937;
+      color: #94a3b8;
+      border: none;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border-right: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .ctrl-btn:last-child {
+      border-right: none;
+    }
+    .ctrl-btn:hover {
+      background: #374151;
+      color: #f1f5f9;
+    }
+    .ctrl-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .ctrl-checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .ctrl-checkbox-label input {
+      cursor: pointer;
+      accent-color: #10b981;
+    }
+    .ms-auto {
+      margin-left: auto;
+    }
+
+    /* PRIMARY CHART CARD */
+    .thesis-chart-card {
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+    .thesis-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+    .thesis-card-header h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 0 0 6px 0;
+    }
+    .thesis-card-header p {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      margin: 0;
+    }
+    .chart-legend-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .legend-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .thesis-svg-stage {
+      width: 100%;
+      height: 440px;
+      background: #0b0f19;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    .thesis-svg-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .thesis-decade-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 8px;
+      padding: 10px 18px;
+      margin-top: 14px;
+    }
+    .strip-item {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .strip-item strong {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-left: 4px;
+    }
+
+    /* SIDE-BY-SIDE ANALYTICS GRID */
+    .thesis-analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .thesis-subcard {
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .subcard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .subcard-header h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin: 0;
+    }
+    .subcard-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+    }
+    .subcard-desc {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin: 0 0 14px 0;
+      flex: 0 0 auto;
+    }
+    .subcard-chart-box {
+      flex: 1;
+      min-height: 180px;
+      background: #0b0f19;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .term-pills-container {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .term-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+    .term-name {
+      width: 65px;
+      font-weight: 600;
+      color: #cbd5e1;
+      font-family: monospace;
+    }
+    .term-bar-track {
+      flex: 1;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .term-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+    .term-stat {
+      width: 75px;
+      text-align: right;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+    }
+
+    .macro-chips-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .macro-mini-chip {
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 6px;
+      padding: 8px;
+      font-size: 0.78rem;
+    }
+    .macro-mini-chip .m-title {
+      font-weight: 700;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+    .macro-mini-chip .m-stats {
+      display: flex;
+      justify-content: space-between;
+      color: #94a3b8;
+      font-size: 0.72rem;
+    }
+
+    /* THE FOUR QUADRANTS SECTION */
+    .thesis-quadrants-section {
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+    .section-title-box {
+      margin-bottom: 22px;
+    }
+    .badge-quadrant {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a855f7;
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+    .section-title-box h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #f8fafc;
+      margin: 0 0 6px 0;
+    }
+    .section-title-box p {
+      font-size: 0.92rem;
+      color: #94a3b8;
+      margin: 0;
+      max-width: 1000px;
+      line-height: 1.5;
+    }
+
+    .quadrant-tab-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .q-tab-btn {
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .q-tab-btn:hover {
+      background: #2d3748;
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .q-tab-btn.active {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.25) 0%, rgba(15, 23, 42, 0.8) 100%);
+      border-color: #38bdf8;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+    }
+    .q-tab-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #38bdf8;
+    }
+    .q-tab-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .q-tab-poet {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .quadrant-display-card {
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 24px;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    /* LEFT META COLUMN */
+    .q-meta-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .q-header-box {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      padding-bottom: 14px;
+    }
+    .q-meta-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a855f7;
+      margin-bottom: 4px;
+      display: block;
+    }
+    .q-header-box h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #f8fafc;
+      margin: 0 0 4px 0;
+      line-height: 1.25;
+    }
+    .q-author-line {
+      font-size: 0.92rem;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .q-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .q-metric-tile {
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .q-metric-tile .label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .q-metric-tile strong {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-topic-badge-box {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+    }
+    .q-topic-badge-box .lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+    .q-topic-badge-box .val {
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .q-analysis-box {
+      background: #1e293b;
+      border-left: 3px solid #0284c7;
+      border-radius: 0 6px 6px 0;
+      padding: 14px 16px;
+    }
+    .q-analysis-box h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin: 0 0 6px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .q-analysis-box p {
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    .btn-alt-poem {
+      width: 100%;
+      background: #1e293b;
+      border: 1px dashed rgba(56, 189, 248, 0.4);
+      border-radius: 6px;
+      color: #38bdf8;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-alt-poem:hover {
+      background: #0284c7;
+      color: #ffffff;
+      border-style: solid;
+    }
+
+    /* RIGHT STANZA READER COLUMN */
+    .q-reader-col {
+      display: flex;
+      flex-direction: column;
+      background: #090d16;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 8px;
+      overflow: hidden;
+      min-height: 520px;
+    }
+    .q-reader-toolbar {
+      background: #111827;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .reader-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+    }
+    .reader-legend {
+      display: flex;
+      gap: 8px;
+    }
+    .hl-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .hl-bard-badge {
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .hl-craft-badge {
+      background: rgba(245, 158, 11, 0.2);
+      color: #f59e0b;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .hl-song-badge {
+      background: rgba(16, 185, 129, 0.2);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .q-stanza-viewport {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px;
+      max-height: 560px;
+      background: #080c14;
+    }
+    .poem-text-pre {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #f1f5f9;
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* IN-SITU TOKEN HIGHLIGHT SPANS */
+    .hl-bard {
+      background: rgba(56, 189, 248, 0.25);
+      color: #38bdf8;
+      border-bottom: 2px solid #38bdf8;
+      padding: 1px 3px;
+      border-radius: 2px;
+      font-weight: 700;
+      cursor: help;
+    }
+    .hl-craft {
+      background: rgba(245, 158, 11, 0.25);
+      color: #f59e0b;
+      border-bottom: 2px solid #f59e0b;
+      padding: 1px 3px;
+      border-radius: 2px;
+      font-weight: 700;
+      cursor: help;
+    }
+    .hl-song {
+      background: rgba(16, 185, 129, 0.25);
+      color: #10b981;
+      border-bottom: 2px solid #10b981;
+      padding: 1px 3px;
+      border-radius: 2px;
+      font-weight: 700;
+      cursor: help;
+    }
+    
   </style>
 </head>
 <body>
@@ -2200,6 +2888,9 @@
       </button>
       <button class="tab-btn" onclick="switchMainTab('eval', this)">
         <span>🤖</span> LLM Scholarly Evaluation <span class="badge">Qwen2.5-14B</span>
+      </button>
+      <button class="tab-btn" onclick="switchMainTab('thesis', this)">
+        <span>🎓</span> Thesis <span class="badge">DH Capstone</span>
       </button>
       <button class="tab-btn" onclick="switchMainTab('books', this)">
         <span>📚</span> Poetry Books Catalog <span class="badge">150 Volumes</span>
@@ -36556,6 +37247,352 @@ Entropy: 3.59 bits</title>
       </div>
     </div>
 
+
+    <!-- TAB 9: B.A. THESIS RESEARCH & VISUAL ANALYTICS -->
+    <div id="pane-thesis" class="view-pane">
+      <div class="thesis-container">
+        <div class="thesis-wrapper">
+
+          <!-- THESIS HERO SECTION -->
+          <div class="thesis-hero">
+            <div class="thesis-hero-main">
+              <div class="thesis-eyebrow">Advanced B.A. Capstone in Digital Humanities &amp; Literary Studies</div>
+              <h1 class="thesis-title">Poetry Reflecting on Poetry (1798–1929)</h1>
+              <div class="thesis-subtitle">From the Inspired Bard to the Practicing Poet? — Distant Reading Trajectories &amp; In-Situ Close Readings</div>
+              <p class="thesis-desc">
+                An empirical and close-reading investigation into how English-language poets represented poetic vocation, inspiration, and craft across <strong>8,955 poems in 150 volumes</strong>. Traces the quantitative trajectories of <strong>classical/bardic vocabulary</strong> (<em>muse, lyre, lute, bard, poesy</em>) versus <strong>explicit technical/craft vocabulary</strong> (<em>poet, poem, verse, rhyme, stanza, meter</em>), contrasting them with the persistent baseline of <strong>lyric song</strong> (<em>song, sing, singer</em>).
+              </p>
+            </div>
+            <div class="thesis-hero-metrics">
+              <div class="thesis-stat-card">
+                <div class="num">8,955</div>
+                <div class="lbl">Analyzed Poems</div>
+                <div class="sub">150 Books (1798–1929)</div>
+              </div>
+              <div class="thesis-stat-card">
+                <div class="num" style="color: #38bdf8;">565 (6.3%)</div>
+                <div class="lbl">Classical / Bardic</div>
+                <div class="sub">15.9% in 1800s → 2.3% in 1920s</div>
+              </div>
+              <div class="thesis-stat-card">
+                <div class="num" style="color: #f59e0b;">838 (9.4%)</div>
+                <div class="lbl">Technical / Craft</div>
+                <div class="sub">14.7% in 1800s → 7.0% in 1920s</div>
+              </div>
+              <div class="thesis-stat-card">
+                <div class="num" style="color: #a855f7;">1.0× → 2.4×</div>
+                <div class="lbl">Craft / Bardic Ratio</div>
+                <div class="sub">+140% Relative Shift</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE CONTROLS RIBBON -->
+          <div class="thesis-controls-ribbon">
+            <div class="ctrl-group">
+              <span class="ctrl-label">Quantitative Metric:</span>
+              <div class="ctrl-btn-group" id="thesisMetricGroup">
+                <button class="ctrl-btn active" onclick="setThesisMetric('prev')">Poem Prevalence (%)</button>
+                <button class="ctrl-btn" onclick="setThesisMetric('rate')">Freq / 1k Words</button>
+                <button class="ctrl-btn" onclick="setThesisMetric('ratio')">Craft / Bardic Ratio</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <span class="ctrl-label">Author Weighting:</span>
+              <div class="ctrl-btn-group" id="thesisWeightGroup">
+                <button class="ctrl-btn active" onclick="setThesisWeighting('raw')">Raw Poems</button>
+                <button class="ctrl-btn" onclick="setThesisWeighting('auth')">Author-Balanced</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <span class="ctrl-label">Chronology Basis:</span>
+              <div class="ctrl-btn-group" id="thesisChronoGroup">
+                <button class="ctrl-btn active" onclick="setThesisChrono('col')">Collection Year</button>
+                <button class="ctrl-btn" onclick="setThesisChrono('poem')">Poem Debut Year</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <span class="ctrl-label">Overlays:</span>
+              <label class="ctrl-checkbox-label">
+                <input type="checkbox" id="thesisSongToggle" checked onchange="updateThesisChart()">
+                <span>Lyric Song Motif (27.6%)</span>
+              </label>
+            </div>
+
+            <div class="ctrl-group ms-auto">
+              <span class="ctrl-label">Historical Era:</span>
+              <div class="ctrl-btn-group" id="thesisEraGroup">
+                <button class="ctrl-btn active" onclick="setThesisEra('all')">All Eras</button>
+                <button class="ctrl-btn" onclick="setThesisEra('romantic')">Romantic</button>
+                <button class="ctrl-btn" onclick="setThesisEra('victorian')">Victorian</button>
+                <button class="ctrl-btn" onclick="setThesisEra('modernist')">Modernist</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRIMARY INTERACTIVE VISUALIZATION STAGE -->
+          <div class="thesis-chart-card">
+            <div class="thesis-card-header">
+              <div>
+                <h3 id="thesisChartMainTitle">Dual Longitudinal Trajectories: Classical/Bardic vs. Technical/Craft Vocabulary (1798–1929)</h3>
+                <p id="thesisChartSubTitle">Tracking decadal prevalence across 8,955 poems with controls for author concentration and lyric song motifs.</p>
+              </div>
+              <div class="chart-legend-row">
+                <span class="legend-pill" style="border-color: #38bdf8; color: #38bdf8;"><span class="dot" style="background:#38bdf8;"></span> Classical/Bardic (𝕃_bard)</span>
+                <span class="legend-pill" style="border-color: #f59e0b; color: #f59e0b;"><span class="dot" style="background:#f59e0b;"></span> Technical/Craft (𝕃_craft)</span>
+                <span class="legend-pill" id="legendPillSong" style="border-color: #10b981; color: #10b981;"><span class="dot" style="background:#10b981;"></span> Lyric Song / Singing (𝕃_song)</span>
+              </div>
+            </div>
+
+            <div class="thesis-svg-stage" id="thesisSvgStage">
+              <!-- SVG Dynamically Rendered by renderThesisChart() -->
+            </div>
+
+            <!-- DECADAL METRICS DETAIL STRIP -->
+            <div class="thesis-decade-strip" id="thesisDecadeStrip">
+              <div class="strip-item"><span class="lbl">Decade:</span> <strong id="stripDecade">1810s</strong></div>
+              <div class="strip-item"><span class="lbl">Poems:</span> <strong id="stripPoems">327</strong></div>
+              <div class="strip-item"><span class="lbl">Authors:</span> <strong id="stripAuthors">5</strong></div>
+              <div class="strip-item"><span class="lbl">Bardic Prev:</span> <strong id="stripBard" style="color:#38bdf8;">14.7%</strong></div>
+              <div class="strip-item"><span class="lbl">Craft Prev:</span> <strong id="stripCraft" style="color:#f59e0b;">20.5%</strong></div>
+              <div class="strip-item"><span class="lbl">Song Prev:</span> <strong id="stripSong" style="color:#10b981;">30.6%</strong></div>
+              <div class="strip-item"><span class="lbl">Craft/Bardic Ratio:</span> <strong id="stripRatio" style="color:#a855f7;">1.40×</strong></div>
+            </div>
+          </div>
+
+          <!-- METHODOLOGICAL CRITIQUE & SIDE-BY-SIDE ANALYTICS -->
+          <div class="thesis-analytics-grid">
+
+            <!-- CARD 1: INDEXED ABSOLUTE TRAJECTORIES -->
+            <div class="thesis-subcard">
+              <div class="subcard-header">
+                <h4>Methodological Check: Absolute Trajectories (1800s = 100)</h4>
+                <span class="subcard-tag">Crucial Caveat</span>
+              </div>
+              <p class="subcard-desc">
+                A rising craft-to-bardic ratio does <strong>not</strong> imply an absolute rise in technical terms. Re-indexing both lexicons to an 1800s baseline (100) reveals that <em>both vocabularies declined</em>, but Bardic rhetoric collapsed by 84% while Craft declined by ~59%.
+              </p>
+              <div class="subcard-chart-box" id="thesisIndexedChart">
+                <!-- Mini SVG Bar / Sparkline for indexed trajectories -->
+              </div>
+            </div>
+
+            <!-- CARD 2: DISAGGREGATED TERM-LEVEL CENSUS -->
+            <div class="thesis-subcard">
+              <div class="subcard-header">
+                <h4>Lexical Disaggregation: 16 Constituent Tokens</h4>
+                <span class="subcard-tag">Vocabulary Breadth</span>
+              </div>
+              <p class="subcard-desc">
+                Testing whether individual high-frequency tokens (e.g. <em>poet</em> or <em>muse</em>) distort the aggregate dictionaries. Click any term to see corpus-wide occurrences.
+              </p>
+              <div class="term-pills-container" id="thesisTermsContainer">
+                <!-- Dynamically populated term bars -->
+              </div>
+            </div>
+
+            <!-- CARD 3: TOPIC MODEL INTERSECTION -->
+            <div class="thesis-subcard">
+              <div class="subcard-header">
+                <h4>Two-Tier Topic Architecture Intersection</h4>
+                <span class="subcard-tag">Contextual Grounding</span>
+              </div>
+              <p class="subcard-desc">
+                Meta-poetics is not uniformly distributed across topics. It concentrates overwhelmingly in <strong>M02 (Dialect &amp; Monologue / Facet 29 Poet's Artisan)</strong> and <strong>M12 (Avian Lyric &amp; Song / Facet 18 &amp; 04)</strong>, while remaining absent from <strong>M08 (Maritime)</strong> and <strong>M05 (Social Satire)</strong>.
+              </p>
+              <div class="macro-chips-container" id="thesisMacrosContainer">
+                <!-- Dynamically populated macro chips -->
+              </div>
+            </div>
+
+          </div>
+
+          <!-- SECTION: THE FOUR QUADRANTS CASE-STUDY EXPLORER -->
+          <div class="thesis-quadrants-section">
+            <div class="section-title-box">
+              <div class="badge-quadrant">Computational Distant Reading meets Targeted Close Reading</div>
+              <h2>Computationally Identified Case Studies Across the Four Quadrants</h2>
+              <p>
+                In accordance with Chapter 4 and Section 5.6 of the thesis proposal, close reading is concentrated on computationally identified representative and contradictory texts across a two-dimensional coordinates space of <strong>Classical/Bardic Density</strong> vs. <strong>Technical/Craft Density</strong>.
+              </p>
+            </div>
+
+            <!-- QUADRANT SELECTOR TABS -->
+            <div class="quadrant-tab-row">
+              <button class="q-tab-btn active" id="qBtn-q1" onclick="switchQuadrant('q1')">
+                <div class="q-tab-badge">Quadrant I (Top-Right)</div>
+                <div class="q-tab-name">Hybrid Synthesis</div>
+                <div class="q-tab-poet">John Keats (1817)</div>
+              </button>
+              <button class="q-tab-btn" id="qBtn-q2" onclick="switchQuadrant('q2')">
+                <div class="q-tab-badge">Quadrant II (Top-Left)</div>
+                <div class="q-tab-name">Pure Classical Bardism</div>
+                <div class="q-tab-poet">Edgar Allan Poe (1831)</div>
+              </button>
+              <button class="q-tab-btn" id="qBtn-q3" onclick="switchQuadrant('q3')">
+                <div class="q-tab-badge">Quadrant III (Bottom-Right)</div>
+                <div class="q-tab-name">Technical Artisanship &amp; Skepticism</div>
+                <div class="q-tab-poet">Marianne Moore (1921)</div>
+              </button>
+              <button class="q-tab-btn" id="qBtn-q4" onclick="switchQuadrant('q4')">
+                <div class="q-tab-badge">Quadrant IV (Surrogate Domain)</div>
+                <div class="q-tab-name">Avian / Natural Surrogate Voice</div>
+                <div class="q-tab-poet">Percy Bysshe Shelley (1820)</div>
+              </button>
+            </div>
+
+            <!-- QUADRANT CASE STUDY DISPLAY STAGE -->
+            <div class="quadrant-display-card" id="quadrantDisplayCard">
+
+              <!-- LEFT: THEORETICAL ANALYSIS & METADATA -->
+              <div class="q-meta-col">
+                <div class="q-header-box">
+                  <span class="q-meta-tag" id="qCardTag">Quadrant I</span>
+                  <h3 id="qCardTitle">Specimen Of An Induction To A Poem</h3>
+                  <div class="q-author-line" id="qCardAuthor">John Keats (1817)</div>
+                </div>
+
+                <div class="q-metrics-grid">
+                  <div class="q-metric-tile">
+                    <span class="label">Word Count</span>
+                    <strong id="qTileWords">543 words</strong>
+                  </div>
+                  <div class="q-metric-tile">
+                    <span class="label">Classical/Bardic</span>
+                    <strong id="qTileBard" style="color:#38bdf8;">2 matches</strong>
+                  </div>
+                  <div class="q-metric-tile">
+                    <span class="label">Technical/Craft</span>
+                    <strong id="qTileCraft" style="color:#f59e0b;">1 matches</strong>
+                  </div>
+                  <div class="q-metric-tile">
+                    <span class="label">Lyric Song/Avian</span>
+                    <strong id="qTileSong" style="color:#10b981;">1 matches</strong>
+                  </div>
+                </div>
+
+                <div class="q-topic-badge-box">
+                  <div class="lbl">Validated Topic Hierarchy Assignment:</div>
+                  <div class="val" id="qCardTopic">
+                    <strong>Macro 4:</strong> Italian Renaissance Verse Tragedy & Mythic Drama<br>
+                    <strong>Facet 29:</strong> Letter / Poet / Small
+                  </div>
+                </div>
+
+                <div class="q-analysis-box">
+                  <h4>Literary-Historical Interpretation</h4>
+                  <p id="qCardCommentary">In this pivotal opening work from Keats's 1817 debut collection, the young poet explicitly meditates on the apprenticeship of poetic composition. Rather than choosing between mythic inspiration and material craftsmanship, Keats deliberately bridges the classical apparatus of 'some bard' and 'poesy' with the labor of crafting 'a tale of chivalry' into formal verse. It captures the Romantic transitional hybridity where inherited bardic machinery is self-consciously harnessed to individual authorial practice.</p>
+                </div>
+
+                <div class="q-alt-toggle-box" id="qAltToggleBox" style="display:none;">
+                  <button class="btn-alt-poem" id="btnAltPoem" onclick="toggleQ3Alternate()">
+                    ⇄ Switch to Walt Whitman: "Poets to Come" (1855)
+                  </button>
+                </div>
+              </div>
+
+              <!-- RIGHT: IN-SITU FORMATTED STANZA READER WITH TOKEN HIGHLIGHTS -->
+              <div class="q-reader-col">
+                <div class="q-reader-toolbar">
+                  <div class="reader-title">In-Situ Stanza Concordance Reader</div>
+                  <div class="reader-legend">
+                    <span class="hl-badge hl-bard-badge">Bardic Token</span>
+                    <span class="hl-badge hl-craft-badge">Craft Token</span>
+                    <span class="hl-badge hl-song-badge">Song/Avian Token</span>
+                  </div>
+                </div>
+                <div class="q-stanza-viewport" id="qStanzaViewport">
+                  <pre class="poem-text-pre" id="qPoemText">SPECIMEN OF AN INDUCTION TO A <span class="hl-craft" title="Technical/Craft: POEM">POEM</span>.
+
+
+Lo! I must tell a tale of chivalry;
+For large white plumes are dancing in mine eye.
+Not like the formal crest of latter days:
+But bending in a thousand graceful ways;
+So graceful, that it seems no mortal hand,
+Or e&#x27;en the touch of Archimago&#x27;s wand,
+Could charm them into such an attitude.
+We must think rather, that in playful mood,
+Some mountain breeze had turned its chief delight,
+To show this wonder of its gentle might.
+Lo! I must tell a tale of chivalry;
+For while I <span class="hl-bard" title="Classical/Bardic: muse">muse</span>, the lance points slantingly
+Athwart the morning air: some lady sweet,
+Who cannot feel for cold her tender feet,
+From the worn top of some old battlement
+Hails it with tears, her stout defender sent:
+And from her own pure self no joy dissembling,
+Wraps round her ample robe with happy trembling.
+Sometimes, when the good Knight his rest would take,
+It is reflected, clearly, in a lake,
+With the young ashen boughs, &#x27;gainst which it rests,
+And th&#x27; half seen mossiness of linnets&#x27; nests.
+Ah! shall I ever tell its cruelty,
+When the fire flashes from a warrior&#x27;s eye,
+And his tremendous hand is grasping it,
+And his dark brow for very wrath is knit?
+Or when his spirit, with more calm intent,
+Leaps to the honors of a tournament,
+And makes the gazers round about the ring
+Stare at the grandeur of the balancing?
+No, no! this is far off:--then how shall I
+Revive the dying tones of minstrelsy,
+Which linger yet about lone gothic arches,
+In dark green ivy, and among wild larches?
+How <span class="hl-song" title="Lyric Song/Avian: sing">sing</span> the splendour of the revelries,
+When buts of wine are drunk off to the lees?
+And that bright lance, against the fretted wall,
+Beneath the shade of stately banneral,
+Is slung with shining cuirass, sword, and shield?
+Where ye may see a spur in bloody field.
+Light-footed damsels move with gentle paces
+Round the wide hall, and show their happy faces;
+Or stand in courtly talk by fives and sevens:
+Like those fair stars that twinkle in the heavens.
+Yet must I tell a tale of chivalry:
+Or wherefore comes that knight so proudly by?
+Wherefore more proudly does the gentle knight,
+Rein in the swelling of his ample might?
+
+Spenser! thy brows are arched, open, kind,
+And come like a clear sun-rise to my mind;
+And always does my heart with pleasure dance,
+When I think on thy noble countenance:
+Where never yet was ought more earthly seen
+Than the pure freshness of thy laurels green.
+Therefore, great <span class="hl-bard" title="Classical/Bardic: bard">bard</span>, I not so fearfully
+Call on thy gentle spirit to hover nigh
+My daring steps: or if thy tender care,
+Thus startled unaware,
+Be jealous that the foot of other wight
+Should madly follow that bright path of light
+Trac&#x27;d by thy lov&#x27;d Libertas; he will speak,
+And tell thee that my prayer is very meek;
+That I will follow with due reverence,
+And start with awe at mine own strange pretence.
+Him thou wilt hear; so I will rest in hope
+To see wide plains, fair trees and lawny slope:
+The morn, the eve, the light, the shade, the flowers:
+Clear streams, smooth lakes, and overlooking towers.</pre>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- EMBEDDED RAW THESIS DATA FOR CLIENT-SIDE INTERACTIVITY -->
+    <script type="application/json" id="THESIS_RAW_DATA">
+      {"decades_collection": {"1790s": {"decade": "1790s", "n_poems": 23, "n_authors": 1, "words": 20516, "bard_count": 2, "bard_prev": 8.7, "bard_auth": 8.7, "bard_rate": 0.29, "craft_count": 4, "craft_prev": 17.39, "craft_auth": 17.39, "craft_rate": 0.44, "song_count": 10, "song_prev": 43.48, "song_auth": 43.48, "song_rate": 1.17, "ratio": 2.0, "auth_ratio": 2.0, "rate_ratio": 1.5, "idx_bard": 47.1, "idx_craft": 177.4}, "1800s": {"decade": "1800s", "n_poems": 806, "n_authors": 4, "words": 434047, "bard_count": 149, "bard_prev": 18.49, "bard_auth": 34.36, "bard_rate": 0.74, "craft_count": 79, "craft_prev": 9.8, "craft_auth": 30.09, "craft_rate": 0.3, "song_count": 342, "song_prev": 42.43, "song_auth": 49.29, "song_rate": 1.92, "ratio": 0.53, "auth_ratio": 0.88, "rate_ratio": 0.4, "idx_bard": 100.0, "idx_craft": 100.0}, "1810s": {"decade": "1810s", "n_poems": 327, "n_authors": 5, "words": 566014, "bard_count": 48, "bard_prev": 14.68, "bard_auth": 70.89, "bard_rate": 0.64, "craft_count": 67, "craft_prev": 20.49, "craft_auth": 74.81, "craft_rate": 0.73, "song_count": 100, "song_prev": 30.58, "song_auth": 76.11, "song_rate": 0.91, "ratio": 1.4, "auth_ratio": 1.06, "rate_ratio": 1.14, "idx_bard": 79.4, "idx_craft": 209.1}, "1820s": {"decade": "1820s", "n_poems": 362, "n_authors": 4, "words": 231264, "bard_count": 40, "bard_prev": 11.05, "bard_auth": 19.89, "bard_rate": 0.32, "craft_count": 69, "craft_prev": 19.06, "craft_auth": 26.62, "craft_rate": 0.5, "song_count": 107, "song_prev": 29.56, "song_auth": 40.47, "song_rate": 1.09, "ratio": 1.72, "auth_ratio": 1.34, "rate_ratio": 1.57, "idx_bard": 59.8, "idx_craft": 194.5}, "1830s": {"decade": "1830s", "n_poems": 250, "n_authors": 2, "words": 154240, "bard_count": 24, "bard_prev": 9.6, "bard_auth": 17.27, "bard_rate": 0.21, "craft_count": 43, "craft_prev": 17.2, "craft_auth": 18.97, "craft_rate": 0.45, "song_count": 113, "song_prev": 45.2, "song_auth": 43.78, "song_rate": 1.83, "ratio": 1.79, "auth_ratio": 1.1, "rate_ratio": 2.09, "idx_bard": 51.9, "idx_craft": 175.5}, "1840s": {"decade": "1840s", "n_poems": 243, "n_authors": 6, "words": 128668, "bard_count": 14, "bard_prev": 5.76, "bard_auth": 41.0, "bard_rate": 0.26, "craft_count": 18, "craft_prev": 7.41, "craft_auth": 26.05, "craft_rate": 0.26, "song_count": 33, "song_prev": 13.58, "song_auth": 54.79, "song_rate": 0.82, "ratio": 1.29, "auth_ratio": 0.64, "rate_ratio": 0.97, "idx_bard": 31.2, "idx_craft": 75.6}, "1850s": {"decade": "1850s", "n_poems": 713, "n_authors": 9, "words": 539148, "bard_count": 76, "bard_prev": 10.66, "bard_auth": 15.16, "bard_rate": 0.32, "craft_count": 114, "craft_prev": 15.99, "craft_auth": 19.24, "craft_rate": 0.84, "song_count": 267, "song_prev": 37.45, "song_auth": 39.17, "song_rate": 1.88, "ratio": 1.5, "auth_ratio": 1.27, "rate_ratio": 2.65, "idx_bard": 57.7, "idx_craft": 163.2}, "1860s": {"decade": "1860s", "n_poems": 393, "n_authors": 7, "words": 197060, "bard_count": 33, "bard_prev": 8.4, "bard_auth": 9.18, "bard_rate": 0.26, "craft_count": 63, "craft_prev": 16.03, "craft_auth": 21.96, "craft_rate": 0.58, "song_count": 156, "song_prev": 39.69, "song_auth": 37.84, "song_rate": 2.09, "ratio": 1.91, "auth_ratio": 2.39, "rate_ratio": 2.25, "idx_bard": 45.4, "idx_craft": 163.6}, "1870s": {"decade": "1870s", "n_poems": 325, "n_authors": 6, "words": 232062, "bard_count": 26, "bard_prev": 8.0, "bard_auth": 21.16, "bard_rate": 0.18, "craft_count": 41, "craft_prev": 12.62, "craft_auth": 43.68, "craft_rate": 0.25, "song_count": 125, "song_prev": 38.46, "song_auth": 69.76, "song_rate": 1.82, "ratio": 1.58, "auth_ratio": 2.06, "rate_ratio": 1.4, "idx_bard": 43.3, "idx_craft": 128.8}, "1880s": {"decade": "1880s", "n_poems": 740, "n_authors": 8, "words": 195839, "bard_count": 30, "bard_prev": 4.05, "bard_auth": 5.18, "bard_rate": 0.25, "craft_count": 48, "craft_prev": 6.49, "craft_auth": 7.4, "craft_rate": 0.35, "song_count": 203, "song_prev": 27.43, "song_auth": 29.85, "song_rate": 2.5, "ratio": 1.6, "auth_ratio": 1.43, "rate_ratio": 1.41, "idx_bard": 21.9, "idx_craft": 66.2}, "1890s": {"decade": "1890s", "n_poems": 1511, "n_authors": 14, "words": 280985, "bard_count": 39, "bard_prev": 2.58, "bard_auth": 2.4, "bard_rate": 0.18, "craft_count": 91, "craft_prev": 6.02, "craft_auth": 6.61, "craft_rate": 0.47, "song_count": 347, "song_prev": 22.96, "song_auth": 31.39, "song_rate": 2.69, "ratio": 2.33, "auth_ratio": 2.75, "rate_ratio": 2.64, "idx_bard": 14.0, "idx_craft": 61.4}, "1900s": {"decade": "1900s", "n_poems": 242, "n_authors": 5, "words": 50139, "bard_count": 10, "bard_prev": 4.13, "bard_auth": 2.52, "bard_rate": 0.22, "craft_count": 20, "craft_prev": 8.26, "craft_auth": 11.01, "craft_rate": 0.52, "song_count": 58, "song_prev": 23.97, "song_auth": 25.16, "song_rate": 2.99, "ratio": 2.0, "auth_ratio": 4.37, "rate_ratio": 2.36, "idx_bard": 22.3, "idx_craft": 84.3}, "1910s": {"decade": "1910s", "n_poems": 1783, "n_authors": 26, "words": 435039, "bard_count": 45, "bard_prev": 2.52, "bard_auth": 5.48, "bard_rate": 0.16, "craft_count": 94, "craft_prev": 5.27, "craft_auth": 12.09, "craft_rate": 0.39, "song_count": 379, "song_prev": 21.26, "song_auth": 29.11, "song_rate": 1.95, "ratio": 2.09, "auth_ratio": 2.2, "rate_ratio": 2.37, "idx_bard": 13.6, "idx_craft": 53.8}, "1920s": {"decade": "1920s", "n_poems": 1237, "n_authors": 18, "words": 248783, "bard_count": 29, "bard_prev": 2.34, "bard_auth": 2.21, "bard_rate": 0.18, "craft_count": 87, "craft_prev": 7.03, "craft_auth": 7.91, "craft_rate": 0.55, "song_count": 234, "song_prev": 18.92, "song_auth": 18.51, "song_rate": 1.71, "ratio": 3.0, "auth_ratio": 3.58, "rate_ratio": 3.11, "idx_bard": 12.7, "idx_craft": 71.7}}, "decades_poem": {"1790s": {"decade": "1790s", "n_poems": 23, "n_authors": 1, "words": 20516, "bard_count": 2, "bard_prev": 8.7, "bard_auth": 8.7, "bard_rate": 0.29, "craft_count": 4, "craft_prev": 17.39, "craft_auth": 17.39, "craft_rate": 0.44, "song_count": 10, "song_prev": 43.48, "song_auth": 43.48, "song_rate": 1.17, "ratio": 2.0, "auth_ratio": 2.0, "rate_ratio": 1.5, "idx_bard": 47.1, "idx_craft": 175.5}, "1800s": {"decade": "1800s", "n_poems": 807, "n_authors": 5, "words": 434672, "bard_count": 149, "bard_prev": 18.46, "bard_auth": 27.49, "bard_rate": 0.74, "craft_count": 80, "craft_prev": 9.91, "craft_auth": 44.07, "craft_rate": 0.3, "song_count": 343, "song_prev": 42.5, "song_auth": 59.44, "song_rate": 1.93, "ratio": 0.54, "auth_ratio": 1.6, "rate_ratio": 0.41, "idx_bard": 100.0, "idx_craft": 100.0}, "1810s": {"decade": "1810s", "n_poems": 292, "n_authors": 5, "words": 477767, "bard_count": 37, "bard_prev": 12.67, "bard_auth": 70.37, "bard_rate": 0.72, "craft_count": 48, "craft_prev": 16.44, "craft_auth": 73.83, "craft_rate": 0.72, "song_count": 80, "song_prev": 27.4, "song_auth": 75.35, "song_rate": 0.91, "ratio": 1.3, "auth_ratio": 1.05, "rate_ratio": 1.01, "idx_bard": 68.6, "idx_craft": 165.9}, "1820s": {"decade": "1820s", "n_poems": 355, "n_authors": 5, "words": 279198, "bard_count": 46, "bard_prev": 12.96, "bard_auth": 21.92, "bard_rate": 0.28, "craft_count": 80, "craft_prev": 22.54, "craft_auth": 34.82, "craft_rate": 0.51, "song_count": 114, "song_prev": 32.11, "song_auth": 43.95, "song_rate": 1.02, "ratio": 1.74, "auth_ratio": 1.59, "rate_ratio": 1.8, "idx_bard": 70.2, "idx_craft": 227.4}, "1830s": {"decade": "1830s", "n_poems": 118, "n_authors": 5, "words": 75913, "bard_count": 19, "bard_prev": 16.1, "bard_auth": 20.62, "bard_rate": 0.42, "craft_count": 22, "craft_prev": 18.64, "craft_auth": 22.96, "craft_rate": 0.8, "song_count": 52, "song_prev": 44.07, "song_auth": 61.71, "song_rate": 1.58, "ratio": 1.16, "auth_ratio": 1.11, "rate_ratio": 1.91, "idx_bard": 87.2, "idx_craft": 188.1}, "1840s": {"decade": "1840s", "n_poems": 311, "n_authors": 9, "words": 182790, "bard_count": 17, "bard_prev": 5.47, "bard_auth": 30.58, "bard_rate": 0.22, "craft_count": 28, "craft_prev": 9.0, "craft_auth": 23.94, "craft_rate": 0.31, "song_count": 56, "song_prev": 18.01, "song_auth": 48.3, "song_rate": 0.89, "ratio": 1.65, "auth_ratio": 0.78, "rate_ratio": 1.37, "idx_bard": 29.6, "idx_craft": 90.8}, "1850s": {"decade": "1850s", "n_poems": 739, "n_authors": 10, "words": 511338, "bard_count": 71, "bard_prev": 9.61, "bard_auth": 13.39, "bard_rate": 0.32, "craft_count": 120, "craft_prev": 16.24, "craft_auth": 19.44, "craft_rate": 0.91, "song_count": 274, "song_prev": 37.08, "song_auth": 39.32, "song_rate": 2.0, "ratio": 1.69, "auth_ratio": 1.45, "rate_ratio": 2.81, "idx_bard": 52.1, "idx_craft": 163.9}, "1860s": {"decade": "1860s", "n_poems": 433, "n_authors": 9, "words": 243236, "bard_count": 41, "bard_prev": 9.47, "bard_auth": 20.81, "bard_rate": 0.24, "craft_count": 69, "craft_prev": 15.94, "craft_auth": 29.73, "craft_rate": 0.5, "song_count": 180, "song_prev": 41.57, "song_auth": 47.75, "song_rate": 2.01, "ratio": 1.68, "auth_ratio": 1.43, "rate_ratio": 2.07, "idx_bard": 51.3, "idx_craft": 160.8}, "1870s": {"decade": "1870s", "n_poems": 347, "n_authors": 11, "words": 261617, "bard_count": 30, "bard_prev": 8.65, "bard_auth": 27.26, "bard_rate": 0.19, "craft_count": 44, "craft_prev": 12.68, "craft_auth": 38.98, "craft_rate": 0.24, "song_count": 137, "song_prev": 39.48, "song_auth": 58.32, "song_rate": 1.75, "ratio": 1.47, "auth_ratio": 1.43, "rate_ratio": 1.28, "idx_bard": 46.9, "idx_craft": 128.0}, "1880s": {"decade": "1880s", "n_poems": 722, "n_authors": 11, "words": 196807, "bard_count": 28, "bard_prev": 3.88, "bard_auth": 6.58, "bard_rate": 0.22, "craft_count": 50, "craft_prev": 6.93, "craft_auth": 7.93, "craft_rate": 0.36, "song_count": 197, "song_prev": 27.29, "song_auth": 42.11, "song_rate": 2.45, "ratio": 1.79, "auth_ratio": 1.21, "rate_ratio": 1.59, "idx_bard": 21.0, "idx_craft": 69.9}, "1890s": {"decade": "1890s", "n_poems": 1352, "n_authors": 17, "words": 262843, "bard_count": 34, "bard_prev": 2.51, "bard_auth": 5.92, "bard_rate": 0.16, "craft_count": 82, "craft_prev": 6.07, "craft_auth": 5.81, "craft_rate": 0.45, "song_count": 288, "song_prev": 21.3, "song_auth": 33.52, "song_rate": 2.46, "ratio": 2.41, "auth_ratio": 0.98, "rate_ratio": 2.81, "idx_bard": 13.6, "idx_craft": 61.3}, "1900s": {"decade": "1900s", "n_poems": 436, "n_authors": 6, "words": 83285, "bard_count": 17, "bard_prev": 3.9, "bard_auth": 2.7, "bard_rate": 0.25, "craft_count": 30, "craft_prev": 6.88, "craft_auth": 10.03, "craft_rate": 0.49, "song_count": 130, "song_prev": 29.82, "song_auth": 27.15, "song_rate": 3.52, "ratio": 1.76, "auth_ratio": 3.72, "rate_ratio": 1.95, "idx_bard": 21.1, "idx_craft": 69.4}, "1910s": {"decade": "1910s", "n_poems": 1795, "n_authors": 28, "words": 439947, "bard_count": 46, "bard_prev": 2.56, "bard_auth": 6.27, "bard_rate": 0.16, "craft_count": 95, "craft_prev": 5.29, "craft_auth": 11.26, "craft_rate": 0.38, "song_count": 382, "song_prev": 21.28, "song_auth": 27.3, "song_rate": 1.94, "ratio": 2.07, "auth_ratio": 1.8, "rate_ratio": 2.35, "idx_bard": 13.9, "idx_craft": 53.4}, "1920s": {"decade": "1920s", "n_poems": 1225, "n_authors": 18, "words": 243875, "bard_count": 28, "bard_prev": 2.29, "bard_auth": 2.16, "bard_rate": 0.18, "craft_count": 86, "craft_prev": 7.02, "craft_auth": 7.9, "craft_rate": 0.56, "song_count": 231, "song_prev": 18.86, "song_auth": 18.26, "song_rate": 1.72, "ratio": 3.07, "auth_ratio": 3.66, "rate_ratio": 3.16, "idx_bard": 12.4, "idx_craft": 70.8}}, "terms_census": {"Bardic": [{"term": "muse", "poems": 156, "pct": 1.74, "occurrences": 305}, {"term": "lyre", "poems": 175, "pct": 1.95, "occurrences": 251}, {"term": "lute", "poems": 117, "pct": 1.31, "occurrences": 191}, {"term": "bard", "poems": 157, "pct": 1.75, "occurrences": 289}, {"term": "minstrel", "poems": 111, "pct": 1.24, "occurrences": 213}, {"term": "poesy", "poems": 44, "pct": 0.49, "occurrences": 70}], "Craft": [{"term": "poet", "poems": 393, "pct": 4.39, "occurrences": 780}, {"term": "poem", "poems": 186, "pct": 2.08, "occurrences": 333}, {"term": "poetry", "poems": 68, "pct": 0.76, "occurrences": 104}, {"term": "verse", "poems": 181, "pct": 2.02, "occurrences": 276}, {"term": "rhyme", "poems": 199, "pct": 2.22, "occurrences": 331}, {"term": "stanza", "poems": 39, "pct": 0.44, "occurrences": 44}, {"term": "meter", "poems": 2, "pct": 0.02, "occurrences": 2}], "Song": [{"term": "song", "poems": 1723, "pct": 19.24, "occurrences": 3302}, {"term": "sing", "poems": 985, "pct": 11.0, "occurrences": 1819}, {"term": "singer", "poems": 128, "pct": 1.43, "occurrences": 184}]}, "macros_data": [{"macro_id": 1, "macro_code": "M01", "title": "Chivalric Romance, Epic Myth & Narrative Saga", "poems": 874, "bard_prev": 4.35, "craft_prev": 7.44, "song_prev": 19.45}, {"macro_id": 2, "macro_code": "M02", "title": "Dialect, Oral Ballad & Vernacular Monologue", "poems": 837, "bard_prev": 5.5, "craft_prev": 15.77, "song_prev": 14.93}, {"macro_id": 3, "macro_code": "M03", "title": "War, Liberty, Abolition & Pioneer Spirit", "poems": 745, "bard_prev": 7.79, "craft_prev": 11.01, "song_prev": 28.32}, {"macro_id": 4, "macro_code": "M04", "title": "Italian Renaissance Verse Tragedy & Mythic Drama", "poems": 447, "bard_prev": 33.78, "craft_prev": 29.08, "song_prev": 59.28}, {"macro_id": 5, "macro_code": "M05", "title": "Realist Epitaphs & Victorian Social Satire", "poems": 703, "bard_prev": 3.56, "craft_prev": 7.97, "song_prev": 21.05}, {"macro_id": 6, "macro_code": "M06", "title": "Seasonal Pastoral, Orchards & Arboreal Lyric", "poems": 582, "bard_prev": 4.3, "craft_prev": 5.5, "song_prev": 14.09}, {"macro_id": 7, "macro_code": "M07", "title": "Theme Abstained / Unassigned", "poems": 772, "bard_prev": 3.11, "craft_prev": 6.87, "song_prev": 24.74}, {"macro_id": 8, "macro_code": "M08", "title": "Oceanic Voyages & Pelagic Maritime", "poems": 736, "bard_prev": 3.53, "craft_prev": 6.79, "song_prev": 25.54}, {"macro_id": 9, "macro_code": "M09", "title": "Aesthetic Personas, Decadence & Theatrical Portraiture", "poems": 801, "bard_prev": 3.12, "craft_prev": 4.87, "song_prev": 22.35}, {"macro_id": 10, "macro_code": "M10", "title": "Romantic Passion, Roses & Aesthetic Lyricism", "poems": 450, "bard_prev": 4.67, "craft_prev": 6.67, "song_prev": 36.0}, {"macro_id": 11, "macro_code": "M11", "title": "Elegiac Mourning, Faith & Memento Mori", "poems": 482, "bard_prev": 4.36, "craft_prev": 6.22, "song_prev": 19.5}, {"macro_id": 12, "macro_code": "M12", "title": "Theme Abstained / Unassigned", "poems": 501, "bard_prev": 13.97, "craft_prev": 13.77, "song_prev": 64.67}, {"macro_id": 13, "macro_code": "M13", "title": "Sacred Devotion, Italianate Sonnets & Calvary Faith", "poems": 1025, "bard_prev": 3.41, "craft_prev": 6.83, "song_prev": 32.68}], "quadrants": {"q1": {"quadrant_id": "Quadrant I: Hybrid Synthesis", "quadrant_title": "High Classical Bardic & High Technical Craft", "index": 133, "author": "John Keats", "title": "Specimen Of An Induction To A Poem", "collection_year": 1817, "poem_year": 1817, "gutenberg_id": 8209, "macro_id": 4, "macro_title": "Italian Renaissance Verse Tragedy & Mythic Drama", "facet_id": 29, "facet_label": "Letter / Poet / Small", "word_count": 543, "bard_count": 2, "craft_count": 1, "song_count": 1, "commentary": "In this pivotal opening work from Keats's 1817 debut collection, the young poet explicitly meditates on the apprenticeship of poetic composition. Rather than choosing between mythic inspiration and material craftsmanship, Keats deliberately bridges the classical apparatus of 'some bard' and 'poesy' with the labor of crafting 'a tale of chivalry' into formal verse. It captures the Romantic transitional hybridity where inherited bardic machinery is self-consciously harnessed to individual authorial practice.", "alt_note": "", "highlighted_html": "SPECIMEN OF AN INDUCTION TO A <span class=\"hl-craft\" title=\"Technical/Craft: POEM\">POEM</span>.\n\n\nLo! I must tell a tale of chivalry;\nFor large white plumes are dancing in mine eye.\nNot like the formal crest of latter days:\nBut bending in a thousand graceful ways;\nSo graceful, that it seems no mortal hand,\nOr e&#x27;en the touch of Archimago&#x27;s wand,\nCould charm them into such an attitude.\nWe must think rather, that in playful mood,\nSome mountain breeze had turned its chief delight,\nTo show this wonder of its gentle might.\nLo! I must tell a tale of chivalry;\nFor while I <span class=\"hl-bard\" title=\"Classical/Bardic: muse\">muse</span>, the lance points slantingly\nAthwart the morning air: some lady sweet,\nWho cannot feel for cold her tender feet,\nFrom the worn top of some old battlement\nHails it with tears, her stout defender sent:\nAnd from her own pure self no joy dissembling,\nWraps round her ample robe with happy trembling.\nSometimes, when the good Knight his rest would take,\nIt is reflected, clearly, in a lake,\nWith the young ashen boughs, &#x27;gainst which it rests,\nAnd th&#x27; half seen mossiness of linnets&#x27; nests.\nAh! shall I ever tell its cruelty,\nWhen the fire flashes from a warrior&#x27;s eye,\nAnd his tremendous hand is grasping it,\nAnd his dark brow for very wrath is knit?\nOr when his spirit, with more calm intent,\nLeaps to the honors of a tournament,\nAnd makes the gazers round about the ring\nStare at the grandeur of the balancing?\nNo, no! this is far off:--then how shall I\nRevive the dying tones of minstrelsy,\nWhich linger yet about lone gothic arches,\nIn dark green ivy, and among wild larches?\nHow <span class=\"hl-song\" title=\"Lyric Song/Avian: sing\">sing</span> the splendour of the revelries,\nWhen buts of wine are drunk off to the lees?\nAnd that bright lance, against the fretted wall,\nBeneath the shade of stately banneral,\nIs slung with shining cuirass, sword, and shield?\nWhere ye may see a spur in bloody field.\nLight-footed damsels move with gentle paces\nRound the wide hall, and show their happy faces;\nOr stand in courtly talk by fives and sevens:\nLike those fair stars that twinkle in the heavens.\nYet must I tell a tale of chivalry:\nOr wherefore comes that knight so proudly by?\nWherefore more proudly does the gentle knight,\nRein in the swelling of his ample might?\n\nSpenser! thy brows are arched, open, kind,\nAnd come like a clear sun-rise to my mind;\nAnd always does my heart with pleasure dance,\nWhen I think on thy noble countenance:\nWhere never yet was ought more earthly seen\nThan the pure freshness of thy laurels green.\nTherefore, great <span class=\"hl-bard\" title=\"Classical/Bardic: bard\">bard</span>, I not so fearfully\nCall on thy gentle spirit to hover nigh\nMy daring steps: or if thy tender care,\nThus startled unaware,\nBe jealous that the foot of other wight\nShould madly follow that bright path of light\nTrac&#x27;d by thy lov&#x27;d Libertas; he will speak,\nAnd tell thee that my prayer is very meek;\nThat I will follow with due reverence,\nAnd start with awe at mine own strange pretence.\nHim thou wilt hear; so I will rest in hope\nTo see wide plains, fair trees and lawny slope:\nThe morn, the eve, the light, the shade, the flowers:\nClear streams, smooth lakes, and overlooking towers."}, "q2": {"quadrant_id": "Quadrant II: Pure Classical Bardism", "quadrant_title": "High Classical Bardic, Zero Technical Craft", "index": 2119, "author": "Edgar Allan Poe", "title": "Israfel", "collection_year": 1827, "poem_year": 1831, "gutenberg_id": 76996, "macro_id": 12, "macro_title": "Avian Lyric, Harmonious Music & Choral Hymns", "facet_id": 4, "facet_label": "Music / Song / Lyre", "word_count": 272, "bard_count": 6, "craft_count": 0, "song_count": 4, "commentary": "Poe depicts the Islamic angel Israfel, 'whose heart-strings are a lute,' possessing a transcendent celestial melody before which the very stars stand mute. The poem employs six classical instrument and bardic tokens (lute, lyre, bard) with zero mentions of mundane poetic craft, printing, or human meter. Poe explicitly models poetic inspiration as divine instrumental vibration, illustrating the pure transcendental paradigm unencumbered by earthly artisanship.", "alt_note": "", "highlighted_html": "ISRAFEL\n\n[Illustration]\n\n     And the angel Israfel, whose heart-strings are a <span class=\"hl-bard\" title=\"Classical/Bardic: lute\">lute</span>, and\n     who has the sweetest voice of all God\u2019s creatures.\u2014_Koran._\n\n\n  In Heaven a spirit doth dwell\n    \u201cWhose heart-strings are a <span class=\"hl-bard\" title=\"Classical/Bardic: lute\">lute</span>;\u201d\n  None <span class=\"hl-song\" title=\"Lyric Song/Avian: sing\">sing</span> so wildly well\n  As the angel Israfel,\n  And the giddy Stars (so legends tell),\n  Ceasing their hymns, attend the spell\n    Of his voice, all mute.\n\n  Tottering above\n    In her highest noon,\n    The enamoured Moon\n  Blushes with love,\n    While, to listen, the red levin\n    (With the rapid Pleiads, even,\n    Which were seven),\n    Pauses in Heaven.\n\n  And they say (the starry choir\n    And the other listening things)\n  That Israfeli\u2019s fire\n  Is owing to that <span class=\"hl-bard\" title=\"Classical/Bardic: lyre\">lyre</span>\n    By which he sits and <span class=\"hl-song\" title=\"Lyric Song/Avian: sings\">sings</span>\u2014\n  The trembling living wire\n    Of those unusual strings.\n\n  But the skies that angel trod,\n    Where deep thoughts are a duty\u2014\n  Where Love\u2019s a grown-up God\u2014\n    Where the Houri glances are\n  Imbued with all the beauty\n    Which we worship in a star.\n\n  Therefore, thou art not wrong,\n    Israfeli, who despisest\n  An unimpassioned <span class=\"hl-song\" title=\"Lyric Song/Avian: song\">song</span>;\n  To thee the laurels belong,\n    Best <span class=\"hl-bard\" title=\"Classical/Bardic: bard\">bard</span>, because the wisest!\n  Merrily live and long!\n\n  The ecstasies above\n    With thy burning measures suit\u2014\n  Thy grief, thy joy, thy hate, thy love,\n    With the fervour of thy <span class=\"hl-bard\" title=\"Classical/Bardic: lute\">lute</span>\u2014\n    Well may the stars be mute!\n\n  Yes, Heaven is thine; but this\n    Is a world of sweets and sours;\n    Our flowers are merely\u2014flowers,\n  And the shadow of thy perfect bliss\n    Is the sunshine of ours.\n\n  If I could dwell\n  Where Israfel\n    Hath dwelt, and he where I,\n  He might not <span class=\"hl-song\" title=\"Lyric Song/Avian: sing\">sing</span> so wildly well\n    A mortal melody,\n  While a bolder note than this might swell\n    From my <span class=\"hl-bard\" title=\"Classical/Bardic: lyre\">lyre</span> within the sky."}, "q3": {"quadrant_id": "Quadrant III: Technical Artisanship & Modernist Skepticism", "quadrant_title": "High Technical Craft, Zero Classical Bardic", "index": 4269, "author": "Marianne Moore", "title": "POETRY", "collection_year": 1921, "poem_year": 1921, "gutenberg_id": 62833, "macro_id": 2, "macro_title": "Dialect, Oral Ballad & Vernacular Monologue", "facet_id": 29, "facet_label": "Letter / Poet / Small", "word_count": 258, "bard_count": 0, "craft_count": 5, "song_count": 0, "commentary": "Opening with the quintessential Modernist challenge\u2014'I too, dislike it: there are things that are important beyond all this fiddle'\u2014Moore completely strips away the classical pantheon, Apollo, and the Muse. Her vocabulary is strictly technical and material ('poets', 'poetry', 'genuine', 'literalists of the imagination'), redefining verse not as divine inspiration but as rigorous, physical labor capable of presenting 'imaginary gardens with real toads in them.' It provides definitive evidence of the craft inversion, where reflection on poetry shifts from transcendental glorification to severe, ironic skepticism of aesthetic pretensions.", "alt_note": "Alternate Comparison: Walt Whitman \u2014 'Poets to Come' (1855, Gutenberg #1322)", "highlighted_html": "<span class=\"hl-craft\" title=\"Technical/Craft: POETRY\">POETRY</span>\n\n\n    I too, dislike it: there are things that are important beyond all\n      this fiddle.\n      Reading it, however, with a perfect contempt for it, one discovers\n      that there is in\n      it after all, a place for the genuine.\n        Hands that can grasp, eyes\n        that can dilate, hair that can rise\n          if it must, these things are important not because a\n\n    high sounding interpretation can be put upon them but because they\n      are\n      useful; when they become so derivative as to become\n      unintelligible, the\n      same thing may be said for all of us\u2014that we\n        do not admire what\n        we cannot understand. The bat,\n          holding on upside down or in quest of something to\n\n    eat, elephants pushing, a wild horse taking a roll, a tireless wolf\n      under\n      a tree, the immovable critic twinkling his skin like a horse that\n      feels a flea, the base-\n      ball fan, the statistician\u2014case after case\n        could be cited did\n        one wish it; nor is it valid\n          to discriminate against \u201cbusiness documents and\n\n    school-books\u201d; all these phenomena are important. One must make a\n      distinction\n      however: when dragged into prominence by half <span class=\"hl-craft\" title=\"Technical/Craft: poets\">poets</span>, the result is\n      not <span class=\"hl-craft\" title=\"Technical/Craft: poetry\">poetry</span>,\n      nor till the autocrats among us can be\n        \u201cliteralists of\n        the imagination\u201d\u2014above\n          insolence and triviality and can present\n\n    for inspection, imaginary gardens with real toads in them, shall we\n      have\n      it. In the meantime, if you demand on one hand, in defiance of\n      their opinion\u2014\n      the raw material of <span class=\"hl-craft\" title=\"Technical/Craft: poetry\">poetry</span> in\n        all its rawness and\n        that which is, on the other hand,\n          genuine then you are interested in <span class=\"hl-craft\" title=\"Technical/Craft: poetry\">poetry</span>."}, "q3_alt": {"quadrant_id": "Quadrant III Alternate: Democratic Artisanship", "quadrant_title": "High Technical Craft, Zero Classical Bardic", "index": 497, "author": "Walt Whitman", "title": "Poets to Come", "collection_year": 1855, "poem_year": 1855, "gutenberg_id": 1322, "macro_id": 2, "macro_title": "Dialect, Oral Ballad & Vernacular Monologue", "facet_id": 29, "facet_label": "Letter / Poet / Small", "word_count": 103, "bard_count": 0, "craft_count": 2, "song_count": 1, "commentary": "Whitman addresses future poets directly ('Poets to come! orators, singers, musicians to come!'), declaring that his own task is merely to write 'one or two indicative words for the future' before retreating into darkness. Operating entirely without classical muses or mythic lyres, Whitman defines the poet as an athletic, democratic workman communicating across historical generations.", "alt_note": "Featured 19th-Century Democratic Craft Archetype", "highlighted_html": "<span class=\"hl-craft\" title=\"Technical/Craft: Poets\">Poets</span> to Come\n\n  <span class=\"hl-craft\" title=\"Technical/Craft: Poets\">Poets</span> to come! orators, <span class=\"hl-song\" title=\"Lyric Song/Avian: singers\">singers</span>, musicians to come!\n  Not to-day is to justify me and answer what I am for,\n  But you, a new brood, native, athletic, continental, greater than\n      before known,\n  Arouse! for you must justify me.\n\n  I myself but write one or two indicative words for the future,\n  I but advance a moment only to wheel and hurry back in the darkness.\n\n  I am a man who, sauntering along without fully stopping, turns a\n      casual look upon you and then averts his face,\n  Leaving it to you to prove and define it,\n  Expecting the main things from you."}, "q4": {"quadrant_id": "Quadrant IV: The Avian / Natural Surrogate Voice", "quadrant_title": "High Song & Avian Metaphor, Zero Classical Bardic, Zero Technical Craft", "index": 3106, "author": "Percy Bysshe Shelley", "title": "TO A SKYLARK", "collection_year": 1810, "poem_year": 1820, "gutenberg_id": 4800, "macro_id": 12, "macro_title": "Avian Lyric, Harmonious Music & Choral Hymns", "facet_id": 50, "facet_label": "Graham / Souls / Heavenly", "word_count": 568, "bard_count": 0, "craft_count": 2, "song_count": 3, "commentary": "Shelley begins by denying the bird's physical existence\u2014'Bird thou never wert'\u2014transforming the skylark into an ethereal, effortless surrogate for the ideal lyric voice. The poem contains dense musical and singing motifs while eschewing technical craft terms, contrasting the bird's 'profuse strains of unpremeditated art' with human poetry's tragic struggle ('Our sweetest songs are those that tell of saddest thought'). As Jahan Ramazani observes in 'Poetry and Its Others', this demonstrates why musical singing motifs must be analytically distinguished from explicit metapoetics: birdsong serves not as an endorsement of writing craft, but as an unattainable natural ideal against which human language is found wanting.", "alt_note": "", "highlighted_html": "TO A SKYLARK.\n\n\nHail to thee, blithe Spirit!\nBird thou never wert,\nThat from Heaven, or near it,\nPourest thy full heart\nIn profuse strains of unpremeditated art.                            \n\nHigher still and higher\nFrom the earth thou springest\nLike a cloud of fire;\nThe blue deep thou wingest,\nAnd <span class=\"hl-song\" title=\"Lyric Song/Avian: singing\">singing</span> still dost soar, and soaring ever singest.               \n\nIn the golden lightning\nOf the sunken sun,\nO\u2019er which clouds are bright\u2019ning.\nThou dost float and run;\nLike an unbodied joy whose race is just begun.                       \n\nThe pale purple even\nMelts around thy flight;\nLike a star of Heaven,\nIn the broad daylight\nThou art unseen, but yet I hear thy shrill delight,                  \n\nKeen as are the arrows\nOf that silver sphere,\nWhose intense lamp narrows\nIn the white dawn clear\nUntil we hardly see\u2014we feel that it is there.                       \n\nAll the earth and air\nWith thy voice is loud,\nAs, when night is bare,\nFrom one lonely cloud\nThe moon rains out her beams, and Heaven is overflowed.              \n\nWhat thou art we know not;\nWhat is most like thee?\nFrom rainbow clouds there flow not\nDrops so bright to see\nAs from thy presence showers a rain of melody.                       \n\nLike a <span class=\"hl-craft\" title=\"Technical/Craft: Poet\">Poet</span> hidden\nIn the light of thought,\n<span class=\"hl-song\" title=\"Lyric Song/Avian: Singing\">Singing</span> hymns unbidden,\nTill the world is wrought\nTo sympathy with hopes and fears it heeded not:                      \n\nLike a high-born maiden\nIn a palace-tower,\nSoothing her love-laden\nSoul in secret hour\nWith music sweet as love, which overflows her bower:                 \n\nLike a glow-worm golden\nIn a dell of dew,\nScattering unbeholden\nIts aereal hue\nAmong the flowers and grass, which screen it from the view!          \n\nLike a rose embowered\nIn its own green leaves,\nBy warm winds deflowered,\nTill the scent it gives\nMakes faint with too much sweet those heavy-winged thieves:          \n\nSound of vernal showers\nOn the twinkling grass,\nRain-awakened flowers,\nAll that ever was\nJoyous, and clear, and fresh, thy music doth surpass:                \n\nTeach us, Sprite or Bird,\nWhat sweet thoughts are thine:\nI have never heard\nPraise of love or wine\nThat panted forth a flood of rapture so divine.                      \n\nChorus Hymeneal,\nOr triumphal chant,\nMatched with thine would be all\nBut an empty vaunt,\nA thing wherein we feel there is some hidden want.                   \n\nWhat objects are the fountains\nOf thy happy strain?\nWhat fields, or waves, or mountains?\nWhat shapes of sky or plain?\nWhat love of thine own kind? what ignorance of pain?                 \n\nWith thy clear keen joyance\nLanguor cannot be:\nShadow of annoyance\nNever came near thee:\nThou lovest\u2014but ne\u2019er knew love\u2019s sad satiety.                      \n\nWaking or asleep,\nThou of death must deem\nThings more true and deep\nThan we mortals dream,\nOr how could thy notes flow in such a crystal stream?                \n\nWe look before and after,\nAnd pine for what is not:\nOur sincerest laughter\nWith some pain is fraught;\nOur sweetest <span class=\"hl-song\" title=\"Lyric Song/Avian: songs\">songs</span> are those that tell of saddest thought.           \n\nYet if we could scorn\nHate, and pride, and fear;\nIf we were things born\nNot to shed a tear,\nI know not how thy joy we ever should come near.                     \n\nBetter than all measures\nOf delightful sound,\nBetter than all treasures\nThat in books are found,\nThy skill to <span class=\"hl-craft\" title=\"Technical/Craft: poet\">poet</span> were, thou scorner of the ground!                  \n\nTeach me half the gladness\nThat thy brain must know,\nSuch harmonious madness\nFrom my lips would flow\nThe world should listen then\u2014as I am listening now.                 "}}, "corpus_totals": {"total_poems": 8955, "bard_poems": 565, "craft_poems": 838, "song_poems": 2474, "both_poems": 199, "any_meta_poems": 1204}}
+    </script>
+    
+
     <!-- GLOBAL GLOSSARY MODAL (Accessible from any screen, child iframe, or keyboard shortcut 'G') -->
     <div id="globalGlossaryModal" class="global-glossary-backdrop" onclick="onGlobalGlossaryBackdrop(event)">
       <div class="global-glossary-card">
@@ -36626,6 +37663,11 @@ Entropy: 3.59 bits</title>
       // Refresh books catalog table if switching to books tab
       if (tabKey === 'books') {
         applyBooksFiltersAndSort();
+      }
+
+      // Initialize thesis tab if switching to thesis tab
+      if (tabKey === 'thesis') {
+        initThesisTab();
       }
     }
 
@@ -37661,6 +38703,426 @@ Entropy: 3.59 bits</title>
       }
     });
 
+
+    // ==========================================================================
+    // THESIS TAB INTERACTIVE ENGINE
+    // ==========================================================================
+    let THESIS_STATE = {
+      metric: 'prev',      // 'prev' | 'rate' | 'ratio'
+      weighting: 'raw',    // 'raw' | 'auth'
+      chrono: 'col',       // 'col' | 'poem'
+      era: 'all',          // 'all' | 'romantic' | 'victorian' | 'modernist'
+      activeDecade: '1810s',
+      activeQuadrant: 'q1',
+      q3IsAlt: false
+    };
+
+    let THESIS_PAYLOAD = null;
+
+    function initThesisTab() {
+      const el = document.getElementById('THESIS_RAW_DATA');
+      if (!el) return;
+      try {
+        THESIS_PAYLOAD = JSON.parse(el.textContent);
+      } catch (e) {
+        console.error("Failed to parse THESIS_RAW_DATA:", e);
+        return;
+      }
+      renderThesisChart();
+      renderThesisIndexedChart();
+      renderThesisTerms();
+      renderThesisMacros();
+      updateDecadeStrip(THESIS_STATE.activeDecade);
+    }
+
+    function setThesisMetric(m) {
+      THESIS_STATE.metric = m;
+      document.querySelectorAll('#thesisMetricGroup .ctrl-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      updateThesisChart();
+    }
+
+    function setThesisWeighting(w) {
+      THESIS_STATE.weighting = w;
+      document.querySelectorAll('#thesisWeightGroup .ctrl-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      updateThesisChart();
+    }
+
+    function setThesisChrono(c) {
+      THESIS_STATE.chrono = c;
+      document.querySelectorAll('#thesisChronoGroup .ctrl-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      updateThesisChart();
+    }
+
+    function setThesisEra(era) {
+      THESIS_STATE.era = era;
+      document.querySelectorAll('#thesisEraGroup .ctrl-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      updateThesisChart();
+    }
+
+    function getFilteredDecades() {
+      if (!THESIS_PAYLOAD) return [];
+      const dataDict = THESIS_STATE.chrono === 'col' ? THESIS_PAYLOAD.decades_collection : THESIS_PAYLOAD.decades_poem;
+      const allDecades = ['1790s', '1800s', '1810s', '1820s', '1830s', '1840s', '1850s', '1860s', '1870s', '1880s', '1890s', '1900s', '1910s', '1920s'];
+      
+      if (THESIS_STATE.era === 'romantic') return allDecades.filter(d => ['1790s', '1800s', '1810s', '1820s', '1830s'].includes(d));
+      if (THESIS_STATE.era === 'victorian') return allDecades.filter(d => ['1840s', '1850s', '1860s', '1870s', '1880s', '1890s', '1900s'].includes(d));
+      if (THESIS_STATE.era === 'modernist') return allDecades.filter(d => ['1910s', '1920s'].includes(d));
+      return allDecades;
+    }
+
+    function updateThesisChart() {
+      renderThesisChart();
+      renderThesisIndexedChart();
+    }
+
+    function renderThesisChart() {
+      const container = document.getElementById('thesisSvgStage');
+      if (!container || !THESIS_PAYLOAD) return;
+
+      const dataDict = THESIS_STATE.chrono === 'col' ? THESIS_PAYLOAD.decades_collection : THESIS_PAYLOAD.decades_poem;
+      const decades = getFilteredDecades();
+      const showSong = document.getElementById('thesisSongToggle') ? document.getElementById('thesisSongToggle').checked : true;
+
+      // Update Subtitle and Header
+      const mTitle = document.getElementById('thesisChartMainTitle');
+      const sTitle = document.getElementById('thesisChartSubTitle');
+      const chronoLabel = THESIS_STATE.chrono === 'col' ? 'Collection First Publication Year' : 'Audited Poem Debut Year';
+      const weightLabel = THESIS_STATE.weighting === 'raw' ? 'Raw Poem-Weighted Prevalence' : 'Author-Balanced Prevalence';
+
+      if (THESIS_STATE.metric === 'prev') {
+        mTitle.textContent = `Longitudinal Poetic Prevalence (% of Poems) — ${weightLabel}`;
+        sTitle.textContent = `Showing percentage of poems containing Classical/Bardic vs. Technical/Craft vocabulary by decade (${chronoLabel}).`;
+      } else if (THESIS_STATE.metric === 'rate') {
+        mTitle.textContent = `Word-Normalized Term Frequency (Occurrences per 1,000 Words)`;
+        sTitle.textContent = `Showing token frequency density per 1,000 words across all poems in each decade (${chronoLabel}).`;
+      } else {
+        mTitle.textContent = `The Craft-to-Bardic Ratio (R_craft/bard) Over Time`;
+        sTitle.textContent = `Ratio of Craft to Bardic expressions rising from parity (1.0×) in Romanticism to dominant (2.4× - 3.0×) in Modernism.`;
+      }
+
+      const svgW = 1200;
+      const svgH = 440;
+      const padL = 70;
+      const padR = 40;
+      const padT = 40;
+      const padB = 60;
+      const chartW = svgW - padL - padR;
+      const chartH = svgH - padT - padB;
+
+      // Calculate max Y value
+      let maxY = 0;
+      decades.forEach(d => {
+        const item = dataDict[d];
+        if (!item) return;
+        if (THESIS_STATE.metric === 'prev') {
+          const bVal = THESIS_STATE.weighting === 'raw' ? item.bard_prev : item.bard_auth;
+          const cVal = THESIS_STATE.weighting === 'raw' ? item.craft_prev : item.craft_auth;
+          const sVal = THESIS_STATE.weighting === 'raw' ? item.song_prev : item.song_auth;
+          maxY = Math.max(maxY, bVal, cVal, showSong ? sVal : 0);
+        } else if (THESIS_STATE.metric === 'rate') {
+          maxY = Math.max(maxY, item.bard_rate, item.craft_rate, showSong ? item.song_rate : 0);
+        } else {
+          maxY = Math.max(maxY, item.ratio);
+        }
+      });
+      maxY = Math.ceil(maxY * 1.15) || 10;
+      if (THESIS_STATE.metric === 'prev' && maxY < 30) maxY = 35;
+
+      const scaleX = (idx) => padL + (idx / Math.max(decades.length - 1, 1)) * chartW;
+      const scaleY = (val) => padT + chartH - (val / maxY) * chartH;
+
+      // Build Grid Lines
+      let gridHtml = '';
+      const numYSteps = 5;
+      for (let i = 0; i <= numYSteps; i++) {
+        const yVal = (maxY / numYSteps) * i;
+        const yPx = scaleY(yVal);
+        const yLabel = THESIS_STATE.metric === 'prev' ? `${yVal.toFixed(0)}%` : (THESIS_STATE.metric === 'rate' ? yVal.toFixed(1) : `${yVal.toFixed(1)}×`);
+        gridHtml += `<line x1="${padL}" y1="${yPx}" x2="${padL + chartW}" y2="${yPx}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>`;
+        gridHtml += `<text x="${padL - 10}" y="${yPx + 4}" fill="#64748b" font-size="11" text-anchor="end" font-family="sans-serif">${yLabel}</text>`;
+      }
+
+      // X-Axis Decade Labels
+      let xLabelsHtml = '';
+      decades.forEach((d, idx) => {
+        const xPx = scaleX(idx);
+        gridHtml += `<line x1="${xPx}" y1="${padT}" x2="${xPx}" y2="${padT + chartH}" stroke="rgba(148,163,184,0.08)"/>`;
+        const isActive = d === THESIS_STATE.activeDecade;
+        xLabelsHtml += `<text x="${xPx}" y="${padT + chartH + 20}" fill="${isActive ? '#38bdf8' : '#94a3b8'}" font-size="${isActive ? 13 : 11}" font-weight="${isActive ? 'bold' : 'normal'}" text-anchor="middle" font-family="sans-serif" cursor="pointer" onclick="selectThesisDecade('${d}')">${d}</text>`;
+        
+        const item = dataDict[d];
+        if (item) {
+          xLabelsHtml += `<text x="${xPx}" y="${padT + chartH + 36}" fill="#64748b" font-size="9" text-anchor="middle" font-family="sans-serif">n=${item.n_poems}</text>`;
+        }
+      });
+
+      // Data Points & Paths
+      let bardPoints = [];
+      let craftPoints = [];
+      let songPoints = [];
+      let ratioPoints = [];
+
+      decades.forEach((d, idx) => {
+        const item = dataDict[d];
+        if (!item) return;
+        const xPx = scaleX(idx);
+        if (THESIS_STATE.metric === 'prev') {
+          const bVal = THESIS_STATE.weighting === 'raw' ? item.bard_prev : item.bard_auth;
+          const cVal = THESIS_STATE.weighting === 'raw' ? item.craft_prev : item.craft_auth;
+          const sVal = THESIS_STATE.weighting === 'raw' ? item.song_prev : item.song_auth;
+          bardPoints.push({ x: xPx, y: scaleY(bVal), val: bVal, d: d });
+          craftPoints.push({ x: xPx, y: scaleY(cVal), val: cVal, d: d });
+          songPoints.push({ x: xPx, y: scaleY(sVal), val: sVal, d: d });
+        } else if (THESIS_STATE.metric === 'rate') {
+          bardPoints.push({ x: xPx, y: scaleY(item.bard_rate), val: item.bard_rate, d: d });
+          craftPoints.push({ x: xPx, y: scaleY(item.craft_rate), val: item.craft_rate, d: d });
+          songPoints.push({ x: xPx, y: scaleY(item.song_rate), val: item.song_rate, d: d });
+        } else {
+          ratioPoints.push({ x: xPx, y: scaleY(item.ratio), val: item.ratio, d: d });
+        }
+      });
+
+      function makePath(pts) {
+        if (!pts.length) return '';
+        return pts.reduce((acc, p, i) => `${acc} ${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`, '');
+      }
+
+      function makeArea(pts) {
+        if (!pts.length) return '';
+        const base = scaleY(0);
+        let p = `M ${pts[0].x.toFixed(1)} ${base}`;
+        pts.forEach(pt => { p += ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`; });
+        p += ` L ${pts[pts.length - 1].x.toFixed(1)} ${base} Z`;
+        return p;
+      }
+
+      let seriesHtml = '';
+
+      if (THESIS_STATE.metric !== 'ratio') {
+        // Song Motif Area/Line (if enabled)
+        if (showSong) {
+          seriesHtml += `<path d="${makeArea(songPoints)}" fill="rgba(16,185,129,0.08)"/>`;
+          seriesHtml += `<path d="${makePath(songPoints)}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="4 2"/>`;
+          songPoints.forEach(p => {
+            const isActive = p.d === THESIS_STATE.activeDecade;
+            seriesHtml += `<circle cx="${p.x}" cy="${p.y}" r="${isActive ? 6 : 4}" fill="#10b981" stroke="#090d16" stroke-width="2" cursor="pointer" onclick="selectThesisDecade('${p.d}')"/>`;
+          });
+        }
+
+        // Craft Series (Amber)
+        seriesHtml += `<path d="${makeArea(craftPoints)}" fill="rgba(245,158,11,0.1)"/>`;
+        seriesHtml += `<path d="${makePath(craftPoints)}" fill="none" stroke="#f59e0b" stroke-width="3.5"/>`;
+        craftPoints.forEach(p => {
+          const isActive = p.d === THESIS_STATE.activeDecade;
+          seriesHtml += `<circle cx="${p.x}" cy="${p.y}" r="${isActive ? 7 : 5}" fill="#f59e0b" stroke="#090d16" stroke-width="2" cursor="pointer" onclick="selectThesisDecade('${p.d}')"/>`;
+        });
+
+        // Bardic Series (Blue)
+        seriesHtml += `<path d="${makeArea(bardPoints)}" fill="rgba(56,189,248,0.12)"/>`;
+        seriesHtml += `<path d="${makePath(bardPoints)}" fill="none" stroke="#38bdf8" stroke-width="3.5"/>`;
+        bardPoints.forEach(p => {
+          const isActive = p.d === THESIS_STATE.activeDecade;
+          seriesHtml += `<circle cx="${p.x}" cy="${p.y}" r="${isActive ? 7 : 5}" fill="#38bdf8" stroke="#090d16" stroke-width="2" cursor="pointer" onclick="selectThesisDecade('${p.d}')"/>`;
+        });
+      } else {
+        // Ratio Series (Purple)
+        seriesHtml += `<path d="${makeArea(ratioPoints)}" fill="rgba(168,85,247,0.15)"/>`;
+        seriesHtml += `<path d="${makePath(ratioPoints)}" fill="none" stroke="#a855f7" stroke-width="4"/>`;
+        
+        // Add parity reference line at y = 1.0x
+        const parityY = scaleY(1.0);
+        seriesHtml += `<line x1="${padL}" y1="${parityY}" x2="${padL + chartW}" y2="${parityY}" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="6 3"/>`;
+        seriesHtml += `<text x="${padL + chartW - 10}" y="${parityY - 6}" fill="#ef4444" font-size="11" font-weight="bold" text-anchor="end" font-family="sans-serif">Parity (1.0×)</text>`;
+
+        ratioPoints.forEach(p => {
+          const isActive = p.d === THESIS_STATE.activeDecade;
+          seriesHtml += `<circle cx="${p.x}" cy="${p.y}" r="${isActive ? 8 : 5.5}" fill="#a855f7" stroke="#090d16" stroke-width="2" cursor="pointer" onclick="selectThesisDecade('${p.d}')"/>`;
+        });
+      }
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="xMidYMid meet">
+          <rect x="0" y="0" width="${svgW}" height="${svgH}" fill="#0b0f19"/>
+          ${gridHtml}
+          ${seriesHtml}
+          ${xLabelsHtml}
+        </svg>
+      `;
+    }
+
+    function renderThesisIndexedChart() {
+      const box = document.getElementById('thesisIndexedChart');
+      if (!box || !THESIS_PAYLOAD) return;
+
+      const dataDict = THESIS_STATE.chrono === 'col' ? THESIS_PAYLOAD.decades_collection : THESIS_PAYLOAD.decades_poem;
+      const decades = ['1800s', '1820s', '1850s', '1880s', '1900s', '1920s'];
+      
+      let html = '<div style="display:flex; flex-direction:column; gap:10px; width:100%; padding:14px 18px; box-sizing:border-box;">';
+      decades.forEach(d => {
+        const item = dataDict[d];
+        if (!item) return;
+        const bIdx = item.idx_bard || 0;
+        const cIdx = item.idx_craft || 0;
+        html += `
+          <div style="display:flex; align-items:center; gap:8px; font-size:0.75rem;">
+            <span style="width:40px; font-weight:700; color:#94a3b8;">${d}</span>
+            <div style="flex:1; display:flex; flex-direction:column; gap:3px;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <div style="width:${Math.min(bIdx, 100)}%; height:6px; background:#38bdf8; border-radius:3px;"></div>
+                <span style="font-size:0.7rem; color:#38bdf8; font-weight:600;">Bardic: ${bIdx}%</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <div style="width:${Math.min(cIdx, 100)}%; height:6px; background:#f59e0b; border-radius:3px;"></div>
+                <span style="font-size:0.7rem; color:#f59e0b; font-weight:600;">Craft: ${cIdx}%</span>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      html += '</div>';
+      box.innerHTML = html;
+    }
+
+    function renderThesisTerms() {
+      const box = document.getElementById('thesisTermsContainer');
+      if (!box || !THESIS_PAYLOAD) return;
+
+      const census = THESIS_PAYLOAD.terms_census;
+      let html = '';
+
+      ['Bardic', 'Craft'].forEach(cat => {
+        const color = cat === 'Bardic' ? '#38bdf8' : '#f59e0b';
+        html += `<div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:${color}; margin-top:4px;">${cat} Vocabulary</div>`;
+        census[cat].forEach(t => {
+          const maxP = 400;
+          const w = Math.min((t.poems / maxP) * 100, 100);
+          html += `
+            <div class="term-bar-row">
+              <span class="term-name">${t.term}</span>
+              <div class="term-bar-track">
+                <div class="term-bar-fill" style="width:${w}%; background:${color};"></div>
+              </div>
+              <span class="term-stat">${t.poems} poems (${t.pct}%)</span>
+            </div>
+          `;
+        });
+      });
+
+      box.innerHTML = html;
+    }
+
+    function renderThesisMacros() {
+      const box = document.getElementById('thesisMacrosContainer');
+      if (!box || !THESIS_PAYLOAD) return;
+
+      let html = '';
+      THESIS_PAYLOAD.macros_data.forEach(m => {
+        const isHighlight = [2, 9, 12].includes(m.macro_id);
+        html += `
+          <div class="macro-mini-chip" style="${isHighlight ? 'border-color:rgba(56,189,248,0.5); background:#1e293b;' : ''}">
+            <div class="m-title" title="${m.macro_code}: ${m.title}">${m.macro_code}: ${m.title}</div>
+            <div class="m-stats">
+              <span>Bard: <strong style="color:#38bdf8;">${m.bard_prev}%</strong></span>
+              <span>Craft: <strong style="color:#f59e0b;">${m.craft_prev}%</strong></span>
+              <span>Song: <strong style="color:#10b981;">${m.song_prev}%</strong></span>
+            </div>
+          </div>
+        `;
+      });
+      box.innerHTML = html;
+    }
+
+    function selectThesisDecade(decade) {
+      THESIS_STATE.activeDecade = decade;
+      renderThesisChart();
+      updateDecadeStrip(decade);
+    }
+
+    function updateDecadeStrip(d) {
+      if (!THESIS_PAYLOAD) return;
+      const dataDict = THESIS_STATE.chrono === 'col' ? THESIS_PAYLOAD.decades_collection : THESIS_PAYLOAD.decades_poem;
+      const item = dataDict[d];
+      if (!item) return;
+
+      document.getElementById('stripDecade').textContent = d;
+      document.getElementById('stripPoems').textContent = item.n_poems.toLocaleString();
+      document.getElementById('stripAuthors').textContent = item.n_authors;
+      document.getElementById('stripBard').textContent = `${item.bard_prev}% (auth: ${item.bard_auth}%)`;
+      document.getElementById('stripCraft').textContent = `${item.craft_prev}% (auth: ${item.craft_auth}%)`;
+      document.getElementById('stripSong').textContent = `${item.song_prev}%`;
+      document.getElementById('stripRatio').textContent = `${item.ratio}× (auth: ${item.auth_ratio}×)`;
+    }
+
+    function switchQuadrant(qKey) {
+      THESIS_STATE.activeQuadrant = qKey;
+      THESIS_STATE.q3IsAlt = false;
+
+      document.querySelectorAll('.q-tab-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById('qBtn-' + qKey);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const poem = THESIS_PAYLOAD.quadrants[qKey];
+      if (!poem) return;
+
+      document.getElementById('qCardTag').textContent = poem.quadrant_title;
+      document.getElementById('qCardTitle').textContent = poem.title;
+      document.getElementById('qCardAuthor').textContent = `${poem.author} (${poem.poem_year})`;
+
+      document.getElementById('qTileWords').textContent = `${poem.word_count} words`;
+      document.getElementById('qTileBard').textContent = `${poem.bard_count} matches`;
+      document.getElementById('qTileCraft').textContent = `${poem.craft_count} matches`;
+      document.getElementById('qTileSong').textContent = `${poem.song_count} matches`;
+
+      document.getElementById('qCardTopic').innerHTML = `
+        <strong>Macro ${poem.macro_id}:</strong> ${poem.macro_title}<br>
+        <strong>Facet ${poem.facet_id}:</strong> ${poem.facet_label}
+      `;
+
+      document.getElementById('qCardCommentary').textContent = poem.commentary;
+      document.getElementById('qPoemText').innerHTML = poem.highlighted_html;
+
+      // Show alternate toggle only for Quadrant III
+      const altBox = document.getElementById('qAltToggleBox');
+      if (qKey === 'q3') {
+        altBox.style.display = 'block';
+        document.getElementById('btnAltPoem').textContent = '⇄ Switch to Walt Whitman: "Poets to Come" (1855)';
+      } else {
+        altBox.style.display = 'none';
+      }
+    }
+
+    function toggleQ3Alternate() {
+      THESIS_STATE.q3IsAlt = !THESIS_STATE.q3IsAlt;
+      const qKey = THESIS_STATE.q3IsAlt ? 'q3_alt' : 'q3';
+      const poem = THESIS_PAYLOAD.quadrants[qKey];
+      if (!poem) return;
+
+      document.getElementById('qCardTitle').textContent = poem.title;
+      document.getElementById('qCardAuthor').textContent = `${poem.author} (${poem.poem_year})`;
+
+      document.getElementById('qTileWords').textContent = `${poem.word_count} words`;
+      document.getElementById('qTileBard').textContent = `${poem.bard_count} matches`;
+      document.getElementById('qTileCraft').textContent = `${poem.craft_count} matches`;
+      document.getElementById('qTileSong').textContent = `${poem.song_count} matches`;
+
+      document.getElementById('qCardTopic').innerHTML = `
+        <strong>Macro ${poem.macro_id}:</strong> ${poem.macro_title}<br>
+        <strong>Facet ${poem.facet_id}:</strong> ${poem.facet_label}
+      `;
+
+      document.getElementById('qCardCommentary').textContent = poem.commentary;
+      document.getElementById('qPoemText').innerHTML = poem.highlighted_html;
+
+      document.getElementById('btnAltPoem').textContent = THESIS_STATE.q3IsAlt 
+        ? '⇄ Switch back to Marianne Moore: "POETRY" (1921)' 
+        : '⇄ Switch to Walt Whitman: "Poets to Come" (1855)';
+    }
+    
+
     // Initial load: render the default active tab
     window.addEventListener('DOMContentLoaded', () => {
       const processFrame = document.getElementById('frame-process');
@@ -37680,6 +39142,8 @@ Entropy: 3.59 bits</title>
       // Initialize author radar selection and archetypes table
       initAuthorList();
       filterArchetypesTable('overlaid', null);
+      // Initialize B.A. Thesis metapoetics analytics
+      initThesisTab();
     });
 
     // Auto-fit active visualization on viewport resize

@@ -244,6 +244,35 @@ Conducted comprehensive mathematical data mining across the 14-decade topic matr
 
 ---
 
+### 8. Interactive "Thesis" Tab in `index.html` & Four Quadrants Case Studies
+- **Interactive Visualizations Tab Implemented**: Added a dedicated, 100% self-contained research tab titled **`Thesis`** (DH Capstone) in [outputs/topic_discovery/index.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/index.html) (11.69 MB) based on [Poetry Reflecting on Poetry 1798 to 1929 Thesis Proposal.md](file:///var/home/nir/Downloads/Poetry%20Reflecting%20on%20Poetry%201798%20to%201929%20Thesis%20Proposal.md):
+  - **Dynamic Longitudinal Trajectories Engine**:
+    - Interactive SVG stage plotting Classical/Bardic ($\mathcal{L}_{\text{bard}}$: *muse, lyre, lute, bard, poesy*), Technical/Craft ($\mathcal{L}_{\text{craft}}$: *poet, poem, verse, rhyme, stanza, meter*), and Lyric Song ($\mathcal{L}_{\text{song}}$: *song, sing, singer*) across all 14 decades (1798–1929).
+    - Multi-metric switcher: Poem-Level Prevalence (%) vs. Word-Normalized Frequency (per 1,000 words) vs. Craft-to-Bardic Frequency Ratio.
+    - Live author-balancing toggle: Raw poem-weighted prevalence vs. Author-decade averaged prevalence (giving equal weight to each author in a decade).
+    - Chronology toggle: Gutenberg collection first publication year vs. audited individual poem debut year.
+    - Historical Era filter: All Eras (1798–1929), Romantic (1790s–1830s), Victorian (1840s–1900s), and Modernist (1910s–1920s).
+    - Interactive decade scrubber with live metric readout cards.
+  - **Side-by-Side Analytical Modules**:
+    - *Absolute Trajectories ($1800\text{s}=100$)*: Visually proves that both vocabularies declined in absolute terms, but Bardic collapsed by 84% while Craft declined by ~59%, explaining why the ratio rises despite craft falling.
+    - *Term-Level Disaggregation*: Dynamic census bars for 16 constituent tokens (*muse*, *lyre*, *lute*, *bard*, *minstrel*, *poesy* vs. *poet*, *poem*, *poetry*, *verse*, *rhyme*, *stanza*, *meter*).
+    - *Topic Hierarchy Intersection*: Concentration of metapoetic verse in M02 (Dialect & Monologue / Facet 29), M12 (Avian Lyric & Music / Facets 18 & 04), and M09 (Aesthetic Personas).
+  - **The Four Quadrants Case-Study Explorer (Selected Poems)**:
+    - **Quadrant I (Hybrid Synthesis: High Bardic & High Craft)**: **John Keats — *"Specimen of an Induction to a Poem"*** (1817, 543 words, Facet 29: *Poet's Artisan*).
+    - **Quadrant II (Pure Classical Bardism: High Bardic, Zero Craft)**: **Edgar Allan Poe — *"Israfel"*** (1827/1831, 272 words, Facet 4: *Music / Song / Lyre*).
+    - **Quadrant III (Technical Artisanship & Modernist Skepticism: High Craft, Zero Bardic)**: **Marianne Moore — *"POETRY"*** (1921, 267 words, Facet 29: *Poet's Artisan*) with alternate toggle for **Walt Whitman — *"Poets to Come"*** (1855, 103 words).
+    - **Quadrant IV (The Avian / Natural Surrogate Voice: High Song/Bird, Zero Bardic/Craft)**: **Percy Bysshe Shelley — *"TO A SKYLARK"*** (1820, 568 words, Macro M12).
+    - Full in-situ formatted stanza reader with color-coded syntax token badges (`.hl-bard`, `.hl-craft`, `.hl-song`), line numbers, and theoretical analysis commentary.
+- **Architecture & Verification**:
+  - Implemented [src/thesis_tab.py](file:///var/home/nir/workspace/english_poetry_pipeline/src/thesis_tab.py) and CLI wrapper [scripts/48_generate_thesis_tab.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/48_generate_thesis_tab.py).
+  - Integrated into [scripts/44_generate_consolidated_hub_html.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/44_generate_consolidated_hub_html.py).
+  - Compiled and mirrored to [outputs/topic_discovery/index.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/index.html) (11.69 MB), `data/topics/index.html`, and `/var/home/nir/Downloads/english_poetry_index.html`.
+  - Added dedicated unit tests [tests/test_thesis_tab.py](file:///var/home/nir/workspace/english_poetry_pipeline/tests/test_thesis_tab.py) (3/3 passing).
+  - Extended Playwright end-to-end browser test suite in [scripts/scratch/test_browser_ui.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/scratch/test_browser_ui.py) (100% pass across all stages and controls).
+  - Full test suite passes: **408/408 tests** (407 pytest + Playwright).
+
+---
+
 ## Active Artifacts & Key Deliverables
 
 - **Thesis Proposal Document**:

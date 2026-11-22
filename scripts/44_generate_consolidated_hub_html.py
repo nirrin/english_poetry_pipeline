@@ -24,6 +24,14 @@ from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
+from src.thesis_tab import (
+    compute_thesis_payload,
+    get_thesis_tab_nav_button_html,
+    get_thesis_tab_pane_html,
+    get_thesis_tab_css,
+    get_thesis_tab_js,
+)
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("consolidated_hub")
 
@@ -892,6 +900,13 @@ def generate_consolidated_hub() -> None:
             </div>
           </div>
             """)
+
+    # 4.5. Compute B.A. Thesis Metapoetics Analytics & Case Studies
+    logger.info("Computing B.A. Thesis metapoetics analytics and case studies...")
+    thesis_payload = compute_thesis_payload()
+    thesis_pane_html = get_thesis_tab_pane_html(thesis_payload)
+    thesis_css = get_thesis_tab_css()
+    thesis_js = get_thesis_tab_js()
 
     # 5. Master HTML Template
     master_html = f"""<!DOCTYPE html>
@@ -3023,6 +3038,8 @@ def generate_consolidated_hub() -> None:
     .global-glossary-context strong {{
       color: #38BDF8;
     }}
+
+{thesis_css}
   </style>
 </head>
 <body>
@@ -3096,6 +3113,9 @@ def generate_consolidated_hub() -> None:
       </button>
       <button class="tab-btn" onclick="switchMainTab('eval', this)">
         <span>🤖</span> LLM Scholarly Evaluation <span class="badge">Qwen2.5-14B</span>
+      </button>
+      <button class="tab-btn" onclick="switchMainTab('thesis', this)">
+        <span>🎓</span> Thesis <span class="badge">DH Capstone</span>
       </button>
       <button class="tab-btn" onclick="switchMainTab('books', this)">
         <span>📚</span> Poetry Books Catalog <span class="badge">150 Volumes</span>
@@ -3268,6 +3288,8 @@ def generate_consolidated_hub() -> None:
       </div>
     </div>
 
+{thesis_pane_html}
+
     <!-- GLOBAL GLOSSARY MODAL (Accessible from any screen, child iframe, or keyboard shortcut 'G') -->
     <div id="globalGlossaryModal" class="global-glossary-backdrop" onclick="onGlobalGlossaryBackdrop(event)">
       <div class="global-glossary-card">
@@ -3334,6 +3356,11 @@ def generate_consolidated_hub() -> None:
       // Refresh books catalog table if switching to books tab
       if (tabKey === 'books') {{
         applyBooksFiltersAndSort();
+      }}
+
+      // Initialize thesis tab if switching to thesis tab
+      if (tabKey === 'thesis') {{
+        initThesisTab();
       }}
     }}
 
@@ -4369,6 +4396,8 @@ def generate_consolidated_hub() -> None:
       }}
     }});
 
+{thesis_js}
+
     // Initial load: render the default active tab
     window.addEventListener('DOMContentLoaded', () => {{
       const processFrame = document.getElementById('frame-process');
@@ -4388,6 +4417,8 @@ def generate_consolidated_hub() -> None:
       // Initialize author radar selection and archetypes table
       initAuthorList();
       filterArchetypesTable('overlaid', null);
+      // Initialize B.A. Thesis metapoetics analytics
+      initThesisTab();
     }});
 
     // Auto-fit active visualization on viewport resize

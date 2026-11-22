@@ -216,6 +216,80 @@ def test_hub():
         page.wait_for_timeout(400)
         page.screenshot(path=str(screenshot_dir / "02_radars_author_selected.png"))
 
+        # Test Tab 9: B.A. Thesis Visual Analytics & Four Quadrants
+        print("\n=== Testing Tab 9: B.A. Thesis Research & Four Quadrants ===")
+        thesis_btn = page.locator("button.tab-btn:has-text('Thesis')")
+        assert thesis_btn.count() > 0, "Thesis tab button not found!"
+        thesis_btn.click()
+        page.wait_for_timeout(600)
+
+        assert page.locator("#pane-thesis").is_visible(), "Pane thesis is not visible!"
+        assert "Poetry Reflecting on Poetry" in page.locator(".thesis-title").text_content()
+
+        # Check SVG chart
+        svg_chart = page.locator("#thesisSvgStage svg")
+        assert svg_chart.count() > 0, "Thesis SVG chart not rendered!"
+
+        # Test controls
+        print("  Testing metric buttons...")
+        page.locator("#thesisMetricGroup button:has-text('Freq / 1k Words')").click()
+        page.wait_for_timeout(200)
+        assert "Word-Normalized" in page.locator("#thesisChartMainTitle").text_content()
+
+        page.locator("#thesisMetricGroup button:has-text('Craft / Bardic Ratio')").click()
+        page.wait_for_timeout(200)
+        assert "Craft-to-Bardic Ratio" in page.locator("#thesisChartMainTitle").text_content()
+
+        page.locator("#thesisMetricGroup button:has-text('Poem Prevalence')").click()
+        page.wait_for_timeout(200)
+
+        print("  Testing weighting & chronology...")
+        page.locator("#thesisWeightGroup button:has-text('Author-Balanced')").click()
+        page.wait_for_timeout(200)
+        page.locator("#thesisChronoGroup button:has-text('Poem Debut Year')").click()
+        page.wait_for_timeout(200)
+
+        # Test Quadrants Case Studies
+        print("  Testing Four Quadrants Case Studies...")
+        # Q1: Keats
+        assert "Keats" in page.locator("#qCardAuthor").text_content()
+        assert page.locator("#qPoemText .hl-craft").count() > 0
+
+        # Q2: Poe
+        page.locator("#qBtn-q2").click()
+        page.wait_for_timeout(300)
+        assert "Poe" in page.locator("#qCardAuthor").text_content()
+        assert "Israfel" in page.locator("#qCardTitle").text_content()
+        assert page.locator("#qPoemText .hl-bard").count() > 0
+
+        # Q3: Moore
+        page.locator("#qBtn-q3").click()
+        page.wait_for_timeout(300)
+        assert "Marianne Moore" in page.locator("#qCardAuthor").text_content()
+        assert "POETRY" in page.locator("#qCardTitle").text_content()
+        assert page.locator("#btnAltPoem").is_visible()
+
+        # Q3 Alternate toggle: Whitman
+        page.locator("#btnAltPoem").click()
+        page.wait_for_timeout(300)
+        assert "Walt Whitman" in page.locator("#qCardAuthor").text_content()
+        assert "Poets to Come" in page.locator("#qCardTitle").text_content()
+
+        # Toggle back to Moore
+        page.locator("#btnAltPoem").click()
+        page.wait_for_timeout(300)
+        assert "Marianne Moore" in page.locator("#qCardAuthor").text_content()
+
+        # Q4: Shelley Skylark
+        page.locator("#qBtn-q4").click()
+        page.wait_for_timeout(300)
+        assert "Shelley" in page.locator("#qCardAuthor").text_content()
+        assert "SKYLARK" in page.locator("#qCardTitle").text_content()
+        assert page.locator("#qPoemText .hl-song").count() > 0
+
+        page.screenshot(path=str(screenshot_dir / "03_thesis_tab_quadrants.png"))
+        print("  Thesis tab verified with 100% success!")
+
         print("\n--- Final Summary ---")
         print(f"Total Page Errors encountered: {len(page_errors)}")
         for e in page_errors:
