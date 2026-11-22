@@ -2659,6 +2659,594 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
     .io-takeaway strong {
       color: var(--text-main);
     }
+
+    /* =========================================================================
+       Architectural Alternatives Side Tab & Drawer Styles
+       ========================================================================= */
+    .floating-side-tab-btn {
+      position: fixed;
+      right: 0;
+      top: 48%;
+      transform: translateY(-50%);
+      z-index: 1500;
+      background: linear-gradient(180deg, #131E33 0%, #0E1626 100%);
+      border: 1px solid #38BDF8;
+      border-right: none;
+      border-radius: 8px 0 0 8px;
+      padding: 12px 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.7), 0 0 12px rgba(56, 189, 248, 0.25);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .floating-side-tab-btn:hover {
+      background: linear-gradient(180deg, #1E293B 0%, #131E33 100%);
+      box-shadow: -6px 0 24px rgba(56, 189, 248, 0.4), 0 0 16px rgba(56, 189, 248, 0.4);
+      padding-left: 13px;
+    }
+
+    .floating-side-tab-btn .side-tab-icon {
+      font-size: 16px;
+      line-height: 1;
+      filter: drop-shadow(0 0 6px #38BDF8);
+    }
+
+    .floating-side-tab-btn .side-tab-text {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F8FAFC;
+    }
+
+    .floating-side-tab-btn .side-tab-badge {
+      font-size: 9px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: #38BDF8;
+      background: rgba(56, 189, 248, 0.15);
+      padding: 3px 5px;
+      border-radius: 4px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      letter-spacing: 0.05em;
+    }
+
+    .alternatives-toggle-btn {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(129, 140, 248, 0.15)) !important;
+      border: 1px solid rgba(56, 189, 248, 0.4) !important;
+      color: #38BDF8 !important;
+      font-weight: 700 !important;
+    }
+
+    .alternatives-toggle-btn:hover {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(129, 140, 248, 0.3)) !important;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+
+    /* Drawer Backdrop */
+    .alternatives-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(4, 7, 14, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 2100;
+      justify-content: flex-end;
+      align-items: stretch;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .alternatives-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    /* Slide-over Drawer */
+    .alternatives-drawer {
+      background: #0B1120;
+      border-left: 1px solid #1E293B;
+      width: 1060px;
+      max-width: 95vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -15px 0 50px rgba(0, 0, 0, 0.9), 0 0 2px 1px rgba(56, 189, 248, 0.2);
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), width 0.2s ease;
+      overflow: hidden;
+    }
+
+    .alternatives-backdrop.open .alternatives-drawer {
+      transform: translateX(0);
+    }
+
+    .alternatives-drawer.fullscreen {
+      width: 100vw;
+      max-width: 100vw;
+    }
+
+    /* Drawer Header */
+    .alternatives-drawer-header {
+      padding: 16px 24px;
+      background: #0E1626;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .alternatives-header-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .alternatives-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .alternatives-title .icon {
+      font-size: 18px;
+      filter: drop-shadow(0 0 6px #38BDF8);
+    }
+
+    .alternatives-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .alternatives-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-action-btn, .drawer-close-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .drawer-action-btn:hover, .drawer-close-btn:hover {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-light);
+    }
+
+    /* Drawer Layout: Split Screen (Side Navigation Rail + Content Area) */
+    .alternatives-layout {
+      display: flex;
+      flex: 1;
+      height: calc(100vh - 65px);
+      overflow: hidden;
+    }
+
+    /* Side Nav Rail */
+    .alternatives-nav-rail {
+      width: 280px;
+      min-width: 260px;
+      background: #090E1A;
+      border-right: 1px solid #1E293B;
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+    }
+
+    .rail-heading {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      padding: 8px 10px 4px 10px;
+    }
+
+    .rail-divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 10px 6px;
+    }
+
+    .alt-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      width: 100%;
+    }
+
+    .alt-tab-btn:hover {
+      background: #131E33;
+      border-color: #1E293B;
+    }
+
+    .alt-tab-btn.active {
+      background: #162238;
+      border-color: #38BDF8;
+      box-shadow: inset 3px 0 0 #38BDF8, 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .alt-tab-btn .tab-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: #1E293B;
+      color: #94A3B8;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      transition: all 0.15s ease;
+    }
+
+    .alt-tab-btn.active .tab-num {
+      background: rgba(56, 189, 248, 0.2);
+      color: #38BDF8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .alt-tab-btn .tab-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .alt-tab-btn .tab-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #E2E8F0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .alt-tab-btn.active .tab-title {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .alt-tab-btn .tab-sub {
+      font-size: 11px;
+      color: #64748B;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .alt-tab-btn.active .tab-sub {
+      color: #94A3B8;
+    }
+
+    .alt-tab-btn.highlight {
+      background: rgba(56, 189, 248, 0.05);
+      border-color: rgba(56, 189, 248, 0.2);
+    }
+
+    .alt-tab-btn.highlight.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: #38BDF8;
+    }
+
+    /* Content Area */
+    .alternatives-content-container {
+      flex: 1;
+      padding: 24px 30px;
+      overflow-y: auto;
+      background: #0B1120;
+    }
+
+    .alt-pane {
+      display: none;
+      animation: paneFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .alt-pane.active {
+      display: block;
+    }
+
+    @keyframes paneFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Alternative Card Layouts */
+    .alt-hero-banner {
+      background: #111A2E;
+      border: 1px solid #1E293B;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .alt-hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .alt-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    .badge-prosodic { background: rgba(129, 140, 248, 0.15); color: #818CF8; border: 1px solid rgba(129, 140, 248, 0.3); }
+    .badge-dynamic { background: rgba(56, 189, 248, 0.15); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-hsbm { background: rgba(52, 211, 153, 0.15); color: #34D399; border: 1px solid rgba(52, 211, 153, 0.3); }
+    .badge-agentic { background: rgba(244, 63, 94, 0.15); color: #F43F5E; border: 1px solid rgba(244, 63, 94, 0.3); }
+    .badge-dapt { background: rgba(245, 158, 11, 0.15); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-matrix { background: rgba(168, 85, 247, 0.15); color: #A855F7; border: 1px solid rgba(168, 85, 247, 0.3); }
+
+    .alt-hero-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+
+    .alt-hero-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .alt-grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .alt-card {
+      background: #0E1626;
+      border: 1px solid #1E293B;
+      border-radius: 8px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .alt-card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      border-bottom: 1px solid #1A263D;
+      padding-bottom: 8px;
+    }
+
+    .alt-card-header .icon {
+      font-size: 15px;
+    }
+
+    .alt-card-body {
+      font-size: 12.5px;
+      color: #CBD5E1;
+      line-height: 1.6;
+    }
+
+    .alt-card-body p {
+      margin-bottom: 8px;
+    }
+
+    .alt-card-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .alt-formula-card {
+      background: #080D1A;
+      border: 1px solid #1E293B;
+      border-left: 3px solid #38BDF8;
+      border-radius: 6px;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #E2E8F0;
+      overflow-x: auto;
+      margin: 10px 0;
+      line-height: 1.6;
+    }
+
+    .alt-pros-cons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .pros-card {
+      background: rgba(16, 185, 129, 0.05);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .cons-card {
+      background: rgba(239, 68, 68, 0.05);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .pros-heading {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #34D399;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .cons-heading {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #F87171;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pros-list, .cons-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: #CBD5E1;
+      line-height: 1.45;
+    }
+
+    .pros-list li::before {
+      content: "✓ ";
+      color: #34D399;
+      font-weight: 800;
+    }
+
+    .cons-list li::before {
+      content: "✕ ";
+      color: #F87171;
+      font-weight: 800;
+    }
+
+    .alt-diag-box {
+      background: #060A14;
+      border: 1px dashed #2A3F66;
+      border-radius: 6px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #93C5FD;
+      line-height: 1.4;
+      white-space: pre;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+
+    /* Comparison Table in Section 6 */
+    .comparison-table-wrapper {
+      overflow-x: auto;
+      background: #0E1626;
+      border: 1px solid #1E293B;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    .comparison-table th {
+      background: #131E33;
+      padding: 12px 14px;
+      color: #F8FAFC;
+      font-weight: 700;
+      border-bottom: 1px solid #1E293B;
+      white-space: nowrap;
+    }
+
+    .comparison-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #162035;
+      color: #CBD5E1;
+      line-height: 1.45;
+      vertical-align: top;
+    }
+
+    .comparison-table tr:hover td {
+      background: rgba(56, 189, 248, 0.04);
+    }
+
+    .comparison-table tr.baseline-row td {
+      background: rgba(56, 189, 248, 0.08);
+      font-weight: 600;
+      border-left: 3px solid #38BDF8;
+    }
+
+    .score-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .score-high { background: rgba(16, 185, 129, 0.2); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .score-med { background: rgba(245, 158, 11, 0.2); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .score-low { background: rgba(239, 68, 68, 0.2); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .score-opt { background: rgba(56, 189, 248, 0.25); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.5); font-weight: 800; }
+
   </style>
 </head>
 <body>
@@ -2695,6 +3283,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       <div class="nav-controls">
         <button id="btnPrev" class="nav-btn" onclick="prevStep()">← Previous</button>
         <button id="btnNext" class="nav-btn" onclick="nextStep()">Next →</button>
+        <button class="nav-btn alternatives-toggle-btn" onclick="toggleAlternativesPanel(true)" title="Explore 5 alternative architectural paradigms & comparative analysis">⚡ Alternatives (<span class="badge">5 Models</span>)</button>
         <button class="nav-btn glossary-toggle-btn" onclick="openGlossaryModal()" title="View full glossary of NLP, LLM, Math and Stats concepts">📖 Glossary of Terms (<span id="glossaryCount">40</span>)</button>
       </div>
     </div>
@@ -2857,6 +3446,580 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
 
       <div id="glossaryGrid" class="glossary-grid">
         <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Floating Side Tab on Viewport Edge -->
+  <button id="alternativesSideTabBtn" class="floating-side-tab-btn" onclick="toggleAlternativesPanel(true)" title="Open Architectural &amp; Methodological Alternatives">
+    <span class="side-tab-icon">⚡</span>
+    <span class="side-tab-text">Alternatives</span>
+    <span class="side-tab-badge">5 Paradigms</span>
+  </button>
+
+  <!-- Architectural Alternatives Side Tab Drawer -->
+  <div id="alternativesDrawerBackdrop" class="alternatives-backdrop" onclick="onAlternativesBackdropClick(event)">
+    <div id="alternativesDrawer" class="alternatives-drawer">
+      <div class="alternatives-drawer-header">
+        <div class="alternatives-header-info">
+          <div class="alternatives-title">
+            <span class="icon">⚡</span>
+            <span>Architectural &amp; Methodological Alternatives to the Discovery Pipeline</span>
+          </div>
+          <div class="alternatives-subtitle">
+            Critical comparative analysis of 5 alternative paradigms from Computational Literary Studies (CLS), NLP, and Generative AI against our Two-Tier Jina-v3 Baseline.
+          </div>
+        </div>
+        <div class="alternatives-header-actions">
+          <button class="drawer-action-btn" onclick="toggleAlternativesFullscreen()" title="Toggle Fullscreen">⛶</button>
+          <button class="drawer-close-btn" onclick="toggleAlternativesPanel(false)" title="Close Drawer (Esc)">✕</button>
+        </div>
+      </div>
+
+      <div class="alternatives-layout">
+        <!-- Vertical Side Navigation Rail -->
+        <nav class="alternatives-nav-rail">
+          <div class="rail-heading">ALTERNATIVE PARADIGMS</div>
+          <button class="alt-tab-btn active" onclick="switchAlternativeTab('prosodic', this)">
+            <span class="tab-num">1</span>
+            <div class="tab-meta">
+              <span class="tab-title">Form-Aware Multimodal</span>
+              <span class="tab-sub">Prosodic Scansion + Semantics</span>
+            </div>
+          </button>
+          <button class="alt-tab-btn" onclick="switchAlternativeTab('dynamic', this)">
+            <span class="tab-num">2</span>
+            <div class="tab-meta">
+              <span class="tab-title">Diachronic Latent Spaces</span>
+              <span class="tab-sub">Continuous DTM &amp; Neural SDEs</span>
+            </div>
+          </button>
+          <button class="alt-tab-btn" onclick="switchAlternativeTab('hsbm', this)">
+            <span class="tab-num">3</span>
+            <div class="tab-meta">
+              <span class="tab-title">Hierarchical SBM</span>
+              <span class="tab-sub">MDL Graph Community Blocks</span>
+            </div>
+          </button>
+          <button class="alt-tab-btn" onclick="switchAlternativeTab('agentic', this)">
+            <span class="tab-num">4</span>
+            <div class="tab-meta">
+              <span class="tab-title">Recursive Agentic Swarm</span>
+              <span class="tab-sub">Qualitative Grounded Theory</span>
+            </div>
+          </button>
+          <button class="alt-tab-btn" onclick="switchAlternativeTab('dapt', this)">
+            <span class="tab-num">5</span>
+            <div class="tab-meta">
+              <span class="tab-title">Historical Contrastive DAPT</span>
+              <span class="tab-sub">19th-C. Period Vector Space</span>
+            </div>
+          </button>
+
+          <div class="rail-divider"></div>
+          <div class="rail-heading">EVALUATION &amp; ROADMAP</div>
+          <button class="alt-tab-btn highlight" onclick="switchAlternativeTab('matrix', this)">
+            <span class="tab-num">⚖️</span>
+            <div class="tab-meta">
+              <span class="tab-title">Comparative Matrix</span>
+              <span class="tab-sub">Trade-Offs &amp; Recommendation</span>
+            </div>
+          </button>
+        </nav>
+
+        <!-- Content Area -->
+        <div class="alternatives-content-container">
+
+          <!-- PANE 1: Prosodic Multimodal -->
+          <div id="alt-pane-prosodic" class="alt-pane active">
+            <div class="alt-hero-banner">
+              <div class="alt-hero-content">
+                <span class="alt-pill-badge badge-prosodic">Paradigm 1 · Multimodal Formalism</span>
+                <div class="alt-hero-title">Form-Aware Multimodal Modeling: Prosodic Scansion &amp; Stanza Topology</div>
+                <div class="alt-hero-sub">
+                  Fusing dense semantic representations (Jina-v3 1024D) with rule-based acoustic scansion and stanzaic structural vectors (32D) to untangle thematic motifs from strict poetic genre conventions.
+                </div>
+              </div>
+            </div>
+
+            <div class="alt-diag-box">
+┌──────────────────────────────────┐        ┌───────────────────────────────────┐
+│     Semantic Stream (1024D)      │        │       Prosodic Stream (32D)       │
+│ Jina-v3 8k Context Transformers  │        │ CMUdict Scansion &amp; Stanza Topology│
+│ (Subject matter, imagery, motif) │        │ (Meter regularity, rhyme entropy) │
+└─────────────────┬────────────────┘        └─────────────────┬─────────────────┘
+                  │                                           │
+                  ▼                                           ▼
+             Normalized                                  Normalized
+           Unit Projection                             Unit Projection
+                  │                                           │
+                  └───────────────► ⨁ ◄───────────────────────┘
+                          Gated Multimodal Fusion
+             e_fused = [α · ẽ_sem ∥ (1-α) · ẽ_pros]
+                                  │
+                                  ▼
+               Hierarchical Clustering / Manifold Learning
+            </div>
+
+            <div class="alt-grid-2col">
+              <div class="alt-card">
+                <div class="alt-card-header">
+                  <span class="icon">📐</span> Algorithmic Principle &amp; Formula
+                </div>
+                <div class="alt-card-body">
+                  <p>Standard NLP models treat poetry as unformatted prose documents, ignoring the metrical scansion that defines poetic craft. This paradigm builds a 32-dimensional prosodic descriptor vector:</p>
+                  <div class="alt-formula-card">
+e_pros = [
+  p_iambic, p_trochaic, p_anapestic, p_dactylic,
+  H_rhyme_entropy, len_stanza_mean, len_stanza_var,
+  alliteration_density, caesura_ratio, ...
+] ∈ ℝ³²
+
+e_fused = [ α · (e_sem - μ_s)/‖e_sem - μ_s‖ ∥ (1-α) · (e_pros - μ_p)/‖e_pros - μ_p‖ ]
+                  </div>
+                  <p>where <code>α ∈ [0.65, 0.85]</code> ensures thematic coherence remains the primary axis while penalizing formal dissonance.</p>
+                </div>
+              </div>
+
+              <div class="alt-card">
+                <div class="alt-card-header">
+                  <span class="icon">📖</span> Concrete 19th-Century Literary Application
+                </div>
+                <div class="alt-card-body">
+                  <p><strong>Resolving Victorian Satire vs. Meditative Nature:</strong></p>
+                  <p>In our current semantic space, Edward Lear's absurd limericks (Macro 5) and Wordsworth's *Lyrical Ballads* occasionally share high cosine affinity when both mention trees, birds, or rivers. A prosodic stream immediately segregates Lear's rigid AABBA amphibrachic meter from Wordsworth's blank verse iambic pentameter.</p>
+                  <p>Similarly, it separates strict Italian Petrarchan sonnets (Rossetti's *House of Life*) from long narrative couplets (Scott's *Marmion*) without requiring separate manual sub-genre rules.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="alt-pros-cons-grid">
+              <div class="pros-card">
+                <div class="pros-heading">Key Advantages vs. Current Baseline</div>
+                <ul class="pros-list">
+                  <li>Directly captures Russian Formalist genre defamiliarization and verse craft.</li>
+                  <li>Disentangles metrical identity (sonnets, ballads, blank verse) from thematic content.</li>
+                  <li>Enables precise quantitative tracking of the historical transition toward free verse (1890s–1920s).</li>
+                </ul>
+              </div>
+              <div class="cons-card">
+                <div class="cons-heading">Critical Vulnerabilities &amp; Bottlenecks</div>
+                <ul class="cons-list">
+                  <li>CMUdict scansion fails on 19th-century African-American dialect (Dunbar) and Cockney satire (Hood).</li>
+                  <li>Risk of formal dominance: high prosody weights group all sonnets together regardless of theme.</li>
+                  <li>Requires complex feature extraction pipelines prior to clustering.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 2: Diachronic DTM -->
+          <div id="alt-pane-dynamic" class="alt-pane">
+            <div class="alt-hero-banner">
+              <div class="alt-hero-content">
+                <span class="alt-pill-badge badge-dynamic">Paradigm 2 · Continuous Time Latent Space</span>
+                <div class="alt-hero-title">Intrinsic Diachronic Topic Models: Continuous-Time DTM &amp; Neural SDEs</div>
+                <div class="alt-hero-sub">
+                  Abandoning static global clustering in favor of continuous Brownian motion state-space models where topic-word distributions mutate smoothly over continuous publication timestamps.
+                </div>
+              </div>
+            </div>
+
+            <div class="alt-diag-box">
+             Time Continuum: t ∈ [1798.0, 1929.0]
+  t=1800 (Romanticism)       t=1860 (Victorian)         t=1920 (Modernism)
+┌───────────────────────┐  ┌───────────────────────┐  ┌───────────────────────┐
+│ Topic k: "Nature"     │  │ Topic k: "Nature"     │  │ Topic k: "Nature"     │
+│ β_{1800, k}:          │─►│ β_{1860, k}:          │─►│ β_{1920, k}:          │
+│ - sublime (0.082)     │  │ - orchard (0.071)     │  │ - wasteland (0.065)   │
+│ - pantheism (0.064)   │  │ - machine (0.052)     │  │ - concrete (0.054)    │
+│ - torrent (0.059)     │  │ - garden (0.048)      │  │ - wire (0.042)        │
+└───────────────────────┘  └───────────────────────┘  └───────────────────────┘
+            ▲                          ▲                          ▲
+            └─────────────────────── Brownian ────────────────────┘
+                              β_t ∼ N(β_{t-1}, σ² I)
+            </div>
+
+            <div class="alt-grid-2col">
+              <div class="alt-card">
+                <div class="alt-card-header">
+                  <span class="icon">📐</span> Mathematical Formulation
+                </div>
+                <div class="alt-card-body">
+                  <p>Rather than clustering all 8,955 poems into static centroids and tracking decadal frequency post-hoc, continuous Dynamic Topic Models (Blei &amp; Lafferty; Dieng et al. 2020) enforce smooth diachronic state transitions:</p>
+                  <div class="alt-formula-card">
+β_{t, k} | β_{t-1, k} ∼ 𝒩(β_{t-1, k}, σ² · Δt · 𝐈)
+
+p(w | β_{t, k}) = exp(β_{t, k, w}) / ∑_{v} exp(β_{t, k, v})
+
+d𝒛_t = f_θ(𝒛_t, t) dt + g_ϕ(𝒛_t, t) d𝐖_t   (Neural SDE Continuous Form)
+                  </div>
+                  <p>Topic vocabulary evolves continuously without requiring manual decade binning.</p>
+                </div>
+              </div>
+
+              <div class="alt-card">
+                <div class="alt-card-header">
+                  <span class="icon">📖</span> Concrete 19th-Century Literary Application
+                </div>
+                <div class="alt-card-body">
+                  <p><strong>Tracking Secularization &amp; Industrialization:</strong></p>
+                  <p>In our current static model, religious devotion (Macro 6) and nature theophany (Macro 13) are fixed. A dynamic model reveals how individual words shift allegiance: <em>"sublime"</em> migrates from natural mountain summits (1810s Shelley) to industrial railway speeds (1880s Henley); <em>"prayer"</em> gradually detaches from liturgical vocabulary and attaches to secular existential longing.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="alt-pros-cons-grid">
+              <div class="pros-card">
+                <div class="pros-heading">Key Advantages vs. Current Baseline</div>
+                <ul class="pros-list">
+                  <li>Directly models diachronic semantic drift without arbitrary decade boundaries.</li>
+                  <li>Captures how words alter their connotations over a century of cultural transition.</li>
+                  <li>Mathematically principled temporal smoothing for longitudinal research.</li>
+                </ul>
+              </div>
+              <div class="cons-card">
+                <div class="cons-heading">Critical Vulnerabilities &amp; Bottlenecks</div>
+                <ul class="cons-list">
+                  <li>Brownian motion breaks across historical ruptures (e.g. 1861 US Civil War, 1914 WWI).</li>
+                  <li>Extreme sensitivity to uneven corpus temporal density (sparse 1790s vs. dense 1890s).</li>
+                  <li>High interpretability penalty: humanists struggle to compare wandering topic definitions across time.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 3: Hierarchical SBM -->
+          <div id="alt-pane-hsbm" class="alt-pane">
+            <div class="alt-hero-banner">
+              <div class="alt-hero-content">
+                <span class="alt-pill-badge badge-hsbm">Paradigm 3 · Graph Information Theory</span>
+                <div class="alt-hero-title">Hierarchical Stochastic Block Modeling (hSBM) on Bipartite Networks</div>
+                <div class="alt-hero-sub">
+                  Treating corpus discovery as non-parametric community detection on a bipartite poem-word network, using Minimum Description Length (MDL) to naturally infer tier counts without cut heuristics.
+                </div>
+              </div>
+            </div>
+
+            <div class="alt-diag-box">
+┌────────────────────────────────────────────────────────────────────────┐
+│ Bipartite Network G = (V_poems ∪ V_words, E) with Poisson Edge Weights │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│   Minimum Description Length (MDL) Non-Parametric Model Selection      │
+│            Σ = -ln P(G | b, θ) + ℒ(b, θ)   (Bayesian Occam Razor)      │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+    ┌───────────────────────────────┼───────────────────────────────┐
+    ▼                               ▼                               ▼
+Level 3 (Top):                   Level 2:                        Level 1:
+8–14 Macro Traditions           35–50 Sub-Genres                120+ Micro-Motifs
+(Zero distance thresholds!)     (Strict nested tree)            (100% corpus retained, 0 outliers)
+            </div>
+
+            <div class="alt-grid-2col">
+              <div class="alt-card">
+                <div class="alt-card-header">
+                  <span class="icon">📐</span> Mathematical Formulation
+                </div>
+                <div class="alt-card-body">
+                  <p>Formulated by Tiago Peixoto and Martin Gerlach (2018), hSBM replaces Euclidean distance clustering with network compression under the Minimum Description Length (MDL) criterion:</p>
+                  <div class="alt-formula-card">
+Σ = -ln P(𝐆 | 𝐛, 𝛉) + ℒ(𝐛, 𝛉)
+
+P(𝐆 | 𝐛, 𝛉) = ∏_{r, s} rac{θ_{r, s}^{E_{r, s}}}{E_{r, s}!} exp(-θ_{r, s} N_r N_s)
+                  </div>
+                  <p>The optimal number of layers and clusters is determined entirely by compression efficiency, eliminating manual tuning of <code>d_cut</code> or <code>min_cluster_size</code>.</p>
+                </div>
+              </div>
+
+              <div class="alt-card">
+                <div class="alt-card-header">
+                  <span class="icon">📖</span> Concrete 19th-Century Literary Application
+                </div>
+                <div class="alt-card-body">
+                  <p><strong>Zero Discarded Outliers &amp; Rare Traditions:</strong></p>
+                  <p>In our current HDBSCAN run, 360 poems (4.02%) were marked as noise outliers before forced assignment. hSBM never discards documents: unique peripheral works (e.g. Scottish Gaelic translations, American pioneer temperance rhymes) form their own tightly bounded micro-blocks at Level 1 that naturally nest into broader traditions at Level 3.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="alt-pros-cons-grid">
+              <div class="pros-card">
+                <div class="pros-heading">Key Advantages vs. Current Baseline</div>
+                <ul class="pros-list">
+                  <li>Completely parameter-free hierarchy: zero arbitrary distance cut tuning required.</li>
+                  <li>100% corpus retention: no poems relegated to negative outlier bins.</li>
+                  <li>Operates natively on non-Euclidean manifold topology and bipartite networks.</li>
+                </ul>
+              </div>
+              <div class="cons-card">
+                <div class="cons-heading">Critical Vulnerabilities &amp; Bottlenecks</div>
+                <ul class="cons-list">
+                  <li>Extremely heavy Markov Chain Monte Carlo (MCMC) inference runtime on 9,000 nodes.</li>
+                  <li>Produces discrete block partitions rather than continuous soft affinities (p ≥ 0.55).</li>
+                  <li>Harder to serialize into standalone client-side vector visualizations.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 4: Agentic Hermeneutics -->
+          <div id="alt-pane-agentic" class="alt-pane">
+            <div class="alt-hero-banner">
+              <div class="alt-hero-content">
+                <span class="alt-pill-badge badge-agentic">Paradigm 4 · Generative AI Hermeneutics</span>
+                <div class="alt-hero-title">Recursive Agentic LLM Hermeneutics: Computational Grounded Theory</div>
+                <div class="alt-hero-sub">
+                  Simulating an academic seminar of AI literary critics through recursive multi-agent close-reading, inductive memoing, ontology reconciliation, and adversarial cross-examination.
+                </div>
+              </div>
+            </div>
+
+            <div class="alt-diag-box">
+┌────────────────────────────────────────────────────────────────────────┐
+│             Poem Corpus Stratified Sample (e.g. 500 Poems)             │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ [Agent 1: Close-Reading Critic] Reads full stanzas, writes marginalia  │
+│ - Detects irony, apostrophe, metapoetic craft, theological subtext     │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │ Proposals &amp; Evidence Dossiers
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ [Agent 2: Ontology Arbiter] Synthesizes 3-tier canonical taxonomy      │
+│ - Reconciles overlapping concepts, names macro traditions              │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │ Candidate Hierarchy
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ [Agent 3: Adversarial Verifier] Tests taxonomy on held-out 8,455 poems │
+│ - Identifies category collapse, sycophancy, or 21st-century bias       │
+└────────────────────────────────────────────────────────────────────────┘
+            </div>
+
+            <div class="alt-grid-2col">
+              <div class="alt-card">
+                <div class="alt-card-header">
+                  <span class="icon">📐</span> Algorithmic Principle &amp; Protocol
+                </div>
+                <div class="alt-card-body">
+                  <p>Formalized by Laura Nelson (2020) and implemented with multi-agent orchestration, this approach translates qualitative grounded theory into an automated hermeneutic protocol:</p>
+                  <div class="alt-formula-card">
+T^{(k+1)} = 	ext{Arbiter}\Big( igcup_{i} 	ext{Critic}_i(\mathcal{D}_{	ext{batch}}, T^{(k)}) \Big)
+
+	ext{AuditScore} = 	ext{Verifier}(T^{(k+1)}, \mathcal{D}_{	ext{heldout}}) \ge 	au_{	ext{grounded}}
+                  </div>
+                  <p>Agents debate ambiguous poems in structured dialogue rounds until taxonomy stabilizes.</p>
+                </div>
+              </div>
+
+              <div class="alt-card">
+                <div class="alt-card-header">
+                  <span class="icon">📖</span> Concrete 19th-Century Literary Application
+                </div>
+                <div class="alt-card-body">
+                  <p><strong>Unraveling Irony, Parody &amp; Persona:</strong></p>
+                  <p>Cosine distance in embedding space cannot distinguish between a sincere Christian hymn and Thomas Hood's mock-pious cockney satire because both share lexical items like <em>"church"</em>, <em>"parson"</em>, and <em>"grave"</em>. An LLM agent reading the full rhetorical arc instantly flags the sardonic irony, separating it from sincere devotional verse.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="alt-pros-cons-grid">
+              <div class="pros-card">
+                <div class="pros-heading">Key Advantages vs. Current Baseline</div>
+                <ul class="pros-list">
+                  <li>Unmatched qualitative nuance: effortlessly handles metaphor, apostrophe, and subtext.</li>
+                  <li>Simultaneously produces taxonomy titles and cited textual justifications.</li>
+                  <li>Aligns perfectly with traditional humanistic peer-review methodologies.</li>
+                </ul>
+              </div>
+              <div class="cons-card">
+                <div class="cons-heading">Critical Vulnerabilities &amp; Bottlenecks</div>
+                <ul class="cons-list">
+                  <li>Prohibitive API and GPU cost across millions of tokens for full 8,955 poems.</li>
+                  <li>Non-deterministic results across random seeds without strict temperature-zero controls.</li>
+                  <li>Risk of LLM sycophancy projecting contemporary 21st-century ideological frames onto 1820s verse.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 5: Historical DAPT -->
+          <div id="alt-pane-dapt" class="alt-pane">
+            <div class="alt-hero-banner">
+              <div class="alt-hero-content">
+                <span class="alt-pill-badge badge-dapt">Paradigm 5 · Historical Representation Learning</span>
+                <div class="alt-hero-title">Historical Domain-Adapted Contrastive Pre-Training (DAPT)</div>
+                <div class="alt-hero-sub">
+                  Re-aligning the underlying transformer geometry with authentic 19th-century semantics by contrastive fine-tuning on contemporary literary reviews, periodicals, and historical dictionaries.
+                </div>
+              </div>
+            </div>
+
+            <div class="alt-diag-box">
+┌────────────────────────────────────────────────────────────────────────┐
+│ Pre-training Corpus: 19th-Century British &amp; American Periodicals       │
+│ (The Athenaeum, Blackwood's, The Dial, North American Review, 1800–1920│
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ Contrastive InfoNCE Loss with Co-Occurrence &amp; Dialogue Pair Mining     │
+│ ℒ = -log [ exp(sim(q, k⁺)/τ) / ∑_j exp(sim(q, k_j)/τ) ]                │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ Historical Vector Geometry:                                            │
+│ "awful"   ──► nearest neighbors: sublime, majestic, dread, awe         │
+│               (NOT modern: terrible, bad, horrific)                    │
+│ "plastic" ──► nearest neighbors: formative, sculptured, creative       │
+│               (NOT modern: synthetic, polymer, packaging)              │
+└────────────────────────────────────────────────────────────────────────┘
+            </div>
+
+            <div class="alt-grid-2col">
+              <div class="alt-card">
+                <div class="alt-card-header">
+                  <span class="icon">📐</span> Mathematical Formulation
+                </div>
+                <div class="alt-card-body">
+                  <p>Modern embedding transformers (including Jina-v3) encode contemporary internet priors. Historical Domain-Adaptive Pre-Training (Gururangan et al. 2020) fine-tunes the encoder using contrastive InfoNCE loss:</p>
+                  <div class="alt-formula-card">
+ℒ_{	ext{InfoNCE}} = -\log rac{\exp(	ext{sim}(\mathbf{q}, \mathbf{k}^+) / 	au)}{\sum_{j} \exp(	ext{sim}(\mathbf{q}, \mathbf{k}_j) / 	au)}
+                  </div>
+                  <p>Positive pairs $(\mathbf{q}, \mathbf{k}^+)$ are formed by linking poems to their contemporary 19th-century review excerpts in historical periodicals.</p>
+                </div>
+              </div>
+
+              <div class="alt-card">
+                <div class="alt-card-header">
+                  <span class="icon">📖</span> Concrete 19th-Century Literary Application
+                </div>
+                <div class="alt-card-body">
+                  <p><strong>Correcting Semantic Anachronisms:</strong></p>
+                  <p>When Coleridge in *The Eolian Harp* speaks of the <em>"one intellectual breeze, / At once the Soul of each, and God of all,"</em> acting as a <em>"plastic power"</em>, standard modern models push the vector toward manufacturing or materials. Historical DAPT anchors it near Michelangelo, divine sculpting, and classical Goethean morphology.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="alt-pros-cons-grid">
+              <div class="pros-card">
+                <div class="pros-heading">Key Advantages vs. Current Baseline</div>
+                <ul class="pros-list">
+                  <li>Eliminates 21st-century internet web crawl bias from vector similarities.</li>
+                  <li>Accurately embeds archaic and period-specific poetic idioms and connotations.</li>
+                  <li>Ensures downstream clustering respects historical intellectual history.</li>
+                </ul>
+              </div>
+              <div class="cons-card">
+                <div class="cons-heading">Critical Vulnerabilities &amp; Bottlenecks</div>
+                <ul class="cons-list">
+                  <li>Requires curating a massive, OCR-clean secondary corpus of 19th-century commentary.</li>
+                  <li>Substantial GPU pre-training compute and domain adaptation overhead.</li>
+                  <li>Risk of negative transfer if the periodical review corpus is too stylistically divergent.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 6: Comparative Matrix -->
+          <div id="alt-pane-matrix" class="alt-pane">
+            <div class="alt-hero-banner">
+              <div class="alt-hero-content">
+                <span class="alt-pill-badge badge-matrix">Comparative Synthesis · Architecture Trade-Offs</span>
+                <div class="alt-hero-title">Systematic Architectural Evaluation Matrix &amp; Future Research Roadmap</div>
+                <div class="alt-hero-sub">
+                  Cross-evaluating all 5 paradigms against our production Two-Tier Jina-v3 Baseline across 5 primary evaluation axes in Digital Humanities and Machine Learning.
+                </div>
+              </div>
+            </div>
+
+            <div class="comparison-table-wrapper">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Architecture</th>
+                    <th>Humanist Interpretability</th>
+                    <th>Poetic Form &amp; Scansion</th>
+                    <th>Diachronic Drift</th>
+                    <th>Unsupervised Objectivity</th>
+                    <th>Compute &amp; Deployment</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="baseline-row">
+                    <td><strong>⭐ Our Baseline Stack</strong><br><small style="color:var(--text-dim)">Jina-v3 + Centered Linkage + HDBSCAN</small></td>
+                    <td><span class="score-badge score-high">High</span><br><small>Two-layer scholarly titles &amp; keywords</small></td>
+                    <td><span class="score-badge score-med">Medium</span><br><small>Dense token semantics &amp; verse sequences</small></td>
+                    <td><span class="score-badge score-med">Medium</span><br><small>Post-hoc decadal trajectory matrices</small></td>
+                    <td><span class="score-badge score-high">High</span><br><small>Deterministic cosine centroid cuts (d=0.61)</small></td>
+                    <td><span class="score-badge score-opt">Optimal</span><br><small>11 MB zero-dependency client-side portal</small></td>
+                  </tr>
+                  <tr>
+                    <td><strong>1. Prosodic Multimodal</strong><br><small style="color:var(--text-dim)">Jina-v3 + CMUdict 32D Scansion</small></td>
+                    <td><span class="score-badge score-high">High</span><br><small>Explicit separation of genre from theme</small></td>
+                    <td><span class="score-badge score-high">Very High</span><br><small>Meter, rhyme scheme entropy, stanza trees</small></td>
+                    <td><span class="score-badge score-med">Medium</span><br><small>Tracks metrical evolution toward free verse</small></td>
+                    <td><span class="score-badge score-high">High</span><br><small>Formulaic multimodal metric weights</small></td>
+                    <td><span class="score-badge score-med">Moderate</span><br><small>Requires prosodic parsing feature engine</small></td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Intrinsic Dynamic Topics</strong><br><small style="color:var(--text-dim)">Continuous DTM / Neural SDEs</small></td>
+                    <td><span class="score-badge score-med">Medium</span><br><small>Wandering topic definitions impair comparisons</small></td>
+                    <td><span class="score-badge score-low">Low</span><br><small>Token vocabulary trajectories only</small></td>
+                    <td><span class="score-badge score-high">Very High</span><br><small>Continuous Brownian motion state spaces</small></td>
+                    <td><span class="score-badge score-high">High</span><br><small>Mathematical variational inference</small></td>
+                    <td><span class="score-badge score-low">Heavy</span><br><small>Slow variational MCMC &amp; temporal skew</small></td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Hierarchical SBM</strong><br><small style="color:var(--text-dim)">MDL Bipartite Network Compression</small></td>
+                    <td><span class="score-badge score-high">High</span><br><small>Strict nested hierarchical block trees</small></td>
+                    <td><span class="score-badge score-low">Low</span><br><small>Bipartite co-occurrence graph only</small></td>
+                    <td><span class="score-badge score-med">Medium</span><br><small>Post-hoc temporal block projection</small></td>
+                    <td><span class="score-badge score-opt">Optimal</span><br><small>Zero tuned cut thresholds (d_cut = 0)</small></td>
+                    <td><span class="score-badge score-low">Heavy</span><br><small>Hours of MCMC graph sampling</small></td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Recursive Agentic Swarm</strong><br><small style="color:var(--text-dim)">Multi-Agent Grounded Hermeneutics</small></td>
+                    <td><span class="score-badge score-opt">Optimal</span><br><small>Rich qualitative close-reading prose</small></td>
+                    <td><span class="score-badge score-high">High</span><br><small>Prompts inspect stanza structure directly</small></td>
+                    <td><span class="score-badge score-high">High</span><br><small>Grounded historical framing</small></td>
+                    <td><span class="score-badge score-med">Med-Low</span><br><small>Sensitive to prompts &amp; non-deterministic</small></td>
+                    <td><span class="score-badge score-low">Very Heavy</span><br><small>Prohibitive token cost &amp; API latency</small></td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. Historical Contrastive DAPT</strong><br><small style="color:var(--text-dim)">19th-Century Period-Adapted Transformer</small></td>
+                    <td><span class="score-badge score-high">High</span><br><small>Authentic period semantic affinities</small></td>
+                    <td><span class="score-badge score-med">Medium</span><br><small>Embedded in historical token sequences</small></td>
+                    <td><span class="score-badge score-med">Medium</span><br><small>Static 19th-century representation space</small></td>
+                    <td><span class="score-badge score-high">High</span><br><small>Contrastive InfoNCE objective</small></td>
+                    <td><span class="score-badge score-low">Heavy</span><br><small>Requires secondary corpus curation &amp; GPU DAPT</small></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="alt-card">
+              <div class="alt-card-header">
+                <span class="icon">💡</span> Strategic Architectural Recommendation
+              </div>
+              <div class="alt-card-body">
+                <p><strong>Why Our Baseline Remains Optimal for the Core Thesis:</strong></p>
+                <p>The current production pipeline (Two-Tier Jina-v3 + Centered Average Linkage + HDBSCAN + Dual-Threshold Affinities) successfully satisfies the dual mandate of <strong>mathematical replicability</strong> and <strong>zero-dependency portable deployment</strong>. It processes the full 8,955 poems in under 3 minutes on workstation GPUs and compiles into a 100% self-contained 11 MB master portal.</p>
+                <p><strong>Recommended Future Extension (Phase 2):</strong></p>
+                <p>For an expanded doctoral or post-doctoral inquiry, the single highest-yield augmentation is <strong>Paradigm 1 (Form-Aware Multimodal Modeling)</strong>: appending a standardized 32-dimensional prosodic vector (meter regularity, rhyme entropy, and stanza variance) to the Jina-v3 embeddings with a weighting coefficient <code>α = 0.80</code>. This preserves all discovered thematic macro pillars while introducing metrical genre topology.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </div>
   </div>
@@ -3325,18 +4488,101 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       }).join('');
     }
 
+
+    // =========================================================================
+    // Architectural Alternatives Drawer Management
+    // =========================================================================
+    function toggleAlternativesPanel(open, targetTab) {
+      const backdrop = document.getElementById('alternativesDrawerBackdrop');
+      if (!backdrop) return;
+
+      if (open === undefined) {
+        open = !backdrop.classList.contains('open');
+      }
+
+      if (open) {
+        backdrop.style.display = 'flex';
+        // Force reflow
+        void backdrop.offsetWidth;
+        backdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (targetTab) {
+          const btn = document.querySelector(`.alt-tab-btn[onclick*="'${targetTab}'"]`);
+          switchAlternativeTab(targetTab, btn);
+        }
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'ALTERNATIVES_DRAWER_STATE', isOpen: true }, '*');
+          }
+        } catch (e) {}
+      } else {
+        backdrop.classList.remove('open');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+          if (!backdrop.classList.contains('open')) {
+            backdrop.style.display = 'none';
+          }
+        }, 300);
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'ALTERNATIVES_DRAWER_STATE', isOpen: false }, '*');
+          }
+        } catch (e) {}
+      }
+    }
+
+    function onAlternativesBackdropClick(event) {
+      if (event.target.id === 'alternativesDrawerBackdrop') {
+        toggleAlternativesPanel(false);
+      }
+    }
+
+    function toggleAlternativesFullscreen() {
+      const drawer = document.getElementById('alternativesDrawer');
+      if (drawer) {
+        drawer.classList.toggle('fullscreen');
+      }
+    }
+
+    function switchAlternativeTab(tabKey, btnElement) {
+      // Update rail buttons
+      document.querySelectorAll('.alt-tab-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnElement) {
+        btnElement.classList.add('active');
+      } else {
+        const found = document.querySelector(`.alt-tab-btn[onclick*="'${tabKey}'"]`);
+        if (found) found.classList.add('active');
+      }
+
+      // Update panes
+      document.querySelectorAll('.alt-pane').forEach(p => p.classList.remove('active'));
+      const activePane = document.getElementById('alt-pane-' + tabKey);
+      if (activePane) {
+        activePane.classList.add('active');
+        const container = document.querySelector('.alternatives-content-container');
+        if (container) container.scrollTop = 0;
+      }
+    }
+
     // Keyboard and cross-frame event listeners
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeGlossaryModal();
+        toggleAlternativesPanel(false);
       } else if ((e.key === 'g' || e.key === 'G') && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
         openGlossaryModal();
+      } else if ((e.key === 'a' || e.key === 'A') && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        toggleAlternativesPanel();
       }
     });
 
     window.addEventListener('message', (e) => {
       if (e.data && e.data.type === 'OPEN_GLOSSARY') {
         openGlossaryModal(e.data.term);
+      } else if (e.data && e.data.type === 'OPEN_ALTERNATIVES') {
+        toggleAlternativesPanel(true, e.data.tab);
+      } else if (e.data && e.data.type === 'CLOSE_ALTERNATIVES') {
+        toggleAlternativesPanel(false);
       }
     });
 

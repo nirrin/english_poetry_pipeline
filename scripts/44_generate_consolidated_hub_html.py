@@ -1173,6 +1173,12 @@ def generate_consolidated_hub() -> None:
       gap: 8px;
     }}
 
+    .pane-toolbar.drawer-hidden {{
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }}
+
     .tool-btn {{
       background: rgba(14, 22, 38, 0.85);
       border: 1px solid var(--border-light);
@@ -3160,6 +3166,7 @@ def generate_consolidated_hub() -> None:
     <div id="pane-process" class="view-pane active">
       <div class="iframe-container">
         <div class="pane-toolbar">
+          <button class="tool-btn highlight" onclick="openAlternativesInFrame()" title="Open Architectural & Methodological Alternatives Drawer">⚡ Architectural Alternatives (5 Paradigms)</button>
           <button class="tool-btn" onclick="toggleFullScreen('frame-process')">⛶ Fullscreen</button>
         </div>
         <iframe id="frame-process" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
@@ -3565,6 +3572,26 @@ def generate_consolidated_hub() -> None:
     }}
 
     // Fullscreen toggle for any active iframe view
+
+    function openAlternativesInFrame(tabKey) {{
+      const iframe = document.getElementById('frame-process');
+      if (iframe && iframe.contentWindow) {{
+        iframe.contentWindow.postMessage({{ type: 'OPEN_ALTERNATIVES', tab: tabKey || 'prosodic' }}, '*');
+      }}
+    }}
+
+    window.addEventListener('message', function(event) {{
+      if (event.data && event.data.type === 'ALTERNATIVES_DRAWER_STATE') {{
+        const toolbar = document.querySelector('#pane-process .pane-toolbar');
+        if (toolbar) {{
+          if (event.data.isOpen) {{
+            toolbar.classList.add('drawer-hidden');
+          }} else {{
+            toolbar.classList.remove('drawer-hidden');
+          }}
+        }}
+      }}
+    }});
     function toggleFullScreen(frameId) {{
       const elem = document.getElementById(frameId);
       if (!elem) return;
@@ -4415,6 +4442,10 @@ def generate_consolidated_hub() -> None:
     window.addEventListener('keydown', (e) => {{
       if (e.key === 'Escape') {{
         closeGlobalGlossary();
+        const procFrame = document.getElementById('frame-process');
+        if (procFrame && procFrame.contentWindow) {{
+          procFrame.contentWindow.postMessage({{ type: 'CLOSE_ALTERNATIVES' }}, '*');
+        }}
       }} else if ((e.key === 'g' || e.key === 'G') && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) {{
         openGlobalGlossary();
       }}
