@@ -101,7 +101,7 @@ def test_hub():
                 assert author_items.count() > 0
 
                 # Check default poet name
-                poet_name_el = page.locator("#stage-radars #radar-poet-name")
+                poet_name_el = page.locator("#radar-poet-name")
                 print(f"  Default focused poet: '{poet_name_el.text_content()}'")
                 assert poet_name_el.text_content() == "Canonical Archetypes Comparison"
 
@@ -117,7 +117,7 @@ def test_hub():
                 dickinson_item.click()
                 page.wait_for_timeout(400)
 
-                poet_name = page.locator("#stage-radars #radar-poet-name").text_content()
+                poet_name = page.locator("#radar-poet-name").text_content()
                 print(f"  Focused poet after click: '{poet_name}'")
                 assert poet_name == "Emily Dickinson"
 
@@ -128,13 +128,13 @@ def test_hub():
                 assert len(poly_pts) > 20
 
                 # Check macro bar widths
-                bar_13 = page.locator("#stage-radars #macro-bar-13")
-                print(f"  Dickinson M13 bar width: {bar_13.get_attribute('width')}")
+                bar_13 = page.locator("#macro-bar-13")
+                print(f"  Dickinson M13 bar: {bar_13.get_attribute('style') or bar_13.get_attribute('width')}")
 
                 # Test Clear button
                 page.locator("#gallery-author-clear-btn").click()
                 page.wait_for_timeout(300)
-                assert page.locator("#stage-radars #radar-poet-name").text_content() == "Canonical Archetypes Comparison"
+                assert page.locator("#radar-poet-name").text_content() == "Canonical Archetypes Comparison"
 
                 # Test clicking another author: Walt Whitman
                 search_input.fill("Whitman")
@@ -143,7 +143,7 @@ def test_hub():
                 whitman_item.click()
                 page.wait_for_timeout(400)
 
-                poet_name2 = page.locator("#stage-radars #radar-poet-name").text_content()
+                poet_name2 = page.locator("#radar-poet-name").text_content()
                 print(f"  Focused poet after clicking Whitman: '{poet_name2}'")
                 assert poet_name2 == "Walt Whitman"
                 poly_pts2 = poly.get_attribute("points")
@@ -153,16 +153,63 @@ def test_hub():
                 page.locator("#galleryAuthorSearchClear").click()
                 page.wait_for_timeout(200)
 
+                # Test Canonical Archetypes Comparison table outside radar plot (Fix 9)
+                archetypes_section = page.locator("#archetypes-comparison-section")
+                assert archetypes_section.is_visible(), "Archetypes comparison section should be visible"
+                table_rows = page.locator("#archetypesTableBody tr.archetype-row")
+                print(f"  Archetypes table rows count (initial): {table_rows.count()}")
+                assert table_rows.count() == 8
+
+                # Verify Whitman row exists and is already active from earlier selection
+                whitman_row = page.locator("#archetypesTableBody tr[data-author='Walt Whitman']")
+                assert whitman_row.is_visible()
+                assert "active-row" in (whitman_row.get_attribute("class") or "")
+
+                # Click Sara Teasdale row to test switching selection via table
+                teasdale_row = page.locator("#archetypesTableBody tr[data-author='Sara Teasdale']")
+                assert teasdale_row.is_visible()
+                teasdale_row.click()
+                page.wait_for_timeout(300)
+                assert "active-row" in (teasdale_row.get_attribute("class") or "")
+                assert "active-row" not in (whitman_row.get_attribute("class") or "")
+                assert page.locator("#radar-poet-name").text_content() == "Sara Teasdale"
+
+                # Click "All 8 Canonical Masters" filter pill
+                all_masters_btn = page.locator(".arch-filter-pill:has-text('All 8 Canonical Masters')")
+                all_masters_btn.click()
+                page.wait_for_timeout(200)
+                hardy_row = page.locator("#archetypesTableBody tr[data-author='Thomas Hardy']")
+                assert hardy_row.is_visible()
+
+                # Click Hardy row
+                hardy_row.click()
+                page.wait_for_timeout(300)
+                assert page.locator("#radar-poet-name").text_content() == "Thomas Hardy"
+                assert "active-row" in (hardy_row.get_attribute("class") or "")
+
+                # Click "Compare All Archetypes" button
+                compare_all_btn = page.locator(".archetypes-action-btn:has-text('Compare All Archetypes')")
+                compare_all_btn.click()
+                page.wait_for_timeout(300)
+                assert page.locator("#radar-poet-name").text_content() == "Canonical Archetypes Comparison"
+                assert "active-row" not in (hardy_row.get_attribute("class") or "")
+
             # Test selecting M1
             print(f"  Selecting M1 on #{stage_key}...")
-            m1_btn = page.locator(f"#panel-{stage_key} .gallery-legend-item[data-macro-id='1']")
-            m1_btn.click()
-            page.wait_for_timeout(300)
-
-            # Test reset (All)
-            all_btn = page.locator(f"#panel-{stage_key} .gallery-legend-sidebar .gallery-reset-btn")
-            all_btn.click()
-            page.wait_for_timeout(200)
+            if stage_key == "radars":
+                m1_btn = page.locator(f"#panel-{stage_key} .author-macro-bar-row[data-macro-id='1']")
+                m1_btn.click()
+                page.wait_for_timeout(300)
+                all_btn = page.locator(f"#panel-{stage_key} .author-bars-hdr .gallery-reset-btn")
+                all_btn.click()
+                page.wait_for_timeout(200)
+            else:
+                m1_btn = page.locator(f"#panel-{stage_key} .gallery-legend-item[data-macro-id='1']")
+                m1_btn.click()
+                page.wait_for_timeout(300)
+                all_btn = page.locator(f"#panel-{stage_key} .gallery-legend-sidebar .gallery-reset-btn")
+                all_btn.click()
+                page.wait_for_timeout(200)
 
         # Final screenshot of radars stage with author selection
         page.locator("button.gallery-pill:has-text('Author')").first.click()

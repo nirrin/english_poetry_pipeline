@@ -185,9 +185,9 @@ Empirical Peak & Trough Trajectories:
 {trends_text}
 
 Notable empirical observations:
-1. Macro 0 (Chivalric Romance, Epic Myth & Narrative Saga) peaks early (1800s-1850s) with lift > 2.0, then steadily collapses toward the 1920s (lift 0.41).
-2. Macro 4 (Realist Epitaphs & Victorian Social Satire) exhibits near zero presence in Romanticism, then explodes dramatically in the 1910s (lift = 3.85, 34% of decade's verse).
-3. Macro 1 (Dialect, Oral Ballad & Vernacular Monologue) rises steadily in late Victorianism and the American Gilded Age.
+1. Macro 1 (Chivalric Romance, Epic Myth & Narrative Saga) peaks early (1800s-1850s) with lift > 2.0, then steadily collapses toward the 1920s (lift 0.41).
+2. Macro 5 (Realist Epitaphs & Victorian Social Satire) exhibits near zero presence in Romanticism, then explodes dramatically in the 1910s (lift = 3.85, 34% of decade's verse).
+3. Macro 2 (Dialect, Oral Ballad & Vernacular Monologue) rises steadily in late Victorianism and the American Gilded Age.
 
 Provide a concise historical synthesis:
 1. What cultural and socio-political forces drove the decline of medieval chivalric verse and the rise of realist vernacular/epitaph verse?
@@ -203,8 +203,8 @@ Top Empirical Hybrid Macro Pairs:
 {poly_pairs}
 
 Analyze the poetic and rhetorical mechanisms of this thematic hybridity:
-1. Why do Sacred Devotion (Macro 12) and Romantic Passion (Macro 9) frequently co-occur in 19th-century verse (e.g. Christina Rossetti, Dante Gabriel Rossetti)?
-2. How does Walt Whitman's pelagic maritime verse (Macro 7) naturally blend into cosmic nocturne (Macro 6)?
+1. Why do Sacred Devotion (Macro 13) and Romantic Passion (Macro 10) frequently co-occur in 19th-century verse (e.g. Christina Rossetti, Dante Gabriel Rossetti)?
+2. How does Walt Whitman's pelagic maritime verse (Macro 8) naturally blend into cosmic nocturne (Macro 7)?
 3. What does this high prevalence of hybridity reveal about the limitations of rigid single-topic classification in literary studies?""",
         },
         {
@@ -319,9 +319,13 @@ def run_session_queries(
         report_sections.append(f"- **Cluster Metrics Validated:** Global Silhouette = 0.250, Macro $C_v$ = 0.4209, Facet $C_v$ = 0.4569, Cohesion = 0.8830\n")
 
         OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        report_content = "\n".join(report_sections)
         with open(REPORT_MD, "w", encoding="utf-8") as f:
-            f.write("\n".join(report_sections))
-        print(f"📄 Full scholarly synthesis report saved to: {REPORT_MD}")
+            f.write(report_content)
+        mirror_report = DATA_DIR / "session_scholarly_query_report_qwen14b.md"
+        with open(mirror_report, "w", encoding="utf-8") as f:
+            f.write(report_content)
+        print(f"📄 Full scholarly synthesis report saved to: {REPORT_MD} and {mirror_report}")
 
 
 def main():

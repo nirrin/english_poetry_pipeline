@@ -300,10 +300,19 @@ def generate_consolidated_hub() -> None:
         if spath.exists():
             with open(spath, "r", encoding="utf-8") as f:
                 raw_svg = f.read()
-                # Strip XML declaration if present
+                # Strip XML declaration and doctype if present
                 raw_svg = re.sub(r'<\?xml[^>]*\?>', '', raw_svg).strip()
+                raw_svg = re.sub(r'<!DOCTYPE[^>]*>', '', raw_svg).strip()
                 # Strip embedded scripts from SVG to prevent conflicts with hub pan-zoom controller
                 raw_svg = re.sub(r'<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>', '', raw_svg, flags=re.IGNORECASE).strip()
+                # Normalize Matplotlib pt dimensions to reactive 100% dimensions
+                raw_svg = re.sub(r'(<svg\b[^>]*?)\bwidth="[0-9.]+pt"', r'\1width="100%"', raw_svg)
+                raw_svg = re.sub(r'(<svg\b[^>]*?)\bheight="[0-9.]+pt"', r'\1height="100%"', raw_svg)
+                # Ensure width="100%" and height="100%" are present
+                if 'width="100%"' not in raw_svg[:500]:
+                    raw_svg = re.sub(r'(<svg\b)', r'\1 width="100%" height="100%"', raw_svg, count=1)
+                if 'preserveAspectRatio' not in raw_svg[:500]:
+                    raw_svg = re.sub(r'(<svg\b)', r'\1 preserveAspectRatio="xMidYMid meet"', raw_svg, count=1)
                 embedded_svgs[key] = {
                     "title": info["title"],
                     "desc": info["desc"],
@@ -466,6 +475,226 @@ def generate_consolidated_hub() -> None:
             logger.warning("Could not load author profiles for gallery: %s", e)
     authors_json_str = json.dumps(authors_data, ensure_ascii=False)
 
+    # Build Canonical Archetypes Comparison Table HTML outside radar plot (Fix 9)
+    archetypes_palette = {
+        1: "#E11D48", 2: "#B45309", 3: "#F97316", 4: "#9333EA",
+        5: "#84CC16", 6: "#10B981", 7: "#0284C7", 8: "#0D9488",
+        9: "#D946EF", 10: "#EC4899", 11: "#8B5CF6", 12: "#F59E0B", 13: "#4F46E5"
+    }
+    archetypes_meta = [
+        {
+            "author": "Walt Whitman",
+            "slug": "walt_whitman",
+            "color": "#10B981",
+            "is_overlaid": True,
+            "role": "Universalist Bard",
+            "tradition": "Democratic Pan-Thematic Vistas & Civic Epic",
+            "notes": "Expansive free-verse cataloging 19th-century American democracy, war, and union."
+        },
+        {
+            "author": "Sara Teasdale",
+            "slug": "sara_teasdale",
+            "color": "#38BDF8",
+            "is_overlaid": True,
+            "role": "Pure Nature Lyricist",
+            "tradition": "Intimate Melodic Nocturne & Celestial Solitude",
+            "notes": "Crystalline melodic verse centering starlight, nocturnal waterways, and mortal fragility."
+        },
+        {
+            "author": "Paul Laurence Dunbar",
+            "slug": "paul_laurence_dunbar",
+            "color": "#F59E0B",
+            "is_overlaid": True,
+            "role": "Dialect & Folk Bard",
+            "tradition": "Dual-Register Vernacular & Sacred Devotion",
+            "notes": "Pioneering African American dialect lyricist balancing oral folklore with sacred hymnody."
+        },
+        {
+            "author": "Emily Dickinson",
+            "slug": "emily_dickinson",
+            "color": "#EC4899",
+            "is_overlaid": True,
+            "role": "Compressed Slant Aphorist",
+            "tradition": "Metaphysical Persona, Doubt & Memento Mori",
+            "notes": "Tersely punctuated slant-rhyme quatrains navigating theological mystery and mortality."
+        },
+        {
+            "author": "Percy Bysshe Shelley",
+            "slug": "percy_bysshe_shelley",
+            "color": "#A855F7",
+            "is_overlaid": False,
+            "role": "Romantic Idealist",
+            "tradition": "Mythic Sublime & Verse Tragedy",
+            "notes": "High Romantic visionary lyricism, Promethean revolutionary myth, and nature sublime."
+        },
+        {
+            "author": "Thomas Hardy",
+            "slug": "thomas_hardy",
+            "color": "#6366F1",
+            "is_overlaid": False,
+            "role": "Elegiac Mourner",
+            "tradition": "Chivalric Romance & Stoic Memento Mori",
+            "notes": "Wessex fatalism, elegiac laments, and ironic temporal distance across Victorian ballads."
+        },
+        {
+            "author": "Edgar Lee Masters",
+            "slug": "edgar_lee_masters",
+            "color": "#EF4444",
+            "is_overlaid": False,
+            "role": "Realist Epitaphist",
+            "tradition": "Spoon River Monologue & Plain Satire",
+            "notes": "Midwestern vernacular plain-speaking unmasking small-town hypocrisy and human frailty."
+        },
+        {
+            "author": "Alfred, Lord Tennyson",
+            "slug": "alfred_lord_tennyson",
+            "color": "#EAB308",
+            "is_overlaid": False,
+            "role": "Victorian Laureate",
+            "tradition": "Arthurian Chivalric Saga & Verse Drama",
+            "notes": "Master of Victorian elegiac cadence, King Arthur mythology, and patriotic verse."
+        },
+    ]
+
+    archetype_rows_list = []
+    for arch in archetypes_meta:
+        a_item = next((a for a in authors_data if a["author"] == arch["author"]), None)
+        if not a_item:
+            continue
+        p_count = a_item["poem_count"]
+        ent = a_item["entropy"]
+        ent_pct = min(100.0, max(10.0, (ent / 3.70) * 100))
+        d_id = a_item["dominant_macro_id"]
+        d_title = a_item["dominant_macro_title"]
+        d_short = d_title.split(",")[0].split("&")[0].strip()
+        d_share = a_item["dominant_macro_share"]
+        s_id = a_item["secondary_macro_id"]
+        s_title = a_item["secondary_macro_title"]
+        s_short = s_title.split(",")[0].split("&")[0].strip()
+        s_share = a_item["secondary_macro_share"]
+        hyb_cnt = a_item["hybrid_poems_count"]
+        hyb_pct = a_item["hybrid_poems_pct"]
+        col_dom = archetypes_palette.get(d_id, "#38BDF8")
+        col_sec = archetypes_palette.get(s_id, "#64748B")
+        is_ov = "true" if arch["is_overlaid"] else "false"
+        safe_author = arch["author"].replace("'", "\\'")
+
+        archetype_rows_list.append(f"""
+          <tr class="archetype-row" data-author="{arch['author']}" data-slug="{arch['slug']}" data-overlaid="{is_ov}" onclick="selectGalleryAuthor('{safe_author}', true)" onmouseenter="highlightArchetypePolygon('{arch['slug']}', true)" onmouseleave="highlightArchetypePolygon('{arch['slug']}', false)">
+            <td>
+              <div class="archetype-name-cell">
+                <span class="archetype-indicator" style="background: {arch['color']}; box-shadow: 0 0 8px {arch['color']}66;"></span>
+                <div>
+                  <div class="archetype-poet-name">{arch['author']}</div>
+                  <div class="archetype-role-sub">{arch['role']}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="tradition-archetype-tag" title="{arch['notes']}">{arch['tradition']}</div>
+            </td>
+            <td style="text-align: right; font-variant-numeric: tabular-nums; font-weight: 600;">
+              {p_count:,}
+            </td>
+            <td style="text-align: right;">
+              <div class="entropy-metric-cell">
+                <span class="entropy-val">{ent:.2f} b</span>
+                <div class="entropy-bar-track" title="Normalized Shannon Entropy: {ent_pct:.1f}%">
+                  <div class="entropy-bar-fill" style="width: {ent_pct:.1f}%; background: {arch['color']};"></div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="macro-cell-badge">
+                <span class="macro-badge-tag" style="background: {col_dom};">M{d_id}</span>
+                <span class="macro-badge-title" title="{html.escape(d_title)}">{html.escape(d_short)}</span>
+                <span class="macro-badge-share">{d_share:.1f}%</span>
+              </div>
+            </td>
+            <td>
+              <div class="macro-cell-badge">
+                <span class="macro-badge-tag" style="background: {col_sec};">M{s_id}</span>
+                <span class="macro-badge-title" title="{html.escape(s_title)}">{html.escape(s_short)}</span>
+                <span class="macro-badge-share">{s_share:.1f}%</span>
+              </div>
+            </td>
+            <td style="text-align: right; font-variant-numeric: tabular-nums;">
+              <span class="hybrids-count">{hyb_cnt:,}</span>
+              <span class="hybrids-pct">({hyb_pct:.1f}%)</span>
+            </td>
+            <td style="text-align: center;">
+              <button class="table-plot-btn" onclick="event.stopPropagation(); selectGalleryAuthor('{safe_author}', true);" title="Plot this author's radar coordinates">
+                Plot ↗
+              </button>
+            </td>
+          </tr>
+        """)
+    archetype_rows_html = "".join(archetype_rows_list)
+
+    # Build 13 Macro Bars HTML for Author Profile Sidebar (pure HTML outside SVG)
+    author_macro_bars_list = []
+    for mid in range(1, 14):
+        col = archetypes_palette.get(mid, "#38BDF8")
+        m_title = f"Macro {mid}"
+        if 'm_df' in locals() and not m_df.empty:
+            sub_m = m_df[m_df["macro_id"] == mid]
+            if not sub_m.empty:
+                m_title = str(sub_m.iloc[0].get("macro_short_title", sub_m.iloc[0].get("macro_title", f"Macro {mid}")))
+        m_short = str(m_title).split(",")[0].split("&")[0].strip()
+        author_macro_bars_list.append(f"""
+          <div class="author-macro-bar-row" data-macro-id="{mid}" onclick="selectGalleryMacro({mid})" title="Macro {mid}: {html.escape(m_title)} • Click to isolate spoke">
+            <span class="bar-macro-tag" style="background: {col}22; color: {col}; border: 1px solid {col}44;">M{mid}</span>
+            <span class="bar-macro-title">{html.escape(m_short)}</span>
+            <div class="bar-macro-track">
+              <div class="bar-macro-fill" id="macro-bar-{mid}" style="width: 12%; background: {col};" data-macro-id="{mid}"></div>
+            </div>
+            <span class="bar-macro-pct" id="macro-pct-{mid}">—</span>
+          </div>
+        """)
+    author_macro_bars_html = "".join(author_macro_bars_list)
+
+    archetypes_table_card_html = f"""
+            <!-- Canonical Archetypes Comparison Table Outside Radar Plot (Fix 9) -->
+            <section class="archetypes-comparison-section" id="archetypes-comparison-section">
+              <div class="archetypes-header">
+                <div class="archetypes-title-group">
+                  <h4><span class="archetypes-icon">✦</span> Canonical Archetypes Comparison</h4>
+                  <p class="archetypes-sub">
+                    Comparative thematic fingerprints across 19th-century poetic archetypes. Click any archetype row to isolate its radar trajectory in the plot above; hover to inspect alignment.
+                  </p>
+                </div>
+                <div class="archetypes-controls">
+                  <div class="archetypes-filter-pills">
+                    <button class="arch-filter-pill active" onclick="filterArchetypesTable('overlaid', this)">4 Overlaid Archetypes</button>
+                    <button class="arch-filter-pill" onclick="filterArchetypesTable('all_masters', this)">All 8 Canonical Masters</button>
+                  </div>
+                  <button class="archetypes-action-btn" onclick="clearAuthorSelection()" title="Reset radar to display all 4 archetypes simultaneously">
+                    ↺ Compare All Archetypes
+                  </button>
+                </div>
+              </div>
+              <div class="archetypes-table-wrapper">
+                <table class="archetypes-table" id="archetypesTable">
+                  <thead>
+                    <tr>
+                      <th style="min-width: 190px;">Archetype &amp; Poet</th>
+                      <th style="min-width: 220px;">Tradition Archetype</th>
+                      <th style="text-align: right; min-width: 80px;">Poems</th>
+                      <th style="text-align: right; min-width: 130px;">Shannon Entropy $H$</th>
+                      <th style="min-width: 210px;">Dominant Tradition</th>
+                      <th style="min-width: 210px;">Secondary Core</th>
+                      <th style="text-align: right; min-width: 110px;">Polythematic Hybrids</th>
+                      <th style="text-align: center; min-width: 80px;">Radar</th>
+                    </tr>
+                  </thead>
+                  <tbody id="archetypesTableBody">
+                    {archetype_rows_html}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+    """
+
     # Generate Gallery HTML & Select Options with Pan-Zoom Viewports
     gallery_nav_html = []
     gallery_panels_html = []
@@ -575,21 +804,50 @@ def generate_consolidated_hub() -> None:
                 <div class="svg-stage" id="stage-{k}">
                   {info['svg']}
                 </div>
-                <div class="zoom-hint">💡 Select poet on left to plot coordinates • Click spoke/Macro Key on right to inspect • Scroll to zoom</div>
+                <div class="zoom-hint">💡 Click any author on left or in the Archetypes Table below to plot coordinates • Scroll to zoom</div>
               </div>
-              <aside class="gallery-legend-sidebar">
-                <div class="gallery-legend-header">
-                  <span class="gallery-legend-title">Macro Key</span>
-                  <div style="display: flex; align-items: center; gap: 8px;">
-                    <span class="gallery-legend-sub gallery-legend-status-badge">M1–M13</span>
-                    <button class="gallery-reset-btn" onclick="selectGalleryMacro(null)" title="Reset selection and show all macros">All</button>
+              <aside class="gallery-author-profile-sidebar" id="authorProfileSidebar">
+                <div class="gallery-author-header">
+                  <div>
+                    <div class="gallery-author-title">Thematic Profile</div>
+                    <div class="gallery-author-sub" id="author-profile-mode-sub">Archetype Overview</div>
                   </div>
+                  <button class="gallery-reset-btn" onclick="clearAuthorSelection()" title="Reset to all 4 canonical archetypes">Reset</button>
                 </div>
-                <div class="gallery-legend-list">
-                  {macro_legend_html}
+                <div class="author-profile-card">
+                  <div class="author-profile-poet-hdr">
+                    <div class="author-profile-name" id="radar-poet-name">Canonical Archetypes Comparison</div>
+                    <div class="author-profile-meta" id="radar-poet-meta">4 Canonical Traditions Overlaid • Select any author to plot</div>
+                  </div>
+                  <div class="author-profile-tiles">
+                    <div class="author-profile-tile">
+                      <div class="tile-hdr">DOMINANT TRADITION</div>
+                      <div class="tile-txt" id="radar-poet-dom">M3: War &amp; Liberty (19.2%)</div>
+                    </div>
+                    <div class="author-profile-tile">
+                      <div class="tile-hdr">SECONDARY CORE</div>
+                      <div class="tile-txt" id="radar-poet-sec">M2: Dialect (11.4%)</div>
+                    </div>
+                    <div class="author-profile-tile">
+                      <div class="tile-hdr">SHANNON ENTROPY</div>
+                      <div class="tile-txt" id="radar-poet-entropy" style="color: #38BDF8;">3.52 bits (Universalist)</div>
+                    </div>
+                    <div class="author-profile-tile">
+                      <div class="tile-hdr">POLYTHEMATIC HYBRIDS</div>
+                      <div class="tile-txt" id="radar-poet-hybrids" style="color: #A855F7;">47 Poems (11.1%)</div>
+                    </div>
+                  </div>
+                  <div class="author-bars-hdr">
+                    <span>CONTINUOUS POSTERIOR FINGERPRINT Pr(M | POET)</span>
+                    <button class="gallery-reset-btn" style="font-size: 10px; padding: 2px 6px;" onclick="selectGalleryMacro(null)">All</button>
+                  </div>
+                  <div class="author-bars-container" id="authorBarsContainer">
+                    {author_macro_bars_html}
+                  </div>
                 </div>
               </aside>
             </div>
+            {archetypes_table_card_html}
           </div>
             """)
         else:
@@ -937,21 +1195,62 @@ def generate_consolidated_hub() -> None:
 
     .gallery-body {{
       flex: 1;
-      overflow: auto;
-      padding: 24px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 16px 24px;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: stretch;
     }}
 
     .gallery-svg-panel {{
       width: 100%;
-      max-width: 1400px;
+      max-width: 100%;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 20px 24px;
       box-shadow: var(--shadow-md);
+      box-sizing: border-box;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-light) var(--bg-surface);
+    }}
+
+    .gallery-svg-panel::-webkit-scrollbar {{
+      height: 8px;
+    }}
+    .gallery-svg-panel::-webkit-scrollbar-track {{
+      background: var(--bg-surface);
+    }}
+    .gallery-svg-panel::-webkit-scrollbar-thumb {{
+      background: var(--border-light);
+      border-radius: 4px;
+    }}
+
+    /* Fullscreen styling for Gallery SVG Panel */
+    .gallery-svg-panel:fullscreen {{
+      max-width: 100vw !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      border-radius: 0;
+      border: none;
+      padding: 16px 24px;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-base);
+      overflow-y: auto;
+    }}
+
+    .gallery-svg-panel:fullscreen .gallery-viewport-layout {{
+      flex: 1;
+      height: 100%;
+    }}
+
+    .gallery-svg-panel:fullscreen .svg-viewport,
+    .gallery-svg-panel:fullscreen .gallery-legend-sidebar,
+    .gallery-svg-panel:fullscreen .gallery-author-sidebar {{
+      height: 100% !important;
     }}
 
     .panel-header {{
@@ -1053,7 +1352,7 @@ def generate_consolidated_hub() -> None:
     .svg-viewport {{
       position: relative;
       width: 100%;
-      height: 720px;
+      height: clamp(520px, calc(100vh - 250px), 1050px);
       background: #040711;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-subtle);
@@ -1080,10 +1379,11 @@ def generate_consolidated_hub() -> None:
     }}
 
     .svg-stage svg {{
-      max-width: 95%;
-      max-height: 95%;
-      width: auto;
-      height: auto;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
       display: block;
       pointer-events: auto;
     }}
@@ -1105,15 +1405,10 @@ def generate_consolidated_hub() -> None:
     /* Gallery Viewport Layout with Persistent Right Sidebar Legend */
     .gallery-viewport-layout {{
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 280px;
+      grid-template-columns: minmax(750px, 1fr) 280px;
+      min-width: 1050px;
       gap: 16px;
       align-items: stretch;
-    }}
-
-    @media (max-width: 1150px) {{
-      .gallery-viewport-layout {{
-        grid-template-columns: 1fr;
-      }}
     }}
 
     .gallery-legend-sidebar {{
@@ -1123,7 +1418,7 @@ def generate_consolidated_hub() -> None:
       padding: 14px;
       display: flex;
       flex-direction: column;
-      height: 720px;
+      height: clamp(520px, calc(100vh - 250px), 1050px);
       overflow: hidden;
     }}
 
@@ -1250,21 +1545,10 @@ def generate_consolidated_hub() -> None:
     /* 3-Column Layout for Author Thematic Profiles & Radar Small Multiples */
     .gallery-viewport-layout.author-radar-layout {{
       display: grid;
-      grid-template-columns: 290px minmax(0, 1fr) 280px;
+      grid-template-columns: 280px minmax(650px, 1fr) 340px;
+      min-width: 1330px;
       gap: 16px;
       align-items: stretch;
-    }}
-
-    @media (max-width: 1400px) {{
-      .gallery-viewport-layout.author-radar-layout {{
-        grid-template-columns: 260px minmax(0, 1fr) 260px;
-      }}
-    }}
-
-    @media (max-width: 1150px) {{
-      .gallery-viewport-layout.author-radar-layout {{
-        grid-template-columns: 1fr;
-      }}
     }}
 
     .gallery-author-sidebar {{
@@ -1274,7 +1558,7 @@ def generate_consolidated_hub() -> None:
       padding: 14px;
       display: flex;
       flex-direction: column;
-      height: 720px;
+      height: clamp(520px, calc(100vh - 250px), 1050px);
       overflow: hidden;
     }}
 
@@ -1452,6 +1736,439 @@ def generate_consolidated_hub() -> None:
       border: 1px solid rgba(168, 85, 247, 0.3);
       white-space: nowrap;
       font-weight: 600;
+    }}
+
+    /* Author Thematic Profile & Fingerprint Sidebar (Column 3) */
+    .gallery-author-profile-sidebar {{
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      height: clamp(520px, calc(100vh - 250px), 1050px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-light) var(--bg-surface);
+    }}
+
+    .author-profile-card {{
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }}
+
+    .author-profile-poet-hdr {{
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }}
+
+    .author-profile-name {{
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }}
+
+    .author-profile-meta {{
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 3px;
+    }}
+
+    .author-profile-tiles {{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }}
+
+    .author-profile-tile {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }}
+
+    .author-profile-tile .tile-hdr {{
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }}
+
+    .author-profile-tile .tile-txt {{
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }}
+
+    .author-bars-hdr {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding-top: 4px;
+      border-top: 1px solid var(--border-subtle);
+    }}
+
+    .author-bars-container {{
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 2px;
+    }}
+
+    .author-macro-bar-row {{
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 4px;
+      transition: background 0.15s ease;
+    }}
+
+    .author-macro-bar-row:hover {{
+      background: var(--bg-card);
+    }}
+
+    .bar-macro-tag {{
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 3px;
+      min-width: 24px;
+      text-align: center;
+      flex-shrink: 0;
+    }}
+
+    .bar-macro-title {{
+      color: var(--text-muted);
+      width: 110px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-shrink: 0;
+      font-size: 10.5px;
+    }}
+
+    .bar-macro-track {{
+      flex: 1;
+      height: 7px;
+      background: var(--bg-card);
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+    }}
+
+    .bar-macro-fill {{
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }}
+
+    .bar-macro-pct {{
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      width: 38px;
+      text-align: right;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }}
+
+    /* Canonical Archetypes Comparison Table Outside Radar Plot (Fix 9) */
+    .archetypes-comparison-section {{
+      margin-top: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }}
+
+    .archetypes-header {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }}
+
+    .archetypes-title-group h4 {{
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }}
+
+    .archetypes-icon {{
+      color: #38BDF8;
+      font-size: 14px;
+    }}
+
+    .archetypes-sub {{
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }}
+
+    .archetypes-controls {{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }}
+
+    .archetypes-filter-pills {{
+      display: flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }}
+
+    .arch-filter-pill {{
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }}
+
+    .arch-filter-pill:hover {{
+      color: var(--text-main);
+    }}
+
+    .arch-filter-pill.active {{
+      background: var(--accent-blue);
+      color: #FFFFFF;
+    }}
+
+    .archetypes-action-btn {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }}
+
+    .archetypes-action-btn:hover {{
+      background: var(--bg-elevated);
+      border-color: #38BDF8;
+      color: #38BDF8;
+    }}
+
+    .archetypes-table-wrapper {{
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-light) var(--bg-surface);
+    }}
+
+    .archetypes-table {{
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12px;
+      text-align: left;
+    }}
+
+    .archetypes-table th {{
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-light);
+      white-space: nowrap;
+    }}
+
+    .archetypes-table td {{
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+      color: var(--text-main);
+      transition: background 0.15s ease;
+    }}
+
+    .archetypes-table tr.archetype-row {{
+      cursor: pointer;
+    }}
+
+    .archetypes-table tr.archetype-row:hover td {{
+      background: rgba(56, 189, 248, 0.08);
+    }}
+
+    .archetypes-table tr.archetype-row.active-row td {{
+      background: rgba(56, 189, 248, 0.16);
+      border-bottom-color: rgba(56, 189, 248, 0.35);
+    }}
+
+    .archetypes-table tr.archetype-row.active-row td:first-child {{
+      border-left: 3px solid #38BDF8;
+    }}
+
+    .archetype-name-cell {{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }}
+
+    .archetype-indicator {{
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }}
+
+    .archetype-poet-name {{
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 13px;
+      line-height: 1.2;
+    }}
+
+    .archetype-role-sub {{
+      font-size: 10.5px;
+      color: var(--text-dim);
+      line-height: 1.2;
+      margin-top: 2px;
+    }}
+
+    .tradition-archetype-tag {{
+      font-size: 11px;
+      color: var(--text-muted);
+      max-width: 240px;
+      line-height: 1.3;
+    }}
+
+    .entropy-metric-cell {{
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }}
+
+    .entropy-val {{
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }}
+
+    .entropy-bar-track {{
+      width: 70px;
+      height: 5px;
+      background: #1E293B;
+      border-radius: 999px;
+      overflow: hidden;
+    }}
+
+    .entropy-bar-fill {{
+      height: 100%;
+      border-radius: 999px;
+    }}
+
+    .macro-cell-badge {{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      max-width: 260px;
+    }}
+
+    .macro-badge-tag {{
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      padding: 2px 5px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }}
+
+    .macro-badge-title {{
+      color: var(--text-main);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 140px;
+    }}
+
+    .macro-badge-share {{
+      color: #38BDF8;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-left: auto;
+    }}
+
+    .hybrids-count {{
+      font-weight: 700;
+      color: var(--text-main);
+    }}
+
+    .hybrids-pct {{
+      color: var(--text-dim);
+      font-size: 11px;
+      margin-left: 3px;
+    }}
+
+    .table-plot-btn {{
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }}
+
+    .archetypes-table tr:hover .table-plot-btn {{
+      border-color: #38BDF8;
+      color: #38BDF8;
+      background: rgba(56, 189, 248, 0.1);
     }}
 
     /* Network Graph Outside Legend & Node Scale */
@@ -2861,6 +3578,14 @@ def generate_consolidated_hub() -> None:
         this.translateX = 0;
         this.translateY = 0;
         this.updateTransform(true);
+        this.fitToViewport();
+      }}
+
+      fitToViewport() {{
+        this.scale = 1.0;
+        this.translateX = 0;
+        this.translateY = 0;
+        this.updateTransform(false);
       }}
 
       toggleFullscreen() {{
@@ -2873,6 +3598,35 @@ def generate_consolidated_hub() -> None:
       }}
 
       initEvents() {{
+        // Touch & Pinch-to-Zoom Gesture Support
+        let touchStartDist = 0;
+        let initialScale = 1.0;
+
+        this.viewport.addEventListener('touchstart', (e) => {{
+          if (e.touches.length === 2) {{
+            e.preventDefault();
+            touchStartDist = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY
+            );
+            initialScale = this.scale;
+          }}
+        }}, {{ passive: false }});
+
+        this.viewport.addEventListener('touchmove', (e) => {{
+          if (e.touches.length === 2 && touchStartDist > 0) {{
+            e.preventDefault();
+            const dist = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY
+            );
+            const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+            const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+            const newScale = Math.min(Math.max(initialScale * (dist / touchStartDist), this.minScale), this.maxScale);
+            this.zoomAt(newScale / this.scale, midX, midY);
+          }}
+        }}, {{ passive: false }});
+
         // Wheel zoom centered on cursor
         this.viewport.addEventListener('wheel', (e) => {{
           e.preventDefault();
@@ -2977,7 +3731,8 @@ def generate_consolidated_hub() -> None:
       if (targetPanel) {{
         targetPanel.style.display = 'block';
         setTimeout(() => {{
-          getPanZoom(panelKey);
+          const pz = getPanZoom(panelKey);
+          if (pz && pz.fitToViewport) pz.fitToViewport();
           applyMacroSelectionToSVGs(selectedGalleryMacroId);
           if (panelKey === 'radars') {{
             if (selectedAuthorName) {{
@@ -3248,9 +4003,9 @@ def generate_consolidated_hub() -> None:
 
     function computeRadarPoints(probs) {{
       const n = 13;
-      const cx = 500;
-      const cy = 480;
-      const r_max = 320;
+      const cx = 550;
+      const cy = 520;
+      const r_max = 380;
       const pts = [];
       for (let i = 0; i < n; i++) {{
         const ang = (i * 2 * Math.PI / n) - (Math.PI / 2);
@@ -3271,7 +4026,7 @@ def generate_consolidated_hub() -> None:
         item.classList.remove('selected');
       }});
 
-      // 2. Hide dynamic radar polygon
+      // 2. Hide dynamic radar polygon & restore archetype opacities
       const stage = document.getElementById('stage-radars');
       if (stage) {{
         const poly = stage.querySelector('#radar-poly-dynamic');
@@ -3279,45 +4034,56 @@ def generate_consolidated_hub() -> None:
           poly.style.display = 'none';
           poly.setAttribute('points', '');
         }}
-
-        // 3. Restore canonical archetypes to normal opacity
         stage.querySelectorAll('.radar-archetype').forEach(arch => {{
           arch.style.opacity = '';
         }});
-
-        // 4. Reset Author Focus Card to Archetype Overview
-        const nameEl = stage.querySelector('#radar-poet-name');
-        if (nameEl) nameEl.textContent = 'Canonical Archetypes Comparison';
-
-        const metaEl = stage.querySelector('#radar-poet-meta');
-        if (metaEl) {{
-          metaEl.textContent = '4 Canonical Traditions Overlaid (Whitman, Teasdale, Hardy, Shelley)';
-        }}
-
-        const domEl = stage.querySelector('#radar-poet-dom');
-        if (domEl) domEl.textContent = 'Archetypes Comparison';
-
-        const secEl = stage.querySelector('#radar-poet-sec');
-        if (secEl) secEl.textContent = '13-Spoke Baseline';
-
-        const entEl = stage.querySelector('#radar-poet-entropy');
-        if (entEl) entEl.textContent = '2.14 – 3.61 bits';
-
-        const hybEl = stage.querySelector('#radar-poet-hybrids');
-        if (hybEl) hybEl.textContent = '4 Canonical Polygons';
-
-        // 5. Reset bars to neutral state
-        for (let mid = 1; mid <= 13; mid++) {{
-          const bar = stage.querySelector(`#macro-bar-${{mid}}`);
-          if (bar) bar.setAttribute('width', '16');
-          const pctEl = stage.querySelector(`#macro-pct-${{mid}}`);
-          if (pctEl) pctEl.textContent = '—';
-        }}
       }}
 
-      // 6. Update header subtitle
+      // 3. Reset Author Focus Card in HTML
+      const nameEl = document.getElementById('radar-poet-name') || (stage ? stage.querySelector('#radar-poet-name') : null);
+      if (nameEl) nameEl.textContent = 'Canonical Archetypes Comparison';
+
+      const metaEl = document.getElementById('radar-poet-meta') || (stage ? stage.querySelector('#radar-poet-meta') : null);
+      if (metaEl) {{
+        metaEl.textContent = '4 Canonical Traditions Overlaid • Select any author to plot';
+      }}
+
+      const domEl = document.getElementById('radar-poet-dom') || (stage ? stage.querySelector('#radar-poet-dom') : null);
+      if (domEl) domEl.textContent = 'M3: War & Liberty (19.2%)';
+
+      const secEl = document.getElementById('radar-poet-sec') || (stage ? stage.querySelector('#radar-poet-sec') : null);
+      if (secEl) secEl.textContent = 'M2: Dialect (11.4%)';
+
+      const entEl = document.getElementById('radar-poet-entropy') || (stage ? stage.querySelector('#radar-poet-entropy') : null);
+      if (entEl) entEl.textContent = '3.52 bits (Universalist)';
+
+      const hybEl = document.getElementById('radar-poet-hybrids') || (stage ? stage.querySelector('#radar-poet-hybrids') : null);
+      if (hybEl) hybEl.textContent = '47 Poems (11.1%)';
+
+      // 4. Reset bars to neutral state
+      for (let mid = 1; mid <= 13; mid++) {{
+        const bar = document.getElementById(`macro-bar-${{mid}}`) || (stage ? stage.querySelector(`#macro-bar-${{mid}}`) : null);
+        if (bar) {{
+          if (bar.tagName && bar.tagName.toLowerCase() === 'rect') {{
+            bar.setAttribute('width', '16');
+          }} else {{
+            bar.style.width = '12%';
+          }}
+        }}
+        const pctEl = document.getElementById(`macro-pct-${{mid}}`) || (stage ? stage.querySelector(`#macro-pct-${{mid}}`) : null);
+        if (pctEl) pctEl.textContent = '—';
+      }}
+
+      // 5. Update header subtitles
       const subEl = document.getElementById('gallery-author-sub');
       if (subEl) subEl.textContent = 'Archetypes Comparison';
+      const profSub = document.getElementById('author-profile-mode-sub');
+      if (profSub) profSub.textContent = 'Archetype Overview';
+
+      // 6. Clear Archetypes Comparison Table active row
+      document.querySelectorAll('#archetypesTableBody tr.archetype-row').forEach(row => {{
+        row.classList.remove('active-row');
+      }});
     }}
 
     function selectGalleryAuthor(authorName, scrollIntoView = false) {{
@@ -3341,74 +4107,120 @@ def generate_consolidated_hub() -> None:
       // Update header subtitle
       const subEl = document.getElementById('gallery-author-sub');
       if (subEl) subEl.textContent = `Selected: ${{authorName}}`;
+      const profSub = document.getElementById('author-profile-mode-sub');
+      if (profSub) profSub.textContent = `Selected: ${{authorName}}`;
 
       const author = AUTHORS_DATA.find(a => a.author === authorName);
       if (!author) return;
 
       const stage = document.getElementById('stage-radars');
-      if (!stage) return;
 
       // 1. Calculate and update dynamic radar polygon
-      const ptsStr = computeRadarPoints(author.probs);
-      const poly = stage.querySelector('#radar-poly-dynamic');
-      if (poly) {{
-        poly.setAttribute('points', ptsStr);
-        poly.style.display = 'block';
-        poly.style.opacity = '1.0';
-        const polyTitle = stage.querySelector('#radar-poly-dynamic-title');
-        if (polyTitle) {{
-          polyTitle.textContent = `${{author.author}} (Entropy: ${{author.entropy}} b, Dominant: M${{author.dominant_macro_id}} ${{author.dominant_macro_share}}%)`;
+      if (stage) {{
+        const ptsStr = computeRadarPoints(author.probs);
+        const poly = stage.querySelector('#radar-poly-dynamic');
+        if (poly) {{
+          poly.setAttribute('points', ptsStr);
+          poly.style.display = 'block';
+          poly.style.opacity = '1.0';
+          const polyTitle = stage.querySelector('#radar-poly-dynamic-title');
+          if (polyTitle) {{
+            polyTitle.textContent = `${{author.author}} (Entropy: ${{author.entropy}} b, Dominant: M${{author.dominant_macro_id}} ${{author.dominant_macro_share}}%)`;
+          }}
         }}
+
+        // 2. Dim archetypes slightly so the selected author stands out vividly
+        stage.querySelectorAll('.radar-archetype').forEach(arch => {{
+          arch.style.opacity = '0.22';
+        }});
       }}
 
-      // 2. Dim archetypes slightly so the selected author stands out vividly
-      stage.querySelectorAll('.radar-archetype').forEach(arch => {{
-        arch.style.opacity = '0.22';
-      }});
-
-      // 3. Update Author Focus Card texts
-      const nameEl = stage.querySelector('#radar-poet-name');
+      // 3. Update Author Focus Card texts in HTML
+      const nameEl = document.getElementById('radar-poet-name') || (stage ? stage.querySelector('#radar-poet-name') : null);
       if (nameEl) nameEl.textContent = author.author;
 
-      const metaEl = stage.querySelector('#radar-poet-meta');
+      const metaEl = document.getElementById('radar-poet-meta') || (stage ? stage.querySelector('#radar-poet-meta') : null);
       if (metaEl) {{
         metaEl.textContent = `${{author.poem_count.toLocaleString()}} Historical Poems • Shannon Entropy ${{author.entropy}} bits`;
       }}
 
-      const domEl = stage.querySelector('#radar-poet-dom');
+      const domEl = document.getElementById('radar-poet-dom') || (stage ? stage.querySelector('#radar-poet-dom') : null);
       if (domEl) {{
         const shortDom = author.dominant_macro_title.split(',')[0].split('&')[0].trim();
         domEl.textContent = `M${{author.dominant_macro_id}}: ${{shortDom}} (${{author.dominant_macro_share}}%)`;
       }}
 
-      const secEl = stage.querySelector('#radar-poet-sec');
+      const secEl = document.getElementById('radar-poet-sec') || (stage ? stage.querySelector('#radar-poet-sec') : null);
       if (secEl) {{
         const shortSec = author.secondary_macro_title.split(',')[0].split('&')[0].trim();
         secEl.textContent = `M${{author.secondary_macro_id}}: ${{shortSec}} (${{author.secondary_macro_share}}%)`;
       }}
 
-      const entEl = stage.querySelector('#radar-poet-entropy');
+      const entEl = document.getElementById('radar-poet-entropy') || (stage ? stage.querySelector('#radar-poet-entropy') : null);
       if (entEl) {{
         const tierShort = author.breadth_tier.split('/')[0].trim();
         entEl.textContent = `${{author.entropy}} bits (${{tierShort}})`;
       }}
 
-      const hybEl = stage.querySelector('#radar-poet-hybrids');
+      const hybEl = document.getElementById('radar-poet-hybrids') || (stage ? stage.querySelector('#radar-poet-hybrids') : null);
       if (hybEl) {{
         hybEl.textContent = `${{author.hybrid_poems_count.toLocaleString()}} Poems (${{author.hybrid_poems_pct}}%)`;
       }}
 
-      // 4. Update 13-macro posterior horizontal bars
+      // 4. Update 13-macro posterior horizontal bars in HTML
       for (let mid = 1; mid <= 13; mid++) {{
         const prob = author.probs[mid - 1] || 0.0;
-        const bar = stage.querySelector(`#macro-bar-${{mid}}`);
+        const bar = document.getElementById(`macro-bar-${{mid}}`) || (stage ? stage.querySelector(`#macro-bar-${{mid}}`) : null);
         if (bar) {{
-          const barW = Math.min(280, Math.max(4, Math.round((prob / 0.40) * 280)));
-          bar.setAttribute('width', barW);
+          if (bar.tagName && bar.tagName.toLowerCase() === 'rect') {{
+            const barW = Math.min(280, Math.max(4, Math.round((prob / 0.40) * 280)));
+            bar.setAttribute('width', barW);
+          }} else {{
+            const barPct = Math.min(100, Math.max(3, Math.round((prob / 0.40) * 100)));
+            bar.style.width = barPct + '%';
+          }}
         }}
-        const pctEl = stage.querySelector(`#macro-pct-${{mid}}`);
+        const pctEl = document.getElementById(`macro-pct-${{mid}}`) || (stage ? stage.querySelector(`#macro-pct-${{mid}}`) : null);
         if (pctEl) {{
           pctEl.textContent = `${{(prob * 100).toFixed(1)}}%`;
+        }}
+      }}
+
+      // 5. Update Archetypes Comparison Table active row
+      document.querySelectorAll('#archetypesTableBody tr.archetype-row').forEach(row => {{
+        if (row.dataset.author === authorName) {{
+          row.classList.add('active-row');
+        }} else {{
+          row.classList.remove('active-row');
+        }}
+      }});
+    }}
+
+    function filterArchetypesTable(mode, btn) {{
+      document.querySelectorAll('.arch-filter-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('#archetypesTableBody tr.archetype-row').forEach(row => {{
+        if (mode === 'overlaid') {{
+          row.style.display = row.dataset.overlaid === 'true' ? '' : 'none';
+        }} else {{
+          row.style.display = '';
+        }}
+      }});
+    }}
+
+    function highlightArchetypePolygon(slug, isHighlight) {{
+      const stage = document.getElementById('stage-radars');
+      if (!stage) return;
+      const poly = stage.querySelector('#radar-poly-' + slug);
+      if (poly) {{
+        if (isHighlight) {{
+          poly.style.strokeWidth = '4.5px';
+          poly.style.fillOpacity = '0.50';
+          poly.style.filter = 'drop-shadow(0 0 10px rgba(255,255,255,0.6))';
+        }} else {{
+          poly.style.strokeWidth = '';
+          poly.style.fillOpacity = '';
+          poly.style.filter = '';
         }}
       }}
     }}
@@ -3564,14 +4376,28 @@ def generate_consolidated_hub() -> None:
         processFrame.srcdoc = EMBEDDED_APPS['process'];
         processFrame.dataset.loaded = "true";
       }}
-      // Initialize pan-zoom for default gallery panel
-      getPanZoom('dendrogram');
+      // Initialize pan-zoom for default gallery panel with auto-fit
+      const pz = getPanZoom('dendrogram');
+      if (pz && pz.fitToViewport) {{
+        setTimeout(() => pz.fitToViewport(), 50);
+      }}
       // Initialize books catalog
       initBooksCatalog();
       // Initialize global glossary
       renderGlobalGlossary();
-      // Initialize author radar selection
+      // Initialize author radar selection and archetypes table
       initAuthorList();
+      filterArchetypesTable('overlaid', null);
+    }});
+
+    // Auto-fit active visualization on viewport resize
+    window.addEventListener('resize', () => {{
+      const activePanel = document.querySelector('.gallery-svg-panel:not([style*="display: none"])');
+      if (activePanel) {{
+        const key = activePanel.id.replace('panel-', '');
+        const pz = getPanZoom(key);
+        if (pz && pz.fitToViewport) pz.fitToViewport();
+      }}
     }});
   </script>
 

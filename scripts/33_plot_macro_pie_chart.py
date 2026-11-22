@@ -146,12 +146,12 @@ print(f"Saved publication PNG donut chart to {png_path} ({png_path.stat().st_siz
 
 
 # ==============================================================================
-# 2. GENERATE INTERACTIVE STANDALONE VECTOR SVG DASHBOARD
+# 2. GENERATE INTERACTIVE STANDALONE VECTOR SVG DASHBOARD (Widescreen 16:9)
 # ==============================================================================
 print("Generating interactive standalone SVG donut dashboard...")
 
-SVG_W = 1200
-SVG_H = 1200
+SVG_W = 2400
+SVG_H = 1380
 
 svg_lines = []
 svg_lines.append('<?xml version="1.0" encoding="UTF-8"?>')
@@ -164,21 +164,33 @@ svg_lines.append('''  <filter id="shadow" x="-20%" y="-20%" width="140%" height=
   </filter>''')
 svg_lines.append('''  <style>
     .donut-slice { transition: transform 0.25s ease, opacity 0.2s ease, filter 0.2s ease; cursor: pointer; }
-    .donut-slice:hover { opacity: 0.92; filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.4)); transform: scale(1.025); transform-origin: 600px 630px; }
+    .donut-slice:hover { opacity: 0.94; filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.45)); }
+    .table-row-group { transition: opacity 0.2s ease; }
+    .table-row-group:hover { opacity: 0.9; cursor: pointer; }
   </style>''')
 svg_lines.append('</defs>')
 
 # Header
-svg_lines.append('<g id="header" transform="translate(60, 65)">')
+svg_lines.append('<g id="header" transform="translate(60, 55)">')
 svg_lines.append('  <text x="0" y="0" font-size="28" font-weight="800" fill="#F8FAFC" letter-spacing="-0.5">CORPUS THEMATIC DISTRIBUTION (1798–1929)</text>')
-svg_lines.append('  <text x="0" y="24" font-size="14" font-weight="500" fill="#94A3B8">Relative Proportions of 13 Macro Thematic Pillars across 8,955 Historical English Poems • Primary Assignments &amp; Priors</text>')
+svg_lines.append('  <text x="0" y="24" font-size="14" font-weight="500" fill="#94A3B8">Relative Proportions of 13 Macro Thematic Pillars across 8,955 Historical English Poems • Primary Assignments &amp; Calibrated Priors</text>')
 svg_lines.append('</g>')
 
-# Donut Geometry Settings (Centered cleanly without in-graph legend)
-CX = 600
-CY = 630
-R_OUT = 420
-R_IN = 250
+# ------------------------------------------------------------------------------
+# Left Panel: Donut Chart
+# ------------------------------------------------------------------------------
+DONUT_PANEL_X = 60
+DONUT_PANEL_Y = 110
+DONUT_PANEL_W = 1280
+DONUT_PANEL_H = 1210
+
+svg_lines.append(f'<g id="donut_panel" transform="translate({DONUT_PANEL_X}, {DONUT_PANEL_Y})">')
+svg_lines.append(f'  <rect width="{DONUT_PANEL_W}" height="{DONUT_PANEL_H}" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" filter="url(#shadow)"/>')
+
+CX = DONUT_PANEL_W / 2  # 640
+CY = DONUT_PANEL_H / 2  # 605
+R_OUT = 450
+R_IN = 265
 
 # Calculate Slices
 current_angle = -math.pi / 2  # Start at 12 o'clock
@@ -197,17 +209,22 @@ for _, r in df_sorted.iterrows():
     mid_angle = (a0 + a1) / 2
     large_arc = 1 if angle_span > math.pi else 0
     
+    # Explode largest slice (M1) slightly outward
+    shift_r = 16 if pid == 1 else 0
+    scx = CX + shift_r * math.cos(mid_angle)
+    scy = CY + shift_r * math.sin(mid_angle)
+    
     # Outer arc
-    x1 = CX + R_OUT * math.cos(a0)
-    y1 = CY + R_OUT * math.sin(a0)
-    x2 = CX + R_OUT * math.cos(a1)
-    y2 = CY + R_OUT * math.sin(a1)
+    x1 = scx + R_OUT * math.cos(a0)
+    y1 = scy + R_OUT * math.sin(a0)
+    x2 = scx + R_OUT * math.cos(a1)
+    y2 = scy + R_OUT * math.sin(a1)
     
     # Inner arc
-    x3 = CX + R_IN * math.cos(a1)
-    y3 = CY + R_IN * math.sin(a1)
-    x4 = CX + R_IN * math.cos(a0)
-    y4 = CY + R_IN * math.sin(a0)
+    x3 = scx + R_IN * math.cos(a1)
+    y3 = scy + R_IN * math.sin(a1)
+    x4 = scx + R_IN * math.cos(a0)
+    y4 = scy + R_IN * math.sin(a0)
     
     col = COLOR_PALETTE[pid]["base"]
     col_light = COLOR_PALETTE[pid]["light"]
@@ -231,16 +248,16 @@ for _, r in df_sorted.iterrows():
         f'<title>{tooltip}</title></path>'
     )
     
-    # Text inside slice if sufficiently large (>= 6%)
-    if r["percentage"] >= 6.0:
+    # Text inside slice if sufficiently large (>= 5.5%)
+    if r["percentage"] >= 5.5:
         r_mid = (R_OUT + R_IN) / 2
-        tx = CX + r_mid * math.cos(mid_angle)
-        ty = CY + r_mid * math.sin(mid_angle)
+        tx = scx + r_mid * math.cos(mid_angle)
+        ty = scy + r_mid * math.sin(mid_angle)
         label_elements.append(
-            f'  <text x="{tx:.1f}" y="{ty-4:.1f}" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="{pid}">M{pid}</text>'
+            f'  <text x="{tx:.1f}" y="{ty-4:.1f}" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="{pid}">M{pid}</text>'
         )
         label_elements.append(
-            f'  <text x="{tx:.1f}" y="{ty+11:.1f}" font-size="11" font-weight="700" fill="{col_light}" text-anchor="middle" class="donut-label" data-macro-id="{pid}">{r["percentage"]:.1f}%</text>'
+            f'  <text x="{tx:.1f}" y="{ty+12:.1f}" font-size="12" font-weight="700" fill="{col_light}" text-anchor="middle" class="donut-label" data-macro-id="{pid}">{r["percentage"]:.1f}%</text>'
         )
 
 # Append Donut Slices
@@ -249,14 +266,72 @@ svg_lines.extend(slice_elements)
 svg_lines.extend(label_elements)
 
 # Center Hole Display
-svg_lines.append(f'  <circle cx="{CX}" cy="{CY}" r="{R_IN-2}" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>')
-svg_lines.append(f'  <text x="{CX}" y="{CY-22}" font-size="36" font-weight="800" fill="#F8FAFC" text-anchor="middle">8,955</text>')
-svg_lines.append(f'  <text x="{CX}" y="{CY+4}" font-size="11" font-weight="700" fill="#94A3B8" text-anchor="middle" letter-spacing="1.5">HISTORICAL POEMS</text>')
-svg_lines.append(f'  <text x="{CX}" y="{CY+26}" font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">13 Macro Thematic Pillars</text>')
-svg_lines.append(f'  <text x="{CX}" y="{CY+44}" font-size="10" font-weight="600" fill="#38BDF8" text-anchor="middle">Mean Cohesion = 0.838</text>')
+svg_lines.append(f'  <circle cx="{CX}" cy="{CY}" r="{R_IN-4}" fill="#0A0E1A" stroke="#1E293B" stroke-width="2.5"/>')
+svg_lines.append(f'  <text x="{CX}" y="{CY-26}" font-size="42" font-weight="800" fill="#F8FAFC" text-anchor="middle">8,955</text>')
+svg_lines.append(f'  <text x="{CX}" y="{CY+6}" font-size="13" font-weight="700" fill="#94A3B8" text-anchor="middle" letter-spacing="1.5">HISTORICAL POEMS</text>')
+svg_lines.append(f'  <text x="{CX}" y="{CY+30}" font-size="12" font-weight="500" fill="#64748B" text-anchor="middle">13 Macro Thematic Pillars</text>')
+svg_lines.append(f'  <text x="{CX}" y="{CY+52}" font-size="11" font-weight="600" fill="#38BDF8" text-anchor="middle">Peak Silhouette s = 0.185 (d_cut = 0.61)</text>')
 svg_lines.append('</g>')
+svg_lines.append('</g>')  # End donut_panel
 
-# In-figure cards panel dropped per user request (interactive Macro Key is hosted in gallery sidebar)
+# ------------------------------------------------------------------------------
+# Right Panel: Structured Breakdown Table & Prior Comparison
+# ------------------------------------------------------------------------------
+TABLE_PANEL_X = 1380
+TABLE_PANEL_Y = 110
+TABLE_PANEL_W = 960
+TABLE_PANEL_H = 1210
+
+svg_lines.append(f'<g id="summary_table_card" transform="translate({TABLE_PANEL_X}, {TABLE_PANEL_Y})">')
+svg_lines.append(f'  <rect width="{TABLE_PANEL_W}" height="{TABLE_PANEL_H}" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" filter="url(#shadow)"/>')
+
+# Title & Subtitle
+svg_lines.append('  <text x="35" y="44" font-size="18" font-weight="800" fill="#F8FAFC">THEMATIC MACRO PILLARS SUMMARY</text>')
+svg_lines.append('  <text x="35" y="68" font-size="12" font-weight="400" fill="#64748B">Ranked by primary corpus volume with calibrated corpus priors Pr(M)</text>')
+
+# Table Header
+HDR_Y = 96
+svg_lines.append(f'  <rect x="25" y="{HDR_Y}" width="{TABLE_PANEL_W - 50}" height="34" rx="6" fill="#1E293B"/>')
+svg_lines.append(f'  <text x="45" y="{HDR_Y + 22}" font-size="11.5" font-weight="700" fill="#94A3B8">Pillar / Tradition Title</text>')
+svg_lines.append(f'  <text x="580" y="{HDR_Y + 22}" font-size="11.5" font-weight="700" fill="#94A3B8" text-anchor="end">Poems</text>')
+svg_lines.append(f'  <text x="730" y="{HDR_Y + 22}" font-size="11.5" font-weight="700" fill="#94A3B8" text-anchor="end">Share %</text>')
+svg_lines.append(f'  <text x="900" y="{HDR_Y + 22}" font-size="11.5" font-weight="700" fill="#94A3B8" text-anchor="end">Prior Pr(M)</text>')
+
+ROW_START_Y = 170
+ROW_STEP = 76
+
+for i, (_, r) in enumerate(df_sorted.iterrows()):
+    pid = int(r["macro_id"])
+    y_r = ROW_START_Y + i * ROW_STEP
+    col = COLOR_PALETTE[pid]["base"]
+    col_light = COLOR_PALETTE[pid]["light"]
+    
+    t_clean = str(r["macro_title"])
+    if len(t_clean) > 36:
+        t_clean = t_clean[:34] + "..."
+    esc_title = html.escape(t_clean)
+    kw_str = str(r["macro_keywords_summary"])
+    if len(kw_str) > 42:
+        kw_str = kw_str[:40] + "..."
+    esc_kw = html.escape(kw_str)
+    
+    svg_lines.append(f'  <g class="table-row-group" data-macro-id="{pid}">')
+    # Indicator dot
+    svg_lines.append(f'    <circle cx="45" cy="{y_r - 4}" r="7" fill="{col}"/>')
+    # Title & keywords
+    svg_lines.append(f'    <text x="65" y="{y_r}" font-size="13" font-weight="700" fill="#F8FAFC">M{pid}: {esc_title}</text>')
+    svg_lines.append(f'    <text x="65" y="{y_r + 20}" font-size="11" font-weight="500" fill="{col_light}">[{esc_kw}]</text>')
+    # Metrics
+    svg_lines.append(f'    <text x="580" y="{y_r + 4}" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">{r["poem_count"]:,}</text>')
+    svg_lines.append(f'    <text x="730" y="{y_r + 4}" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">{r["percentage"]:.1f}%</text>')
+    svg_lines.append(f'    <text x="900" y="{y_r + 4}" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">{r["corpus_prior_probability"]:.4f}</text>')
+    # Separator
+    if i < len(df_sorted) - 1:
+        svg_lines.append(f'    <line x1="25" y1="{y_r + 34}" x2="{TABLE_PANEL_W - 25}" y2="{y_r + 34}" stroke="#1E293B" stroke-width="0.8"/>')
+    svg_lines.append('  </g>')
+
+svg_lines.append('</g>')  # End summary_table_card
+
 svg_lines.append('</svg>')
 
 svg_content = "\n".join(svg_lines)

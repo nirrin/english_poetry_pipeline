@@ -138,21 +138,21 @@ RADIUS_K = 126.4
 def calc_radius(prior):
     return max(13.0, RADIUS_K * math.sqrt(prior))
 
-# Spatial Coordinates for Macro Centers (Width=2600, Height=1750)
+# Spatial Coordinates for Macro Centers (Width=2600, Height=1500 widescreen)
 macro_coords = {
-    1: (640, 920),    # Macro 1: Chivalric Romance & Epic (8 facets)
-    2: (280, 1420),   # Macro 2: Dialect & Oral Ballad (3 facets)
-    3: (380, 420),    # Macro 3: War, Liberty & Pioneers (2 facets)
-    4: (200, 850),    # Macro 4: Italian Verse Tragedy (1 facet - Cenci)
-    5: (1120, 310),   # Macro 5: Realist Epitaphs & Victorian Satire (2 facets - Spoon River & Lear)
-    6: (2180, 420),   # Macro 6: Seasonal Pastoral & Orchards (4 facets)
-    7: (2220, 950),   # Macro 7: Nocturne, Cosmos & Waters (6 facets)
-    8: (2260, 1450),  # Macro 8: Oceanic Maritime (1 facet - Whitman Sea-Drift)
-    9: (1680, 320),   # Macro 9: Aestheticism & Decadence (3 facets)
-    10: (1680, 720),  # Macro 10: Romantic Passion & Roses (3 facets)
-    11: (1180, 1220), # Macro 11: Elegiac Mourning & Faith (5 facets)
-    12: (1740, 1220), # Macro 12: Avian Lyric & Melody (4 facets)
-    13: (1150, 720),  # Macro 13: Sacred Devotion & Italianate Sonnets (3 facets)
+    1: (640, 830),    # Macro 1: Chivalric Romance & Epic (8 facets)
+    2: (280, 1260),   # Macro 2: Dialect & Oral Ballad (3 facets)
+    3: (380, 360),    # Macro 3: War, Liberty & Pioneers (2 facets)
+    4: (200, 770),    # Macro 4: Italian Verse Tragedy (1 facet - Cenci)
+    5: (1120, 270),   # Macro 5: Realist Epitaphs & Victorian Satire (2 facets - Spoon River & Lear)
+    6: (2180, 360),   # Macro 6: Seasonal Pastoral & Orchards (4 facets)
+    7: (2220, 830),   # Macro 7: Nocturne, Cosmos & Waters (6 facets)
+    8: (2260, 1280),  # Macro 8: Oceanic Maritime (1 facet - Whitman Sea-Drift)
+    9: (1680, 270),   # Macro 9: Aestheticism & Decadence (3 facets)
+    10: (1680, 640),  # Macro 10: Romantic Passion & Roses (3 facets)
+    11: (1180, 1080), # Macro 11: Elegiac Mourning & Faith (5 facets)
+    12: (1740, 1080), # Macro 12: Avian Lyric & Melody (4 facets)
+    13: (1150, 640),  # Macro 13: Sacred Devotion & Italianate Sonnets (3 facets)
 }
 
 # Compute all Facet Coordinates
@@ -166,8 +166,8 @@ for m_id, (mx, my) in macro_coords.items():
     if n == 1:
         f_row = sub_df.iloc[0]
         f_id = int(f_row["facet_id"])
-        # Orient outward from canvas center (1300, 875)
-        ang = math.atan2(my - 875, mx - 1300)
+        # Orient outward from canvas center (1300, 750)
+        ang = math.atan2(my - 750, mx - 1300)
         dist = r_m + calc_radius(f_row["corpus_prior_probability"]) + 65
         fx = mx + dist * math.cos(ang)
         fy = my + dist * math.sin(ang)
@@ -200,7 +200,7 @@ print(f"Placed {len(macro_coords)} macros and {len(facet_coords)} facets success
 # Start Building SVG
 svg_lines = []
 svg_lines.append('<?xml version="1.0" encoding="UTF-8"?>')
-svg_lines.append('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2600 1750" width="100%" height="100%" style="background-color: #0A0E1A; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif;">')
+svg_lines.append('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2600 1500" width="100%" height="100%" style="background-color: #0A0E1A; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif;">')
 
 # Definitions: Filters, Gradients
 svg_lines.append('<defs>')
@@ -246,8 +246,8 @@ svg_lines.append('</defs>')
 # 1. Background Grid & Ambient Halos
 svg_lines.append('<g id="background_ambient">')
 for x in range(0, 2601, 200):
-    svg_lines.append(f'  <line x1="{x}" y1="0" x2="{x}" y2="1750" stroke="#1E293B" stroke-width="0.5" stroke-opacity="0.4"/>')
-for y in range(0, 1751, 150):
+    svg_lines.append(f'  <line x1="{x}" y1="0" x2="{x}" y2="1500" stroke="#1E293B" stroke-width="0.5" stroke-opacity="0.4"/>')
+for y in range(0, 1501, 150):
     svg_lines.append(f'  <line x1="0" y1="{y}" x2="2600" y2="{y}" stroke="#1E293B" stroke-width="0.5" stroke-opacity="0.4"/>')
 
 # Major Macro Cluster Ambient Glows
@@ -467,7 +467,7 @@ svg_lines.append('''<script type="application/ecmascript"><![CDATA[
     svg.style.cursor = 'grab';
   });
   svg.addEventListener('dblclick', function() {
-    vb.x = 0; vb.y = 0; vb.width = 2600; vb.height = 1750;
+    vb.x = 0; vb.y = 0; vb.width = 2600; vb.height = 1500;
   });
 })();
 ]]></script>''')
@@ -476,4 +476,6 @@ svg_lines.append('</svg>')
 
 # Write out SVG
 OUTPUT_SVG.write_text("\n".join(svg_lines), encoding="utf-8")
-print(f"Generated SVG successfully at: {OUTPUT_SVG} ({len(svg_lines)} lines, {OUTPUT_SVG.stat().st_size:,} bytes)")
+DATA_SVG = ROOT / "data/topics/poetry_two_tier_topic_hierarchy.svg"
+DATA_SVG.write_text("\n".join(svg_lines), encoding="utf-8")
+print(f"Generated SVG successfully at: {OUTPUT_SVG} and mirrored to {DATA_SVG} ({len(svg_lines)} lines, {OUTPUT_SVG.stat().st_size:,} bytes)")

@@ -15,6 +15,7 @@ if str(ROOT) not in sys.path:
 
 parse_book_lines = importlib.import_module("scripts.02c_parse_and_segment").parse_book_lines
 from src.corpus.source_profiles import get_profile, prepare_span
+from src.corpus.metadata_audit import PoetryVerificationPipeline
 
 
 # Whitman's name is the final line of this tiny poem by design, not a byline.
@@ -129,6 +130,11 @@ def main() -> None:
     args = parser.parse_args()
 
     rows, profiled_transforms, unmatched_profile_spans = build_rows(args.manifest, args.bodies)
+    import pandas as pd
+    df_raw = pd.DataFrame(rows)
+    pipeline = PoetryVerificationPipeline(use_online_wikidata=False)
+    df_verified = pipeline.process_dataframe(df_raw)
+
     schema = pa.schema([
         ("gutenberg_id", pa.string()),
         ("title", pa.string()),
@@ -137,24 +143,26 @@ def main() -> None:
         ("first_publication_year", pa.string()),
         ("poem_title", pa.string()),
         ("poem_text", pa.string()),
+        ("poem_first_publication_year", pa.string()),
     ])
-    table = pa.Table.from_pylist(rows, schema=schema)
+    table = pa.Table.from_pandas(df_verified, schema=schema, preserve_index=False)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     pq.write_table(table, args.out, compression="zstd")
-    print(f"Wrote {len(rows):,} parsed poems to {args.out}")
+    print(f"Wrote {len(df_verified):,} verified parsed poems to {args.out}")
     print(f"Applied exact source-profile transforms to {profiled_transforms:,} poems")
     if unmatched_profile_spans:
         print(f"Preserved {unmatched_profile_spans:,} spans without an exact source-profile match")
 
     # A short readable preview; the complete poem text remains in the Parquet file.
     print("\nFirst 10 rows (poem text preview):")
-    for i, row in enumerate(rows[:10], start=1):
-        excerpt = " ".join(row["poem_text"].split())
+    for i, (_, row) in enumerate(df_verified.head(10).iterrows(), start=1):
+        excerpt = " ".join(str(row["poem_text"]).split())
         if len(excerpt) > 180:
             excerpt = excerpt[:177] + "..."
         print(
             f"{i}. PG{row['gutenberg_id']} | {row['title']} | {row['author']} | "
             f"{row['country'] or ''} | {row['first_publication_year'] or ''} | "
+            f"poem_yr={row['poem_first_publication_year'] or ''} | "
             f"{row['poem_title']} | {excerpt}"
         )
 

@@ -276,14 +276,14 @@ def render_radar_png(author_df: pd.DataFrame, macro_cat: pd.DataFrame, out_path:
 
 
 def render_radar_svg(author_df: pd.DataFrame, macro_cat: pd.DataFrame, out_path: Path):
-    """Generate interactive publication-grade vector SVG dashboard with dark-mode styling."""
+    """Generate clean, centered publication-grade vector SVG radar chart (pure graph, without in-graph table)."""
     logger.info("Rendering interactive standalone SVG Radar dashboard...")
     n_macros = len(macro_cat)
-    width = 1600
-    height = 950
-    cx = 500
-    cy = 480
-    r_max = 320
+    width = 1100
+    height = 980
+    cx = 550
+    cy = 520
+    r_max = 380
 
     short_titles = []
     for _, r in macro_cat.sort_values("macro_id").iterrows():
@@ -301,24 +301,23 @@ def render_radar_svg(author_df: pd.DataFrame, macro_cat: pd.DataFrame, out_path:
         '    text { font-family: "Inter", sans-serif; }',
         '    .title { font-family: "Cinzel", serif; font-size: 26px; font-weight: 700; fill: #F8FAFC; }',
         '    .subtitle { font-size: 13px; fill: #94A3B8; }',
-        '    .axis-label { font-size: 11px; font-weight: 600; fill: #E2E8F0; text-anchor: middle; dominant-baseline: middle; }',
+        '    .axis-label { font-size: 11.5px; font-weight: 600; fill: #E2E8F0; text-anchor: middle; dominant-baseline: middle; }',
         '    .grid-circle { fill: none; stroke: #334155; stroke-dasharray: 4,4; stroke-width: 1; }',
-        '    .spoke { stroke: #334155; stroke-width: 1; }',
+        '    .spoke { stroke: #334155; stroke-width: 1.2; }',
         '    .radar-polygon { fill-opacity: 0.22; stroke-width: 2.5; transition: all 0.3s ease; }',
-        '    .radar-polygon:hover { fill-opacity: 0.45; stroke-width: 4; filter: drop-shadow(0 0 8px rgba(255,255,255,0.4)); }',
-        '    .card { fill: #111827; stroke: #1E293B; rx: 10px; }',
+        '    .radar-polygon:hover { fill-opacity: 0.45; stroke-width: 4; filter: drop-shadow(0 0 10px rgba(255,255,255,0.45)); }',
         '  </style>',
         '</defs>',
         f'<rect width="{width}" height="{height}" fill="#0B0F19"/>',
-        f'<text x="50" y="55" class="title">{n_macros}-Axis Author Thematic Radar Profiles (1798–1929)</text>',
-        f'<text x="50" y="80" class="subtitle">Continuous Kolmogorov Posteriors Pr(M | Poet) across {n_macros} Scholarly Traditions</text>',
+        f'<text x="50" y="52" class="title">{n_macros}-Axis Author Thematic Radar Profiles (1798–1929)</text>',
+        f'<text x="50" y="78" class="subtitle">Continuous Kolmogorov Posteriors Pr(M | Poet) across {n_macros} Scholarly Traditions • 4 Overlaid Canonical Archetypes</text>',
     ]
 
     # Draw Concentric Grid Rings
     for level, pct in [(0.10, "10%"), (0.20, "20%"), (0.30, "30%"), (0.40, "40%")]:
         r = r_max * (level / 0.40)
         svg_lines.append(f'<circle cx="{cx}" cy="{cy}" r="{r:.1f}" class="grid-circle"/>')
-        svg_lines.append(f'<text x="{cx + 5}" y="{cy - r + 12}" fill="#64748B" font-size="9">{pct}</text>')
+        svg_lines.append(f'<text x="{cx + 6}" y="{cy - r + 12}" fill="#64748B" font-size="10" font-weight="600">{pct}</text>')
 
     # Draw Spokes & Labels
     macro_ids = macro_cat.sort_values("macro_id")["macro_id"].tolist()
@@ -367,72 +366,14 @@ def render_radar_svg(author_df: pd.DataFrame, macro_cat: pd.DataFrame, out_path:
             svg_lines.append(f'  <title>{esc_label}\nPeak: {esc_title} ({p_row["dominant_macro_share"].values[0]*100:.1f}%)\nEntropy: {p_row["author_thematic_entropy"].values[0]:.2f} bits</title>')
             svg_lines.append('</polygon>')
 
-    # Dynamic Author Polygon (Updated interactively when clicking author on the left)
+    # Dynamic Author Polygon (Updated interactively when clicking author in list or table)
     svg_lines.append('<polygon id="radar-poly-dynamic" points="" fill="#38BDF8" stroke="#38BDF8" stroke-width="3.5" class="radar-polygon" style="display: none; fill-opacity: 0.35; filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.8));">')
     svg_lines.append('  <title id="radar-poly-dynamic-title">Selected Author</title>')
     svg_lines.append('</polygon>')
     svg_lines.append('</g>')
 
     # Center Origin Dot
-    svg_lines.append(f'<circle cx="{cx}" cy="{cy}" r="4" fill="#64748B"/>')
-
-    # Right Side Focused Author Metrics Card
-    card_x = 980
-    card_w = 580
-    svg_lines.append(f'<g id="author-focus-card" transform="translate({card_x}, 100)">')
-    svg_lines.append(f'  <rect width="{card_w}" height="810" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" class="card"/>')
-    svg_lines.append('  <text id="radar-poet-name" x="25" y="40" fill="#F8FAFC" font-size="22" font-weight="800">Walt Whitman</text>')
-    svg_lines.append('  <text id="radar-poet-meta" x="25" y="65" fill="#94A3B8" font-size="12">1,304 Historical Poems • Shannon Entropy 3.61 bits</text>')
-
-    # 4 metric tiles
-    svg_lines.append('  <g transform="translate(25, 85)">')
-    # Dominant Tradition
-    svg_lines.append('    <rect x="0" y="0" width="255" height="60" rx="8" fill="#1E293B" stroke="#334155"/>')
-    svg_lines.append('    <text x="14" y="20" fill="#94A3B8" font-size="10" font-weight="700">DOMINANT THEMATIC TRADITION</text>')
-    svg_lines.append('    <text id="radar-poet-dom" x="14" y="44" fill="#F8FAFC" font-size="12" font-weight="700">M3: War &amp; Liberty (14.2%)</text>')
-
-    # Secondary Tradition
-    svg_lines.append('    <rect x="275" y="0" width="255" height="60" rx="8" fill="#1E293B" stroke="#334155"/>')
-    svg_lines.append('    <text x="289" y="20" fill="#94A3B8" font-size="10" font-weight="700">SECONDARY THEMATIC CORE</text>')
-    svg_lines.append('    <text id="radar-poet-sec" x="289" y="44" fill="#F8FAFC" font-size="12" font-weight="700">M8: Oceanic Voyages (10.8%)</text>')
-
-    # Shannon Entropy
-    svg_lines.append('    <rect x="0" y="72" width="255" height="60" rx="8" fill="#1E293B" stroke="#334155"/>')
-    svg_lines.append('    <text x="14" y="92" fill="#94A3B8" font-size="10" font-weight="700">SHANNON THEMATIC ENTROPY</text>')
-    svg_lines.append('    <text id="radar-poet-entropy" x="14" y="116" fill="#38BDF8" font-size="12" font-weight="700">3.61 bits (Universalist)</text>')
-
-    # Polythematic Hybrids
-    svg_lines.append('    <rect x="275" y="72" width="255" height="60" rx="8" fill="#1E293B" stroke="#334155"/>')
-    svg_lines.append('    <text x="289" y="92" fill="#94A3B8" font-size="10" font-weight="700">POLYTHEMATIC HYBRID POEMS</text>')
-    svg_lines.append('    <text id="radar-poet-hybrids" x="289" y="116" fill="#A855F7" font-size="12" font-weight="700">628 Poems (48.2%)</text>')
-    svg_lines.append('  </g>')
-
-    # 13-Macro Breakdown Header
-    svg_lines.append('  <text x="25" y="250" fill="#94A3B8" font-size="11" font-weight="700" letter-spacing="0.5">CONTINUOUS POSTERIOR FINGERPRINT Pr(M | POET)</text>')
-
-    # 13 horizontal bars
-    for idx, r in macro_cat.sort_values("macro_id").iterrows():
-        mid = int(r["macro_id"])
-        col = PALETTE.get(mid, "#38BDF8")
-        stitle = str(r["macro_title"]).split(",")[0].split("&")[0].strip()
-        y_b = 270 + (mid - 1) * 38
-
-        # Whitman initial values as default
-        whitman_val = 0.05
-        p_row = author_df[author_df["author"] == "Walt Whitman"]
-        if not p_row.empty:
-            whitman_val = float(p_row[f"M{mid}_prob"].values[0])
-        bar_w = min(280, max(4, int(whitman_val / 0.40 * 280)))
-
-        svg_lines.append(f'  <g class="macro-bar-row" data-macro-id="{mid}">')
-        svg_lines.append(f'    <text x="25" y="{y_b + 14}" fill="#E2E8F0" font-size="10.5" font-weight="600">M{mid}: {html.escape(stitle[:22])}</text>')
-        svg_lines.append(f'    <rect x="200" y="{y_b}" width="280" height="18" rx="4" fill="#1E293B"/>')
-        svg_lines.append(f'    <rect id="macro-bar-{mid}" x="200" y="{y_b}" width="{bar_w}" height="18" rx="4" fill="{col}" data-macro-id="{mid}"/>')
-        svg_lines.append(f'    <text id="macro-pct-{mid}" x="495" y="{y_b + 14}" fill="#CBD5E1" font-size="10.5" font-weight="700">{whitman_val*100:.1f}%</text>')
-        svg_lines.append('  </g>')
-
-    svg_lines.append('  <text x="25" y="785" fill="#64748B" font-size="10.5">💡 Select any author on the left to plot coordinates • Select Macro Key on right to highlight spoke</text>')
-    svg_lines.append('</g>')
+    svg_lines.append(f'<circle cx="{cx}" cy="{cy}" r="5" fill="#64748B"/>')
 
     svg_lines.append('</svg>')
 
@@ -444,7 +385,8 @@ def render_radar_svg(author_df: pd.DataFrame, macro_cat: pd.DataFrame, out_path:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", type=Path, default=Path("data/corpus/parsed_poems.parquet"))
-    parser.add_argument("--embeddings", type=Path, default=Path("data/cache/parsed_poems_embeddings.npy"))
+    default_emb = Path("data/cache/parsed_poems_embeddings_jina_v3.npy") if Path("data/cache/parsed_poems_embeddings_jina_v3.npy").exists() else Path("data/cache/parsed_poems_embeddings.npy")
+    parser.add_argument("--embeddings", type=Path, default=default_emb)
     parser.add_argument("--assignments", type=Path, default=Path("data/topics/two_tier_assignments_all.parquet"))
     parser.add_argument("--macro-catalog", type=Path, default=Path("data/topics/two_tier_macro_catalog.csv"))
     parser.add_argument("--output-dir", type=Path, default=Path("data/topics"))

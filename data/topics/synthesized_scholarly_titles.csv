@@ -1,94 +1,94 @@
-tier,id,short_title,subtitle,category_type,rationale,item_id
-Facet,0,Warfare Lament,Soldiers Farewell & Battle Loss,thematic_motif,"The poems focus on the emotional farewell and loss of soldiers in war, reflecting the era's conflict and human cost.",
-Facet,1,Mountain Lyricism,Romantic Scenic Meditation,thematic_motif,"The poems evoke Romantic-era contemplation of natural landscapes, focusing on mountainous terrain and rural roads.",
-Facet,2,Nocturnal Reverie,Pastoral Reflections On Seasonal Cycles,thematic_motif,"The poems focus on nighttime imagery, celestial bodies, and the atmospheric qualities of night, reflecting a thematic preoccupation with nocturnal aesthetics and introspection.",
-Facet,3,Avian Lyricism,"Music, Song, And Natures Harmony",thematic_motif,"The poems emphasize the transformative power of music and song, often linking them to natural and avian imagery.",
-Facet,4,Folk Dialect,African-American Folk Verse & Vernacular Balladry,thematic_motif,"The poems emphasize themes of liberty, abolition, and patriotic freedom, reflecting Whittier's and others' commitment to these causes.",
-Facet,5,Haunted Dwelling,Elegiac Ghost Stories,thematic_motif,"The poems explore abandoned, haunted houses as sites of elegiac mourning and spectral reminiscence.",
-Facet,6,Storm Devotion,Natures Wrath & Sacred Faith,thematic_motif,"The poems explore natural forces like wind and storm through a lens of religious reverence, blending sacred devotion with the power of nature.",
-Facet,7,Spring Devotion,Italianate Sonnets & Easter Renewal,thematic_motif,"The poems celebrate spring's renewal and divine connection, featuring seasonal imagery and religious undertones.",
-Facet,8,Lady Praise,Chivalric Elegy & Romantic Devotion,thematic_motif,"The poems celebrate and mourn women with chivalric and romantic reverence, reflecting a motif of idealized feminine beauty and virtue.",
-Facet,9,Avian Allegory,Faith & Nature Symbolism,thematic_motif,"The poems use birds as symbols for spiritual and moral themes, reflecting sacred devotion and nature's divine order.",
-Facet,10,Solar Devotions,Aesthetic Dawn & Sunset,thematic_motif,"The poems celebrate the sun's daily cycle, emphasizing dawn and sunset as transformative moments in nature.",
-Facet,11,Divine Admonition,Religious Caution & Sin,thematic_motif,"The poems explore religious themes of divine warning, sin, and redemption, featuring prominent religious figures and concepts.",
-Facet,12,Winter Solitude,Natures Silence & Spiritual Contemplation,thematic_motif,The poems explore winter's isolating beauty and its metaphorical depth in spiritual and existential reflection.,
-Facet,13,Elegiac Mourning,Graveyard Poetics & Memento Mori,thematic_motif,"The poems focus on death, graves, and mourning, reflecting themes of elegy and memento mori prevalent in the 1910s.",
-Facet,14,Old Man Satire,Edward Lears Absurdist Epitaphs,thematic_motif,"Edward Lear's poems satirize absurd and exaggerated scenarios involving elderly characters, reflecting Victorian social critique.",
-Facet,15,Maritime Piloting,Oceanic Navigation & Nautical Leadership,thematic_motif,"Focuses on themes of maritime navigation, leadership, and the challenges faced by sailors and captains.",
-Facet,16,Mythic Revolt,Shelleys Verse Tragedy & Hemans Humanism,thematic_motif,"Focuses on Shelley's mythic rebellion and Hemans' exploration of human spirit, blood, and light.",
-Facet,17,Christmas Bells,Lyricism & Holiday Merriment,thematic_motif,"The poems celebrate Christmas through joyful bells and music, reflecting holiday merriment and cultural traditions.",
-Facet,18,Summer Devotions,Italianate Sonnets & Natural Reverie,thematic_motif,"The poems celebrate summer's magic, blue skies, and natural elements, blending sacred devotion with Italianate sonnet forms.",
-Facet,19,Dream Visions,Aesthetic Dreamscape & Psychological Portraiture,thematic_motif,"The cluster centers on dream-themed poems exploring psychological and aesthetic realms, featuring prominent authors like Poe and Dunbar.",
-Facet,20,Rose Devotion,Italianate Sonnets & Sacred Imagery,thematic_motif,"The poems center on the rose as a symbol of devotion and beauty, reflecting Italianate sonnet traditions and sacred imagery.",
-Facet,21,Woodland Devotion,Italianate Sonnets & Nature Mysticism,thematic_motif,"The poems focus on sacred devotion through nature imagery, particularly trees and woods, reflecting Italianate sonnet traditions and mystical connections.",
-Facet,22,Spoon River Epitaphs,Midwestern Monologues & Social Commentary,thematic_motif,"The poems focus on vernacular monologues set in Midwestern towns, critiquing social and economic issues.",
-Facet,23,Arthurian Romance,Chivalric Myth And Medieval Kingship,thematic_motif,"The poems focus on medieval chivalric figures like Lancelot and King Arthur, emphasizing themes of courtly love and knightly honor.",
-Facet,24,Divine Soliloquy,Prayer & Spiritual Solitude,thematic_motif,"The cluster emphasizes intimate prayer and spiritual contemplation, reflecting personal faith and existential struggle.",
-Facet,25,Italian Tragedy,Verse Lament & Mythic Drama,thematic_motif,"The poems evoke themes of Italian historical and mythic tragedy, focusing on fallen glory and national lament.",
-Facet,26,Vanity And Reason,Wisdom And Mortality,thematic_motif,"The poems explore themes of vanity, wisdom, and the transient nature of life, reflecting on human folly and mortality.",
-Facet,27,Sleeping Solace,Aesthetic Personas & Decadence,thematic_motif,"The poems explore sleep as a balm for sorrow and a refuge from life's turmoil, reflecting aesthetic and decadent themes.",
-Facet,28,Poets Artisan,Vernacular Monologue & Self-Reflection,thematic_motif,"Focuses on poets' self-reflection and the nature of poetry, emphasizing vernacular monologues and personal artistic identity.",
-Facet,29,Erotic Lyrical Love,Romantic Intimacy & Desire,thematic_motif,"The poems focus on the intimate and passionate expressions of love, emphasizing physical and emotional intimacy.",
-Facet,30,Autumnal Lament,Seasonal Elegy & Italianate Sonnets,thematic_motif,"The poems evoke autumn's melancholy through seasonal imagery and sonnet form, reflecting themes of aging and mortality.",
-Facet,31,Whitmanesque Comradeship,Democratic Soul & Comradeship In Fate,thematic_motif,"The poems evoke a profound sense of maritime yearning and coastal solitude, emphasizing the sea's vastness and its emotional resonance.",
-Facet,32,Youthful Contemplation,Age Reflections & Memento Mori,thematic_motif,"The poems explore the themes of youth, aging, and the transient nature of life, reflecting on personal growth and mortality.",
-Facet,33,Lunar Portraiture,Aesthetic Persona & Decadence,thematic_motif,"The cluster focuses on poetic depictions of the moon, emphasizing aesthetic and decadent themes.",
-Facet,34,Celestial Lyricism,Spiritual Illumination & Inner Light,thematic_motif,"The poems explore themes of spiritual enlightenment and the interplay between the mind, body, and soul through celestial imagery.",
-Facet,35,Floral Devotion,Garden Imagery & Sacred Giving,thematic_motif,The poems emphasize floral imagery and the act of gift-giving as sacred expressions of devotion and love.,
-Facet,36,Epping Satire,Hoods Realist Epitaphs & Rural Humor,thematic_motif,"Focuses on Thomas Hood's satirical rural scenes and epitaphs, capturing 1910s realist and humorous social commentary.",
-Facet,37,Romantic Parting,Loves Farewell And Loss,thematic_motif,"The poems explore themes of love, loss, and farewell, emphasizing emotional depth and the pain of separation.",
-Facet,38,Temporal Reflections,Poetic Meditation On Times Passage,thematic_motif,"The poems focus on the fleeting nature of time, using motifs like years, anniversaries, and temporal progression.",
-Facet,39,Savage Hunt,Realist Epitaphs & Wilderness Pursuit,thematic_motif,The motif of the wild hunt and natural predators reflects realist themes of survival and social critique through nature imagery.,
-Facet,40,American Patriotism,Whitmans Vision & Frontier Ideals,thematic_motif,"The poems emphasize themes of American identity, patriotism, and the pioneering spirit, centered around Whitman's vision of a unified nation.",
-Facet,41,Home Lament,Domestic Longing & Farewell,thematic_motif,"The poems express profound themes of homecoming, familial longing, and farewell, anchored by Hemans' works from the 1820s.",
-Facet,42,Romantic Woe,Loves Suffering And Devotion,thematic_motif,"The poems emphasize themes of passionate love and its attendant sorrows, reflecting the Romantic era's focus on emotional intensity and personal suffering.",
-Facet,43,Spoon River Epitaphs,Midwestern Realism & Rural Tragedy,thematic_motif,"The poems focus on Midwestern characters and their poignant life stories through epitaphs, reflecting rural realism and tragedy.",
-Facet,44,Infantile Lyrical,Childhood Innocence & Playful Verse,thematic_motif,"The poems focus on the innocence and playfulness of childhood, using endearing language and playful tone.",
-Facet,45,Eulogic Desolation,Elegiac Mourning & Desolate Landscapes,thematic_motif,"The poems evoke a sense of loss and desolation, reflecting themes of elegiac mourning and bleak natural settings.",
-Facet,46,Hiawatha Cycle,Longfellows Native American Epic,canonical_work_cycle,"The cluster is dominated by Longfellow's 'The Song of Hiawatha', featuring distinctive vocabulary and Native American motifs.",
-Facet,47,Hopeful Pastoral,Seasonal Joy & Despair,thematic_motif,"The poems emphasize seasonal pastoral themes, focusing on hope, joy, and the transient nature of happiness.",
-Facet,48,Village Tragedy,Local Realism & Rural Despair,thematic_motif,"The poems depict small-town and rural tragedies, focusing on personal and communal despair.",
-Facet,49,Heavenly Invocation,Spiritual Quest & Divine Communication,thematic_motif,"The poems invoke spiritual realms and seek divine answers, reflecting a thematic focus on heavenly communication and visionary quests.",
-SubMacro,M1.A,Romantic Allegory,"Mountain Lyricism, Lady Praise & Avian",thematic_motif,"Unites nature, chivalry, and symbolism in Romantic poetic expression.",
-SubMacro,M1.B,Lunar Monologue,Aesthetic Persona & Social Commentary,thematic_motif,Unites aesthetic and social critique through lunar imagery and personal voice.,
-SubMacro,M1.C,Vernacular Wisdom,"Vanity, Artisan Poet & Temporal Reflection",thematic_motif,"Unites motifs of human folly, poetic self-expression, and contemplation of time.",
-SubMacro,M1.A,Warfare Lament,Soldiers Farewell & Battle Loss,thematic_motif,Captures the sorrow and farewell in soldiers' experiences and battle losses.,
-SubMacro,M1.B,Freedoms Call,Abolitionist Patriotism & Dialect,thematic_motif,Unites abolitionist themes with patriotic fervor and dialectic expression.,
-SubMacro,M1.C,Mythic Lament,"Verse Lament, Italian Tragedy & Mythic",thematic_motif,Unites lamentation with mythic and tragic themes across diverse poetic forms.,
-SubMacro,M10.A,Divine Garden,Religious Caution & Floral Devotion,thematic_motif,Unites religious warnings with floral imagery symbolizing transience and devotion.,
-SubMacro,M10.B,Mythic Home,Arthurian Romance & Domestic Lament,thematic_motif,Unites medieval chivalric ideals with personal domestic longing.,
-SubMacro,M10.C,Oceanic Longing,Maritime Yearning & Coastal Solitude,thematic_motif,Captures the pervasive theme of maritime yearning and coastal solitude in elegiac poetry.,
-SubMacro,M11.A,Divine Soliloquy,Prayer & Spiritual Solitude,thematic_motif,Unites poems focusing on intimate communion with the divine through prayer and solitary reflection.,
-SubMacro,M11.B,Maritime Solace,Oceanic Leadership & Aesthetic Rest,thematic_motif,"Unites themes of maritime navigation and restful slumber, reflecting serene and guiding forces.",
-SubMacro,M11.C,Childhood Choruses,"Innocence, Play & Communal Song",thematic_motif,Unites themes of childhood innocence and playful verse with communal singing traditions.,
-SubMacro,M12.A,Sacred Seasons,Elegiac Mourning & Summer Devotions,thematic_motif,Unites elegiac reflections on mortality with reverent observations of nature's beauty.,
-SubMacro,M12.B,Mythic Revolt,Shelleys Tragedy & Hemans Humanism,thematic_motif,"Unites Shelley's mythic rebellion with Hemans' humanistic concerns, exploring divine and mortal conflicts.",
-SubMacro,M2.A,Solar Devotions,"Dawn, Noon, Sunset",thematic_motif,Captures the cyclical nature of time through celestial imagery.,
-SubMacro,M2.B,Winter Solitude,"Silence, Nature & Contemplation",thematic_motif,Captures the reflective and contemplative essence of winter's stillness.,
-SubMacro,M3.A,Absurdist Satire,"Old Man, Snuffbox, Conduct",thematic_motif,Unites absurdist elements through satirical portrayal of aging and societal norms.,
-SubMacro,M4.A,Storm Devotion,Natures Wrath & Sacred Faith,thematic_motif,Unites depictions of natural disasters with religious themes of faith and redemption.,
-SubMacro,M4.B,Spring Devotion,Italianate Sonnets & Easter Renewal,thematic_motif,Captures seasonal renewal and religious symbolism in poetic form.,
-SubMacro,M5.A,Nocturnal Romance,Reverie And Parting,thematic_motif,Unites night's introspection with the sorrow of farewell in pastoral settings.,
-SubMacro,M5.B,Celestial Eros,Divine Love & Spiritual Desire,thematic_motif,"Unites celestial imagery with erotic themes, exploring divine and intimate aspects of love.",
-SubMacro,M6.A,Elegiac Haunt,Haunted Dwelling & Autumnal Lament,thematic_motif,Unites elegiac themes of loss and decay in both haunted dwellings and autumnal settings.,
-SubMacro,M6.B,Sacred Rose,Italianate Sonnets & Rural Epitaphs,thematic_motif,Unites sacred rose imagery with rural American realism through contrasting poetic traditions.,
-SubMacro,M6.C,Wilderness Patriotism,Savage Hunt & Frontier Ideals,thematic_motif,Unites natural wilderness pursuit with American patriotic vision.,
-SubMacro,M7.A,Avian Lyricism,"Music, Song, Natures Harmony",thematic_motif,Captures the poetic exploration of musical and natural themes through avian imagery.,
-SubMacro,M8.A,Youthful Contemplation,Age Reflections & Memento Mori,thematic_motif,Captures poems reflecting on youth and aging through memento mori themes.,
-SubMacro,M8.B,Epping Satire,Realist Epitaphs & Rural Humor,stylistic_vernacular,Captures the colloquial and humorous tone in rural settings.,
-SubMacro,M8.C,Romantic Woe,Loves Suffering Devotion,thematic_motif,Captures the pervasive theme of love's pain and dedication in bohemian poetry.,
-SubMacro,M9.A,Holiday Dreams,Lyricism & Aesthetic Dreamscapes,thematic_motif,"Unites festive merriment with introspective dream visions, blending seasonal joy with psychological depth.",
-SubMacro,M9.B,Woodland Devotion,Italianate Sonnets & Nature Mysticism,thematic_motif,"Unites nature mysticism with Italianate sonnet forms, focusing on woodland imagery.",
-Macro,0,Romantic Allegory,Allegorical Romance & Lunar Monologue,thematic_motif,Explores symbolic narratives and lunar-themed introspection.,
-Macro,1,Warfare Lament,"Warfare, Freedom, Mythic Lament",thematic_motif,"Captures the literary tradition of lamenting war, celebrating freedom, and invoking mythic themes.",
-Macro,2,War & Freedom,"Soldiers, Slaves, & Liberty",thematic_motif,"Explores themes of military service, national freedom, and social emancipation.",
-Macro,3,Absurdist Satire,Satirical Parody & Burlesque,thematic_motif,Explores absurdity through satirical and parodic critiques of societal norms and literary conventions.,
-Macro,4,Seasonal Devotion,Storm & Spring Devotion,thematic_motif,Explores religious and emotional responses to seasonal changes.,
-Macro,5,Divine Romance,Nocturnal Eros & Celestial Love,thematic_motif,Explores spiritual and romantic themes intertwined with celestial and nocturnal imagery.,
-Macro,6,Elegiac Love,"Elegy, Sacred Rose, Patriotism",thematic_motif,"Explores themes of love, loss, and nostalgia through elegiac, sacred, and patriotic motifs.",
-Macro,7,Maritime Lyricism,Seafaring Ballads & Nautical Verse,thematic_motif,Captures the essence of maritime themes in lyrical poetry.,
-Macro,8,Nocturnal Reflection,"Dreams, Sleep & Satire",thematic_motif,"Explores themes of nighttime, dreams, and satire in English poetry.",
-Macro,9,Mountain Lullabies,Holiday Dreams & Woodland Devotion,thematic_motif,Poetic exploration of natural landscapes and emotional farewells.,
-Macro,10,Mythic Dwelling,"Divine Garden, Mythic Home, Oceanic Longing",thematic_motif,Explores mystical and symbolic representations of homes and natural spaces in poetry.,
-Macro,11,Sacred Solos,"Divine Soliloquy, Maritime Solace, Childhood Choruses",thematic_motif,"Captures religious, maritime, and childhood themes through poetic solos and choruses.",
-Macro,12,Seasonal Myth,Sacred Seasons & Mythic Revolt,thematic_motif,Explores cyclical natural themes intertwined with religious and mythological narratives.,
+tier,id,short_title,subtitle,category_type,rationale
+Facet,1,Warfare Lament,Soldiers Farewell & Battle Loss,thematic_motif,"The poems focus on the emotional farewell and loss of soldiers in war, reflecting the era's conflict and human cost."
+Facet,2,Mountain Lyricism,Romantic Scenic Meditation,thematic_motif,"The poems evoke Romantic-era contemplation of natural landscapes, focusing on mountainous terrain and rural roads."
+Facet,3,Nocturnal Reverie,Pastoral Reflections On Seasonal Cycles,thematic_motif,"The poems focus on nighttime imagery, celestial bodies, and the atmospheric qualities of night, reflecting a thematic preoccupation with nocturnal aesthetics and introspection."
+Facet,4,Avian Lyricism,"Music, Song, And Natures Harmony",thematic_motif,"The poems emphasize the transformative power of music and song, often linking them to natural and avian imagery."
+Facet,5,Folk Dialect,African-American Folk Verse & Vernacular Balladry,thematic_motif,"The poems emphasize themes of liberty, abolition, and patriotic freedom, reflecting Whittier's and others' commitment to these causes."
+Facet,6,Haunted Dwelling,Elegiac Ghost Stories,thematic_motif,"The poems explore abandoned, haunted houses as sites of elegiac mourning and spectral reminiscence."
+Facet,7,Storm Devotion,Natures Wrath & Sacred Faith,thematic_motif,"The poems explore natural forces like wind and storm through a lens of religious reverence, blending sacred devotion with the power of nature."
+Facet,8,Spring Devotion,Italianate Sonnets & Easter Renewal,thematic_motif,"The poems celebrate spring's renewal and divine connection, featuring seasonal imagery and religious undertones."
+Facet,9,Lady Praise,Chivalric Elegy & Romantic Devotion,thematic_motif,"The poems celebrate and mourn women with chivalric and romantic reverence, reflecting a motif of idealized feminine beauty and virtue."
+Facet,10,Avian Allegory,Faith & Nature Symbolism,thematic_motif,"The poems use birds as symbols for spiritual and moral themes, reflecting sacred devotion and nature's divine order."
+Facet,11,Solar Devotions,Aesthetic Dawn & Sunset,thematic_motif,"The poems celebrate the sun's daily cycle, emphasizing dawn and sunset as transformative moments in nature."
+Facet,12,Divine Admonition,Religious Caution & Sin,thematic_motif,"The poems explore religious themes of divine warning, sin, and redemption, featuring prominent religious figures and concepts."
+Facet,13,Winter Solitude,Natures Silence & Spiritual Contemplation,thematic_motif,The poems explore winter's isolating beauty and its metaphorical depth in spiritual and existential reflection.
+Facet,14,Elegiac Mourning,Graveyard Poetics & Memento Mori,thematic_motif,"The poems focus on death, graves, and mourning, reflecting themes of elegy and memento mori prevalent in the 1910s."
+Facet,15,Old Man Satire,Edward Lears Absurdist Epitaphs,thematic_motif,"Edward Lear's poems satirize absurd and exaggerated scenarios involving elderly characters, reflecting Victorian social critique."
+Facet,16,Maritime Piloting,Oceanic Navigation & Nautical Leadership,thematic_motif,"Focuses on themes of maritime navigation, leadership, and the challenges faced by sailors and captains."
+Facet,17,Mythic Revolt,Shelleys Verse Tragedy & Hemans Humanism,thematic_motif,"Focuses on Shelley's mythic rebellion and Hemans' exploration of human spirit, blood, and light."
+Facet,18,Christmas Bells,Lyricism & Holiday Merriment,thematic_motif,"The poems celebrate Christmas through joyful bells and music, reflecting holiday merriment and cultural traditions."
+Facet,19,Summer Devotions,Italianate Sonnets & Natural Reverie,thematic_motif,"The poems celebrate summer's magic, blue skies, and natural elements, blending sacred devotion with Italianate sonnet forms."
+Facet,20,Dream Visions,Aesthetic Dreamscape & Psychological Portraiture,thematic_motif,"The cluster centers on dream-themed poems exploring psychological and aesthetic realms, featuring prominent authors like Poe and Dunbar."
+Facet,21,Rose Devotion,Italianate Sonnets & Sacred Imagery,thematic_motif,"The poems center on the rose as a symbol of devotion and beauty, reflecting Italianate sonnet traditions and sacred imagery."
+Facet,22,Woodland Devotion,Italianate Sonnets & Nature Mysticism,thematic_motif,"The poems focus on sacred devotion through nature imagery, particularly trees and woods, reflecting Italianate sonnet traditions and mystical connections."
+Facet,23,Spoon River Epitaphs,Midwestern Monologues & Social Commentary,thematic_motif,"The poems focus on vernacular monologues set in Midwestern towns, critiquing social and economic issues."
+Facet,24,Arthurian Romance,Chivalric Myth And Medieval Kingship,thematic_motif,"The poems focus on medieval chivalric figures like Lancelot and King Arthur, emphasizing themes of courtly love and knightly honor."
+Facet,25,Divine Soliloquy,Prayer & Spiritual Solitude,thematic_motif,"The cluster emphasizes intimate prayer and spiritual contemplation, reflecting personal faith and existential struggle."
+Facet,26,Italian Tragedy,Verse Lament & Mythic Drama,thematic_motif,"The poems evoke themes of Italian historical and mythic tragedy, focusing on fallen glory and national lament."
+Facet,27,Vanity And Reason,Wisdom And Mortality,thematic_motif,"The poems explore themes of vanity, wisdom, and the transient nature of life, reflecting on human folly and mortality."
+Facet,28,Sleeping Solace,Aesthetic Personas & Decadence,thematic_motif,"The poems explore sleep as a balm for sorrow and a refuge from life's turmoil, reflecting aesthetic and decadent themes."
+Facet,29,Poets Artisan,Vernacular Monologue & Self-Reflection,thematic_motif,"Focuses on poets' self-reflection and the nature of poetry, emphasizing vernacular monologues and personal artistic identity."
+Facet,30,Erotic Lyrical Love,Romantic Intimacy & Desire,thematic_motif,"The poems focus on the intimate and passionate expressions of love, emphasizing physical and emotional intimacy."
+Facet,31,Autumnal Lament,Seasonal Elegy & Italianate Sonnets,thematic_motif,"The poems evoke autumn's melancholy through seasonal imagery and sonnet form, reflecting themes of aging and mortality."
+Facet,32,Whitmanesque Comradeship,Democratic Soul & Comradeship In Fate,thematic_motif,"The poems evoke a profound sense of maritime yearning and coastal solitude, emphasizing the sea's vastness and its emotional resonance."
+Facet,33,Youthful Contemplation,Age Reflections & Memento Mori,thematic_motif,"The poems explore the themes of youth, aging, and the transient nature of life, reflecting on personal growth and mortality."
+Facet,34,Lunar Portraiture,Aesthetic Persona & Decadence,thematic_motif,"The cluster focuses on poetic depictions of the moon, emphasizing aesthetic and decadent themes."
+Facet,35,Celestial Lyricism,Spiritual Illumination & Inner Light,thematic_motif,"The poems explore themes of spiritual enlightenment and the interplay between the mind, body, and soul through celestial imagery."
+Facet,36,Floral Devotion,Garden Imagery & Sacred Giving,thematic_motif,The poems emphasize floral imagery and the act of gift-giving as sacred expressions of devotion and love.
+Facet,37,Epping Satire,Hoods Realist Epitaphs & Rural Humor,thematic_motif,"Focuses on Thomas Hood's satirical rural scenes and epitaphs, capturing 1910s realist and humorous social commentary."
+Facet,38,Romantic Parting,Loves Farewell And Loss,thematic_motif,"The poems explore themes of love, loss, and farewell, emphasizing emotional depth and the pain of separation."
+Facet,39,Temporal Reflections,Poetic Meditation On Times Passage,thematic_motif,"The poems focus on the fleeting nature of time, using motifs like years, anniversaries, and temporal progression."
+Facet,40,Savage Hunt,Realist Epitaphs & Wilderness Pursuit,thematic_motif,The motif of the wild hunt and natural predators reflects realist themes of survival and social critique through nature imagery.
+Facet,41,American Patriotism,Whitmans Vision & Frontier Ideals,thematic_motif,"The poems emphasize themes of American identity, patriotism, and the pioneering spirit, centered around Whitman's vision of a unified nation."
+Facet,42,Home Lament,Domestic Longing & Farewell,thematic_motif,"The poems express profound themes of homecoming, familial longing, and farewell, anchored by Hemans' works from the 1820s."
+Facet,43,Romantic Woe,Loves Suffering And Devotion,thematic_motif,"The poems emphasize themes of passionate love and its attendant sorrows, reflecting the Romantic era's focus on emotional intensity and personal suffering."
+Facet,44,Spoon River Epitaphs,Midwestern Realism & Rural Tragedy,thematic_motif,"The poems focus on Midwestern characters and their poignant life stories through epitaphs, reflecting rural realism and tragedy."
+Facet,45,Infantile Lyrical,Childhood Innocence & Playful Verse,thematic_motif,"The poems focus on the innocence and playfulness of childhood, using endearing language and playful tone."
+Facet,46,Eulogic Desolation,Elegiac Mourning & Desolate Landscapes,thematic_motif,"The poems evoke a sense of loss and desolation, reflecting themes of elegiac mourning and bleak natural settings."
+Facet,47,Hiawatha Cycle,Longfellows Native American Epic,canonical_work_cycle,"The cluster is dominated by Longfellow's 'The Song of Hiawatha', featuring distinctive vocabulary and Native American motifs."
+Facet,48,Hopeful Pastoral,Seasonal Joy & Despair,thematic_motif,"The poems emphasize seasonal pastoral themes, focusing on hope, joy, and the transient nature of happiness."
+Facet,49,Village Tragedy,Local Realism & Rural Despair,thematic_motif,"The poems depict small-town and rural tragedies, focusing on personal and communal despair."
+Facet,50,Heavenly Invocation,Spiritual Quest & Divine Communication,thematic_motif,"The poems invoke spiritual realms and seek divine answers, reflecting a thematic focus on heavenly communication and visionary quests."
+SubMacro,M1.A,Romantic Allegory,"Mountain Lyricism, Lady Praise & Avian",thematic_motif,"Unites nature, chivalry, and symbolism in Romantic poetic expression."
+SubMacro,M1.B,Lunar Monologue,Aesthetic Persona & Social Commentary,thematic_motif,Unites aesthetic and social critique through lunar imagery and personal voice.
+SubMacro,M1.C,Vernacular Wisdom,"Vanity, Artisan Poet & Temporal Reflection",thematic_motif,"Unites motifs of human folly, poetic self-expression, and contemplation of time."
+SubMacro,M10.A,Holiday Dreams,Lyricism & Aesthetic Dreamscapes,thematic_motif,"Unites festive merriment with introspective dream visions, blending seasonal joy with psychological depth."
+SubMacro,M10.B,Woodland Devotion,Italianate Sonnets & Nature Mysticism,thematic_motif,"Unites nature mysticism with Italianate sonnet forms, focusing on woodland imagery."
+SubMacro,M11.A,Divine Garden,Religious Caution & Floral Devotion,thematic_motif,Unites religious warnings with floral imagery symbolizing transience and devotion.
+SubMacro,M11.B,Mythic Home,Arthurian Romance & Domestic Lament,thematic_motif,Unites medieval chivalric ideals with personal domestic longing.
+SubMacro,M11.C,Oceanic Longing,Maritime Yearning & Coastal Solitude,thematic_motif,Captures the pervasive theme of maritime yearning and coastal solitude in elegiac poetry.
+SubMacro,M12.A,Divine Soliloquy,Prayer & Spiritual Solitude,thematic_motif,Unites poems focusing on intimate communion with the divine through prayer and solitary reflection.
+SubMacro,M12.B,Maritime Solace,Oceanic Leadership & Aesthetic Rest,thematic_motif,"Unites themes of maritime navigation and restful slumber, reflecting serene and guiding forces."
+SubMacro,M12.C,Childhood Choruses,"Innocence, Play & Communal Song",thematic_motif,Unites themes of childhood innocence and playful verse with communal singing traditions.
+SubMacro,M13.A,Sacred Seasons,Elegiac Mourning & Summer Devotions,thematic_motif,Unites elegiac reflections on mortality with reverent observations of nature's beauty.
+SubMacro,M13.B,Mythic Revolt,Shelleys Tragedy & Hemans Humanism,thematic_motif,"Unites Shelley's mythic rebellion with Hemans' humanistic concerns, exploring divine and mortal conflicts."
+SubMacro,M2.A,Warfare Lament,Soldiers Farewell & Battle Loss,thematic_motif,Captures the sorrow and farewell in soldiers' experiences and battle losses.
+SubMacro,M2.B,Freedoms Call,Abolitionist Patriotism & Dialect,thematic_motif,Unites abolitionist themes with patriotic fervor and dialectic expression.
+SubMacro,M2.C,Mythic Lament,"Verse Lament, Italian Tragedy & Mythic",thematic_motif,Unites lamentation with mythic and tragic themes across diverse poetic forms.
+SubMacro,M3.A,Solar Devotions,"Dawn, Noon, Sunset",thematic_motif,Captures the cyclical nature of time through celestial imagery.
+SubMacro,M3.B,Winter Solitude,"Silence, Nature & Contemplation",thematic_motif,Captures the reflective and contemplative essence of winter's stillness.
+SubMacro,M4.A,Absurdist Satire,"Old Man, Snuffbox, Conduct",thematic_motif,Unites absurdist elements through satirical portrayal of aging and societal norms.
+SubMacro,M5.A,Storm Devotion,Natures Wrath & Sacred Faith,thematic_motif,Unites depictions of natural disasters with religious themes of faith and redemption.
+SubMacro,M5.B,Spring Devotion,Italianate Sonnets & Easter Renewal,thematic_motif,Captures seasonal renewal and religious symbolism in poetic form.
+SubMacro,M6.A,Nocturnal Romance,Reverie And Parting,thematic_motif,Unites night's introspection with the sorrow of farewell in pastoral settings.
+SubMacro,M6.B,Celestial Eros,Divine Love & Spiritual Desire,thematic_motif,"Unites celestial imagery with erotic themes, exploring divine and intimate aspects of love."
+SubMacro,M7.A,Elegiac Haunt,Haunted Dwelling & Autumnal Lament,thematic_motif,Unites elegiac themes of loss and decay in both haunted dwellings and autumnal settings.
+SubMacro,M7.B,Sacred Rose,Italianate Sonnets & Rural Epitaphs,thematic_motif,Unites sacred rose imagery with rural American realism through contrasting poetic traditions.
+SubMacro,M7.C,Wilderness Patriotism,Savage Hunt & Frontier Ideals,thematic_motif,Unites natural wilderness pursuit with American patriotic vision.
+SubMacro,M8.A,Avian Lyricism,"Music, Song, Natures Harmony",thematic_motif,Captures the poetic exploration of musical and natural themes through avian imagery.
+SubMacro,M9.A,Youthful Contemplation,Age Reflections & Memento Mori,thematic_motif,Captures poems reflecting on youth and aging through memento mori themes.
+SubMacro,M9.B,Epping Satire,Realist Epitaphs & Rural Humor,stylistic_vernacular,Captures the colloquial and humorous tone in rural settings.
+SubMacro,M9.C,Romantic Woe,Loves Suffering Devotion,thematic_motif,Captures the pervasive theme of love's pain and dedication in bohemian poetry.
+Macro,1,Romantic Allegory,Allegorical Romance & Lunar Monologue,thematic_motif,Explores symbolic narratives and lunar-themed introspection.
+Macro,2,Warfare Lament,"Warfare, Freedom, Mythic Lament",thematic_motif,"Captures the literary tradition of lamenting war, celebrating freedom, and invoking mythic themes."
+Macro,3,War & Freedom,"Soldiers, Slaves, & Liberty",thematic_motif,"Explores themes of military service, national freedom, and social emancipation."
+Macro,4,Absurdist Satire,Satirical Parody & Burlesque,thematic_motif,Explores absurdity through satirical and parodic critiques of societal norms and literary conventions.
+Macro,5,Seasonal Devotion,Storm & Spring Devotion,thematic_motif,Explores religious and emotional responses to seasonal changes.
+Macro,6,Divine Romance,Nocturnal Eros & Celestial Love,thematic_motif,Explores spiritual and romantic themes intertwined with celestial and nocturnal imagery.
+Macro,7,Elegiac Love,"Elegy, Sacred Rose, Patriotism",thematic_motif,"Explores themes of love, loss, and nostalgia through elegiac, sacred, and patriotic motifs."
+Macro,8,Maritime Lyricism,Seafaring Ballads & Nautical Verse,thematic_motif,Captures the essence of maritime themes in lyrical poetry.
+Macro,9,Nocturnal Reflection,"Dreams, Sleep & Satire",thematic_motif,"Explores themes of nighttime, dreams, and satire in English poetry."
+Macro,10,Mountain Lullabies,Holiday Dreams & Woodland Devotion,thematic_motif,Poetic exploration of natural landscapes and emotional farewells.
+Macro,11,Mythic Dwelling,"Divine Garden, Mythic Home, Oceanic Longing",thematic_motif,Explores mystical and symbolic representations of homes and natural spaces in poetry.
+Macro,12,Sacred Solos,"Divine Soliloquy, Maritime Solace, Childhood Choruses",thematic_motif,"Captures religious, maritime, and childhood themes through poetic solos and choruses."
+Macro,13,Seasonal Myth,Sacred Seasons & Mythic Revolt,thematic_motif,Explores cyclical natural themes intertwined with religious and mythological narratives.

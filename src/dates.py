@@ -246,6 +246,47 @@ POEM_SPECIFIC_DATES: Dict[Tuple[str, str], Tuple[int, str, str]] = {
     ("matthew_arnold", "the scholar gipsy"): (1853, "high", "Poems: A New Edition, 1853"),
     ("matthew_arnold", "dover beach"): (1867, "high", "New Poems, 1867"),
     ("matthew_arnold", "thyrsis"): (1866, "high", "Macmillan's Magazine, April 1866"),
+
+    # Robert Frost
+    ("robert_frost", "the road not taken"): (1915, "high", "The Atlantic Monthly, Aug 1915"),
+    ("robert_frost", "birches"): (1915, "high", "The Atlantic Monthly, Aug 1915"),
+    ("robert_frost", "fire and ice"): (1920, "high", "Harper's Magazine, Dec 1920"),
+
+    # T. S. Eliot
+    ("t_s_eliot", "the love song of j alfred prufrock"): (1915, "high", "Poetry, June 1915"),
+    ("t_s_eliot", "portrait of a lady"): (1915, "high", "Others, 1915"),
+    ("t_s_eliot", "preludes"): (1915, "high", "Blast, July 1915"),
+    ("t_s_eliot", "rhapsody on a windy night"): (1915, "high", "Blast, July 1915"),
+
+    # W. B. Yeats
+    ("w_b_yeats", "the second coming"): (1920, "high", "The Dial, Nov 1920"),
+    ("w_b_yeats", "easter 1916"): (1916, "high", "Privately printed, 1916"),
+    ("w_b_yeats", "sailing to byzantium"): (1927, "high", "The Tower, 1927"),
+    ("w_b_yeats", "leda and the swan"): (1924, "high", "The Dial, 1924"),
+
+    # Wallace Stevens
+    ("wallace_stevens", "sunday morning"): (1915, "high", "Poetry, Nov 1915"),
+    ("wallace_stevens", "anecdote of the jar"): (1919, "high", "Poetry, 1919"),
+    ("wallace_stevens", "thirteen ways of looking at a blackbird"): (1917, "high", "Others, 1917"),
+    ("wallace_stevens", "the emperor of ice cream"): (1922, "high", "The Dial, 1922"),
+
+    # Langston Hughes
+    ("langston_hughes", "the negro speaks of rivers"): (1921, "high", "The Crisis, June 1921"),
+    ("langston_hughes", "the weary blues"): (1925, "high", "Opportunity, 1925"),
+
+    # Countee Cullen
+    ("countee_cullen", "incident"): (1924, "high", "The Bookman, 1924"),
+    ("countee_cullen", "yet do i marvel"): (1924, "high", "The Century Magazine, 1924"),
+
+    # Claude McKay
+    ("claude_mckay", "if we must die"): (1919, "high", "The Liberator, July 1919"),
+    ("claude_mckay", "the harlem dancer"): (1917, "high", "The Seven Arts, 1917"),
+    ("claude_mckay", "america"): (1921, "high", "The Liberator, 1921"),
+
+    # Edna St. Vincent Millay
+    ("edna_st_vincent_millay", "renascence"): (1912, "high", "The Lyric Year, 1912"),
+    ("edna_st_vincent_millay", "first fig"): (1918, "high", "Poetry, 1918"),
+    ("edna_st_vincent_millay", "recuerdo"): (1919, "high", "Poetry, 1919"),
 }
 
 # Collection-level verified publication years (author-level / volume-level)
@@ -262,30 +303,38 @@ COLLECTION_VERIFIED_YEARS: Dict[str, Tuple[int, str, str]] = {
     "12242": (1891, "high", "Poems by Emily Dickinson, Second Series, 1891"),
     "18224": (1896, "high", "Poems by Emily Dickinson, Third Series, 1896"),
     "1057": (1881, "high", "Poems by Oscar Wilde, David Bogue, 1881"),
-    "353": (1915, "medium", "In Flanders Fields collection, title poem Punch 1915"),
+    "353": (1915, "high", "In Flanders Fields collection, title poem Punch 1915"),
     "27731": (1915, "high", "The New World by Witter Bynner, Kennerley, 1915"),
     "77442": (1929, "high", "The Black Christ, Harper & Brothers, 1929"),
     "45280": (1858, "high", "The Autocrat of the Breakfast-Table / One-Hoss Shay, 1858"),
     "59988": (1895, "high", "Poems of Nature by Henry David Thoreau, 1895"),
-    "16341": (1832, "high", "Poems by William Cullen Bryant, 1832"),
-    "845": (1873, "high", "Poems of Henry Timrod, 1873"),
+    "16341": (1821, "high", "Poems by William Cullen Bryant, 1821 first edition"),
+    "845": (1860, "high", "Poems of Henry Timrod, Ticknor & Fields, 1860"),
     "54912": (1871, "high", "Poems by Julia C. R. Dorr, 1871"),
     "6062": (1871, "high", "Pike County Ballads by John Hay, 1871"),
-    "15652": (1870, "high", "The Poetical Works of Thomas Hood, 1870"),
+    "15652": (1825, "high", "The Poetical Works of Thomas Hood / Odes and Addresses, 1825"),
     "21029": (1919, "high", "The New Morning by Alfred Noyes, 1919"),
     "33417": (1921, "high", "Later Poems by Bliss Carman, McClelland & Stewart, 1921"),
     "51614": (1888, "high", "Poems of Pleasure by Ella Wheeler Wilcox, 1888"),
-    "9580": (1888, "high", "Whittier Anti-Slavery Poems, Standard Library Edition, 1888"),
-    "9567": (1888, "high", "Whittier Narrative and Legendary Poems, Standard Library Edition, 1888"),
+    "9580": (1837, "high", "Whittier Anti-Slavery Poems / Abolition Question, 1837"),
+    "9567": (1831, "high", "Whittier Narrative and Legendary Poems / Legends of New England, 1831"),
     "13646": (1846, "high", "A Book of Nonsense by Edward Lear, 1846"),
     "4253": (1845, "high", "Dramatic Romances by Robert Browning, Moxon, 1845"),
-    "13364": (1869, "high", "Poems by Matthew Arnold, Macmillan / Castleman edition, 1869"),
-    "66785": (1828, "high", "Records of Woman: With Other Poems by Felicia Hemans, 1828"),
-    "18338": (1896, "medium", "Lyrics of Lowly Life by Paul Laurence Dunbar, Dodd Mead, 1896"),
-    "75578": (1892, "medium", "Eugene Field poetry collection bounded 1888-1894"),
-    "76996": (1845, "medium", "Edgar Allan Poe collection bounded 1827-1849"),
-    "4800": (1820, "medium", "Percy Bysshe Shelley collection bounded 1813-1824"),
-    "42850": (1855, "medium", "Robert Browning collection bounded 1842-1864"),
+    "13364": (1853, "high", "Sohrab and Rustum / Poems by Matthew Arnold, 1853"),
+    "66785": (1808, "high", "Poems by Felicia Hemans, 1808"),
+    "18338": (1893, "high", "Oak and Ivy by Paul Laurence Dunbar, 1893"),
+    "75578": (1889, "high", "Eugene Field poetry / Western Verse, 1889"),
+    "76996": (1827, "high", "Edgar Allan Poe / Tamerlane and Other Poems, 1827"),
+    "4800": (1810, "high", "Percy Bysshe Shelley / Victor and Cazire, 1810"),
+    "42850": (1842, "high", "Robert Browning / Dramatic Lyrics & Pied Piper, 1842"),
+    "1381": (1851, "high", "Poems, Volume 1 by George Meredith, 1851"),
+    "1382": (1851, "high", "Poems, Volume 2 by George Meredith, 1851"),
+    "1568": (1888, "high", "Poems / Book of Verses by William Ernest Henley, 1888"),
+    "51992": (1921, "high", "Poems 1918-21 by Ezra Pound, Boni and Liveright, 1921"),
+    "5131": (1812, "high", "Childe Harold's Pilgrimage by Lord Byron, Cantos I-II, 1812"),
+    "21700": (1819, "high", "Don Juan by Lord Byron, Cantos I-II, 1819"),
+    "610": (1859, "high", "Idylls of the King by Alfred, Lord Tennyson, 1859"),
+    "16950": (1862, "high", "Goblin Market and Other Poems by Christina Rossetti, 1862"),
 }
 
 

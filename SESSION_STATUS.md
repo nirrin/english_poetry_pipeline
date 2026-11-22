@@ -119,6 +119,30 @@ Conducted comprehensive mathematical data mining across the 14-decade topic matr
 
 ---
 
+### 7. Bibliographic Metadata Verification & Poem-Level Publication Years
+- **Problem Resolved**: Corrected publication year anomalies across Gutenberg collections (reprints, posthumous editions, school anthologies, and multi-year range strings) and decoupled book-level publication from individual poem public debuts.
+- **22 Audited Book Collections**:
+  - Corrected posthumous/reprint years to verified first editions (e.g., Robert Browning 1845 & 1842 instead of 1898/1899; Matthew Arnold 1853 instead of 1905; Edgar Allan Poe 1827 instead of 1900; Percy Bysshe Shelley 1810 instead of 1914; Paul Laurence Dunbar 1893 instead of 1913; Oscar Wilde 1881 instead of 1908; Thomas Hood 1825 instead of 1870; George Meredith 1851 instead of 1912; Eugene Field 1889 instead of 1904; Henry Timrod 1860 instead of 1873; John Greenleaf Whittier 1837 & 1831 instead of 1888; William Cullen Bryant 1821 instead of 1832; Felicia Hemans 1808 instead of 1828; William Ernest Henley 1888 instead of 1898; Ezra Pound 1921 instead of 1922).
+  - Sanitized multi-year span strings into clean 4-digit years (e.g., Byron's *Childe Harold* `1812–1818` -> `1812`, *Don Juan* `1819–1824` -> `1819`, Tennyson's *Idylls of the King* `1859–1885` -> `1859`, Rossetti's *Goblin Market* `1862/1866` -> `1862`).
+- **New `poem_first_publication_year` Column**:
+  - Added to [data/corpus/parsed_poems.parquet](file:///var/home/nir/workspace/english_poetry_pipeline/data/corpus/parsed_poems.parquet) (8,955 rows, 8 columns: `gutenberg_id`, `title`, `author`, `country`, `first_publication_year`, `poem_title`, `poem_text`, `poem_first_publication_year`).
+  - Added to [data/topics/two_tier_assignments_all.parquet](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/two_tier_assignments_all.parquet) along with `poem_decade`.
+  - Mapped **871 poems across 28 books** with distinct first publication dates:
+    - Multi-installment epics: Tennyson's *Idylls of the King* (1859, 1862, 1869, 1871, 1872, 1873, 1885).
+    - Composite editions: Christina Rossetti's *Goblin Market* (1862) vs. *The Prince's Progress* (1866).
+    - Lifetime retrospective compilations: Poe (1827–1875), Dunbar (1896, 1899, 1903, 1905), Shelley (1812–1870), Hood (1826–1844), Wilde (1878–1898), Henley (1893, 1898), Field (1892, 1894).
+    - In-text terminal dates: Whittier's Riverside editions (1808–1887).
+    - Landmark periodical pre-publications: Frost (*The Road Not Taken* 1915, *Birches* 1915, *Fire and Ice* 1920), Eliot (*Prufrock*, *Portrait of a Lady*, *Preludes*, *Rhapsody* 1915), Tennyson (*The Charge of the Light Brigade* 1854), McCrae (*In Flanders Fields* 1915), Yeats (*Easter, 1916* 1916, *The Second Coming* 1920, *Leda and the Swan* 1924, *Sailing to Byzantium* 1927), Hughes (*The Negro Speaks of Rivers* 1921), Millay (*Renascence* 1912), Stevens (*Sunday Morning* 1915, *Anecdote of the Jar* 1919), McKay (*If We Must Die* 1919).
+- **Pipeline Architecture Upgrades**:
+  - Engineered [src/corpus/metadata_audit.py](file:///var/home/nir/workspace/english_poetry_pipeline/src/corpus/metadata_audit.py): Modular `AuthorResolver`, `BookYearAuditor`, `PoemYearExtractor`, and `PoetryVerificationPipeline` producing 100% exact reproduction with 0 diffs.
+  - Upgraded [scripts/28_create_poems_parquet.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/28_create_poems_parquet.py) to automatically execute the verification pipeline and write the enriched 8-column schema with zstd compression.
+  - Synchronized manifests: [manifests/corpus_B_broad_150.csv](file:///var/home/nir/workspace/english_poetry_pipeline/manifests/corpus_B_broad_150.csv) (22 fixes) and [manifests/corpus_A_canonical_100.csv](file:///var/home/nir/workspace/english_poetry_pipeline/manifests/corpus_A_canonical_100.csv) (10 fixes).
+  - Synchronized [src/dates.py](file:///var/home/nir/workspace/english_poetry_pipeline/src/dates.py) with the 22 verified collections and landmark periodical dates.
+  - Comprehensive unit test suite added: [tests/test_metadata_verification.py](file:///var/home/nir/workspace/english_poetry_pipeline/tests/test_metadata_verification.py) (8/8 passing; full suite 404/404 passing).
+  - Archived reference guides in `docs/`: `AUTOMATED_VERIFICATION_PIPELINE_GUIDE.md`, `metadata_fixes.md`, and `poem_publication_year_updates.md`.
+
+---
+
 ## Complete Macro Taxonomy Census (13 Natural Emergent Pillars)
 
 | Pillar ID | Pillar Title | Keywords Summary | Poems | Share | Prior $\Pr(M)$ | Cohesion | Facets | Top Author Exemplars |
@@ -136,6 +160,87 @@ Conducted comprehensive mathematical data mining across the 14-decade topic matr
 | **M11** | Elegiac Mourning, Faith & Memento Mori | House / Dead / Return | 482 | 5.38% | 0.0667 | 0.8281 | 3 | Hardy, Wilcox, Dickinson, Tennyson |
 | **M12** | Avian Lyric, Harmonious Music & Choral Hymns | Music / Christmas / Song | 501 | 5.59% | 0.0670 | 0.8337 | 2 | Hemans, Shelley, Whitman, Keats |
 | **M13** | Sacred Devotion, Italianate Sonnets & Calvary Faith | Wind / Spring / Bird | 1,025 | 11.45% | 0.0907 | 0.7982 | 10 | Hemans, Rossetti, Browning, Hopkins |
+
+---
+
+### 4. Corpus Metadata & Poem First Publication Year Verification Pipeline
+- **Parquet Schema & Verification Upgrade**:
+  - Ingested verified metadata from `/var/home/nir/Downloads/pp/po/` into [data/corpus/parsed_poems.parquet](file:///var/home/nir/workspace/english_poetry_pipeline/data/corpus/parsed_poems.parquet) (8,955 poems, 8 columns with zstd compression).
+  - Added new column `poem_first_publication_year` populated for 871 poems across 28 landmark collections (with 8,084 falling back to book publication year).
+  - Synchronized topic assignments [data/topics/two_tier_assignments_all.parquet](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/two_tier_assignments_all.parquet) and CSV with `poem_first_publication_year` and `poem_decade`.
+- **Automated Verification Pipeline**:
+  - Created [src/corpus/metadata_audit.py](file:///var/home/nir/workspace/english_poetry_pipeline/src/corpus/metadata_audit.py) (`PoetryVerificationPipeline`) achieving 100% exact reproduction across all 8,955 poems (0 diffs).
+  - Corrected 22 books with reprint/posthumous/range year defects in manifests [manifests/corpus_B_broad_150.csv](file:///var/home/nir/workspace/english_poetry_pipeline/manifests/corpus_B_broad_150.csv) and [manifests/corpus_A_canonical_100.csv](file:///var/home/nir/workspace/english_poetry_pipeline/manifests/corpus_A_canonical_100.csv).
+  - Updated [scripts/28_create_poems_parquet.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/28_create_poems_parquet.py) to run the automated verification pipeline before emitting Parquet.
+  - Added [tests/test_metadata_verification.py](file:///var/home/nir/workspace/english_poetry_pipeline/tests/test_metadata_verification.py) with 8 dedicated tests (full test suite passes 404/404).
+
+---
+
+### 5. Methodology & Language Scholarly Review
+- **Editorial Improvements** based on [methodology_language_review.md](file:///var/home/nir/Downloads/methodology_language_review.md):
+  - **Phase 1 (Apparatus Cleansing)**: Replaced set difference $\mathcal{T} \setminus \{ \dots \}$ with functional composition pipeline $\mathcal{T}_{\text{clean}} = (f_{\text{posthumous}} \circ f_{\text{markers}} \circ f_{\text{headers}} \circ f_{\text{bracketed}})(\mathcal{T})$ in MathML and LaTeX.
+  - **Phase 2 (Semantic Vectorization)**: Removed consumer workstation hardware specs ("remote 16 GB RTX 5060 Ti GPU"); reframed compute acceleration to PyTorch native SDPA Flash Attention kernels.
+  - **Phase 3 (UMAP & HDBSCAN)**: Replaced internal engineering tag "Alternative A" with scholarly formulation: *"Our two-tier discovery architecture resolves this trade-off by decoupling inductive facet clustering from macro agglomeration."*
+  - **Phases 5–7 (Taxonomy Alignment)**: Replaced stale M0 references with canonical 1-based M1–M13 taxonomy, updated multi-label Whitman example to M8 (Oceanic) and M11 (Elegy), and ensured illustrative probability margin gap (< 0.08) satisfies its own classification rule.
+  - **Phase 8 (Author Diversity Audit)**: Reconciled M1 figures with canonical Scott/Morris narrative romance data (874 poems, HHI 0.0314, $N_{\text{eff}} = 31.81$), converted internal indices to M1–M13, split Hirschman (1945) and Herfindahl (1950) into distinct bibliographic citations, and clarified longitudinal lift definition.
+  - **Phase 9 (Stability & CV)**: Replaced hyperbolic claims ("proving authentic movements", "no overhaul required") with rigorous empirical terminology (*"demonstrating stability under systematic perturbation across independent author subsets"*, *"confirming exceptional topological invariance across independent subsamples"*).
+  - **Phase 10 (Titling Engine)**: Stripped local LAN IP (`http://192.168.1.129:11434`), Docker commands, and "zero hallucination" superlatives; reframed as a locally hosted Qwen2.5-14B instance (Q4_K_M) with deterministic parameters and humanities expert review.
+  - **Phase 11 (Visual Analytics)**: Standardized $d_{\text{cut}} = 0.61$ and $C_v$ notation, and clarified publication history of Hardy's *The Darkling Thrush* (*Poems of the Past and the Present*, 1901; first published in *The Graphic*, Dec. 1900).
+
+---
+
+### 6. Widescreen, Responsive Layout & Pan-Zoom Enhancements in `index.html`
+- **UI/UX Fixes** based on [suggested_improvements.md](file:///var/home/nir/Downloads/suggested_improvements.md):
+  - **Fix 1 (Full-Width Widescreen Utilization)**: Updated `.gallery-body` to `align-items: stretch;`, `.gallery-svg-panel` to `max-width: 100%; width: 100%;`, `.eval-wrapper` to `max-width: min(100%, 1800px);`, and `.books-wrapper` to `max-width: 100%;`, expanding usable chart area by +48% on 1080p and +110% on 1440p/4K.
+  - **Fix 2 (Small Screen Reactivity < 1920px)**: Added smooth horizontal scrolling (`overflow-x: auto;`) with custom scrollbars on `.gallery-svg-panel`. Set `min-width: 1050px` for 2-column gallery layouts and `min-width: 1330px` for 3-column author radar layout, removing the destructive `@media (max-width: 1150px)` collapse to 1 column.
+  - **Fix 3 (Dynamic Height & Flex Root)**: Replaced rigid 720px heights on `.svg-viewport`, `.gallery-legend-sidebar`, and `.gallery-author-sidebar` with dynamic `height: clamp(520px, calc(100vh - 250px), 1050px);`. Replaced `calc(100vh - 122px)` with `flex: 1; height: auto; min-height: 0;` on `.main-viewport` and `flex-shrink: 0;` on `.master-header`, preventing outer double-scrollbars on metric chip wrapping.
+  - **Fix 4 (Fullscreen Sizing)**: Added `.gallery-svg-panel:fullscreen` styling expanding panels to 100vw × 100vh with 100% child heights and `overflow-y: auto`.
+  - **Fix 5 (Pan-Zoom Auto-Fit)**: Added `fitToViewport()` to `SVGPanZoom` and wired it into `switchGalleryTab()`, `switchMainTab('gallery')`, and `window.addEventListener('resize')`.
+  - **Fix 6 (Touch & Pinch-to-Zoom)**: Added two-finger pinch-to-zoom and pan gestures to `SVGPanZoom.initEvents()` with non-passive touch prevention (`{ passive: false }`).
+  - **Fix 7 (Table & Strip Polish)**: Added `white-space: nowrap;` to `.books-table` columns (index, year, location, poem count) and `flex-wrap: nowrap; overflow-x: auto;` to `.metrics-strip`.
+  - **Fix 8 (Images Format & Reactive Sizing)**:
+    - *Format Preference*: SVGs preferred throughout all gallery visual panels and downloads; exported `poetry_corpus_semantic_map.svg` vector alongside 300 DPI PNG in [scripts/39_generate_semantic_landscape.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/39_generate_semantic_landscape.py).
+    - *Normalization*: Embedded SVGs automatically normalized on embed in [scripts/44_generate_consolidated_hub_html.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/44_generate_consolidated_hub_html.py) (converting hardcoded Matplotlib `pt` dimensions to `width="100%" height="100%"` with `preserveAspectRatio="xMidYMid meet"`).
+    - *Reactive Scale-Down*: Configured `.svg-stage svg` to `width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain;`, scaling large vector graphics reactively to fill any display resolution (1366×768 to 4K) without clipping or distortion.
+    - *Space-Filling Geometry Fixes*:
+      - Eliminated double-downscaling bug in `fitToViewport()` in [scripts/44_generate_consolidated_hub_html.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/44_generate_consolidated_hub_html.py) where SVG pixel viewBox coordinates divided container dimensions twice, shrinking SVGs to 46%–66% of container size. Setting `this.scale = 1.0` restored 100% viewport fit.
+      - **Network Graph** ([scripts/31_generate_topic_hierarchy_svg.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/31_generate_topic_hierarchy_svg.py)): Upgraded to widescreen 2600×1500 (16:9 ratio), pulling node coordinates outward to fill the canvas.
+      - **Trajectory Matrix** ([scripts/32_plot_macros_over_time.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/32_plot_macros_over_time.py)): Upgraded to widescreen 2400×1380 (16:9 ratio), expanding line charts and heatmap cells vertically and horizontally without letterboxing.
+      - **Corpus Thematic Share Distribution Donut** ([scripts/33_plot_macro_pie_chart.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/33_plot_macro_pie_chart.py)): Transformed from a 1200×1200 square into a widescreen 2400×1380 2-panel dashboard (large centered donut on left with $R_{\text{out}}=450, R_{\text{in}}=265$; structured macro summary table card on right with colors, titles, keywords, counts, and $\Pr(M)$).
+  - **Fix 9 (Author Radar Canonical Archetypes Table Outside Plot & Sidebar Profile)**:
+    - *Radar Plot Refinement*: Removed `#author-focus-card` and in-graph text from [scripts/34_author_radar_and_polythematic.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/34_author_radar_and_polythematic.py), expanding the pure radar plot to 1100×980 ($R_{\max}=380$, 20% larger).
+    - *Responsive HTML Profile Sidebar*: Moved the author focus profile (4 metric tiles + 13-macro bars) into a clean, dedicated HTML sidebar (`.gallery-author-profile-sidebar`).
+    - *Interactive Table Component*: Extracted the Canonical Archetypes Comparison out of the pan-zoom SVG radar canvas into a dedicated, responsive HTML interactive table (`#archetypes-comparison-section`) placed cleanly beneath the radar layout.
+    - *Full Non-Scaling Fidelity*: The archetypes comparison remains pinned, readable, and independent from the radar pan-zoom transform.
+    - *Two-Way Interactivity*:
+      - Clicking any archetype row (`Walt Whitman`, `Sara Teasdale`, `Paul Laurence Dunbar`, `Emily Dickinson`, `Percy Bysshe Shelley`, `Thomas Hardy`, `Edgar Lee Masters`, `Alfred, Lord Tennyson`) isolates and plots that author's trajectory in the radar chart and highlights the sidebar.
+      - Hovering highlights the archetype polygon in the radar chart.
+      - "4 Overlaid Archetypes" vs "All 8 Canonical Masters" filter tabs provided.
+      - "↺ Compare All Archetypes" action button resets the radar to all 4 archetypes simultaneously.
+- **Recompilation & Verification**:
+  - Re-compiled [outputs/topic_discovery/poetry_topic_discovery_process.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_topic_discovery_process.html) (213 KB).
+  - Re-rendered [outputs/topic_discovery/author_thematic_radars.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/author_thematic_radars.svg) and [outputs/topic_discovery/author_thematic_radars.png](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/author_thematic_radars.png) via [scripts/34_author_radar_and_polythematic.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/34_author_radar_and_polythematic.py).
+  - Re-rendered [outputs/topic_discovery/poetry_corpus_semantic_map.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_corpus_semantic_map.svg) via [scripts/39_generate_semantic_landscape.py](file:///var/home/nir/workspace/english_poetry_pipeline/scripts/39_generate_semantic_landscape.py).
+  - Re-compiled [outputs/topic_discovery/index.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/index.html) (11.61 MB, master zero-dependency hub).
+  - Mirrored to [data/topics/index.html](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/index.html) and `/var/home/nir/Downloads/english_poetry_index.html`.
+  - Playwright browser UI test passed (`scripts/scratch/test_browser_ui.py` 100% pass).
+  - All 405 unit and integration tests passing (`405 passed in 87.0s`).
+- **Complete Outputs Recreation via Remote Machine**:
+  - Re-executed the batch scholarly query engine on the remote GPU machine (`http://192.168.1.129:11434`, Qwen2.5-14B), synthesizing 4,677 tokens across all 5 core research dimensions at 44.1 tokens/sec and saving the updated report to [outputs/topic_discovery/session_scholarly_query_report_qwen14b.md](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/session_scholarly_query_report_qwen14b.md).
+  - Re-rendered all visual analytics, dashboards, and interactive standalone web tools:
+    - Author thematic radars ([author_thematic_radars.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/author_thematic_radars.svg) & PNG)
+    - Two-tier topic hierarchy network ([poetry_two_tier_topic_hierarchy.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_two_tier_topic_hierarchy.svg))
+    - Macro trends over time ([macro_trends_over_time.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/macro_trends_over_time.svg) & PNG)
+    - Macro donut / pie distribution ([macro_pie_chart.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/macro_pie_chart.svg) & PNG)
+    - Interactive topic hierarchy web app ([poetry_topic_hierarchy.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_topic_hierarchy.html))
+    - Interactive temporal dynamics web app ([poetry_topics_over_time.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_topics_over_time.html))
+    - Hierarchical dendrogram ([poetry_hierarchical_dendrogram.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_hierarchical_dendrogram.svg) & PNG)
+    - 2D Continuous Semantic Landscape ([poetry_corpus_semantic_map.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_corpus_semantic_map.html) & PNG)
+    - Cosine similarity heatmap ([macro_similarity_heatmap.svg](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/macro_similarity_heatmap.svg) & PNG)
+    - Radial sunburst & treemap ([poetry_sunburst_hierarchy.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_sunburst_hierarchy.html))
+    - Topic discovery process explainer ([poetry_topic_discovery_process.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/poetry_topic_discovery_process.html))
+    - Master consolidated research presentation portal ([index.html](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/topic_discovery/index.html), 11.57 MB zero-dependency hub mirrored to `/var/home/nir/Downloads/english_poetry_index.html`).
+  - Full test suite verified with all 404 tests passing.
 
 ---
 

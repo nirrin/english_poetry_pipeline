@@ -30,6 +30,7 @@ data/topics/*_scores_long.csv
 .DS_Store
 Thumbs.db
 *.log
+*.bak
 .env
 .env.*
 

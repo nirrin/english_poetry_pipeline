@@ -238,7 +238,7 @@ print(f"Saved PNG publication figure to {png_path} ({png_path.stat().st_size:,} 
 print("Generating interactive standalone SVG dashboard...")
 
 SVG_WIDTH = 2400
-SVG_HEIGHT = 1650
+SVG_HEIGHT = 1380
 
 svg_lines = []
 svg_lines.append('<?xml version="1.0" encoding="UTF-8"?>')
@@ -261,7 +261,7 @@ svg_lines.append('''  <style>
 svg_lines.append('</defs>')
 
 # Header
-svg_lines.append('<g id="header" transform="translate(60, 65)">')
+svg_lines.append('<g id="header" transform="translate(60, 55)">')
 svg_lines.append('  <text x="0" y="0" font-size="28" font-weight="800" fill="#F8FAFC" letter-spacing="-0.5">TEMPORAL TRAJECTORIES OF HISTORICAL ENGLISH POETRY (1798–1929)</text>')
 svg_lines.append(f'  <text x="0" y="24" font-size="14" font-weight="500" fill="#94A3B8">Decadal Dynamics of {n_macros} Macro Thematic Pillars across 8,955 Canonical Poems • Normalized Market Shares and Relative Historical Enrichment</text>')
 svg_lines.append('</g>')
@@ -270,19 +270,19 @@ svg_lines.append('</g>')
 # Left Chart: Multi-Line Trajectory Chart (Decadal Share P(Macro | Decade))
 # ------------------------------------------------------------------------------
 CHART_X = 60
-CHART_Y = 130
+CHART_Y = 110
 CHART_W = 2280
-CHART_H = 720
+CHART_H = 580
 
 svg_lines.append(f'<g id="line_chart" transform="translate({CHART_X}, {CHART_Y})">')
 svg_lines.append(f'  <rect width="{CHART_W}" height="{CHART_H}" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" filter="url(#shadow)"/>')
-svg_lines.append('  <text x="30" y="38" font-size="16" font-weight="700" fill="#F8FAFC">A. Decadal Thematic Trajectories (% Share within Decade)</text>')
-svg_lines.append('  <text x="30" y="56" font-size="11" font-weight="400" fill="#64748B">Shows how the thematic landscape shifted from Romantic Epic &amp; Odes to Victorian Whimsy and Modern Realism</text>')
+svg_lines.append('  <text x="30" y="36" font-size="16" font-weight="700" fill="#F8FAFC">A. Decadal Thematic Trajectories (% Share within Decade)</text>')
+svg_lines.append('  <text x="30" y="54" font-size="11" font-weight="400" fill="#64748B">Shows how the thematic landscape shifted from Romantic Epic &amp; Odes to Victorian Whimsy and Modern Realism</text>')
 
 PLOT_PAD_L = 70
 PLOT_PAD_R = 50
-PLOT_PAD_T = 90
-PLOT_PAD_B = 60
+PLOT_PAD_T = 75
+PLOT_PAD_B = 55
 PW = CHART_W - PLOT_PAD_L - PLOT_PAD_R
 PH = CHART_H - PLOT_PAD_T - PLOT_PAD_B
 
@@ -335,19 +335,19 @@ svg_lines.append('</g>')
 # Bottom Panel: Relative Historical Enrichment Heatmap Matrix
 # ------------------------------------------------------------------------------
 HEAT_X = 60
-HEAT_Y = 880
+HEAT_Y = 720
 HEAT_W = 2280
-HEAT_H = 710
+HEAT_H = 610
 
 svg_lines.append(f'<g id="heatmap_panel" transform="translate({HEAT_X}, {HEAT_Y})">')
 svg_lines.append(f'  <rect width="{HEAT_W}" height="{HEAT_H}" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" filter="url(#shadow)"/>')
-svg_lines.append('  <text x="30" y="38" font-size="16" font-weight="700" fill="#F8FAFC">B. Historical Relative Enrichment Lift Heatmap Matrix ($R_{k, d} = \\Pr(d \\mid k) / \\Pr(d)$)</text>')
-svg_lines.append('  <text x="30" y="56" font-size="11" font-weight="400" fill="#64748B">Identifies the specific decade where each poetic movement was uniquely concentrated relative to global corpus volume</text>')
+svg_lines.append('  <text x="30" y="36" font-size="16" font-weight="700" fill="#F8FAFC">B. Historical Relative Enrichment Lift Heatmap Matrix ($R_{k, d} = \\Pr(d \\mid k) / \\Pr(d)$)</text>')
+svg_lines.append('  <text x="30" y="54" font-size="11" font-weight="400" fill="#64748B">Identifies the specific decade where each poetic movement was uniquely concentrated relative to global corpus volume</text>')
 
 H_PAD_L = 360
 H_PAD_R = 40
-H_PAD_T = 90
-H_PAD_B = 50
+H_PAD_T = 78
+H_PAD_B = 35
 HW = HEAT_W - H_PAD_L - H_PAD_R
 HH = HEAT_H - H_PAD_T - H_PAD_B
 

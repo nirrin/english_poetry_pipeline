@@ -39,6 +39,7 @@ EMB_NPY = EMB_NPY_JINA if EMB_NPY_JINA.exists() else (CACHE_DIR / "parsed_poems_
 COORDS_NPY = CACHE_DIR / "umap_2d_embeddings_jina_v3.npy" if EMB_NPY == EMB_NPY_JINA else (CACHE_DIR / "umap_2d_embeddings.npy")
 
 PNG_PATH = OUTPUT_DIR / "poetry_corpus_semantic_map.png"
+SVG_PATH = OUTPUT_DIR / "poetry_corpus_semantic_map.svg"
 HTML_PATH = OUTPUT_DIR / "poetry_corpus_semantic_map.html"
 
 # Project Official 13-Macro Color Palette (1-based: M1..M13)
@@ -209,6 +210,10 @@ def generate_static_png(
     plt.subplots_adjust(left=0.06, right=0.76, top=0.92, bottom=0.08)
     logger.info("Saving PNG map to %s...", PNG_PATH)
     fig.savefig(PNG_PATH, dpi=300, facecolor=fig.get_facecolor(), edgecolor="none")
+    logger.info("Saving vector SVG map to %s...", SVG_PATH)
+    fig.savefig(SVG_PATH, format="svg", facecolor=fig.get_facecolor(), edgecolor="none")
+    # Mirror SVG to DATA_DIR
+    (DATA_DIR / "poetry_corpus_semantic_map.svg").write_text(SVG_PATH.read_text(encoding="utf-8"), encoding="utf-8")
     plt.close(fig)
 
 
