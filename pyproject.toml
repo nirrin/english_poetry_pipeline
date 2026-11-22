@@ -26,7 +26,7 @@ filterwarnings = ["error::pytest.PytestUnknownMarkWarning"]
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["poetry_pipeline*", "src*"]
+include = ["src*"]
 
 [tool.setuptools.package-data]
 "src.corpus" = ["review13_sources.json", "book_profiles.json"]

@@ -13,7 +13,9 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def test_packaged_profile_matches_manifest():
-    assert json.loads((ROOT/'src/corpus/book_profiles.json').read_text())==json.loads((ROOT/'manifests/integrity/book_profiles.json').read_text())
+    manifest_path = ROOT / 'manifests/integrity/book_profiles.json'
+    assert manifest_path.is_symlink()
+    assert json.loads((ROOT / 'src/corpus/book_profiles.json').read_text()) == json.loads(manifest_path.read_text())
 
 
 def test_changed_edition_cannot_use_layout_profile():

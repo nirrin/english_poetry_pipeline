@@ -61,7 +61,7 @@ def write_manifest(out: Path, config, input_records, taxonomy, discovery, admiss
     safe_config.pop("llm_api_key",None)
     root=Path(__file__).resolve().parents[1]
     code_files={}
-    for folder in ('src','poetry_pipeline','scripts'):
+    for folder in ('src','scripts'):
         for source in sorted(p for p in (root/folder).rglob('*') if p.is_file() and p.suffix in ('.py','.json')):
             relative=source.relative_to(root)
             code_files[str(relative)]=hashlib.sha256(source.read_bytes()).hexdigest()

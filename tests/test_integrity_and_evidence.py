@@ -267,7 +267,9 @@ def test_provenance_migration_never_invents_review(tmp_path):
 
 def test_packaged_integrity_rules_match_documented_manifest():
     from src.corpus.integrity import RULES
-    assert json.loads(RULES.read_text())==json.loads((ROOT/'manifests/integrity/review13_sources.json').read_text())
+    manifest_path = ROOT / 'manifests/integrity/review13_sources.json'
+    assert manifest_path.is_symlink()
+    assert json.loads(RULES.read_text()) == json.loads(manifest_path.read_text())
 
 
 def test_isolated_pipeline_without_chunk_scoring_and_immutable_revision(tmp_path,monkeypatch):

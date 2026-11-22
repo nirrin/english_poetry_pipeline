@@ -114,7 +114,6 @@ Tests write into temporary directories. CI installs declared extras and runs the
 - `src/relational_evidence.py`, `src/thematic_validation.py`: independently evidenced thematic admission.
 - `src/automatic_validation.py`, `src/experiments.py`: honest diagnostic states and controlled experiments.
 - `src/run_registry.py`, `src/historical.py`: content identities, explicit estimands, and author-composition sensitivity.
-- `poetry_pipeline/`: the alternative hybrid NLI/LLM workflow.
 - `scripts/`: corpus construction and compatibility entry points.
 
 The generic `src` namespace remains a compatibility boundary while the scientific release gates are resolved. Heavy imports are lazy at its public entry point. A package migration is deferred until reviewed numerical behavior can serve as a migration baseline.

@@ -46,3 +46,4 @@ dist/
 
 # GitHub Actions workflow requires separate 'workflow' OAuth scope
 .github/workflows/
+outputs/topic_discovery/*.png
