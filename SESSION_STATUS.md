@@ -297,4 +297,4 @@ Conducted comprehensive mathematical data mining across the 14-decade topic matr
 2. **Dedicated Meta-Poetic Concordance Tool**:
    - Build a lightweight interactive sub-view in the hub allowing students/advisors to click any decade and view the exact meta-poetic stanzas highlighting Bardic vs. Craft terminology.
 3. **Scheduled Cleanup of Inactive Files**:
-   - When confirmed, remove legacy files cataloged in [DEAD.md](file:///var/home/nir/workspace/english_poetry_pipeline/DEAD.md).
+   - Completed: Removed legacy files, obsolete outputs, and duplicate manifests (Option B symlinks) across Categories 1–4.
