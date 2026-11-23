@@ -42042,29 +42042,6 @@
         "boundary_evidence": "Unique exact complete HTML work/parent interval match to frozen source; trailing textual apparatus ends the verse interval. Explicit parent grouping preserves all cantos/acts, with linked members separately."
       },
       {
-        "title": "FRAGMENT: RAIN",
-        "start": 41085,
-        "end": 41089,
-        "ending": "The gentleness of rain was in the wind.",
-        "unit_type": "published_fragment",
-        "source_heading": "FRAGMENT: RAIN.",
-        "title_origin": "explicit_printed_work_or_supported_parent_hierarchy",
-        "prepared_sha256": "762d0cf88a39d83612ea49e8caed062a07d5a34bc58f5c037d85034b571c3e3b",
-        "source_span_sha256": "f018fba6507883b75faae04175c484464f62b615be5627a77f8507e65ae4d7f8",
-        "html_sha256": "d5a23f852ef9c7e9092ef7508ca53180562d59db632845e3f766549ecd48dbe6",
-        "html_heading_line": 70397,
-        "next_heading": "FRAGMENT: ‘WHEN SOFT WINDS AND SUNNY SKIES’.",
-        "next_heading_line": 70405,
-        "exact_normalized_full_work_match": true,
-        "completeness_scope": "source_fragment",
-        "status": "source_layout_proposal",
-        "human_verified": false,
-        "date_verified": false,
-        "fixture_name": "pg4800_unit_187.txt",
-        "fixture_path": "fixtures/pg4800_unit_187.txt",
-        "boundary_evidence": "Unique exact complete HTML work/parent interval match to frozen source; trailing textual apparatus ends the verse interval. Explicit parent grouping preserves all cantos/acts, with linked members separately."
-      },
-      {
         "title": "FRAGMENT: ‘WHEN SOFT WINDS AND SUNNY SKIES’",
         "start": 41094,
         "end": 41104,
@@ -46192,12 +46169,6 @@
       },
       {
         "start": 41081,
-        "end": 41084,
-        "type": "editorial_prose",
-        "evidence": "Outside all source-grounded work and linked-variant spans: edition front matter/contents, prefaces/dedications in prose, notes, bibliographical/index apparatus, or boundary separators. Raw full text retained."
-      },
-      {
-        "start": 41090,
         "end": 41093,
         "type": "editorial_prose",
         "evidence": "Outside all source-grounded work and linked-variant spans: edition front matter/contents, prefaces/dedications in prose, notes, bibliographical/index apparatus, or boundary separators. Raw full text retained."
@@ -54092,10 +54063,10 @@
         "note": "Repeated collection title and first Roman section header."
       },
       {
-        "start": 417,
+        "start": 416,
         "end": 417,
         "type": "body_collection_section_heading",
-        "text": "II"
+        "text": "  Memories\n      II"
       },
       {
         "start": 613,
@@ -54104,10 +54075,10 @@
         "text": "III"
       },
       {
-        "start": 791,
+        "start": 790,
         "end": 791,
         "type": "body_collection_section_heading",
-        "text": "IV"
+        "text": "  In a Hospital\n      IV"
       },
       {
         "start": 963,
@@ -54116,10 +54087,10 @@
         "text": "V"
       },
       {
-        "start": 1126,
+        "start": 1125,
         "end": 1126,
         "type": "body_collection_section_heading",
-        "text": "VI"
+        "text": "  The Dark Cup\n      VI"
       },
       {
         "start": 1285,
@@ -54134,10 +54105,10 @@
         "text": "VIII"
       },
       {
-        "start": 1623,
+        "start": 1622,
         "end": 1623,
         "type": "body_collection_section_heading",
-        "text": "IX"
+        "text": "  By the Sea\n      IX"
       },
       {
         "start": 1780,
@@ -54152,10 +54123,10 @@
         "text": "XI"
       },
       {
-        "start": 2140,
+        "start": 2139,
         "end": 2140,
         "type": "body_collection_section_heading",
-        "text": "XII"
+        "text": "  Songs For Myself\n      XII"
       },
       {
         "start": 2334,
@@ -54328,29 +54299,6 @@
       },
       {
         "order": 8,
-        "title": "Memories",
-        "section": "I",
-        "contents_line": 73,
-        "start": 416,
-        "end": 416,
-        "source_heading": "  Memories",
-        "source_start_char": 6331,
-        "source_end_char": 6341,
-        "source_span_sha256": "d67a2fcb1a33019f25fc3bc01a1a95c08610494548bf904ec582c8ae6c1a69f3",
-        "source_ending": "Memories",
-        "poem_ending": "Memories",
-        "html_normalized_start": 4338,
-        "html_normalized_end": 4346,
-        "ordered_full_html_span_match": true,
-        "poem_date": "UNKNOWN",
-        "human_verified": false,
-        "date_verified": false,
-        "authorship_reviewed": false,
-        "fixture_name": "pg591_unit_008.txt",
-        "ending": "Memories"
-      },
-      {
-        "order": 9,
         "title": "Places",
         "section": "II",
         "contents_line": 78,
@@ -54373,7 +54321,7 @@
         "ending": "At midnight, in mid-ocean, hour on hour to me."
       },
       {
-        "order": 10,
+        "order": 9,
         "title": "Old Tunes",
         "section": "II",
         "contents_line": 79,
@@ -54396,7 +54344,7 @@
         "ending": "Youth, or perfume or the moon's gold?"
       },
       {
-        "order": 11,
+        "order": 10,
         "title": "\"Only in Sleep\"",
         "section": "II",
         "contents_line": 80,
@@ -54419,7 +54367,7 @@
         "ending": "And for them am I too a child?"
       },
       {
-        "order": 12,
+        "order": 11,
         "title": "Redbirds",
         "section": "II",
         "contents_line": 81,
@@ -54442,7 +54390,7 @@
         "ending": "On Saxton's Hill?"
       },
       {
-        "order": 13,
+        "order": 12,
         "title": "Sunset:  St. Louis",
         "section": "II",
         "contents_line": 82,
@@ -54465,7 +54413,7 @@
         "ending": "Resting in twilight."
       },
       {
-        "order": 14,
+        "order": 13,
         "title": "The Coin",
         "section": "II",
         "contents_line": 83,
@@ -54488,7 +54436,7 @@
         "ending": "Of a lovely thing."
       },
       {
-        "order": 15,
+        "order": 14,
         "title": "The Voice",
         "section": "II",
         "contents_line": 84,
@@ -54511,7 +54459,7 @@
         "ending": "Fights with man against Death!\""
       },
       {
-        "order": 16,
+        "order": 15,
         "title": "Day and Night",
         "section": "III",
         "contents_line": 89,
@@ -54534,7 +54482,7 @@
         "ending": "Is half the world away.\""
       },
       {
-        "order": 17,
+        "order": 16,
         "title": "Compensation",
         "section": "III",
         "contents_line": 90,
@@ -54557,7 +54505,7 @@
         "ending": "On a winter night."
       },
       {
-        "order": 18,
+        "order": 17,
         "title": "I Remembered",
         "section": "III",
         "contents_line": 91,
@@ -54580,7 +54528,7 @@
         "ending": "The heart belongs to him who knew it best."
       },
       {
-        "order": 19,
+        "order": 18,
         "title": "\"Oh You Are Coming\"",
         "section": "III",
         "contents_line": 92,
@@ -54603,7 +54551,7 @@
         "ending": "My dear?"
       },
       {
-        "order": 20,
+        "order": 19,
         "title": "The Return",
         "section": "III",
         "contents_line": 93,
@@ -54626,7 +54574,7 @@
         "ending": "Is dear as my dear!"
       },
       {
-        "order": 21,
+        "order": 20,
         "title": "Gray Eyes",
         "section": "III",
         "contents_line": 94,
@@ -54649,7 +54597,7 @@
         "ending": "For the first time at the sea."
       },
       {
-        "order": 22,
+        "order": 21,
         "title": "The Net",
         "section": "III",
         "contents_line": 95,
@@ -54672,7 +54620,7 @@
         "ending": "Dark splendor of the sea."
       },
       {
-        "order": 23,
+        "order": 22,
         "title": "The Mystery",
         "section": "III",
         "contents_line": 96,
@@ -54695,30 +54643,7 @@
         "ending": "Or you know me?"
       },
       {
-        "order": 24,
-        "title": "In a Hospital",
-        "section": "III",
-        "contents_line": 100,
-        "start": 790,
-        "end": 790,
-        "source_heading": "  In a Hospital",
-        "source_start_char": 13753,
-        "source_end_char": 13768,
-        "source_span_sha256": "a2f50b8ecf5da454bfcd61e3709f8f8f583f71c30a61a6063266594fccbc5b55",
-        "source_ending": "In a Hospital",
-        "poem_ending": "In a Hospital",
-        "html_normalized_start": 9565,
-        "html_normalized_end": 9576,
-        "ordered_full_html_span_match": true,
-        "poem_date": "UNKNOWN",
-        "human_verified": false,
-        "date_verified": false,
-        "authorship_reviewed": false,
-        "fixture_name": "pg591_unit_024.txt",
-        "ending": "In a Hospital"
-      },
-      {
-        "order": 25,
+        "order": 23,
         "title": "Open Windows",
         "section": "IV",
         "contents_line": 104,
@@ -54741,7 +54666,7 @@
         "ending": "Who speak with Wonder face to face."
       },
       {
-        "order": 26,
+        "order": 24,
         "title": "The New Moon",
         "section": "IV",
         "contents_line": 105,
@@ -54764,7 +54689,7 @@
         "ending": "When a maiden moon wakes up in the sky?"
       },
       {
-        "order": 27,
+        "order": 25,
         "title": "Eight O'Clock",
         "section": "IV",
         "contents_line": 106,
@@ -54787,7 +54712,7 @@
         "ending": "Eight o'clock to me."
       },
       {
-        "order": 28,
+        "order": 26,
         "title": "Lost Things",
         "section": "IV",
         "contents_line": 107,
@@ -54810,7 +54735,7 @@
         "ending": "In silver on the jewel-weeds!"
       },
       {
-        "order": 29,
+        "order": 27,
         "title": "Pain",
         "section": "IV",
         "contents_line": 108,
@@ -54833,7 +54758,7 @@
         "ending": "But I must stay at home."
       },
       {
-        "order": 30,
+        "order": 28,
         "title": "The Broken Field",
         "section": "IV",
         "contents_line": 109,
@@ -54856,7 +54781,7 @@
         "ending": "With better grain."
       },
       {
-        "order": 31,
+        "order": 29,
         "title": "The Unseen",
         "section": "IV",
         "contents_line": 110,
@@ -54879,7 +54804,7 @@
         "ending": "But he entered one."
       },
       {
-        "order": 32,
+        "order": 30,
         "title": "A Prayer",
         "section": "IV",
         "contents_line": 111,
@@ -54902,7 +54827,7 @@
         "ending": "Loving life for its own sake."
       },
       {
-        "order": 33,
+        "order": 31,
         "title": "Spring Torrents",
         "section": "V",
         "contents_line": 116,
@@ -54925,7 +54850,7 @@
         "ending": "And cannot answer at all."
       },
       {
-        "order": 34,
+        "order": 32,
         "title": "\"I Know the Stars\"",
         "section": "V",
         "contents_line": 117,
@@ -54948,7 +54873,7 @@
         "ending": "The thing I long to know."
       },
       {
-        "order": 35,
+        "order": 33,
         "title": "Understanding",
         "section": "V",
         "contents_line": 118,
@@ -54971,7 +54896,7 @@
         "ending": "Ages ago in waters cold."
       },
       {
-        "order": 36,
+        "order": 34,
         "title": "Nightfall",
         "section": "V",
         "contents_line": 119,
@@ -54994,7 +54919,7 @@
         "ending": "And stars come out in the skies."
       },
       {
-        "order": 37,
+        "order": 35,
         "title": "\"It Is Not a Word\"",
         "section": "V",
         "contents_line": 120,
@@ -55017,7 +54942,7 @@
         "ending": "That sleep so light a sleep."
       },
       {
-        "order": 38,
+        "order": 36,
         "title": "\"My Heart Is Heavy\"",
         "section": "V",
         "contents_line": 121,
@@ -55040,7 +54965,7 @@
         "ending": "Take it, no one will know."
       },
       {
-        "order": 39,
+        "order": 37,
         "title": "The Nights Remember",
         "section": "V",
         "contents_line": 122,
@@ -55063,7 +54988,7 @@
         "ending": "And found his crown stolen and his throne decayed."
       },
       {
-        "order": 40,
+        "order": 38,
         "title": "\"Let It Be Forgotten\"",
         "section": "V",
         "contents_line": 123,
@@ -55086,30 +55011,7 @@
         "ending": "In a long forgotten snow."
       },
       {
-        "order": 41,
-        "title": "The Dark Cup",
-        "section": "V",
-        "contents_line": 127,
-        "start": 1125,
-        "end": 1125,
-        "source_heading": "  The Dark Cup",
-        "source_start_char": 19896,
-        "source_end_char": 19910,
-        "source_span_sha256": "62c186aa84e989dcf13f23f05d48a31c3ded6683c43a24425ba77bd30793863e",
-        "source_ending": "The Dark Cup",
-        "poem_ending": "The Dark Cup",
-        "html_normalized_start": 13840,
-        "html_normalized_end": 13850,
-        "ordered_full_html_span_match": true,
-        "poem_date": "UNKNOWN",
-        "human_verified": false,
-        "date_verified": false,
-        "authorship_reviewed": false,
-        "fixture_name": "pg591_unit_041.txt",
-        "ending": "The Dark Cup"
-      },
-      {
-        "order": 42,
+        "order": 39,
         "title": "May Day",
         "section": "VI",
         "contents_line": 131,
@@ -55132,7 +55034,7 @@
         "ending": "Shining after the rain?"
       },
       {
-        "order": 43,
+        "order": 40,
         "title": "\"Since There Is No Escape\"",
         "section": "VI",
         "contents_line": 132,
@@ -55155,7 +55057,7 @@
         "ending": "If there is any way to baffle death."
       },
       {
-        "order": 44,
+        "order": 41,
         "title": "\"The Dreams of My Heart\"",
         "section": "VI",
         "contents_line": 133,
@@ -55178,7 +55080,7 @@
         "ending": "Like the rain of yesterday."
       },
       {
-        "order": 45,
+        "order": 42,
         "title": "\"A Little While\"",
         "section": "VI",
         "contents_line": 134,
@@ -55201,7 +55103,7 @@
         "ending": "Back to the nothingness that is their home."
       },
       {
-        "order": 46,
+        "order": 43,
         "title": "The Garden",
         "section": "VI",
         "contents_line": 135,
@@ -55224,7 +55126,7 @@
         "ending": "After the stillness, will spring come again?"
       },
       {
-        "order": 47,
+        "order": 44,
         "title": "The Wine",
         "section": "VI",
         "contents_line": 136,
@@ -55247,7 +55149,7 @@
         "ending": "Of immortality?"
       },
       {
-        "order": 48,
+        "order": 45,
         "title": "In a Cuban Garden",
         "section": "VI",
         "contents_line": 137,
@@ -55270,7 +55172,7 @@
         "ending": "From the great black vulture circling the sky."
       },
       {
-        "order": 49,
+        "order": 46,
         "title": "\"If I Must Go\"",
         "section": "VI",
         "contents_line": 138,
@@ -55293,7 +55195,7 @@
         "ending": "Knowing and known unchangeably."
       },
       {
-        "order": 50,
+        "order": 47,
         "title": "In Spring, Santa Barbara",
         "section": "VII",
         "contents_line": 143,
@@ -55316,7 +55218,7 @@
         "ending": "My heart sings only when it breaks."
       },
       {
-        "order": 51,
+        "order": 48,
         "title": "White Fog",
         "section": "VII",
         "contents_line": 144,
@@ -55339,7 +55241,7 @@
         "ending": "Myself remains to comfort me."
       },
       {
-        "order": 52,
+        "order": 49,
         "title": "Arcturus",
         "section": "VII",
         "contents_line": 145,
@@ -55362,7 +55264,7 @@
         "ending": "He gives to me to-night."
       },
       {
-        "order": 53,
+        "order": 50,
         "title": "Moonlight",
         "section": "VII",
         "contents_line": 146,
@@ -55385,7 +55287,7 @@
         "ending": "It will not hurt me when I am old."
       },
       {
-        "order": 54,
+        "order": 51,
         "title": "Morning Song",
         "section": "VII",
         "contents_line": 147,
@@ -55408,7 +55310,7 @@
         "ending": "Only the lonely are free."
       },
       {
-        "order": 55,
+        "order": 52,
         "title": "Gray Fog",
         "section": "VII",
         "contents_line": 148,
@@ -55431,7 +55333,7 @@
         "ending": "And heavy as the dead."
       },
       {
-        "order": 56,
+        "order": 53,
         "title": "Bells",
         "section": "VII",
         "contents_line": 149,
@@ -55454,7 +55356,7 @@
         "ending": "Where I can forget that the days go."
       },
       {
-        "order": 57,
+        "order": 54,
         "title": "Lovely Chance",
         "section": "VII",
         "contents_line": 150,
@@ -55477,7 +55379,7 @@
         "ending": "And a thin white moon in the pepper tree."
       },
       {
-        "order": 58,
+        "order": 55,
         "title": "\"There Will Come Soft Rains\"",
         "section": "VIII",
         "contents_line": 155,
@@ -55500,7 +55402,7 @@
         "ending": "Would scarcely know that we were gone."
       },
       {
-        "order": 59,
+        "order": 56,
         "title": "In a Garden",
         "section": "VIII",
         "contents_line": 156,
@@ -55523,7 +55425,7 @@
         "ending": "And stills herself to sleep."
       },
       {
-        "order": 60,
+        "order": 57,
         "title": "Nahant",
         "section": "VIII",
         "contents_line": 157,
@@ -55546,7 +55448,7 @@
         "ending": "Slim in his khaki."
       },
       {
-        "order": 61,
+        "order": 58,
         "title": "Winter Stars",
         "section": "VIII",
         "contents_line": 158,
@@ -55569,7 +55471,7 @@
         "ending": "The faithful beauty of the stars."
       },
       {
-        "order": 62,
+        "order": 59,
         "title": "A Boy",
         "section": "VIII",
         "contents_line": 159,
@@ -55592,7 +55494,7 @@
         "ending": "Yet to have made this boy he must be wise."
       },
       {
-        "order": 63,
+        "order": 60,
         "title": "Winter Dusk",
         "section": "VIII",
         "contents_line": 160,
@@ -55615,30 +55517,7 @@
         "ending": "And thank her that I was born."
       },
       {
-        "order": 64,
-        "title": "By the Sea",
-        "section": "VIII",
-        "contents_line": 164,
-        "start": 1622,
-        "end": 1622,
-        "source_heading": "  By the Sea",
-        "source_start_char": 30175,
-        "source_end_char": 30187,
-        "source_span_sha256": "ee3b1e756718c637d86f012758def35421ba59f1ca47f4924a19511c49f4eeea",
-        "source_ending": "By the Sea",
-        "poem_ending": "By the Sea",
-        "html_normalized_start": 21145,
-        "html_normalized_end": 21153,
-        "ordered_full_html_span_match": true,
-        "poem_date": "UNKNOWN",
-        "human_verified": false,
-        "date_verified": false,
-        "authorship_reviewed": false,
-        "fixture_name": "pg591_unit_064.txt",
-        "ending": "By the Sea"
-      },
-      {
-        "order": 65,
+        "order": 61,
         "title": "The Unchanging",
         "section": "IX",
         "contents_line": 168,
@@ -55661,7 +55540,7 @@
         "ending": "The heart aches now as then."
       },
       {
-        "order": 66,
+        "order": 62,
         "title": "June Night",
         "section": "IX",
         "contents_line": 169,
@@ -55684,7 +55563,7 @@
         "ending": "Except my body after I die?"
       },
       {
-        "order": 67,
+        "order": 63,
         "title": "\"Like Barley Bending\"",
         "section": "IX",
         "contents_line": 170,
@@ -55707,7 +55586,7 @@
         "ending": "Into song."
       },
       {
-        "order": 68,
+        "order": 64,
         "title": "\"Oh Day of Fire and Sun\"",
         "section": "IX",
         "contents_line": 171,
@@ -55730,7 +55609,7 @@
         "ending": "But you have no returning."
       },
       {
-        "order": 69,
+        "order": 65,
         "title": "\"I Thought of You\"",
         "section": "IX",
         "contents_line": 172,
@@ -55753,7 +55632,7 @@
         "ending": "Before you hear that sound again with me."
       },
       {
-        "order": 70,
+        "order": 66,
         "title": "On the Dunes",
         "section": "IX",
         "contents_line": 173,
@@ -55776,7 +55655,7 @@
         "ending": "Stand on the sea-ward dunes and call my name."
       },
       {
-        "order": 71,
+        "order": 67,
         "title": "Spray",
         "section": "IX",
         "contents_line": 174,
@@ -55799,7 +55678,7 @@
         "ending": "Drives inland through the night."
       },
       {
-        "order": 72,
+        "order": 68,
         "title": "If Death Is Kind",
         "section": "IX",
         "contents_line": 175,
@@ -55822,7 +55701,7 @@
         "ending": "We shall be happy, for the dead are free."
       },
       {
-        "order": 73,
+        "order": 69,
         "title": "Thoughts",
         "section": "X",
         "contents_line": 180,
@@ -55845,7 +55724,7 @@
         "ending": "Than women and men."
       },
       {
-        "order": 74,
+        "order": 70,
         "title": "Faces",
         "section": "X",
         "contents_line": 181,
@@ -55868,7 +55747,7 @@
         "ending": "That you know as much of me?"
       },
       {
-        "order": 75,
+        "order": 71,
         "title": "Evening:  New York",
         "section": "X",
         "contents_line": 182,
@@ -55891,7 +55770,7 @@
         "ending": "Bloom from the walls like climbing flowers."
       },
       {
-        "order": 76,
+        "order": 72,
         "title": "Snowfall",
         "section": "X",
         "contents_line": 183,
@@ -55914,7 +55793,7 @@
         "ending": "Smothered in snow."
       },
       {
-        "order": 77,
+        "order": 73,
         "title": "The Silent Battle",
         "section": "X",
         "contents_line": 184,
@@ -55937,7 +55816,7 @@
         "ending": "His enemy had turned his friend."
       },
       {
-        "order": 78,
+        "order": 74,
         "title": "The Sanctuary",
         "section": "X",
         "contents_line": 185,
@@ -55960,7 +55839,7 @@
         "ending": "I could look even at God with grave forgiving eyes."
       },
       {
-        "order": 79,
+        "order": 75,
         "title": "At Sea",
         "section": "X",
         "contents_line": 186,
@@ -55983,7 +55862,7 @@
         "ending": "With fear an unhealing wound in my breast."
       },
       {
-        "order": 80,
+        "order": 76,
         "title": "Dust",
         "section": "X",
         "contents_line": 187,
@@ -56006,7 +55885,7 @@
         "ending": "Before the years can make it wise."
       },
       {
-        "order": 81,
+        "order": 77,
         "title": "The Long Hill",
         "section": "X",
         "contents_line": 188,
@@ -56029,7 +55908,7 @@
         "ending": "The rest of the way will be only going down."
       },
       {
-        "order": 82,
+        "order": 78,
         "title": "Summer Storm",
         "section": "XI",
         "contents_line": 193,
@@ -56052,7 +55931,7 @@
         "ending": "The wrath of the rain!"
       },
       {
-        "order": 83,
+        "order": 79,
         "title": "In the End",
         "section": "XI",
         "contents_line": 194,
@@ -56075,7 +55954,7 @@
         "ending": "Nor heaven be there at our call."
       },
       {
-        "order": 84,
+        "order": 80,
         "title": "\"It Will Not Change\"",
         "section": "XI",
         "contents_line": 195,
@@ -56098,7 +55977,7 @@
         "ending": "When I am gone."
       },
       {
-        "order": 85,
+        "order": 81,
         "title": "Change",
         "section": "XI",
         "contents_line": 196,
@@ -56121,7 +56000,7 @@
         "ending": "What other years have done to me."
       },
       {
-        "order": 86,
+        "order": 82,
         "title": "Water Lilies",
         "section": "XI",
         "contents_line": 197,
@@ -56144,7 +56023,7 @@
         "ending": "And the shadow of mountains will not fall on your heart."
       },
       {
-        "order": 87,
+        "order": 83,
         "title": "\"Did You Never Know?\"",
         "section": "XI",
         "contents_line": 198,
@@ -56167,7 +56046,7 @@
         "ending": "I know your secret, my dear, my dear."
       },
       {
-        "order": 88,
+        "order": 84,
         "title": "The Treasure",
         "section": "XI",
         "contents_line": 199,
@@ -56190,7 +56069,7 @@
         "ending": "Where the wind is cold."
       },
       {
-        "order": 89,
+        "order": 85,
         "title": "The Storm",
         "section": "XI",
         "contents_line": 200,
@@ -56213,30 +56092,7 @@
         "ending": "You were the wind."
       },
       {
-        "order": 90,
-        "title": "Songs For Myself",
-        "section": "XI",
-        "contents_line": 204,
-        "start": 2139,
-        "end": 2139,
-        "source_heading": "  Songs For Myself",
-        "source_start_char": 39904,
-        "source_end_char": 39922,
-        "source_span_sha256": "54311bb79c8f4b0f6ac86bc6ab8a2f3af7a99e4fc04eb01aedb1bfcf3ccab2e3",
-        "source_ending": "Songs For Myself",
-        "poem_ending": "Songs For Myself",
-        "html_normalized_start": 27926,
-        "html_normalized_end": 27940,
-        "ordered_full_html_span_match": true,
-        "poem_date": "UNKNOWN",
-        "human_verified": false,
-        "date_verified": false,
-        "authorship_reviewed": false,
-        "fixture_name": "pg591_unit_090.txt",
-        "ending": "Songs For Myself"
-      },
-      {
-        "order": 91,
+        "order": 86,
         "title": "The Tree",
         "section": "XII",
         "contents_line": 208,
@@ -56259,7 +56115,7 @@
         "ending": "Its thin black tracery."
       },
       {
-        "order": 92,
+        "order": 87,
         "title": "At Midnight",
         "section": "XII",
         "contents_line": 209,
@@ -56282,7 +56138,7 @@
         "ending": "Are not so good as rest."
       },
       {
-        "order": 93,
+        "order": 88,
         "title": "Song Making",
         "section": "XII",
         "contents_line": 210,
@@ -56305,7 +56161,7 @@
         "ending": "That must be paid in song."
       },
       {
-        "order": 94,
+        "order": 89,
         "title": "Alone",
         "section": "XII",
         "contents_line": 211,
@@ -56328,7 +56184,7 @@
         "ending": "Who are not lonely, having died."
       },
       {
-        "order": 95,
+        "order": 90,
         "title": "Red Maples",
         "section": "XII",
         "contents_line": 212,
@@ -56351,7 +56207,7 @@
         "ending": "That is born out of agony?"
       },
       {
-        "order": 96,
+        "order": 91,
         "title": "Debtor",
         "section": "XII",
         "contents_line": 213,
@@ -56374,7 +56230,7 @@
         "ending": "Not life to me?"
       },
       {
-        "order": 97,
+        "order": 92,
         "title": "The Wind in the Hemlock",
         "section": "XII",
         "contents_line": 214,
@@ -61004,24 +60860,6 @@
         "poem_date": "UNKNOWN",
         "ending": "     And filled by brows that bled where no wounds were.",
         "fixture_name": "pg1034_unit_002.txt"
-      },
-      {
-        "start": 234,
-        "end": 234,
-        "title": "Strange Meeting: Alternative line",
-        "unit_type": "linked_textual_variant",
-        "variant_of": "Strange Meeting",
-        "poet": "Wilfred Owen",
-        "text_language": "English",
-        "genre": "poetry",
-        "poetic_form": "verse",
-        "completeness_scope": "source_fragment",
-        "authorship_status": "printed attribution preserved; not independently certified",
-        "human_verified": false,
-        "date_verified": false,
-        "poem_date": "UNKNOWN",
-        "ending": "     Even as One who bled where no wounds were.",
-        "fixture_name": "pg1034_unit_003.txt"
       }
     ],
     "regions": [
@@ -61052,18 +60890,8 @@
       },
       {
         "start": 230,
-        "end": 231,
-        "type": "blank_layout"
-      },
-      {
-        "start": 232,
-        "end": 232,
-        "type": "variant_heading"
-      },
-      {
-        "start": 233,
-        "end": 233,
-        "type": "blank_layout"
+        "end": 238,
+        "type": "editorial_prose"
       }
     ],
     "fixture_group": "review64",
@@ -61072,12 +60900,6 @@
         "title": "Strange Meeting: Another Version",
         "start": 212,
         "end": 229,
-        "variant_of": "Strange Meeting"
-      },
-      {
-        "title": "Strange Meeting: Alternative line",
-        "start": 234,
-        "end": 234,
         "variant_of": "Strange Meeting"
       }
     ],
@@ -71319,62 +71141,25 @@
       {
         "title": "THE VOLUNTEER",
         "start": 18766,
-        "end": 18771,
-        "ending": "To dig my grave.\"",
+        "end": 18943,
+        "ending": "A Martial Epigram.",
         "unit_type": "independent_poem",
         "source_heading": "THE VOLUNTEER.",
         "source_order": 105,
         "title_origin": "printed_main_h4_work_heading",
         "internal_headings": [],
         "prepared_sha256": "a6f8c68aa5c713375ecb2bba161dbd4e2519e41caefe00bf85ea6440e12638b7",
-        "source_span_sha256": "0f8078aa220036349e0992588f62a3bf32bd65bc914719e1c4edfd89fffdd20f",
+        "source_span_sha256": "7bd1ba507479e9f468729aa26f0f31cf0b7e73085e7439498ff1876921595007",
         "html_sha256": "9a2b5b56b52bb5977db9fe201d3bc9e8137de33f491ba05ad4a47c9ad4f34509",
         "html_heading_line": 47936,
-        "next_heading": "THE LOVER'S PROGRESS.",
-        "next_heading_line": 47957,
-        "exact_default_normalization_match": true,
-        "exact_comparison_fold_match": true,
-        "comparison_method": "Remove explicit editorial Footnote blocks for comparison only; casefold, NFKD remove combining marks, expand ae/oe ligatures, compare alphanumeric characters in full. Raw/model spellings are never repaired.",
-        "boundary_evidence": "A uniquely mapped source opening and the next main work heading delimit the full printed work; h5 subtitles/internal parts and the internal Epping Hunt ADVERTISEMENT never become separate units.",
-        "fixture_name": "pg15652_unit_105.txt",
-        "fixture_path": "fixtures/pg15652_unit_105.txt",
-        "status": "source_layout_proposal",
-        "human_verified": false,
-        "date_verified": false,
-        "attribution_evidence_sha256": "4ada70d6f260eae6e62c7b5b188cae0d7647539735dcb21a53253ca481ede6b5",
-        "original_language": "English",
-        "genre": "poetry",
-        "poet": "Thomas Hood",
-        "original_author": "Thomas Hood",
-        "author_id": "thomas_hood",
-        "attribution_evidence_end": 24,
-        "source_attribution_basis": "Collection title page names Thomas Hood as the poetical works author; this is collection-derived attribution and does not certify independent poem authorship.",
-        "text_language": "English",
-        "attribution_evidence_start": 14,
-        "source_metadata_addendum_id": "622198d809e156c8d858dcc26c57865f20d152ea33b41907adb98f2749bba710"
-      },
-      {
-        "title": "THE LOVER'S PROGRESS",
-        "start": 18773,
-        "end": 18943,
-        "ending": "A Martial Epigram.",
-        "unit_type": "independent_poem",
-        "source_heading": "THE LOVER'S PROGRESS.",
-        "source_order": 106,
-        "title_origin": "printed_main_h4_work_heading",
-        "internal_headings": [],
-        "prepared_sha256": "a6f8c68aa5c713375ecb2bba161dbd4e2519e41caefe00bf85ea6440e12638b7",
-        "source_span_sha256": "0b0df36f4234a2a5d8e180e864dda2e6012ffad42238d72ae569d47c1e7b1358",
-        "html_sha256": "9a2b5b56b52bb5977db9fe201d3bc9e8137de33f491ba05ad4a47c9ad4f34509",
-        "html_heading_line": 47957,
         "next_heading": "THE EPPING HUNT. [28]",
         "next_heading_line": 48389,
         "exact_default_normalization_match": true,
         "exact_comparison_fold_match": true,
         "comparison_method": "Remove explicit editorial Footnote blocks for comparison only; casefold, NFKD remove combining marks, expand ae/oe ligatures, compare alphanumeric characters in full. Raw/model spellings are never repaired.",
         "boundary_evidence": "A uniquely mapped source opening and the next main work heading delimit the full printed work; h5 subtitles/internal parts and the internal Epping Hunt ADVERTISEMENT never become separate units.",
-        "fixture_name": "pg15652_unit_106.txt",
-        "fixture_path": "fixtures/pg15652_unit_106.txt",
+        "fixture_name": "pg15652_unit_105.txt",
+        "fixture_path": "fixtures/pg15652_unit_105.txt",
         "status": "source_layout_proposal",
         "human_verified": false,
         "date_verified": false,
@@ -143607,24 +143392,9 @@
     "regions": [
       {
         "start": 1,
-        "end": 34,
-        "type": "front_matter",
-        "evidence": "Production credits, joint-author title page, publisher/design information; complete verse dedication is separately retained.",
-        "human_verified": false
-      },
-      {
-        "start": 41,
-        "end": 101,
-        "type": "table_of_contents",
-        "evidence": "54printed title/page entries, including two separately anchored Karlene poems; no author-index signatures.",
-        "human_verified": false
-      },
-      {
-        "start": 102,
-        "end": 105,
-        "type": "documentary_verse",
-        "evidence": "Four-line untitled collection epigraph, exact documentary fixture; not an independently certified full poem.",
-        "human_verified": false
+        "end": 109,
+        "type": "editorial_prose",
+        "evidence": "Title page, dedication inscription, and contents list"
       },
       {
         "start": 2846,
@@ -143635,55 +143405,6 @@
       }
     ],
     "works": [
-      {
-        "title": "[Verse dedication to M. G. M.]",
-        "start": 35,
-        "end": 36,
-        "ending": "The boys inscribe this second book of theirs._",
-        "unit_type": "independent_poem",
-        "genre": "poetry",
-        "completeness_scope": "source_work",
-        "fixture_name": "pg18007_unit_001.txt",
-        "prepared_sha256": "6ec6f6bbd247a80dc29ec460c3bb0d89bce91fe9481c4fcd6a934c86bc30d2ca",
-        "html_sha256": "181917eb14d5032ce9a7113d3a6e8ccb258acff8c344aae85ee4961f141f659e",
-        "html_heading_line": 307,
-        "html_heading_tag": "p.dedication",
-        "html_container_line": 307,
-        "source_heading_id": null,
-        "next_source_work_start": 110,
-        "next_html_boundary_line": 380,
-        "boundary_method": "complete_whole_poem_div_or_dedication_paragraph_and_following_printed_unit",
-        "text_language": "English",
-        "original_language": "unknown",
-        "original_author": "Unknown",
-        "poet": "Unknown",
-        "author_id": "",
-        "collection_authors_json": "[\"Bliss Carman\", \"Richard Hovey\"]",
-        "authorship_status": "poem_level_authorship_unresolved",
-        "authorship_evidence": {
-          "source_start": 19,
-          "source_end": 20,
-          "html_title_page_lines": [
-            294,
-            295
-          ],
-          "html_copyright_line": 305,
-          "collection_authors": [
-            "Bliss Carman",
-            "Richard Hovey"
-          ],
-          "inspection": "Both names printed on title/copyright pages. No poem-level author bylines or identified author signatures in the54complete named poem containers or dedication. Initials introduced by To are dedicatees; fictional Quince closing is not verified poet identity. Sole Carman, sole Hovey, and universal joint authorship would each be unsupported in this edition."
-        },
-        "authorship_review_required": true,
-        "human_verified": false,
-        "date_verified": false,
-        "status": "SOURCE_BOUNDARY_PROPOSAL",
-        "supplied_descriptive_title": true,
-        "role": "verse_dedication",
-        "unit_policy_evidence": "Complete two-line untitled verse dedication printed separately before contents; descriptive metadata title is not invented source wording.",
-        "html_full_verse_continuity": true,
-        "html_comparison_method": "strict_normalized_full_body"
-      },
       {
         "title": "JONGLEURS.",
         "start": 110,
@@ -160936,45 +160657,14 @@
         "ordinal": 65,
         "title": "AFTER WHILE",
         "start": 3657,
-        "end": 3657,
-        "ending": "AFTER WHILE",
+        "end": 3692,
+        "ending": "From that same hour.",
         "source_heading": "AFTER WHILE",
         "unit_type": "poem",
         "section": "LYRICS OF LOWLY LIFE",
         "collection_hierarchy": "LYRICS OF LOWLY LIFE",
         "parent_title": null,
-        "source_text_sha256": "5d20bfaa013a94a531a95ded02bf40ca652e08870ed9060413b37bcb6ce168e9",
-        "poet": "Paul Laurence Dunbar",
-        "text_language": "English",
-        "genre": "poetry",
-        "poetic_form": "unknown",
-        "is_translation": "false",
-        "poem_date": "UNKNOWN",
-        "human_verified": false,
-        "date_verified": false,
-        "extraction_verified": false,
-        "is_complete": false,
-        "authorship_status": "collection_title_page_attribution_unverified",
-        "poem_ending": "AFTER WHILE",
-        "html_normalized_start": 85045,
-        "html_normalized_end": 85055,
-        "model_text_sha256": "5d20bfaa013a94a531a95ded02bf40ca652e08870ed9060413b37bcb6ce168e9",
-        "source_profile_identity": "51124a3d0c2f2a8529352452ccc31261769107668b4e4a08168840eb7942e921",
-        "fixture_name": "pg18338_unit_065.txt",
-        "fixture_path": "fixtures/pg18338_review45_work_065.txt"
-      },
-      {
-        "ordinal": 66,
-        "title": "A POEM OF FAITH",
-        "start": 3659,
-        "end": 3692,
-        "ending": "From that same hour.",
-        "source_heading": "A POEM OF FAITH",
-        "unit_type": "poem",
-        "section": "LYRICS OF LOWLY LIFE",
-        "collection_hierarchy": "LYRICS OF LOWLY LIFE",
-        "parent_title": null,
-        "source_text_sha256": "7e7215a59338c8a5d74841c541ca74987721a6724319aa129c6b9ee8f5a934ca",
+        "source_text_sha256": "faf6427c0747fff5e9c220bc0a7bbdf2ce039466d3355ef7102b0070727879f3",
         "poet": "Paul Laurence Dunbar",
         "text_language": "English",
         "genre": "poetry",
@@ -160987,15 +160677,15 @@
         "is_complete": false,
         "authorship_status": "collection_title_page_attribution_unverified",
         "poem_ending": "From that same hour.",
-        "html_normalized_start": 85055,
+        "html_normalized_start": 85045,
         "html_normalized_end": 85866,
-        "model_text_sha256": "7e7215a59338c8a5d74841c541ca74987721a6724319aa129c6b9ee8f5a934ca",
-        "source_profile_identity": "2dc43a7bab3b2ddafe15e923678ae3121190fbc8ac64dc0b5b177e7085fee4e8",
-        "fixture_name": "pg18338_unit_066.txt",
-        "fixture_path": "fixtures/pg18338_review45_work_066.txt"
+        "model_text_sha256": "faf6427c0747fff5e9c220bc0a7bbdf2ce039466d3355ef7102b0070727879f3",
+        "source_profile_identity": "51124a3d0c2f2a8529352452ccc31261769107668b4e4a08168840eb7942e921",
+        "fixture_name": "pg18338_unit_065.txt",
+        "fixture_path": "fixtures/pg18338_review45_work_065.txt"
       },
       {
-        "ordinal": 67,
+        "ordinal": 66,
         "title": "THE OL' TUNES",
         "start": 3695,
         "end": 3758,
@@ -161026,7 +160716,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_067.txt"
       },
       {
-        "ordinal": 68,
+        "ordinal": 67,
         "title": "MELANCHOLIA",
         "start": 3761,
         "end": 3825,
@@ -161057,7 +160747,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_068.txt"
       },
       {
-        "ordinal": 69,
+        "ordinal": 68,
         "title": "THE WOOING",
         "start": 3828,
         "end": 3873,
@@ -161088,7 +160778,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_069.txt"
       },
       {
-        "ordinal": 70,
+        "ordinal": 69,
         "title": "MERRY AUTUMN",
         "start": 3876,
         "end": 3926,
@@ -161119,7 +160809,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_070.txt"
       },
       {
-        "ordinal": 71,
+        "ordinal": 70,
         "title": "WHEN DE CO'N PONE'S HOT",
         "start": 3929,
         "end": 3981,
@@ -161150,7 +160840,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_071.txt"
       },
       {
-        "ordinal": 72,
+        "ordinal": 71,
         "title": "BALLAD",
         "start": 3984,
         "end": 4011,
@@ -161181,7 +160871,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_072.txt"
       },
       {
-        "ordinal": 73,
+        "ordinal": 72,
         "title": "THE CHANGE HAS COME",
         "start": 4014,
         "end": 4030,
@@ -161212,7 +160902,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_073.txt"
       },
       {
-        "ordinal": 74,
+        "ordinal": 73,
         "title": "COMPARISON",
         "start": 4033,
         "end": 4045,
@@ -161243,7 +160933,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_074.txt"
       },
       {
-        "ordinal": 75,
+        "ordinal": 74,
         "title": "A CORN-SONG",
         "start": 4048,
         "end": 4096,
@@ -161274,7 +160964,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_075.txt"
       },
       {
-        "ordinal": 76,
+        "ordinal": 75,
         "title": "DISCOVERED",
         "start": 4099,
         "end": 4126,
@@ -161305,7 +160995,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_076.txt"
       },
       {
-        "ordinal": 77,
+        "ordinal": 76,
         "title": "DISAPPOINTED",
         "start": 4129,
         "end": 4150,
@@ -161336,7 +161026,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_077.txt"
       },
       {
-        "ordinal": 78,
+        "ordinal": 77,
         "title": "INVITATION TO LOVE",
         "start": 4153,
         "end": 4176,
@@ -161367,7 +161057,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_078.txt"
       },
       {
-        "ordinal": 79,
+        "ordinal": 78,
         "title": "HE HAD HIS DREAM",
         "start": 4179,
         "end": 4201,
@@ -161398,7 +161088,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_079.txt"
       },
       {
-        "ordinal": 80,
+        "ordinal": 79,
         "title": "GOOD-NIGHT",
         "start": 4204,
         "end": 4219,
@@ -161429,7 +161119,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_080.txt"
       },
       {
-        "ordinal": 81,
+        "ordinal": 80,
         "title": "A COQUETTE CONQUERED",
         "start": 4222,
         "end": 4252,
@@ -161460,7 +161150,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_081.txt"
       },
       {
-        "ordinal": 82,
+        "ordinal": 81,
         "title": "NORA: A SERENADE",
         "start": 4255,
         "end": 4278,
@@ -161491,7 +161181,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_082.txt"
       },
       {
-        "ordinal": 83,
+        "ordinal": 82,
         "title": "OCTOBER",
         "start": 4281,
         "end": 4308,
@@ -161522,7 +161212,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_083.txt"
       },
       {
-        "ordinal": 84,
+        "ordinal": 83,
         "title": "A SUMMER'S NIGHT",
         "start": 4311,
         "end": 4320,
@@ -161553,7 +161243,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_084.txt"
       },
       {
-        "ordinal": 85,
+        "ordinal": 84,
         "title": "SHIPS THAT PASS IN THE NIGHT",
         "start": 4323,
         "end": 4341,
@@ -161584,7 +161274,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_085.txt"
       },
       {
-        "ordinal": 86,
+        "ordinal": 85,
         "title": "THE DELINQUENT",
         "start": 4344,
         "end": 4377,
@@ -161615,7 +161305,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_086.txt"
       },
       {
-        "ordinal": 87,
+        "ordinal": 86,
         "title": "DAWN",
         "start": 4380,
         "end": 4385,
@@ -161646,7 +161336,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_087.txt"
       },
       {
-        "ordinal": 88,
+        "ordinal": 87,
         "title": "A DROWSY DAY",
         "start": 4388,
         "end": 4423,
@@ -161677,7 +161367,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_088.txt"
       },
       {
-        "ordinal": 89,
+        "ordinal": 88,
         "title": "DIRGE",
         "start": 4426,
         "end": 4474,
@@ -161708,7 +161398,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_089.txt"
       },
       {
-        "ordinal": 90,
+        "ordinal": 89,
         "title": "HYMN",
         "start": 4477,
         "end": 4498,
@@ -161739,7 +161429,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_090.txt"
       },
       {
-        "ordinal": 91,
+        "ordinal": 90,
         "title": "PREPARATION",
         "start": 4501,
         "end": 4510,
@@ -161770,7 +161460,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_091.txt"
       },
       {
-        "ordinal": 92,
+        "ordinal": 91,
         "title": "THE DESERTED PLANTATION",
         "start": 4513,
         "end": 4558,
@@ -161801,7 +161491,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_092.txt"
       },
       {
-        "ordinal": 93,
+        "ordinal": 92,
         "title": "THE SECRET",
         "start": 4561,
         "end": 4582,
@@ -161832,7 +161522,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_093.txt"
       },
       {
-        "ordinal": 94,
+        "ordinal": 93,
         "title": "THE WIND AND THE SEA",
         "start": 4585,
         "end": 4655,
@@ -161863,7 +161553,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_094.txt"
       },
       {
-        "ordinal": 95,
+        "ordinal": 94,
         "title": "RIDING TO TOWN",
         "start": 4658,
         "end": 4694,
@@ -161894,7 +161584,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_095.txt"
       },
       {
-        "ordinal": 96,
+        "ordinal": 95,
         "title": "WE WEAR THE MASK",
         "start": 4697,
         "end": 4715,
@@ -161925,7 +161615,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_096.txt"
       },
       {
-        "ordinal": 97,
+        "ordinal": 96,
         "title": "THE MEADOW LARK",
         "start": 4718,
         "end": 4744,
@@ -161956,7 +161646,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_097.txt"
       },
       {
-        "ordinal": 98,
+        "ordinal": 97,
         "title": "ONE LIFE",
         "start": 4747,
         "end": 4782,
@@ -161987,7 +161677,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_098.txt"
       },
       {
-        "ordinal": 99,
+        "ordinal": 98,
         "title": "CHANGING TIME",
         "start": 4785,
         "end": 4795,
@@ -162018,7 +161708,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_099.txt"
       },
       {
-        "ordinal": 100,
+        "ordinal": 99,
         "title": "DEAD",
         "start": 4798,
         "end": 4814,
@@ -162049,7 +161739,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_100.txt"
       },
       {
-        "ordinal": 101,
+        "ordinal": 100,
         "title": "A CONFIDENCE",
         "start": 4817,
         "end": 4908,
@@ -162080,7 +161770,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_101.txt"
       },
       {
-        "ordinal": 102,
+        "ordinal": 101,
         "title": "PHYLLIS",
         "start": 4911,
         "end": 4929,
@@ -162111,7 +161801,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_102.txt"
       },
       {
-        "ordinal": 103,
+        "ordinal": 102,
         "title": "RIGHT'S SECURITY",
         "start": 4932,
         "end": 4959,
@@ -162142,7 +161832,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_103.txt"
       },
       {
-        "ordinal": 104,
+        "ordinal": 103,
         "title": "IF",
         "start": 4962,
         "end": 4980,
@@ -162173,7 +161863,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_104.txt"
       },
       {
-        "ordinal": 105,
+        "ordinal": 104,
         "title": "THE SONG",
         "start": 4983,
         "end": 5019,
@@ -162204,7 +161894,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_105.txt"
       },
       {
-        "ordinal": 106,
+        "ordinal": 105,
         "title": "SIGNS OF THE TIMES",
         "start": 5022,
         "end": 5067,
@@ -162235,7 +161925,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_106.txt"
       },
       {
-        "ordinal": 107,
+        "ordinal": 106,
         "title": "WHY FADES A DREAM?",
         "start": 5070,
         "end": 5090,
@@ -162266,7 +161956,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_107.txt"
       },
       {
-        "ordinal": 108,
+        "ordinal": 107,
         "title": "THE SPARROW",
         "start": 5093,
         "end": 5111,
@@ -162297,7 +161987,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_108.txt"
       },
       {
-        "ordinal": 109,
+        "ordinal": 108,
         "title": "SPEAKIN' O' CHRISTMAS",
         "start": 5114,
         "end": 5179,
@@ -162328,7 +162018,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_109.txt"
       },
       {
-        "ordinal": 110,
+        "ordinal": 109,
         "title": "LONESOME",
         "start": 5182,
         "end": 5217,
@@ -162359,7 +162049,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_110.txt"
       },
       {
-        "ordinal": 111,
+        "ordinal": 110,
         "title": "GROWIN' GRAY",
         "start": 5220,
         "end": 5250,
@@ -162390,7 +162080,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_111.txt"
       },
       {
-        "ordinal": 112,
+        "ordinal": 111,
         "title": "TO THE MEMORY OF MARY YOUNG",
         "start": 5253,
         "end": 5298,
@@ -162421,7 +162111,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_112.txt"
       },
       {
-        "ordinal": 113,
+        "ordinal": 112,
         "title": "WHEN MALINDY SINGS",
         "start": 5301,
         "end": 5382,
@@ -162452,7 +162142,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_113.txt"
       },
       {
-        "ordinal": 114,
+        "ordinal": 113,
         "title": "THE PARTY",
         "start": 5385,
         "end": 5488,
@@ -162483,7 +162173,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_114.txt"
       },
       {
-        "ordinal": 115,
+        "ordinal": 114,
         "title": "LOVE'S APOTHEOSIS",
         "start": 5496,
         "end": 5526,
@@ -162514,7 +162204,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_115.txt"
       },
       {
-        "ordinal": 116,
+        "ordinal": 115,
         "title": "THE PARADOX",
         "start": 5529,
         "end": 5569,
@@ -162545,7 +162235,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_116.txt"
       },
       {
-        "ordinal": 117,
+        "ordinal": 116,
         "title": "OVER THE HILLS",
         "start": 5572,
         "end": 5582,
@@ -162576,7 +162266,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_117.txt"
       },
       {
-        "ordinal": 118,
+        "ordinal": 117,
         "title": "WITH THE LARK",
         "start": 5585,
         "end": 5606,
@@ -162607,7 +162297,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_118.txt"
       },
       {
-        "ordinal": 119,
+        "ordinal": 118,
         "title": "IN SUMMER",
         "start": 5609,
         "end": 5649,
@@ -162638,7 +162328,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_119.txt"
       },
       {
-        "ordinal": 120,
+        "ordinal": 119,
         "title": "THE MYSTIC SEA",
         "start": 5652,
         "end": 5672,
@@ -162669,7 +162359,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_120.txt"
       },
       {
-        "ordinal": 121,
+        "ordinal": 120,
         "title": "A SAILOR'S SONG",
         "start": 5675,
         "end": 5703,
@@ -162700,7 +162390,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_121.txt"
       },
       {
-        "ordinal": 122,
+        "ordinal": 121,
         "title": "THE BOHEMIAN",
         "start": 5706,
         "end": 5713,
@@ -162731,7 +162421,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_122.txt"
       },
       {
-        "ordinal": 123,
+        "ordinal": 122,
         "title": "ABSENCE",
         "start": 5716,
         "end": 5748,
@@ -162762,7 +162452,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_123.txt"
       },
       {
-        "ordinal": 124,
+        "ordinal": 123,
         "title": "HER THOUGHT AND HIS",
         "start": 5751,
         "end": 5766,
@@ -162793,7 +162483,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_124.txt"
       },
       {
-        "ordinal": 125,
+        "ordinal": 124,
         "title": "THE RIGHT TO DIE",
         "start": 5769,
         "end": 5789,
@@ -162824,7 +162514,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_125.txt"
       },
       {
-        "ordinal": 126,
+        "ordinal": 125,
         "title": "BEHIND THE ARRAS",
         "start": 5792,
         "end": 5805,
@@ -162855,7 +162545,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_126.txt"
       },
       {
-        "ordinal": 127,
+        "ordinal": 126,
         "title": "WHEN THE OLD MAN SMOKES",
         "start": 5808,
         "end": 5871,
@@ -162886,7 +162576,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_127.txt"
       },
       {
-        "ordinal": 128,
+        "ordinal": 127,
         "title": "THE GARRET",
         "start": 5874,
         "end": 5910,
@@ -162917,7 +162607,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_128.txt"
       },
       {
-        "ordinal": 129,
+        "ordinal": 128,
         "title": "TO E. H. K",
         "start": 5913,
         "end": 5930,
@@ -162948,7 +162638,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_129.txt"
       },
       {
-        "ordinal": 130,
+        "ordinal": 129,
         "title": "A BRIDAL MEASURE",
         "start": 5933,
         "end": 5968,
@@ -162979,7 +162669,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_130.txt"
       },
       {
-        "ordinal": 131,
+        "ordinal": 130,
         "title": "VENGEANCE IS SWEET",
         "start": 5971,
         "end": 5989,
@@ -163010,48 +162700,17 @@
         "fixture_path": "fixtures/pg18338_review45_work_131.txt"
       },
       {
-        "ordinal": 132,
+        "ordinal": 131,
         "title": "A HYMN",
         "start": 5992,
-        "end": 5992,
-        "ending": "A HYMN",
+        "end": 6019,
+        "ending": "My greater, guiding star!",
         "source_heading": "A HYMN",
         "unit_type": "poem",
         "section": "LYRICS OF THE HEARTHSIDE",
         "collection_hierarchy": "LYRICS OF THE HEARTHSIDE",
         "parent_title": null,
-        "source_text_sha256": "b7115f7a7a35d7e8755665e542a6ef67b3cbcb170164e2a3a1a642c4e7b9efdb",
-        "poet": "Paul Laurence Dunbar",
-        "text_language": "English",
-        "genre": "poetry",
-        "poetic_form": "unknown",
-        "is_translation": "false",
-        "poem_date": "UNKNOWN",
-        "human_verified": false,
-        "date_verified": false,
-        "extraction_verified": false,
-        "is_complete": false,
-        "authorship_status": "collection_title_page_attribution_unverified",
-        "poem_ending": "A HYMN",
-        "html_normalized_start": 136493,
-        "html_normalized_end": 136498,
-        "model_text_sha256": "b7115f7a7a35d7e8755665e542a6ef67b3cbcb170164e2a3a1a642c4e7b9efdb",
-        "source_profile_identity": "7eaab29e5d84fb723ee7b2cf60146ea35235a1f556a57b0dc7bd0a4783cee168",
-        "fixture_name": "pg18338_unit_132.txt",
-        "fixture_path": "fixtures/pg18338_review45_work_132.txt"
-      },
-      {
-        "ordinal": 133,
-        "title": "AFTER READING \"LEAD, KINDLY LIGHT.\"",
-        "start": 5994,
-        "end": 6019,
-        "ending": "My greater, guiding star!",
-        "source_heading": "AFTER READING \"LEAD, KINDLY LIGHT.\"",
-        "unit_type": "poem",
-        "section": "LYRICS OF THE HEARTHSIDE",
-        "collection_hierarchy": "LYRICS OF THE HEARTHSIDE",
-        "parent_title": null,
-        "source_text_sha256": "c2c272caa8558ebbbee389a6225dbe542cbbbae0f6f64477daeb90cfef47ddd3",
+        "source_text_sha256": "0d4b9bfee6fb1377e65c8272498353629e9afadec177c7bfd425e5a847431709",
         "poet": "Paul Laurence Dunbar",
         "text_language": "English",
         "genre": "poetry",
@@ -163064,15 +162723,15 @@
         "is_complete": false,
         "authorship_status": "collection_title_page_attribution_unverified",
         "poem_ending": "My greater, guiding star!",
-        "html_normalized_start": 136498,
+        "html_normalized_start": 136493,
         "html_normalized_end": 136920,
-        "model_text_sha256": "c2c272caa8558ebbbee389a6225dbe542cbbbae0f6f64477daeb90cfef47ddd3",
-        "source_profile_identity": "1517f7263f8c737e8ab44b161caef71468d142af2491456c00ec671a79d53a83",
-        "fixture_name": "pg18338_unit_133.txt",
-        "fixture_path": "fixtures/pg18338_review45_work_133.txt"
+        "model_text_sha256": "0d4b9bfee6fb1377e65c8272498353629e9afadec177c7bfd425e5a847431709",
+        "source_profile_identity": "7eaab29e5d84fb723ee7b2cf60146ea35235a1f556a57b0dc7bd0a4783cee168",
+        "fixture_name": "pg18338_unit_132.txt",
+        "fixture_path": "fixtures/pg18338_review45_work_132.txt"
       },
       {
-        "ordinal": 134,
+        "ordinal": 132,
         "title": "JUST WHISTLE A BIT",
         "start": 6022,
         "end": 6062,
@@ -163103,7 +162762,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_134.txt"
       },
       {
-        "ordinal": 135,
+        "ordinal": 133,
         "title": "THE BARRIER",
         "start": 6065,
         "end": 6090,
@@ -163134,7 +162793,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_135.txt"
       },
       {
-        "ordinal": 136,
+        "ordinal": 134,
         "title": "DREAMS",
         "start": 6093,
         "end": 6113,
@@ -163165,7 +162824,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_136.txt"
       },
       {
-        "ordinal": 137,
+        "ordinal": 135,
         "title": "THE DREAMER",
         "start": 6116,
         "end": 6133,
@@ -163196,7 +162855,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_137.txt"
       },
       {
-        "ordinal": 138,
+        "ordinal": 136,
         "title": "WAITING",
         "start": 6136,
         "end": 6172,
@@ -163227,7 +162886,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_138.txt"
       },
       {
-        "ordinal": 139,
+        "ordinal": 137,
         "title": "THE END OF THE CHAPTER",
         "start": 6175,
         "end": 6210,
@@ -163258,7 +162917,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_139.txt"
       },
       {
-        "ordinal": 140,
+        "ordinal": 138,
         "title": "SYMPATHY",
         "start": 6213,
         "end": 6237,
@@ -163289,7 +162948,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_140.txt"
       },
       {
-        "ordinal": 141,
+        "ordinal": 139,
         "title": "LOVE AND GRIEF",
         "start": 6240,
         "end": 6248,
@@ -163320,7 +162979,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_141.txt"
       },
       {
-        "ordinal": 142,
+        "ordinal": 140,
         "title": "LOVE'S CHASTENING",
         "start": 6251,
         "end": 6259,
@@ -163351,7 +163010,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_142.txt"
       },
       {
-        "ordinal": 143,
+        "ordinal": 141,
         "title": "MORTALITY",
         "start": 6262,
         "end": 6275,
@@ -163382,7 +163041,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_143.txt"
       },
       {
-        "ordinal": 144,
+        "ordinal": 142,
         "title": "LOVE",
         "start": 6278,
         "end": 6293,
@@ -163413,7 +163072,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_144.txt"
       },
       {
-        "ordinal": 145,
+        "ordinal": 143,
         "title": "SHE GAVE ME A ROSE",
         "start": 6296,
         "end": 6317,
@@ -163444,7 +163103,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_145.txt"
       },
       {
-        "ordinal": 146,
+        "ordinal": 144,
         "title": "DREAM SONG I",
         "start": 6320,
         "end": 6338,
@@ -163475,7 +163134,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_146.txt"
       },
       {
-        "ordinal": 147,
+        "ordinal": 145,
         "title": "DREAM SONG II",
         "start": 6341,
         "end": 6355,
@@ -163506,7 +163165,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_147.txt"
       },
       {
-        "ordinal": 148,
+        "ordinal": 146,
         "title": "CHRISTMAS IN THE HEART",
         "start": 6358,
         "end": 6394,
@@ -163537,7 +163196,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_148.txt"
       },
       {
-        "ordinal": 149,
+        "ordinal": 147,
         "title": "THE KING IS DEAD",
         "start": 6397,
         "end": 6421,
@@ -163568,7 +163227,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_149.txt"
       },
       {
-        "ordinal": 150,
+        "ordinal": 148,
         "title": "THEOLOGY",
         "start": 6424,
         "end": 6429,
@@ -163599,7 +163258,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_150.txt"
       },
       {
-        "ordinal": 151,
+        "ordinal": 149,
         "title": "RESIGNATION",
         "start": 6432,
         "end": 6437,
@@ -163630,7 +163289,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_151.txt"
       },
       {
-        "ordinal": 152,
+        "ordinal": 150,
         "title": "LOVE'S HUMILITY",
         "start": 6440,
         "end": 6445,
@@ -163661,7 +163320,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_152.txt"
       },
       {
-        "ordinal": 153,
+        "ordinal": 151,
         "title": "PRECEDENT",
         "start": 6448,
         "end": 6453,
@@ -163692,7 +163351,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_153.txt"
       },
       {
-        "ordinal": 154,
+        "ordinal": 152,
         "title": "SHE TOLD HER BEADS",
         "start": 6456,
         "end": 6469,
@@ -163723,7 +163382,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_154.txt"
       },
       {
-        "ordinal": 155,
+        "ordinal": 153,
         "title": "LITTLE LUCY LANDMAN",
         "start": 6472,
         "end": 6517,
@@ -163754,7 +163413,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_155.txt"
       },
       {
-        "ordinal": 156,
+        "ordinal": 154,
         "title": "THE GOURD",
         "start": 6520,
         "end": 6565,
@@ -163785,7 +163444,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_156.txt"
       },
       {
-        "ordinal": 157,
+        "ordinal": 155,
         "title": "THE KNIGHT",
         "start": 6568,
         "end": 6588,
@@ -163816,7 +163475,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_157.txt"
       },
       {
-        "ordinal": 158,
+        "ordinal": 156,
         "title": "THOU ART MY LUTE",
         "start": 6591,
         "end": 6611,
@@ -163847,7 +163506,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_158.txt"
       },
       {
-        "ordinal": 159,
+        "ordinal": 157,
         "title": "THE PHANTOM KISS",
         "start": 6614,
         "end": 6644,
@@ -163878,7 +163537,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_159.txt"
       },
       {
-        "ordinal": 160,
+        "ordinal": 158,
         "title": "COMMUNION",
         "start": 6647,
         "end": 6707,
@@ -163909,7 +163568,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_160.txt"
       },
       {
-        "ordinal": 161,
+        "ordinal": 159,
         "title": "MARE RUBRUM",
         "start": 6710,
         "end": 6726,
@@ -163940,7 +163599,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_161.txt"
       },
       {
-        "ordinal": 162,
+        "ordinal": 160,
         "title": "IN AN ENGLISH GARDEN",
         "start": 6729,
         "end": 6745,
@@ -163971,7 +163630,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_162.txt"
       },
       {
-        "ordinal": 163,
+        "ordinal": 161,
         "title": "THE CRISIS",
         "start": 6748,
         "end": 6776,
@@ -164002,7 +163661,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_163.txt"
       },
       {
-        "ordinal": 164,
+        "ordinal": 162,
         "title": "THE CONQUERORS",
         "start": 6779,
         "end": 6809,
@@ -164033,7 +163692,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_164.txt"
       },
       {
-        "ordinal": 165,
+        "ordinal": 163,
         "title": "ALEXANDER CRUMMELL—DEAD",
         "start": 6812,
         "end": 6837,
@@ -164064,7 +163723,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_165.txt"
       },
       {
-        "ordinal": 166,
+        "ordinal": 164,
         "title": "WHEN ALL IS DONE",
         "start": 6840,
         "end": 6861,
@@ -164095,7 +163754,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_166.txt"
       },
       {
-        "ordinal": 167,
+        "ordinal": 165,
         "title": "THE POET AND THE BABY",
         "start": 6864,
         "end": 6882,
@@ -164126,7 +163785,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_167.txt"
       },
       {
-        "ordinal": 168,
+        "ordinal": 166,
         "title": "DISTINCTION",
         "start": 6885,
         "end": 6890,
@@ -164157,7 +163816,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_168.txt"
       },
       {
-        "ordinal": 169,
+        "ordinal": 167,
         "title": "THE SUM",
         "start": 6893,
         "end": 6913,
@@ -164188,7 +163847,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_169.txt"
       },
       {
-        "ordinal": 170,
+        "ordinal": 168,
         "title": "SONNET",
         "start": 6916,
         "end": 6934,
@@ -164219,7 +163878,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_170.txt"
       },
       {
-        "ordinal": 171,
+        "ordinal": 169,
         "title": "ON THE SEA WALL",
         "start": 6937,
         "end": 6979,
@@ -164250,7 +163909,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_171.txt"
       },
       {
-        "ordinal": 172,
+        "ordinal": 170,
         "title": "TO A LADY PLAYING THE HARP",
         "start": 6982,
         "end": 7010,
@@ -164281,7 +163940,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_172.txt"
       },
       {
-        "ordinal": 173,
+        "ordinal": 171,
         "title": "CONFESSIONAL",
         "start": 7013,
         "end": 7038,
@@ -164312,7 +163971,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_173.txt"
       },
       {
-        "ordinal": 174,
+        "ordinal": 172,
         "title": "MISAPPREHENSION",
         "start": 7041,
         "end": 7053,
@@ -164343,7 +164002,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_174.txt"
       },
       {
-        "ordinal": 175,
+        "ordinal": 173,
         "title": "PROMETHEUS",
         "start": 7056,
         "end": 7081,
@@ -164374,7 +164033,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_175.txt"
       },
       {
-        "ordinal": 176,
+        "ordinal": 174,
         "title": "LOVE'S PHASES",
         "start": 7084,
         "end": 7112,
@@ -164405,7 +164064,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_176.txt"
       },
       {
-        "ordinal": 177,
+        "ordinal": 175,
         "title": "FOR THE MAN WHO FAILS",
         "start": 7115,
         "end": 7151,
@@ -164436,7 +164095,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_177.txt"
       },
       {
-        "ordinal": 178,
+        "ordinal": 176,
         "title": "HARRIET BEECHER STOWE",
         "start": 7154,
         "end": 7169,
@@ -164467,7 +164126,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_178.txt"
       },
       {
-        "ordinal": 179,
+        "ordinal": 177,
         "title": "VAGRANTS",
         "start": 7172,
         "end": 7199,
@@ -164498,7 +164157,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_179.txt"
       },
       {
-        "ordinal": 180,
+        "ordinal": 178,
         "title": "A WINTER'S DAY",
         "start": 7202,
         "end": 7217,
@@ -164529,7 +164188,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_180.txt"
       },
       {
-        "ordinal": 181,
+        "ordinal": 179,
         "title": "MY LITTLE MARCH GIRL",
         "start": 7220,
         "end": 7247,
@@ -164560,7 +164219,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_181.txt"
       },
       {
-        "ordinal": 182,
+        "ordinal": 180,
         "title": "REMEMBERED",
         "start": 7250,
         "end": 7274,
@@ -164591,7 +164250,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_182.txt"
       },
       {
-        "ordinal": 183,
+        "ordinal": 181,
         "title": "LOVE DESPOILED",
         "start": 7277,
         "end": 7295,
@@ -164622,7 +164281,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_183.txt"
       },
       {
-        "ordinal": 184,
+        "ordinal": 182,
         "title": "THE LAPSE",
         "start": 7298,
         "end": 7345,
@@ -164653,7 +164312,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_184.txt"
       },
       {
-        "ordinal": 185,
+        "ordinal": 183,
         "title": "THE WARRIOR'S PRAYER",
         "start": 7348,
         "end": 7378,
@@ -164684,7 +164343,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_185.txt"
       },
       {
-        "ordinal": 186,
+        "ordinal": 184,
         "title": "FAREWELL TO ARCADY",
         "start": 7381,
         "end": 7406,
@@ -164715,7 +164374,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_186.txt"
       },
       {
-        "ordinal": 187,
+        "ordinal": 185,
         "title": "THE VOICE OF THE BANJO",
         "start": 7409,
         "end": 7439,
@@ -164746,7 +164405,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_187.txt"
       },
       {
-        "ordinal": 188,
+        "ordinal": 186,
         "title": "THE STIRRUP CUP",
         "start": 7442,
         "end": 7466,
@@ -164777,7 +164436,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_188.txt"
       },
       {
-        "ordinal": 189,
+        "ordinal": 187,
         "title": "A CHOICE",
         "start": 7469,
         "end": 7478,
@@ -164808,7 +164467,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_189.txt"
       },
       {
-        "ordinal": 190,
+        "ordinal": 188,
         "title": "THEN",
         "start": 7488,
         "end": 7498,
@@ -164839,7 +164498,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_190.txt"
       },
       {
-        "ordinal": 191,
+        "ordinal": 189,
         "title": "NOW",
         "start": 7500,
         "end": 7510,
@@ -164870,7 +164529,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_191.txt"
       },
       {
-        "ordinal": 192,
+        "ordinal": 190,
         "title": "AT CHESHIRE CHEESE",
         "start": 7513,
         "end": 7538,
@@ -164901,7 +164560,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_192.txt"
       },
       {
-        "ordinal": 193,
+        "ordinal": 191,
         "title": "MY CORN-COB PIPE",
         "start": 7541,
         "end": 7561,
@@ -164932,7 +164591,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_193.txt"
       },
       {
-        "ordinal": 194,
+        "ordinal": 192,
         "title": "IN AUGUST",
         "start": 7564,
         "end": 7594,
@@ -164963,7 +164622,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_194.txt"
       },
       {
-        "ordinal": 195,
+        "ordinal": 193,
         "title": "THE DISTURBER",
         "start": 7597,
         "end": 7633,
@@ -164994,7 +164653,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_195.txt"
       },
       {
-        "ordinal": 196,
+        "ordinal": 194,
         "title": "EXPECTATION",
         "start": 7636,
         "end": 7681,
@@ -165025,7 +164684,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_196.txt"
       },
       {
-        "ordinal": 197,
+        "ordinal": 195,
         "title": "LOVER'S LANE",
         "start": 7684,
         "end": 7729,
@@ -165056,7 +164715,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_197.txt"
       },
       {
-        "ordinal": 198,
+        "ordinal": 196,
         "title": "PROTEST",
         "start": 7732,
         "end": 7759,
@@ -165087,7 +164746,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_198.txt"
       },
       {
-        "ordinal": 199,
+        "ordinal": 197,
         "title": "HYMN",
         "start": 7762,
         "end": 7790,
@@ -165118,7 +164777,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_199.txt"
       },
       {
-        "ordinal": 200,
+        "ordinal": 198,
         "title": "LITTLE BROWN BABY",
         "start": 7793,
         "end": 7829,
@@ -165149,7 +164808,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_200.txt"
       },
       {
-        "ordinal": 201,
+        "ordinal": 199,
         "title": "TIME TO TINKER 'ROUN'!",
         "start": 7832,
         "end": 7868,
@@ -165180,7 +164839,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_201.txt"
       },
       {
-        "ordinal": 202,
+        "ordinal": 200,
         "title": "THE REAL QUESTION",
         "start": 7871,
         "end": 7886,
@@ -165211,7 +164870,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_202.txt"
       },
       {
-        "ordinal": 203,
+        "ordinal": 201,
         "title": "JILTED",
         "start": 7889,
         "end": 7916,
@@ -165242,7 +164901,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_203.txt"
       },
       {
-        "ordinal": 204,
+        "ordinal": 202,
         "title": "THE NEWS",
         "start": 7919,
         "end": 7944,
@@ -165273,7 +164932,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_204.txt"
       },
       {
-        "ordinal": 205,
+        "ordinal": 203,
         "title": "CHRISMUS ON THE PLANTATION",
         "start": 7947,
         "end": 7992,
@@ -165304,7 +164963,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_205.txt"
       },
       {
-        "ordinal": 206,
+        "ordinal": 204,
         "title": "ANGELINA",
         "start": 7995,
         "end": 8031,
@@ -165335,7 +164994,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_206.txt"
       },
       {
-        "ordinal": 207,
+        "ordinal": 205,
         "title": "FOOLIN' WID DE SEASONS",
         "start": 8034,
         "end": 8088,
@@ -165366,7 +165025,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_207.txt"
       },
       {
-        "ordinal": 208,
+        "ordinal": 206,
         "title": "MY SORT O' MAN",
         "start": 8091,
         "end": 8163,
@@ -165397,7 +165056,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_208.txt"
       },
       {
-        "ordinal": 209,
+        "ordinal": 207,
         "title": "POSSUM",
         "start": 8166,
         "end": 8202,
@@ -165428,7 +165087,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_209.txt"
       },
       {
-        "ordinal": 210,
+        "ordinal": 208,
         "title": "ON THE ROAD",
         "start": 8205,
         "end": 8241,
@@ -165459,7 +165118,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_210.txt"
       },
       {
-        "ordinal": 211,
+        "ordinal": 209,
         "title": "A DEATH SONG",
         "start": 8244,
         "end": 8262,
@@ -165490,7 +165149,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_211.txt"
       },
       {
-        "ordinal": 212,
+        "ordinal": 210,
         "title": "A BACK-LOG SONG",
         "start": 8265,
         "end": 8301,
@@ -165521,7 +165180,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_212.txt"
       },
       {
-        "ordinal": 213,
+        "ordinal": 211,
         "title": "LULLABY",
         "start": 8304,
         "end": 8349,
@@ -165552,7 +165211,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_213.txt"
       },
       {
-        "ordinal": 214,
+        "ordinal": 212,
         "title": "THE PHOTOGRAPH",
         "start": 8352,
         "end": 8384,
@@ -165583,7 +165242,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_214.txt"
       },
       {
-        "ordinal": 215,
+        "ordinal": 213,
         "title": "JEALOUS",
         "start": 8387,
         "end": 8423,
@@ -165614,7 +165273,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_215.txt"
       },
       {
-        "ordinal": 216,
+        "ordinal": 214,
         "title": "PARTED",
         "start": 8426,
         "end": 8459,
@@ -165645,7 +165304,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_216.txt"
       },
       {
-        "ordinal": 217,
+        "ordinal": 215,
         "title": "TEMPTATION",
         "start": 8462,
         "end": 8492,
@@ -165676,7 +165335,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_217.txt"
       },
       {
-        "ordinal": 218,
+        "ordinal": 216,
         "title": "POSSUM TROT",
         "start": 8495,
         "end": 8547,
@@ -165707,7 +165366,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_218.txt"
       },
       {
-        "ordinal": 219,
+        "ordinal": 217,
         "title": "DELY",
         "start": 8550,
         "end": 8613,
@@ -165738,7 +165397,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_219.txt"
       },
       {
-        "ordinal": 220,
+        "ordinal": 218,
         "title": "BREAKING THE CHARM",
         "start": 8616,
         "end": 8693,
@@ -165769,7 +165428,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_220.txt"
       },
       {
-        "ordinal": 221,
+        "ordinal": 219,
         "title": "HUNTING SONG",
         "start": 8696,
         "end": 8748,
@@ -165800,7 +165459,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_221.txt"
       },
       {
-        "ordinal": 222,
+        "ordinal": 220,
         "title": "A LETTER",
         "start": 8751,
         "end": 8795,
@@ -165831,7 +165490,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_222.txt"
       },
       {
-        "ordinal": 223,
+        "ordinal": 221,
         "title": "CHRISMUS IS A-COMIN'",
         "start": 8798,
         "end": 8850,
@@ -165862,7 +165521,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_223.txt"
       },
       {
-        "ordinal": 224,
+        "ordinal": 222,
         "title": "A CABIN TALE",
         "start": 8853,
         "end": 8971,
@@ -165893,7 +165552,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_224.txt"
       },
       {
-        "ordinal": 225,
+        "ordinal": 223,
         "title": "AT CANDLE-LIGHTIN' TIME",
         "start": 8974,
         "end": 9004,
@@ -165924,7 +165583,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_225.txt"
       },
       {
-        "ordinal": 226,
+        "ordinal": 224,
         "title": "WHISTLING SAM",
         "start": 9007,
         "end": 9060,
@@ -165955,7 +165614,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_226.txt"
       },
       {
-        "ordinal": 227,
+        "ordinal": 225,
         "title": "HOW LUCY BACKSLID",
         "start": 9063,
         "end": 9178,
@@ -165986,7 +165645,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_227.txt"
       },
       {
-        "ordinal": 228,
+        "ordinal": 226,
         "title": "TWO LITTLE BOOTS",
         "start": 9186,
         "end": 9240,
@@ -166017,7 +165676,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_228.txt"
       },
       {
-        "ordinal": 229,
+        "ordinal": 227,
         "title": "TO THE ROAD",
         "start": 9243,
         "end": 9270,
@@ -166048,7 +165707,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_229.txt"
       },
       {
-        "ordinal": 230,
+        "ordinal": 228,
         "title": "A SPRING WOOING",
         "start": 9273,
         "end": 9309,
@@ -166079,7 +165738,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_230.txt"
       },
       {
-        "ordinal": 231,
+        "ordinal": 229,
         "title": "JOGGIN' ERLONG",
         "start": 9312,
         "end": 9345,
@@ -166110,7 +165769,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_231.txt"
       },
       {
-        "ordinal": 232,
+        "ordinal": 230,
         "title": "IN MAY",
         "start": 9348,
         "end": 9363,
@@ -166141,7 +165800,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_232.txt"
       },
       {
-        "ordinal": 233,
+        "ordinal": 231,
         "title": "DREAMS",
         "start": 9366,
         "end": 9384,
@@ -166172,7 +165831,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_233.txt"
       },
       {
-        "ordinal": 234,
+        "ordinal": 232,
         "title": "THE TRYST",
         "start": 9387,
         "end": 9423,
@@ -166203,7 +165862,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_234.txt"
       },
       {
-        "ordinal": 235,
+        "ordinal": 233,
         "title": "A PLEA",
         "start": 9426,
         "end": 9453,
@@ -166234,7 +165893,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_235.txt"
       },
       {
-        "ordinal": 236,
+        "ordinal": 234,
         "title": "THE DOVE",
         "start": 9456,
         "end": 9466,
@@ -166265,7 +165924,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_236.txt"
       },
       {
-        "ordinal": 237,
+        "ordinal": 235,
         "title": "A WARM DAY IN WINTER",
         "start": 9469,
         "end": 9505,
@@ -166296,7 +165955,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_237.txt"
       },
       {
-        "ordinal": 238,
+        "ordinal": 236,
         "title": "SNOWIN'",
         "start": 9508,
         "end": 9544,
@@ -166327,7 +165986,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_238.txt"
       },
       {
-        "ordinal": 239,
+        "ordinal": 237,
         "title": "KEEP A SONG UP ON DE WAY",
         "start": 9547,
         "end": 9583,
@@ -166358,7 +166017,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_239.txt"
       },
       {
-        "ordinal": 240,
+        "ordinal": 238,
         "title": "THE TURNING OF THE BABIES IN THE BED",
         "start": 9586,
         "end": 9616,
@@ -166389,7 +166048,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_240.txt"
       },
       {
-        "ordinal": 241,
+        "ordinal": 239,
         "title": "THE DANCE",
         "start": 9619,
         "end": 9647,
@@ -166420,7 +166079,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_241.txt"
       },
       {
-        "ordinal": 242,
+        "ordinal": 240,
         "title": "SOLILOQUY OF A TURKEY",
         "start": 9650,
         "end": 9688,
@@ -166451,7 +166110,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_242.txt"
       },
       {
-        "ordinal": 243,
+        "ordinal": 241,
         "title": "FISHING",
         "start": 9691,
         "end": 9741,
@@ -166482,7 +166141,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_243.txt"
       },
       {
-        "ordinal": 244,
+        "ordinal": 242,
         "title": "A PLANTATION PORTRAIT",
         "start": 9744,
         "end": 9789,
@@ -166513,7 +166172,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_244.txt"
       },
       {
-        "ordinal": 245,
+        "ordinal": 243,
         "title": "A LITTLE CHRISTMAS BASKET",
         "start": 9792,
         "end": 9819,
@@ -166544,7 +166203,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_245.txt"
       },
       {
-        "ordinal": 246,
+        "ordinal": 244,
         "title": "THE VALSE",
         "start": 9822,
         "end": 9849,
@@ -166575,7 +166234,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_246.txt"
       },
       {
-        "ordinal": 247,
+        "ordinal": 245,
         "title": "REPONSE",
         "start": 9852,
         "end": 9867,
@@ -166606,7 +166265,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_247.txt"
       },
       {
-        "ordinal": 248,
+        "ordinal": 246,
         "title": "MY SWEET BROWN GAL",
         "start": 9870,
         "end": 9895,
@@ -166637,7 +166296,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_248.txt"
       },
       {
-        "ordinal": 249,
+        "ordinal": 247,
         "title": "SPRING FEVER",
         "start": 9898,
         "end": 9943,
@@ -166668,7 +166327,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_249.txt"
       },
       {
-        "ordinal": 250,
+        "ordinal": 248,
         "title": "THE VISITOR",
         "start": 9946,
         "end": 9982,
@@ -166699,7 +166358,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_250.txt"
       },
       {
-        "ordinal": 251,
+        "ordinal": 249,
         "title": "SONG",
         "start": 9985,
         "end": 10005,
@@ -166730,7 +166389,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_251.txt"
       },
       {
-        "ordinal": 252,
+        "ordinal": 250,
         "title": "THE COLORED BAND",
         "start": 10008,
         "end": 10041,
@@ -166761,7 +166420,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_252.txt"
       },
       {
-        "ordinal": 253,
+        "ordinal": 251,
         "title": "TO A VIOLET FOUND ON ALL SAINTS' DAY",
         "start": 10044,
         "end": 10064,
@@ -166792,7 +166451,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_253.txt"
       },
       {
-        "ordinal": 254,
+        "ordinal": 252,
         "title": "INSPIRATION",
         "start": 10067,
         "end": 10082,
@@ -166823,7 +166482,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_254.txt"
       },
       {
-        "ordinal": 255,
+        "ordinal": 253,
         "title": "MY LADY OF CASTLE GRAND",
         "start": 10085,
         "end": 10125,
@@ -166854,7 +166513,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_255.txt"
       },
       {
-        "ordinal": 256,
+        "ordinal": 254,
         "title": "DRIZZLE",
         "start": 10128,
         "end": 10164,
@@ -166885,7 +166544,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_256.txt"
       },
       {
-        "ordinal": 257,
+        "ordinal": 255,
         "title": "DE CRITTERS' DANCE",
         "start": 10167,
         "end": 10222,
@@ -166916,7 +166575,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_257.txt"
       },
       {
-        "ordinal": 258,
+        "ordinal": 256,
         "title": "WHEN DEY 'LISTED COLORED SOLDIERS",
         "start": 10225,
         "end": 10270,
@@ -166947,7 +166606,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_258.txt"
       },
       {
-        "ordinal": 259,
+        "ordinal": 257,
         "title": "LINCOLN",
         "start": 10273,
         "end": 10292,
@@ -166978,7 +166637,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_259.txt"
       },
       {
-        "ordinal": 260,
+        "ordinal": 258,
         "title": "ENCOURAGEMENT",
         "start": 10295,
         "end": 10355,
@@ -167009,7 +166668,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_260.txt"
       },
       {
-        "ordinal": 261,
+        "ordinal": 259,
         "title": "THE BOOGAH MAN",
         "start": 10358,
         "end": 10406,
@@ -167040,7 +166699,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_261.txt"
       },
       {
-        "ordinal": 262,
+        "ordinal": 260,
         "title": "THE WRAITH",
         "start": 10409,
         "end": 10444,
@@ -167071,7 +166730,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_262.txt"
       },
       {
-        "ordinal": 263,
+        "ordinal": 261,
         "title": "SILENCE",
         "start": 10447,
         "end": 10452,
@@ -167102,7 +166761,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_263.txt"
       },
       {
-        "ordinal": 264,
+        "ordinal": 262,
         "title": "WHIP-POOR-WILL AND KATY-DID",
         "start": 10455,
         "end": 10483,
@@ -167133,7 +166792,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_264.txt"
       },
       {
-        "ordinal": 265,
+        "ordinal": 263,
         "title": "'LONG TO'DS NIGHT",
         "start": 10486,
         "end": 10530,
@@ -167164,7 +166823,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_265.txt"
       },
       {
-        "ordinal": 266,
+        "ordinal": 264,
         "title": "A GRIEVANCE",
         "start": 10533,
         "end": 10578,
@@ -167195,7 +166854,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_266.txt"
       },
       {
-        "ordinal": 267,
+        "ordinal": 265,
         "title": "DINAH KNEADING DOUGH",
         "start": 10581,
         "end": 10608,
@@ -167226,7 +166885,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_267.txt"
       },
       {
-        "ordinal": 268,
+        "ordinal": 266,
         "title": "TO A CAPTIOUS CRITIC",
         "start": 10611,
         "end": 10616,
@@ -167257,7 +166916,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_268.txt"
       },
       {
-        "ordinal": 269,
+        "ordinal": 267,
         "title": "DAT OL' MARE O' MINE",
         "start": 10619,
         "end": 10667,
@@ -167288,7 +166947,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_269.txt"
       },
       {
-        "ordinal": 270,
+        "ordinal": 268,
         "title": "IN THE MORNING",
         "start": 10670,
         "end": 10724,
@@ -167319,7 +166978,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_270.txt"
       },
       {
-        "ordinal": 271,
+        "ordinal": 269,
         "title": "THE POET",
         "start": 10727,
         "end": 10737,
@@ -167350,7 +167009,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_271.txt"
       },
       {
-        "ordinal": 272,
+        "ordinal": 270,
         "title": "A FLORIDA NIGHT",
         "start": 10740,
         "end": 10767,
@@ -167381,7 +167040,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_272.txt"
       },
       {
-        "ordinal": 273,
+        "ordinal": 271,
         "title": "DIFFERENCES",
         "start": 10770,
         "end": 10798,
@@ -167412,7 +167071,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_273.txt"
       },
       {
-        "ordinal": 274,
+        "ordinal": 272,
         "title": "LONG AGO",
         "start": 10801,
         "end": 10843,
@@ -167443,7 +167102,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_274.txt"
       },
       {
-        "ordinal": 275,
+        "ordinal": 273,
         "title": "A PLANTATION MELODY",
         "start": 10846,
         "end": 10874,
@@ -167474,7 +167133,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_275.txt"
       },
       {
-        "ordinal": 276,
+        "ordinal": 274,
         "title": "A SPIRITUAL",
         "start": 10877,
         "end": 10905,
@@ -167505,7 +167164,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_276.txt"
       },
       {
-        "ordinal": 277,
+        "ordinal": 275,
         "title": "THE MEMORY OF MARTHA",
         "start": 10908,
         "end": 10938,
@@ -167536,7 +167195,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_277.txt"
       },
       {
-        "ordinal": 278,
+        "ordinal": 276,
         "title": "W'EN I GITS HOME",
         "start": 10941,
         "end": 10971,
@@ -167567,7 +167226,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_278.txt"
       },
       {
-        "ordinal": 279,
+        "ordinal": 277,
         "title": "\"HOWDY, HONEY, HOWDY!\"",
         "start": 10974,
         "end": 10999,
@@ -167598,7 +167257,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_279.txt"
       },
       {
-        "ordinal": 280,
+        "ordinal": 278,
         "title": "THE UNSUNG HEROES",
         "start": 11002,
         "end": 11049,
@@ -167629,7 +167288,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_280.txt"
       },
       {
-        "ordinal": 281,
+        "ordinal": 279,
         "title": "THE POOL",
         "start": 11052,
         "end": 11067,
@@ -167660,7 +167319,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_281.txt"
       },
       {
-        "ordinal": 282,
+        "ordinal": 280,
         "title": "POSSESSION",
         "start": 11070,
         "end": 11115,
@@ -167691,7 +167350,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_282.txt"
       },
       {
-        "ordinal": 283,
+        "ordinal": 281,
         "title": "THE OLD FRONT GATE",
         "start": 11118,
         "end": 11163,
@@ -167722,7 +167381,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_283.txt"
       },
       {
-        "ordinal": 284,
+        "ordinal": 282,
         "title": "DIRGE FOR A SOLDIER",
         "start": 11166,
         "end": 11220,
@@ -167753,7 +167412,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_284.txt"
       },
       {
-        "ordinal": 285,
+        "ordinal": 283,
         "title": "A FROLIC",
         "start": 11223,
         "end": 11250,
@@ -167784,7 +167443,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_285.txt"
       },
       {
-        "ordinal": 286,
+        "ordinal": 284,
         "title": "NODDIN' BY DE FIRE",
         "start": 11253,
         "end": 11289,
@@ -167815,7 +167474,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_286.txt"
       },
       {
-        "ordinal": 287,
+        "ordinal": 285,
         "title": "LOVE'S CASTLE",
         "start": 11292,
         "end": 11312,
@@ -167846,7 +167505,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_287.txt"
       },
       {
-        "ordinal": 288,
+        "ordinal": 286,
         "title": "MORNING SONG OF LOVE",
         "start": 11315,
         "end": 11335,
@@ -167877,7 +167536,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_288.txt"
       },
       {
-        "ordinal": 289,
+        "ordinal": 287,
         "title": "ON A CLEAN BOOK",
         "start": 11338,
         "end": 11350,
@@ -167908,7 +167567,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_289.txt"
       },
       {
-        "ordinal": 290,
+        "ordinal": 288,
         "title": "TO THE EASTERN SHORE",
         "start": 11353,
         "end": 11380,
@@ -167939,7 +167598,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_290.txt"
       },
       {
-        "ordinal": 291,
+        "ordinal": 289,
         "title": "RELUCTANCE",
         "start": 11383,
         "end": 11431,
@@ -167970,7 +167629,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_291.txt"
       },
       {
-        "ordinal": 292,
+        "ordinal": 290,
         "title": "BALLADE",
         "start": 11434,
         "end": 11461,
@@ -168001,7 +167660,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_292.txt"
       },
       {
-        "ordinal": 293,
+        "ordinal": 291,
         "title": "L'ENVOI",
         "start": 11464,
         "end": 11469,
@@ -168032,7 +167691,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_293.txt"
       },
       {
-        "ordinal": 294,
+        "ordinal": 292,
         "title": "SPEAKIN' AT DE COU'T-HOUSE",
         "start": 11472,
         "end": 11526,
@@ -168063,7 +167722,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_294.txt"
       },
       {
-        "ordinal": 295,
+        "ordinal": 293,
         "title": "BLACK SAMSON OF BRANDYWINE",
         "start": 11529,
         "end": 11587,
@@ -168094,7 +167753,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_295.txt"
       },
       {
-        "ordinal": 296,
+        "ordinal": 294,
         "title": "THE LOOKING-GLASS",
         "start": 11590,
         "end": 11617,
@@ -168125,7 +167784,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_296.txt"
       },
       {
-        "ordinal": 297,
+        "ordinal": 295,
         "title": "A MISTY DAY",
         "start": 11620,
         "end": 11638,
@@ -168156,7 +167815,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_297.txt"
       },
       {
-        "ordinal": 298,
+        "ordinal": 296,
         "title": "LI'L' GAL",
         "start": 11641,
         "end": 11668,
@@ -168187,7 +167846,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_298.txt"
       },
       {
-        "ordinal": 299,
+        "ordinal": 297,
         "title": "DOUGLASS",
         "start": 11671,
         "end": 11687,
@@ -168218,7 +167877,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_299.txt"
       },
       {
-        "ordinal": 300,
+        "ordinal": 298,
         "title": "WHEN SAM'L SINGS",
         "start": 11690,
         "end": 11744,
@@ -168249,7 +167908,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_300.txt"
       },
       {
-        "ordinal": 301,
+        "ordinal": 299,
         "title": "BOOKER T. WASHINGTON",
         "start": 11747,
         "end": 11762,
@@ -168280,7 +167939,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_301.txt"
       },
       {
-        "ordinal": 302,
+        "ordinal": 300,
         "title": "THE MONK'S WALK",
         "start": 11765,
         "end": 11820,
@@ -168311,7 +167970,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_302.txt"
       },
       {
-        "ordinal": 303,
+        "ordinal": 301,
         "title": "LOVE-SONG",
         "start": 11823,
         "end": 11841,
@@ -168342,7 +168001,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_303.txt"
       },
       {
-        "ordinal": 304,
+        "ordinal": 302,
         "title": "SLOW THROUGH THE DARK",
         "start": 11844,
         "end": 11859,
@@ -168373,7 +168032,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_304.txt"
       },
       {
-        "ordinal": 305,
+        "ordinal": 303,
         "title": "THE MURDERED LOVER",
         "start": 11862,
         "end": 11902,
@@ -168404,7 +168063,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_305.txt"
       },
       {
-        "ordinal": 306,
+        "ordinal": 304,
         "title": "PHILOSOPHY",
         "start": 11905,
         "end": 11925,
@@ -168435,7 +168094,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_306.txt"
       },
       {
-        "ordinal": 307,
+        "ordinal": 305,
         "title": "A PREFERENCE",
         "start": 11928,
         "end": 11958,
@@ -168466,7 +168125,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_307.txt"
       },
       {
-        "ordinal": 308,
+        "ordinal": 306,
         "title": "THE DEBT",
         "start": 11961,
         "end": 11976,
@@ -168497,7 +168156,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_308.txt"
       },
       {
-        "ordinal": 309,
+        "ordinal": 307,
         "title": "ON THE DEDICATION OF DOROTHY HALL",
         "start": 11979,
         "end": 12011,
@@ -168528,7 +168187,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_309.txt"
       },
       {
-        "ordinal": 310,
+        "ordinal": 308,
         "title": "A ROADWAY",
         "start": 12014,
         "end": 12023,
@@ -168559,7 +168218,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_310.txt"
       },
       {
-        "ordinal": 311,
+        "ordinal": 309,
         "title": "BY RUGGED WAYS",
         "start": 12026,
         "end": 12062,
@@ -168590,7 +168249,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_311.txt"
       },
       {
-        "ordinal": 312,
+        "ordinal": 310,
         "title": "LOVE'S SEASONS",
         "start": 12065,
         "end": 12085,
@@ -168621,7 +168280,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_312.txt"
       },
       {
-        "ordinal": 313,
+        "ordinal": 311,
         "title": "TO A DEAD FRIEND",
         "start": 12088,
         "end": 12108,
@@ -168652,7 +168311,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_313.txt"
       },
       {
-        "ordinal": 314,
+        "ordinal": 312,
         "title": "TO THE SOUTH",
         "start": 12111,
         "end": 12213,
@@ -168683,7 +168342,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_314.txt"
       },
       {
-        "ordinal": 315,
+        "ordinal": 313,
         "title": "THE HAUNTED OAK",
         "start": 12216,
         "end": 12296,
@@ -168714,7 +168373,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_315.txt"
       },
       {
-        "ordinal": 316,
+        "ordinal": 314,
         "title": "WELTSCHMERTZ",
         "start": 12299,
         "end": 12349,
@@ -168745,7 +168404,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_316.txt"
       },
       {
-        "ordinal": 317,
+        "ordinal": 315,
         "title": "ROBERT GOULD SHAW",
         "start": 12352,
         "end": 12368,
@@ -168776,7 +168435,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_317.txt"
       },
       {
-        "ordinal": 318,
+        "ordinal": 316,
         "title": "ROSES",
         "start": 12371,
         "end": 12389,
@@ -168807,7 +168466,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_318.txt"
       },
       {
-        "ordinal": 319,
+        "ordinal": 317,
         "title": "A LOVE SONG",
         "start": 12392,
         "end": 12411,
@@ -168838,7 +168497,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_319.txt"
       },
       {
-        "ordinal": 320,
+        "ordinal": 318,
         "title": "ITCHING HEELS",
         "start": 12414,
         "end": 12441,
@@ -168869,7 +168528,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_320.txt"
       },
       {
-        "ordinal": 321,
+        "ordinal": 319,
         "title": "TO AN INGRATE",
         "start": 12444,
         "end": 12464,
@@ -168900,7 +168559,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_321.txt"
       },
       {
-        "ordinal": 322,
+        "ordinal": 320,
         "title": "IN THE TENTS OF AKBAR",
         "start": 12467,
         "end": 12542,
@@ -168931,7 +168590,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_322.txt"
       },
       {
-        "ordinal": 323,
+        "ordinal": 321,
         "title": "THE FOUNT OF TEARS",
         "start": 12545,
         "end": 12575,
@@ -168962,7 +168621,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_323.txt"
       },
       {
-        "ordinal": 324,
+        "ordinal": 322,
         "title": "LIFE'S TRAGEDY",
         "start": 12578,
         "end": 12598,
@@ -168993,7 +168652,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_324.txt"
       },
       {
-        "ordinal": 325,
+        "ordinal": 323,
         "title": "DE WAY T'INGS COME",
         "start": 12601,
         "end": 12637,
@@ -169024,7 +168683,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_325.txt"
       },
       {
-        "ordinal": 326,
+        "ordinal": 324,
         "title": "NOON",
         "start": 12640,
         "end": 12676,
@@ -169055,7 +168714,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_326.txt"
       },
       {
-        "ordinal": 327,
+        "ordinal": 325,
         "title": "AT THE TAVERN",
         "start": 12679,
         "end": 12695,
@@ -169086,7 +168745,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_327.txt"
       },
       {
-        "ordinal": 328,
+        "ordinal": 326,
         "title": "DEATH",
         "start": 12698,
         "end": 12713,
@@ -169117,7 +168776,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_328.txt"
       },
       {
-        "ordinal": 329,
+        "ordinal": 327,
         "title": "NIGHT, DIM NIGHT",
         "start": 12716,
         "end": 12728,
@@ -169148,7 +168807,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_329.txt"
       },
       {
-        "ordinal": 330,
+        "ordinal": 328,
         "title": "I",
         "start": 12735,
         "end": 12750,
@@ -169179,7 +168838,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_330.txt"
       },
       {
-        "ordinal": 331,
+        "ordinal": 329,
         "title": "II",
         "start": 12753,
         "end": 12763,
@@ -169210,7 +168869,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_331.txt"
       },
       {
-        "ordinal": 332,
+        "ordinal": 330,
         "title": "III",
         "start": 12766,
         "end": 12776,
@@ -169241,7 +168900,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_332.txt"
       },
       {
-        "ordinal": 333,
+        "ordinal": 331,
         "title": "IV",
         "start": 12779,
         "end": 12788,
@@ -169272,7 +168931,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_333.txt"
       },
       {
-        "ordinal": 334,
+        "ordinal": 332,
         "title": "V",
         "start": 12791,
         "end": 12813,
@@ -169303,7 +168962,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_334.txt"
       },
       {
-        "ordinal": 335,
+        "ordinal": 333,
         "title": "A BOY'S SUMMER SONG",
         "start": 12821,
         "end": 12849,
@@ -169334,7 +168993,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_335.txt"
       },
       {
-        "ordinal": 336,
+        "ordinal": 334,
         "title": "THE SAND-MAN",
         "start": 12852,
         "end": 12873,
@@ -169365,7 +169024,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_336.txt"
       },
       {
-        "ordinal": 337,
+        "ordinal": 335,
         "title": "JOHNNY SPEAKS",
         "start": 12876,
         "end": 12888,
@@ -169396,7 +169055,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_337.txt"
       },
       {
-        "ordinal": 338,
+        "ordinal": 336,
         "title": "WINTER-SONG",
         "start": 12891,
         "end": 12909,
@@ -169427,7 +169086,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_338.txt"
       },
       {
-        "ordinal": 339,
+        "ordinal": 337,
         "title": "A CHRISTMAS FOLKSONG",
         "start": 12912,
         "end": 12964,
@@ -169458,7 +169117,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_339.txt"
       },
       {
-        "ordinal": 340,
+        "ordinal": 338,
         "title": "THE FOREST GREETING",
         "start": 12967,
         "end": 12997,
@@ -169489,7 +169148,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_340.txt"
       },
       {
-        "ordinal": 341,
+        "ordinal": 339,
         "title": "THE LILY OF THE VALLEY",
         "start": 13000,
         "end": 13035,
@@ -169520,7 +169179,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_341.txt"
       },
       {
-        "ordinal": 342,
+        "ordinal": 340,
         "title": "ENCOURAGED",
         "start": 13038,
         "end": 13043,
@@ -169551,7 +169210,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_342.txt"
       },
       {
-        "ordinal": 343,
+        "ordinal": 341,
         "title": "TO J. Q",
         "start": 13046,
         "end": 13055,
@@ -169582,7 +169241,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_343.txt"
       },
       {
-        "ordinal": 344,
+        "ordinal": 342,
         "title": "DIPLOMACY",
         "start": 13058,
         "end": 13068,
@@ -169613,7 +169272,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_344.txt"
       },
       {
-        "ordinal": 345,
+        "ordinal": 343,
         "title": "SCAMP",
         "start": 13071,
         "end": 13113,
@@ -169644,7 +169303,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_345.txt"
       },
       {
-        "ordinal": 346,
+        "ordinal": 344,
         "title": "WADIN' IN DE CRICK",
         "start": 13116,
         "end": 13170,
@@ -169675,7 +169334,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_346.txt"
       },
       {
-        "ordinal": 347,
+        "ordinal": 345,
         "title": "THE QUILTING",
         "start": 13173,
         "end": 13180,
@@ -169706,7 +169365,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_347.txt"
       },
       {
-        "ordinal": 348,
+        "ordinal": 346,
         "title": "PARTED",
         "start": 13183,
         "end": 13193,
@@ -169737,7 +169396,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_348.txt"
       },
       {
-        "ordinal": 349,
+        "ordinal": 347,
         "title": "FOREVER",
         "start": 13196,
         "end": 13216,
@@ -169768,7 +169427,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_349.txt"
       },
       {
-        "ordinal": 350,
+        "ordinal": 348,
         "title": "THE PLANTATION CHILD'S LULLABY",
         "start": 13219,
         "end": 13264,
@@ -169799,7 +169458,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_350.txt"
       },
       {
-        "ordinal": 351,
+        "ordinal": 349,
         "title": "TWILIGHT",
         "start": 13267,
         "end": 13277,
@@ -169830,7 +169489,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_351.txt"
       },
       {
-        "ordinal": 352,
+        "ordinal": 350,
         "title": "CURIOSITY",
         "start": 13280,
         "end": 13318,
@@ -169861,7 +169520,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_352.txt"
       },
       {
-        "ordinal": 353,
+        "ordinal": 351,
         "title": "OPPORTUNITY",
         "start": 13321,
         "end": 13366,
@@ -169892,7 +169551,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_353.txt"
       },
       {
-        "ordinal": 354,
+        "ordinal": 352,
         "title": "PUTTIN' THE BABY AWAY",
         "start": 13369,
         "end": 13414,
@@ -169923,7 +169582,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_354.txt"
       },
       {
-        "ordinal": 355,
+        "ordinal": 353,
         "title": "THE FISHER CHILD'S LULLABY",
         "start": 13417,
         "end": 13444,
@@ -169954,7 +169613,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_355.txt"
       },
       {
-        "ordinal": 356,
+        "ordinal": 354,
         "title": "FAITH",
         "start": 13447,
         "end": 13476,
@@ -169985,7 +169644,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_356.txt"
       },
       {
-        "ordinal": 357,
+        "ordinal": 355,
         "title": "THE FARM CHILD'S LULLABY",
         "start": 13479,
         "end": 13506,
@@ -170016,7 +169675,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_357.txt"
       },
       {
-        "ordinal": 358,
+        "ordinal": 356,
         "title": "THE PLACE WHERE THE RAINBOW ENDS",
         "start": 13509,
         "end": 13551,
@@ -170047,7 +169706,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_358.txt"
       },
       {
-        "ordinal": 359,
+        "ordinal": 357,
         "title": "HOPE",
         "start": 13554,
         "end": 13581,
@@ -170078,7 +169737,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_359.txt"
       },
       {
-        "ordinal": 360,
+        "ordinal": 358,
         "title": "APPRECIATION",
         "start": 13584,
         "end": 13624,
@@ -170109,7 +169768,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_360.txt"
       },
       {
-        "ordinal": 361,
+        "ordinal": 359,
         "title": "A SONG",
         "start": 13627,
         "end": 13645,
@@ -170140,7 +169799,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_361.txt"
       },
       {
-        "ordinal": 362,
+        "ordinal": 360,
         "title": "DAY",
         "start": 13648,
         "end": 13658,
@@ -170171,7 +169830,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_362.txt"
       },
       {
-        "ordinal": 363,
+        "ordinal": 361,
         "title": "TO DAN",
         "start": 13661,
         "end": 13696,
@@ -170202,7 +169861,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_363.txt"
       },
       {
-        "ordinal": 364,
+        "ordinal": 362,
         "title": "WHAT'S THE USE",
         "start": 13699,
         "end": 13717,
@@ -170233,7 +169892,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_364.txt"
       },
       {
-        "ordinal": 365,
+        "ordinal": 363,
         "title": "A LAZY DAY",
         "start": 13720,
         "end": 13740,
@@ -170264,7 +169923,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_365.txt"
       },
       {
-        "ordinal": 366,
+        "ordinal": 364,
         "title": "ADVICE",
         "start": 13743,
         "end": 13782,
@@ -170295,7 +169954,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_366.txt"
       },
       {
-        "ordinal": 367,
+        "ordinal": 365,
         "title": "LIMITATIONS",
         "start": 13785,
         "end": 13806,
@@ -170326,7 +169985,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_367.txt"
       },
       {
-        "ordinal": 368,
+        "ordinal": 366,
         "title": "A GOLDEN DAY",
         "start": 13809,
         "end": 13824,
@@ -170357,7 +170016,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_368.txt"
       },
       {
-        "ordinal": 369,
+        "ordinal": 367,
         "title": "THE UNLUCKY APPLE",
         "start": 13827,
         "end": 13836,
@@ -170388,7 +170047,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_369.txt"
       },
       {
-        "ordinal": 370,
+        "ordinal": 368,
         "title": "THE DISCOVERY",
         "start": 13839,
         "end": 13872,
@@ -170419,7 +170078,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_370.txt"
       },
       {
-        "ordinal": 371,
+        "ordinal": 369,
         "title": "MORNING",
         "start": 13875,
         "end": 13893,
@@ -170450,7 +170109,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_371.txt"
       },
       {
-        "ordinal": 372,
+        "ordinal": 370,
         "title": "THE AWAKENING",
         "start": 13896,
         "end": 13906,
@@ -170481,7 +170140,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_372.txt"
       },
       {
-        "ordinal": 373,
+        "ordinal": 371,
         "title": "LOVE'S DRAFT",
         "start": 13909,
         "end": 13919,
@@ -170512,7 +170171,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_373.txt"
       },
       {
-        "ordinal": 374,
+        "ordinal": 372,
         "title": "A MUSICAL",
         "start": 13922,
         "end": 13932,
@@ -170543,7 +170202,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_374.txt"
       },
       {
-        "ordinal": 375,
+        "ordinal": 373,
         "title": "TWELL DE NIGHT IS PAS'",
         "start": 13935,
         "end": 13955,
@@ -170574,7 +170233,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_375.txt"
       },
       {
-        "ordinal": 376,
+        "ordinal": 374,
         "title": "BLUE",
         "start": 13958,
         "end": 13994,
@@ -170605,7 +170264,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_376.txt"
       },
       {
-        "ordinal": 377,
+        "ordinal": 375,
         "title": "DREAMIN' TOWN",
         "start": 13997,
         "end": 14032,
@@ -170636,7 +170295,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_377.txt"
       },
       {
-        "ordinal": 378,
+        "ordinal": 376,
         "title": "AT NIGHT",
         "start": 14035,
         "end": 14090,
@@ -170667,7 +170326,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_378.txt"
       },
       {
-        "ordinal": 379,
+        "ordinal": 377,
         "title": "KIDNAPED",
         "start": 14093,
         "end": 14113,
@@ -170698,7 +170357,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_379.txt"
       },
       {
-        "ordinal": 380,
+        "ordinal": 378,
         "title": "COMPENSATION",
         "start": 14116,
         "end": 14126,
@@ -170729,7 +170388,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_380.txt"
       },
       {
-        "ordinal": 381,
+        "ordinal": 379,
         "title": "WINTER'S APPROACH",
         "start": 14129,
         "end": 14150,
@@ -170760,7 +170419,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_381.txt"
       },
       {
-        "ordinal": 382,
+        "ordinal": 380,
         "title": "ANCHORED",
         "start": 14153,
         "end": 14163,
@@ -170791,7 +170450,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_382.txt"
       },
       {
-        "ordinal": 383,
+        "ordinal": 381,
         "title": "THE VETERAN",
         "start": 14166,
         "end": 14211,
@@ -170822,7 +170481,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_383.txt"
       },
       {
-        "ordinal": 384,
+        "ordinal": 382,
         "title": "YESTERDAY AND TO-MORROW",
         "start": 14214,
         "end": 14244,
@@ -170853,7 +170512,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_384.txt"
       },
       {
-        "ordinal": 385,
+        "ordinal": 383,
         "title": "THE CHANGE",
         "start": 14247,
         "end": 14267,
@@ -170884,7 +170543,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_385.txt"
       },
       {
-        "ordinal": 386,
+        "ordinal": 384,
         "title": "THE CHASE",
         "start": 14270,
         "end": 14279,
@@ -170915,7 +170574,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_386.txt"
       },
       {
-        "ordinal": 387,
+        "ordinal": 385,
         "title": "SUPPOSE",
         "start": 14282,
         "end": 14298,
@@ -170946,7 +170605,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_387.txt"
       },
       {
-        "ordinal": 388,
+        "ordinal": 386,
         "title": "THE DEATH OF THE FIRST BORN",
         "start": 14301,
         "end": 14331,
@@ -170977,7 +170636,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_388.txt"
       },
       {
-        "ordinal": 389,
+        "ordinal": 387,
         "title": "BEIN' BACK HOME",
         "start": 14334,
         "end": 14388,
@@ -171008,7 +170667,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_389.txt"
       },
       {
-        "ordinal": 390,
+        "ordinal": 388,
         "title": "THE OLD CABIN",
         "start": 14391,
         "end": 14445,
@@ -171039,7 +170698,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_390.txt"
       },
       {
-        "ordinal": 391,
+        "ordinal": 389,
         "title": "DESPAIR",
         "start": 14448,
         "end": 14460,
@@ -171070,7 +170729,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_391.txt"
       },
       {
-        "ordinal": 392,
+        "ordinal": 390,
         "title": "CIRCUMSTANCES ALTER CASES",
         "start": 14463,
         "end": 14508,
@@ -171101,7 +170760,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_392.txt"
       },
       {
-        "ordinal": 393,
+        "ordinal": 391,
         "title": "TILL THE WIND GETS RIGHT",
         "start": 14511,
         "end": 14538,
@@ -171132,7 +170791,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_393.txt"
       },
       {
-        "ordinal": 394,
+        "ordinal": 392,
         "title": "A SUMMER NIGHT",
         "start": 14541,
         "end": 14577,
@@ -171163,7 +170822,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_394.txt"
       },
       {
-        "ordinal": 395,
+        "ordinal": 393,
         "title": "AT SUNSET TIME",
         "start": 14580,
         "end": 14607,
@@ -171194,7 +170853,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_395.txt"
       },
       {
-        "ordinal": 396,
+        "ordinal": 394,
         "title": "NIGHT",
         "start": 14610,
         "end": 14620,
@@ -171225,7 +170884,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_396.txt"
       },
       {
-        "ordinal": 397,
+        "ordinal": 395,
         "title": "AT LOAFING-HOLT",
         "start": 14623,
         "end": 14662,
@@ -171256,7 +170915,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_397.txt"
       },
       {
-        "ordinal": 398,
+        "ordinal": 396,
         "title": "WHEN A FELLER'S ITCHIN' TO BE SPANKED",
         "start": 14665,
         "end": 14705,
@@ -171287,7 +170946,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_398.txt"
       },
       {
-        "ordinal": 399,
+        "ordinal": 397,
         "title": "THE RIVER OF RUIN",
         "start": 14708,
         "end": 14738,
@@ -171318,7 +170977,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_399.txt"
       },
       {
-        "ordinal": 400,
+        "ordinal": 398,
         "title": "TO HER",
         "start": 14741,
         "end": 14756,
@@ -171349,7 +171008,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_400.txt"
       },
       {
-        "ordinal": 401,
+        "ordinal": 399,
         "title": "A LOVE LETTER",
         "start": 14759,
         "end": 14786,
@@ -171380,7 +171039,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_401.txt"
       },
       {
-        "ordinal": 402,
+        "ordinal": 400,
         "title": "AFTER MANY DAYS",
         "start": 14789,
         "end": 14814,
@@ -171411,7 +171070,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_402.txt"
       },
       {
-        "ordinal": 403,
+        "ordinal": 401,
         "title": "LIZA MAY",
         "start": 14817,
         "end": 14897,
@@ -171442,7 +171101,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_403.txt"
       },
       {
-        "ordinal": 404,
+        "ordinal": 402,
         "title": "THE MASTERS",
         "start": 14900,
         "end": 14920,
@@ -171473,7 +171132,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_404.txt"
       },
       {
-        "ordinal": 405,
+        "ordinal": 403,
         "title": "TROUBLE IN DE KITCHEN",
         "start": 14923,
         "end": 14943,
@@ -171504,7 +171163,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_405.txt"
       },
       {
-        "ordinal": 406,
+        "ordinal": 404,
         "title": "CHRISTMAS",
         "start": 14946,
         "end": 14970,
@@ -171535,7 +171194,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_406.txt"
       },
       {
-        "ordinal": 407,
+        "ordinal": 405,
         "title": "ROSES AND PEARLS",
         "start": 14973,
         "end": 14983,
@@ -171566,7 +171225,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_407.txt"
       },
       {
-        "ordinal": 408,
+        "ordinal": 406,
         "title": "RAIN-SONGS",
         "start": 14986,
         "end": 14991,
@@ -171597,7 +171256,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_408.txt"
       },
       {
-        "ordinal": 409,
+        "ordinal": 407,
         "title": "A LOST DREAM",
         "start": 14994,
         "end": 15054,
@@ -171628,7 +171287,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_409.txt"
       },
       {
-        "ordinal": 410,
+        "ordinal": 408,
         "title": "A SONG",
         "start": 15057,
         "end": 15075,
@@ -171659,7 +171318,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_410.txt"
       },
       {
-        "ordinal": 411,
+        "ordinal": 409,
         "title": "THE CAPTURE",
         "start": 15083,
         "end": 15110,
@@ -171690,7 +171349,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_411.txt"
       },
       {
-        "ordinal": 412,
+        "ordinal": 410,
         "title": "WHEN WINTER DARKENING ALL AROUND",
         "start": 15113,
         "end": 15133,
@@ -171721,7 +171380,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_412.txt"
       },
       {
-        "ordinal": 413,
+        "ordinal": 411,
         "title": "FROM THE PORCH AT RUNNYMEDE",
         "start": 15136,
         "end": 15156,
@@ -171752,7 +171411,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_413.txt"
       },
       {
-        "ordinal": 414,
+        "ordinal": 412,
         "title": "EQUIPMENT",
         "start": 15159,
         "end": 15178,
@@ -171783,7 +171442,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_414.txt"
       },
       {
-        "ordinal": 415,
+        "ordinal": 413,
         "title": "EVENING",
         "start": 15181,
         "end": 15196,
@@ -171814,7 +171473,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_415.txt"
       },
       {
-        "ordinal": 416,
+        "ordinal": 414,
         "title": "TO PFRIMMER",
         "start": 15199,
         "end": 15215,
@@ -171845,7 +171504,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_416.txt"
       },
       {
-        "ordinal": 417,
+        "ordinal": 415,
         "title": "TO THE MIAMI",
         "start": 15218,
         "end": 15266,
@@ -171876,7 +171535,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_417.txt"
       },
       {
-        "ordinal": 418,
+        "ordinal": 416,
         "title": "CHRISTMAS CAROL",
         "start": 15269,
         "end": 15311,
@@ -171907,7 +171566,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_418.txt"
       },
       {
-        "ordinal": 419,
+        "ordinal": 417,
         "title": "A SUMMER PASTORAL",
         "start": 15314,
         "end": 15386,
@@ -171938,7 +171597,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_419.txt"
       },
       {
-        "ordinal": 420,
+        "ordinal": 418,
         "title": "IN SUMMER TIME",
         "start": 15389,
         "end": 15436,
@@ -171969,7 +171628,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_420.txt"
       },
       {
-        "ordinal": 421,
+        "ordinal": 419,
         "title": "A THANKSGIVING POEM",
         "start": 15439,
         "end": 15479,
@@ -172000,7 +171659,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_421.txt"
       },
       {
-        "ordinal": 422,
+        "ordinal": 420,
         "title": "NUTTING SONG",
         "start": 15482,
         "end": 15518,
@@ -172031,7 +171690,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_422.txt"
       },
       {
-        "ordinal": 423,
+        "ordinal": 421,
         "title": "LOVE'S PICTURES",
         "start": 15521,
         "end": 15551,
@@ -172062,7 +171721,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_423.txt"
       },
       {
-        "ordinal": 424,
+        "ordinal": 422,
         "title": "THE OLD HOMESTEAD",
         "start": 15554,
         "end": 15599,
@@ -172093,7 +171752,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_424.txt"
       },
       {
-        "ordinal": 425,
+        "ordinal": 423,
         "title": "ON THE DEATH OF W. C",
         "start": 15602,
         "end": 15629,
@@ -172124,7 +171783,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_425.txt"
       },
       {
-        "ordinal": 426,
+        "ordinal": 424,
         "title": "AN OLD MEMORY",
         "start": 15632,
         "end": 15682,
@@ -172155,7 +171814,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_426.txt"
       },
       {
-        "ordinal": 427,
+        "ordinal": 425,
         "title": "A CAREER",
         "start": 15685,
         "end": 15713,
@@ -172186,7 +171845,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_427.txt"
       },
       {
-        "ordinal": 428,
+        "ordinal": 426,
         "title": "ON THE RIVER",
         "start": 15716,
         "end": 15744,
@@ -172217,7 +171876,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_428.txt"
       },
       {
-        "ordinal": 429,
+        "ordinal": 427,
         "title": "POOR WITHERED ROSE",
         "start": 15747,
         "end": 15777,
@@ -172248,7 +171907,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_429.txt"
       },
       {
-        "ordinal": 430,
+        "ordinal": 428,
         "title": "WORN OUT",
         "start": 15780,
         "end": 15810,
@@ -172279,7 +171938,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_430.txt"
       },
       {
-        "ordinal": 431,
+        "ordinal": 429,
         "title": "JAMES WHITCOMB RILEY",
         "start": 15813,
         "end": 15853,
@@ -172310,7 +171969,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_431.txt"
       },
       {
-        "ordinal": 432,
+        "ordinal": 430,
         "title": "A MADRIGAL",
         "start": 15856,
         "end": 15884,
@@ -172341,7 +172000,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_432.txt"
       },
       {
-        "ordinal": 433,
+        "ordinal": 431,
         "title": "A STARRY NIGHT",
         "start": 15887,
         "end": 15897,
@@ -172372,7 +172031,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_433.txt"
       },
       {
-        "ordinal": 434,
+        "ordinal": 432,
         "title": "A LYRIC",
         "start": 15900,
         "end": 15930,
@@ -172403,7 +172062,7 @@
         "fixture_path": "fixtures/pg18338_review45_work_434.txt"
       },
       {
-        "ordinal": 435,
+        "ordinal": 433,
         "title": "HOW SHALL I WOO THEE",
         "start": 15933,
         "end": 15954,
@@ -201494,25 +201153,6 @@
         "completeness_status": "Complete as printed source unit; independent completeness and editorial reconstruction remain unverified"
       },
       {
-        "start": 2903,
-        "end": 2912,
-        "ordinal": 67,
-        "source_number_as_printed": "67",
-        "title": "On a piece of music How all's to one thing wrought!",
-        "poet": "Gerard Manley Hopkins",
-        "edition_year": 1918,
-        "poem_date": "UNKNOWN",
-        "unit_type": "numbered_poem_or_verse_unit",
-        "transform_override": "source_profile_v3_identity",
-        "ending": "online from the Internet Archive.)",
-        "fixture_name": "pg22403_unit_067.txt",
-        "is_complete": false,
-        "human_verified": false,
-        "date_verified": false,
-        "completeness_scope": "review_required",
-        "completeness_status": "Complete as printed source unit; independent completeness and editorial reconstruction remain unverified"
-      },
-      {
         "start": 2915,
         "end": 2924,
         "ordinal": 68,
@@ -201664,6 +201304,13 @@
         "region_type": "editors_notes_and_endnotes",
         "model_included": false,
         "type": "editors_notes_and_endnotes"
+      },
+      {
+        "start": 2903,
+        "end": 2912,
+        "region_type": "editorial_apparatus",
+        "model_included": false,
+        "type": "editorial_apparatus"
       }
     ],
     "metadata_regions": [

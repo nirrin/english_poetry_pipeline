@@ -126,15 +126,94 @@ def test_teasdale_flame_and_shadow_clean_segmentation():
     lines = body_path.read_text(encoding="utf-8").splitlines()
     book_meta = {"pg_id": "591", "title": "Flame and Shadow", "source_type": "poetry_collection"}
     segments = parse_book_lines(lines, book_meta)
-    assert len(segments) >= 50, f"Expected >= 50 poems in Flame and Shadow, got {len(segments)}"
+    assert len(segments) == 92, f"Expected exactly 92 poems in Flame and Shadow, got {len(segments)}"
 
     titles = [t for _, _, t in segments]
     assert any("Blue Squills" in t for t in titles), "Blue Squills missing"
     assert any("Stars" in t for t in titles), "Stars missing"
+    assert not any(t in ("Memories", "In a Hospital", "The Dark Cup", "By the Sea", "Songs For Myself") for t in titles), (
+        "Section headers parsed as poems"
+    )
 
     # Verify biographical notes are excluded (last poem ends <= 2330)
     last_end = max(s[1] for s in segments)
     assert last_end <= 2330, f"Flame and Shadow includes back-matter biographical note (ends line {last_end})"
+
+
+def test_dunbar_complete_poems_clean_segmentation():
+    """Verify PG #18338 (Paul Laurence Dunbar, The Complete Poems) does not split subtitles into phantom 1-line poems."""
+    body_path = BODIES_DIR / "pg18338.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "18338", "title": "The Complete Poems of Paul Laurence Dunbar", "source_type": "single_author"}
+    segments = parse_book_lines(lines, book_meta)
+
+    # Check AFTER WHILE
+    after_while_spans = [(s, e, t) for s, e, t in segments if t.strip().upper() == "AFTER WHILE" or (s <= 3657 and e >= 3692) or "AFTER WHILE" in t.upper()]
+    assert len(after_while_spans) == 1, f"Expected 1 AFTER WHILE span, got {after_while_spans}"
+    s_aw, e_aw, t_aw = after_while_spans[0]
+    assert s_aw == 3657 and e_aw == 3692, f"AFTER WHILE should span 3657-3692, got ({s_aw}, {e_aw})"
+    aw_text = "\n".join(lines[s_aw - 1:e_aw])
+    assert "I think that though the clouds be dark" in aw_text
+    assert "From that same hour." in aw_text
+    assert len(aw_text.split()) > 180, f"AFTER WHILE must be full poem (>180 words), got {len(aw_text.split())}"
+
+    # Check A HYMN
+    hymn_spans = [(s, e, t) for s, e, t in segments if (s <= 5992 and e >= 6019) or (t.strip().upper() == "A HYMN" and s == 5992)]
+    assert len(hymn_spans) == 1, f"Expected 1 A HYMN span, got {hymn_spans}"
+    s_h, e_h, t_h = hymn_spans[0]
+    assert s_h == 5992 and e_h == 6019, f"A HYMN should span 5992-6019, got ({s_h}, {e_h})"
+    hymn_text = "\n".join(lines[s_h - 1:e_h])
+    assert "Lead gently, Lord, and slow" in hymn_text
+    assert "My greater, guiding star!" in hymn_text
+    assert len(hymn_text.split()) > 100, f"A HYMN must be full poem (>100 words), got {len(hymn_text.split())}"
+
+    # Ensure subtitles were not retained as separate poem titles
+    titles = [t for _, _, t in segments]
+    assert not any(t.strip().upper() == "A POEM OF FAITH" for t in titles)
+    assert not any('AFTER READING "LEAD, KINDLY LIGHT."' in t.upper() for t in titles)
+
+
+def test_shelley_fragment_rain_completeness():
+    """Verify PG #4800 (Percy Bysshe Shelley) contains the complete 4-line Rain poem (> 10 words) and excludes 1-line fragment."""
+    body_path = BODIES_DIR / "pg4800.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "4800", "title": "The Complete Poetical Works of Percy Bysshe Shelley — Complete", "source_type": "single_author"}
+    segments = parse_book_lines(lines, book_meta)
+
+    # FRAGMENT: RAIN must be the 4-line poem, not a 10-word fragment
+    rain_poems = [(s, e, t) for s, e, t in segments if "RAIN" in t.upper()]
+    assert len(rain_poems) == 1, f"Expected exactly 1 Rain poem, got {rain_poems}"
+    s_r1, e_r1, t_r1 = rain_poems[0]
+    assert s_r1 <= 36384 and e_r1 >= 36391
+    text_r1 = "\n".join(lines[s_r1 - 1:e_r1])
+    assert "The fitful alternations of the rain" in text_r1
+    assert "Drives through the gray and beamless atmosphere." in text_r1
+    words = len(text_r1.split())
+    assert words > 10, f"Poem word count should be greater than 10 words, got {words}"
+
+    # Verify the 1870 1-line fragment ('The gentleness of rain was in the wind.') is excluded as a separate poem
+    assert not any("The gentleness of rain was in the wind." in "\n".join(lines[s - 1:e]) for s, e, _ in segments)
+
+
+def test_owen_strange_meeting_apparatus_and_alternative_line_excluded():
+    """Verify PG #1034 (Wilfred Owen) excludes editorial apparatus and the 1-line alternative line."""
+    body_path = BODIES_DIR / "pg1034.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "1034", "title": "Poems", "author": "Wilfred Owen"}
+    segments = parse_book_lines(lines, book_meta)
+
+    # Strange Meeting and Another Version should be present
+    assert any(s == 157 and e == 203 and "Strange Meeting" in t for s, e, t in segments)
+    assert any(s == 212 and e == 229 and "Another Version" in t for s, e, t in segments)
+
+    # The 1-line alternative line and editorial notes must NOT be present as independent poems
+    assert not any("Alternative line" in t for _, _, t in segments)
+    assert not any(s == 234 for s, e, _ in segments)
+    assert not any(s <= 234 <= e and s == e for s, e, _ in segments)
+    assert not any("This poem was found among the author's papers" in t for _, _, t in segments)
 
 
 def test_carman_later_poems_clean_segmentation():
@@ -777,6 +856,362 @@ def test_regression_fixture_26_thematic_elemental_longing_motif_classification()
     assert rec["admission_decision"] == "provisional_literary_theme"
     assert rec["cluster_interpretation_type"] == "literary_theme"
     assert rec["hierarchical_coherence"] == "not_applicable_single_facet"
+
+
+def test_cullen_color_front_matter_and_toc_excluded():
+    """Verify PG #70543 (Countee Cullen, Color) excludes title, copyright, dedication, and TOC."""
+    body_path = BODIES_DIR / "pg70543.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "70543", "title": "Color", "author": "Countee Cullen"}
+    segments = parse_book_lines(lines, book_meta)
+
+    # First poem should be 'To You Who Read My Book'
+    assert segments[0][2] == "To You Who Read My Book"
+    assert segments[0][0] == 164
+
+    # No bogus front matter poem 'Color' with copyright text
+    assert not any(t == "Color" and "Copyright" in "\n".join(lines[s-1:e]) for s, e, t in segments)
+    assert not any("Acknowledgments" in t for _, _, t in segments)
+
+    # 'Yet Do I Marvel' should not be prepended with section title 'Color'
+    titles = [t for _, _, t in segments]
+    assert "Yet Do I Marvel" in titles
+    assert "Color Yet Do I Marvel" not in titles
+
+
+def test_rossetti_the_hour_and_the_ghost_unified():
+    """Verify PG #16950 (Christina Rossetti) unites 'The Hour and the Ghost' into a single poem."""
+    body_path = BODIES_DIR / "pg16950.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "16950", "title": "Goblin Market", "author": "Christina Rossetti"}
+    segments = parse_book_lines(lines, book_meta)
+
+    # Must contain unified 'The Hour and the Ghost'
+    hour_ghost = [(s, e, t) for s, e, t in segments if "Hour and the Ghost" in t]
+    assert len(hour_ghost) == 1
+    s, e, _ = hour_ghost[0]
+    text = "\n".join(lines[s-1:e])
+    assert "BRIDE" in text and "BRIDEGROOM" in text and "GHOST" in text
+    assert len(text.split()) > 200
+
+    # No isolated 'Bridegroom' (17-word fragment)
+    assert not any(t == "Bridegroom" for _, _, t in segments)
+
+
+def test_yeats_the_hero_the_girl_and_the_fool_unified():
+    """Verify PG #72985 (W. B. Yeats) unites 'The Hero, The Girl, and The Fool' and excludes prose notes."""
+    body_path = BODIES_DIR / "pg72985.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "72985", "title": "The Tower", "author": "W. B. Yeats"}
+    segments = parse_book_lines(lines, book_meta)
+
+    # The Hero, The Girl, and The Fool should be a single poem
+    matched = [(s, e, t) for s, e, t in segments if "The Hero, The Girl, and The Fool" in t]
+    assert len(matched) == 1
+    s, e, _ = matched[0]
+    assert s == 1114
+    text = "\n".join(lines[s-1:e])
+    assert len(text.split()) > 200
+
+    # No isolated speech turn fragments
+    titles = [t for _, _, t in segments]
+    assert "The Hero" not in titles
+    assert "The Girl" not in titles
+
+    # No prose endnote from the NOTES section
+    assert not any("Sailing To Byzantium Stanza" in t for t in titles)
+    assert not any(s >= 1791 for s, _, _ in segments)
+
+
+def test_stevens_the_plot_against_the_giant_unified():
+    """Verify PG #78743 (Wallace Stevens) unites 'The Plot against the Giant'."""
+    body_path = BODIES_DIR / "pg78743.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "78743", "title": "Harmonium", "author": "Wallace Stevens"}
+    segments = parse_book_lines(lines, book_meta)
+
+    # Unified poem
+    plot = [(s, e, t) for s, e, t in segments if "Plot against the Giant" in t]
+    assert len(plot) == 1
+    s, e, _ = plot[0]
+    text = "\n".join(lines[s-1:e])
+    assert "First Girl" in text and "Second Girl" in text and "Third Girl" in text
+
+    # No isolated girl fragments
+    titles = [t for _, _, t in segments]
+    assert "First Girl" not in titles
+    assert "Second Girl" not in titles
+
+
+def test_field_cobbler_and_stork_unified():
+    """Verify PG #75578 (Eugene Field) unites 'Cobbler and Stork' and preserves 'Lollyby'."""
+    body_path = BODIES_DIR / "pg75578.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "75578", "title": "Love-Songs of Childhood", "author": "Eugene Field"}
+    segments = parse_book_lines(lines, book_meta)
+
+    # Cobbler and Stork
+    cs = [(s, e, t) for s, e, t in segments if "Cobbler and Stork" in t]
+    assert len(cs) == 1
+    s, e, _ = cs[0]
+    text = "\n".join(lines[s-1:e])
+    assert len(text.split()) > 200
+
+    # Lollyby, Lolly, Lollyby parsed as valid heading
+    assert any("Lollyby" in t for _, _, t in segments)
+
+
+def test_pound_alba_belingalis_unified():
+    """Verify PG #41162 (Ezra Pound) unites 'Alba Belingalis' across Ref refrains."""
+    body_path = BODIES_DIR / "pg41162.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "41162", "title": "Canzoni", "author": "Ezra Pound"}
+    segments = parse_book_lines(lines, book_meta)
+
+    # Alba Belingalis
+    alba = [(s, e, t) for s, e, t in segments if "Alba Belingalis" in t]
+    assert len(alba) == 1
+    s, e, _ = alba[0]
+    text = "\n".join(lines[s-1:e])
+    assert "From a tenth-century MS." in text
+    assert len(text.split()) > 80
+
+    # No standalone poem named 'Ref'
+    assert not any(t == "Ref" for _, _, t in segments)
+
+
+def test_carman_the_cruise_of_the_galleon_restored():
+    """Verify PG #18242 (Bliss Carman) restores 'The Cruise of the Galleon' and skips 'To G. H. B.'."""
+    body_path = BODIES_DIR / "pg18242.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "18242", "title": "Behind the Arras", "author": "Bliss Carman"}
+    segments = parse_book_lines(lines, book_meta)
+
+    # No To G. H. B.
+    assert not any("G. H. B" in t for _, _, t in segments)
+
+    # The Cruise of the Galleon
+    galleon = [(s, e, t) for s, e, t in segments if "Cruise of the Galleon" in t]
+    assert len(galleon) == 1
+    s, e, _ = galleon[0]
+    text = "\n".join(lines[s-1:e])
+    assert "FRANCIS THOMPSON" in text
+    assert "Old earth riding off the sun" in text
+    assert len(text.split()) > 250
+
+
+def test_johnson_autumns_orchestra_unified():
+    """Verify PG #5625 (E. Pauline Johnson) unites 'Autumn's Orchestra'."""
+    body_path = BODIES_DIR / "pg5625.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "5625", "title": "Flint and Feather", "author": "E. Pauline Johnson"}
+    segments = parse_book_lines(lines, book_meta)
+
+    ao = [(s, e, t) for s, e, t in segments if "Autumn's Orchestra" in t]
+    assert len(ao) == 1
+    s, e, _ = ao[0]
+    text = "\n".join(lines[s-1:e])
+    assert "THE OVERTURE" in text and "FINALE" in text
+    assert len(text.split()) > 300
+    assert not any(t == "The Overture" for _, _, t in segments)
+
+
+def test_crapsey_blue_hyacinths_no_part_two():
+    """Verify PG #63010 (Adelaide Crapsey) 'Blue Hyacinths' does not include 'PART TWO'."""
+    body_path = BODIES_DIR / "pg63010.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "63010", "title": "Verse", "author": "Adelaide Crapsey"}
+    segments = parse_book_lines(lines, book_meta)
+
+    hyacinths = [(s, e, t) for s, e, t in segments if "Blue Hyacinths" in t]
+    assert len(hyacinths) == 1
+    s, e, _ = hyacinths[0]
+    text = "\n".join(lines[s-1:e])
+    assert "PART TWO" not in text
+    assert "Of Greece." in text
+
+
+def test_millay_few_figs_acknowledgments_excluded():
+    """Verify PG #4399 (Edna St. Vincent Millay) excludes front permissions and starts with First Fig."""
+    body_path = BODIES_DIR / "pg4399.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "4399", "title": "A Few Figs from Thistles", "author": "Edna St. Vincent Millay"}
+    segments = parse_book_lines(lines, book_meta)
+
+    # Permissions note must not be extracted
+    assert not any("Edna St. Vincent Millay" in t for _, _, t in segments)
+    assert not any("Thanks are due" in "\n".join(lines[s-1:e]) for s, e, _ in segments)
+
+    # First Fig must be present and start at line 35
+    first_fig = [(s, e, t) for s, e, t in segments if "First Fig" in t]
+    assert len(first_fig) == 1
+    s, e, _ = first_fig[0]
+    assert s == 35
+    text = "\n".join(lines[s-1:e])
+    assert "My candle burns at both ends" in text
+
+
+def test_keats_sleep_and_poetry_full_length():
+    """Verify PG #8209 (Keats 1817) extracts Sleep and Poetry in full (1702-2138) and excludes corrections."""
+    body_path = BODIES_DIR / "pg8209.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "8209", "title": "Poems (1817)", "author": "John Keats"}
+    segments = parse_book_lines(lines, book_meta)
+
+    sleep = [(s, e, t) for s, e, t in segments if "Sleep and Poetry" in t]
+    assert len(sleep) == 1
+    s, e, _ = sleep[0]
+    assert s == 1702 and e == 2138
+    text = "\n".join(lines[s-1:e])
+    assert "As I lay in my bed slepe full unmete" in text
+    assert "What is more gentle than a wind in summer?" in text
+    assert "I leave them as a father does his son." in text
+    assert len(text.split()) > 3000
+
+    # No phantom Chaucer or Corrections segments
+    assert not any(t == "Chaucer" for _, _, t in segments)
+    assert not any("Corrections" in t for _, _, t in segments)
+
+
+def test_stevens_colloquy_with_a_polish_aunt_unified():
+    """Verify PG #78743 (Stevens) unifies Colloquy with a Polish Aunt and does not leave She."""
+    body_path = BODIES_DIR / "pg78743.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "78743", "title": "Harmonium", "author": "Wallace Stevens"}
+    segments = parse_book_lines(lines, book_meta)
+
+    colloquy = [(s, e, t) for s, e, t in segments if "Colloquy with a Polish Aunt" in t]
+    assert len(colloquy) == 1
+    s, e, _ = colloquy[0]
+    assert s == 2979 and e == 3002
+    text = "\n".join(lines[s-1:e])
+    assert "Elle savait toutes les légendes" in text
+    assert "Old pantaloons, duenna of the spring!" in text
+    assert "burning secrecies" in text
+
+    # No phantom She or He segments
+    assert not any(t.strip() in ("She", "He", "_She_", "_He_") for _, _, t in segments)
+
+
+def test_yeats_michael_robartes_dialogue_unified():
+    """Verify PG #72987 (Yeats) unifies Michael Robartes and An Image from a Past Life."""
+    body_path = BODIES_DIR / "pg72987.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "72987", "title": "Michael Robartes and the Dancer", "author": "W. B. Yeats"}
+    segments = parse_book_lines(lines, book_meta)
+
+    mr = [(s, e, t) for s, e, t in segments if "Michael Robartes and the Dancer" in t]
+    assert len(mr) == 1
+    s, e, _ = mr[0]
+    assert s == 80 and e == 183
+    text = "\n".join(lines[s-1:e])
+    assert "Opinion is not worth a rush" in text
+    assert "They say such different things at school." in text
+
+    image = [(s, e, t) for s, e, t in segments if "Image from a Past Life" in t]
+    assert len(image) == 1
+    s, e, _ = image[0]
+    assert s == 242 and e == 308
+
+    # Solomon and the Witch and Under Saturn must both be preserved
+    assert any("Solomon" in t for _, _, t in segments)
+    assert any("Saturn" in t for _, _, t in segments)
+
+    # No phantom He or She segments
+    assert not any(t.strip().upper() in ("HE", "SHE") for _, _, t in segments)
+
+
+def test_lampman_ballades_envoi_unified():
+    """Verify PG #12413 (Lampman) incorporates Envoi stanzas into the Ballades."""
+    body_path = BODIES_DIR / "pg12413.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "12413", "title": "Among the Millet", "author": "Archibald Lampman"}
+    segments = parse_book_lines(lines, book_meta)
+
+    summer = [(s, e, t) for s, e, t in segments if "Ballade of Summer's Sleep" in t]
+    assert len(summer) == 1
+    s, e, _ = summer[0]
+    assert s == 847 and e == 882
+    text = "\n".join(lines[s-1:e])
+    assert "Shadow her head with your golden hands." in text
+
+    waiting = [(s, e, t) for s, e, t in segments if "Ballade" in t and "Waiting" in t]
+    assert len(waiting) == 1
+    s, e, _ = waiting[0]
+    assert s == 1548 and e == 1583
+
+    # No standalone Envoi segments
+    assert not any(t.strip().lower() == "envoi" for _, _, t in segments)
+
+
+def test_pound_envoi_and_heart_o_me_separated():
+    """Verify PG #41162 (Pound) truncates Envoi before footnote and extracts At the Heart o' Me."""
+    body_path = BODIES_DIR / "pg41162.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "41162", "title": "Canzoni & Ripostes", "author": "Ezra Pound"}
+    segments = parse_book_lines(lines, book_meta)
+
+    envoi = [(s, e, t) for s, e, t in segments if t.strip().upper() == "ENVOI" and s == 931]
+    assert len(envoi) == 1
+    s, e, _ = envoi[0]
+    assert s == 931 and e == 936
+    text = "\n".join(lines[s-1:e])
+    assert "Behold the shield! He shall not take thee all." in text
+    assert "Footnote 6" not in text
+    assert "Heart o' Me" not in text
+
+    heart = [(s, e, t) for s, e, t in segments if "Heart o' Me" in t or "Heart O' Me" in t]
+    assert len(heart) == 1
+    s, e, _ = heart[0]
+    assert s == 944
+
+
+def test_hopkins_omitted_facsimile_note_excluded():
+    """Verify PG #22403 (Hopkins) excludes 'On a piece of music' transcriber notice."""
+    body_path = BODIES_DIR / "pg22403.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "22403", "title": "Poems", "author": "Gerard Manley Hopkins"}
+    segments = parse_book_lines(lines, book_meta)
+
+    assert not any("On a piece of music" in t for _, _, t in segments)
+    assert not any("facsimile" in "\n".join(lines[s-1:e]).lower() for s, e, _ in segments)
+
+
+def test_hood_volunteer_restored_across_epigraph():
+    """Verify PG #15652 (Hood) extracts The Volunteer spanning lines 18766 to 18943."""
+    body_path = BODIES_DIR / "pg15652.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "15652", "title": "The Poetical Works of Thomas Hood", "author": "Thomas Hood"}
+    segments = parse_book_lines(lines, book_meta)
+
+    vol = [(s, e, t) for s, e, t in segments if "THE VOLUNTEER" in t.upper()]
+    assert len(vol) == 1
+    s, e, _ = vol[0]
+    assert s == 18766 and e == 18943
+    text = "\n".join(lines[s-1:e])
+    assert "The clashing of my armor in my ears" in text
+    assert "'Twas in that memorable year" in text
+    assert "A Martial Epigram." in text
+
+    # THE LOVER'S PROGRESS must not be a separate segment
+    assert not any("LOVER'S PROGRESS" in t.upper() for _, _, t in segments)
 
 
 

@@ -235,6 +235,6 @@ def test_parser_preserves_frozen_source_review_boundaries_for_book(pg_id):
 def test_source_review_registry_has_expected_coverage():
     """Keep aggregate registry expectations while per-book cases show progress."""
     assert len(_REVIEW_RULES) == 71
-    assert sum(len(rule.get("works", [])) for rule in _REVIEW_RULES.values()) == 6014
-    assert sum(bool(work.get("fixture_name")) for rule in _REVIEW_RULES.values() for work in rule.get("works", [])) == 6012
-    assert len(list((ROOT / "tests" / "fixtures").glob("review*/*_unit_*.txt"))) == 7440
+    assert sum(len(rule.get("works", [])) for rule in _REVIEW_RULES.values()) == 6002
+    assert sum(bool(work.get("fixture_name")) for rule in _REVIEW_RULES.values() for work in rule.get("works", [])) == 6000
+    assert len(list((ROOT / "tests" / "fixtures").glob("review*/*_unit_*.txt"))) == 7433

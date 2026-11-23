@@ -137,9 +137,13 @@ START_LINE_OVERRIDES: Dict[str, int] = {
     '2817': 127,     # James Joyce: Chamber Music starts line 127 I (skips cover, title, contents lines 1-126)
     '32233': 147,    # W. B. Yeats: The Wind Among the Reeds starts line 147 (skips Meredith Bach / PGDP credits lines 5-40 and TOC lines 42-146)
     '17393': 428,    # Robert Browning: Men and Women skips Charlotte Porter & Helen A. Clarke 427-line intro
+    '70543': 163,    # Countee Cullen: Color starts line 164 To You Who Read My Book (skips title/copyright/dedication/TOC)
+    '18242': 75,     # Bliss Carman: Behind the Arras starts line 78 (skips title/copyright/TOC/dedication leaf)
+    '4399': 34,      # Edna St. Vincent Millay: A Few Figs from Thistles skips permissions note lines 26-31
 }
 
 END_LINE_OVERRIDES: Dict[str, int] = {
+    '8209': 2140,    # John Keats 1817: cuts off Gutenberg corrections lines 2141-2180
     '28665': 1653,   # H.D.: Sea Garden cuts off Chiswick press colophon and Transcriber's Notes lines 1654-1675
     '76996': 3819,   # Edgar Allan Poe: cuts off NOTES TO AL AARAAF (line 3820), SCENES FROM POLITIAN, and prose letters
     '23684': 4122,   # John Keats 1820: cuts off THE END, NOTE, and Robertson editorial commentary lines 4123-6196
@@ -160,16 +164,39 @@ END_LINE_OVERRIDES: Dict[str, int] = {
     '23394': 3378,   # D. H. Lawrence: Look! We Have Come Through! cuts off Complete Press colophon lines 3379-3404
     '841': 6650,     # Amy Lowell: Men, Women and Ghosts cuts off Some Books by Amy Lowell & Prose bibliography lines 6651-6682
     '25153': 4284,   # Longfellow: Tales of a Wayside Inn cuts off Ticknor and Fields 1330-line publisher catalog lines 4285-5621
+    '72985': 1790,   # W. B. Yeats: The Tower cuts off trailing NOTES prose endnotes lines 1791-1845
 }
 
 EMBEDDED_LONG_POEMS: Dict[str, List[Tuple[int, int, str]]] = {
-    '15652': [(8642, 12446, 'Miss Kilmansegg and Her Precious Leg: A Golden Legend')],
+    '8209': [(1702, 2140, 'Sleep and Poetry')],
+    '15652': [
+        (8642, 12446, 'Miss Kilmansegg and Her Precious Leg: A Golden Legend'),
+        (18766, 18943, 'The Volunteer'),
+    ],
     '25153': [(1448, 3292, "The Musician's Tale: The Saga of King Olaf")],
     '70266': [
         (692, 1116, 'The Lascar: In Two Parts'),
         (3607, 4296, 'Golfre: A Gothic Swiss Tale in Five Parts'),
     ],
     '841': [(1264, 2373, 'The Cremona Violin')],
+    '72985': [(1114, 1164, 'The Hero, The Girl, and The Fool')],
+    '72987': [
+        (80, 186, 'Michael Robartes and the Dancer'),
+        (242, 311, 'An Image from a Past Life'),
+    ],
+    '78743': [
+        (326, 360, 'The Plot against the Giant'),
+        (2979, 3004, 'Colloquy with a Polish Aunt'),
+    ],
+    '75578': [(1451, 1545, 'Cobbler and Stork')],
+    '41162': [(1386, 1420, 'Alba Belingalis')],
+    '18242': [(745, 804, 'The Cruise of the Galleon')],
+    '16950': [(1447, 1533, 'The Hour and the Ghost')],
+    '5625': [(3629, 3724, "Autumn's Orchestra")],
+    '12413': [
+        (847, 883, "Ballade of Summer's Sleep"),
+        (1548, 1584, "A Ballade of Waiting"),
+    ],
 }
 
 MONOLITHIC_TITLES = {
@@ -221,7 +248,7 @@ def is_discard_heading(c: str) -> bool:
         'TRANSCRIBER', 'DRAMATIS PERSONA', 'ANNOTATION', 'CRITICAL ANNOTATION', 'ANNOTATIONS ON'
     )):
         return True
-    if re.search(r'^(?:[‘\'"]?\s*(?:PISA|ROME|FLORENCE|LONDON|PARIS|CAMBRIDGE|OXFORD|SCITUATE|EDINBURGH|GENEVA|NAPLES)[,\s]+(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC|\d))', c_upper):
+    if re.search(r'^(?:[‘\'"]?\s*(?:PISA|ROME|FLORENCE|FIESOLE|LONDON|PARIS|CAMBRIDGE|OXFORD|SCITUATE|EDINBURGH|GENEVA|NAPLES)[,\s]+(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC|\d))', c_upper):
         return True
     return False
 
@@ -249,7 +276,7 @@ def is_heading_style(raw_s: str) -> bool:
     # Reject captions or parentheticals
     if (s.startswith('(') and s.endswith(')')) or (s.startswith('（') and s.endswith('）')):
         return False
-    if (s.startswith(('“', '"')) and s.endswith(('”', '"')) and len(s.split()) <= 10):
+    if (s.startswith(('“', '"')) and s.endswith(('”', '"')) and len(s.split()) <= 10 and clean.endswith('.')):
         # Captions like “WHEN HE GOT UP AND STARED AROUND.”
         return False
     # Dedications indented 10+ spaces (e.g. "                              TO ELLEN TERRY")
@@ -276,7 +303,7 @@ def is_heading_style(raw_s: str) -> bool:
     # punctuation as outside the emphasis markup so the next work is not merged
     # into the preceding poem.
     is_underscored_title = bool(re.match(r'^[_\*][A-Za-z0-9\s,\'’"—\.\?!-]+[_\*][,.;:]?$', s))
-    title_joiners = {'of', 'the', 'and', 'in', 'on', 'a', 'an', 'to', 'for', 'from', 'with', 'at', 'by', 'as'}
+    title_joiners = {'of', 'the', 'and', 'in', 'on', 'a', 'an', 'to', 'for', 'from', 'with', 'at', 'by', 'as', "o'", "o’", "d'", "d’"}
     is_centered_title = len(clean.split()) <= 6 and all(
         word.isupper() or word[0].isupper() or word.lower() in title_joiners for word in clean.split()
     )
@@ -302,7 +329,7 @@ def is_heading_style(raw_s: str) -> bool:
     if clean.istitle():
         return True
     words = clean.split()
-    if 1 <= len(words) <= 12 and all(w.isupper() or w[0].isupper() or w.lower() in ('of', 'the', 'and', 'in', 'on', 'a', 'an', 'to', 'for', 'from', 'with', 'at', 'by', 'as') for w in words):
+    if 1 <= len(words) <= 12 and all(w.isupper() or w[0].isupper() or w.lower() in ('of', 'the', 'and', 'in', 'on', 'a', 'an', 'to', 'for', 'from', 'with', 'at', 'by', 'as', "o'", "o’", "d'", "d’") for w in words):
         return any(ch.isalpha() for ch in clean)
     return False
 
@@ -586,6 +613,9 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
             i += 1
             continue
 
+        if pg_id == '70543' and c in {'COLOR', 'EPITAPHS', "FOR LOVE'S SAKE", 'FOR LOVE’S SAKE', 'VARIA'}:
+            i += 1
+            continue
         is_standalone_article = c in {'THE', 'A', 'AN', 'OF', 'IN', 'ON', 'AND', 'TO', 'BY', 'FOR', 'FROM', 'WITH'}
         if prev_b and c and (is_standalone_article or not is_discard_heading(c)) and not ROMAN_RE.match(c):
             numbered_sonnet = bool(re.fullmatch(r'SONNET\s+[IVXLCDM0-9]+', c))
@@ -659,7 +689,7 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
                 if line_j.upper() in ('NOTES:', 'NOTE:', 'TEXTUAL NOTES:', 'NOTES ON THE TEXT:', "EDITOR'S NOTES:", 'EDITORS NOTES:'):
                     p_end = j
                     break
-                if re.match(r'^(?:\[\d+\]|\(\d+\))\s+\S', line_j):
+                if re.match(r'^(?:\[\d+\]|\(\d+\)|\[Footnote\s+\d+:?)\s*', line_j, re.I):
                     # Detached numbered notes belong to the edition apparatus.
                     p_end = j
                     break
@@ -685,6 +715,13 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
             # introduces that next numbered poem; it does not belong to the
             # previous poem's final line span.
             if k + 1 < len(headings) and p_end >= p_start and ROMAN_RE.fullmatch(clean_heading_text(body_lines[p_end - 1]).upper()):
+                p_end -= 1
+                while p_end >= p_start and not body_lines[p_end - 1].strip():
+                    p_end -= 1
+            while (k + 1 < len(headings) and p_end >= p_start
+                   and is_heading_style(body_lines[p_end - 1])
+                   and (is_discard_heading(clean_heading_text(body_lines[p_end - 1]))
+                        or (pg_id == '70543' and clean_heading_text(body_lines[p_end - 1]).upper() in {'COLOR', 'EPITAPHS', "FOR LOVE'S SAKE", 'FOR LOVE’S SAKE', 'VARIA'}))):
                 p_end -= 1
                 while p_end >= p_start and not body_lines[p_end - 1].strip():
                     p_end -= 1
@@ -729,7 +766,7 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
                 continue
             if re.search(r'\b(?:note|notes|preface|advertisement|postscript|introduction|dedication|epilogue|prologue)\s*(?:\(\d+\)|\d+)?$', t_clean_lower):
                 continue
-            if re.search(r'^(?:[‘\'"]?\s*(?:pisa|rome|florence|london|paris|cambridge|oxford|scituate|edinburgh|geneva|naples)[,\s]+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d))', t_clean_lower):
+            if re.search(r'^(?:[‘\'"]?\s*(?:pisa|rome|florence|fiesole|london|paris|cambridge|oxford|scituate|edinburgh|geneva|naples)[,\s]+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d))', t_clean_lower):
                 continue
             if any(t_clean_lower.startswith(prefix) for prefix in ('annotation', 'critical annotation', 'annotations on')):
                 continue
@@ -739,6 +776,11 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
             # Publisher paratext
             span_text = " ".join([body_lines[j].strip() for j in range(p_start - 1, p_end) if body_lines[j].strip()])
             if re.search(r'\b(?:printed\s+(?:in\s+england\s+at|at\s+the\s+complete\s+press|by\s+chatto\s+&\s+windus)|frederick\s+a\.\s+stokes)\b', span_text, re.I):
+                continue
+            if re.search(r'\b(?:transcriber\’?s\s+note|see\s+facsimile)\b', span_text, re.I):
+                continue
+
+            if pg_id == '70543' and t_clean_lower == 'color':
                 continue
 
             if pg_id == '4800':
@@ -857,6 +899,9 @@ def main():
                 continue
             if re.search(r'^(?:[‘\'"]?\s*(?:pisa|rome|florence|london|paris|cambridge|oxford|scituate|edinburgh|geneva|naples)[,\s]+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d))', t_clean_lower):
                 continue
+            if pg_id == '70543' and t_clean_lower == 'color':
+                continue
+
             if pg_id == '4800':
                 # Exclude prose preface of Revolt of Islam
                 if 'revolt of islam' in t_clean_lower and end <= 2765:

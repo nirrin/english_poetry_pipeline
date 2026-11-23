@@ -299,6 +299,11 @@ def generate_consolidated_hub() -> None:
             "desc": "Natural Distance Cut (d_cut = 0.61 in 1,024D Jina-v3 space) naturally producing the 13 Emergent Macro Pillars at peak silhouette (0.185).",
             "path": TOPICS_DIR / "poetry_hierarchical_dendrogram.svg",
         },
+        "lengths": {
+            "title": "Poem-Length Distribution & Corpus Density Histogram",
+            "desc": "Empirical word-count distribution, logarithmic macro density, summary statistics, and Phase 1 chunking threshold audit (500 words).",
+            "path": TOPICS_DIR / "poetry_poem_length_histogram.svg",
+        },
         "network": {
             "title": "Two-Tier Topic Hierarchy Network Graph",
             "desc": "13 Macro Thematic Hubs, 50 Orbiting Facets, and Inter-Macro Semantic Affinity Bridges (cos sim ≥ 0.855).",
@@ -733,13 +738,113 @@ def generate_consolidated_hub() -> None:
             </section>
     """
 
+    # Load poem length summary statistics & build dedicated length panel cards
+    length_stats_path = resolve_topic_file("poem_length_summary_statistics.json")
+    length_summary = {}
+    if length_stats_path and length_stats_path.exists():
+        try:
+            with open(length_stats_path, "r", encoding="utf-8") as f:
+                length_summary = json.load(f)
+        except Exception as e:
+            logger.warning("Could not parse length summary JSON: %s", e)
+
+    length_sidebar_html = f"""
+        <aside class="gallery-legend-sidebar" style="min-width: 320px; width: 320px;">
+          <div class="gallery-legend-header">
+            <span class="gallery-legend-title">Length Metrics</span>
+            <span class="gallery-legend-sub gallery-legend-status-badge">N = {length_summary.get('n_poems', 8955):,}</span>
+          </div>
+          <div style="padding: 12px; display: flex; flex-direction: column; gap: 10px;">
+            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid #1E293B; border-radius: 8px; padding: 10px 12px;">
+              <div style="font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px;">Median Poem Length</div>
+              <div style="font-size: 20px; font-weight: 800; color: #38BDF8; margin-top: 2px;">{length_summary.get('median', 140.0):.0f} Words</div>
+              <div style="font-size: 11px; color: #94A3B8; margin-top: 2px;">IQR: {length_summary.get('iqr', 199.0):.0f}w (Q1: {length_summary.get('q25', 94.0):.0f} &bull; Q3: {length_summary.get('q75', 293.0):.0f})</div>
+            </div>
+            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid #1E293B; border-radius: 8px; padding: 10px 12px;">
+              <div style="font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px;">Mean &plusmn; Dispersion</div>
+              <div style="font-size: 18px; font-weight: 800; color: #A855F7; margin-top: 2px;">{length_summary.get('mean', 414.7):.1f} Words</div>
+              <div style="font-size: 11px; color: #94A3B8; margin-top: 2px;">&plusmn; {length_summary.get('std', 2544.0):.0f}w (Skewness: +{length_summary.get('skewness', 34.87):.1f})</div>
+            </div>
+            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid #1E293B; border-radius: 8px; padding: 10px 12px;">
+              <div style="font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px;">Narrative Heavy Tail</div>
+              <div style="font-size: 13px; font-weight: 700; color: #F8FAFC; margin-top: 2px;">P90: {length_summary.get('p90', 642):.0f}w &bull; P95: {length_summary.get('p95', 1129):.0f}w</div>
+              <div style="font-size: 11px; color: #94A3B8; margin-top: 2px;">P99: {length_summary.get('p99', 4005):,.0f}w &bull; Max: {length_summary.get('max', 125056):,}w</div>
+            </div>
+            <div style="background: rgba(2, 132, 199, 0.12); border: 1px solid #0284C7; border-radius: 8px; padding: 10px 12px;">
+              <div style="font-size: 10px; font-weight: 700; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.5px;">Phase 1 Kept Intact (&le; 500w)</div>
+              <div style="font-size: 16px; font-weight: 800; color: #F8FAFC; margin-top: 2px;">{length_summary.get('short_intact_poems', {}).get('count', 7759):,} Poems ({length_summary.get('short_intact_poems', {}).get('pct_poems', 86.64)}%)</div>
+              <div style="font-size: 11px; color: #94A3B8; margin-top: 2px;">Holding {length_summary.get('short_intact_poems', {}).get('words', 1235504):,} words ({length_summary.get('short_intact_poems', {}).get('pct_words', 33.27)}%)</div>
+            </div>
+            <div style="background: rgba(244, 63, 94, 0.12); border: 1px solid #F43F5E; border-radius: 8px; padding: 10px 12px;">
+              <div style="font-size: 10px; font-weight: 700; color: #FB7185; text-transform: uppercase; letter-spacing: 0.5px;">Phase 1 Stanza-Chunked (> 500w)</div>
+              <div style="font-size: 16px; font-weight: 800; color: #F8FAFC; margin-top: 2px;">{length_summary.get('long_chunked_poems', {}).get('count', 1196):,} Poems ({length_summary.get('long_chunked_poems', {}).get('pct_poems', 13.36)}%)</div>
+              <div style="font-size: 11px; color: #94A3B8; margin-top: 2px;">Holding {length_summary.get('long_chunked_poems', {}).get('words', 2478300):,} words ({length_summary.get('long_chunked_poems', {}).get('pct_words', 66.73)}%)</div>
+            </div>
+          </div>
+        </aside>
+    """
+
+    cohort_rows = []
+    for c in length_summary.get("cohorts", []):
+        is_chunked = "Chunked" in c.get("cohort", "") or ">" in c.get("range", "") or c.get("mean_words", 0) > 500
+        treatment_badge = (
+            '<span style="background: rgba(244, 63, 94, 0.18); color: #FB7185; border: 1px solid rgba(244, 63, 94, 0.4); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">Phase 1 Chunked (250–400w)</span>'
+            if is_chunked
+            else '<span style="background: rgba(2, 132, 199, 0.18); color: #38BDF8; border: 1px solid rgba(2, 132, 199, 0.4); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">Kept Intact (100% Whole)</span>'
+        )
+        cohort_rows.append(f"""
+            <tr>
+              <td style="font-weight: 700; color: #F8FAFC;">{c['cohort']}</td>
+              <td style="color: #94A3B8; font-family: monospace;">{c['range']}</td>
+              <td style="text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #38BDF8;">{c['poem_count']:,}</td>
+              <td style="text-align: right; font-variant-numeric: tabular-nums;">{c['poem_pct']:.2f}%</td>
+              <td style="text-align: right; font-variant-numeric: tabular-nums;">{c['total_words']:,}</td>
+              <td style="text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: #F8FAFC;">{c['words_pct']:.2f}%</td>
+              <td style="text-align: right; font-variant-numeric: tabular-nums; color: #CBD5E1;">{c['mean_words']:.1f}w</td>
+              <td style="text-align: center;">{treatment_badge}</td>
+            </tr>
+        """)
+    cohort_rows_html = "".join(cohort_rows)
+
+    lengths_table_card_html = f"""
+            <section class="archetypes-section" style="margin-top: 24px;">
+              <div class="archetypes-header">
+                <div>
+                  <h4 class="archetypes-title">Corpus Poem-Length Cohort Census &amp; Phase 1 Chunking Strategy</h4>
+                  <p class="archetypes-sub">
+                    Empirical word-count census across all 8,955 historical poems (1798–1929). Demonstrates why Phase 1 stanza-aligned soft-window chunking (250–400 words) was essential: while 86.6% of poems are short lyrics (&le; 500w) kept completely intact, the 13.4% of long poems accounted for 66.7% of all words in the corpus, disproportionately biasing c-TF-IDF keyword distributions and decadal averages if left unsegmented.
+                  </p>
+                </div>
+              </div>
+              <div class="archetypes-table-wrapper">
+                <table class="archetypes-table" id="lengthsTable">
+                  <thead>
+                    <tr>
+                      <th style="min-width: 200px;">Length Cohort</th>
+                      <th style="min-width: 140px;">Word Count Range</th>
+                      <th style="text-align: right; min-width: 90px;">Poems</th>
+                      <th style="text-align: right; min-width: 120px;">% of Corpus Poems</th>
+                      <th style="text-align: right; min-width: 120px;">Total Words</th>
+                      <th style="text-align: right; min-width: 130px;">% of Corpus Words</th>
+                      <th style="text-align: right; min-width: 110px;">Mean Words/Poem</th>
+                      <th style="text-align: center; min-width: 190px;">Phase 1 Architecture Treatment</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {cohort_rows_html}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+    """
+
     # Generate Gallery HTML & Select Options with Pan-Zoom Viewports
     gallery_nav_html = []
     gallery_panels_html = []
     for idx, (k, info) in enumerate(embedded_svgs.items()):
         active_class = "active" if idx == 0 else ""
         gallery_nav_html.append(f"""
-          <button class="gallery-pill {active_class}" onclick="switchGalleryTab('{k}', this)">
+          <button class="gallery-pill {active_class}" data-key="{k}" onclick="switchGalleryTab('{k}', this)">
             {info['title']}
           </button>
         """)
@@ -886,6 +991,37 @@ def generate_consolidated_hub() -> None:
               </aside>
             </div>
             {archetypes_table_card_html}
+          </div>
+            """)
+        elif k == "lengths":
+            gallery_panels_html.append(f"""
+          <div id="panel-{k}" class="gallery-svg-panel" style="display: {display_style};">
+            <div class="panel-header">
+              <div>
+                <h3>{info['title']}</h3>
+                <p>{info['desc']}</p>
+              </div>
+              <div class="panel-actions">
+                <div class="zoom-toolbar">
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomOut()" title="Zoom Out (Scroll Down)">−</button>
+                  <span id="zoom-badge-{k}" class="zoom-badge">100%</span>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomIn()" title="Zoom In (Scroll Up)">+</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').reset()" title="Reset to Fit View">↺ Reset</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').toggleFullscreen()" title="Fullscreen">⛶</button>
+                </div>
+                <a class="download-link" href="{info['filename']}" download title="Download raw SVG">💾 SVG</a>
+              </div>
+            </div>
+            <div class="gallery-viewport-layout">
+              <div class="svg-viewport" id="viewport-{k}">
+                <div class="svg-stage" id="stage-{k}">
+                  {info['svg']}
+                </div>
+                <div class="zoom-hint">💡 Scroll to zoom • Drag to pan • Double-click to toggle 200%</div>
+              </div>
+              {length_sidebar_html}
+            </div>
+            {lengths_table_card_html}
           </div>
             """)
         else:
@@ -3121,6 +3257,10 @@ def generate_consolidated_hub() -> None:
           <span class="label">Corpus</span>
           <span class="val">8,955 Poems</span>
         </div>
+        <div class="metric-chip clickable" onclick="switchMainTab('gallery', document.querySelectorAll('.tab-btn')[5]); const p = document.querySelector('.gallery-pill[data-key=lengths]'); if(p) switchGalleryTab('lengths', p);" title="Inspect Poem-Length Distribution Histogram &amp; Summary Statistics">
+          <span class="label">Median Length</span>
+          <span class="val">140 Words</span>
+        </div>
         <button class="btn-global-glossary" onclick="openGlobalGlossary()" title="Open Comprehensive Scientific &amp; Literary Glossary (Shortcut: Press 'G')">
           📖 Glossary (<span id="hubGlossaryCount">{glossary_count}</span>)
         </button>
@@ -3145,7 +3285,7 @@ def generate_consolidated_hub() -> None:
         <span>🌌</span> 2D Semantic Landscape <span class="badge">8,955 UMAP</span>
       </button>
       <button class="tab-btn" onclick="switchMainTab('gallery', this)">
-        <span>🎨</span> Visual Analytics Gallery <span class="badge">6 Publication SVGs</span>
+        <span>🎨</span> Visual Analytics Gallery <span class="badge">7 Publication SVGs</span>
       </button>
       <button class="tab-btn" onclick="switchMainTab('eval', this)">
         <span>🤖</span> LLM Scholarly Evaluation <span class="badge">Qwen2.5-14B</span>
@@ -4506,6 +4646,12 @@ def generate_consolidated_hub() -> None:
     INDEX_MIRROR.parent.mkdir(parents=True, exist_ok=True)
     with open(INDEX_MIRROR, "w", encoding="utf-8") as f:
         f.write(master_html)
+
+    downloads_mirror = Path("/var/home/nir/Downloads/english_poetry_index.html")
+    if downloads_mirror.parent.exists():
+        logger.info("Mirroring index portal to %s...", downloads_mirror)
+        with open(downloads_mirror, "w", encoding="utf-8") as f:
+            f.write(master_html)
 
     size_mb = INDEX_OUTPUT.stat().st_size / (1024 * 1024)
     logger.info("Master Consolidated Portfolio Hub successfully generated: %.2f MB (Zero dependencies).", size_mb)

@@ -90,8 +90,10 @@ def test_strange_meeting_retains_variants_without_appending_them():
     assert (157,203,'Strange Meeting') in segments
     assert not any(a<=203 and b>=210 for a,b,t in segments)
     assert any(a==212 and b==229 for a,b,t in segments)
+    assert not any(a==234 for a,b,t in segments)
+    assert not any('Alternative line' in t for a,b,t in segments)
     rules=json.loads((ROOT/'src/corpus/review13_sources.json').read_text())['1034']
-    assert len(rules['variants'])==2 and all(v['variant_of']=='Strange Meeting' for v in rules['variants'])
+    assert len(rules['variants'])==1 and rules['variants'][0]['title']=='Strange Meeting: Another Version'
     text=source_span(source,157,203)['source_text']
     assert text.endswith('Let us sleep now . . ."') and 'Another Version' not in text
 

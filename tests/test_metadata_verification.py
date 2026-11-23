@@ -44,7 +44,7 @@ def test_parquet_schema_and_column_integrity(poems_df: pd.DataFrame):
         "poem_first_publication_year",
     ]
     assert poems_df.columns.tolist() == expected_cols
-    assert len(poems_df) == 8955
+    assert len(poems_df) == 8904
 
     # Check non-null constraints
     for col in expected_cols:
@@ -101,7 +101,7 @@ def test_distinct_poem_level_variations(poems_df: pd.DataFrame):
     diff_mask = poems_df["poem_first_publication_year"] != poems_df["first_publication_year"]
     diff_poems = poems_df[diff_mask]
 
-    assert len(diff_poems) == 871
+    assert len(diff_poems) == 862
     assert diff_poems["gutenberg_id"].nunique() == 28
 
 
@@ -157,7 +157,7 @@ def test_tennyson_idylls_installments(poems_df: pd.DataFrame):
 def test_rossetti_composite_volume(poems_df: pd.DataFrame):
     """Verify Christina Rossetti Goblin Market (1862) vs Prince's Progress (1866)."""
     rossetti = poems_df[poems_df["gutenberg_id"] == "16950"]
-    assert len(rossetti) == 145
+    assert len(rossetti) == 139
 
     goblin_market_section = rossetti.iloc[:69]
     princes_progress_section = rossetti.iloc[69:]
