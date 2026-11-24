@@ -160,12 +160,280 @@ def load_live_context() -> Dict[str, Any]:
     }
 
 
+DUAL_TRACK_HTML_SNIPPET = r"""<!-- Dual-Track Preprocessing Architecture & Lexical Curation Engine -->
+    <section class="flowchart-card dual-track-card" id="dualTrackArchitectureSection">
+      <div class="dual-track-header">
+        <div class="dual-track-title-row">
+          <div class="dual-track-title">
+            <span>⚡ Dual-Track Preprocessing &amp; Lexical Curation Architecture</span>
+          </div>
+          <div class="dual-track-badges">
+            <span class="dt-badge dt-badge-sky">📐 Stanza-Aligned Chunking</span>
+            <span class="dt-badge dt-badge-emerald">🧬 Track A: Dense Vectors (Jina-v3)</span>
+            <span class="dt-badge dt-badge-amber">📜 Track B: Curated c-TF-IDF</span>
+            <span class="dt-badge dt-badge-purple">🛡️ max_df = 0.95 Guardrail</span>
+          </div>
+        </div>
+        <div class="dual-track-subtitle">
+          Decoupling Transformer Self-Attention (Track A) from Bag-of-Words Term Specificity (Track B): Why dense neural embeddings retain 100% natural syntax, personal pronouns, and closed-class words, while term-frequency representations require aggressive archaic pruning, POS restriction, and lyrical frequency protection across 8,955 historical poems.
+        </div>
+      </div>
+
+      <!-- Flowchart SVG Diagram -->
+      <div class="dual-track-svg-container">
+        <svg class="dual-track-svg" viewBox="0 0 1260 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="dt-arr-slate" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#64748B"/>
+            </marker>
+            <marker id="dt-arr-emerald" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#10B981"/>
+            </marker>
+            <marker id="dt-arr-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#F59E0B"/>
+            </marker>
+            <marker id="dt-arr-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#A855F7"/>
+            </marker>
+          </defs>
+
+          <!-- Top Node: Raw Corpus -->
+          <rect x="440" y="12" width="380" height="52" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5" />
+          <text x="630" y="34" font-weight="700" font-size="13.5" fill="#F8FAFC" text-anchor="middle" font-family="system-ui, sans-serif">1. Raw Historical Corpus (1798–1929)</text>
+          <text x="630" y="50" font-size="11" fill="#94A3B8" text-anchor="middle" font-family="system-ui, sans-serif">8,955 Canon Poems · 89 Canonical English Poets · Gutenberg Historical Texts</text>
+
+          <!-- Connector to Chunking -->
+          <path d="M 630 64 L 630 84" stroke="#38BDF8" stroke-width="2" marker-end="url(#dt-arr-slate)" />
+
+          <!-- Chunking & Pre-Cleansing Node -->
+          <rect x="380" y="86" width="500" height="62" rx="8" fill="#0C1E38" stroke="#38BDF8" stroke-width="2" />
+          <text x="630" y="108" font-weight="700" font-size="13" fill="#38BDF8" text-anchor="middle" font-family="system-ui, sans-serif">📐 Stanza-Aligned Chunking &amp; Structural Cleansing</text>
+          <text x="630" y="124" font-size="11" fill="#E2E8F0" text-anchor="middle" font-family="system-ui, sans-serif">86.6% (≤500w) Kept 100% Intact · 13.4% (>500w) Chunked at Blank Lines (50w Overlap)</text>
+          <text x="630" y="137" font-size="10" fill="#94A3B8" text-anchor="middle" font-family="system-ui, sans-serif">Strips Gutenberg Boilerplate, License Headers &amp; Editorial Annotations</text>
+
+          <!-- Branching to Track A & Track B -->
+          <path d="M 460 148 L 460 168 L 310 168 L 310 186" stroke="#10B981" stroke-width="2" marker-end="url(#dt-arr-emerald)" />
+          <path d="M 800 148 L 800 168 L 950 168 L 950 186" stroke="#F59E0B" stroke-width="2" marker-end="url(#dt-arr-amber)" />
+
+          <!-- Track A Column (Left, Emerald) -->
+          <rect x="30" y="188" width="560" height="42" rx="6" fill="#06281E" stroke="#10B981" stroke-width="1.5" />
+          <text x="310" y="206" font-weight="700" font-size="13" fill="#34D399" text-anchor="middle" font-family="system-ui, sans-serif">TRACK A: Dense Semantic Embeddings (Jina-v3)</text>
+          <text x="310" y="221" font-size="10.5" fill="#A7F3D0" text-anchor="middle" font-family="system-ui, sans-serif">Full Contextual Preservation · Zero Stopword Removal · Retains "I", "thou", "love", "death"</text>
+
+          <path d="M 310 230 L 310 244" stroke="#10B981" stroke-width="2" marker-end="url(#dt-arr-emerald)" />
+
+          <!-- A1 -->
+          <rect x="30" y="246" width="560" height="54" rx="6" fill="#0B1C1A" stroke="#059669" stroke-width="1" />
+          <text x="310" y="266" font-weight="600" font-size="12" fill="#E2E8F0" text-anchor="middle" font-family="system-ui, sans-serif">A1. Surface Normalization &amp; 40 Poetic Contraction Expansion</text>
+          <text x="310" y="282" font-size="10.5" fill="#94A3B8" text-anchor="middle" font-family="system-ui, sans-serif">Normalizes curly quotes &amp; dashes · Expands elisions (o'er → over, 'tis → it is, ne'er → never)</text>
+          <text x="310" y="293" font-size="9.5" fill="#6EE7B7" text-anchor="middle" font-family="system-ui, sans-serif">Syntax Intact: Closed-class words preserved for multi-head self-attention dependencies</text>
+
+          <path d="M 310 300 L 310 314" stroke="#10B981" stroke-width="2" marker-end="url(#dt-arr-emerald)" />
+
+          <!-- A2 -->
+          <rect x="30" y="316" width="560" height="54" rx="6" fill="#0B1C1A" stroke="#059669" stroke-width="1" />
+          <text x="310" y="336" font-weight="600" font-size="12" fill="#E2E8F0" text-anchor="middle" font-family="system-ui, sans-serif">A2. Jina-v3 8,192-Token Multi-Head Self-Attention</text>
+          <text x="310" y="352" font-size="10.5" fill="#94A3B8" text-anchor="middle" font-family="system-ui, sans-serif">Bidirectional self-attention QKᵀ / √d · Captures tone, stanzaic cadence &amp; metaphorical shift</text>
+          <text x="310" y="363" font-size="9.5" fill="#6EE7B7" text-anchor="middle" font-family="system-ui, sans-serif">1,024-Dimensional Dense Vector Representation per Poem / Chunk</text>
+
+          <path d="M 310 370 L 310 384" stroke="#10B981" stroke-width="2" marker-end="url(#dt-arr-emerald)" />
+
+          <!-- A3 -->
+          <rect x="30" y="386" width="560" height="54" rx="6" fill="#0B1C1A" stroke="#059669" stroke-width="1" />
+          <text x="310" y="406" font-weight="600" font-size="12" fill="#E2E8F0" text-anchor="middle" font-family="system-ui, sans-serif">A3. Mean Centering (S¹⁰²³) &amp; HDBSCAN Leaf Clustering</text>
+          <text x="310" y="422" font-size="10.5" fill="#94A3B8" text-anchor="middle" font-family="system-ui, sans-serif">Subtracts corpus mean vector μ · L2 unit-sphere projection · High-density leaf partitioning</text>
+          <text x="310" y="433" font-size="9.5" fill="#6EE7B7" text-anchor="middle" font-family="system-ui, sans-serif">Outputs 50 Granular Aesthetic Facets (C_v = 0.4167, 0 Author-Captured Pillars)</text>
+
+          <!-- Track B Column (Right, Amber) -->
+          <rect x="670" y="188" width="560" height="42" rx="6" fill="#2E1C06" stroke="#F59E0B" stroke-width="1.5" />
+          <text x="950" y="206" font-weight="700" font-size="13" fill="#FBBF24" text-anchor="middle" font-family="system-ui, sans-serif">TRACK B: Curated Bag-of-Words Term Specificity (c-TF-IDF)</text>
+          <text x="950" y="221" font-size="10.5" fill="#FDE68A" text-anchor="middle" font-family="system-ui, sans-serif">Aggressive Noise Purification · 64 Archaic Stopwords Purged · POS Filter: NOUN, ADJ, VERB</text>
+
+          <path d="M 950 230 L 950 244" stroke="#F59E0B" stroke-width="2" marker-end="url(#dt-arr-amber)" />
+
+          <!-- B1 -->
+          <rect x="670" y="246" width="560" height="54" rx="6" fill="#1C140A" stroke="#D97706" stroke-width="1" />
+          <text x="950" y="266" font-weight="600" font-size="12" fill="#E2E8F0" text-anchor="middle" font-family="system-ui, sans-serif">B1. Gutenberg Residue &amp; 64 Archaic Stopwords Purge</text>
+          <text x="950" y="282" font-size="10.5" fill="#94A3B8" text-anchor="middle" font-family="system-ui, sans-serif">Removes Roman numerals, canto/stanza labels &amp; notes · Purges thou, thee, thy, thine, doth, hath, wilt</text>
+          <text x="950" y="293" font-size="9.5" fill="#FCD34D" text-anchor="middle" font-family="system-ui, sans-serif">Bypasses POS tagging errors where archaic pronouns are misclassified as PROPN or NOUN</text>
+
+          <path d="M 950 300 L 950 314" stroke="#F59E0B" stroke-width="2" marker-end="url(#dt-arr-amber)" />
+
+          <!-- B2 -->
+          <rect x="670" y="316" width="560" height="54" rx="6" fill="#1C140A" stroke="#D97706" stroke-width="1" />
+          <text x="950" y="336" font-weight="600" font-size="12" fill="#E2E8F0" text-anchor="middle" font-family="system-ui, sans-serif">B2. POS-Aware Lemmatization &amp; Homograph Resolution</text>
+          <text x="950" y="352" font-size="10.5" fill="#94A3B8" text-anchor="middle" font-family="system-ui, sans-serif">spaCy pipeline restricted strictly to {NOUN, ADJ, VERB} · Resolves -eth / -est archaic verbal inflections</text>
+          <text x="950" y="363" font-size="9.5" fill="#FCD34D" text-anchor="middle" font-family="system-ui, sans-serif">Disambiguates "art" (auxiliary verb dropped vs. noun "fine art" retained)</text>
+
+          <path d="M 950 370 L 950 384" stroke="#F59E0B" stroke-width="2" marker-end="url(#dt-arr-amber)" />
+
+          <!-- B3 -->
+          <rect x="670" y="386" width="560" height="54" rx="6" fill="#1C140A" stroke="#D97706" stroke-width="1" />
+          <text x="950" y="406" font-weight="600" font-size="12" fill="#E2E8F0" text-anchor="middle" font-family="system-ui, sans-serif">B3. Thematic Guardrails (max_df = 0.95) &amp; Class-Based TF-IDF</text>
+          <text x="950" y="422" font-size="10.5" fill="#94A3B8" text-anchor="middle" font-family="system-ui, sans-serif">Protects core motifs (heart, soul, love, night) from 50% cutoff · Porter stem deduplication</text>
+          <text x="950" y="433" font-size="9.5" fill="#FCD34D" text-anchor="middle" font-family="system-ui, sans-serif">Computes BM25 c-TF-IDF term specificity weights per facet cluster</text>
+
+          <!-- Convergence connectors -->
+          <path d="M 310 440 L 310 464 L 510 464 L 510 478" stroke="#10B981" stroke-width="2" marker-end="url(#dt-arr-purple)" />
+          <path d="M 950 440 L 950 464 L 750 464 L 750 478" stroke="#F59E0B" stroke-width="2" marker-end="url(#dt-arr-purple)" />
+
+          <!-- Bottom Synthesis Box -->
+          <rect x="330" y="478" width="600" height="38" rx="8" fill="#1F1038" stroke="#8B5CF6" stroke-width="1.8" />
+          <text x="630" y="495" font-weight="700" font-size="12.5" fill="#D8B4FE" text-anchor="middle" font-family="system-ui, sans-serif">Two-Tier Hierarchical Convergence &amp; Zero-Shot Scholarly Titling Engine</text>
+          <text x="630" y="508" font-size="10" fill="#E9D5FF" text-anchor="middle" font-family="system-ui, sans-serif">Centered Linkage (d = 0.61) yields 13 Macro Pillars &amp; 30 Sub-Macros · Pristine c-TF-IDF Keywords Feed Qwen2.5-14B</text>
+        </svg>
+      </div>
+
+      <!-- Deep Dive Grid -->
+      <div class="dual-track-details-grid">
+        <!-- Card 1: Chunking -->
+        <div class="dt-detail-card card-chunking">
+          <div class="dt-card-hdr">
+            <div class="dt-card-title">
+              <span>📐 Stanza-Aligned Chunking Strategy</span>
+            </div>
+            <span class="dt-badge dt-badge-sky">86.6% Intact / 13.4% Chunked</span>
+          </div>
+          <div class="dt-card-body">
+            <p>
+              Poetic document lengths follow a stark Pareto distribution (Median: 140 words, Mean: 415 words, P95: 1,129 words, Max: 125,056 words). Applying uniform sliding windows would either truncate long narrative epics or fracture short lyric poems.
+            </p>
+            <ul>
+              <li><strong>Short Lyrics (≤500 words):</strong> 7,759 poems (86.6% of corpus) are kept 100% intact as unified aesthetic and thematic units (sonnets, quatrains, elegies, ballads).</li>
+              <li><strong>Long Narrative Epics (&gt;500 words):</strong> 1,196 poems (13.4% of corpus, holding 66.7% of all words) are segmented into 250–400 word chunks with a 50-word soft overlap.</li>
+              <li><strong>Stanza Boundary Invariance:</strong> Cuts are strictly executed at stanza breaks (blank lines, <span class="dt-code-inline">
+
+</span>). Splitting mid-stanza would sever rhyming couplets, sonnet octaves/sestets, or Spenserian stanzas, corrupting rhetorical integrity.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 2: Track A -->
+        <div class="dt-detail-card card-track-a">
+          <div class="dt-card-hdr">
+            <div class="dt-card-title">
+              <span>🧬 Track A: Dense Neural Vectors (Jina-v3)</span>
+            </div>
+            <span class="dt-badge dt-badge-emerald">100% Retained Natural Syntax</span>
+          </div>
+          <div class="dt-card-body">
+            <p>
+              Dense transformer models utilize multi-head bidirectional self-attention (<span class="dt-code-inline">Attention(Q, K, V) = softmax(QKᵀ / √d) V</span>). Functional closed-class tokens provide the essential relational glue that attention heads use to resolve agency, tone, and rhetorical contrast.
+            </p>
+            <ul>
+              <li><strong>Why Stopwords Are NOT Removed:</strong> Words like <em>"I", "thou", "death", "love", "not"</em> form the syntactic backbone of lyrical voice. Stripping them reduces Dickinson's <em>"Because I could not stop for Death / He kindly stopped for me"</em> to disjointed terms (<em>"stop Death kindly stopped"</em>), destroying agency.</li>
+              <li><strong>Surface Normalization Only:</strong> Standardizes Unicode smart quotes, em-dashes, and expands 40 standard poetic contractions (<em>o'er</em> → <em>over</em>, <em>'tis</em> → <em>it is</em>, <em>ne'er</em> → <em>never</em>).</li>
+              <li><strong>Isotropic Mean Centering:</strong> Removes the dominant first principal component μ across the 8,955 embeddings and normalizes vectors to unit hypersphere <span class="dt-code-inline">S¹⁰²³</span> to maximize angular dispersion.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 3: Track B -->
+        <div class="dt-detail-card card-track-b">
+          <div class="dt-card-hdr">
+            <div class="dt-card-title">
+              <span>📜 Track B: Archaic Cleansing &amp; 40 Elisions</span>
+            </div>
+            <span class="dt-badge dt-badge-amber">64-Token Archaic Stoplist</span>
+          </div>
+          <div class="dt-card-body">
+            <p>
+              In bag-of-words keyword extraction (c-TF-IDF), term frequencies directly govern topic labeling. Historical verse contains tens of thousands of archaic inflections that corrupt statistical specificity if unaddressed.
+            </p>
+            <ul>
+              <li><strong>Failure of Modern POS Taggers:</strong> Off-the-shelf NLP taggers frequently misclassify archaic second-person pronouns (<em>"Thou", "Thee"</em>) as proper nouns (<span class="dt-code-inline">PROPN</span>) and <em>"ye"</em> as a common noun (<span class="dt-code-inline">NOUN</span>), allowing them to slip past generic stopword filters.</li>
+              <li><strong>Curated 64-Word Archaic Inventory:</strong> Aggressively purges archaic pronouns and auxiliaries (<em>thou, thee, thy, thine, ye, hath, doth, wilt, art</em>) from the c-TF-IDF candidate pool.</li>
+              <li><strong>40-Entry Poetic Elision Mapping:</strong> Expands metric contractions (<em>e'en</em> → <em>even</em>, <em>oft</em> → <em>often</em>, <em>ope</em> → <em>open</em>, <em>whilom</em> → <em>formerly</em>) to prevent out-of-vocabulary lexical fragmentation.</li>
+              <li><strong>Gutenberg Paratext Stripping:</strong> Removes Roman numerals (<em>"CANTO IV"</em>), bracketed editor notes, and volume indexes.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 4: Guardrails -->
+        <div class="dt-detail-card card-guardrails">
+          <div class="dt-card-hdr">
+            <div class="dt-card-title">
+              <span>🛡️ Track B: POS Restriction &amp; Thematic Guardrails</span>
+            </div>
+            <span class="dt-badge dt-badge-purple">max_df = 0.95 Threshold</span>
+          </div>
+          <div class="dt-card-body">
+            <p>
+              Term-frequency representations require strict grammatical filtering and tailored corpus thresholds to separate genuine aesthetic motifs from background noise without discarding foundational lyrical imagery.
+            </p>
+            <ul>
+              <li><strong>Strict POS Filtering ({NOUN, ADJ, VERB}):</strong> Restricts the c-TF-IDF vocabulary to semantic content words, eliminating connective conjunctions, interjections, and adverbs.</li>
+              <li><strong>Homograph Disambiguation:</strong> Disambiguates dual-nature words such as <em>art</em> (auxiliary verb <em>"thou art"</em> is purged, whereas noun <em>"fine art"</em> is preserved).</li>
+              <li><strong>Thematic Upper-Bound Guardrail (max_df = 0.95):</strong> Standard NLP libraries set <span class="dt-code-inline">max_df = 0.50</span>, discarding words appearing in &gt;50% of poems. In poetry, words like <em>heart, soul, night, day, love, eye, sea, light</em> are the universal currency. Setting <span class="dt-code-inline">max_df = 0.50</span> would wipe out the core motifs of 19th-century verse! Relaxing to 0.95 shields these anchors.</li>
+              <li><strong>Porter Stem Deduplication:</strong> Groups inflectional variants (<em>weep, weeping, wept</em>) into singular canonical keyword representations.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparative Dimensions Table -->
+      <div class="dt-comparison-table-wrapper">
+        <table class="dt-comparison-table">
+          <thead>
+            <tr>
+              <th>Architectural Dimension</th>
+              <th class="col-track-a">Track A: Dense Neural Vectors (Jina-v3)</th>
+              <th class="col-track-b">Track B: Curated Term Specificity (c-TF-IDF)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="dim-name">Primary Objective</td>
+              <td class="col-track-a">Continuous semantic manifold embedding &amp; topological density clustering</td>
+              <td class="col-track-b">Discriminative lexical signature mining &amp; interpretable keyword extraction</td>
+            </tr>
+            <tr>
+              <td class="dim-name">Ingestion Unit</td>
+              <td class="col-track-a">Stanza-aligned soft chunks (≤500w intact; &gt;500w split at blank lines with 50w overlap)</td>
+              <td class="col-track-b">Aggregated facet documents (C_i = ⋃_{d ∈ Facet i} d) for class-based TF-IDF</td>
+            </tr>
+            <tr>
+              <td class="dim-name">Stopwords &amp; Pronouns</td>
+              <td class="col-track-a"><strong>100% Retained</strong> — Crucial for multi-head self-attention dependencies (I, thou, love)</td>
+              <td class="col-track-b"><strong>Aggressively Purged</strong> — NLTK English + 64-token curated archaic stoplist (doth, hath, thou)</td>
+            </tr>
+            <tr>
+              <td class="dim-name">Poetic Elisions</td>
+              <td class="col-track-a">Expanded (40 elisions: o'er → over, 'tis → it is) to align with transformer pre-training</td>
+              <td class="col-track-b">Expanded &amp; normalized prior to lemmatization to prevent sub-token fragmentation</td>
+            </tr>
+            <tr>
+              <td class="dim-name">POS &amp; Morphology</td>
+              <td class="col-track-a">Full natural token sequence preserved with original word order and casing</td>
+              <td class="col-track-b">Restricted to <code>{NOUN, ADJ, VERB}</code>; archaic inflections (-eth, -est) lemmatized</td>
+            </tr>
+            <tr>
+              <td class="dim-name">Homograph Handling</td>
+              <td class="col-track-a">Resolved dynamically via contextual self-attention weights (Q Kᵀ / √d)</td>
+              <td class="col-track-b">Resolved via POS tagging: <em>"thou art"</em> (AUX) dropped; <em>"work of art"</em> (NOUN) retained</td>
+            </tr>
+            <tr>
+              <td class="dim-name">Document Frequency Cutoff</td>
+              <td class="col-track-a">None (all tokens participate in contextual self-attention)</td>
+              <td class="col-track-b">Relaxed upper bound: <strong>max_df = 0.95</strong> (protects heart, soul, love, night from 50% cutoff)</td>
+            </tr>
+            <tr>
+              <td class="dim-name">Pipeline Downstream Role</td>
+              <td class="col-track-a">HDBSCAN Leaf Clustering (50 facets) &amp; Centered Average Linkage (13 macros)</td>
+              <td class="col-track-b">Facet lexical descriptions, class distinction profiles &amp; prompt grounding for Qwen2.5-14B</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>"""
+
+
 def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
     """Defines the complete 11-step technical walkthrough with proper MathML and scientific citations."""
     return [
         {
             "num": 1,
-            "title": "Corpus Ingestion, Stanza Chunking & Dual-Track Cleansing",
+            "title": "Corpus Ingestion, Stanza Chunking & Apparatus Cleansing",
             "subtitle": "500-word soft-window chunking, apparatus sanitization, archaic elision mapping, and dual-track preparation",
             "tag": "Data Preparation & Chunking",
             "script": "src/preprocessing.py & scripts/10_parse_gutenberg_poetry.py",
@@ -187,7 +455,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "poems &le; 500 words remain 100% whole. Long narrative poems (> 500 words) are segmented along stanza boundaries into 250–400 word chunks with 50-word soft overlaps, preserving couplet rhymes. "
                 "Next, text bifurcates into a <strong>Dual-Track Preprocessing Architecture</strong>: "
                 "<strong>Track A (Jina-v3)</strong> preserves complete natural syntax and pronouns without stopword removal to maintain transformer self-attention context; "
-                "<strong>Track B (c-TF-IDF)</strong> applies a 64-word archaic stoplist (<em>thou, thee, thine, hath, doth</em>), removes Gutenberg residue (<em>canto, stanza</em>), disambiguates <em>art</em>, and restricts POS to {NOUN, ADJ, VERB}."
+                "<strong>Track B (c-TF-IDF)</strong> applies a 64-word archaic stoplist (<em>thou, thee, thine, hath, doth</em>), removes Gutenberg residue (<em>canto, stanza</em>), disambiguates <em>art</em>, and restricts POS to {NOUN, ADJ, VERB}. <div style=\"margin-top: 10px;\"><button class=\"nav-jump-btn\" onclick=\"goToStep(1)\">⚡ Explore Step 2: Dual-Track Architecture & Preprocessing Flowchart →</button></div>"
             ),
             "mathTitle": "Stanza-Aligned Length Conditioning & Dual-Track Bifurcation",
             "mathML": """
@@ -290,6 +558,152 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
         },
         {
             "num": 2,
+            "title": "Dual-Track Preprocessing & Lexical Curation Architecture",
+            "subtitle": "Decoupling dense transformer self-attention (Track A) from bag-of-words term specificity (Track B) across 8,955 historical poems",
+            "tag": "Architectural Decoupling & Vocabulary Curation",
+            "script": "src/preprocessing.py & scripts/10_parse_gutenberg_poetry.py",
+            "rationale": (
+                "<p>Traditional topic modeling pipelines make an implicit, flawed assumption: that a single, unified text representation can serve both <strong>high-dimensional semantic manifold embedding</strong> and <strong>discriminative lexical keyword extraction</strong>. In historical 19th-century poetry, this assumption causes critical algorithmic failure.</p>"
+                "<p>To achieve state-of-the-art topic discovery without distorting poetic meaning, the pipeline introduces a strict <strong>Dual-Track Decoupled Preprocessing Architecture</strong>:</p>"
+                "<ul>"
+                "<li><strong>Track A (Dense Neural Semantic Vectors via Jina-v3):</strong> Modern bidirectional transformer encoders (<code>jina-embeddings-v3</code>) construct semantic meaning through multi-head self-attention. Grammatical closed-class words, prepositions, auxiliaries, and personal pronouns (<em>'I', 'thou', 'thee', 'my', 'death', 'love'</em>) provide the vital relational scaffolding attention heads rely on to compute syntactic dependencies and rhetorical tone. Stripping stopwords degrades contextual word disambiguation, reducing Dickinson's <em>'Because I could not stop for Death / He kindly stopped for me'</em> to disjointed fragments. Therefore, Track A strictly preserves 100% natural syntax, only normalizing Unicode typography and expanding 40 poetic contractions (<em>o'er</em> &rarr; <em>over</em>, <em>'tis</em> &rarr; <em>it is</em>).</li>"
+                "<li><strong>Track B (Curated Bag-of-Words Keyword Extraction via c-TF-IDF):</strong> Unlike transformers, term-frequency algorithms compute importance directly from word counts. 19th-century English verse contains tens of thousands of archaic pronouns (<em>thou, thee, thy, thine, ye</em>) and inflections (<em>doth, hath, hast, wilt, art</em>). Off-the-shelf POS taggers frequently misclassify <em>'Thou'</em> as a proper noun (<code>PROPN</code>) and <em>'ye'</em> as a common noun (<code>NOUN</code>), allowing them to bypass standard English stopword filters and corrupt topic keywords. Track B enforces a specialized 64-token archaic stoplist, strips Gutenberg apparatus residue, and restricts candidates to <code>{NOUN, ADJ, VERB}</code>.</li>"
+                "</ul>"
+                "<p>Furthermore, Track B enforces a <strong>thematic frequency guardrail of max_df = 0.95</strong>. Generic scikit-learn pipelines set <code>max_df = 0.50</code>, automatically purging words appearing in &gt; 50% of documents. In poetry, universal motifs such as <em>heart, soul, night, day, love, eye, sea</em> are the essential currency of lyric verse. A 50% cutoff would purge the thematic backbone of Romantic and Victorian poetry; relaxing the threshold to 0.95 preserves these critical anchors.</p>"
+            ),
+            "callout": (
+                "<strong>Dual-Track Convergence & Algorithmic Decoupling:</strong> "
+                r"Track A governs the geometry of the semantic vector space ($\mathbb{S}^{1023}$), driving HDBSCAN density clustering into 50 granular facets and Centered Average Linkage agglomeration into 13 macro pillars. "
+                "Track B governs lexical interpretability, extracting class-specific c-TF-IDF keyword signatures that ground Qwen2.5-14B in zero-shot scholarly titling. "
+                r"The two tracks operate in parallel on stanza-chunked documents and converge at the calibrated distance cut ($d_{\text{cut}} = 0.61$)."
+            ),
+            "mathTitle": "Dual-Track Transformation Mapping & Stanza Chunking Formulation",
+            "mathML": r"""
+              <math display="block">
+                <mtable columnalign="left" displaystyle="true">
+                  <mtr>
+                    <mtd>
+                      <mi mathvariant="script">C</mi><mo>(</mo><mi>d</mi><mo>)</mo>
+                      <mo>=</mo>
+                      <mo>{</mo>
+                      <mtable columnalign="left">
+                        <mtr>
+                          <mtd><mo>{</mo><mi>d</mi><mo>}</mo></mtd>
+                          <mtd><mtext>if </mtext><mo>|</mo><mi>d</mi><mo>|</mo><mo>≤</mo><mn>500</mn><mtext> words (86.6% Lyrics Kept Whole)</mtext></mtd>
+                        </mtr>
+                        <mtr>
+                          <mtd><msub><mtext>StanzaChunk</mtext><mrow><mn>250</mn><mo>–</mo><mn>400</mn></mrow></msub><mo>(</mo><mi>d</mi><mo>)</mo></mtd>
+                          <mtd><mtext>if </mtext><mo>|</mo><mi>d</mi><mo>|</mo><mo>&gt;</mo><mn>500</mn><mtext> words (13.4% Epics Segmented at \n\n)</mtext></mtd>
+                        </mtr>
+                      </mtable>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <msub><mi mathvariant="script">T</mi><mtext>Track A</mtext></msub><mo>(</mo><mi>c</mi><mo>)</mo>
+                      <mo>=</mo>
+                      <msub><mi>f</mi><mtext>norm</mtext></msub><mo>(</mo><msub><mi>f</mi><mtext>elision</mtext></msub><mo>(</mo><mi>c</mi><mo>)</mo><mo>)</mo>
+                      <mspace width="2em"/>
+                      <mo>[</mo><mtext>100% Intact Syntax &amp; Pronouns for Attention </mtext><mi>Q</mi><msup><mi>K</mi><mi>T</mi></msup><mo>/</mo><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt><mo>]</mo>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <msub><mi mathvariant="script">T</mi><mtext>Track B</mtext></msub><mo>(</mo><mi>c</mi><mo>)</mo>
+                      <mo>=</mo>
+                      <mo>(</mo>
+                        <msub><mi>f</mi><mrow><mtext>POS</mtext><mo>∈</mo><mo>{</mo><mtext>N,V,J</mtext><mo>}</mo></mrow></msub>
+                        <mo>∘</mo>
+                        <msub><mi>f</mi><mrow><mtext>max_df</mtext><mo>≤</mo><mn>0.95</mn></mrow></msub>
+                        <mo>∘</mo>
+                        <msub><mi>f</mi><mtext>archaic_stop</mtext></msub>
+                        <mo>∘</mo>
+                        <msub><mi>f</mi><mtext>paratext</mtext></msub>
+                        <mo>∘</mo>
+                        <msub><mi>f</mi><mtext>elision</mtext></msub>
+                      <mo>)</mo><mo>(</mo><mi>c</mi><mo>)</mo>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <msub><mi>W</mi><mrow><mi>t</mi><mo>,</mo><mi>c</mi></mrow></msub>
+                      <mo>=</mo>
+                      <msub><mtext>tf</mtext><mrow><mi>t</mi><mo>,</mo><mi>c</mi></mrow></msub>
+                      <mo>·</mo>
+                      <mo form="prefix">log</mo><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mi>A</mi><mrow><msub><mo>∑</mo><msup><mi>c</mi><mo>′</mo></msup></msub><msub><mtext>tf</mtext><mrow><mi>t</mi><mo>,</mo><msup><mi>c</mi><mo>′</mo></msup></mrow></msub></mrow></mfrac><mo>)</mo>
+                      <mspace width="2em"/>
+                      <mo>[</mo><mtext>Class-Based BM25 c-TF-IDF Keyword Weight</mtext><mo>]</mo>
+                    </mtd>
+                  </mtr>
+                </mtable>
+              </math>
+            """,
+            "mathLatex": r"\mathcal{C}(d) = \begin{cases} \{d\} & |d| \le 500 \text{ (86.6\% Intact)} \\ \text{StanzaChunk}_{250-400}(d) & |d| > 500 \text{ (13.4\% Chunked)} \end{cases}, \quad \mathcal{T}_{\text{Track A}} = f_{\text{norm}}(f_{\text{elision}}(c)), \quad \mathcal{T}_{\text{Track B}} = (f_{\text{POS}} \circ f_{\text{max\_df}} \circ f_{\text{archaic}} \circ f_{\text{paratext}} \circ f_{\text{elision}})(c)",
+            "citations": [
+                {
+                    "term": "Attention Is All You Need (Multi-Head Self-Attention)",
+                    "authors": "Vaswani, Ashish, et al.",
+                    "year": "2017",
+                    "title": "Attention Is All You Need",
+                    "venue": "NeurIPS 2017",
+                    "url": "https://arxiv.org/abs/1706.03762"
+                },
+                {
+                    "term": "Class-Based TF-IDF in Neural Topic Discovery",
+                    "authors": "Grootendorst, Maarten",
+                    "year": "2022",
+                    "title": "BERTopic: Neural topic modeling with a class-based TF-IDF procedure",
+                    "venue": "arXiv:2203.05794",
+                    "url": "https://arxiv.org/abs/2203.05794"
+                },
+                {
+                    "term": "Editorial Apparatus in Digital Textual Scholarship",
+                    "authors": "McGann, Jerome",
+                    "year": "1991",
+                    "title": "The Textual Condition",
+                    "venue": "Princeton University Press",
+                    "url": "https://press.princeton.edu/books/hardcover/9780691015187/the-textual-condition"
+                },
+                {
+                    "term": "Information Retrieval: Stopwords & Tokenization",
+                    "authors": "Manning, Christopher D., Raghavan, Prabhakar, & Schütze, Hinrich",
+                    "year": "2008",
+                    "title": "Introduction to Information Retrieval (Chapter 2)",
+                    "venue": "Cambridge University Press",
+                    "url": "https://nlp.stanford.edu/IR-book/html/htmledition/tokenization-1.html"
+                }
+            ],
+            "params": [
+                {"name": "Track A Token Retention", "val": "100% Syntax & Pronouns", "desc": "Preserves 'I', 'thou', 'death', 'love', 'not' for transformer self-attention"},
+                {"name": "Track A Elision Expansions", "val": "40 explicit tokens", "desc": "Normalizes o'er -> over, 'tis -> it is, ne'er -> never"},
+                {"name": "Track B Archaic Stoplist", "val": "64 archaic words", "desc": "Bypasses POS tagging failures: purges thou, thee, thy, thine, doth, hath, wilt"},
+                {"name": "Track B POS Restriction", "val": "{NOUN, ADJ, VERB}", "desc": "Restricts c-TF-IDF vocabulary strictly to content-bearing parts of speech"},
+                {"name": "Thematic Upper Bound", "val": "max_df = 0.95", "desc": "Shields core motifs (heart, soul, night, day, love, eye) from standard 50% cutoff"},
+                {"name": "Homograph Disambiguation", "val": "art (AUX purged vs NOUN kept)", "desc": "Eliminates archaic verb 'thou art' while preserving 'work of art'"},
+                {"name": "Agglomerative Convergence", "val": "d_cut = 0.61", "desc": "Calibrated distance threshold merging 50 facets into 13 macro pillars"}
+            ],
+            "previewTitle": "Dual-Track Quality & Differentiation Audit",
+            "previewType": "key_values",
+            "previews": [
+                {"title": "Track A Attention Integrity", "sub": "Syntactic dependency retention", "badge": "100% Intact"},
+                {"title": "Track B Archaic Purge", "sub": "Thou / thee / hath in keywords", "badge": "0% (Zero)"},
+                {"title": "Thematic Motif Protection", "sub": "Heart / soul / night preserved", "badge": "100% Protected"},
+                {"title": "Downstream Convergence", "sub": "Macro silhouette peak at d=0.61", "badge": "0.185 Cohesion"}
+            ],
+            "io_spec": {
+                "work": "Emily Dickinson — Poem #24 (1896) vs. Percy Bysshe Shelley — The Cenci (1819)",
+                "input_type": "Historical Poetry Corpus Stream (8,955 poems)",
+                "input_desc": "Stanza-aligned text with archaic orthography, historical pronouns, and metric contractions.",
+                "input_sample": "\"Because I could not stop for Death—\nHe kindly stopped for me—\nThe Carriage held but just Ourselves—\nAnd Immortality.\"",
+                "output_type": "Decoupled Dual-Track Representation Records",
+                "output_desc": "Track A passes full natural syntax to Jina-v3; Track B extracts lemmatized content terms for c-TF-IDF.",
+                "output_sample": "// Track A (Dense Transformer Representation — 100% Syntax Preserved):\n\"Because I could not stop for Death— He kindly stopped for me— The Carriage held but just Ourselves— And Immortality.\"\n\n// Track B (c-TF-IDF Input — POS Restricted, Archaic Stopwords Purged):\n\"stop death carriage hold immortality\"",
+                "takeaway": "Track A preserves Dickinson's syntactic agency and theological tone for self-attention, while Track B eliminates function words so 'carriage' and 'immortality' define the topic signature."
+            },
+            "dualTrackHtml": DUAL_TRACK_HTML_SNIPPET,
+        },
+        {
+            "num": 3,
             "title": "Dense Semantic Vectorization & Global Centering (Track A)",
             "subtitle": "1,024-dimensional 8k long-context projection with full syntactic preservation and isotropic debiasing",
             "tag": "Track A: Semantic Embeddings",
@@ -317,7 +731,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "<a href=\"https://arxiv.org/abs/1702.01417\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Mu, J., & Viswanath, P. (2018). All-but-the-Top: Simple and Effective Postprocessing for Word Representations. ICLR 2018.\">isotropic debiasing theorem [Mu & Viswanath, 2018] ↗</a>, "
                 "we compute the global corpus centroid <strong>μ</strong><sub>corpus</sub> across all 8,955 poems "
                 "and subtract it from every document vector before L2 normalization. This centers the representations at the origin and restores true spherical variance across the 1,024-dimensional hypersphere. "
-                "Inference is accelerated via PyTorch native <strong>Scaled Dot-Product Attention (SDPA)</strong> Flash Attention kernels."
+                "Inference is accelerated via PyTorch native <strong>Scaled Dot-Product Attention (SDPA)</strong> Flash Attention kernels. <div style=\"margin-top: 10px;\"><button class=\"nav-jump-btn\" onclick=\"goToStep(1)\">⚡ View Step 2: Dual-Track Preprocessing Architecture ↗</button></div>"
             ),
             "mathTitle": "Global Vector Centering & Spherical Normalization",
             "mathML": """
@@ -426,7 +840,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             },
         },
         {
-            "num": 3,
+            "num": 4,
             "title": "High-Resolution UMAP & HDBSCAN Leaf Discovery",
             "subtitle": f"Bottom-up discovery of {ctx['active_facets']} fine-grained granular facets (Cv = {ctx['tier2_cv']})",
             "tag": "Tier 2 Discovery",
@@ -540,7 +954,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             },
         },
         {
-            "num": 4,
+            "num": 5,
             "title": "c-TF-IDF Keyword Extraction & Lexical Anchoring (Track B)",
             "subtitle": "BM25 class-based keyword distillation with POS restriction and dual-layer stopword defense",
             "tag": "Track B: Lexical Distillation",
@@ -656,7 +1070,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             },
         },
         {
-            "num": 5,
+            "num": 6,
             "title": "Centered Average Linkage & Distance Cut (d_cut = 0.61)",
             "subtitle": f"Agglomerating {ctx['active_facets']} facets into {ctx['active_macros']} natural macro pillars at peak silhouette ({ctx['silhouette_peak']:.3f}) in 1,024D space",
             "tag": "Tier 1 Agglomeration",
@@ -761,7 +1175,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             },
         },
         {
-            "num": 6,
+            "num": 7,
             "title": "Three-Tier Literary Hierarchy & Sub-Macro Architecture",
             "subtitle": f"Connecting {ctx['active_macros']} macro pillars to {ctx['active_submacros']} intermediate movements and {ctx['active_facets']} granular facets across {ctx['corpus_size']:,} poems",
             "tag": "Three-Tier Architecture",
@@ -867,7 +1281,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             },
         },
         {
-            "num": 7,
+            "num": 8,
             "title": "Continuous Multi-Label Affinity & Polythematic Tagging",
             "subtitle": "Replacing single-topic forced clustering with calibrated multi-label cosine similarities",
             "tag": "Affinity Scoring",
@@ -981,7 +1395,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             },
         },
         {
-            "num": 8,
+            "num": 9,
             "title": "Diagnostic Reflection Suite & Historical Lift",
             "subtitle": "Author capture auditing (HHI, N_eff), redundancy checks, and decadal relative lift (R_k,d)",
             "tag": "Reflective Auditing",
@@ -1084,7 +1498,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             },
         },
         {
-            "num": 9,
+            "num": 10,
             "title": "Empirical Stability & Cross-Validation Protocols",
             "subtitle": "4-protocol empirical validation: 80% bootstrap resampling (ARI=0.941), leave-authors-out CV (ARI=0.740), threshold basin sweep, and keyword retention",
             "tag": "Stability CV",
@@ -1223,7 +1637,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             },
         },
         {
-            "num": 10,
+            "num": 11,
             "title": "High-Capacity Foundation Model Titling Engine",
             "subtitle": "Synthesizing concise scholarly titles and descriptive academic subtitles via locally hosted foundation models",
             "tag": "Scholarly Titling",
@@ -1329,7 +1743,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             },
         },
         {
-            "num": 11,
+            "num": 12,
             "title": "Multi-Dimensional Visual Analytics Suite",
             "subtitle": "A comprehensive laboratory of 10 publication figures and interactive SVG web dashboards",
             "tag": "Visual Delivery",
@@ -3531,6 +3945,30 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       background: rgba(245, 158, 11, 0.03);
     }
 
+
+    .nav-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38BDF8;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: var(--font-sans);
+      margin-top: 6px;
+    }
+
+    .nav-jump-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: #38BDF8;
+      transform: translateX(2px);
+    }
+
   </style>
 </head>
 <body>
@@ -3585,23 +4023,24 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         <div class="flowchart-hint">Click any stage node below to jump directly to its technical walkthrough.</div>
       </div>
       <div class="flowchart-svg-container">
-        <svg id="pipelineSvg" class="pipeline-svg" viewBox="0 0 1330 110">
+        <svg id="pipelineSvg" class="pipeline-svg" viewBox="0 0 1445 110">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 8 5 L 0 9 z" fill="#475569" />
             </marker>
           </defs>
           <!-- Connecting Paths -->
-          <path d="M 95 55 L 125 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
-          <path d="M 215 55 L 245 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
-          <path d="M 335 55 L 365 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
-          <path d="M 455 55 L 485 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
-          <path d="M 575 55 L 605 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
-          <path d="M 695 55 L 725 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
-          <path d="M 815 55 L 845 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
-          <path d="M 935 55 L 965 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
-          <path d="M 1055 55 L 1085 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
-          <path d="M 1175 55 L 1205 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+          <path d="M 95 55 L 123 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+          <path d="M 215 55 L 243 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+          <path d="M 335 55 L 363 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+          <path d="M 455 55 L 483 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+          <path d="M 575 55 L 603 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+          <path d="M 695 55 L 723 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+          <path d="M 815 55 L 843 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+          <path d="M 935 55 L 963 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+          <path d="M 1055 55 L 1083 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+          <path d="M 1175 55 L 1203 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+          <path d="M 1295 55 L 1323 55" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
 
           <!-- Stage 1 -->
           <g class="flow-node" data-step="0" onclick="goToStep(0)">
@@ -3614,352 +4053,94 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
           <!-- Stage 2 -->
           <g class="flow-node" data-step="1" onclick="goToStep(1)">
             <rect x="125" y="20" width="90" height="70" rx="6" />
-            <text x="170" y="46" text-anchor="middle" class="title">2. Track A: Jina</text>
-            <text x="170" y="62" text-anchor="middle" class="sub">1,024D Dense</text>
-            <text x="170" y="74" text-anchor="middle" class="sub">Full Syntax</text>
+            <text x="170" y="46" text-anchor="middle" class="title">2. Dual-Track</text>
+            <text x="170" y="62" text-anchor="middle" class="sub">Jina vs TF-IDF</text>
+            <text x="170" y="74" text-anchor="middle" class="sub">Bifurcation</text>
           </g>
 
           <!-- Stage 3 -->
           <g class="flow-node" data-step="2" onclick="goToStep(2)">
             <rect x="245" y="20" width="90" height="70" rx="6" />
-            <text x="290" y="46" text-anchor="middle" class="title">3. Facets</text>
-            <text x="290" y="62" text-anchor="middle" class="sub">HDBSCAN Leaf</text>
-            <text x="290" y="74" text-anchor="middle" class="sub">50 Facets</text>
+            <text x="290" y="46" text-anchor="middle" class="title">3. Track A: Jina</text>
+            <text x="290" y="62" text-anchor="middle" class="sub">1,024D Dense</text>
+            <text x="290" y="74" text-anchor="middle" class="sub">Full Syntax</text>
           </g>
 
           <!-- Stage 4 -->
           <g class="flow-node" data-step="3" onclick="goToStep(3)">
             <rect x="365" y="20" width="90" height="70" rx="6" />
-            <text x="410" y="46" text-anchor="middle" class="title">4. Track B: TF</text>
-            <text x="410" y="62" text-anchor="middle" class="sub">c-TF-IDF / POS</text>
-            <text x="410" y="74" text-anchor="middle" class="sub">Archaic Clean</text>
+            <text x="410" y="46" text-anchor="middle" class="title">4. Facets</text>
+            <text x="410" y="62" text-anchor="middle" class="sub">HDBSCAN Leaf</text>
+            <text x="410" y="74" text-anchor="middle" class="sub">50 Facets</text>
           </g>
 
           <!-- Stage 5 -->
           <g class="flow-node" data-step="4" onclick="goToStep(4)">
             <rect x="485" y="20" width="90" height="70" rx="6" />
-            <text x="530" y="46" text-anchor="middle" class="title">5. Linkage</text>
-            <text x="530" y="62" text-anchor="middle" class="sub">d_cut = 0.61</text>
-            <text x="530" y="74" text-anchor="middle" class="sub">13 Macros</text>
+            <text x="530" y="46" text-anchor="middle" class="title">5. Track B: TF</text>
+            <text x="530" y="62" text-anchor="middle" class="sub">c-TF-IDF / POS</text>
+            <text x="530" y="74" text-anchor="middle" class="sub">Archaic Clean</text>
           </g>
 
           <!-- Stage 6 -->
           <g class="flow-node" data-step="5" onclick="goToStep(5)">
             <rect x="605" y="20" width="90" height="70" rx="6" />
-            <text x="650" y="46" text-anchor="middle" class="title">6. Sub-Macros</text>
-            <text x="650" y="62" text-anchor="middle" class="sub">30 Movements</text>
-            <text x="650" y="74" text-anchor="middle" class="sub">M1.A / B / C</text>
+            <text x="650" y="46" text-anchor="middle" class="title">6. Linkage</text>
+            <text x="650" y="62" text-anchor="middle" class="sub">d_cut = 0.61</text>
+            <text x="650" y="74" text-anchor="middle" class="sub">13 Macros</text>
           </g>
 
           <!-- Stage 7 -->
           <g class="flow-node" data-step="6" onclick="goToStep(6)">
             <rect x="725" y="20" width="90" height="70" rx="6" />
-            <text x="770" y="46" text-anchor="middle" class="title">7. Affinity</text>
-            <text x="770" y="62" text-anchor="middle" class="sub">Multi-Label</text>
-            <text x="770" y="74" text-anchor="middle" class="sub">3,182 Hybrids</text>
+            <text x="770" y="46" text-anchor="middle" class="title">7. Sub-Macros</text>
+            <text x="770" y="62" text-anchor="middle" class="sub">30 Movements</text>
+            <text x="770" y="74" text-anchor="middle" class="sub">M1.A / B / C</text>
           </g>
 
           <!-- Stage 8 -->
           <g class="flow-node" data-step="7" onclick="goToStep(7)">
             <rect x="845" y="20" width="90" height="70" rx="6" />
-            <text x="890" y="46" text-anchor="middle" class="title">8. Reflection</text>
-            <text x="890" y="62" text-anchor="middle" class="sub">HHI & Lift</text>
-            <text x="890" y="74" text-anchor="middle" class="sub">0 Captured</text>
+            <text x="890" y="46" text-anchor="middle" class="title">8. Affinity</text>
+            <text x="890" y="62" text-anchor="middle" class="sub">Multi-Label</text>
+            <text x="890" y="74" text-anchor="middle" class="sub">3,182 Hybrids</text>
           </g>
 
           <!-- Stage 9 -->
           <g class="flow-node" data-step="8" onclick="goToStep(8)">
             <rect x="965" y="20" width="90" height="70" rx="6" />
-            <text x="1010" y="46" text-anchor="middle" class="title">9. Stability</text>
-            <text x="1010" y="62" text-anchor="middle" class="sub">4-Protocol CV</text>
-            <text x="1010" y="74" text-anchor="middle" class="sub">ARI = 0.941</text>
+            <text x="1010" y="46" text-anchor="middle" class="title">9. Reflection</text>
+            <text x="1010" y="62" text-anchor="middle" class="sub">HHI & Lift</text>
+            <text x="1010" y="74" text-anchor="middle" class="sub">0 Captured</text>
           </g>
 
           <!-- Stage 10 -->
           <g class="flow-node" data-step="9" onclick="goToStep(9)">
             <rect x="1085" y="20" width="90" height="70" rx="6" />
-            <text x="1130" y="46" text-anchor="middle" class="title">10. Titling</text>
-            <text x="1130" y="62" text-anchor="middle" class="sub">Qwen2.5-14B</text>
-            <text x="1130" y="74" text-anchor="middle" class="sub">93 Entities</text>
+            <text x="1130" y="46" text-anchor="middle" class="title">10. Stability</text>
+            <text x="1130" y="62" text-anchor="middle" class="sub">4-Protocol CV</text>
+            <text x="1130" y="74" text-anchor="middle" class="sub">ARI = 0.941</text>
           </g>
 
           <!-- Stage 11 -->
           <g class="flow-node" data-step="10" onclick="goToStep(10)">
-            <rect x="1205" y="20" width="105" height="70" rx="6" />
-            <text x="1257" y="46" text-anchor="middle" class="title">11. Analytics</text>
-            <text x="1257" y="62" text-anchor="middle" class="sub">10 Dashboards</text>
-            <text x="1257" y="74" text-anchor="middle" class="sub">Pure Offline SVG</text>
+            <rect x="1205" y="20" width="90" height="70" rx="6" />
+            <text x="1250" y="46" text-anchor="middle" class="title">11. Titling</text>
+            <text x="1250" y="62" text-anchor="middle" class="sub">Qwen2.5-14B</text>
+            <text x="1250" y="74" text-anchor="middle" class="sub">93 Entities</text>
+          </g>
+
+          <!-- Stage 12 -->
+          <g class="flow-node" data-step="11" onclick="goToStep(11)">
+            <rect x="1325" y="20" width="105" height="70" rx="6" />
+            <text x="1377" y="46" text-anchor="middle" class="title">12. Analytics</text>
+            <text x="1377" y="62" text-anchor="middle" class="sub">10 Dashboards</text>
+            <text x="1377" y="74" text-anchor="middle" class="sub">Pure Offline SVG</text>
           </g>
         </svg>
       </div>
     </section>
 
-    <!-- Dual-Track Preprocessing Architecture & Lexical Curation Engine -->
-    <section class="flowchart-card dual-track-card" id="dualTrackArchitectureSection">
-      <div class="dual-track-header">
-        <div class="dual-track-title-row">
-          <div class="dual-track-title">
-            <span>⚡ Dual-Track Preprocessing &amp; Lexical Curation Architecture</span>
-          </div>
-          <div class="dual-track-badges">
-            <span class="dt-badge dt-badge-sky">📐 Stanza-Aligned Chunking</span>
-            <span class="dt-badge dt-badge-emerald">🧬 Track A: Dense Vectors (Jina-v3)</span>
-            <span class="dt-badge dt-badge-amber">📜 Track B: Curated c-TF-IDF</span>
-            <span class="dt-badge dt-badge-purple">🛡️ max_df = 0.95 Guardrail</span>
-          </div>
-        </div>
-        <div class="dual-track-subtitle">
-          Decoupling Transformer Self-Attention (Track A) from Bag-of-Words Term Specificity (Track B): Why dense neural embeddings retain 100% natural syntax, personal pronouns, and closed-class words, while term-frequency representations require aggressive archaic pruning, POS restriction, and lyrical frequency protection across 8,955 historical poems.
-        </div>
-      </div>
-
-      <!-- Flowchart SVG Diagram -->
-      <div class="dual-track-svg-container">
-        <svg class="dual-track-svg" viewBox="0 0 1260 520" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <marker id="dt-arr-slate" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 8 5 L 0 9 z" fill="#64748B"/>
-            </marker>
-            <marker id="dt-arr-emerald" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 8 5 L 0 9 z" fill="#10B981"/>
-            </marker>
-            <marker id="dt-arr-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 8 5 L 0 9 z" fill="#F59E0B"/>
-            </marker>
-            <marker id="dt-arr-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 8 5 L 0 9 z" fill="#A855F7"/>
-            </marker>
-          </defs>
-
-          <!-- Top Node: Raw Corpus -->
-          <rect x="440" y="12" width="380" height="52" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5" />
-          <text x="630" y="34" font-weight="700" font-size="13.5" fill="#F8FAFC" text-anchor="middle" font-family="system-ui, sans-serif">1. Raw Historical Corpus (1798–1929)</text>
-          <text x="630" y="50" font-size="11" fill="#94A3B8" text-anchor="middle" font-family="system-ui, sans-serif">8,955 Canon Poems · 89 Canonical English Poets · Gutenberg Historical Texts</text>
-
-          <!-- Connector to Chunking -->
-          <path d="M 630 64 L 630 84" stroke="#38BDF8" stroke-width="2" marker-end="url(#dt-arr-slate)" />
-
-          <!-- Chunking & Pre-Cleansing Node -->
-          <rect x="380" y="86" width="500" height="62" rx="8" fill="#0C1E38" stroke="#38BDF8" stroke-width="2" />
-          <text x="630" y="108" font-weight="700" font-size="13" fill="#38BDF8" text-anchor="middle" font-family="system-ui, sans-serif">📐 Stanza-Aligned Chunking &amp; Structural Cleansing</text>
-          <text x="630" y="124" font-size="11" fill="#E2E8F0" text-anchor="middle" font-family="system-ui, sans-serif">86.6% (≤500w) Kept 100% Intact · 13.4% (>500w) Chunked at Blank Lines (50w Overlap)</text>
-          <text x="630" y="137" font-size="10" fill="#94A3B8" text-anchor="middle" font-family="system-ui, sans-serif">Strips Gutenberg Boilerplate, License Headers &amp; Editorial Annotations</text>
-
-          <!-- Branching to Track A & Track B -->
-          <path d="M 460 148 L 460 168 L 310 168 L 310 186" stroke="#10B981" stroke-width="2" marker-end="url(#dt-arr-emerald)" />
-          <path d="M 800 148 L 800 168 L 950 168 L 950 186" stroke="#F59E0B" stroke-width="2" marker-end="url(#dt-arr-amber)" />
-
-          <!-- Track A Column (Left, Emerald) -->
-          <rect x="30" y="188" width="560" height="42" rx="6" fill="#06281E" stroke="#10B981" stroke-width="1.5" />
-          <text x="310" y="206" font-weight="700" font-size="13" fill="#34D399" text-anchor="middle" font-family="system-ui, sans-serif">TRACK A: Dense Semantic Embeddings (Jina-v3)</text>
-          <text x="310" y="221" font-size="10.5" fill="#A7F3D0" text-anchor="middle" font-family="system-ui, sans-serif">Full Contextual Preservation · Zero Stopword Removal · Retains "I", "thou", "love", "death"</text>
-
-          <path d="M 310 230 L 310 244" stroke="#10B981" stroke-width="2" marker-end="url(#dt-arr-emerald)" />
-
-          <!-- A1 -->
-          <rect x="30" y="246" width="560" height="54" rx="6" fill="#0B1C1A" stroke="#059669" stroke-width="1" />
-          <text x="310" y="266" font-weight="600" font-size="12" fill="#E2E8F0" text-anchor="middle" font-family="system-ui, sans-serif">A1. Surface Normalization &amp; 40 Poetic Contraction Expansion</text>
-          <text x="310" y="282" font-size="10.5" fill="#94A3B8" text-anchor="middle" font-family="system-ui, sans-serif">Normalizes curly quotes &amp; dashes · Expands elisions (o'er → over, 'tis → it is, ne'er → never)</text>
-          <text x="310" y="293" font-size="9.5" fill="#6EE7B7" text-anchor="middle" font-family="system-ui, sans-serif">Syntax Intact: Closed-class words preserved for multi-head self-attention dependencies</text>
-
-          <path d="M 310 300 L 310 314" stroke="#10B981" stroke-width="2" marker-end="url(#dt-arr-emerald)" />
-
-          <!-- A2 -->
-          <rect x="30" y="316" width="560" height="54" rx="6" fill="#0B1C1A" stroke="#059669" stroke-width="1" />
-          <text x="310" y="336" font-weight="600" font-size="12" fill="#E2E8F0" text-anchor="middle" font-family="system-ui, sans-serif">A2. Jina-v3 8,192-Token Multi-Head Self-Attention</text>
-          <text x="310" y="352" font-size="10.5" fill="#94A3B8" text-anchor="middle" font-family="system-ui, sans-serif">Bidirectional self-attention QKᵀ / √d · Captures tone, stanzaic cadence &amp; metaphorical shift</text>
-          <text x="310" y="363" font-size="9.5" fill="#6EE7B7" text-anchor="middle" font-family="system-ui, sans-serif">1,024-Dimensional Dense Vector Representation per Poem / Chunk</text>
-
-          <path d="M 310 370 L 310 384" stroke="#10B981" stroke-width="2" marker-end="url(#dt-arr-emerald)" />
-
-          <!-- A3 -->
-          <rect x="30" y="386" width="560" height="54" rx="6" fill="#0B1C1A" stroke="#059669" stroke-width="1" />
-          <text x="310" y="406" font-weight="600" font-size="12" fill="#E2E8F0" text-anchor="middle" font-family="system-ui, sans-serif">A3. Mean Centering (S¹⁰²³) &amp; HDBSCAN Leaf Clustering</text>
-          <text x="310" y="422" font-size="10.5" fill="#94A3B8" text-anchor="middle" font-family="system-ui, sans-serif">Subtracts corpus mean vector μ · L2 unit-sphere projection · High-density leaf partitioning</text>
-          <text x="310" y="433" font-size="9.5" fill="#6EE7B7" text-anchor="middle" font-family="system-ui, sans-serif">Outputs 50 Granular Aesthetic Facets (C_v = 0.4167, 0 Author-Captured Pillars)</text>
-
-          <!-- Track B Column (Right, Amber) -->
-          <rect x="670" y="188" width="560" height="42" rx="6" fill="#2E1C06" stroke="#F59E0B" stroke-width="1.5" />
-          <text x="950" y="206" font-weight="700" font-size="13" fill="#FBBF24" text-anchor="middle" font-family="system-ui, sans-serif">TRACK B: Curated Bag-of-Words Term Specificity (c-TF-IDF)</text>
-          <text x="950" y="221" font-size="10.5" fill="#FDE68A" text-anchor="middle" font-family="system-ui, sans-serif">Aggressive Noise Purification · 64 Archaic Stopwords Purged · POS Filter: NOUN, ADJ, VERB</text>
-
-          <path d="M 950 230 L 950 244" stroke="#F59E0B" stroke-width="2" marker-end="url(#dt-arr-amber)" />
-
-          <!-- B1 -->
-          <rect x="670" y="246" width="560" height="54" rx="6" fill="#1C140A" stroke="#D97706" stroke-width="1" />
-          <text x="950" y="266" font-weight="600" font-size="12" fill="#E2E8F0" text-anchor="middle" font-family="system-ui, sans-serif">B1. Gutenberg Residue &amp; 64 Archaic Stopwords Purge</text>
-          <text x="950" y="282" font-size="10.5" fill="#94A3B8" text-anchor="middle" font-family="system-ui, sans-serif">Removes Roman numerals, canto/stanza labels &amp; notes · Purges thou, thee, thy, thine, doth, hath, wilt</text>
-          <text x="950" y="293" font-size="9.5" fill="#FCD34D" text-anchor="middle" font-family="system-ui, sans-serif">Bypasses POS tagging errors where archaic pronouns are misclassified as PROPN or NOUN</text>
-
-          <path d="M 950 300 L 950 314" stroke="#F59E0B" stroke-width="2" marker-end="url(#dt-arr-amber)" />
-
-          <!-- B2 -->
-          <rect x="670" y="316" width="560" height="54" rx="6" fill="#1C140A" stroke="#D97706" stroke-width="1" />
-          <text x="950" y="336" font-weight="600" font-size="12" fill="#E2E8F0" text-anchor="middle" font-family="system-ui, sans-serif">B2. POS-Aware Lemmatization &amp; Homograph Resolution</text>
-          <text x="950" y="352" font-size="10.5" fill="#94A3B8" text-anchor="middle" font-family="system-ui, sans-serif">spaCy pipeline restricted strictly to {NOUN, ADJ, VERB} · Resolves -eth / -est archaic verbal inflections</text>
-          <text x="950" y="363" font-size="9.5" fill="#FCD34D" text-anchor="middle" font-family="system-ui, sans-serif">Disambiguates "art" (auxiliary verb dropped vs. noun "fine art" retained)</text>
-
-          <path d="M 950 370 L 950 384" stroke="#F59E0B" stroke-width="2" marker-end="url(#dt-arr-amber)" />
-
-          <!-- B3 -->
-          <rect x="670" y="386" width="560" height="54" rx="6" fill="#1C140A" stroke="#D97706" stroke-width="1" />
-          <text x="950" y="406" font-weight="600" font-size="12" fill="#E2E8F0" text-anchor="middle" font-family="system-ui, sans-serif">B3. Thematic Guardrails (max_df = 0.95) &amp; Class-Based TF-IDF</text>
-          <text x="950" y="422" font-size="10.5" fill="#94A3B8" text-anchor="middle" font-family="system-ui, sans-serif">Protects core motifs (heart, soul, love, night) from 50% cutoff · Porter stem deduplication</text>
-          <text x="950" y="433" font-size="9.5" fill="#FCD34D" text-anchor="middle" font-family="system-ui, sans-serif">Computes BM25 c-TF-IDF term specificity weights per facet cluster</text>
-
-          <!-- Convergence connectors -->
-          <path d="M 310 440 L 310 464 L 510 464 L 510 478" stroke="#10B981" stroke-width="2" marker-end="url(#dt-arr-purple)" />
-          <path d="M 950 440 L 950 464 L 750 464 L 750 478" stroke="#F59E0B" stroke-width="2" marker-end="url(#dt-arr-purple)" />
-
-          <!-- Bottom Synthesis Box -->
-          <rect x="330" y="478" width="600" height="38" rx="8" fill="#1F1038" stroke="#8B5CF6" stroke-width="1.8" />
-          <text x="630" y="495" font-weight="700" font-size="12.5" fill="#D8B4FE" text-anchor="middle" font-family="system-ui, sans-serif">Two-Tier Hierarchical Convergence &amp; Zero-Shot Scholarly Titling Engine</text>
-          <text x="630" y="508" font-size="10" fill="#E9D5FF" text-anchor="middle" font-family="system-ui, sans-serif">Centered Linkage (d = 0.61) yields 13 Macro Pillars &amp; 30 Sub-Macros · Pristine c-TF-IDF Keywords Feed Qwen2.5-14B</text>
-        </svg>
-      </div>
-
-      <!-- Deep Dive Grid -->
-      <div class="dual-track-details-grid">
-        <!-- Card 1: Chunking -->
-        <div class="dt-detail-card card-chunking">
-          <div class="dt-card-hdr">
-            <div class="dt-card-title">
-              <span>📐 Stanza-Aligned Chunking Strategy</span>
-            </div>
-            <span class="dt-badge dt-badge-sky">86.6% Intact / 13.4% Chunked</span>
-          </div>
-          <div class="dt-card-body">
-            <p>
-              Poetic document lengths follow a stark Pareto distribution (Median: 140 words, Mean: 415 words, P95: 1,129 words, Max: 125,056 words). Applying uniform sliding windows would either truncate long narrative epics or fracture short lyric poems.
-            </p>
-            <ul>
-              <li><strong>Short Lyrics (≤500 words):</strong> 7,759 poems (86.6% of corpus) are kept 100% intact as unified aesthetic and thematic units (sonnets, quatrains, elegies, ballads).</li>
-              <li><strong>Long Narrative Epics (&gt;500 words):</strong> 1,196 poems (13.4% of corpus, holding 66.7% of all words) are segmented into 250–400 word chunks with a 50-word soft overlap.</li>
-              <li><strong>Stanza Boundary Invariance:</strong> Cuts are strictly executed at stanza breaks (blank lines, <span class="dt-code-inline">
-
-</span>). Splitting mid-stanza would sever rhyming couplets, sonnet octaves/sestets, or Spenserian stanzas, corrupting rhetorical integrity.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Card 2: Track A -->
-        <div class="dt-detail-card card-track-a">
-          <div class="dt-card-hdr">
-            <div class="dt-card-title">
-              <span>🧬 Track A: Dense Neural Vectors (Jina-v3)</span>
-            </div>
-            <span class="dt-badge dt-badge-emerald">100% Retained Natural Syntax</span>
-          </div>
-          <div class="dt-card-body">
-            <p>
-              Dense transformer models utilize multi-head bidirectional self-attention (<span class="dt-code-inline">Attention(Q, K, V) = softmax(QKᵀ / √d) V</span>). Functional closed-class tokens provide the essential relational glue that attention heads use to resolve agency, tone, and rhetorical contrast.
-            </p>
-            <ul>
-              <li><strong>Why Stopwords Are NOT Removed:</strong> Words like <em>"I", "thou", "death", "love", "not"</em> form the syntactic backbone of lyrical voice. Stripping them reduces Dickinson's <em>"Because I could not stop for Death / He kindly stopped for me"</em> to disjointed terms (<em>"stop Death kindly stopped"</em>), destroying agency.</li>
-              <li><strong>Surface Normalization Only:</strong> Standardizes Unicode smart quotes, em-dashes, and expands 40 standard poetic contractions (<em>o'er</em> → <em>over</em>, <em>'tis</em> → <em>it is</em>, <em>ne'er</em> → <em>never</em>).</li>
-              <li><strong>Isotropic Mean Centering:</strong> Removes the dominant first principal component μ across the 8,955 embeddings and normalizes vectors to unit hypersphere <span class="dt-code-inline">S¹⁰²³</span> to maximize angular dispersion.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Card 3: Track B -->
-        <div class="dt-detail-card card-track-b">
-          <div class="dt-card-hdr">
-            <div class="dt-card-title">
-              <span>📜 Track B: Archaic Cleansing &amp; 40 Elisions</span>
-            </div>
-            <span class="dt-badge dt-badge-amber">64-Token Archaic Stoplist</span>
-          </div>
-          <div class="dt-card-body">
-            <p>
-              In bag-of-words keyword extraction (c-TF-IDF), term frequencies directly govern topic labeling. Historical verse contains tens of thousands of archaic inflections that corrupt statistical specificity if unaddressed.
-            </p>
-            <ul>
-              <li><strong>Failure of Modern POS Taggers:</strong> Off-the-shelf NLP taggers frequently misclassify archaic second-person pronouns (<em>"Thou", "Thee"</em>) as proper nouns (<span class="dt-code-inline">PROPN</span>) and <em>"ye"</em> as a common noun (<span class="dt-code-inline">NOUN</span>), allowing them to slip past generic stopword filters.</li>
-              <li><strong>Curated 64-Word Archaic Inventory:</strong> Aggressively purges archaic pronouns and auxiliaries (<em>thou, thee, thy, thine, ye, hath, doth, wilt, art</em>) from the c-TF-IDF candidate pool.</li>
-              <li><strong>40-Entry Poetic Elision Mapping:</strong> Expands metric contractions (<em>e'en</em> → <em>even</em>, <em>oft</em> → <em>often</em>, <em>ope</em> → <em>open</em>, <em>whilom</em> → <em>formerly</em>) to prevent out-of-vocabulary lexical fragmentation.</li>
-              <li><strong>Gutenberg Paratext Stripping:</strong> Removes Roman numerals (<em>"CANTO IV"</em>), bracketed editor notes, and volume indexes.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Card 4: Guardrails -->
-        <div class="dt-detail-card card-guardrails">
-          <div class="dt-card-hdr">
-            <div class="dt-card-title">
-              <span>🛡️ Track B: POS Restriction &amp; Thematic Guardrails</span>
-            </div>
-            <span class="dt-badge dt-badge-purple">max_df = 0.95 Threshold</span>
-          </div>
-          <div class="dt-card-body">
-            <p>
-              Term-frequency representations require strict grammatical filtering and tailored corpus thresholds to separate genuine aesthetic motifs from background noise without discarding foundational lyrical imagery.
-            </p>
-            <ul>
-              <li><strong>Strict POS Filtering ({NOUN, ADJ, VERB}):</strong> Restricts the c-TF-IDF vocabulary to semantic content words, eliminating connective conjunctions, interjections, and adverbs.</li>
-              <li><strong>Homograph Disambiguation:</strong> Disambiguates dual-nature words such as <em>art</em> (auxiliary verb <em>"thou art"</em> is purged, whereas noun <em>"fine art"</em> is preserved).</li>
-              <li><strong>Thematic Upper-Bound Guardrail (max_df = 0.95):</strong> Standard NLP libraries set <span class="dt-code-inline">max_df = 0.50</span>, discarding words appearing in &gt;50% of poems. In poetry, words like <em>heart, soul, night, day, love, eye, sea, light</em> are the universal currency. Setting <span class="dt-code-inline">max_df = 0.50</span> would wipe out the core motifs of 19th-century verse! Relaxing to 0.95 shields these anchors.</li>
-              <li><strong>Porter Stem Deduplication:</strong> Groups inflectional variants (<em>weep, weeping, wept</em>) into singular canonical keyword representations.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Comparative Dimensions Table -->
-      <div class="dt-comparison-table-wrapper">
-        <table class="dt-comparison-table">
-          <thead>
-            <tr>
-              <th>Architectural Dimension</th>
-              <th class="col-track-a">Track A: Dense Neural Vectors (Jina-v3)</th>
-              <th class="col-track-b">Track B: Curated Term Specificity (c-TF-IDF)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="dim-name">Primary Objective</td>
-              <td class="col-track-a">Continuous semantic manifold embedding &amp; topological density clustering</td>
-              <td class="col-track-b">Discriminative lexical signature mining &amp; interpretable keyword extraction</td>
-            </tr>
-            <tr>
-              <td class="dim-name">Ingestion Unit</td>
-              <td class="col-track-a">Stanza-aligned soft chunks (≤500w intact; &gt;500w split at blank lines with 50w overlap)</td>
-              <td class="col-track-b">Aggregated facet documents (C_i = ⋃_{d ∈ Facet i} d) for class-based TF-IDF</td>
-            </tr>
-            <tr>
-              <td class="dim-name">Stopwords &amp; Pronouns</td>
-              <td class="col-track-a"><strong>100% Retained</strong> — Crucial for multi-head self-attention dependencies (I, thou, love)</td>
-              <td class="col-track-b"><strong>Aggressively Purged</strong> — NLTK English + 64-token curated archaic stoplist (doth, hath, thou)</td>
-            </tr>
-            <tr>
-              <td class="dim-name">Poetic Elisions</td>
-              <td class="col-track-a">Expanded (40 elisions: o'er → over, 'tis → it is) to align with transformer pre-training</td>
-              <td class="col-track-b">Expanded &amp; normalized prior to lemmatization to prevent sub-token fragmentation</td>
-            </tr>
-            <tr>
-              <td class="dim-name">POS &amp; Morphology</td>
-              <td class="col-track-a">Full natural token sequence preserved with original word order and casing</td>
-              <td class="col-track-b">Restricted to <code>{NOUN, ADJ, VERB}</code>; archaic inflections (-eth, -est) lemmatized</td>
-            </tr>
-            <tr>
-              <td class="dim-name">Homograph Handling</td>
-              <td class="col-track-a">Resolved dynamically via contextual self-attention weights (Q Kᵀ / √d)</td>
-              <td class="col-track-b">Resolved via POS tagging: <em>"thou art"</em> (AUX) dropped; <em>"work of art"</em> (NOUN) retained</td>
-            </tr>
-            <tr>
-              <td class="dim-name">Document Frequency Cutoff</td>
-              <td class="col-track-a">None (all tokens participate in contextual self-attention)</td>
-              <td class="col-track-b">Relaxed upper bound: <strong>max_df = 0.95</strong> (protects heart, soul, love, night from 50% cutoff)</td>
-            </tr>
-            <tr>
-              <td class="dim-name">Pipeline Downstream Role</td>
-              <td class="col-track-a">HDBSCAN Leaf Clustering (50 facets) &amp; Centered Average Linkage (13 macros)</td>
-              <td class="col-track-b">Facet lexical descriptions, class distinction profiles &amp; prompt grounding for Qwen2.5-14B</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
 
     <!-- Step Detailed Viewer -->
     <section id="stepViewer" class="step-viewer">
@@ -4755,6 +4936,8 @@ T^{(k+1)} = 	ext{Arbiter}\Big( igcup_{i} 	ext{Critic}_i(\mathcal{D}_{	ext{batch
         `;
       }
 
+      const dualTrackHtml = s.dualTrackHtml ? s.dualTrackHtml : '';
+
       viewer.innerHTML = `
         <div class="step-header-banner">
           <div class="step-title-group">
@@ -4769,6 +4952,8 @@ T^{(k+1)} = 	ext{Arbiter}\Big( igcup_{i} 	ext{Critic}_i(\mathcal{D}_{	ext{batch
             <span class="stat-pill" style="font-family: var(--font-mono); font-size: 11px;">Script: ${s.script}</span>
           </div>
         </div>
+
+        ${dualTrackHtml}
 
         <div class="step-grid">
           <!-- Left Column: Problem, Theory, Math -->
