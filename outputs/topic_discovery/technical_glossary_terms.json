@@ -457,5 +457,14 @@
     "literaryExplanation": "Exploratory literary sub-genres (such as Chivalric Ballad Romance) are naturally syncretic: they draw upon medieval chivalry (Macro 10), ballad meter (Macro 1), and Arthurian folklore (Macro 13). Pooling these cross-cutting facets yields a combined conditional affinity that is not bounded by 100%.",
     "example": "Sub-Macro M1.A (Chivalric Romance & Ballad Saga) aggregates F2 (58.8% of M10) + F9 (36.7% of M1) + F10 (8.4% of M13), summing to 103.8% across three distinct parent clusters.",
     "pipelineContext": "Two-tier sub-macro catalog column 'share_percent' indicating multi-pillar facet pooling."
+  },
+  "Time-Slice Author Entropy": {
+    "title": "Normalized Time-Slice Author Entropy (H_norm(t))",
+    "category": "stats",
+    "categoryLabel": "Corpus Auditing & Entropy",
+    "desc": "A pre-training diagnostic measuring author dominance in every time slice t across both document chunk shares (p_doc) and word counts (p_word): H_norm(t) = - (1 / log(A_t)) * sum(p_{t,a} * log(p_{t,a})), where A_t is the number of active authors in decade t. Values near 1.0 denote balanced diversity, while values dropping toward 0.0 indicate monopolistic capture.",
+    "literaryExplanation": "Prevents dynamic topic models and clustering algorithms from confounding idiosyncratic authorial vocabulary with authentic historical epoch movements. For instance, in the 1830s, Whittier alone constitutes 91.8% of chunks and 92.5% of words, so raw topic shifts in that decade reflect Whittier's abolitionist voice rather than the broader 1830s poetic milieu.",
+    "example": "Contrasts short-lyric poets (e.g., Dickinson in the 1890s: 9.5% chunks vs 2.1% words) with narrative epic poets (e.g., William Morris in the 1870s: 39.0% chunks vs 53.3% words). Flags 11 of 13 historical decades exceeding the 20% single-author capture threshold.",
+    "pipelineContext": "Phase 0 Pre-Training Audit establishing decadal balance thresholds and identifying 4 posthumous volumes published >5 years post-mortem."
   }
 }

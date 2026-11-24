@@ -304,6 +304,11 @@ def generate_consolidated_hub() -> None:
             "desc": "Empirical word-count distribution, logarithmic macro density, summary statistics, and Phase 1 chunking threshold audit (500 words).",
             "path": TOPICS_DIR / "poetry_poem_length_histogram.svg",
         },
+        "author_entropy": {
+            "title": "Pre-Training Audit: Time-Slice Author Entropy (H_norm(t))",
+            "desc": "Pre-training corpus audit across 13 decades (1790s–1920s): Normalized author entropy H_norm(t), short-lyric vs. epic narrative divergence, and posthumous publication anomaly audit.",
+            "path": TOPICS_DIR / "poetry_pre_training_author_entropy.svg",
+        },
         "network": {
             "title": "Two-Tier Topic Hierarchy Network Graph",
             "desc": "13 Macro Thematic Hubs, 50 Orbiting Facets, and Inter-Macro Semantic Affinity Bridges (cos sim ≥ 0.855).",
@@ -838,6 +843,206 @@ def generate_consolidated_hub() -> None:
             </section>
     """
 
+    # Load Pre-Training Author Entropy Audit & Build Dedicated Panels
+    entropy_audit_path = resolve_topic_file("pre_training_author_entropy_audit.json")
+    entropy_audit = {}
+    if entropy_audit_path and entropy_audit_path.exists():
+        try:
+            with open(entropy_audit_path, "r", encoding="utf-8") as f:
+                entropy_audit = json.load(f)
+        except Exception as e:
+            logger.warning("Could not parse entropy audit JSON: %s", e)
+
+    mean_h_chunks = entropy_audit.get("mean_H_norm_chunks", 0.8158)
+    mean_h_words = entropy_audit.get("mean_H_norm_words", 0.8032)
+    flagged_decades = entropy_audit.get("n_flagged_decades", 11)
+    total_decades = entropy_audit.get("n_decades", 13)
+    balanced_decades = entropy_audit.get("n_balanced_decades", 2)
+    posthumous_count = entropy_audit.get("n_posthumous_collections", 4)
+
+    entropy_sidebar_html = f"""
+        <aside class="gallery-legend-sidebar" style="min-width: 320px; width: 320px;">
+          <div class="gallery-legend-header">
+            <span class="gallery-legend-title">Author Entropy Audit</span>
+            <span class="gallery-legend-sub gallery-legend-status-badge">{total_decades} Decades (1790s–1920s)</span>
+          </div>
+          <div style="padding: 12px; display: flex; flex-direction: column; gap: 10px;">
+            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid #1E293B; border-radius: 8px; padding: 10px 12px;">
+              <div style="font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px;">Mean Normalized Entropy</div>
+              <div style="font-size: 18px; font-weight: 800; color: #38BDF8; margin-top: 2px;">{mean_h_chunks:.3f} <span style="font-size: 11px; color: #94A3B8;">(chunks)</span> &bull; {mean_h_words:.3f} <span style="font-size: 11px; color: #94A3B8;">(words)</span></div>
+              <div style="font-size: 11px; color: #94A3B8; margin-top: 2px;">Theoretical scale [0.0, 1.0] &bull; 1.0 = Uniform equal author share</div>
+            </div>
+            <div style="background: rgba(244, 63, 94, 0.12); border: 1px solid #F43F5E; border-radius: 8px; padding: 10px 12px;">
+              <div style="font-size: 10px; font-weight: 700; color: #FB7185; text-transform: uppercase; letter-spacing: 0.5px;">Dominance Flagged Decades</div>
+              <div style="font-size: 17px; font-weight: 800; color: #FB7185; margin-top: 2px;">{flagged_decades} of {total_decades} Decades Flagged</div>
+              <div style="font-size: 11px; color: #FDA4AF; margin-top: 2px;">Threshold: &gt; 20% chunks or words captured by a single author</div>
+            </div>
+            <div style="background: rgba(16, 185, 129, 0.12); border: 1px solid #10B981; border-radius: 8px; padding: 10px 12px;">
+              <div style="font-size: 10px; font-weight: 700; color: #34D399; text-transform: uppercase; letter-spacing: 0.5px;">Balanced Modernist Decades</div>
+              <div style="font-size: 14px; font-weight: 800; color: #34D399; margin-top: 2px;">1910s (0.905) &bull; 1920s (0.962)</div>
+              <div style="font-size: 11px; color: #6EE7B7; margin-top: 2px;">No author &gt; 13% &bull; Amy Lowell (12.9%), Sara Teasdale (10.6%)</div>
+            </div>
+            <div style="background: rgba(168, 85, 247, 0.12); border: 1px solid #A855F7; border-radius: 8px; padding: 10px 12px;">
+              <div style="font-size: 10px; font-weight: 700; color: #C084FC; text-transform: uppercase; letter-spacing: 0.5px;">Lyric vs. Narrative Divergence</div>
+              <div style="font-size: 11px; font-weight: 700; color: #F8FAFC; margin-top: 2px;">Short Lyrics: p(chunks) &gt; p(words)</div>
+              <div style="font-size: 10px; color: #CBD5E1; margin-top: 1px;">Dickinson, Rossetti, Dunbar dominate chunk count.</div>
+              <div style="font-size: 11px; font-weight: 700; color: #F8FAFC; margin-top: 4px;">Epic Narratives: p(words) &gg; p(chunks)</div>
+              <div style="font-size: 10px; color: #CBD5E1; margin-top: 1px;">Morris (53.3%w vs 39.0%c), Browning (32.6%w vs 25.1%c).</div>
+            </div>
+            <div style="background: rgba(2, 132, 199, 0.12); border: 1px solid #0284C7; border-radius: 8px; padding: 10px 12px;">
+              <div style="font-size: 10px; font-weight: 700; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.5px;">Posthumous Collections ({posthumous_count})</div>
+              <div style="font-size: 12px; font-weight: 700; color: #F8FAFC; margin-top: 2px;">Published &gt; 5 Yrs Post-Mortem</div>
+              <div style="font-size: 10px; color: #94A3B8; margin-top: 2px;">Thoreau (+33y), Hopkins (+29y), Drake (+15y), Dickinson (+10y)</div>
+              <div style="font-size: 10px; color: #38BDF8; margin-top: 3px; font-weight: 600;">Committed: Reception History Policy</div>
+            </div>
+          </div>
+        </aside>
+    """
+
+    entropy_rows = []
+    for d in entropy_audit.get("decades", []):
+        dec = d.get("decade", "")
+        n_c = d.get("n_chunks", 0)
+        n_a = d.get("n_authors", 0)
+        h_c = d.get("H_norm_chunks", 0.0)
+        h_w = d.get("H_norm_words", 0.0)
+        top_doc_auth = d.get("top_doc_author", "")
+        top_doc_pct = d.get("top_doc_share", 0.0) * 100.0
+        top_word_auth = d.get("top_word_author", "")
+        top_word_pct = d.get("top_word_share", 0.0) * 100.0
+        is_imbalanced = d.get("flag_imbalanced", False)
+
+        badge = (
+            '<span style="background: rgba(244, 63, 94, 0.18); color: #FB7185; border: 1px solid rgba(244, 63, 94, 0.4); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">⚠️ Imbalanced (&gt;20%)</span>'
+            if is_imbalanced
+            else '<span style="background: rgba(16, 185, 129, 0.18); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.4); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">✅ Balanced</span>'
+        )
+
+        divergence = top_word_pct - top_doc_pct if top_doc_auth == top_word_auth else 0.0
+        if top_doc_auth == top_word_auth:
+            if divergence > 3.0:
+                div_badge = f'<span style="color: #F59E0B; font-weight: 700;">+{divergence:.1f}% (Narrative Bias)</span>'
+            elif divergence < -3.0:
+                div_badge = f'<span style="color: #38BDF8; font-weight: 700;">{divergence:.1f}% (Lyric Bias)</span>'
+            else:
+                div_badge = f'<span style="color: #94A3B8;">{divergence:+.1f}%</span>'
+        else:
+            div_badge = '<span style="color: #CBD5E1; font-size: 11px;">Author Divergence</span>'
+
+        entropy_rows.append(f"""
+            <tr>
+              <td style="font-weight: 800; color: #F8FAFC; font-family: monospace;">{dec}</td>
+              <td style="text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #38BDF8;">{n_c:,}</td>
+              <td style="text-align: right; font-variant-numeric: tabular-nums; color: #CBD5E1;">{n_a}</td>
+              <td style="text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: {'#34D399' if h_c >= 0.90 else '#FB7185' if h_c < 0.70 else '#FBBF24'};">{h_c:.3f}</td>
+              <td style="color: #E2E8F0;"><span style="font-weight: 600;">{top_doc_auth}</span> <span style="color: #94A3B8; font-size: 11px;">({top_doc_pct:.1f}%)</span></td>
+              <td style="text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: {'#34D399' if h_w >= 0.90 else '#FB7185' if h_w < 0.70 else '#FBBF24'};">{h_w:.3f}</td>
+              <td style="color: #E2E8F0;"><span style="font-weight: 600;">{top_word_auth}</span> <span style="color: #94A3B8; font-size: 11px;">({top_word_pct:.1f}%)</span></td>
+              <td style="text-align: center;">{div_badge}</td>
+              <td style="text-align: center;">{badge}</td>
+            </tr>
+        """)
+    entropy_rows_html = "".join(entropy_rows)
+
+    posthumous_rows = []
+    for p in entropy_audit.get("posthumous_collections", []):
+        posthumous_rows.append(f"""
+            <tr>
+              <td style="font-weight: 700; color: #F8FAFC;">{p['author']}</td>
+              <td style="color: #94A3B8; font-family: monospace;">#{p['gutenberg_id']}</td>
+              <td style="color: #E2E8F0; font-style: italic;">{p['book_title']}</td>
+              <td style="text-align: right; font-variant-numeric: tabular-nums; color: #94A3B8;">{p['death_year']}</td>
+              <td style="text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #38BDF8;">{p['publication_year']}</td>
+              <td style="text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; color: #F43F5E;">+{p['years_posthumous']} Yrs</td>
+              <td style="text-align: right; font-variant-numeric: tabular-nums; color: #CBD5E1;">{p['poem_count']} poems ({p['total_words']:,}w)</td>
+              <td style="text-align: center;"><span style="background: rgba(2, 132, 199, 0.18); color: #38BDF8; border: 1px solid rgba(2, 132, 199, 0.4); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">Policy 1: Reception History</span></td>
+            </tr>
+        """)
+    posthumous_rows_html = "".join(posthumous_rows)
+
+    entropy_table_card_html = f"""
+            <section class="archetypes-section" style="margin-top: 24px;">
+              <div class="archetypes-header">
+                <div>
+                  <h4 class="archetypes-title">Pre-Training Audit: Decadal Time-Slice Author Dominance Matrix (H_norm(t))</h4>
+                  <p class="archetypes-sub">
+                    Normalized Shannon entropy audit H_norm(t) across all 13 chronological decades. Formulated as H_norm(t) = - (1 / log(A_t)) * &Sigma; p_(t,a) log(p_(t,a)), evaluating document chunk share against total word count share. Decades where a single author exceeds 20% are flagged as imbalanced to prevent unsupervised cluster representations from confounding idiosyncratic authorial vocabulary with authentic temporal epoch evolution.
+                  </p>
+                </div>
+              </div>
+              <div class="archetypes-table-wrapper">
+                <table class="archetypes-table" id="authorEntropyDecadesTable">
+                  <thead>
+                    <tr>
+                      <th style="min-width: 90px;">Time Slice</th>
+                      <th style="text-align: right; min-width: 90px;">Chunks</th>
+                      <th style="text-align: right; min-width: 80px;">Authors</th>
+                      <th style="text-align: right; min-width: 110px;">H_norm (Docs)</th>
+                      <th style="min-width: 180px;">Top Author (Docs) &amp; Share</th>
+                      <th style="text-align: right; min-width: 110px;">H_norm (Words)</th>
+                      <th style="min-width: 180px;">Top Author (Words) &amp; Share</th>
+                      <th style="text-align: center; min-width: 160px;">Lyric vs. Narrative Shift</th>
+                      <th style="text-align: center; min-width: 140px;">Audit Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {entropy_rows_html}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="archetypes-section" style="margin-top: 24px;">
+              <div class="archetypes-header">
+                <div>
+                  <h4 class="archetypes-title">Posthumous Collections Anomaly Audit &amp; Architectural Dating Policies</h4>
+                  <p class="archetypes-sub">
+                    Detection of canonical poetry volumes published more than 5 years after the author's death. When modeling diachronic literary change, posthumous publications create chronological ambiguity between the linguistic epoch of composition and the cultural epoch of reception.
+                  </p>
+                </div>
+              </div>
+              <div class="archetypes-table-wrapper">
+                <table class="archetypes-table" id="posthumousCollectionsTable">
+                  <thead>
+                    <tr>
+                      <th style="min-width: 160px;">Author</th>
+                      <th style="min-width: 100px;">Gutenberg ID</th>
+                      <th style="min-width: 220px;">Book Title</th>
+                      <th style="text-align: right; min-width: 90px;">Death Year</th>
+                      <th style="text-align: right; min-width: 110px;">Print Year</th>
+                      <th style="text-align: right; min-width: 110px;">Posthumous Lag</th>
+                      <th style="text-align: right; min-width: 150px;">Corpus Volume</th>
+                      <th style="text-align: center; min-width: 190px;">Committed Architecture Treatment</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {posthumous_rows_html}
+                  </tbody>
+                </table>
+              </div>
+              <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+                <div style="background: rgba(2, 132, 199, 0.08); border: 1px solid #0284C7; border-radius: 8px; padding: 14px;">
+                  <div style="font-weight: 800; color: #38BDF8; font-size: 13px;">Policy 1: Reception History (Committed Architecture)</div>
+                  <div style="font-size: 12px; color: #CBD5E1; margin-top: 6px; line-height: 1.5;">
+                    Retains books in their historical print publication decade (e.g. Dickinson 1896 in the 1890s, Hopkins 1918 in the 1910s). Reflects the historical reality of when reading publics and literary society encountered and absorbed the verse. Mitigated by Phase 1 stanza chunking and author stratification caps.
+                  </div>
+                </div>
+                <div style="background: rgba(168, 85, 247, 0.08); border: 1px solid #A855F7; border-radius: 8px; padding: 14px;">
+                  <div style="font-weight: 800; color: #C084FC; font-size: 13px;">Policy 2: Composition Decades (Diachronic Language Evolution)</div>
+                  <div style="font-size: 12px; color: #CBD5E1; margin-top: 6px; line-height: 1.5;">
+                    Re-dates poems to known manuscript composition eras (e.g. Dickinson's fascicles to the 1860s, Hopkins's sprung rhythm to the 1870s–1880s). Essential for tracing syntactic, phonetic, and grammatical evolution in historical linguistics.
+                  </div>
+                </div>
+                <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid #10B981; border-radius: 8px; padding: 14px;">
+                  <div style="font-weight: 800; color: #34D399; font-size: 13px;">Policy 3: Hold-Out &amp; Latent Space Projection</div>
+                  <div style="font-size: 12px; color: #CBD5E1; margin-top: 6px; line-height: 1.5;">
+                    Withholds posthumous collections from unsupervised representation training entirely to prevent late-published anachronisms from distorting temporal cluster boundaries, projecting author embeddings post-hoc onto the frozen latent space.
+                  </div>
+                </div>
+              </div>
+            </section>
+    """
+
     # Generate Gallery HTML & Select Options with Pan-Zoom Viewports
     gallery_nav_html = []
     gallery_panels_html = []
@@ -1022,6 +1227,37 @@ def generate_consolidated_hub() -> None:
               {length_sidebar_html}
             </div>
             {lengths_table_card_html}
+          </div>
+            """)
+        elif k == "author_entropy":
+            gallery_panels_html.append(f"""
+          <div id="panel-{k}" class="gallery-svg-panel" style="display: {display_style};">
+            <div class="panel-header">
+              <div>
+                <h3>{info['title']}</h3>
+                <p>{info['desc']}</p>
+              </div>
+              <div class="panel-actions">
+                <div class="zoom-toolbar">
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomOut()" title="Zoom Out (Scroll Down)">−</button>
+                  <span id="zoom-badge-{k}" class="zoom-badge">100%</span>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomIn()" title="Zoom In (Scroll Up)">+</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').reset()" title="Reset to Fit View">↺ Reset</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').toggleFullscreen()" title="Fullscreen">⛶</button>
+                </div>
+                <a class="download-link" href="{info['filename']}" download title="Download raw SVG">💾 SVG</a>
+              </div>
+            </div>
+            <div class="gallery-viewport-layout">
+              <div class="svg-viewport" id="viewport-{k}">
+                <div class="svg-stage" id="stage-{k}">
+                  {info['svg']}
+                </div>
+                <div class="zoom-hint">💡 Scroll to zoom • Drag to pan • Double-click to toggle 200%</div>
+              </div>
+              {entropy_sidebar_html}
+            </div>
+            {entropy_table_card_html}
           </div>
             """)
         else:
@@ -3260,6 +3496,10 @@ def generate_consolidated_hub() -> None:
         <div class="metric-chip clickable" onclick="switchMainTab('gallery', document.querySelectorAll('.tab-btn')[5]); const p = document.querySelector('.gallery-pill[data-key=lengths]'); if(p) switchGalleryTab('lengths', p);" title="Inspect Poem-Length Distribution Histogram &amp; Summary Statistics">
           <span class="label">Median Length</span>
           <span class="val">140 Words</span>
+        </div>
+        <div class="metric-chip clickable" onclick="switchMainTab('gallery', document.querySelectorAll('.tab-btn')[5]); const p = document.querySelector('.gallery-pill[data-key=author_entropy]'); if(p) switchGalleryTab('author_entropy', p);" title="Inspect Pre-Training Author Entropy H_norm(t) Audit">
+          <span class="label">Author H_norm</span>
+          <span class="val">0.816</span>
         </div>
         <button class="btn-global-glossary" onclick="openGlobalGlossary()" title="Open Comprehensive Scientific &amp; Literary Glossary (Shortcut: Press 'G')">
           📖 Glossary (<span id="hubGlossaryCount">{glossary_count}</span>)

@@ -10,12 +10,103 @@ receives topic assignments without letting prolific authors hijack the cluster g
 from __future__ import annotations
 
 import logging
-from typing import Optional
+from typing import Any, Dict, List, Optional
 
 import numpy as np
 import pandas as pd
 
 logger = logging.getLogger(__name__)
+
+# Complete historical vital dates and biographical authority database for corpus authors
+AUTHOR_VITAL_DATES: Dict[str, Dict[str, Any]] = {
+    "A. A. Milne": {"birth": 1882, "death": 1956, "nationality": "England"},
+    "A. E. Housman": {"birth": 1859, "death": 1936, "nationality": "England"},
+    "Adelaide Crapsey": {"birth": 1878, "death": 1914, "nationality": "United States"},
+    "Alfred Noyes": {"birth": 1880, "death": 1958, "nationality": "England"},
+    "Alfred, Lord Tennyson": {"birth": 1809, "death": 1892, "nationality": "England"},
+    "Algernon Charles Swinburne": {"birth": 1837, "death": 1909, "nationality": "England"},
+    "Alice Meynell": {"birth": 1847, "death": 1922, "nationality": "England"},
+    "Amy Lowell": {"birth": 1874, "death": 1925, "nationality": "United States"},
+    "Archibald Lampman": {"birth": 1861, "death": 1899, "nationality": "Canada"},
+    "Bliss Carman": {"birth": 1861, "death": 1929, "nationality": "Canada"},
+    "Bliss Carman & Richard Hovey": {"birth": 1861, "death": 1929, "nationality": "Canada / United States"},
+    "Charlotte Mew": {"birth": 1869, "death": 1928, "nationality": "England"},
+    "Charlotte, Emily & Anne Brontë": {"birth": 1816, "death": 1855, "nationality": "England"},
+    "Christina Rossetti": {"birth": 1830, "death": 1894, "nationality": "England"},
+    "Claude McKay": {"birth": 1889, "death": 1948, "nationality": "Jamaica / United States"},
+    "Countee Cullen": {"birth": 1903, "death": 1946, "nationality": "United States"},
+    "D. H. Lawrence": {"birth": 1885, "death": 1930, "nationality": "England"},
+    "Dante Gabriel Rossetti": {"birth": 1828, "death": 1882, "nationality": "England"},
+    "Dorothy Parker": {"birth": 1893, "death": 1967, "nationality": "United States"},
+    "Duncan Campbell Scott": {"birth": 1862, "death": 1947, "nationality": "Canada"},
+    "E. Pauline Johnson": {"birth": 1861, "death": 1913, "nationality": "Canada"},
+    "Edgar Allan Poe": {"birth": 1809, "death": 1849, "nationality": "United States"},
+    "Edgar Lee Masters": {"birth": 1868, "death": 1950, "nationality": "United States"},
+    "Edward Lear": {"birth": 1812, "death": 1888, "nationality": "England"},
+    "Edwin Arlington Robinson": {"birth": 1869, "death": 1935, "nationality": "United States"},
+    "Elizabeth Barrett Browning": {"birth": 1806, "death": 1861, "nationality": "England"},
+    "Ella Wheeler Wilcox": {"birth": 1850, "death": 1919, "nationality": "United States"},
+    "Emily Dickinson": {"birth": 1830, "death": 1886, "nationality": "United States"},
+    "Eugene Field": {"birth": 1850, "death": 1895, "nationality": "United States"},
+    "Ezra Pound": {"birth": 1885, "death": 1972, "nationality": "United States"},
+    "Felicia Hemans": {"birth": 1793, "death": 1835, "nationality": "England"},
+    "Frances Ellen Watkins Harper": {"birth": 1825, "death": 1911, "nationality": "United States"},
+    "G. K. Chesterton": {"birth": 1874, "death": 1936, "nationality": "England"},
+    "George Meredith": {"birth": 1828, "death": 1909, "nationality": "England"},
+    "Gerard Manley Hopkins": {"birth": 1844, "death": 1889, "nationality": "England"},
+    "H. D. (Hilda Doolittle)": {"birth": 1886, "death": 1961, "nationality": "United States"},
+    "Henry David Thoreau": {"birth": 1817, "death": 1862, "nationality": "United States"},
+    "Henry Timrod": {"birth": 1828, "death": 1867, "nationality": "United States"},
+    "Henry Wadsworth Longfellow": {"birth": 1807, "death": 1882, "nationality": "United States"},
+    "Isaac Rosenberg": {"birth": 1890, "death": 1918, "nationality": "England"},
+    "Isabella Valancy Crawford": {"birth": 1846, "death": 1887, "nationality": "Canada"},
+    "James Joyce": {"birth": 1882, "death": 1941, "nationality": "Ireland"},
+    "James Weldon Johnson": {"birth": 1871, "death": 1938, "nationality": "United States"},
+    "John Greenleaf Whittier": {"birth": 1807, "death": 1892, "nationality": "United States"},
+    "John Hay": {"birth": 1838, "death": 1905, "nationality": "United States"},
+    "John Keats": {"birth": 1795, "death": 1821, "nationality": "England"},
+    "Joseph Rodman Drake": {"birth": 1795, "death": 1820, "nationality": "United States"},
+    "Josephine Preston Peabody": {"birth": 1874, "death": 1922, "nationality": "United States"},
+    "Julia C. R. Dorr": {"birth": 1825, "death": 1912, "nationality": "United States"},
+    "Langston Hughes": {"birth": 1901, "death": 1967, "nationality": "United States"},
+    "Lewis Carroll": {"birth": 1832, "death": 1898, "nationality": "England"},
+    "Lionel Johnson": {"birth": 1867, "death": 1902, "nationality": "England"},
+    "Lola Ridge": {"birth": 1873, "death": 1941, "nationality": "Ireland / United States"},
+    "Lord Byron": {"birth": 1788, "death": 1824, "nationality": "England"},
+    "Marianne Moore": {"birth": 1887, "death": 1972, "nationality": "United States"},
+    "Mary Robinson": {"birth": 1757, "death": 1800, "nationality": "England"},
+    "Matthew Arnold": {"birth": 1822, "death": 1888, "nationality": "England"},
+    "Oliver Wendell Holmes Sr.": {"birth": 1809, "death": 1894, "nationality": "United States"},
+    "Oscar Wilde": {"birth": 1854, "death": 1900, "nationality": "Ireland"},
+    "Paul Laurence Dunbar": {"birth": 1872, "death": 1906, "nationality": "United States"},
+    "Percy Bysshe Shelley": {"birth": 1792, "death": 1822, "nationality": "England"},
+    "Robert Browning": {"birth": 1812, "death": 1889, "nationality": "England"},
+    "Robert Frost": {"birth": 1874, "death": 1963, "nationality": "United States"},
+    "Robert Louis Stevenson": {"birth": 1850, "death": 1894, "nationality": "Scotland"},
+    "Robert W. Service": {"birth": 1874, "death": 1958, "nationality": "Scotland / Canada"},
+    "Rudyard Kipling": {"birth": 1865, "death": 1936, "nationality": "England"},
+    "Rupert Brooke": {"birth": 1887, "death": 1915, "nationality": "England"},
+    "Samuel Taylor Coleridge": {"birth": 1772, "death": 1834, "nationality": "England"},
+    "Sara Teasdale": {"birth": 1884, "death": 1933, "nationality": "United States"},
+    "Siegfried Sassoon": {"birth": 1886, "death": 1967, "nationality": "England"},
+    "Stephen Crane": {"birth": 1871, "death": 1900, "nationality": "United States"},
+    "T. S. Eliot": {"birth": 1888, "death": 1965, "nationality": "United States / England"},
+    "Thomas Babington Macaulay": {"birth": 1800, "death": 1859, "nationality": "England"},
+    "Thomas Hardy": {"birth": 1840, "death": 1928, "nationality": "England"},
+    "Thomas Hood": {"birth": 1799, "death": 1845, "nationality": "England"},
+    "Thomas Moore": {"birth": 1779, "death": 1852, "nationality": "Ireland"},
+    "Vachel Lindsay": {"birth": 1879, "death": 1931, "nationality": "United States"},
+    "W. B. Yeats": {"birth": 1865, "death": 1939, "nationality": "Ireland"},
+    "Wilfred Owen": {"birth": 1893, "death": 1918, "nationality": "England"},
+    "William Cullen Bryant": {"birth": 1794, "death": 1878, "nationality": "United States"},
+    "William Ernest Henley": {"birth": 1849, "death": 1903, "nationality": "England"},
+    "William Morris": {"birth": 1834, "death": 1896, "nationality": "England"},
+    "William Wordsworth": {"birth": 1770, "death": 1850, "nationality": "England"},
+    "William Wordsworth & Samuel Taylor Coleridge": {"birth": 1770, "death": 1850, "nationality": "England"},
+    "Walt Whitman": {"birth": 1819, "death": 1892, "nationality": "United States"},
+    "Wallace Stevens": {"birth": 1879, "death": 1955, "nationality": "United States"},
+    "Witter Bynner": {"birth": 1881, "death": 1968, "nationality": "United States"},
+}
 
 
 def normalized_shannon_entropy(
@@ -107,6 +198,134 @@ def compute_slice_author_entropy(
             imbalanced["decade"].tolist(),
         )
     return audit_df
+
+
+def compute_author_timeslice_dominance_matrix(
+    df: pd.DataFrame,
+    year_col: str = "first_publication_year",
+    author_col: str = "author",
+    word_count_col: str = "word_count",
+    dominance_threshold: float = 0.20,
+) -> pd.DataFrame:
+    """Computes author-level time-slice dominance matrix across all decades.
+
+    For every author a in time slice t:
+    - p_{t,a}^{docs}: share of chunks in slice t
+    - p_{t,a}^{words}: share of words in slice t
+    - c_{t,a}^{docs} = - p_{t,a} log(p_{t,a}) / log(A_t): contribution to normalized entropy
+    - c_{t,a}^{words} = - p_{t,a} log(p_{t,a}) / log(A_t): word entropy contribution
+    - flag_dominant: True if doc_share > threshold or word_share > threshold
+    - flag_posthumous: True if published > 5 years after author's death
+    """
+    work = df.copy()
+    work["decade_int"] = work[year_col].apply(extract_decade_int)
+    if word_count_col not in work.columns and "poem_text" in work.columns:
+        work[word_count_col] = work["poem_text"].apply(lambda x: len(str(x).split()))
+
+    records = []
+    for decade_int, group in work.groupby("decade_int", sort=True):
+        t_slice = f"{decade_int}s"
+        doc_counts = group[author_col].value_counts()
+        word_counts = group.groupby(author_col)[word_count_col].sum()
+        total_docs = float(doc_counts.sum())
+        total_words = float(word_counts.sum())
+        n_authors = len(doc_counts)
+        log_k = np.log(n_authors) if n_authors > 1 else 1.0
+
+        for author, n_d in doc_counts.items():
+            n_w = float(word_counts.get(author, 0.0))
+            p_doc = float(n_d / total_docs) if total_docs > 0 else 0.0
+            p_word = float(n_w / total_words) if total_words > 0 else 0.0
+
+            c_doc = float(-(p_doc * np.log(p_doc)) / log_k) if (p_doc > 0 and n_authors > 1) else 0.0
+            c_word = float(-(p_word * np.log(p_word)) / log_k) if (p_word > 0 and n_authors > 1) else 0.0
+
+            vital = AUTHOR_VITAL_DATES.get(author, {})
+            death = vital.get("death")
+            years_posthumous = (decade_int - death) if death else None
+            is_posthumous = bool(years_posthumous is not None and years_posthumous > 5)
+
+            records.append({
+                "time_slice": t_slice,
+                "decade_int": decade_int,
+                "author": author,
+                "n_chunks": int(n_d),
+                "p_doc_share": round(p_doc, 4),
+                "n_words": int(n_w),
+                "p_word_share": round(p_word, 4),
+                "entropy_contrib_docs": round(c_doc, 4),
+                "entropy_contrib_words": round(c_word, 4),
+                "is_dominant_doc": p_doc > dominance_threshold,
+                "is_dominant_word": p_word > dominance_threshold,
+                "flag_dominant": (p_doc > dominance_threshold) or (p_word > dominance_threshold),
+                "death_year": death,
+                "years_posthumous": years_posthumous,
+                "flag_posthumous": is_posthumous,
+            })
+
+    matrix_df = pd.DataFrame(records).sort_values(
+        by=["decade_int", "p_doc_share"], ascending=[True, False]
+    ).reset_index(drop=True)
+    return matrix_df
+
+
+def audit_posthumous_collections(
+    df: pd.DataFrame,
+    year_col: str = "first_publication_year",
+    author_col: str = "author",
+    title_col: str = "title",
+    id_col: str = "gutenberg_id",
+    threshold_years: int = 5,
+) -> pd.DataFrame:
+    """Flags books published more than threshold_years (default: 5) after author's death."""
+    work = df.copy()
+    records = []
+
+    group_cols = [c for c in [id_col, title_col, author_col, year_col] if c in work.columns]
+    for keys, group in work.groupby(group_cols):
+        row = dict(zip(group_cols, keys))
+        author = row.get(author_col)
+        vital = AUTHOR_VITAL_DATES.get(author, {})
+        death = vital.get("death")
+        if not death:
+            continue
+        try:
+            pub_year = int(str(row.get(year_col, 0))[:4])
+        except Exception:
+            continue
+
+        years_posthumous = pub_year - death
+        if years_posthumous > threshold_years:
+            w_count = group["word_count"].sum() if "word_count" in group.columns else group["poem_text"].apply(lambda x: len(str(x).split())).sum()
+            records.append({
+                "author": author,
+                "death_year": death,
+                "gutenberg_id": str(row.get(id_col, "")),
+                "book_title": str(row.get(title_col, "")),
+                "publication_year": pub_year,
+                "years_posthumous": years_posthumous,
+                "poem_count": len(group),
+                "total_words": int(w_count),
+                "dating_policy": "Reception History (Retained in print decade; stratified cap applied)",
+            })
+
+    if not records:
+        return pd.DataFrame(
+            columns=[
+                "author",
+                "death_year",
+                "gutenberg_id",
+                "book_title",
+                "publication_year",
+                "years_posthumous",
+                "poem_count",
+                "total_words",
+                "dating_policy",
+            ]
+        )
+
+    post_df = pd.DataFrame(records).sort_values(by="years_posthumous", ascending=False).reset_index(drop=True)
+    return post_df
 
 
 def build_stratified_fit_mask(
