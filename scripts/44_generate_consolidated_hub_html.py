@@ -305,9 +305,19 @@ def generate_consolidated_hub() -> None:
             "path": TOPICS_DIR / "poetry_poem_length_histogram.svg",
         },
         "author_entropy": {
-            "title": "Pre-Training Audit: Time-Slice Author Entropy (H_norm(t))",
-            "desc": "Pre-training corpus audit across 13 decades (1790s–1920s): Normalized author entropy H_norm(t), short-lyric vs. epic narrative divergence, and posthumous publication anomaly audit.",
-            "path": TOPICS_DIR / "poetry_pre_training_author_entropy.svg",
+            "title": "Time-Slice Author Entropy H_norm(t)",
+            "desc": "Decadal trajectory of Normalized Shannon Entropy H_norm(t) across document chunks vs. total words (1800s–1920s), establishing single-author dominance thresholds.",
+            "path": TOPICS_DIR / "poetry_author_entropy_trajectory.svg",
+        },
+        "lyric_narrative": {
+            "title": "Lyric vs. Narrative Divergence",
+            "desc": "Word count share (p_word) vs. document chunk share (p_doc) across all corpus poets, distinguishing short-lyric from epic-narrative bias with interactive author selection.",
+            "path": TOPICS_DIR / "poetry_lyric_narrative_divergence.svg",
+        },
+        "posthumous": {
+            "title": "Posthumous Publication Audit",
+            "desc": "Bibliographic audit of all 10 posthumous collections across 8 historical poets, comparing verified first-edition print dates against creative composition eras.",
+            "path": TOPICS_DIR / "poetry_posthumous_publications.svg",
         },
         "network": {
             "title": "Two-Tier Topic Hierarchy Network Graph",
@@ -861,6 +871,38 @@ def generate_consolidated_hub() -> None:
     posthumous_count = entropy_audit.get("n_posthumous_collections", 10)
     posthumous_authors = entropy_audit.get("n_posthumous_authors", 8)
 
+    # Load dominance matrix for Lyric vs. Narrative interactive gallery directory
+    dominance_matrix_path = resolve_topic_file("author_timeslice_dominance_matrix.csv")
+    lyric_poets_data = []
+    if dominance_matrix_path and dominance_matrix_path.exists():
+        try:
+            dm_df = pd.read_csv(dominance_matrix_path)
+            for _, r in dm_df.sort_values(["time_slice", "p_doc_share"], ascending=[True, False]).iterrows():
+                auth = str(r["author"]).strip()
+                t_slice = str(r["time_slice"]).strip()
+                slug = re.sub(r'[^a-zA-Z0-9]+', '-', auth.lower()).strip('-') + f"-{t_slice}"
+                p_doc = round(float(r["p_doc_share"]) * 100, 1)
+                p_word = round(float(r["p_word_share"]) * 100, 1)
+                diff = round(p_word - p_doc, 1)
+                bias = "Narrative Bias" if diff > 3.0 else ("Lyric Bias" if diff < -3.0 else "Balanced Form")
+                is_dominant = bool(r.get("flag_dominant", False)) or p_doc >= 20.0 or p_word >= 20.0
+                lyric_poets_data.append({
+                    "author": auth,
+                    "time_slice": t_slice,
+                    "decade_int": int(r.get("decade_int", int(t_slice[:4]) if t_slice[:4].isdigit() else 1800)),
+                    "slug": slug,
+                    "n_chunks": int(r.get("n_chunks", 0)),
+                    "p_doc": p_doc,
+                    "n_words": int(r.get("n_words", 0)),
+                    "p_word": p_word,
+                    "diff": diff,
+                    "bias": bias,
+                    "is_dominant": is_dominant,
+                })
+        except Exception as e:
+            logger.warning("Could not load dominance matrix for lyric narrative gallery: %s", e)
+    lyric_poets_json_str = json.dumps(lyric_poets_data, ensure_ascii=False)
+
     entropy_sidebar_html = f"""
         <aside class="gallery-legend-sidebar" style="min-width: 320px; width: 320px;">
           <div class="gallery-legend-header">
@@ -895,7 +937,38 @@ def generate_consolidated_hub() -> None:
               <div style="font-size: 10px; font-weight: 700; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.5px;">Posthumous Collections ({posthumous_count})</div>
               <div style="font-size: 12px; font-weight: 700; color: #F8FAFC; margin-top: 2px;">{posthumous_authors} Authors &bull; All Print Dates Verified</div>
               <div style="font-size: 10px; color: #94A3B8; margin-top: 2px;">Dickinson (449p, +4–10y), Hopkins (+29y), Thoreau (+33y), Drake (+15y)</div>
-              <div style="font-size: 10px; color: #38BDF8; margin-top: 3px; font-weight: 600;">Committed: Reception History Policy</div>
+              <div style="font-size: 10px; color: #38BDF8; margin-top: 3px; font-weight: 600;">Full Bibliographic Record in Posthumous Tab &rarr;</div>
+            </div>
+          </div>
+        </aside>
+    """
+
+    posthumous_sidebar_html = f"""
+        <aside class="gallery-legend-sidebar" style="min-width: 320px; width: 320px;">
+          <div class="gallery-legend-header">
+            <span class="gallery-legend-title">Posthumous Print Audit</span>
+            <span class="gallery-legend-sub gallery-legend-status-badge">{posthumous_count} Collections &bull; {posthumous_authors} Authors</span>
+          </div>
+          <div style="padding: 12px; display: flex; flex-direction: column; gap: 10px;">
+            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid #1E293B; border-radius: 8px; padding: 10px 12px;">
+              <div style="font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px;">Longest Temporal Lags</div>
+              <div style="font-size: 14px; font-weight: 800; color: #FB7185; margin-top: 2px;">Thoreau (+33y) &bull; Hopkins (+29y)</div>
+              <div style="font-size: 11px; color: #94A3B8; margin-top: 2px;">Drake (+15y, pub 1835, d. 1820) &bull; Dickinson (+4 to +10y)</div>
+            </div>
+            <div style="background: rgba(2, 132, 199, 0.12); border: 1px solid #0284C7; border-radius: 8px; padding: 10px 12px;">
+              <div style="font-size: 10px; font-weight: 700; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.5px;">Emily Dickinson Corpus Impact</div>
+              <div style="font-size: 15px; font-weight: 800; color: #F8FAFC; margin-top: 2px;">449 Poems across 3 Volumes</div>
+              <div style="font-size: 11px; color: #94A3B8; margin-top: 2px;">28,466 words &bull; Composed c. 1858–1865 (Civil War) &bull; Published 1890, 1891, 1896</div>
+            </div>
+            <div style="background: rgba(168, 85, 247, 0.12); border: 1px solid #A855F7; border-radius: 8px; padding: 10px 12px;">
+              <div style="font-size: 10px; font-weight: 700; color: #C084FC; text-transform: uppercase; letter-spacing: 0.5px;">WWI Western Front Verse</div>
+              <div style="font-size: 13px; font-weight: 700; color: #F8FAFC; margin-top: 2px;">Owen (+2y), Rosenberg (+4y), McCrae (+1y)</div>
+              <div style="font-size: 11px; color: #94A3B8; margin-top: 2px;">Combat manuscripts preserved and published by literary circles 1919–1922</div>
+            </div>
+            <div style="background: rgba(16, 185, 129, 0.12); border: 1px solid #10B981; border-radius: 8px; padding: 10px 12px;">
+              <div style="font-size: 10px; font-weight: 700; color: #34D399; text-transform: uppercase; letter-spacing: 0.5px;">Bibliographic Authority</div>
+              <div style="font-size: 12px; font-weight: 700; color: #F8FAFC; margin-top: 2px;">100% Primary Library Verified</div>
+              <div style="font-size: 11px; color: #94A3B8; margin-top: 2px;">Cross-referenced against Roberts Bros., Oxford, Chatto &amp; Windus first editions</div>
             </div>
           </div>
         </aside>
@@ -974,7 +1047,7 @@ def generate_consolidated_hub() -> None:
         """)
     posthumous_rows_html = "".join(posthumous_rows)
 
-    entropy_table_card_html = f"""
+    entropy_decades_table_card_html = f"""
             <section class="archetypes-section" style="margin-top: 24px;">
               <div class="archetypes-header">
                 <div>
@@ -1005,7 +1078,9 @@ def generate_consolidated_hub() -> None:
                 </table>
               </div>
             </section>
+    """
 
+    posthumous_table_card_html = f"""
             <section class="archetypes-section" style="margin-top: 24px;">
               <div class="archetypes-header">
                 <div>
@@ -1034,38 +1109,6 @@ def generate_consolidated_hub() -> None:
                     {posthumous_rows_html}
                   </tbody>
                 </table>
-              </div>
-                      <th style="text-align: right; min-width: 90px;">Death Year</th>
-                      <th style="text-align: right; min-width: 110px;">Print Year</th>
-                      <th style="text-align: right; min-width: 110px;">Posthumous Lag</th>
-                      <th style="text-align: right; min-width: 150px;">Corpus Volume</th>
-                      <th style="text-align: center; min-width: 190px;">Committed Architecture Treatment</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {posthumous_rows_html}
-                  </tbody>
-                </table>
-              </div>
-              <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
-                <div style="background: rgba(2, 132, 199, 0.08); border: 1px solid #0284C7; border-radius: 8px; padding: 14px;">
-                  <div style="font-weight: 800; color: #38BDF8; font-size: 13px;">Policy 1: Reception History (Committed Architecture)</div>
-                  <div style="font-size: 12px; color: #CBD5E1; margin-top: 6px; line-height: 1.5;">
-                    Retains books in their historical print publication decade (e.g. Dickinson 1896 in the 1890s, Hopkins 1918 in the 1910s). Reflects the historical reality of when reading publics and literary society encountered and absorbed the verse. Mitigated by Phase 1 stanza chunking and author stratification caps.
-                  </div>
-                </div>
-                <div style="background: rgba(168, 85, 247, 0.08); border: 1px solid #A855F7; border-radius: 8px; padding: 14px;">
-                  <div style="font-weight: 800; color: #C084FC; font-size: 13px;">Policy 2: Composition Decades (Diachronic Language Evolution)</div>
-                  <div style="font-size: 12px; color: #CBD5E1; margin-top: 6px; line-height: 1.5;">
-                    Re-dates poems to known manuscript composition eras (e.g. Dickinson's fascicles to the 1860s, Hopkins's sprung rhythm to the 1870s–1880s). Essential for tracing syntactic, phonetic, and grammatical evolution in historical linguistics.
-                  </div>
-                </div>
-                <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid #10B981; border-radius: 8px; padding: 14px;">
-                  <div style="font-weight: 800; color: #34D399; font-size: 13px;">Policy 3: Hold-Out &amp; Latent Space Projection</div>
-                  <div style="font-size: 12px; color: #CBD5E1; margin-top: 6px; line-height: 1.5;">
-                    Withholds posthumous collections from unsupervised representation training entirely to prevent late-published anachronisms from distorting temporal cluster boundaries, projecting author embeddings post-hoc onto the frozen latent space.
-                  </div>
-                </div>
               </div>
             </section>
     """
@@ -1284,7 +1327,131 @@ def generate_consolidated_hub() -> None:
               </div>
               {entropy_sidebar_html}
             </div>
-            {entropy_table_card_html}
+            {entropy_decades_table_card_html}
+          </div>
+            """)
+        elif k == "lyric_narrative":
+            gallery_panels_html.append(f"""
+          <div id="panel-{k}" class="gallery-svg-panel" style="display: {display_style};">
+            <div class="panel-header">
+              <div>
+                <h3>{info['title']}</h3>
+                <p>{info['desc']}</p>
+              </div>
+              <div class="panel-actions">
+                <div class="zoom-toolbar">
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomOut()" title="Zoom Out (Scroll Down)">−</button>
+                  <span id="zoom-badge-{k}" class="zoom-badge">100%</span>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomIn()" title="Zoom In (Scroll Up)">+</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').reset()" title="Reset to Fit View">↺ Reset</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').toggleFullscreen()" title="Fullscreen">⛶</button>
+                </div>
+                <a class="download-link" href="{info['filename']}" download title="Download raw SVG">💾 SVG</a>
+              </div>
+            </div>
+            <div class="gallery-viewport-layout lyric-narrative-layout">
+              <aside class="gallery-author-sidebar">
+                <div class="gallery-author-header">
+                  <div>
+                    <div class="gallery-author-title">Decadal Poets</div>
+                    <div class="gallery-author-sub" id="lyric-poet-sub">All 115 Author Cohorts</div>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 6px;">
+                    <span class="gallery-author-badge" id="lyric-author-badge">115</span>
+                    <button class="gallery-reset-btn" id="lyric-clear-btn" onclick="clearLyricPoetHighlight()" title="Clear poet highlight">Clear</button>
+                  </div>
+                </div>
+                <div class="gallery-author-search-box">
+                  <input type="text" id="lyricPoetSearch" class="gallery-author-search" placeholder="Search poet (e.g. Morris, Dickinson)..." oninput="filterLyricPoets(this.value)">
+                  <button class="search-clear-btn" id="lyricPoetSearchClear" onclick="clearLyricSearch()" title="Clear search input">×</button>
+                </div>
+                <div class="gallery-author-filter-tabs">
+                  <button class="author-filter-tab active" onclick="setLyricFilter('all', this)">All</button>
+                  <button class="author-filter-tab" onclick="setLyricFilter('lyric', this)">Lyric Bias</button>
+                  <button class="author-filter-tab" onclick="setLyricFilter('narrative', this)">Narrative Bias</button>
+                  <button class="author-filter-tab" onclick="setLyricFilter('dominant', this)">Dominant</button>
+                </div>
+                <div class="gallery-author-list" id="lyricPoetList">
+                  <!-- Populated dynamically via JS from LYRIC_POETS_DATA -->
+                </div>
+              </aside>
+              <div class="svg-viewport" id="viewport-{k}">
+                <div class="svg-stage" id="stage-{k}">
+                  {info['svg']}
+                </div>
+                <div class="zoom-hint">💡 Click any poet on left or scatter dot to isolate coordinates • Scroll to zoom • Drag to pan</div>
+              </div>
+              <aside class="gallery-author-profile-sidebar" id="lyricProfileSidebar">
+                <div class="gallery-author-header">
+                  <div>
+                    <div class="gallery-author-title">Poet Profile</div>
+                    <div class="gallery-author-sub" id="lyric-profile-sub">Overview</div>
+                  </div>
+                  <button class="gallery-reset-btn" onclick="clearLyricPoetHighlight()" title="Reset highlight">Reset</button>
+                </div>
+                <div class="author-profile-card">
+                  <div class="author-profile-poet-hdr">
+                    <div class="author-profile-name" id="lyric-profile-name">Select a Poet from the Left</div>
+                    <div class="author-profile-meta" id="lyric-profile-meta">Click any author cohort to isolate on graph</div>
+                  </div>
+                  <div class="author-profile-tiles">
+                    <div class="author-profile-tile">
+                      <div class="tile-hdr">CHUNK SHARE p(doc)</div>
+                      <div class="tile-txt" id="lyric-profile-pdoc" style="color: #38BDF8;">—</div>
+                    </div>
+                    <div class="author-profile-tile">
+                      <div class="tile-hdr">WORD SHARE p(word)</div>
+                      <div class="tile-txt" id="lyric-profile-pword" style="color: #F59E0B;">—</div>
+                    </div>
+                    <div class="author-profile-tile">
+                      <div class="tile-hdr">FORM DIVERGENCE</div>
+                      <div class="tile-txt" id="lyric-profile-diff">—</div>
+                    </div>
+                    <div class="author-profile-tile">
+                      <div class="tile-hdr">COHORT STATUS</div>
+                      <div class="tile-txt" id="lyric-profile-status">—</div>
+                    </div>
+                  </div>
+                  <div style="margin-top: 14px; background: rgba(15, 23, 42, 0.7); border: 1px solid #1E293B; border-radius: 8px; padding: 12px;">
+                    <div style="font-size: 11px; font-weight: 700; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.5px;" id="lyric-profile-guide-hdr">Formal Classification</div>
+                    <div style="font-size: 11px; color: #CBD5E1; line-height: 1.45; margin-top: 6px;" id="lyric-profile-guide-txt">
+                      Clicking any author cohort isolates their scatter point on the divergence plane. Short-lyric poets position above the diagonal (high stanza counts, concise length), whereas epic-narrative poets position below the diagonal (few multi-canto chunks, vast vocabulary volume).
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+            """)
+        elif k == "posthumous":
+            gallery_panels_html.append(f"""
+          <div id="panel-{k}" class="gallery-svg-panel" style="display: {display_style};">
+            <div class="panel-header">
+              <div>
+                <h3>{info['title']}</h3>
+                <p>{info['desc']}</p>
+              </div>
+              <div class="panel-actions">
+                <div class="zoom-toolbar">
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomOut()" title="Zoom Out (Scroll Down)">−</button>
+                  <span id="zoom-badge-{k}" class="zoom-badge">100%</span>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomIn()" title="Zoom In (Scroll Up)">+</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').reset()" title="Reset to Fit View">↺ Reset</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').toggleFullscreen()" title="Fullscreen">⛶</button>
+                </div>
+                <a class="download-link" href="{info['filename']}" download title="Download raw SVG">💾 SVG</a>
+              </div>
+            </div>
+            <div class="gallery-viewport-layout">
+              <div class="svg-viewport" id="viewport-{k}">
+                <div class="svg-stage" id="stage-{k}">
+                  {info['svg']}
+                </div>
+                <div class="zoom-hint">💡 Scroll to zoom • Drag to pan • Double-click to toggle 200%</div>
+              </div>
+              {posthumous_sidebar_html}
+            </div>
+            {posthumous_table_card_html}
           </div>
             """)
         else:
@@ -1992,8 +2159,9 @@ def generate_consolidated_hub() -> None:
       flex-shrink: 0;
     }}
 
-    /* 3-Column Layout for Author Thematic Profiles & Radar Small Multiples */
-    .gallery-viewport-layout.author-radar-layout {{
+    /* 3-Column Layout for Author Thematic Profiles & Lyric Narrative Directory */
+    .gallery-viewport-layout.author-radar-layout,
+    .gallery-viewport-layout.lyric-narrative-layout {{
       display: grid;
       grid-template-columns: 280px minmax(650px, 1fr) 340px;
       min-width: 1330px;
@@ -4231,6 +4399,12 @@ def generate_consolidated_hub() -> None:
             }} else {{
               clearAuthorSelection();
             }}
+          }} else if (panelKey === 'lyric_narrative') {{
+            if (selectedLyricPoetSlug) {{
+              highlightLyricPoet(selectedLyricPoetSlug, false);
+            }} else {{
+              clearLyricPoetHighlight();
+            }}
           }}
         }}, 20);
       }}
@@ -4716,6 +4890,237 @@ def generate_consolidated_hub() -> None:
       }}
     }}
 
+    // Lyric vs. Narrative Divergence Directory & Interactive Highlighting
+    const LYRIC_POETS_DATA = {lyric_poets_json_str};
+    let selectedLyricPoetSlug = null;
+    let currentLyricFilter = 'all';
+
+    function initLyricPoetsList() {{
+      renderLyricPoetsList('', currentLyricFilter);
+      clearLyricPoetHighlight();
+
+      // Enable clicking directly on SVG dots
+      const stage = document.getElementById('stage-lyric_narrative');
+      if (stage) {{
+        stage.querySelectorAll('[id^="lyric-dot-"]').forEach(g => {{
+          g.style.cursor = 'pointer';
+          const slug = g.id.replace('lyric-dot-', '');
+          g.addEventListener('click', (e) => {{
+            e.stopPropagation();
+            highlightLyricPoet(slug, true);
+          }});
+        }});
+      }}
+    }}
+
+    function renderLyricPoetsList(searchQuery = '', filterMode = 'all') {{
+      const listEl = document.getElementById('lyricPoetList');
+      if (!listEl) return;
+
+      const q = (searchQuery || '').toLowerCase().trim();
+      const filtered = LYRIC_POETS_DATA.filter(p => {{
+        if (filterMode === 'lyric' && p.bias !== 'Lyric Bias') return false;
+        if (filterMode === 'narrative' && p.bias !== 'Narrative Bias') return false;
+        if (filterMode === 'dominant' && !p.is_dominant) return false;
+        if (q) {{
+          const matchAuth = p.author.toLowerCase().includes(q);
+          const matchTime = p.time_slice.toLowerCase().includes(q);
+          return matchAuth || matchTime;
+        }}
+        return true;
+      }});
+
+      const badgeEl = document.getElementById('lyric-author-badge');
+      if (badgeEl) badgeEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {{
+        listEl.innerHTML = '<div style="padding: 24px; text-align: center; color: var(--text-muted); font-size: 11px;">No matching poets found.</div>';
+        return;
+      }}
+
+      listEl.innerHTML = filtered.map(p => {{
+        const isSel = selectedLyricPoetSlug === p.slug ? 'selected' : '';
+        let badgeStyle = 'background: rgba(16, 185, 129, 0.15); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3);';
+        let badgeTxt = 'Balanced';
+        if (p.bias === 'Narrative Bias') {{
+          badgeStyle = 'background: rgba(245, 158, 11, 0.15); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.3);';
+          badgeTxt = `+${{p.diff.toFixed(1)}}%w`;
+        }} else if (p.bias === 'Lyric Bias') {{
+          badgeStyle = 'background: rgba(56, 189, 248, 0.15); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.3);';
+          badgeTxt = `${{p.diff.toFixed(1)}}%w`;
+        }}
+        const domTag = p.is_dominant ? '<span style="color: #FB7185; margin-left: 4px;" title="Dominant (>20%)">⚠️</span>' : '';
+
+        return `
+          <div class="gallery-author-item ${{isSel}}" data-slug="${{p.slug}}" onclick="highlightLyricPoet('${{p.slug}}', false)">
+            <div class="author-item-info">
+              <div class="author-item-name">${{p.author}} <span style="color: #94A3B8; font-weight: normal; font-size: 10px;">(${{p.time_slice}})</span>${{domTag}}</div>
+              <div class="author-item-meta">p(c): ${{p.p_doc.toFixed(1)}}% &bull; p(w): ${{p.p_word.toFixed(1)}}%</div>
+            </div>
+            <span class="author-item-badge" style="${{badgeStyle}}">${{badgeTxt}}</span>
+          </div>
+        `;
+      }}).join('');
+    }}
+
+    function setLyricFilter(mode, btn) {{
+      currentLyricFilter = mode;
+      document.querySelectorAll('#panel-lyric_narrative .author-filter-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      filterLyricPoets();
+    }}
+
+    function filterLyricPoets(searchQuery) {{
+      const input = document.getElementById('lyricPoetSearch');
+      const q = searchQuery !== undefined ? searchQuery : (input ? input.value : '');
+      const clearBtn = document.getElementById('lyricPoetSearchClear');
+      if (clearBtn) clearBtn.style.display = (q && q.trim().length > 0) ? 'block' : 'none';
+      renderLyricPoetsList(q, currentLyricFilter);
+    }}
+
+    function clearLyricSearch() {{
+      const input = document.getElementById('lyricPoetSearch');
+      if (input) input.value = '';
+      filterLyricPoets('');
+    }}
+
+    function clearLyricPoetHighlight() {{
+      selectedLyricPoetSlug = null;
+      document.querySelectorAll('#lyricPoetList .gallery-author-item').forEach(el => el.classList.remove('selected'));
+      const stage = document.getElementById('stage-lyric_narrative');
+      if (stage) {{
+        stage.querySelectorAll('[id^="lyric-dot-"]').forEach(el => {{
+          el.style.opacity = '0.88';
+          el.style.filter = '';
+        }});
+        const reticle = stage.querySelector('#lyric-highlight-reticle');
+        if (reticle) reticle.style.display = 'none';
+      }}
+      const subEl = document.getElementById('lyric-poet-sub');
+      if (subEl) subEl.textContent = 'All 115 Author Cohorts';
+      const profSub = document.getElementById('lyric-profile-sub');
+      if (profSub) profSub.textContent = 'Overview';
+      const nameEl = document.getElementById('lyric-profile-name');
+      if (nameEl) nameEl.textContent = 'Select a Poet from the Left';
+      const metaEl = document.getElementById('lyric-profile-meta');
+      if (metaEl) metaEl.textContent = 'Click any author cohort to isolate on graph';
+      const pdocEl = document.getElementById('lyric-profile-pdoc');
+      if (pdocEl) pdocEl.textContent = '—';
+      const pwordEl = document.getElementById('lyric-profile-pword');
+      if (pwordEl) pwordEl.textContent = '—';
+      const diffEl = document.getElementById('lyric-profile-diff');
+      if (diffEl) diffEl.textContent = '—';
+      const statEl = document.getElementById('lyric-profile-status');
+      if (statEl) statEl.textContent = '—';
+      const guideHdr = document.getElementById('lyric-profile-guide-hdr');
+      const guideTxt = document.getElementById('lyric-profile-guide-txt');
+      if (guideHdr) guideHdr.textContent = 'Formal Classification';
+      if (guideTxt) guideTxt.textContent = 'Clicking any author cohort isolates their scatter point on the divergence plane. Short-lyric poets position above the diagonal (high stanza counts, concise length), whereas epic-narrative poets position below the diagonal (few multi-canto chunks, vast vocabulary volume).';
+    }}
+
+    function highlightLyricPoet(slug, scrollIntoView = true) {{
+      selectedLyricPoetSlug = slug;
+      const poet = LYRIC_POETS_DATA.find(p => p.slug === slug);
+      if (!poet) return;
+
+      // 1. Mark selected in left list
+      document.querySelectorAll('#lyricPoetList .gallery-author-item').forEach(el => {{
+        if (el.dataset.slug === slug) {{
+          el.classList.add('selected');
+          if (scrollIntoView) el.scrollIntoView({{ behavior: 'smooth', block: 'nearest' }});
+        }} else {{
+          el.classList.remove('selected');
+        }}
+      }});
+
+      const subEl = document.getElementById('lyric-poet-sub');
+      if (subEl) subEl.textContent = `Selected: ${{poet.author}} (${{poet.time_slice}})`;
+      const profSub = document.getElementById('lyric-profile-sub');
+      if (profSub) profSub.textContent = `Selected: ${{poet.author}} (${{poet.time_slice}})`;
+
+      // 2. Isolate dot in SVG & show glowing halo reticle
+      const stage = document.getElementById('stage-lyric_narrative');
+      if (stage) {{
+        const targetG = stage.querySelector('#lyric-dot-' + slug);
+        stage.querySelectorAll('[id^="lyric-dot-"]').forEach(el => {{
+          el.style.opacity = '0.15';
+          el.style.transition = 'opacity 0.2s ease';
+        }});
+
+        if (targetG) {{
+          targetG.style.opacity = '1.0';
+          const useEl = targetG.querySelector('use');
+          if (useEl) {{
+            const x = parseFloat(useEl.getAttribute('x'));
+            const y = parseFloat(useEl.getAttribute('y'));
+            let reticle = stage.querySelector('#lyric-highlight-reticle');
+            if (!reticle) {{
+              reticle = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+              reticle.id = 'lyric-highlight-reticle';
+              const svgEl = stage.querySelector('svg');
+              if (svgEl) svgEl.appendChild(reticle);
+            }}
+            reticle.style.display = 'block';
+            reticle.innerHTML = `
+              <circle cx="${{x}}" cy="${{y}}" r="24" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="4 2" style="filter: drop-shadow(0 0 8px #38BDF8);"><animateTransform attributeName="transform" type="rotate" from="0 ${{x}} ${{y}}" to="360 ${{x}} ${{y}}" dur="6s" repeatCount="indefinite"/></circle>
+              <circle cx="${{x}}" cy="${{y}}" r="34" fill="rgba(56, 189, 248, 0.20)" stroke="#38BDF8" stroke-width="1.5"/>
+              <circle cx="${{x}}" cy="${{y}}" r="5.5" fill="#FFFFFF"/>
+            `;
+          }}
+        }}
+      }}
+
+      // 3. Update right sidebar profile card
+      const nameEl = document.getElementById('lyric-profile-name');
+      if (nameEl) nameEl.textContent = `${{poet.author}} (${{poet.time_slice}})`;
+
+      const metaEl = document.getElementById('lyric-profile-meta');
+      if (metaEl) {{
+        metaEl.textContent = `${{poet.n_chunks.toLocaleString()}} Chunks • ${{poet.n_words.toLocaleString()}} Words`;
+      }}
+
+      const pdocEl = document.getElementById('lyric-profile-pdoc');
+      if (pdocEl) pdocEl.textContent = `${{poet.p_doc.toFixed(1)}}%`;
+
+      const pwordEl = document.getElementById('lyric-profile-pword');
+      if (pwordEl) pwordEl.textContent = `${{poet.p_word.toFixed(1)}}%`;
+
+      const diffEl = document.getElementById('lyric-profile-diff');
+      if (diffEl) {{
+        if (poet.diff > 3.0) {{
+          diffEl.innerHTML = `<span style="color: #F59E0B; font-weight: 800;">+${{poet.diff.toFixed(1)}}%</span> <span style="font-size: 10px; color: #FDE68A;">(Narrative Lift)</span>`;
+        }} else if (poet.diff < -3.0) {{
+          diffEl.innerHTML = `<span style="color: #38BDF8; font-weight: 800;">${{poet.diff.toFixed(1)}}%</span> <span style="font-size: 10px; color: #BAE6FD;">(Lyric Bias)</span>`;
+        }} else {{
+          diffEl.innerHTML = `<span style="color: #34D399; font-weight: 800;">${{poet.diff > 0 ? '+' : ''}}${{poet.diff.toFixed(1)}}%</span> <span style="font-size: 10px; color: #A7F3D0;">(Balanced)</span>`;
+        }}
+      }}
+
+      const statEl = document.getElementById('lyric-profile-status');
+      if (statEl) {{
+        if (poet.is_dominant) {{
+          statEl.innerHTML = `<span style="color: #FB7185; font-weight: 800;">⚠️ Imbalanced (&gt;20%)</span>`;
+        }} else {{
+          statEl.innerHTML = `<span style="color: #34D399; font-weight: 800;">✅ Balanced Cohort</span>`;
+        }}
+      }}
+
+      const guideHdr = document.getElementById('lyric-profile-guide-hdr');
+      const guideTxt = document.getElementById('lyric-profile-guide-txt');
+      if (guideHdr && guideTxt) {{
+        if (poet.bias === 'Narrative Bias') {{
+          guideHdr.textContent = 'Epic Narrative Formal Bias';
+          guideTxt.textContent = `${{poet.author}} in the ${{poet.time_slice}} captures a higher proportion of words (${{poet.p_word.toFixed(1)}}%) than chunk units (${{poet.p_doc.toFixed(1)}}%), reflecting long-form narrative cantos or book-length verse that produce dense lexical mass per structural unit.`;
+        }} else if (poet.bias === 'Lyric Bias') {{
+          guideHdr.textContent = 'Short-Lyric Formal Bias';
+          guideTxt.textContent = `${{poet.author}} in the ${{poet.time_slice}} captures a higher proportion of chunk units (${{poet.p_doc.toFixed(1)}}%) than words (${{poet.p_word.toFixed(1)}}%), reflecting concise stanzas and high poem frequencies typical of lyric verse.`;
+        }} else {{
+          guideHdr.textContent = 'Balanced Proportional Stanza Structure';
+          guideTxt.textContent = `${{poet.author}} in the ${{poet.time_slice}} exhibits closely aligned chunk share (${{poet.p_doc.toFixed(1)}}%) and word share (${{poet.p_word.toFixed(1)}}%), sitting directly on the proportional diagonal line.`;
+        }}
+      }}
+    }}
+
     // Technical Glossary Data (51 terms loaded from data/topics/technical_glossary_terms.json)
     const TECHNICAL_GLOSSARY = {glossary_json_str};
     let currentGlobalGlossaryCat = 'all';
@@ -4885,6 +5290,8 @@ def generate_consolidated_hub() -> None:
       // Initialize author radar selection and archetypes table
       initAuthorList();
       filterArchetypesTable('overlaid', null);
+      // Initialize lyric vs narrative interactive gallery list
+      initLyricPoetsList();
       // Initialize B.A. Thesis metapoetics analytics
       initThesisTab();
     }});
