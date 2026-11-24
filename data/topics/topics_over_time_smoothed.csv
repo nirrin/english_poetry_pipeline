@@ -1,363 +1,442 @@
 Topic,Words,Frequency,Timestamp
--1,"chatter, tooth chatter, sad desert, praise height, praise heaven",6,1800
-0,"let depart, soft star, star west, repose, depart",88,1800
-1,"tomb, scene, fane, lofty, mien",229,1800
-2,"affection, tenderness, earthly, fond, forsake",68,1800
-3,"knight, scottish, battle, castle, squire",115,1800
-4,"woeful day, raim, woeful, hammer, shore farm",19,1800
-5,"banner, son, raim, lofty, foe",134,1800
-6,"soldier, gas, battle, banner, knight",29,1800
-7,"pretty baby, rainbow cloud, green field, hawthorn, port arch",8,1800
-8,"scene, solitude, fount, wanderer, cliff",192,1800
-9,"battle, banner, death survey, battle day, desert parting",46,1800
-10,"depart, parting, farewell, childhood, decay",68,1800
-11,"wedding guest, mast, billow, ocean, green billow",39,1800
-12,"convent, banner, dame, pony, idiot boy",78,1800
-13,"pure, affection, blessing, sweetness, brightness",74,1800
-14,"bring flower, pass write, odour, lily, vernal",55,1800
-15,"raim, woe, pity, conflict, agony",73,1800
-16,"woe, babe, infant, affection, agony",66,1800
-17,"explore, heritage, untried, life find, claim",16,1800
-18,"ocean, wrestler sea, water restless, surge wander, flash surge",28,1800
-19,"cottage, dwelling, stranger weep, fountain, gloom",47,1800
-20,"tree rock, house sleep, blow free, morning wind, fir tree",3,1800
-21,"master company, company, grandson, beg grandson, gay lordly",10,1800
-22,"breeze spring, rejoice music, joyous bird, fount, sing echo",25,1800
-23,"blessed healing, tree prophet, prophet throw, distant eastern, murmur drink",1,1800
-24,"love idiot, idiot boy, sad step, idiot, halloo",5,1800
-25,"grave stone, yon, yon stone, household, kind lady",29,1800
-26,"raim, ans, anselmo, march host, sicilian",19,1800
-27,"willow, wing dove, wandering wind, sigh willow, willow sigh",9,1800
--1,"camel, bonnet shape, delightful valley, resolution acknowledge, paphian diamond",18,1810
-0,"pinion head, silver pinion, shed wave, nightingale, ocean",63,1810
-1,"cyclop, silenus, throne, endymion, choru",395,1810
-2,"life love, harriet, feeling, pity, fond",71,1810
-3,"foe, gallant, knight, clan, lance",124,1810
-4,"beatrice, moral, cenci, gentleman, wit",134,1810
-5,"tyrant, victory, laud, throne, rebel",88,1810
-6,"battery, vicar, foe, army, soldier",19,1810
-7,"sate mourning, wintry bough, thaw rain, bird sate, winter end",13,1810
-8,"crag, cavern, chariot, ocean, precipice",108,1810
-9,"throne, mortal die, bloody, sprite, horror",37,1810
-10,"tomb, scene pain, false heart, visitation calm, pain tomb",36,1810
-11,"boat, vessel, crew, mast, oar",58,1810
-12,"female, dame, virtue, favourite, station",111,1810
-13,"pure, nourmahal, bliss, gem, twine braid",65,1810
-14,"odour, garden fair, gather flower, lily, moonlight colour",19,1810
-15,"woe, agony, victim, fiend, wretched",81,1810
-16,"sate, agony, feeling, wreck, rosalind",59,1810
-17,"crime, virtue, cyprian, disease, equal",70,1810
-18,"ocean, billow, soda water, sea mew, soda",29,1810
-19,"fountain, sequester, fragrant, tent, dell",49,1810
-21,"wand lap, huge self, forlorn hermitage, deep wrinkle, self minute",1,1810
-22,"tone ant, atom glow, wail curse, wake sullen, odour sigh",2,1810
-24,"chameleon, orb, sphere, azure, solid",27,1810
-25,"orphan, earth vacant, thrill step, ghost sweet, wild dead",16,1810
-26,"arena, arch pillar, tyrant, gladiator, conquer",14,1810
-27,"dissolve rain, sweet bud, rude wind, wind sunny, wind sing",6,1810
--1,"single man, come year, round hear, pride power, heigho come",13,1820
-0,"chamber door, chamber, lady sleep, bell evening, blow elm",43,1820
-1,"elfin, throne, serpent, horrid, fairy",86,1820
-2,"kingdom sea, hand meet, face rose, double, upturned face",36,1820
-3,"nag, hunt, beggar man, butcher, mob",49,1820
-4,"nose, opinion, pound, guinea, hit",91,1820
-5,"break sceptre, slave reign, guilt, man spoil, washing",19,1820
-6,"soldier, regimental mate, good sentinel, war alarm, prithee tell",13,1820
-7,"ice, winter cold, frost, squirrel, secret bough",22,1820
-8,"skylark wing, solemn sound, black throne, boundless, red man",46,1820
-9,"deep wail, afflicted warrior, wail trumpet, beat muffled, trumpet beat",12,1820
-10,"honour, cheerful, twilight mountain, lapse year, requiem",27,1820
-11,"billow, boat, shark, duck, surge",30,1820
-12,"lover forgive, chide lover, proxy, little english, stag eyed",41,1820
-13,"blush, pearl, earthly save, happiness lay, come happiness",26,1820
-14,"dainty rise, pluck, lily, leave silken, pluck pass",17,1820
-15,"hook reap, mow flail, hoe bill, reap scythe, spade rake",22,1820
-16,"deaf, stitch, poverty hunger, hunger dirt, stitch poverty",51,1820
-17,"pious, religion, text, odd man, service sir",12,1820
-18,"murmur shore, think land, roar wave, ocean, billow",15,1820
-19,"mead, rural, grassy mead, young violet, pheasant",23,1820
-20,"acre pasture, money golden, daughter sing, golden bee, money",4,1820
-21,"shake old, man die, old man, aged, bone mouldy",5,1820
-22,"thicket, water green, herb, lovely landscape, glide beautiful",13,1820
-23,"sackcloth, vulture raven, watching famine, die stretch, beginning barley",1,1820
-24,"double, staid, staid little, sweetness double, rise maiden",11,1820
-25,"sense mystery, spirit daunt, daunt plain, ear place, place haunt",21,1820
-26,"squabble, alla, trusty, spur, companion light",4,1820
-27,"roar rain, faint earth, fly hush, grateful sound, sultry day",7,1820
--1,"german, german town, door thrice, bone carry, dying come",10,1830
-0,"sun decline, fairy, moonshine, wavy, lay true",7,1830
-1,"sin, bigot, elfin, mind waste, idol grim",21,1830
-2,"fade love, western wave, daily life, art leave, sound heart",8,1830
-3,"constable, whip, rain face, hunting, hunting man",23,1830
-4,"need voice, shilling penny, lie bury, hermit, debt",7,1830
-5,"slavery, bondman, flag, crime, fetter",157,1830
-6,"fold wing, aimless fight, pain gusty, implore wait, open foe",1,1830
-7,"golden corn, frost, grain, broad red, corn",8,1830
-8,"hillside, rocky, witch hazel, wild witch, witch",38,1830
-9,"ant, drop anchor, wrought mantle, peasant heart, preacher spake",17,1830
-10,"yon blue, hill sun, past life, blue hill, cordial",4,1830
-11,"cart woman, carry cart, feather carry, skipper, heart feather",26,1830
-12,"dank lone, swamp dank, rice swamp, dank, swamp",26,1830
-13,"pearl exceed, courtly, gray old, pearl, gem",6,1830
-14,"flower playmate, strong work, boy feed, feed father, father kine",3,1830
-15,"gallow, brown lock, laugh boy, cell, girlhood",9,1830
-16,"mexican, saint mother, pity, witch, mercy",19,1830
-17,"creed, tradesman, preacher, creed rite, inward",12,1830
-18,"skipper, schooner, befit youth, beguile heavy, beguile pen",3,1830
-19,"mill, goodwife, cobbler, robin, village",47,1830
-20,"sweet mint, mint, horn garden, begin gay, forgetful power",1,1830
-22,"town bivouac, yon harvester, labor noble, yon maple, toil beauty",4,1830
-23,"wigwam, chief, father send, squaw, scalp",10,1830
-25,"kindle coal, feast soul, elbow chair, soul kindle, husky",4,1830
-26,"priest, drum bugle, wolf, cardinal, lackey",5,1830
--1,"trap, vermin, ermine, plate turtle, cat bite",11,1840
-0,"waken fly, fly waken, little lamp, sad strange, thought follow",14,1840
-1,"new reign, vanish black, evening noon, praise great, reach man",9,1840
-2,"past glide, glide past, art muse, kiss enter, long absence",13,1840
-3,"guilde, gallop, saddle horse, saddle, score strong",33,1840
-4,"cheat, factor, prize, cricket, lyre",18,1840
-5,"burn alive, mean roast, bid clap, infinite justice, roast sight",7,1840
-6,"chief eye, plan soar, enemy fall, eye flash, erect horse",5,1840
-7,"evergreen, strong love, persistence taste, tooth loose, winding walk",5,1840
-8,"waring, moor, answer echo, blow bugle, devious",21,1840
-9,"horse bulk, thickest bear, strong supple, stumble mixt, crack split",1,1840
-10,"languish, black mould, sink decay, art glad, pain woe",12,1840
-11,"know turn, seer phantom, glide horrid, pity shadowy, crush unknown",4,1840
-12,"psyche, crone, court, princess, glove",83,1840
-13,"spot joy, hair wonder, youthful form, clay love, beauty grace",8,1840
-14,"rose briar, briar, divine glory, wild rose, ice glance",3,1840
-15,"anguish, woe, wicked thumb, plead tell, wretch",24,1840
-16,"write watch, spread lake, strong task, gaud, hid",20,1840
-17,"use weeping, life employ, equal, earthly joy, trial",14,1840
-18,"shelf sand, bough copse, bring vessel, point obscure, spite frozen",2,1840
-19,"acadian, village, rat, farmer, prairie",41,1840
-20,"cry observation, sit doorway, exclaim courageous, squeeze flat, flat exclaim",2,1840
-21,"conduct, nose, possess large, sharpen nail, nail file",86,1840
-24,"despair blessed, blaze gloomy, horizon haze, think wan, sun transient",1,1840
-25,"home heart, tost, sit day, room, day think",7,1840
-26,"latian, brave day, lictor, spake, dictator",33,1840
-27,"sigh mortal, sigh win, feeling course, windy day, captive sky",3,1840
--1,"miracle, machine, astronomer, shape arise, arise shape",63,1850
-0,"illustrious, arrive, vigil, eve, comrade",74,1850
-1,"red heat, poet, white heat, spider, tune tower",114,1850
-2,"miss, woman love, love die, embrace, love think",89,1850
-3,"knight, knave, joust, damsel, kitchen knave",132,1850
-4,"cousin, poet, sir, man woman, suppose",169,1850
-5,"pioneer, announce, pennant, serve, banner",109,1850
-6,"soldier, army, brigade, march, camp",47,1850
-7,"sweet year, glad grain, rain glad, welcome waterspout, grain welcome",21,1850
-8,"pioneer, old hound, hound hill, ascend, prairie",100,1850
-9,"knight, battle, sohrab, tent, hilt",51,1850
-10,"compact visible, transient strange, tract time, think eager, swam bay",47,1850
-11,"port, boat, captain, cape, come sea",45,1850
-12,"knight, lord, damsel, court, queen",176,1850
-13,"unfold, man unfold, come unfold, golden girdle, gold hem",45,1850
-14,"rose ready, sing rose, white garden, red rise, bird sing",27,1850
-15,"slay, know work, hip, anger, continue",60,1850
-16,"vex, sew, pure aim, sin, poor child",46,1850
-17,"man woman, unbelief, divine, universe, reality",145,1850
-18,"ocean, passage, wend shore, drift, fish shape",29,1850
-19,"mower, farm, holly, apple, sward",40,1850
-20,"turn wheel, sparrow hawk, yellow sea, mother bad, hoard little",9,1850
-21,"ground prime, totter ground, father son, son father, stop company",2,1850
-22,"cuckoo, ditty love, throstle, return reminiscence, come lustrous",20,1850
-23,"wigwam, beaver, doorway, arrow, lodge",82,1850
-24,"paved work, paved, work sapphire, breath thought, unseen soul",10,1850
-25,"room, autumn evening, lime, burial place, filament",26,1850
-26,"brand let, let reign, vaunt yield, clash brand, spake rise",7,1850
-27,"unhappy art, sad art, wander lily, lily seed, wind unhappy",13,1850
--1,"low place, girl age, blanket, camp daybreak, sight camp",6,1860
-0,"strike bell, weep hold, vigil, splendid silent, dream sake",28,1860
-1,"colony, sin, roman, queen, colour",54,1860
-2,"eyelid, ringlet, sweet love, sake, sweet thing",81,1860
-3,"find ladye, alarm village, gin find, smite spare, british",16,1860
-4,"indolent reviewer, merry son, son come, reviewer, bean",37,1860
-5,"pennant, banner, hold kingdom, flapping, flag",35,1860
-6,"brigade, soldier, march, veteran, hospital",19,1860
-7,"leaf drop, nut day, year tremble, tremble reel, bear north",9,1860
-8,"path easy, dead valley, soil trod, wing flee, sing theirs",27,1860
-9,"dead rid, warlock, ale, saga, ship yard",31,1860
-10,"end man, man desire, time peace, desire burden, answer pass",21,1860
-11,"leaf wine, rise leaf, silk flee, sail silk, hoist sail",19,1860
-12,"king daughter, mill water, mill, popinjay, lord",54,1860
-13,"queen, eyelid, english, babe, sin",38,1860
-14,"apple, rosebud, lily, day slay, old fashioned",31,1860
-15,"sin, sweet art, desire burden, end man, wine press",42,1860
-16,"come buy, goblin, buy, grow strong, walk voice",30,1860
-17,"vanity, equal, consider, date bear, god clothe",19,1860
-18,"bear sea, word lock, ship city, good bye, hate thing",12,1860
-19,"falcon, come buy, lamb, buy, buy come",35,1860
-20,"merry son, son come, fairest woman, come tell, wot",5,1860
-21,"dead man, board spake, let sow, gold bind, board",2,1860
-22,"wheat, tree stain, bosom false, wheat bosom, core colour",15,1860
-23,"picture fail, breast pin, passive beauty, deliberation, suggest",2,1860
-24,"laugh brisk, dreamy song, leap sheep, sun lead, bell dreamy",2,1860
-25,"plod, stair stand, pass morrow, mark blood, know choice",17,1860
-27,"fly rain, rain care, sick soul, sweep land, come strength",6,1860
--1,"boy come, whisky skin, whisky, drap, come boy",4,1870
-0,"tinkle, web, tinkle low, weave beautiful, waken",36,1870
-1,"monk, splendor, easel, studio, soar",27,1870
-2,"noble lover, art silence, time sweet, circling ward, die starlight",32,1870
-3,"summon sit, sit right, seek thimble, remark, thimble",14,1870
-4,"stitch, thimble seek, share charm, fork hope, life railway",17,1870
-5,"graf, banner, rise day, deed, conflict",25,1870
-6,"gallant year, soldier spot, flag staff, blow gallant, man story",8,1870
-7,"cluck, sweet violet, crow fly, woolly, linnet",7,1870
-8,"road follow, follow river, splendor, prairie, farth",37,1870
-9,"toll, rock wall, laughter pealing, mirk wood, touch heal",26,1870
-10,"yesterday, hail birth, cold dumb, slow year, world learn",33,1870
-11,"laddie, sailor sail, know sail, crew, ship come",14,1870
-12,"swim dead, sorrowful swim, queen, wicker, tale tell",17,1870
-13,"velvet chair, silver pin, cushion, bobbin, pure fair",16,1870
-14,"red rose, garden path, fair sweet, path run, blush",33,1870
-15,"universe art, great universe, dear foot, sin, thought weary",19,1870
-16,"sharp look, house die, doll, sweetest rest, bear coffin",15,1870
-17,"new beatitude, man stature, earth speed, art man, deed",6,1870
-18,"sky pretty, diamond coal, horse land, fill loneliness, coal",3,1870
-19,"lamb, street town, organ, grain barn, hell split",13,1870
-20,"spake, deed, hearken, wend, high seat",322,1870
-22,"pink white, butterfly, apple tree, garden wall, pink",24,1870
-24,"coo dove, coo, dove, baby, lullaby",2,1870
-25,"blind bird, build blind, chamber, city mouse, garden mouse",11,1870
-26,"burn strength, reply crucify, fall tarry, shame shade, godlike sorrow",1,1870
-27,"mocking bird, mocking, bird mocking, swing ivy, grim wan",3,1870
--1,"baby, calico, wuz, toy, child street",49,1880
-0,"midsummer, sleep little, weaver, boy little, small cloud",89,1880
-1,"shepherd, lordly, galley, olive, argent",84,1880
-2,"love heart, woman love, heart love, passionate, know love",100,1880
-3,"herd, thet, wus, lightnin, hoss",19,1880
-4,"thet, tew, thar, wus, clar",28,1880
-5,"bugle blow, bugle, whelp, child rise, demagogue",16,1880
-6,"tum, red drum, drum, rat tum, drum come",5,1880
-7,"picture story, live think, southward, frosted, maple",25,1880
-8,"come valley, valley come, dearie, thar, away",45,1880
-9,"forging, modern world, sword word, word king, world need",15,1880
-10,"life short, type world, old time, soothe serene, way soothe",56,1880
-11,"log, noble pilot, child maiden, steer, moor",32,1880
-12,"little handmaid, thistle, garment white, white maiden, maiden heart",23,1880
-13,"rich little, little lady, lily, doll, wee",48,1880
-14,"petal, buy rose, little dear, red rose, buy",26,1880
-15,"let lean, prison, sin, hideous prison, babe lie",45,1880
-16,"goblet, poor lady, whin, organ, end stranger",21,1880
-17,"fiddler dance, fiddler, let drunk, come time, grand",46,1880
-18,"pool sea, dearie home, home dearie, rain pool, old countrie",20,1880
-19,"mill, old fire, mill wheel, master twain, sing tree",26,1880
-20,"queen woof, tiger sleep, flesh fitting, wove strong, woof flame",2,1880
-21,"feller, camp night, mustang, cowboy, snore",3,1880
-22,"throstle, babe goeth, throstle sing, glad dove, dove golden",28,1880
-23,"gold hue, vine laugh, moccasin, grape vine, red chief",1,1880
-24,"dearie, child little, purple shoon, wan moon, crook",17,1880
-25,"room, window child, indian cabinet, slow hand, light gay",29,1880
-26,"flag red, white green, hat flag, girt come, glory search",2,1880
-27,"high swing, swing low, swing high, low breeze, waltz",24,1880
--1,"dey, hit, little boot, hyeah, dat",151,1890
-0,"good night, sleep come, moughty, soothe weary, weary eye",141,1890
-1,"broken flute, century come, long century, chaunte, roman",43,1890
-2,"love art, art love, honey jump, jump, jump honey",111,1890
-3,"hearse horse, lamb, hearse, coffin devil, horse coffin",26,1890
-4,"dat, dat mare, loot, tek, dey",74,1890
-5,"battle, crime, hero, native land, cheer nation",58,1890
-6,"soldier, sergeant, gun, bloomin, ave",60,1890
-7,"hit, little wee, hyeah, song way, den",87,1890
-8,"wanderer, good foot, vagrant, trail, marsh",129,1890
-9,"place lay, sea king, bird row, buy place, lay dead",9,1890
-10,"tune way, chime, ole man, man gittin, gittin gray",90,1890
-11,"port, boat, pilot, harbor, noon poppy",70,1890
-12,"badge, learn woman, alack day, dat, alack",30,1890
-13,"lady dance, gal, smilin, sweete, numberless dream",38,1890
-14,"bee, rose bloom, rose kiss, petal, kiss press",55,1890
-15,"pity woman, singin, fiddle, sin, blame",87,1890
-16,"dey, husband, dat, poor beggar, mother poet",52,1890
-17,"ouah, comrade heart, redeem world, love fellow, plan",85,1890
-18,"dear love, ave, barrick, beach, ocean",50,1890
-19,"yule, yule log, swing aroun, pip, dim hair",29,1890
-21,"old man, man smoke, sand man, like sand, little princess",7,1890
-22,"sap begin, robin, begin stir, sap, hot day",66,1890
-24,"comin, temple bell, dreamin town, man comin, wot understand",14,1890
-25,"wolf door, wolf, neighbor, spend month, banjo",59,1890
-26,"gladiator, hermit, voice listen, beast prey, maddened",4,1890
-27,"waiting love, weary waiting, know cage, waiting, gal",43,1890
--1,"man fit, guess sing, fit race, live hell, nod guess",7,1900
-0,"gown faery, dawn passeth, pinion fold, pale pinion, world tremble",26,1900
-1,"city sing, woman city, sing woman, child toy, sing sun",18,1900
-2,"cry song, word cry, leaf word, cruel wish, pay penalty",22,1900
-3,"gallow tree, gallow, drink gallow, tree drink, cow man",6,1900
-4,"hole wall, half bald, hollow fill, poke, wall wind",10,1900
-5,"sword clash, bless hand, blood crimson, oppose, damned crippled",10,1900
-6,"man pay, roam bygone, triumph scarlet, quicken prime, day quicken",5,1900
-7,"bough wither, wither wintry, wither tell, flake fly, house flake",8,1900
-8,"pluck rein, fox murmur, world bane, camp fire, trail",20,1900
-9,"ire sadness, bitterness, sadness, ire, clasp death",4,1900
-10,"worth dear, wine ghost, ghost yester, yester year, ending come",20,1900
-11,"water hear, land patriotism, significant red, tramp mount, bearing brine",3,1900
-12,"great queen, old way, folly, queen, grey rush",12,1900
-13,"dawn come, loveliness, pretty air, comb long, cry dawn",18,1900
-14,"petal rose, petal, garret, glamour, way rime",6,1900
-15,"gallant foe, foe veil, brute strength, strength labor, hand bidding",17,1900
-16,"world weaver, wolf pack, unlove, coax, inner",10,1900
-17,"grin, care cent, cent, pay bill, bill",11,1900
-18,"wee wind, avail booty, avail, wind search, noise water",7,1900
-19,"leafy light, waiting maid, marriage bed, light dim, hairy throng",2,1900
-21,"assent, true agree, passion path, pale mystery, supreme involve",1,1900
-22,"earth dew, dew rain, green wood, languish floweret, light frigid",4,1900
-24,"year moon, moon bright, imperturbable serenity, brain woman, craze hide",5,1900
-25,"homesick kind, ter, homesick, little log, log cabin",8,1900
-26,"tend beguile, scarce self, glory sure, fiction present, band autumn",3,1900
-27,"love wind, merry air, black wind, sing merry, bundle cloud",5,1900
--1,"mew, mammy, shop, room, git way",173,1910
-0,"dusk, room, fountain sing, park, smell",211,1910
-1,"second voice, flame appear, tap, praise magnify, fonder care",72,1910
-2,"love find, old love, know love, lady lip, love heart",148,1910
-3,"hog eyed, tap, hog, coffin, jaw peace",48,1910
-4,"youe, wuz, money, marry, pay",167,1910
-5,"flag, southland, banner, honour, army",70,1910
-6,"soldier, gun, tap, march, trench",59,1910
-7,"north land, boom, berry, frost, husking time",65,1910
-8,"trail, prairie, cliff, car, slope",117,1910
-9,"eldred, hoo doo, hoo, roman, christian",71,1910
-10,"shy year, sensitive shy, memory stand, dead grave, year know",68,1910
-11,"fish, boat, fare sailor, bully, old storm",44,1910
-12,"husband, knight, marriage, gardener, lawyer",78,1910
-13,"dancer, know dancer, lottery, immigrant, jewel",96,1910
-14,"petal, hoop, dong, pink, garden path",70,1910
-15,"hunger, starve, cry frenzy, frenzy strike, turkey",113,1910
-16,"violin, locket, room, husband, chair",101,1910
-17,"nature man, partial, reason, happiness, soul split",46,1910
-18,"paddle, salt, beach, pool, seaweed",55,1910
-19,"fiddle, little boy, silver string, road bridge, windmill",54,1910
-20,"golden king, beggar, battered tomb, palace yard, grandfather battered",3,1910
-21,"snuff box, old man, snuff, box, smoke young",8,1910
-22,"hoop, tick, wish spring, pink, narcissus",68,1910
-23,"canyon, wail moon, lose plain, avenge dead, tepee",4,1910
-24,"robarte, moon petal, body soul, lookin, cradle",48,1910
-25,"room, ther, boom, stair, unknown",102,1910
-26,"water land, little white, swim feel, sun flashing, white cat",5,1910
-27,"wind man, kite, sky fine, dancing sunny, howling rainy",58,1910
--1,"rabbit, good girl, tom, tortoise, elephant",162,1920
-0,"island sea, day come, swift night, lowing, bray",115,1920
-1,"small letter, ass, etruscan, scream, cypress",85,1920
-2,"heart break, know love, tell die, virgin, white love",141,1920
-3,"end town, wicket gate, squeak, lion, free serve",21,1920
-4,"sorry, sell, bitch, farm, telescope",101,1920
-5,"small letter, eagle, golden egg, turkey, iota small",20,1920
-6,"want soldier, soldier, civil war, mourn save, cream cake",17,1920
-7,"frost, fur, winter love, rain iron, brown fur",68,1920
-8,"old demon, frost face, mountain lion, pale face, lava",59,1920
-9,"elephant, tropical, royalty, tong, motto ich",22,1920
-10,"remember red, red warm, secret earth, vigorous, let forget",66,1920
-11,"fish, lily water, element, pike, submerge",27,1920
-12,"egg, lay egg, terrible beauty, big man, mistress",21,1920
-13,"salvia, fig, wattle, face oval, ripe fig",61,1920
-14,"geranium, blue geranium, grape, geranium blue, view geranium",40,1920
-15,"pale face, bat, hebrew, young hebrew, immune",96,1920
-16,"maple tree, poetess, harp woman, burial row, maple",58,1920
-17,"salvia, cabbage, dog fish, salvia flower, creed",38,1920
-18,"beach, sand toe, dune, little darling, hill sea",43,1920
-19,"chatter, hammer, maple, think boy, pond",29,1920
-21,"guard stop, beautiful manner, old man, think boat, card",7,1920
-22,"spring come, spring year, almond tree, bluebird, lilac",66,1920
-23,"universal cock, bristle pine, blazing tail, bristle point, bear blazing",1,1920
-24,"lizard, moon tonight, hurt old, moonlight burn, silver lizard",20,1920
-25,"cellar, room, attic, house stare, stair",41,1920
-26,"time man, sea prisoner, crumb pernicious, mortal healing, faith exceed",1,1920
-27,"bean stalk, wind shift, shift human, bean, stalk",24,1920
+-1,"pony, idiot boy, pony leg, lip burr, burr",3,1800
+0,"pony, bride, fearful, parrot, dame",110,1800
+1,"affection, stranger heart, trust, tenderness, earthly",42,1800
+2,"scene, midst, torrent, tone, cliff",139,1800
+3,"banner, hero, noble, fame, raim",138,1800
+4,"mind check, explore, wise brave, emptiness, throne peace",16,1800
+5,"come ocean, main, billow, greenwood, blue sea",45,1800
+6,"gas, soldier, banner, speak gas, battle",21,1800
+7,"tone, affection, pure, scene, earthly",61,1800
+8,"knight, scottish, castle, steed, squire",97,1800
+9,"ship, wedding guest, mast, green billow, billow",38,1800
+10,"battle, warrior, bow voice, banner, shield",41,1800
+11,"willow, wandering wind, willow sigh, sigh willow, rush wind",10,1800
+12,"mournful gift, hear save, blessing, forgive, raim",35,1800
+13,"fane, tomb, scene, shrine, midst",139,1800
+14,"breeze spring, vernal, joyous bird, primrose, fount",26,1800
+15,"church yard, grave stone, yon stone, kind lady, art leave",39,1800
+16,"yellow brass, bright yellow, dream time, grey stone, old grey",5,1800
+17,"tone, farewell, tomb, parting, hush",74,1800
+18,"ans, raim, wild dark, anselmo, depart farewell",18,1800
+19,"grandson, warrior, aisle, stranger, rolling sound",45,1800
+20,"cook crow, voice servant, mountain life, summon love, snow life",2,1800
+21,"hour nook, hollow deep, yon storm, hearth pour, wrong wrath",2,1800
+22,"blow free, morning wind, drive sword, chase glorious, chear illustrious",3,1800
+23,"tone, harp, midst, harmony, earthly",134,1800
+24,"let speak, torn breast, delightful shore, sheep raise, shore farm",18,1800
+25,"hammer, love minstrel, glorious vision, come listen, raim",8,1800
+26,"bring flower, odour, violet, lonely loneliest, loneliest flower",35,1800
+27,"brother prime, join brother, heart firm, wish hope, path flower",14,1800
+28,"raim, guilt, mercy, fearful, exit",68,1800
+29,"raim, ans, anselmo, sicilian, noble",21,1800
+30,"pure, fount, scene, rejoice, midst",80,1800
+31,"survivor hunting, limb utmost, burthen weighty, man glee, sick little",1,1800
+32,"soft star, star west, thing gentle, teach spell, midnight purple",26,1800
+33,"silent dark, roll repose, son silent, haired son, repose fair",25,1800
+-1,"camel, delightful valley, bonnet shape, paphian diamond, delightful",15,1810
+0,"favourite, bride, pair, present, matron",124,1810
+1,"life love, tie, love feel, feeling, virtuous",51,1810
+2,"crag, glen, precipice, cavern, cliff",71,1810
+3,"nation, victory, slave, foe, rebel",66,1810
+4,"cyprian, tyrant, virtue, misery, daemon",62,1810
+5,"boat, billow, soda water, azure sea, chasm",36,1810
+6,"battery, vicar, soldier, army, file",19,1810
+7,"pure, nourmahal, witching, gem, mirror",83,1810
+8,"foe, clan, knight, martial, gallant",115,1810
+9,"boat, ship, vessel, crew, mast",55,1810
+10,"glen, martial, yell, clansman, spearman",27,1810
+11,"rainbow, lightning, chariot cloud, sweet bud, dissolve rain",13,1810
+12,"silver pinion, pinion head, shed wave, wave silver, despair",30,1810
+13,"cyclop, silenus, throne, endymion, cave",264,1810
+14,"influence divine, child hour, divine child, lush, hedge",5,1810
+15,"orphan, human thing, ghost sweet, seek ghost, emotion come",13,1810
+16,"cenci, beatrice, orsino, guest, marzio",29,1810
+17,"calm habitation, habitation victim, offer calm, victim grief, grief slumber",34,1810
+18,"lucretia, cenci, beatrice, virtue, marriage",49,1810
+19,"bugle, lute, grove, pleasant lair, midnight orison",34,1810
+20,"sate mourning, wintry bough, thaw rain, bird sate, follow dead",9,1810
+23,"fountain, poet, cave, aereal, cavern",96,1810
+24,"beatrice, marzio, savella, judge, question",29,1810
+25,"poet, moral, reader, subject, present",80,1810
+26,"garden fair, destroy perfidy, marble basin, like lily, loose heart",10,1810
+27,"find fault, new creation, young people, come sigh, ambition",15,1810
+28,"beatrice, lucretia, crime, slave, orsino",141,1810
+29,"arena, throw ditch, arch pillar, gladiator, conquer",14,1810
+30,"azure, sphere, fountain, pure, isle",82,1810
+31,"appetite, size swell, mad blaspheme, look size, die despairing",2,1810
+32,"nightingale, moon rise, nourmahal, dare broad, bright whisper",23,1810
+33,"night day, noon descend, descend noon, second spirit, sound motion",16,1810
+-1,"come year, leg, round hear, pride power, war alarm",14,1820
+0,"deaf, bride, widow, stitch, porphyro",87,1820
+1,"double, eve morn, pray eve, revere raven, date bright",24,1820
+2,"trunk, hunter, solemn sound, bough, shady lofty",57,1820
+3,"slave reign, spread fame, man spoil, wear chain, little world",18,1820
+4,"double, pious, religion, opinion, sweetness double",16,1820
+5,"water green, billow, glide beautiful, weep brow, current",27,1820
+6,"serve king, soldier, battle, british, march",8,1820
+7,"lover forgive, chide lover, chide, know chide, nymph",33,1820
+8,"nag, hunt, leg, mob, stag",39,1820
+9,"billow, boat, shark, kingdom sea, duck",29,1820
+10,"deep wail, wail trumpet, afflicted warrior, beat muffled, trumpet beat",8,1820
+11,"roar rain, faint earth, fly hush, beauteous scene, grateful sound",9,1820
+12,"fancy dead, horrible throbbing, fever living, horrible, rest bed",10,1820
+13,"throne, marble, enormous, god, fairy",47,1820
+14,"season, lovely landscape, woo, cast shadow, soft red",15,1820
+15,"spirit daunt, ear place, sense mystery, daunt plain, fear sense",17,1820
+16,"guinea, pound, hit, cow, miss",45,1820
+17,"hand meet, honour, heart hand, solemn song, requiem",16,1820
+18,"single man, little english, hint warn, advance little, girl serve",14,1820
+19,"narrow glen, hasty stride, inmate, fearful death, guest",13,1820
+20,"winter cold, secret bough, ice, bough, outlast",8,1820
+21,"sackcloth, solemn air, home spread, aye shout, throw lighted",1,1820
+22,"sheep, uprise, cabbage, song save, scale rise",3,1820
+23,"lullaby, skylark wing, maiden angel, poet, skylark",37,1820
+24,"nose, beggar man, tooth, horrid, doctor",27,1820
+25,"design, etch, copper, bump, acid",17,1820
+26,"face rose, upturned face, fall upturned, dainty rise, upturned",12,1820
+27,"path year, step dame, year early, world change, virtue",17,1820
+28,"sooty, lifeless, pious, murder, guilty",25,1820
+29,"squabble, trusty, spur brace, startle din, bird pleasant",3,1820
+30,"eternal, earth air, firmament, beautiful cloud, earthly save",24,1820
+31,"man die, act goodness, age mark, innocent riper, accent weeping",2,1820
+32,"bust, blow elm, bell tale, elm lulling, sound lady",20,1820
+33,"chamber door, black throne, chamber, chilly snow, route obscure",17,1820
+-1,"german, door thrice, german town, bone carry, boil rice",9,1830
+0,"swamp dank, dank lone, rice swamp, dank, swamp",36,1830
+1,"western wave, daily life, art leave, sound heart, blooming",6,1830
+2,"hillside, valley, meadow, farmer, cobbler",40,1830
+3,"freedom, slave, slavery, flag, bondman",129,1830
+4,"creed, sin, man wrong, tradesman, old confessor",20,1830
+5,"prickly prong, prong, prickly, crab, leech",4,1830
+6,"fold wing, captain, tear turf, prowess avail, scarred knit",2,1830
+7,"pearl exceed, low cottage, heel know, brow sigh, precious gem",7,1830
+8,"constable, hunting man, hunting, hunter, rain face",25,1830
+9,"ship, skipper, feather carry, cart woman, carry cart",26,1830
+10,"ant, cross wrought, wrought mantle, dream wife, mantle wear",8,1830
+11,"cool dew, merciful bird, quench bring, drop cool, fiery pit",1,1830
+12,"save selfish, cost weak, hand gleaning, freedom cost, forbid boast",1,1830
+13,"elfin, sylph, flame wood, list mark, wood lamp",7,1830
+14,"shroud moss, sigh trench, eave mirthful, hour visioned, shard green",3,1830
+15,"boy feed, feed father, father kine, flower playmate, kindle coal",3,1830
+16,"shilling penny, shilling, shrewd common, let pound, end drawing",1,1830
+17,"robe wear, cordial, burn sunshine, kind friendly, spot friendship",3,1830
+18,"hay, watch picture, innocent surprise, warbler tear, hungry clothe",3,1830
+19,"preacher, indian, hermit, mill, goodwife",49,1830
+20,"golden corn, board bowl, absent seek, let vapid, changeful play",2,1830
+21,"wigwam, chief, scalp, squaw, lodge",11,1830
+22,"sweet mint, black bread, doom ring, mint, mint fair",2,1830
+23,"mind waste, origin, shine milder, suffer tear, silvery dew",4,1830
+24,"demon, fiend, garnish, hermit, husky",6,1830
+25,"need voice, perille, rear tall, preserve amber, deck patriot",3,1830
+26,"unrest admire, free sister, heart color, unquestione sight, heart mingling",3,1830
+27,"yon blue, hill sun, past life, blue hill, longing gaze",2,1830
+28,"slave, sin, mercy, bondman, gallow",38,1830
+29,"priest, drum bugle, wolf, cardinal, lackey",5,1830
+30,"greenness, strong work, water lean, man tree, bring old",12,1830
+32,"wanderer stormy, form sorrow, decline faithless, moonless sea, morning delight",1,1830
+33,"fairy, breast huge, break spot, yon placid, lantern pleasant",4,1830
+-1,"trap, vermin, ermine, woman chat, deep wash",16,1840
+0,"crone, psyche, glove, girl, babe",60,1840
+1,"art muse, vision old, old art, muse, garret",6,1840
+2,"answer echo, blow bugle, echo fly, slip bosom, bless narrow",16,1840
+3,"enemy fall, frank eye, break arm, turn spirit, renounce",6,1840
+4,"use weeping, life employ, counter, trial, high man",11,1840
+5,"green summer, coast find, furrow strong, overcast moment, opprest walk",4,1840
+6,"sharpen rusty, pen plain, dank plash, perchance guide, black dearth",1,1840
+7,"spot joy, write watch, affection house, hair wonder, strong task",18,1840
+8,"gallop, guilde, saddle horse, chief eye, hearted gentleman",24,1840
+9,"ship, grate ground, minute wait, pilot, run ship",6,1840
+10,"fight rouse, rouse hell, ripe fight, old king, clash arm",4,1840
+11,"moor, wind roar, strong love, arouse rapture, breast delight",3,1840
+12,"anguish, life humble, calm descend, captive raise, let serve",25,1840
+13,"new reign, vanish black, sole man, reach man, black sky",9,1840
+14,"divine glory, infancy opening, day infancy, source strange, past divine",1,1840
+15,"shore open, sit day, day think, tranquillity, change fire",6,1840
+16,"stay sake, waring, youe find, sensual mire, strike quay",4,1840
+17,"black mould, sad strange, life bliss, heart gather, cold earth",8,1840
+18,"glove, wise judge, noble, cause, princess",29,1840
+19,"acadian, rat, farmer, priest, prairie",48,1840
+20,"redeem toil, treasure serve, transient pleasure, toil quiet, charmed hallowed",1,1840
+21,"waring, floor splash, paint garret, grave hellenic, fresco paint",1,1840
+23,"glide past, past glide, leave ash, heart vain, time love",7,1840
+24,"cheat, factor, scarf, notice, rat",19,1840
+25,"steady hold, conceive dare, foot unknown, new dare, serve veil",3,1840
+26,"rose briar, briar, wild rose, briar friendship, brilliancy weep",2,1840
+27,"sink decay, pain woe, decay, freshness, gentler",5,1840
+28,"burn alive, roast, mean roast, wicked thumb, bid clap",13,1840
+29,"latian, brave day, lictor, dictator, spake",33,1840
+30,"view life, bosom glow, immortality long, real unreal, forget sullen",5,1840
+31,"conduct, nose, sharpen nail, possess large, nail file",83,1840
+32,"waken fly, fly waken, thought follow, die dream, waken",6,1840
+33,"little lamp, silence soft, trust constancy, sun transient, night rosy",3,1840
+-1,"machine, miracle, astronomer, shape arise, arise shape",66,1850
+0,"knight, damsel, lord, court, noble",136,1850
+1,"love let, free love, way love, trust talk, blank wall",44,1850
+2,"old hound, hound hill, grass, valley, bind old",74,1850
+3,"pioneer, announce, pennant, chant, nation",97,1850
+4,"unbelief, man woman, believe, present, person",110,1850
+5,"ebb, tide, ship, steamer, salt",43,1850
+6,"soldier, army, march, camp, brigade",42,1850
+7,"unfold, man unfold, golden girdle, come unfold, gold hem",39,1850
+8,"knight, knave, kitchen knave, damsel, kitchen",100,1850
+9,"ship, captain, port, cape, boat",37,1850
+10,"knight, sware, battle, beast, hilt",75,1850
+11,"art blind, wander lily, unhappy art, sad art, wind unhappy",14,1850
+12,"provide, balk account, sit look, balk, interior",51,1850
+13,"red heat, white heat, spider, tune tower, flower tune",54,1850
+14,"cuckoo, ditty love, shape leaf, heart shape, bush",18,1850
+15,"lime, sate, baby, filament, cage",34,1850
+16,"cousin, understand, sir, poet, pay",59,1850
+17,"absorb, love daughter, burial place, decease, coffin",38,1850
+18,"cousin, letter, marriage, girl, marry",130,1850
+19,"mower, holly, knight, nave, victual",24,1850
+20,"sweet year, bluebird robin, footstep wander, snowy hair, goose heron",8,1850
+21,"wigwam, beaver, lodge, doorway, arrow",85,1850
+22,"good mother, faded silk, turn wheel, knight, overthrow",14,1850
+23,"trumpeter, carol, theme, singer, poet",66,1850
+24,"old girl, knight, sir, juggle, parson",25,1850
+25,"poet, artist, critic, man woman, painter",84,1850
+26,"rose ready, ready clip, sing rose, rose moon, noon red",26,1850
+27,"recitative, idea age, happy hour, force fascination, minute second",19,1850
+28,"sin, personal, case, incapable, suffering",37,1850
+29,"brand let, let reign, clash brand, great lord, roman",6,1850
+30,"passage, animal, globe, divine, wonderful",96,1850
+31,"old bowl, stir sword, punch, jolly, honest brave",1,1850
+32,"nightingale, night late, young princess, vigil, princess",27,1850
+33,"coffin, love unrequited, arrive, goodwill, unrequited",22,1850
+-1,"come buy, buy come, lamb dove, girl age, blanket",6,1860
+0,"mill water, king daughter, come buy, goblin, mill",59,1860
+1,"eyelid, sweet love, little love, break little, dove",62,1860
+2,"wheat, lamb, valley, bleat, bosom false",19,1860
+3,"pennant, banner, hold kingdom, flag, flapping",40,1860
+4,"vanity, end man, man desire, god, desire burden",15,1860
+5,"crocodile, bear sea, dew dawn, hate thing, daughter dream",14,1860
+6,"brigade, soldier, march, veteran, hospital",18,1860
+7,"queen, eyelid, throat, kiss hair, sin",42,1860
+8,"smite spare, spare hand, opposite bank, day word, musical",8,1860
+9,"leaf wine, rise leaf, ship, silk flee, sail silk",20,1860
+10,"dead rid, warlock, ship, ale, rid",31,1860
+11,"leaf drop, year tremble, tremble reel, fly rain, rain care",8,1860
+12,"low place, sin, wish choose, eye foot, repent",28,1860
+13,"god, colony, roman, queen, forget sister",23,1860
+14,"stone fruit, sing sew, tree stain, core colour, grass",17,1860
+15,"babe, sleep sit, babe tiny, tiny babe, mouse lodge",16,1860
+16,"merry son, son come, bean, sunrise north, feather lead",12,1860
+17,"spice, life love, year cover, thought sting, thank life",25,1860
+18,"good luck, grow strong, loose account, patter board, word lock",30,1860
+19,"falcon, belfry, village clock, parlor, garden",24,1860
+20,"bear north, grow fat, summer dead, descend snow, winter screen",6,1860
+21,"picture fail, passive beauty, breast pin, deliberation, suggest",2,1860
+22,"fairest woman, dearest sorrow, chamber fairest, fairest, heart dearest",3,1860
+23,"dream sake, death whisper, nodding sheaf, clothe sweet, good swallow",29,1860
+24,"merry son, son come, come tell, wot, dear merry",18,1860
+25,"indolent reviewer, reviewer, indolent, awful light, conscience eye",8,1860
+26,"ringlet, bud, rosebud, strike bell, golden gay",33,1860
+27,"time peace, date bear, inure, write woman, answer pass",12,1860
+28,"flesh, sin, lust, sweet art, desire burden",35,1860
+29,"sexton, attire retinue, retinue knight, listen knock, sexton muttering",1,1860
+30,"splendid silent, bellow lightning, thunder bellow, silent sun, plateaus",8,1860
+32,"weep hold, vigil, respond, earth respond, respond kiss",11,1860
+33,"accustomed way, come happy, day morrow, fear hare, wax day",5,1860
+-1,"baby, motherless, stitch, cherry, whisky skin",65,1870
+0,"swim dead, sorrowful swim, clay, house die, little maiden",21,1870
+1,"noble lover, dye love, die starlight, circling ward, meet change",23,1870
+2,"mocking bird, tinkle, mocking, road follow, follow river",21,1870
+3,"nation, banner, day goddess, rise day, graf",26,1870
+4,"earth speed, new beatitude, heir, beatitude, shade enthrone",6,1870
+5,"penny purse, ferry, pouch net, purse ferry, ferry water",11,1870
+6,"boy come, gallant year, flag staff, soldier spot, come boy",9,1870
+7,"web, cushion, velvet chair, weave beautiful, beautiful web",24,1870
+8,"seek thimble, thimble, summon sit, smile soap, pursue fork",15,1870
+9,"laddie, ship, sailor sail, know sail, crew",15,1870
+10,"laughter pealing, touch heal, dim eyed, sand curse, courtier row",18,1870
+11,"crown wind, twist crown, wind flower, sing sigh, listen cry",9,1870
+12,"thought weary, young thought, cup fill, know need, weary heart",11,1870
+13,"toll, wear crown, toll bell, law faith, vaulted tomb",12,1870
+14,"butterfly, violet, blue violet, fashioned garden, cluck",32,1870
+15,"blind bird, lose summer, find treasure, treasure lose, build blind",21,1870
+16,"year long, preachin, pledge, good bye, come hill",4,1870
+17,"art silence, eternal rest, yesterday, sweet lose, sink eternal",25,1870
+18,"sharp look, venture tell, friendship venture, truth early, house order",5,1870
+19,"organ, stand abash, barn mill, grain barn, secret clay",12,1870
+20,"linnet, dig, cowslip, disrobe star, let milk",6,1870
+22,"spake, hearken, wend, high seat, abide",329,1870
+23,"soar, heavenly hill, poet, stately tread, song unsung",34,1870
+24,"thar, vast surprise, serve green, desperate bird, hell split",12,1870
+25,"dare paint, studio, easel, approval, eye hill",4,1870
+26,"garden, blush, blush rise, garden path, rise blush",34,1870
+27,"hail birth, swift slow, praise bless, short swift, narrow bier",12,1870
+28,"monk, monkish, answer come, dust moil, sin",12,1870
+29,"boon crown, blood godlike, surprise face, burn strength, tongue palsy",2,1870
+30,"sky comforter, noon flee, man stature, lily breast, surprise life",19,1870
+32,"coo dove, coo, dove, baby, sing dark",20,1870
+33,"mountain stand, patient star, watchman, nature sleep, crow fly",10,1870
+-1,"calico, wuz, child street, baby, wee",41,1880
+0,"thet, thar, little handmaid, goblet, garment white",29,1880
+1,"love heart, woman love, passionate, know love, love doubt",95,1880
+2,"come valley, herd, wus, peak, mustang",60,1880
+3,"bugle blow, bugle, hard good, good grievous, way manif",17,1880
+4,"fiddler dance, fiddler, let drunk, come time, class",38,1880
+5,"brook, high swing, little child, swing low, child little",41,1880
+6,"tum, red drum, drum, rat tum, drum come",4,1880
+7,"doll, rich little, little lady, goddess, jewel",60,1880
+8,"herd, fiddle, inglorious, cum, bull",12,1880
+9,"ship, sailor, log, noble pilot, sailing",24,1880
+10,"forging, stork, sword word, word king, slay dead",14,1880
+11,"weaver, shackle, live think, shackle bind, lion throate",29,1880
+12,"let lean, babe lie, dear babe, night dear, tempest assail",31,1880
+13,"marble, shepherd, goat, lordly, galley",59,1880
+14,"picnic, throstle, babe goeth, jine, throstle sing",24,1880
+15,"little toy, apple thorn, seed apple, fire nest, boy year",28,1880
+16,"whipping, thar, kick little, mother whipping, laugh kick",9,1880
+17,"waltz, soothe serene, way soothe, serene word, summer golden",38,1880
+18,"thet, wus, sot, patent, laugh air",11,1880
+19,"mill, mill wheel, mill stream, peach, leafage",8,1880
+20,"picture story, frosted, southward, colder, frosty",15,1880
+21,"gold hue, vine laugh, moccasin, grape vine, lily pad",1,1880
+22,"queen pray, bold wind, wove strong, woof flame, distaff slim",3,1880
+23,"small cloud, fair small, poet want, pip, dear little",26,1880
+24,"sez, kill thing, soul pain, man kill, old feller",14,1880
+25,"thet, art heart, lover art, stock thet, win wide",13,1880
+26,"petal, garden, buy rose, little dear, red rose",23,1880
+27,"life short, roving, outgrow, type world, roving light",31,1880
+28,"prison, hideous prison, gaol, prison wall, creek",20,1880
+29,"grave man, follow new, fruit spend, drunken grin, grin run",2,1880
+30,"feel clean, wait yonder, thing heedful, seed sheet, heedful hook",19,1880
+31,"thet, wus, chap, clar, tew",2,1880
+32,"dearie, midsummer, boy little, little tulip, midsummer day",34,1880
+33,"thing night, skeere, gallop, dead sky, dripping dropping",44,1880
+-1,"dey, little boot, hit, hyeah, dat",154,1890
+0,"alack day, lone love, swing aroun, poor beggar, alack",48,1890
+1,"love art, art love, honey jump, jump, jump honey",97,1890
+2,"comin, wanderer, valley, trail, wheat",132,1890
+3,"freedom, nation, badge, battle, praise",50,1890
+4,"ouah, comrade heart, land life, redeem world, love fellow",72,1890
+5,"waiting love, weary waiting, tide, waiting, gull",72,1890
+6,"soldier, sergeant, bloomin, gun, ave",57,1890
+7,"come swingin, dough, lady dance, swingin, sweet singing",35,1890
+8,"hearse horse, hearse, coffin hearse, coffin devil, stone jug",18,1890
+9,"ship, port, tide, sailor, boat",65,1890
+10,"young king, sea king, place lay, merry man, gale ply",15,1890
+11,"song way, know cage, dey, gal, cage bird",70,1890
+12,"fiddle, chune, uligion, bruised grain, blessid thing",77,1890
+13,"century come, long century, desire crown, calm burn, golden thing",19,1890
+14,"sap begin, begin stir, hot day, sap, robin",66,1890
+15,"wolf door, wolf, old apple, spend month, banjo",53,1890
+16,"loot, dat, hyeah, wid, gwine",43,1890
+17,"moughty lonely, moughty, cornel, broken flute, mourning",69,1890
+18,"dat, dat mare, mare, dey, git",46,1890
+19,"chime, gayly house, life gayly, gayly, pip",18,1890
+20,"hit, little wee, corn stalk, stalk fiddle, comin",50,1890
+23,"whistle bit, green gold, poet, song violet, cadence",63,1890
+24,"hold sin, sin hold, sin, look kind, candid man",59,1890
+25,"bough wear, pluck bough, folk good, old dear, poet",22,1890
+26,"rose bloom, rose kiss, kiss press, fair suppose, petal",42,1890
+27,"tune way, ole man, gittin gray, man gittin, singin tune",32,1890
+28,"haid, save boy, sin, singin, blame",41,1890
+29,"gladiator, hermit, stand row, voice listen, beast prey",6,1890
+30,"mammy hot, grain sand, mammy, seedling, leaflet",49,1890
+31,"tongue wood, shirt poison, drink shake, poison hurt, truth lamentable",2,1890
+32,"good night, dearie, yule, wid little, hit",48,1890
+33,"soothe weary, weary eye, sleep come, come soothe, throttle bar",51,1890
+-1,"man fit, nod guess, fit race, guess sing, live hell",6,1900
+0,"great queen, bride, husband, day dawn, queen",18,1900
+1,"cruel wish, pay penalty, long cruel, penalty woman, woo way",17,1900
+2,"pluck rein, fox murmur, world bane, log cabin, camp fire",27,1900
+3,"sword clash, bless hand, blood crimson, clash, oppose",7,1900
+4,"happy day, man know, reel carouse, mortality time, corpse cease",10,1900
+5,"wee wind, avail booty, avail, wind search, noise water",7,1900
+6,"man pay, roam bygone, triumph scarlet, quicken prime, stay hold",5,1900
+7,"dawn come, cry dawn, wound love, peach tree, garden peach",16,1900
+8,"curst sigh, learn foe, mould pass, breeze puzzled, glare fear",3,1900
+9,"water hear, wroth reasoning, fail broad, kerchief scarlet, hung smock",4,1900
+10,"cow man, sea think, gallow tree, open sea, pawn treasury",3,1900
+11,"bough wither, pretty air, wither tell, wither wintry, comb long",11,1900
+12,"homesick kind, homesick, great grief, grief joy, folly comfort",14,1900
+13,"city sing, woman city, sing woman, sing sun, fare laugh",4,1900
+14,"earth dew, dew rain, green wood, attire true, dawn unclose",5,1900
+15,"ending come, pass ending, merry air, ending, sing merry",5,1900
+16,"grin, pay bill, bill, cent, good time",4,1900
+17,"phantom linger, linger know, second death, know hope, oblivion",11,1900
+18,"man mad, folly, old way, stress strain, ruin home",9,1900
+19,"leafy light, waiting maid, priest, marriage bed, light dim",4,1900
+20,"house flake, flake fly, fly berry, grain cruel, frost encrust",7,1900
+23,"cry song, word cry, leaf word, bow vain, world tremble",12,1900
+24,"hind blood, lady know, code, husky, alder brake",10,1900
+25,"hole wall, child toy, half bald, hollow fill, epic",2,1900
+26,"loveliness, praise, heavy dream, hiding pass, lip hiding",5,1900
+27,"worth dear, ire sadness, night wonder, year twain, strange night",9,1900
+28,"gallow tree, gallow, drink gallow, gallant foe, foe veil",13,1900
+29,"pristine glow, dissolve pile, urn blow, spring host, house raise",3,1900
+30,"mortality throw, curve imperturbable, cleave gaze, meek shine, small shade",2,1900
+32,"stay branch, dawn passeth, dove beautiful, child branch, ocean white",8,1900
+33,"silence water, water star, twilight turn, glory shadow, list twilight",3,1900
+-1,"mew, cat, shop, boom, proud mysterious",143,1910
+0,"locket, violin, husband, garden, chair",107,1910
+1,"old love, love find, lady lip, know love, love heart",111,1910
+2,"grass, trail, prairie, branch, bough",135,1910
+3,"flag, nation, banner, southland, honour",60,1910
+4,"thief, man poor, nature man, bread, rich man",60,1910
+5,"paddle, salt, tide, fish, violet",83,1910
+6,"soldier, gun, trench, march, army",45,1910
+7,"dancer, know dancer, lottery, praise, princess",108,1910
+8,"hog eyed, tap, hog, coffin, british law",34,1910
+9,"ship, fare sailor, sailor, boat, old storm",36,1910
+10,"christian man, god, shield, christian, ale",56,1910
+11,"tap, boom, grass, king beggar, tulip narcissus",81,1910
+12,"frenzy strike, cry frenzy, fulfilment, patience patient, hunger",86,1910
+13,"robarte, god, yellow satin, cradle, body soul",38,1910
+14,"hoop, pink, petal, violet, little girl",69,1910
+15,"fiddle, cedar tree, sit cedar, narrow door, stair",82,1910
+16,"youe, marry, pay, dig grave, turkey",86,1910
+17,"look vain, tap, memory stand, dead grave, lay earth",72,1910
+18,"marry, wuz, husband, letter, divorce",95,1910
+19,"bridge morning, road bridge, windmill, candle, silver string",47,1910
+20,"north land, git way, run git, way run, north",34,1910
+21,"canyon, wail moon, avenge dead, lose plain, tepee",4,1910
+22,"beggar, palace yard, blood shot, shot eye, griffin",3,1910
+23,"thrush speckled, chaunte good, breast chaunte, harp, speckled breast",64,1910
+24,"ther, desert meet, barn, night clerk, epitaph",95,1910
+25,"rose peace, abbot, cane, artist, sit chair",28,1910
+26,"dong, petal, ding dong, ding, red rose",54,1910
+27,"foretell heart, young man, know mountain, childhood, untold history",33,1910
+28,"second voice, flame appear, second, hunger, game",52,1910
+29,"ding, workman, water land, blind eye, thing ding",4,1910
+30,"little son, sandal foot, praise magnify, ole, fruit vineyard",46,1910
+31,"snuff box, snuff, box, learn live, vase",2,1910
+32,"fountain sing, brown baby, night wind, sing cedar, dream peacock",61,1910
+33,"street lamp, geranium, keyhole, park, watch swan",102,1910
+-1,"good girl, great big, geranium, fur, tom",138,1920
+0,"egg, poetess, maple tree, teacher, cellar",53,1920
+1,"know love, white love, heart break, find foe, care heart",95,1920
+2,"grape, aspen, maple, frost face, mountain lion",76,1920
+3,"eagle, feather, golden egg, turkey, turkey cock",15,1920
+4,"small letter, salvia, salt tail, iota small, letter iota",37,1920
+5,"fish, beach, island sea, sand toe, dune",59,1920
+6,"whizz bang, ruck, whizz, bang, soldier",11,1920
+7,"fig, face oval, ripe fig, oval, weave pair",47,1920
+8,"wicket gate, stocking, big red, squeak, free serve",12,1920
+9,"ship, winter keel, spring town, keel calling, sailor",18,1920
+10,"elephant, royalty, run sweat, tong, goat",13,1920
+11,"bean stalk, wind shift, water rock, shift human, rain iron",41,1920
+12,"futile, chimney, little sin, peach, bitterness",69,1920
+13,"etruscan, cypress, roman, lava, raft",45,1920
+14,"lilac, spring year, bluebird, bluebird orchard, fall year",62,1920
+15,"tortoise, cellar, bat, round room, house stare",37,1920
+16,"rabbit, sell, believe, bitch, penny",51,1920
+17,"tell die, red warm, remember red, graf woman, drum tragedy",62,1920
+18,"end town, mother end, mistress, virgin, rise sweep",29,1920
+19,"jug, realist, nymph depart, girl star, pencil mark",15,1920
+20,"frost, winter love, blue jay, come winter, ghost yard",43,1920
+23,"golden tremor, silken cloth, let mock, dream silken, tremor",41,1920
+24,"trough, water trough, gnaw post, gnaw, grease",49,1920
+25,"small letter, letter, letter small, wattle, perception",30,1920
+26,"salvia, fig, almond tree, cock tail, tum",37,1920
+27,"old wrong, fern scented, famous ivory, hurt old, avenue wine",24,1920
+28,"pale face, hebrew, flesh, ass, young hebrew",59,1920
+29,"ass, obstacle, poet ending, mare dead, cloak float",5,1920
+30,"perfection, fig tree, sun socket, candle sun, builder",51,1920
+31,"guard stop, beautiful manner, man beautiful, slay son, topic comprehension",4,1920
+32,"swift night, night day, night ferry, good fellow, piano moan",45,1920
+33,"cry peacock, street lamp, turn wind, lot morrow, leaf turn",51,1920

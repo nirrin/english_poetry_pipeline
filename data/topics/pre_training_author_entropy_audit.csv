@@ -1,14 +1,14 @@
 decade,decade_int,n_chunks,n_authors,H_norm_chunks,H_norm_words,top_doc_author,top_doc_share,top_word_author,top_word_share,flag_imbalanced
-1800s,1800,1579,5,0.5204,0.5386,Felicia Hemans,0.7739,Felicia Hemans,0.7637,True
-1810s,1810,1713,5,0.798,0.8318,Percy Bysshe Shelley,0.5061,Percy Bysshe Shelley,0.4531,True
-1820s,1820,760,4,0.7539,0.7342,Thomas Hood,0.6118,Thomas Hood,0.634,True
+1800s,1800,1579,5,0.5204,0.5385,Felicia Hemans,0.7739,Felicia Hemans,0.7637,True
+1810s,1810,1712,5,0.7982,0.8318,Percy Bysshe Shelley,0.5058,Percy Bysshe Shelley,0.4531,True
+1820s,1820,759,4,0.7544,0.7342,Thomas Hood,0.6113,Thomas Hood,0.634,True
 1830s,1830,476,2,0.409,0.3839,John Greenleaf Whittier,0.9181,John Greenleaf Whittier,0.9251,True
-1840s,1840,480,6,0.943,0.8979,Robert Browning,0.2417,Robert Browning,0.3164,True
-1850s,1850,1798,9,0.8476,0.8772,Walt Whitman,0.3092,Walt Whitman,0.2255,True
-1860s,1860,693,7,0.9239,0.9265,Christina Rossetti,0.2843,Algernon Charles Swinburne,0.278,True
-1870s,1870,765,6,0.709,0.6701,William Morris,0.4484,William Morris,0.5342,True
-1880s,1880,924,8,0.984,0.9519,Ella Wheeler Wilcox,0.1753,Isabella Valancy Crawford,0.2051,True
-1890s,1890,1668,14,0.8179,0.8747,Paul Laurence Dunbar,0.2722,Paul Laurence Dunbar,0.2952,True
-1900s,1900,268,5,0.909,0.8892,Thomas Hardy,0.3769,Thomas Hardy,0.3444,True
-1910s,1910,2222,26,0.9049,0.904,Amy Lowell,0.1287,Amy Lowell,0.1754,False
-1920s,1920,1450,18,0.9631,0.9605,Sara Teasdale,0.1041,D. H. Lawrence,0.0983,False
+1840s,1840,486,6,0.941,0.8944,Robert Browning,0.251,Robert Browning,0.3255,True
+1850s,1850,1801,9,0.8485,0.8778,Walt Whitman,0.3087,Walt Whitman,0.2252,True
+1860s,1860,688,7,0.9259,0.9264,Christina Rossetti,0.2791,Algernon Charles Swinburne,0.278,True
+1870s,1870,879,6,0.8072,0.6746,William Morris,0.3902,William Morris,0.5326,True
+1880s,1880,919,8,0.9836,0.9519,Ella Wheeler Wilcox,0.1763,Isabella Valancy Crawford,0.2051,True
+1890s,1890,1741,14,0.8398,0.8747,Paul Laurence Dunbar,0.2596,Paul Laurence Dunbar,0.2952,True
+1900s,1900,264,5,0.91,0.8895,Thomas Hardy,0.3826,Thomas Hardy,0.3463,True
+1910s,1910,2216,26,0.9049,0.9039,Amy Lowell,0.1291,Amy Lowell,0.1753,False
+1920s,1920,1424,18,0.9624,0.9601,Sara Teasdale,0.106,D. H. Lawrence,0.099,False
