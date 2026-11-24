@@ -118,6 +118,36 @@ if raw_lower == "art" and pos in {"AUX", "VERB"}:
     continue  # Strip auxiliary verb use, keep substantive noun
 ```
 
+### 3.4 Dual-Layer Stopword Enforcement Architecture
+To guarantee that stop words cannot leak into topic representations, the pipeline applies stopword removal at **two independent defensive layers**:
+
+1. **Layer 1: Lemmatization-Time Filtering (`track_b_lemmatize_for_ctfidf`)**  
+   During spaCy processing, every candidate lemma stem and raw surface form is checked against `get_combined_stopwords()`:
+   ```python
+   all_stopwords = get_combined_stopwords()  # spaCy (326) | ARCHAIC (64) | PARATEXT (25)
+   if lemma in all_stopwords or raw_lower in all_stopwords:
+       continue
+   ```
+   This prevents stop words from entering the lemmatized documents (`lemma_chunk_text`) or contaminating the surface grounding counter (`lemma_to_surface`).
+
+2. **Layer 2: Vectorizer-Time Defense (`CleanCountVectorizer` in c-TF-IDF)**  
+   When BERTopic fits its c-TF-IDF keyword model, `build_clean_vectorizer()` explicitly configures `CountVectorizer(stop_words=sorted(list(get_combined_stopwords())))`:
+   ```python
+   vectorizer_model = build_clean_vectorizer()
+   # Confirms stop_words contains all 400+ modern, archaic, and paratext tokens
+   assert "thou" in vectorizer_model.stop_words
+   assert "canto" in vectorizer_model.stop_words
+   ```
+   This second line of defense guarantees that any n-gram formation or residual edge tokens are intercepted before c-TF-IDF scores are computed.
+
+3. **Standalone Utility Function (`remove_stopwords`)**  
+   Exported for ad-hoc token filtering across scripts:
+   ```python
+   from src.preprocessing import get_combined_stopwords, remove_stopwords
+   filtered_tokens = remove_stopwords(["thou", "hath", "loved", "the", "bright", "star"])
+   # Result: ['loved', 'bright', 'star']
+   ```
+
 ---
 
 ## 4. Stage 3: Gutenberg Paratext, Structural Residue & Roman Numerals

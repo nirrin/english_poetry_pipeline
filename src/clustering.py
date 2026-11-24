@@ -81,6 +81,12 @@ def fit_and_update_bertopic(
         prediction_data=True,
     )
     vectorizer_model = build_clean_vectorizer()
+    logger.info(
+        "Configured CleanCountVectorizer with %d explicit stopwords (max_df=%.2f, min_df=%d)...",
+        len(vectorizer_model.stop_words) if vectorizer_model.stop_words else 0,
+        vectorizer_model.max_df,
+        vectorizer_model.min_df,
+    )
     ctfidf_model = ClassTfidfTransformer(reduce_frequent_words=True, bm25_weighting=True)
 
     topic_model = BERTopic(

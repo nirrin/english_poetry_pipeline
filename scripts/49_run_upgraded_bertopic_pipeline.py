@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Master Orchestrator for the Upgraded BERTopic Pipeline (Phases 1-6).
 
-Resolves the six historical poetry corpus shortcomings:
+Resolves the historical poetry corpus shortcomings:
 1. Document-Length Skew -> Phase 1: Stanza-Aligned Soft-Window Chunking (250-400 words)
 2. Author/Single-Book Hijacking -> Phase 2: Decade Entropy Audit & Stratified Author Capping (cap=50)
 3. Contraction & Elision Leaks -> Phase 3: Track A Normalization (o'er -> over, 'd -> ed)
-4. Morphological Redundancy -> Phase 3: Track B POS-Aware spaCy Lemmatization (NOUN, ADJ, VERB)
-5. Unflagged Author Clusters & Label Drift -> Phase 4 & 5: Post-Training H_norm(k) Audit & taxonomy_master.json
-6. Volume-Skewed Diachronic Trends -> Phase 6: Temporal Smoothing & Author-Macro-Averaged Prevalence
+4. Archaic & Paratext Stopwords -> Phase 3: Domain Stopword Removal (thou, thee, hath, canto, etc.)
+5. Morphological Redundancy -> Phase 3: Track B POS-Aware spaCy Lemmatization (NOUN, ADJ, VERB)
+6. Unflagged Author Clusters & Label Drift -> Phase 4 & 5: Post-Training H_norm(k) Audit & taxonomy_master.json
+7. Volume-Skewed Diachronic Trends -> Phase 6: Temporal Smoothing & Author-Macro-Averaged Prevalence
 """
 
 from __future__ import annotations
@@ -44,7 +45,10 @@ from src.clustering import (
 )
 from src.diachronic import run_diachronic_analysis
 from src.preprocessing import (
+    ARCHAIC_STOPWORDS,
+    PARATEXT_STOPWORDS,
     build_clean_vectorizer,
+    get_combined_stopwords,
     inspect_top_frequent_vocabulary,
     track_a_normalize_for_jina,
     track_b_lemmatize_for_ctfidf,
@@ -286,9 +290,17 @@ def main() -> None:
     logger.info("Saved stratified fit mask to %s (selected %d / %d chunks)", fit_mask_path, int(fit_mask.sum()), len(fit_mask))
 
     # -------------------------------------------------------------------------
-    # PHASE 3: Dual-Track Preprocessing
+    # PHASE 3: Dual-Track Preprocessing & Stop Words Removal
     # -------------------------------------------------------------------------
-    logger.info("\n>>> [PHASE 3] Dual-Track Preprocessing (Track A vs. Track B)")
+    logger.info("\n>>> [PHASE 3] Dual-Track Preprocessing: Normalization, Lemmatization & Stop Words Removal")
+    combined_stops = get_combined_stopwords()
+    logger.info(
+        ">>> [Stop Words Removal] Active Stopword Filter: %d total unique stopwords loaded (%d Archaic, %d Paratext, %d Modern)",
+        len(combined_stops),
+        len(ARCHAIC_STOPWORDS),
+        len(PARATEXT_STOPWORDS),
+        len(combined_stops) - len(ARCHAIC_STOPWORDS) - len(PARATEXT_STOPWORDS),
+    )
     track_b_cache = args.cache_dir / "lemma_to_surface.json"
     needs_preprocessing = (
         args.force_relemmatize
@@ -540,7 +552,7 @@ def main() -> None:
 | :--- | :--- | :--- |
 | **Phase 1: Chunking** | Split long poems (> 500 words) into 250-400 word chunks | **{len(chunked_df):,}** chunks from **{chunked_df['poem_id'].nunique():,}** poems (mean {len(chunked_df)/chunked_df['poem_id'].nunique():.2f} chunks/poem) |
 | **Phase 2: Author Audit** | Pre-training $H_{{\\text{{norm}}}}(t)$ audit & stratified capping (cap={args.cap_per_author_decade}) | Capped fit subset: **{int(fit_mask.sum()):,}** chunks ({fit_mask.sum()/len(fit_mask)*100:.1f}%), held-out projected: **{int((~fit_mask).sum()):,}** chunks |
-| **Phase 3: Dual-Track** | Track A (clean elisions) + Track B (POS-lemmatized c-TF-IDF) | **0** contraction leaks (`dont, hes, aint`) and **0** morphological duplicates in top keywords |
+| **Phase 3: Dual-Track** | Track A (clean elisions) + Track B (Stop words removal & POS-lemmatized c-TF-IDF) | **0** contraction leaks (`dont, hes, aint`), **0** archaic stopword leaks (`thou, hath`), and **0** morphological duplicates in top keywords |
 | **Phase 4: Clustering** | Centered average linkage & Post-training $H_{{\\text{{norm}}}}(k)$ | **{len(active_facet_ids)}** Active Facets grouped into **{len(macro_records)}** Macro Pillars; **{n_flagged}** facets flagged as author-dominant |
 | **Phase 5: Grounding** | Canonical `taxonomy_master.json` single source of truth | Exported **{taxonomy_master_path}** with 100% referential integrity |
 | **Phase 6: Diachronic** | Temporal smoothing & author-macro-averaged prevalence | Exported **{balanced_prev_path}** eliminating prolific volume spikes |

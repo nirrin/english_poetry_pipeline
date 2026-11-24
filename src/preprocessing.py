@@ -17,7 +17,7 @@ from __future__ import annotations
 import logging
 import re
 from collections import Counter, defaultdict
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Dict, List, Optional, Set, Tuple, Union
 
 from sklearn.feature_extraction.text import CountVectorizer
 
@@ -106,6 +106,33 @@ def get_spacy_model():
         import spacy
         _NLP_MODEL = spacy.load("en_core_web_sm", disable=["parser", "ner"])
     return _NLP_MODEL
+
+
+def get_combined_stopwords() -> Set[str]:
+    """Return the complete unified set of modern (spaCy), archaic, and paratext stopwords."""
+    nlp = get_spacy_model()
+    return set(nlp.Defaults.stop_words) | ARCHAIC_STOPWORDS | PARATEXT_STOPWORDS
+
+
+def remove_stopwords(
+    text_or_tokens: Union[str, List[str]],
+    custom_stopwords: Optional[Set[str]] = None,
+) -> Union[str, List[str]]:
+    """Explicitly strip all domain and standard stopwords from a text string or token list.
+
+    Args:
+        text_or_tokens: Input string or list of tokens.
+        custom_stopwords: Optional override set of stopwords. Defaults to get_combined_stopwords().
+
+    Returns:
+        Filtered string or list of tokens without stopwords.
+    """
+    stopwords = custom_stopwords if custom_stopwords is not None else get_combined_stopwords()
+    if isinstance(text_or_tokens, str):
+        words = text_or_tokens.split()
+        filtered = [w for w in words if w.lower() not in stopwords]
+        return " ".join(filtered)
+    return [w for w in text_or_tokens if str(w).lower() not in stopwords]
 
 
 def _expand_past_elision(match: re.Match) -> str:
@@ -270,10 +297,17 @@ def build_clean_vectorizer(
     min_df: int = 1,
     max_df: float = 0.95,
     ngram_range: Tuple[int, int] = (1, 2),
+    stop_words: Optional[Union[str, List[str], Set[str]]] = None,
 ) -> CleanCountVectorizer:
-    """Convenience constructor for CleanCountVectorizer with standard hyperparameters."""
+    """Convenience constructor for CleanCountVectorizer with standard hyperparameters and explicit stop words."""
+    if stop_words is None:
+        stop_words = sorted(list(get_combined_stopwords()))
+    elif isinstance(stop_words, set):
+        stop_words = sorted(list(stop_words))
+
     return CleanCountVectorizer(
         min_df=min_df,
         max_df=max_df,
         ngram_range=ngram_range,
+        stop_words=stop_words,
     )

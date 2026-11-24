@@ -20,6 +20,8 @@ from src.author_audit import (
 from src.preprocessing import (
     CleanCountVectorizer,
     build_clean_vectorizer,
+    get_combined_stopwords,
+    remove_stopwords,
     track_a_normalize_for_jina,
     track_b_lemmatize_for_ctfidf,
 )
@@ -158,6 +160,29 @@ def test_track_b_lemmatize_for_ctfidf():
     assert "art" in doc1  # preserved noun 'art'
     assert "noble" in doc1
     assert "king" in doc1
+
+
+def test_stopwords_removal():
+    stops = get_combined_stopwords()
+    assert "thou" in stops
+    assert "thee" in stops
+    assert "hath" in stops
+    assert "canto" in stops
+    assert "gutenberg" in stops
+    assert "you" in stops
+
+    raw_tokens = ["thou", "hath", "loved", "the", "bright", "star", "canto", "one"]
+    filtered = remove_stopwords(raw_tokens)
+    assert "thou" not in filtered
+    assert "hath" not in filtered
+    assert "canto" not in filtered
+    assert "bright" in filtered
+    assert "star" in filtered
+
+    vec = build_clean_vectorizer()
+    assert vec.stop_words is not None
+    assert "thou" in vec.stop_words
+    assert "canto" in vec.stop_words
 
 
 def test_clean_count_vectorizer():
