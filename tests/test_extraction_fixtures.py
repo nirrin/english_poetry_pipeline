@@ -1214,6 +1214,172 @@ def test_hood_volunteer_restored_across_epigraph():
     assert not any("LOVER'S PROGRESS" in t.upper() for _, _, t in segments)
 
 
+def test_crane_black_riders_all_68_poems():
+    """Verify PG #40786 (Crane: The Black Riders) extracts all 68 poems via monotonic Roman sequence."""
+    body_path = BODIES_DIR / "pg40786.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "40786", "title": "The Black Riders, and Other Lines", "author": "Stephen Crane"}
+    segments = parse_book_lines(lines, book_meta)
+
+    assert len(segments) == 68, f"Expected 68 poems in The Black Riders, got {len(segments)}"
+    # First poem: Black Riders came from the sea (lines 28-35)
+    s1, e1, t1 = segments[0]
+    assert s1 == 28 and e1 == 35 and t1 == "1"
+    text1 = "\n".join(lines[s1-1:e1])
+    assert "Black Riders came from the sea." in text1
+    assert "Thus the ride of Sin." in text1
+
+    # Third poem: In the desert / I saw a creature, naked, bestial
+    s3, e3, t3 = segments[2]
+    assert s3 == 54 and t3 == "3"
+    text3 = "\n".join(lines[s3-1:e3])
+    assert "In the desert" in text3
+
+    # Last poem: 68
+    s68, e68, t68 = segments[67]
+    assert s68 == 1159 and t68 == "68"
+    text68 = "\n".join(lines[s68-1:e68])
+    assert "A spirit sped" in text68
+
+
+def test_crane_war_is_kind_segmented():
+    """Verify PG #9870 (Crane: War is Kind) extracts 28 poems, excluding Will Bradley credit."""
+    body_path = BODIES_DIR / "pg9870.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "9870", "title": "War is Kind", "author": "Stephen Crane"}
+    segments = parse_book_lines(lines, book_meta)
+
+    assert len(segments) == 28, f"Expected 28 poems in War is Kind, got {len(segments)}"
+    assert not any("Will Bradley" in t for _, _, t in segments)
+
+    # First poem: War Is Kind
+    assert segments[0][2] == "War Is Kind"
+    assert segments[0][0] == 25 and segments[0][1] == 59
+    assert "Do not weep, maiden, for war is kind." in lines[segments[0][0]-1]
+
+    # Intrigue sequence
+    intrigue = [s for s in segments if s[2] == "Intrigue"]
+    assert len(intrigue) == 1
+    assert intrigue[0][0] == 587 and intrigue[0][1] == 859
+
+
+def test_rossetti_sing_song_all_126_nursery_rhymes():
+    """Verify PG #76703 (Christina Rossetti: Sing-Song) extracts all 126 nursery rhymes."""
+    body_path = BODIES_DIR / "pg76703.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "76703", "title": "Sing-Song: A Nursery Rhyme Book", "author": "Christina Rossetti"}
+    segments = parse_book_lines(lines, book_meta)
+
+    assert len(segments) == 126, f"Expected 126 nursery rhymes in Sing-Song, got {len(segments)}"
+
+    # First poem: Angels at the foot
+    s1, e1, t1 = segments[0]
+    assert s1 == 279 and e1 == 282 and "Angels at the foot" in t1
+    assert "Angels at the foot," in lines[s1-1]
+
+    # Two-stanza poem: Love me,—I love you
+    s2, e2, t2 = segments[1]
+    assert s2 == 284 and e2 == 292 and "Love me" in t2
+    text2 = "\n".join(lines[s2-1:e2])
+    assert "Love me, my baby;" in text2
+    assert "Mother’s arms under you," in text2
+
+    # Final nursery rhyme: Lie a-bed
+    s_last, e_last, t_last = segments[-1]
+    assert s_last == 1518 and e_last == 1523 and "Lie a-bed" in t_last
+
+
+def test_frost_north_of_boston_the_pasture_restored():
+    """Verify PG #3026 (Frost: North of Boston) includes introductory poem The Pasture (17 poems total)."""
+    body_path = BODIES_DIR / "pg3026.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "3026", "title": "North of Boston", "author": "Robert Frost"}
+    segments = parse_book_lines(lines, book_meta)
+
+    assert len(segments) == 17, f"Expected 17 poems in North of Boston, got {len(segments)}"
+    # The Pasture must be the first poem (lines 25-34), ending before CONTENTS at line 37
+    s_p, e_p, t_p = segments[0]
+    assert t_p == "The Pasture"
+    assert s_p == 25 and e_p == 34
+    assert "I'M going out to clean the pasture spring;" in lines[s_p+1]
+    assert "I sha'n't be gone long.--You come too." in lines[e_p-1]
+
+    # Next poem is Mending Wall
+    assert segments[1][2] == "Mending Wall"
+    assert segments[1][0] == 59
+
+
+def test_mckay_poetry_and_exhortation_restored():
+    """Verify PG #64989 (McKay: Harlem Shadows) retains sonnet Poetry and Exhortation: Summer, 1919."""
+    body_path = BODIES_DIR / "pg64989.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "64989", "title": "Harlem Shadows", "author": "Claude McKay"}
+    segments = parse_book_lines(lines, book_meta)
+
+    assert len(segments) == 74, f"Expected 74 poems in Harlem Shadows, got {len(segments)}"
+    assert segments[0][2] == "The Easter Flower" and segments[0][0] == 354
+
+    poetry = [s for s in segments if s[2] == "Poetry"]
+    assert len(poetry) == 1, "Poetry sonnet missing"
+    assert poetry[0][0] == 1459 and poetry[0][1] == 1475
+    text_p = "\n".join(lines[poetry[0][0]-1:poetry[0][1]])
+    assert "Sometimes I tremble like a storm-swept flower," in text_p
+
+    exh = [s for s in segments if "Exhortation" in s[2]]
+    assert len(exh) == 1, "Exhortation: Summer, 1919 missing"
+    assert exh[0][0] == 1316 and exh[0][1] == 1347
+
+
+def test_pound_mauberley_clean_first_poem():
+    """Verify PG #23538 (Pound: Hugh Selwyn Mauberley) excludes TOC line 'V. _Medallion_'."""
+    body_path = BODIES_DIR / "pg23538.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "23538", "title": "Hugh Selwyn Mauberley", "author": "Ezra Pound"}
+    segments = parse_book_lines(lines, book_meta)
+
+    assert len(segments) == 8, f"Expected 8 poems in Hugh Selwyn Mauberley, got {len(segments)}"
+    first_title = segments[0][2]
+    assert "Medallion" not in first_title
+    assert "Ode Pour Selection" in first_title
+    assert segments[0][0] == 82
+
+
+def test_byron_childe_harold_contents_excluded():
+    """Verify PG #5131 (Byron: Childe Harold) starts at line 32, excluding List of Contents."""
+    body_path = BODIES_DIR / "pg5131.txt"
+    assert body_path.is_file()
+    lines = body_path.read_text(encoding="utf-8").splitlines()
+    book_meta = {"pg_id": "5131", "title": "Childe Harold's Pilgrimage", "author": "Lord Byron"}
+    segments = parse_book_lines(lines, book_meta)
+
+    assert len(segments) == 1
+    assert segments[0][0] == 32
+    assert "Not in those climes where I have late been straying," in lines[35]
+
+
+def test_scott_thoreau_colophons_truncated():
+    """Verify PG #4010 (Marmion) and PG #59988 (Thoreau) cut off printer colophons and footnotes."""
+    # Scott Marmion
+    lines_scott = (BODIES_DIR / "pg4010.txt").read_text(encoding="utf-8").splitlines()
+    segs_scott = parse_book_lines(lines_scott, {"pg_id": "4010", "title": "Marmion"})
+    assert segs_scott[-1][1] == 7063
+    assert not any("Cassell & Company" in lines_scott[s-1:e] for s, e, _ in segs_scott)
+
+    # Thoreau Poems of Nature
+    lines_thoreau = (BODIES_DIR / "pg59988.txt").read_text(encoding="utf-8").splitlines()
+    segs_thoreau = parse_book_lines(lines_thoreau, {"pg_id": "59988", "title": "Poems of Nature"})
+    assert segs_thoreau[-1][1] == 2238
+    assert not any("CONSTABLE" in lines_thoreau[s-1:e] for s, e, _ in segs_thoreau)
+    assert not any("FOOTNOTES:" in lines_thoreau[s-1:e] for s, e, _ in segs_thoreau)
+
+
+
 
 
 

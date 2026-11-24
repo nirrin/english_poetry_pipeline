@@ -44,7 +44,7 @@ def test_parquet_schema_and_column_integrity(poems_df: pd.DataFrame):
         "poem_first_publication_year",
     ]
     assert poems_df.columns.tolist() == expected_cols
-    assert len(poems_df) == 8904
+    assert len(poems_df) == 9128
 
     # Check non-null constraints
     for col in expected_cols:

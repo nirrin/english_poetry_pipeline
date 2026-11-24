@@ -94,7 +94,7 @@ DISCARD_HEADINGS = {
     # Publisher & printer paratext, bibliographies & collection section dividers
     'FREDERICK A. STOKES COMPANY', 'PRINTED AT THE COMPLETE PRESS', 'THE COMPLETE PRESS',
     'PRINTED IN ENGLAND AT', 'PRINTED IN ENGLAND', 'PRINTED BY',
-    'PROSE', 'POETRY', 'SOME BOOKS BY AMY LOWELL', 'SOME BOOKS', 'CHATTO & WINDUS',
+    'PROSE', 'SOME BOOKS BY AMY LOWELL', 'SOME BOOKS', 'CHATTO & WINDUS',
     'WRITTEN AT THE LYCEUM THEATRE', 'PART ONE', 'PART TWO', 'PART THREE', 'PART FOUR', 'PART FIVE',
     'BOOK ONE', 'BOOK TWO', 'BOOK THREE', 'BOOK FOUR', 'BOOK FIVE',
     'FIRST PART', 'SECOND PART', 'THIRD PART', 'SECTION ONE', 'SECTION TWO',
@@ -140,6 +140,11 @@ START_LINE_OVERRIDES: Dict[str, int] = {
     '70543': 163,    # Countee Cullen: Color starts line 164 To You Who Read My Book (skips title/copyright/dedication/TOC)
     '18242': 75,     # Bliss Carman: Behind the Arras starts line 78 (skips title/copyright/TOC/dedication leaf)
     '4399': 34,      # Edna St. Vincent Millay: A Few Figs from Thistles skips permissions note lines 26-31
+    '3026': 25,      # Robert Frost: North of Boston starts line 25 THE PASTURE (skips TOC at line 37)
+    '23538': 82,     # Ezra Pound: Hugh Selwyn Mauberley starts line 82 E.P. ODE POUR SELECTION (skips TOC lines 46-77)
+    '5131': 32,      # Lord Byron: Childe Harold's Pilgrimage starts line 32 TO IANTHE (skips List of Contents lines 21-27)
+    '64989': 354,    # Claude McKay: Harlem Shadows starts line 354 THE EASTER FLOWER (skips Eastman Intro & Author's Word)
+    '9870': 25,      # Stephen Crane: War is Kind starts line 25 (skips Drawings by Will Bradley credit)
 }
 
 END_LINE_OVERRIDES: Dict[str, int] = {
@@ -165,6 +170,8 @@ END_LINE_OVERRIDES: Dict[str, int] = {
     '841': 6650,     # Amy Lowell: Men, Women and Ghosts cuts off Some Books by Amy Lowell & Prose bibliography lines 6651-6682
     '25153': 4284,   # Longfellow: Tales of a Wayside Inn cuts off Ticknor and Fields 1330-line publisher catalog lines 4285-5621
     '72985': 1790,   # W. B. Yeats: The Tower cuts off trailing NOTES prose endnotes lines 1791-1845
+    '4010': 7064,    # Walter Scott: Marmion cuts off Cassell & Company colophon lines 7065-7070
+    '59988': 2239,   # Henry David Thoreau: Poems of Nature cuts off Constable colophon & footnotes lines 2240-2302
 }
 
 EMBEDDED_LONG_POEMS: Dict[str, List[Tuple[int, int, str]]] = {
@@ -243,7 +250,7 @@ def is_discard_heading(c: str) -> bool:
     if re.match(r'^(?:CHARLOTTE\s+PORTER|HELEN\s+A\.?\s+CLARKE)\b', c_upper):
         return True
     if any(c_upper.startswith(prefix) for prefix in (
-        'NOTES ON', 'NOTE ON', 'COPYRIGHT', 'BY ', 'CHORUS',
+        'NOTES ON', 'NOTE ON', 'COPYRIGHT', 'BY ', 'DRAWINGS BY', 'CHORUS',
         'INDEX ', 'ERRATA', 'ADVERTISEMENT', 'PREFACE', 'MEMOIR', 'LIFE OF',
         'TRANSCRIBER', 'DRAMATIS PERSONA', 'ANNOTATION', 'CRITICAL ANNOTATION', 'ANNOTATIONS ON'
     )):
@@ -382,14 +389,21 @@ def numbered_poem_sequence_headings(lines: List[str], start_idx: int, end_idx: i
         number = ROMAN_NUMS.get(label)
         if number is not None and re.fullmatch(r"[IVXLCDM]+", label):
             markers.append((i, number))
-    if len(markers) < 20 or markers[0][1] != 1:
+    if len(markers) < 20:
         return None
-    if any(number != index + 1 for index, (_, number) in enumerate(markers)):
+    # Extract strictly increasing consecutive sequence starting at 1
+    seq_markers = []
+    expected = 1
+    for pos, num in markers:
+        if num == expected:
+            seq_markers.append((pos, num))
+            expected += 1
+    if len(seq_markers) < 20:
         return None
     # Reject accidental numeric lists and long-form divisions by requiring
     # short, verse-rich units throughout the run.
-    for index, (position, _) in enumerate(markers):
-        stop = markers[index + 1][0] if index + 1 < len(markers) else end_idx
+    for index, (position, _) in enumerate(seq_markers):
+        stop = seq_markers[index + 1][0] if index + 1 < len(seq_markers) else end_idx
         unit_lines = [line.strip() for line in lines[position + 1:stop] if line.strip()]
         verse_lines = [line for line in unit_lines if is_verse_line(line)]
         if len(verse_lines) < 3 or len(" ".join(unit_lines).split()) < 15:
@@ -398,7 +412,7 @@ def numbered_poem_sequence_headings(lines: List[str], start_idx: int, end_idx: i
             return None
 
     headings = []
-    for position, number in markers:
+    for position, number in seq_markers:
         title = str(number)
         cursor = position + 1
         while cursor < end_idx and not lines[cursor].strip():
@@ -513,6 +527,71 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
         if e_line - s_line >= 5:
             return [(s_line, e_line, book_meta.get('title', 'Untitled'))]
 
+    # Special case: Stephen Crane (pg9870) War Is Kind - 27 untitled lyrics + Intrigue sequence
+    if pg_id == '9870':
+        delims = [start_body_idx]
+        for idx in range(start_body_idx + 1, min(end_body_idx, len(body_lines))):
+            line_idx = body_lines[idx].strip()
+            if line_idx == 'INTRIGUE':
+                delims.append(idx)
+                break
+            if idx >= 3 and not body_lines[idx-1].strip() and not body_lines[idx-2].strip() and not body_lines[idx-3].strip() and line_idx:
+                delims.append(idx)
+        results = []
+        for k in range(len(delims)):
+            p_start = delims[k] + 1
+            p_end = delims[k+1] if k + 1 < len(delims) else end_body_idx
+            while p_start <= p_end and not body_lines[p_start - 1].strip():
+                p_start += 1
+            while p_end >= p_start and not body_lines[p_end - 1].strip():
+                p_end -= 1
+            if k == 0:
+                title = 'War Is Kind'
+            elif k == len(delims) - 1:
+                title = 'Intrigue'
+            else:
+                raw_t = body_lines[delims[k]].strip().strip('"“\'‘')
+                title = re.sub(r'[,:;\.\-\—]+$', '', raw_t)
+            results.append((p_start, p_end, title))
+        return results
+
+    # Special case: Christina Rossetti (pg76703) Sing-Song: A Nursery Rhyme Book - 126 nursery rhymes indexed in TOC
+    if pg_id == '76703':
+        toc = [body_lines[j].strip() for j in range(24, 278) if body_lines[j].strip() and body_lines[j].strip() != 'CONTENTS']
+        def norm_lyric(s):
+            s = s.replace('’', "'").replace('‘', "'")
+            s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode('ascii').lower()
+            s = re.sub(r'[^a-z0-9]+', ' ', s).strip()
+            s = s.replace('jives', 'lives')
+            s = re.sub(r'\b1\b', 'one', s)
+            s = re.sub(r'\b2\b', 'two', s)
+            s = re.sub(r'bright eye[ds]', 'bright', s)
+            s = re.sub(r'\bcrying my little on\b', 'crying my little one', s)
+            return s
+        matched = []
+        for item in toc:
+            n_item = norm_lyric(item)
+            for idx in range(278, len(body_lines)):
+                bl = body_lines[idx].strip()
+                if not bl:
+                    continue
+                n_bl = norm_lyric(bl)
+                if n_bl.startswith(n_item) or n_item.startswith(n_bl):
+                    if idx == 0 or not body_lines[idx - 1].strip():
+                        matched.append((idx + 1, item))
+                        break
+        matched.sort(key=lambda x: x[0])
+        results = []
+        for k, (pos, title) in enumerate(matched):
+            p_start = pos
+            p_end = matched[k+1][0] - 1 if k + 1 < len(matched) else end_body_idx
+            while p_start <= p_end and not body_lines[p_start - 1].strip():
+                p_start += 1
+            while p_end >= p_start and not body_lines[p_end - 1].strip():
+                p_end -= 1
+            results.append((p_start, p_end, title))
+        return results
+
     # Heading-based segmentation
     headings = []
     i = start_body_idx
@@ -606,9 +685,11 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
         if re.match(r'^[A-Z][a-z]+\._\s+[A-Z]', s):
             i += 1
             continue
-        if re.match(r'^(?!FRAGMENT\b)(?:[A-Z\s]{2,20})\s*:\s*[A-Z]', s):
-            i += 1
-            continue
+        if ':' in s and re.match(r'^(?!FRAGMENT\b)(?:[A-Z\s]{2,20})\s*:\s*[A-Z]', s):
+            after_col = s.split(':', 1)[1].strip()
+            if (after_col.endswith(('.', '!', '?')) or len(after_col.split()) >= 4) and not re.search(r'\b(18\d\d|19\d\d|20\d\d|CANTO|SONNET|BALLAD|ODE|PART|BOOK)\b', after_col):
+                i += 1
+                continue
         if s.endswith(':') and len(s.split()) <= 2 and not any(w in s.upper() for w in ('DEACON', 'TALE', 'STORY', 'SONNET', 'PART', 'BOOK', 'CANTO')):
             i += 1
             continue
@@ -689,6 +770,9 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
                 if line_j.upper() in ('NOTES:', 'NOTE:', 'TEXTUAL NOTES:', 'NOTES ON THE TEXT:', "EDITOR'S NOTES:", 'EDITORS NOTES:'):
                     p_end = j
                     break
+                if clean_heading_text(line_j).upper() in ('CONTENTS', 'TABLE OF CONTENTS'):
+                    p_end = j
+                    break
                 if re.match(r'^(?:\[\d+\]|\(\d+\)|\[Footnote\s+\d+:?)\s*', line_j, re.I):
                     # Detached numbered notes belong to the edition apparatus.
                     p_end = j
@@ -748,7 +832,7 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
                 'gerard m. hopkins july 24, 1866', 'preface to the cenci', 'note (1845)',
                 'pisa, june 22, 1821', 'pisa, june 22, 1821.', 'pisa, november 1, 1821', 'pisa, november 1, 1821.',
                 'frederick a. stokes company', 'printed at the complete press', 'the complete press',
-                'prose', 'poetry', 'some books by amy lowell', 'some books', 'cabinet editions of the poets',
+                'prose', 'some books by amy lowell', 'some books', 'cabinet editions of the poets',
                 'critical extracts from reviews', 'critical extracts from reviews.',
                 'selections from poems by acton bell',
                 'tales and historic scenes', 'tales and historic scenes.', 'tales and historic scenes: second series',
