@@ -1,116 +1,116 @@
 time_slice,decade_int,author,n_chunks,p_doc_share,n_words,p_word_share,entropy_contrib_docs,entropy_contrib_words,is_dominant_doc,is_dominant_word,flag_dominant,death_year,years_posthumous,flag_posthumous
-1800s,1800,Felicia Hemans,1222,0.7739,347138,0.7637,0.1232,0.1279,True,True,True,1835.0,-35.0,False
-1800s,1800,William Wordsworth,124,0.0785,26137,0.0575,0.1241,0.102,False,False,False,1850.0,-50.0,False
-1800s,1800,Walter Scott,107,0.0678,38479,0.0847,0.1133,0.1299,False,False,False,,,False
-1800s,1800,Mary Robinson,66,0.0418,22272,0.049,0.0825,0.0918,False,False,False,1800.0,0.0,False
-1800s,1800,William Wordsworth & Samuel Taylor Coleridge,60,0.038,20516,0.0451,0.0772,0.0869,False,False,False,1850.0,-50.0,False
-1810s,1810,Percy Bysshe Shelley,866,0.5058,256465,0.4531,0.2142,0.2229,True,True,True,1822.0,-12.0,False
-1810s,1810,Lord Byron,439,0.2564,162429,0.287,0.2168,0.2226,True,True,True,1824.0,-14.0,False
-1810s,1810,Thomas Moore,194,0.1133,70809,0.1251,0.1533,0.1616,False,False,False,1852.0,-42.0,False
-1810s,1810,John Keats,122,0.0713,44346,0.0784,0.117,0.124,False,False,False,1821.0,-11.0,False
-1810s,1810,Walter Scott,91,0.0532,31936,0.0564,0.0969,0.1008,False,False,False,,,False
-1820s,1820,Thomas Hood,464,0.6113,146618,0.634,0.217,0.2084,True,True,True,1845.0,-25.0,False
-1820s,1820,William Cullen Bryant,171,0.2253,46930,0.2029,0.2422,0.2335,True,True,True,1878.0,-58.0,False
-1820s,1820,Edgar Allan Poe,62,0.0817,14967,0.0647,0.1476,0.1278,False,False,False,1849.0,-29.0,False
-1820s,1820,John Keats,62,0.0817,22748,0.0984,0.1476,0.1645,False,False,False,1821.0,-1.0,False
-1830s,1830,John Greenleaf Whittier,437,0.9181,142689,0.9251,0.1132,0.1039,True,True,True,1892.0,-62.0,False
-1830s,1830,Joseph Rodman Drake,39,0.0819,11551,0.0749,0.2957,0.28,False,False,False,1820.0,10.0,True
-1840s,1840,Robert Browning,122,0.251,42439,0.3255,0.1936,0.2039,True,True,True,1889.0,-49.0,False
-1840s,1840,Edward Lear,113,0.2325,3457,0.0265,0.1893,0.0537,True,False,True,1888.0,-48.0,False
-1840s,1840,"Charlotte, Emily & Anne Brontë",110,0.2263,29600,0.227,0.1877,0.1879,True,True,True,1855.0,-15.0,False
-1840s,1840,"Alfred, Lord Tennyson",68,0.1399,26685,0.2046,0.1536,0.1812,False,True,True,1892.0,-52.0,False
-1840s,1840,Henry Wadsworth Longfellow,39,0.0802,15729,0.1206,0.113,0.1424,False,False,False,1882.0,-42.0,False
-1840s,1840,Thomas Babington Macaulay,34,0.07,12486,0.0958,0.1039,0.1254,False,False,False,1859.0,-19.0,False
-1850s,1850,Walt Whitman,556,0.3087,121600,0.2252,0.1651,0.1528,True,True,True,1892.0,-42.0,False
-1850s,1850,"Alfred, Lord Tennyson",323,0.1793,118726,0.2199,0.1403,0.1516,False,True,True,1892.0,-42.0,False
-1850s,1850,George Meredith,300,0.1666,84481,0.1565,0.1359,0.1321,False,False,False,1909.0,-59.0,False
-1850s,1850,Elizabeth Barrett Browning,259,0.1438,91792,0.17,0.1269,0.1371,False,False,False,1861.0,-11.0,False
-1850s,1850,Henry Wadsworth Longfellow,91,0.0505,31145,0.0577,0.0686,0.0749,False,False,False,1882.0,-32.0,False
-1850s,1850,William Morris,91,0.0505,30105,0.0558,0.0686,0.0733,False,False,False,1896.0,-46.0,False
-1850s,1850,Matthew Arnold,90,0.05,28693,0.0531,0.0681,0.071,False,False,False,1888.0,-38.0,False
-1850s,1850,Robert Browning,84,0.0466,31224,0.0578,0.0651,0.075,False,False,False,1889.0,-39.0,False
-1850s,1850,Oliver Wendell Holmes Sr.,7,0.0039,2183,0.004,0.0098,0.0101,False,False,False,1894.0,-44.0,False
-1860s,1860,Christina Rossetti,192,0.2791,45661,0.2317,0.183,0.1741,True,True,True,1894.0,-34.0,False
-1860s,1860,Algernon Charles Swinburne,159,0.2311,54789,0.278,0.174,0.1829,True,True,True,1909.0,-49.0,False
-1860s,1860,Henry Timrod,112,0.1628,29021,0.1472,0.1519,0.145,False,False,False,1867.0,-7.0,False
-1860s,1860,"Alfred, Lord Tennyson",69,0.1003,22581,0.1146,0.1185,0.1276,False,False,False,1892.0,-32.0,False
-1860s,1860,Henry Wadsworth Longfellow,65,0.0945,21566,0.1094,0.1146,0.1244,False,False,False,1882.0,-22.0,False
-1860s,1860,Walt Whitman,52,0.0756,10871,0.0552,0.1003,0.0821,False,False,False,1892.0,-32.0,False
-1860s,1860,Lewis Carroll,39,0.0567,12609,0.064,0.0836,0.0904,False,False,False,1898.0,-38.0,False
-1870s,1870,William Morris,343,0.3902,123964,0.5326,0.2049,0.1873,True,True,True,1896.0,-26.0,False
-1870s,1870,Julia C. R. Dorr,266,0.3026,68085,0.2925,0.2019,0.2007,True,True,True,1912.0,-42.0,False
-1870s,1870,Christina Rossetti,126,0.1433,5268,0.0226,0.1554,0.0479,False,False,False,1894.0,-24.0,False
-1870s,1870,John Hay,88,0.1001,21108,0.0907,0.1286,0.1215,False,False,False,1905.0,-35.0,False
-1870s,1870,Alice Meynell,44,0.0501,9785,0.042,0.0837,0.0744,False,False,False,1922.0,-52.0,False
-1870s,1870,Lewis Carroll,12,0.0137,4552,0.0196,0.0327,0.0429,False,False,False,1898.0,-28.0,False
-1880s,1880,Ella Wheeler Wilcox,162,0.1763,30791,0.1572,0.1471,0.1399,False,False,False,1919.0,-39.0,False
-1880s,1880,William Ernest Henley,143,0.1556,22957,0.1172,0.1392,0.1208,False,False,False,1903.0,-23.0,False
-1880s,1880,Oscar Wilde,141,0.1534,36913,0.1885,0.1383,0.1513,False,False,False,1900.0,-20.0,False
-1880s,1880,Isabella Valancy Crawford,114,0.124,40164,0.2051,0.1245,0.1563,False,True,True,1887.0,-7.0,False
-1880s,1880,Archibald Lampman,100,0.1088,23424,0.1196,0.1161,0.1221,False,False,False,1899.0,-19.0,False
-1880s,1880,Eugene Field,98,0.1066,21861,0.1116,0.1148,0.1177,False,False,False,1895.0,-15.0,False
-1880s,1880,Dante Gabriel Rossetti,96,0.1045,11870,0.0606,0.1135,0.0817,False,False,False,1882.0,-2.0,False
-1880s,1880,Robert Louis Stevenson,65,0.0707,7858,0.0401,0.0901,0.0621,False,False,False,1894.0,-14.0,False
-1890s,1890,Paul Laurence Dunbar,452,0.2596,82941,0.2952,0.1327,0.1365,True,True,True,1906.0,-16.0,False
-1890s,1890,Emily Dickinson,449,0.2579,28466,0.1013,0.1324,0.0879,True,False,True,1886.0,4.0,False
-1890s,1890,Bliss Carman,119,0.0684,34747,0.1237,0.0695,0.098,False,False,False,1929.0,-39.0,False
-1890s,1890,Lionel Johnson,103,0.0592,22103,0.0787,0.0634,0.0758,False,False,False,1902.0,-12.0,False
-1890s,1890,Bliss Carman & Richard Hovey,99,0.0569,20514,0.073,0.0618,0.0724,False,False,False,1929.0,-39.0,False
-1890s,1890,Stephen Crane,98,0.0563,7374,0.0262,0.0614,0.0362,False,False,False,1900.0,-10.0,False
-1890s,1890,Edwin Arlington Robinson,67,0.0385,12601,0.0449,0.0475,0.0528,False,False,False,1935.0,-45.0,False
-1890s,1890,Thomas Hardy,66,0.0379,14469,0.0515,0.047,0.0579,False,False,False,1928.0,-38.0,False
-1890s,1890,A. E. Housman,64,0.0368,8408,0.0299,0.046,0.0398,False,False,False,1936.0,-46.0,False
-1890s,1890,Henry David Thoreau,51,0.0293,8321,0.0296,0.0392,0.0395,False,False,False,1862.0,28.0,True
-1890s,1890,Duncan Campbell Scott,47,0.027,9766,0.0348,0.0369,0.0442,False,False,False,1947.0,-57.0,False
-1890s,1890,Rudyard Kipling,46,0.0264,15575,0.0554,0.0364,0.0608,False,False,False,1936.0,-46.0,False
-1890s,1890,Frances Ellen Watkins Harper,44,0.0253,11604,0.0413,0.0352,0.0499,False,False,False,1911.0,-21.0,False
-1890s,1890,W. B. Yeats,36,0.0207,4042,0.0144,0.0304,0.0231,False,False,False,1939.0,-49.0,False
-1900s,1900,Thomas Hardy,101,0.3826,17268,0.3463,0.2284,0.2282,True,True,True,1928.0,-28.0,False
-1900s,1900,Ezra Pound,66,0.25,12836,0.2575,0.2153,0.2171,True,True,True,1972.0,-72.0,False
-1900s,1900,Robert W. Service,43,0.1629,12759,0.2559,0.1837,0.2167,False,True,True,1958.0,-58.0,False
-1900s,1900,James Joyce,36,0.1364,2431,0.0488,0.1688,0.0915,False,False,False,1941.0,-41.0,False
-1900s,1900,W. B. Yeats,18,0.0682,4564,0.0915,0.1138,0.136,False,False,False,1939.0,-39.0,False
-1910s,1910,Amy Lowell,286,0.1291,76286,0.1753,0.0811,0.0937,False,False,False,1925.0,-15.0,False
-1910s,1910,Sara Teasdale,263,0.1187,29225,0.0672,0.0776,0.0557,False,False,False,1933.0,-23.0,False
-1910s,1910,Edgar Lee Masters,258,0.1164,38150,0.0877,0.0768,0.0655,False,False,False,1950.0,-40.0,False
-1910s,1910,D. H. Lawrence,134,0.0605,27045,0.0622,0.0521,0.053,False,False,False,1930.0,-20.0,False
-1910s,1910,Robert Frost,127,0.0573,33573,0.0772,0.0503,0.0607,False,False,False,1963.0,-53.0,False
-1910s,1910,Thomas Hardy,119,0.0537,23520,0.0541,0.0482,0.0484,False,False,False,1928.0,-18.0,False
-1910s,1910,W. B. Yeats,104,0.0469,16977,0.039,0.0441,0.0388,False,False,False,1939.0,-29.0,False
-1910s,1910,E. Pauline Johnson,97,0.0438,20581,0.0473,0.042,0.0443,False,False,False,1913.0,-3.0,False
-1910s,1910,Vachel Lindsay,88,0.0397,15437,0.0355,0.0393,0.0364,False,False,False,1931.0,-21.0,False
-1910s,1910,Gerard Manley Hopkins,81,0.0366,15099,0.0347,0.0371,0.0358,False,False,False,1889.0,21.0,True
-1910s,1910,Alfred Noyes,72,0.0325,18483,0.0425,0.0342,0.0412,False,False,False,1958.0,-48.0,False
-1910s,1910,Adelaide Crapsey,70,0.0316,5177,0.0119,0.0335,0.0162,False,False,False,1914.0,-4.0,False
-1910s,1910,James Weldon Johnson,69,0.0311,12125,0.0279,0.0332,0.0306,False,False,False,1938.0,-28.0,False
-1910s,1910,Lola Ridge,52,0.0235,9871,0.0227,0.027,0.0264,False,False,False,1941.0,-31.0,False
-1910s,1910,Edwin Arlington Robinson,50,0.0226,14967,0.0344,0.0263,0.0356,False,False,False,1935.0,-25.0,False
-1910s,1910,G. K. Chesterton,44,0.0199,16826,0.0387,0.0239,0.0386,False,False,False,1936.0,-26.0,False
-1910s,1910,Siegfried Sassoon,43,0.0194,6541,0.015,0.0235,0.0194,False,False,False,1967.0,-57.0,False
-1910s,1910,Charlotte Mew,41,0.0185,10117,0.0233,0.0227,0.0268,False,False,False,1928.0,-18.0,False
-1910s,1910,Rupert Brooke,35,0.0158,6282,0.0144,0.0201,0.0188,False,False,False,1915.0,-5.0,False
-1910s,1910,Edna St. Vincent Millay,34,0.0153,6492,0.0149,0.0197,0.0193,False,False,False,,,False
-1910s,1910,John McCrae,29,0.0131,3885,0.0089,0.0174,0.0129,False,False,False,,,False
-1910s,1910,Josephine Preston Peabody,28,0.0126,8207,0.0189,0.017,0.023,False,False,False,1922.0,-12.0,False
-1910s,1910,Alice Meynell,28,0.0126,3981,0.0092,0.017,0.0132,False,False,False,1922.0,-12.0,False
-1910s,1910,H. D. (Hilda Doolittle),27,0.0122,5016,0.0115,0.0165,0.0158,False,False,False,1961.0,-51.0,False
-1910s,1910,Witter Bynner,20,0.009,7406,0.017,0.013,0.0213,False,False,False,1968.0,-58.0,False
-1910s,1910,T. S. Eliot,17,0.0077,3788,0.0087,0.0115,0.0127,False,False,False,1965.0,-55.0,False
-1920s,1920,Sara Teasdale,151,0.106,12058,0.0488,0.0823,0.051,False,False,False,1933.0,-13.0,False
-1920s,1920,Edna St. Vincent Millay,143,0.1004,18826,0.0762,0.0799,0.0679,False,False,False,,,False
-1920s,1920,Countee Cullen,143,0.1004,20151,0.0816,0.0799,0.0707,False,False,False,1946.0,-26.0,False
-1920s,1920,Bliss Carman,124,0.0871,24412,0.0988,0.0735,0.0791,False,False,False,1929.0,-9.0,False
-1920s,1920,Wallace Stevens,85,0.0597,13441,0.0544,0.0582,0.0548,False,False,False,1955.0,-35.0,False
-1920s,1920,A. A. Milne,83,0.0583,14063,0.0569,0.0573,0.0564,False,False,False,1956.0,-36.0,False
-1920s,1920,D. H. Lawrence,77,0.0541,24460,0.099,0.0546,0.0792,False,False,False,1930.0,-10.0,False
-1920s,1920,Claude McKay,74,0.052,9247,0.0374,0.0532,0.0425,False,False,False,1948.0,-28.0,False
-1920s,1920,Robert Frost,73,0.0513,19349,0.0783,0.0527,0.069,False,False,False,1963.0,-43.0,False
-1920s,1920,Isaac Rosenberg,72,0.0506,12373,0.0501,0.0522,0.0519,False,False,False,1918.0,2.0,False
-1920s,1920,Edwin Arlington Robinson,72,0.0506,22031,0.0892,0.0522,0.0746,False,False,False,1935.0,-15.0,False
-1920s,1920,Langston Hughes,63,0.0442,4316,0.0175,0.0477,0.0245,False,False,False,1967.0,-47.0,False
-1920s,1920,W. B. Yeats,61,0.0428,12279,0.0497,0.0467,0.0516,False,False,False,1939.0,-19.0,False
-1920s,1920,Dorothy Parker,60,0.0421,6439,0.0261,0.0462,0.0329,False,False,False,1967.0,-47.0,False
-1920s,1920,Ezra Pound,55,0.0386,14258,0.0577,0.0435,0.057,False,False,False,1972.0,-52.0,False
-1920s,1920,T. S. Eliot,40,0.0281,9569,0.0387,0.0347,0.0436,False,False,False,1965.0,-45.0,False
-1920s,1920,Wilfred Owen,24,0.0169,5798,0.0235,0.0238,0.0305,False,False,False,1918.0,2.0,False
-1920s,1920,Marianne Moore,24,0.0169,3958,0.016,0.0238,0.0229,False,False,False,1972.0,-52.0,False
+1800s,1800,Felicia Hemans,1222,0.7739,347138,0.7637,0.1232,0.1279,True,True,True,1835,-35,False
+1800s,1800,William Wordsworth,124,0.0785,26137,0.0575,0.1241,0.102,False,False,False,1850,-50,False
+1800s,1800,Walter Scott,107,0.0678,38479,0.0847,0.1133,0.1299,False,False,False,1832,-32,False
+1800s,1800,Mary Robinson,66,0.0418,22272,0.049,0.0825,0.0918,False,False,False,1800,0,False
+1800s,1800,William Wordsworth & Samuel Taylor Coleridge,60,0.038,20516,0.0451,0.0772,0.0869,False,False,False,1850,-50,False
+1810s,1810,Percy Bysshe Shelley,866,0.5058,256465,0.4531,0.2142,0.2229,True,True,True,1822,-12,False
+1810s,1810,Lord Byron,439,0.2564,162429,0.287,0.2168,0.2226,True,True,True,1824,-14,False
+1810s,1810,Thomas Moore,194,0.1133,70809,0.1251,0.1533,0.1616,False,False,False,1852,-42,False
+1810s,1810,John Keats,122,0.0713,44346,0.0784,0.117,0.124,False,False,False,1821,-11,False
+1810s,1810,Walter Scott,91,0.0532,31936,0.0564,0.0969,0.1008,False,False,False,1832,-22,False
+1820s,1820,Thomas Hood,464,0.6113,146618,0.634,0.217,0.2084,True,True,True,1845,-25,False
+1820s,1820,William Cullen Bryant,171,0.2253,46930,0.2029,0.2422,0.2335,True,True,True,1878,-58,False
+1820s,1820,Edgar Allan Poe,62,0.0817,14967,0.0647,0.1476,0.1278,False,False,False,1849,-29,False
+1820s,1820,John Keats,62,0.0817,22748,0.0984,0.1476,0.1645,False,False,False,1821,-1,False
+1830s,1830,John Greenleaf Whittier,437,0.9181,142689,0.9251,0.1132,0.1039,True,True,True,1892,-62,False
+1830s,1830,Joseph Rodman Drake,39,0.0819,11551,0.0749,0.2957,0.28,False,False,False,1820,10,True
+1840s,1840,Robert Browning,122,0.251,42439,0.3255,0.1936,0.2039,True,True,True,1889,-49,False
+1840s,1840,Edward Lear,113,0.2325,3457,0.0265,0.1893,0.0537,True,False,True,1888,-48,False
+1840s,1840,"Charlotte, Emily & Anne Brontë",110,0.2263,29600,0.227,0.1877,0.1879,True,True,True,1855,-15,False
+1840s,1840,"Alfred, Lord Tennyson",68,0.1399,26685,0.2046,0.1536,0.1812,False,True,True,1892,-52,False
+1840s,1840,Henry Wadsworth Longfellow,39,0.0802,15729,0.1206,0.113,0.1424,False,False,False,1882,-42,False
+1840s,1840,Thomas Babington Macaulay,34,0.07,12486,0.0958,0.1039,0.1254,False,False,False,1859,-19,False
+1850s,1850,Walt Whitman,556,0.3087,121600,0.2252,0.1651,0.1528,True,True,True,1892,-42,False
+1850s,1850,"Alfred, Lord Tennyson",323,0.1793,118726,0.2199,0.1403,0.1516,False,True,True,1892,-42,False
+1850s,1850,George Meredith,300,0.1666,84481,0.1565,0.1359,0.1321,False,False,False,1909,-59,False
+1850s,1850,Elizabeth Barrett Browning,259,0.1438,91792,0.17,0.1269,0.1371,False,False,False,1861,-11,False
+1850s,1850,Henry Wadsworth Longfellow,91,0.0505,31145,0.0577,0.0686,0.0749,False,False,False,1882,-32,False
+1850s,1850,William Morris,91,0.0505,30105,0.0558,0.0686,0.0733,False,False,False,1896,-46,False
+1850s,1850,Matthew Arnold,90,0.05,28693,0.0531,0.0681,0.071,False,False,False,1888,-38,False
+1850s,1850,Robert Browning,84,0.0466,31224,0.0578,0.0651,0.075,False,False,False,1889,-39,False
+1850s,1850,Oliver Wendell Holmes Sr.,7,0.0039,2183,0.004,0.0098,0.0101,False,False,False,1894,-44,False
+1860s,1860,Christina Rossetti,192,0.2791,45661,0.2317,0.183,0.1741,True,True,True,1894,-34,False
+1860s,1860,Algernon Charles Swinburne,159,0.2311,54789,0.278,0.174,0.1829,True,True,True,1909,-49,False
+1860s,1860,Henry Timrod,112,0.1628,29021,0.1472,0.1519,0.145,False,False,False,1867,-7,False
+1860s,1860,"Alfred, Lord Tennyson",69,0.1003,22581,0.1146,0.1185,0.1276,False,False,False,1892,-32,False
+1860s,1860,Henry Wadsworth Longfellow,65,0.0945,21566,0.1094,0.1146,0.1244,False,False,False,1882,-22,False
+1860s,1860,Walt Whitman,52,0.0756,10871,0.0552,0.1003,0.0821,False,False,False,1892,-32,False
+1860s,1860,Lewis Carroll,39,0.0567,12609,0.064,0.0836,0.0904,False,False,False,1898,-38,False
+1870s,1870,William Morris,343,0.3902,123964,0.5326,0.2049,0.1873,True,True,True,1896,-26,False
+1870s,1870,Julia C. R. Dorr,266,0.3026,68085,0.2925,0.2019,0.2007,True,True,True,1912,-42,False
+1870s,1870,Christina Rossetti,126,0.1433,5268,0.0226,0.1554,0.0479,False,False,False,1894,-24,False
+1870s,1870,John Hay,88,0.1001,21108,0.0907,0.1286,0.1215,False,False,False,1905,-35,False
+1870s,1870,Alice Meynell,44,0.0501,9785,0.042,0.0837,0.0744,False,False,False,1922,-52,False
+1870s,1870,Lewis Carroll,12,0.0137,4552,0.0196,0.0327,0.0429,False,False,False,1898,-28,False
+1880s,1880,Ella Wheeler Wilcox,162,0.1763,30791,0.1572,0.1471,0.1399,False,False,False,1919,-39,False
+1880s,1880,William Ernest Henley,143,0.1556,22957,0.1172,0.1392,0.1208,False,False,False,1903,-23,False
+1880s,1880,Oscar Wilde,141,0.1534,36913,0.1885,0.1383,0.1513,False,False,False,1900,-20,False
+1880s,1880,Isabella Valancy Crawford,114,0.124,40164,0.2051,0.1245,0.1563,False,True,True,1887,-7,False
+1880s,1880,Archibald Lampman,100,0.1088,23424,0.1196,0.1161,0.1221,False,False,False,1899,-19,False
+1880s,1880,Eugene Field,98,0.1066,21861,0.1116,0.1148,0.1177,False,False,False,1895,-15,False
+1880s,1880,Dante Gabriel Rossetti,96,0.1045,11870,0.0606,0.1135,0.0817,False,False,False,1882,-2,False
+1880s,1880,Robert Louis Stevenson,65,0.0707,7858,0.0401,0.0901,0.0621,False,False,False,1894,-14,False
+1890s,1890,Paul Laurence Dunbar,452,0.2596,82941,0.2952,0.1327,0.1365,True,True,True,1906,-16,False
+1890s,1890,Emily Dickinson,449,0.2579,28466,0.1013,0.1324,0.0879,True,False,True,1886,4,False
+1890s,1890,Bliss Carman,119,0.0684,34747,0.1237,0.0695,0.098,False,False,False,1929,-39,False
+1890s,1890,Lionel Johnson,103,0.0592,22103,0.0787,0.0634,0.0758,False,False,False,1902,-12,False
+1890s,1890,Bliss Carman & Richard Hovey,99,0.0569,20514,0.073,0.0618,0.0724,False,False,False,1929,-39,False
+1890s,1890,Stephen Crane,98,0.0563,7374,0.0262,0.0614,0.0362,False,False,False,1900,-10,False
+1890s,1890,Edwin Arlington Robinson,67,0.0385,12601,0.0449,0.0475,0.0528,False,False,False,1935,-45,False
+1890s,1890,Thomas Hardy,66,0.0379,14469,0.0515,0.047,0.0579,False,False,False,1928,-38,False
+1890s,1890,A. E. Housman,64,0.0368,8408,0.0299,0.046,0.0398,False,False,False,1936,-46,False
+1890s,1890,Henry David Thoreau,51,0.0293,8321,0.0296,0.0392,0.0395,False,False,False,1862,28,True
+1890s,1890,Duncan Campbell Scott,47,0.027,9766,0.0348,0.0369,0.0442,False,False,False,1947,-57,False
+1890s,1890,Rudyard Kipling,46,0.0264,15575,0.0554,0.0364,0.0608,False,False,False,1936,-46,False
+1890s,1890,Frances Ellen Watkins Harper,44,0.0253,11604,0.0413,0.0352,0.0499,False,False,False,1911,-21,False
+1890s,1890,W. B. Yeats,36,0.0207,4042,0.0144,0.0304,0.0231,False,False,False,1939,-49,False
+1900s,1900,Thomas Hardy,101,0.3826,17268,0.3463,0.2284,0.2282,True,True,True,1928,-28,False
+1900s,1900,Ezra Pound,66,0.25,12836,0.2575,0.2153,0.2171,True,True,True,1972,-72,False
+1900s,1900,Robert W. Service,43,0.1629,12759,0.2559,0.1837,0.2167,False,True,True,1958,-58,False
+1900s,1900,James Joyce,36,0.1364,2431,0.0488,0.1688,0.0915,False,False,False,1941,-41,False
+1900s,1900,W. B. Yeats,18,0.0682,4564,0.0915,0.1138,0.136,False,False,False,1939,-39,False
+1910s,1910,Amy Lowell,286,0.1291,76286,0.1753,0.0811,0.0937,False,False,False,1925,-15,False
+1910s,1910,Sara Teasdale,263,0.1187,29225,0.0672,0.0776,0.0557,False,False,False,1933,-23,False
+1910s,1910,Edgar Lee Masters,258,0.1164,38150,0.0877,0.0768,0.0655,False,False,False,1950,-40,False
+1910s,1910,D. H. Lawrence,134,0.0605,27045,0.0622,0.0521,0.053,False,False,False,1930,-20,False
+1910s,1910,Robert Frost,127,0.0573,33573,0.0772,0.0503,0.0607,False,False,False,1963,-53,False
+1910s,1910,Thomas Hardy,119,0.0537,23520,0.0541,0.0482,0.0484,False,False,False,1928,-18,False
+1910s,1910,W. B. Yeats,104,0.0469,16977,0.039,0.0441,0.0388,False,False,False,1939,-29,False
+1910s,1910,E. Pauline Johnson,97,0.0438,20581,0.0473,0.042,0.0443,False,False,False,1913,-3,False
+1910s,1910,Vachel Lindsay,88,0.0397,15437,0.0355,0.0393,0.0364,False,False,False,1931,-21,False
+1910s,1910,Gerard Manley Hopkins,81,0.0366,15099,0.0347,0.0371,0.0358,False,False,False,1889,21,True
+1910s,1910,Alfred Noyes,72,0.0325,18483,0.0425,0.0342,0.0412,False,False,False,1958,-48,False
+1910s,1910,Adelaide Crapsey,70,0.0316,5177,0.0119,0.0335,0.0162,False,False,False,1914,-4,False
+1910s,1910,James Weldon Johnson,69,0.0311,12125,0.0279,0.0332,0.0306,False,False,False,1938,-28,False
+1910s,1910,Lola Ridge,52,0.0235,9871,0.0227,0.027,0.0264,False,False,False,1941,-31,False
+1910s,1910,Edwin Arlington Robinson,50,0.0226,14967,0.0344,0.0263,0.0356,False,False,False,1935,-25,False
+1910s,1910,G. K. Chesterton,44,0.0199,16826,0.0387,0.0239,0.0386,False,False,False,1936,-26,False
+1910s,1910,Siegfried Sassoon,43,0.0194,6541,0.015,0.0235,0.0194,False,False,False,1967,-57,False
+1910s,1910,Charlotte Mew,41,0.0185,10117,0.0233,0.0227,0.0268,False,False,False,1928,-18,False
+1910s,1910,Rupert Brooke,35,0.0158,6282,0.0144,0.0201,0.0188,False,False,False,1915,-5,False
+1910s,1910,Edna St. Vincent Millay,34,0.0153,6492,0.0149,0.0197,0.0193,False,False,False,1950,-40,False
+1910s,1910,John McCrae,29,0.0131,3885,0.0089,0.0174,0.0129,False,False,False,1918,-8,False
+1910s,1910,Josephine Preston Peabody,28,0.0126,8207,0.0189,0.017,0.023,False,False,False,1922,-12,False
+1910s,1910,Alice Meynell,28,0.0126,3981,0.0092,0.017,0.0132,False,False,False,1922,-12,False
+1910s,1910,H. D. (Hilda Doolittle),27,0.0122,5016,0.0115,0.0165,0.0158,False,False,False,1961,-51,False
+1910s,1910,Witter Bynner,20,0.009,7406,0.017,0.013,0.0213,False,False,False,1968,-58,False
+1910s,1910,T. S. Eliot,17,0.0077,3788,0.0087,0.0115,0.0127,False,False,False,1965,-55,False
+1920s,1920,Sara Teasdale,151,0.106,12058,0.0488,0.0823,0.051,False,False,False,1933,-13,False
+1920s,1920,Edna St. Vincent Millay,143,0.1004,18826,0.0762,0.0799,0.0679,False,False,False,1950,-30,False
+1920s,1920,Countee Cullen,143,0.1004,20151,0.0816,0.0799,0.0707,False,False,False,1946,-26,False
+1920s,1920,Bliss Carman,124,0.0871,24412,0.0988,0.0735,0.0791,False,False,False,1929,-9,False
+1920s,1920,Wallace Stevens,85,0.0597,13441,0.0544,0.0582,0.0548,False,False,False,1955,-35,False
+1920s,1920,A. A. Milne,83,0.0583,14063,0.0569,0.0573,0.0564,False,False,False,1956,-36,False
+1920s,1920,D. H. Lawrence,77,0.0541,24460,0.099,0.0546,0.0792,False,False,False,1930,-10,False
+1920s,1920,Claude McKay,74,0.052,9247,0.0374,0.0532,0.0425,False,False,False,1948,-28,False
+1920s,1920,Robert Frost,73,0.0513,19349,0.0783,0.0527,0.069,False,False,False,1963,-43,False
+1920s,1920,Isaac Rosenberg,72,0.0506,12373,0.0501,0.0522,0.0519,False,False,False,1918,2,False
+1920s,1920,Edwin Arlington Robinson,72,0.0506,22031,0.0892,0.0522,0.0746,False,False,False,1935,-15,False
+1920s,1920,Langston Hughes,63,0.0442,4316,0.0175,0.0477,0.0245,False,False,False,1967,-47,False
+1920s,1920,W. B. Yeats,61,0.0428,12279,0.0497,0.0467,0.0516,False,False,False,1939,-19,False
+1920s,1920,Dorothy Parker,60,0.0421,6439,0.0261,0.0462,0.0329,False,False,False,1967,-47,False
+1920s,1920,Ezra Pound,55,0.0386,14258,0.0577,0.0435,0.057,False,False,False,1972,-52,False
+1920s,1920,T. S. Eliot,40,0.0281,9569,0.0387,0.0347,0.0436,False,False,False,1965,-45,False
+1920s,1920,Wilfred Owen,24,0.0169,5798,0.0235,0.0238,0.0305,False,False,False,1918,2,False
+1920s,1920,Marianne Moore,24,0.0169,3958,0.016,0.0238,0.0229,False,False,False,1972,-52,False
