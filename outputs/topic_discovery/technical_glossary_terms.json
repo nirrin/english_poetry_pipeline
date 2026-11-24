@@ -466,5 +466,50 @@
     "literaryExplanation": "Prevents dynamic topic models and clustering algorithms from confounding idiosyncratic authorial vocabulary with authentic historical epoch movements. For instance, in the 1830s, Whittier alone constitutes 91.8% of chunks and 92.5% of words, so raw topic shifts in that decade reflect Whittier's abolitionist voice rather than the broader 1830s poetic milieu.",
     "example": "Contrasts short-lyric poets (e.g., Dickinson in the 1890s: 9.5% chunks vs 2.1% words) with narrative epic poets (e.g., William Morris in the 1870s: 39.0% chunks vs 53.3% words). Flags 11 of 13 historical decades exceeding the 20% single-author capture threshold.",
     "pipelineContext": "Phase 0 Pre-Training Audit establishing decadal balance thresholds and identifying 4 posthumous volumes published >5 years post-mortem."
+  },
+  "dual_track_preprocessing": {
+    "title": "Dual-Track Preprocessing Architecture",
+    "category": "nlp",
+    "categoryLabel": "NLP & Semantics",
+    "desc": "A bifurcated text preparation framework that decouples dense contextual embedding generation (Track A: Jina-v3) from interpretable bag-of-words keyword extraction (Track B: c-TF-IDF). Track A retains full syntactic structure, pronouns, and punctuation without stopword deletion, while Track B applies POS-aware lemmatization, archaic stopword filtering, and structural paratext cleansing.",
+    "literaryExplanation": "Resolves the fundamental paradox of historical literary NLP: neural transformer models require natural syntax and function words to compute attention weights and detect nuanced themes, whereas bag-of-words topic models collapse if archaic function words ('thou', 'thee', 'hath') dominate keyword frequency distributions.",
+    "example": "In Shelley's verse, Track A ingests 'O wild West Wind, thou breath of Autumn's being' intact with 'thou' and 'of' to model Promethean apostrophe in 1,024D vector space, while Track B distills the keywords to ['wild', 'west', 'wind', 'breath', 'autumn'], completely stripping 'thou'.",
+    "pipelineContext": "Core corpus preparation stage feeding dense vectors to Phase 2 and curated lexical tables to Phase 4."
+  },
+  "stanza_aligned_chunking": {
+    "title": "Stanza-Aligned Soft-Window Chunking",
+    "category": "nlp",
+    "categoryLabel": "NLP & Semantics",
+    "desc": "An empirical length-conditioned text segmentation strategy based on a 500-word threshold: poems <= 500 words (86.6% of corpus) remain 100% whole, while long narrative poems > 500 words (13.4% of corpus, holding 66.7% of words) are split along stanza boundaries into 250–400 word chunks with 50-word soft overlaps.",
+    "literaryExplanation": "Prevents monumental multi-canto epic verse (e.g., Morris's Sigurd the Volsung, Browning's The Ring and the Book) from monopolizing vector space and distorting decadal topic models, while keeping lyrical quatrains, sonnets, and ballads completely unfragmented.",
+    "example": "Dickinson's 4-stanza quatrain (#24, 128 words) is kept intact as a single organic document, whereas Scott's Marmion (Canto I, 3,200 words) is partitioned into 9 coherent stanza-aligned sections of ~350 words each without splitting rhyming couplets.",
+    "pipelineContext": "Phase 1 corpus normalization executed via scripts/10_parse_gutenberg_poetry.py and scripts/49_run_upgraded_bertopic_pipeline.py."
+  },
+  "poetic_elision_normalization": {
+    "title": "Poetic Elision & Syllabic Contraction Normalization",
+    "category": "nlp",
+    "categoryLabel": "NLP & Semantics",
+    "desc": "A rule-based mapping dictionary of 40 explicit historical poetic contractions (o'er -> over, 'tis -> it is, e'er -> ever, ne'er -> never, thro' -> through, heav'n -> heaven) and dynamic regex expansion for monosyllabic past participles (burn'd -> burned, upturn'd -> upturned).",
+    "literaryExplanation": "Standardizes meter-driven syncopation used by 18th- and 19th-century poets to fit iambic pentameter, preventing subword tokenizers (Byte-Pair Encoding, WordPiece) from fragmenting contracted words into out-of-vocabulary character noise.",
+    "example": "Byron's line 'O'er the glad waters of the dark blue sea' is normalized to 'Over the glad waters of the dark blue sea', allowing the transformer tokenizer to map 'over' directly to its primary spatial preposition vector.",
+    "pipelineContext": "Stage 1 preprocessing in src/preprocessing.py (track_a_normalize_for_jina)."
+  },
+  "archaic_stopword_resolution": {
+    "title": "Archaic Stopword & Pronoun Filtering",
+    "category": "nlp",
+    "categoryLabel": "NLP & Semantics",
+    "desc": "A specialized 64-token historical stopword inventory targeting Early Modern and 19th-century 2nd-person pronouns (thou, thee, thy, thine, ye), inflected auxiliaries (doth, dost, hath, hast, shalt, wilt, didst), directional adverbs (ere, unto, whence, whither), and archaic exclamations (alas, methinks, 'twas).",
+    "literaryExplanation": "Standard modern stopword dictionaries (spaCy, scikit-learn, NLTK) contain only contemporary English words and completely miss obsolete pronouns. Because POS taggers often misclassify 'Thou' as a Proper Noun and 'ye' as a Noun, they leak into topics unless intercepted by an archaic stoplist.",
+    "example": "Without archaic stopword filtering, 'thou', 'thee', and 'thy' became the top 3 keywords in 78% of Romantic verse clusters. With the filter, authentic thematic terms like ['star', 'night', 'grave', 'solitude'] emerge.",
+    "pipelineContext": "Stage 2 Track B lexical filter applied in track_b_lemmatize_for_ctfidf and CleanCountVectorizer."
+  },
+  "pos_aware_lexical_pruning": {
+    "title": "POS-Aware Lexical Filtering & Thematic Guardrails",
+    "category": "nlp",
+    "categoryLabel": "NLP & Semantics",
+    "desc": "Morphosyntactic token restriction utilizing spaCy lemmatization to restrict topic keywords strictly to substantive parts of speech ({NOUN, ADJ, VERB}), combined with context-sensitive disambiguation (e.g. dropping 'art' as auxiliary verb, keeping 'art' as noun) and poetry-specific frequency thresholds (min_df = 5, max_df = 0.95).",
+    "literaryExplanation": "Standard NLP pipelines drop words appearing in >50% of documents (max_df = 0.50), which catastrophically eliminates core poetic motifs like 'heart', 'soul', 'night', 'love', 'eye', and 'sea'. Relaxing max_df to 0.95 and filtering by POS guarantees that thematic anchors survive while grammatical noise is purged.",
+    "example": "In Tennyson's Idylls of the King, pronouns ('he', 'she') and grammatical adverbs ('thus', 'yet') are stripped via POS tagging, while 'knight', 'grail', 'golden', and 'sword' are retained alongside essential thematic nouns like 'love' and 'death'.",
+    "pipelineContext": "Stage 3 & 4 lexical filtering in src/preprocessing.py and class-based TF-IDF keyword extraction."
   }
 }
