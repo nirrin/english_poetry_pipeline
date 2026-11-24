@@ -1,35 +1,29 @@
 facet_id,n_chunks,unique_authors_in_sample,H_norm_topic,top_author,top_author_share,flag_author_topic
-20,104,1,0.0,Henry Wadsworth Longfellow,1.0,True
-3,650,3,0.1076,Walter Scott,0.88,True
-14,132,4,0.1248,Edward Lear,0.88,True
-6,821,4,0.2548,Lord Byron,0.48,True
-16,402,6,0.2768,Lord Byron,0.68,True
-13,362,7,0.282,William Morris,0.68,True
-0,720,6,0.2968,Lord Byron,0.66,True
-4,276,8,0.3222,Walt Whitman,0.6,True
-2,907,5,0.3416,William Wordsworth,0.4,True
-5,968,4,0.3436,William Wordsworth,0.36,True
-32,107,9,0.3525,Thomas Babington Macaulay,0.6,True
-8,655,7,0.3818,"Charlotte, Emily & Anne Brontë",0.48,True
-7,399,6,0.389,Lord Byron,0.44,True
-19,553,6,0.3958,Thomas Moore,0.36,True
-18,497,7,0.4087,Elizabeth Barrett Browning,0.42,False
-33,265,9,0.4088,Algernon Charles Swinburne,0.48,False
-24,423,6,0.4145,"Charlotte, Emily & Anne Brontë",0.32,False
-11,195,8,0.4191,"Alfred, Lord Tennyson",0.38,False
-1,970,6,0.4352,Walter Scott,0.26,False
-9,343,12,0.4615,Walt Whitman,0.5,False
-17,319,9,0.4728,Lord Byron,0.3,False
-29,395,10,0.4911,Lord Byron,0.28,False
-22,389,12,0.5257,Walt Whitman,0.38,False
-30,253,17,0.5453,Emily Dickinson,0.46,False
-25,489,12,0.5563,Lord Byron,0.26,False
-21,429,11,0.5732,Christina Rossetti,0.18,False
-27,333,16,0.5896,Walt Whitman,0.28,False
-15,328,14,0.5898,Christina Rossetti,0.24,False
-31,190,14,0.5925,Emily Dickinson,0.22,False
-10,233,15,0.5931,Emily Dickinson,0.28,False
-12,330,13,0.5952,Christina Rossetti,0.18,False
-26,396,16,0.6198,Walt Whitman,0.28,False
-28,173,16,0.6206,Emily Dickinson,0.24,False
-23,166,22,0.7398,Paul Laurence Dunbar,0.14,False
+23,102,1,0.0,Henry Wadsworth Longfellow,1.0,True
+21,132,4,0.1248,Edward Lear,0.88,True
+3,626,3,0.1634,Walter Scott,0.8,True
+1,1237,4,0.2288,Lord Byron,0.72,True
+20,351,7,0.2734,William Morris,0.7,True
+4,872,6,0.2896,Lord Byron,0.68,True
+6,287,7,0.2996,Walt Whitman,0.62,True
+26,98,7,0.307,Thomas Babington Macaulay,0.62,True
+12,750,5,0.3231,Walter Scott,0.52,True
+5,748,5,0.343,William Wordsworth,0.44,True
+16,548,6,0.3471,Lord Byron,0.52,True
+13,539,5,0.3543,Thomas Moore,0.4,True
+8,939,5,0.3823,William Wordsworth,0.34,True
+17,520,6,0.3942,Lord Byron,0.38,True
+11,411,9,0.4274,Lord Byron,0.44,False
+19,435,6,0.4344,Thomas Moore,0.3,False
+15,688,8,0.4411,"Charlotte, Emily & Anne Brontë",0.42,False
+9,342,8,0.4415,Thomas Moore,0.28,False
+22,335,10,0.4667,Emily Dickinson,0.36,False
+18,296,12,0.4758,Walt Whitman,0.46,False
+0,935,7,0.4762,"Charlotte, Emily & Anne Brontë",0.24,False
+2,920,9,0.5264,Lord Byron,0.2,False
+10,548,11,0.5509,"Charlotte, Emily & Anne Brontë",0.2,False
+14,385,11,0.5545,Christina Rossetti,0.24,False
+25,370,11,0.5558,Walt Whitman,0.24,False
+7,346,13,0.5658,Emily Dickinson,0.3,False
+27,201,18,0.6551,Emily Dickinson,0.22,False
+24,162,21,0.7302,Percy Bysshe Shelley,0.12,False

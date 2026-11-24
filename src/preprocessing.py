@@ -61,6 +61,12 @@ ELISION_MAP: Dict[str, str] = {
     "shew": "show",
     "shewed": "showed",
     "shewn": "shown",
+    "whate'er": "whatever",
+    "whene'er": "whenever",
+    "where'er": "wherever",
+    "howe'er": "however",
+    "'fore": "before",
+    "oft": "often",
 }
 
 ARCHAIC_STOPWORDS: Set[str] = {
@@ -71,6 +77,7 @@ ARCHAIC_STOPWORDS: Set[str] = {
     "nay", "yea", "alas", "lo", "o", "oh", "ah", "huh", "whilst", "amongst",
     "betwixt", "aught", "naught", "nought", "aint", "yer", "dont", "hes",
     "hed", "ive", "thats", "ill", "upturnd", "lifes", "ladys",
+    "twas", "twere", "tis", "twill", "'twas", "'twere", "'tis", "'twill",
 }
 
 PARATEXT_STOPWORDS: Set[str] = {
@@ -133,6 +140,7 @@ def track_b_lemmatize_for_ctfidf(
     texts: List[str],
     allowed_pos: Optional[Set[str]] = None,
     min_word_len: int = 3,
+    min_doc_freq: int = 1,
     batch_size: int = 256,
 ) -> Tuple[List[str], Dict[str, Counter]]:
     """Track B: Batched POS-aware spaCy lemmatization for c-TF-IDF representation.
@@ -141,6 +149,7 @@ def track_b_lemmatize_for_ctfidf(
         texts: Input texts (pre-processed via Track A).
         allowed_pos: Set of allowed POS tags. Default: {"NOUN", "ADJ", "VERB"}.
         min_word_len: Minimum character length for valid lemmas.
+        min_doc_freq: Minimum document frequency threshold across corpus (prunes rare words).
         batch_size: spaCy pipeline batch size.
 
     Returns:
@@ -153,11 +162,12 @@ def track_b_lemmatize_for_ctfidf(
     spacy_stopwords = nlp.Defaults.stop_words
     all_stopwords = spacy_stopwords | ARCHAIC_STOPWORDS | PARATEXT_STOPWORDS
 
-    lemma_docs: List[str] = []
-    lemma_to_surface: Dict[str, Counter] = defaultdict(Counter)
+    raw_doc_tokens: List[List[Tuple[str, str]]] = []
+    doc_freq: Counter[str] = Counter()
 
     for doc in nlp.pipe(texts, batch_size=batch_size):
-        tokens: List[str] = []
+        tokens_in_doc: List[Tuple[str, str]] = []
+        seen_lemmas: Set[str] = set()
         for tok in doc:
             if not tok.is_alpha:
                 continue
@@ -179,12 +189,42 @@ def track_b_lemmatize_for_ctfidf(
             ):
                 continue
 
-            tokens.append(lemma)
-            lemma_to_surface[lemma][raw_lower] += 1
+            tokens_in_doc.append((lemma, raw_lower))
+            if lemma not in seen_lemmas:
+                seen_lemmas.add(lemma)
+                doc_freq[lemma] += 1
+        raw_doc_tokens.append(tokens_in_doc)
 
-        lemma_docs.append(" ".join(tokens))
+    effective_min_df = min_doc_freq if (min_doc_freq > 1 and len(texts) >= min_doc_freq) else 1
+
+    lemma_docs: List[str] = []
+    lemma_to_surface: Dict[str, Counter] = defaultdict(Counter)
+
+    for tokens_in_doc in raw_doc_tokens:
+        valid_lemmas: List[str] = []
+        for lemma, raw_lower in tokens_in_doc:
+            if doc_freq[lemma] < effective_min_df:
+                continue
+            valid_lemmas.append(lemma)
+            lemma_to_surface[lemma][raw_lower] += 1
+        lemma_docs.append(" ".join(valid_lemmas))
 
     return lemma_docs, dict(lemma_to_surface)
+
+
+def inspect_top_frequent_vocabulary(
+    texts: List[str],
+    top_n: int = 50,
+) -> List[Tuple[str, int]]:
+    """Compute and return top N most frequent lemma counts across preprocessed texts.
+
+    Verifies that high-frequency poetic words (heart, night, light, love, soul, eye)
+    are retained rather than clipped by over-aggressive stopword or upper-bound filters.
+    """
+    counts: Counter[str] = Counter()
+    for text in texts:
+        counts.update(text.split())
+    return counts.most_common(top_n)
 
 
 class CleanCountVectorizer(CountVectorizer):

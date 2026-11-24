@@ -45,6 +45,7 @@ from src.clustering import (
 from src.diachronic import run_diachronic_analysis
 from src.preprocessing import (
     build_clean_vectorizer,
+    inspect_top_frequent_vocabulary,
     track_a_normalize_for_jina,
     track_b_lemmatize_for_ctfidf,
 )
@@ -136,6 +137,19 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         default=True,
         help="Load cached chunk embeddings if found on disk",
+    )
+    parser.add_argument(
+        "--pos-mode",
+        type=str,
+        choices=["noun_adj_verb", "noun_adj"],
+        default="noun_adj_verb",
+        help="POS restriction for Track B lemmatization: noun_adj_verb (default) or noun_adj (literary best practice experiment)",
+    )
+    parser.add_argument(
+        "--min-doc-freq",
+        type=int,
+        default=5,
+        help="Minimum document frequency across corpus for Track B lemmas (prunes rare words appearing in < N chunks)",
     )
     parser.add_argument(
         "--force-rechunk",
@@ -290,15 +304,22 @@ def main() -> None:
         logger.info("Running Track A light normalization for Jina-v3 embeddings...")
         chunked_df["norm_chunk_text"] = chunked_df["chunk_text"].apply(track_a_normalize_for_jina)
 
-        logger.info("Running Track B POS-aware spaCy lemmatization for c-TF-IDF...")
+        logger.info("Running Track B POS-aware spaCy lemmatization for c-TF-IDF (pos_mode=%s, min_doc_freq=%d)...", args.pos_mode, args.min_doc_freq)
         norm_texts = chunked_df["norm_chunk_text"].tolist()
+        allowed_pos = {"NOUN", "ADJ", "VERB"} if args.pos_mode == "noun_adj_verb" else {"NOUN", "ADJ"}
         lemma_docs, lemma_to_surface = track_b_lemmatize_for_ctfidf(
             norm_texts,
-            allowed_pos={"NOUN", "ADJ", "VERB"},
+            allowed_pos=allowed_pos,
             min_word_len=3,
+            min_doc_freq=args.min_doc_freq,
             batch_size=256,
         )
         chunked_df["lemma_chunk_text"] = lemma_docs
+
+        top_50 = inspect_top_frequent_vocabulary(lemma_docs, top_n=50)
+        logger.info("Top 10 frequent content lemmas in corpus: %s", top_50[:10])
+        core_thematic_check = [w for w in ["heart", "night", "light", "love", "soul", "eye"] if any(t[0] == w for t in top_50)]
+        logger.info("Verified core poetic vocabulary retained: %s", core_thematic_check)
 
         # Save updated chunked_df
         chunked_df.to_parquet(args.chunked_parquet, index=False)
