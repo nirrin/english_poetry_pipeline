@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="100%" height="100%" style="background-color: #0A0E1A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+<text x="140" y="32" fill="#38BDF8" font-size="16" font-weight="600">Intra-Topic Lexical Drift: Topic 02 (1798–1929)</text>
+<text x="170.0" y="50" fill="#94A3B8" font-size="11" text-anchor="middle">1800s</text>
+<text x="230.0" y="50" fill="#94A3B8" font-size="11" text-anchor="middle">1810s</text>
+<text x="290.0" y="50" fill="#94A3B8" font-size="11" text-anchor="middle">1820s</text>
+<text x="350.0" y="50" fill="#94A3B8" font-size="11" text-anchor="middle">1830s</text>
+<text x="410.0" y="50" fill="#94A3B8" font-size="11" text-anchor="middle">1840s</text>
+<text x="470.0" y="50" fill="#94A3B8" font-size="11" text-anchor="middle">1850s</text>
+<text x="530.0" y="50" fill="#94A3B8" font-size="11" text-anchor="middle">1860s</text>
+<text x="590.0" y="50" fill="#94A3B8" font-size="11" text-anchor="middle">1870s</text>
+<text x="650.0" y="50" fill="#94A3B8" font-size="11" text-anchor="middle">1880s</text>
+<text x="710.0" y="50" fill="#94A3B8" font-size="11" text-anchor="middle">1890s</text>
+<text x="770.0" y="50" fill="#94A3B8" font-size="11" text-anchor="middle">1900s</text>
+<text x="830.0" y="50" fill="#94A3B8" font-size="11" text-anchor="middle">1910s</text>
+<text x="890.0" y="50" fill="#94A3B8" font-size="11" text-anchor="middle">1920s</text>
+<text x="128" y="77.0" fill="#E2E8F0" font-size="13" text-anchor="end" font-weight="500">good</text>
+<rect x="140.0" y="60.0" width="58.0" height="26.0" rx="3" fill="#a2501b"><title>good in 1800s: 0.0134</title></rect>
+<text x="170.0" y="77.0" fill="#ffffff" font-size="10" text-anchor="middle">1.34%</text>
+<rect x="200.0" y="60.0" width="58.0" height="26.0" rx="3" fill="#ab541b"><title>good in 1810s: 0.0142</title></rect>
+<text x="230.0" y="77.0" fill="#ffffff" font-size="10" text-anchor="middle">1.42%</text>
+<rect x="260.0" y="60.0" width="58.0" height="26.0" rx="3" fill="#b3571a"><title>good in 1820s: 0.0150</title></rect>
+<text x="290.0" y="77.0" fill="#ffffff" font-size="10" text-anchor="middle">1.50%</text>
+<rect x="320.0" y="60.0" width="58.0" height="26.0" rx="3" fill="#bd5b1a"><title>good in 1830s: 0.0158</title></rect>
+<text x="350.0" y="77.0" fill="#ffffff" font-size="10" text-anchor="middle">1.58%</text>
+<rect x="380.0" y="60.0" width="58.0" height="26.0" rx="3" fill="#c65f19"><title>good in 1840s: 0.0166</title></rect>
+<text x="410.0" y="77.0" fill="#ffffff" font-size="10" text-anchor="middle">1.66%</text>
+<rect x="440.0" y="60.0" width="58.0" height="26.0" rx="3" fill="#d06218"><title>good in 1850s: 0.0175</title></rect>
+<text x="470.0" y="77.0" fill="#ffffff" font-size="10" text-anchor="middle">1.75%</text>
+<rect x="500.0" y="60.0" width="58.0" height="26.0" rx="3" fill="#d76518"><title>good in 1860s: 0.0182</title></rect>
+<text x="530.0" y="77.0" fill="#ffffff" font-size="10" text-anchor="middle">1.82%</text>
+<rect x="560.0" y="60.0" width="58.0" height="26.0" rx="3" fill="#de6817"><title>good in 1870s: 0.0188</title></rect>
+<text x="590.0" y="77.0" fill="#ffffff" font-size="10" text-anchor="middle">1.88%</text>
+<rect x="620.0" y="60.0" width="58.0" height="26.0" rx="3" fill="#e46a17"><title>good in 1880s: 0.0193</title></rect>
+<text x="650.0" y="77.0" fill="#ffffff" font-size="10" text-anchor="middle">1.93%</text>
+<rect x="680.0" y="60.0" width="58.0" height="26.0" rx="3" fill="#eb6d16"><title>good in 1890s: 0.0200</title></rect>
+<text x="710.0" y="77.0" fill="#ffffff" font-size="10" text-anchor="middle">2.00%</text>
+<rect x="740.0" y="60.0" width="58.0" height="26.0" rx="3" fill="#f16f16"><title>good in 1900s: 0.0205</title></rect>
+<text x="770.0" y="77.0" fill="#ffffff" font-size="10" text-anchor="middle">2.05%</text>
+<rect x="800.0" y="60.0" width="58.0" height="26.0" rx="3" fill="#f67216"><title>good in 1910s: 0.0210</title></rect>
+<text x="830.0" y="77.0" fill="#ffffff" font-size="10" text-anchor="middle">2.10%</text>
+<rect x="860.0" y="60.0" width="58.0" height="26.0" rx="3" fill="#f97316"><title>good in 1920s: 0.0212</title></rect>
+<text x="890.0" y="77.0" fill="#ffffff" font-size="10" text-anchor="middle">2.12%</text>
+<text x="128" y="107.0" fill="#E2E8F0" font-size="13" text-anchor="end" font-weight="500">child</text>
+<rect x="140.0" y="90.0" width="58.0" height="26.0" rx="3" fill="#dd6817"><title>child in 1800s: 0.0524</title></rect>
+<text x="170.0" y="107.0" fill="#ffffff" font-size="10" text-anchor="middle">5.24%</text>
+<rect x="200.0" y="90.0" width="58.0" height="26.0" rx="3" fill="#de6817"><title>child in 1810s: 0.0525</title></rect>
+<text x="230.0" y="107.0" fill="#ffffff" font-size="10" text-anchor="middle">5.25%</text>
+<rect x="260.0" y="90.0" width="58.0" height="26.0" rx="3" fill="#e16917"><title>child in 1820s: 0.0533</title></rect>
+<text x="290.0" y="107.0" fill="#ffffff" font-size="10" text-anchor="middle">5.33%</text>
+<rect x="320.0" y="90.0" width="58.0" height="26.0" rx="3" fill="#e56b17"><title>child in 1830s: 0.0544</title></rect>
+<text x="350.0" y="107.0" fill="#ffffff" font-size="10" text-anchor="middle">5.44%</text>
+<rect x="380.0" y="90.0" width="58.0" height="26.0" rx="3" fill="#ea6d16"><title>child in 1840s: 0.0557</title></rect>
+<text x="410.0" y="107.0" fill="#ffffff" font-size="10" text-anchor="middle">5.57%</text>
+<rect x="440.0" y="90.0" width="58.0" height="26.0" rx="3" fill="#ee6e16"><title>child in 1850s: 0.0565</title></rect>
+<text x="470.0" y="107.0" fill="#ffffff" font-size="10" text-anchor="middle">5.65%</text>
+<rect x="500.0" y="90.0" width="58.0" height="26.0" rx="3" fill="#f27016"><title>child in 1860s: 0.0577</title></rect>
+<text x="530.0" y="107.0" fill="#ffffff" font-size="10" text-anchor="middle">5.77%</text>
+<rect x="560.0" y="90.0" width="58.0" height="26.0" rx="3" fill="#f67216"><title>child in 1870s: 0.0586</title></rect>
+<text x="590.0" y="107.0" fill="#ffffff" font-size="10" text-anchor="middle">5.86%</text>
+<rect x="620.0" y="90.0" width="58.0" height="26.0" rx="3" fill="#f97316"><title>child in 1880s: 0.0593</title></rect>
+<text x="650.0" y="107.0" fill="#ffffff" font-size="10" text-anchor="middle">5.93%</text>
+<rect x="680.0" y="90.0" width="58.0" height="26.0" rx="3" fill="#f87216"><title>child in 1890s: 0.0591</title></rect>
+<text x="710.0" y="107.0" fill="#ffffff" font-size="10" text-anchor="middle">5.91%</text>
+<rect x="740.0" y="90.0" width="58.0" height="26.0" rx="3" fill="#f67216"><title>child in 1900s: 0.0587</title></rect>
+<text x="770.0" y="107.0" fill="#ffffff" font-size="10" text-anchor="middle">5.87%</text>
+<rect x="800.0" y="90.0" width="58.0" height="26.0" rx="3" fill="#f57116"><title>child in 1910s: 0.0584</title></rect>
+<text x="830.0" y="107.0" fill="#ffffff" font-size="10" text-anchor="middle">5.84%</text>
+<rect x="860.0" y="90.0" width="58.0" height="26.0" rx="3" fill="#f37016"><title>child in 1920s: 0.0580</title></rect>
+<text x="890.0" y="107.0" fill="#ffffff" font-size="10" text-anchor="middle">5.80%</text>
+<text x="128" y="137.0" fill="#E2E8F0" font-size="13" text-anchor="end" font-weight="500">art</text>
+<rect x="140.0" y="120.0" width="58.0" height="26.0" rx="3" fill="#f97316"><title>art in 1800s: 0.0296</title></rect>
+<text x="170.0" y="137.0" fill="#ffffff" font-size="10" text-anchor="middle">2.96%</text>
+<rect x="200.0" y="120.0" width="58.0" height="26.0" rx="3" fill="#f67216"><title>art in 1810s: 0.0293</title></rect>
+<text x="230.0" y="137.0" fill="#ffffff" font-size="10" text-anchor="middle">2.93%</text>
+<rect x="260.0" y="120.0" width="58.0" height="26.0" rx="3" fill="#f47116"><title>art in 1820s: 0.0290</title></rect>
+<text x="290.0" y="137.0" fill="#ffffff" font-size="10" text-anchor="middle">2.90%</text>
+<rect x="320.0" y="120.0" width="58.0" height="26.0" rx="3" fill="#f06f16"><title>art in 1830s: 0.0285</title></rect>
+<text x="350.0" y="137.0" fill="#ffffff" font-size="10" text-anchor="middle">2.85%</text>
+<rect x="380.0" y="120.0" width="58.0" height="26.0" rx="3" fill="#ec6d16"><title>art in 1840s: 0.0279</title></rect>
+<text x="410.0" y="137.0" fill="#ffffff" font-size="10" text-anchor="middle">2.79%</text>
+<rect x="440.0" y="120.0" width="58.0" height="26.0" rx="3" fill="#e96c17"><title>art in 1850s: 0.0276</title></rect>
+<text x="470.0" y="137.0" fill="#ffffff" font-size="10" text-anchor="middle">2.76%</text>
+<rect x="500.0" y="120.0" width="58.0" height="26.0" rx="3" fill="#e56b17"><title>art in 1860s: 0.0271</title></rect>
+<text x="530.0" y="137.0" fill="#ffffff" font-size="10" text-anchor="middle">2.71%</text>
+<rect x="560.0" y="120.0" width="58.0" height="26.0" rx="3" fill="#e06917"><title>art in 1870s: 0.0265</title></rect>
+<text x="590.0" y="137.0" fill="#ffffff" font-size="10" text-anchor="middle">2.65%</text>
+<rect x="620.0" y="120.0" width="58.0" height="26.0" rx="3" fill="#d96618"><title>art in 1880s: 0.0256</title></rect>
+<text x="650.0" y="137.0" fill="#ffffff" font-size="10" text-anchor="middle">2.56%</text>
+<rect x="680.0" y="120.0" width="58.0" height="26.0" rx="3" fill="#d46418"><title>art in 1890s: 0.0249</title></rect>
+<text x="710.0" y="137.0" fill="#ffffff" font-size="10" text-anchor="middle">2.49%</text>
+<rect x="740.0" y="120.0" width="58.0" height="26.0" rx="3" fill="#ce6218"><title>art in 1900s: 0.0242</title></rect>
+<text x="770.0" y="137.0" fill="#ffffff" font-size="10" text-anchor="middle">2.42%</text>
+<rect x="800.0" y="120.0" width="58.0" height="26.0" rx="3" fill="#c96019"><title>art in 1910s: 0.0235</title></rect>
+<text x="830.0" y="137.0" fill="#ffffff" font-size="10" text-anchor="middle">2.35%</text>
+<rect x="860.0" y="120.0" width="58.0" height="26.0" rx="3" fill="#c65f19"><title>art in 1920s: 0.0232</title></rect>
+<text x="890.0" y="137.0" fill="#ffffff" font-size="10" text-anchor="middle">2.32%</text>
+<text x="128" y="167.0" fill="#E2E8F0" font-size="13" text-anchor="end" font-weight="500">mother</text>
+<rect x="140.0" y="150.0" width="58.0" height="26.0" rx="3" fill="#df6817"><title>mother in 1800s: 0.0427</title></rect>
+<text x="170.0" y="167.0" fill="#ffffff" font-size="10" text-anchor="middle">4.27%</text>
+<rect x="200.0" y="150.0" width="58.0" height="26.0" rx="3" fill="#df6917"><title>mother in 1810s: 0.0428</title></rect>
+<text x="230.0" y="167.0" fill="#ffffff" font-size="10" text-anchor="middle">4.28%</text>
+<rect x="260.0" y="150.0" width="58.0" height="26.0" rx="3" fill="#e26a17"><title>mother in 1820s: 0.0434</title></rect>
+<text x="290.0" y="167.0" fill="#ffffff" font-size="10" text-anchor="middle">4.34%</text>
+<rect x="320.0" y="150.0" width="58.0" height="26.0" rx="3" fill="#e76b17"><title>mother in 1830s: 0.0443</title></rect>
+<text x="350.0" y="167.0" fill="#ffffff" font-size="10" text-anchor="middle">4.43%</text>
+<rect x="380.0" y="150.0" width="58.0" height="26.0" rx="3" fill="#ec6d16"><title>mother in 1840s: 0.0453</title></rect>
+<text x="410.0" y="167.0" fill="#ffffff" font-size="10" text-anchor="middle">4.53%</text>
+<rect x="440.0" y="150.0" width="58.0" height="26.0" rx="3" fill="#ef6f16"><title>mother in 1850s: 0.0460</title></rect>
+<text x="470.0" y="167.0" fill="#ffffff" font-size="10" text-anchor="middle">4.60%</text>
+<rect x="500.0" y="150.0" width="58.0" height="26.0" rx="3" fill="#f37016"><title>mother in 1860s: 0.0468</title></rect>
+<text x="530.0" y="167.0" fill="#ffffff" font-size="10" text-anchor="middle">4.68%</text>
+<rect x="560.0" y="150.0" width="58.0" height="26.0" rx="3" fill="#f57116"><title>mother in 1870s: 0.0473</title></rect>
+<text x="590.0" y="167.0" fill="#ffffff" font-size="10" text-anchor="middle">4.73%</text>
+<rect x="620.0" y="150.0" width="58.0" height="26.0" rx="3" fill="#f87216"><title>mother in 1880s: 0.0478</title></rect>
+<text x="650.0" y="167.0" fill="#ffffff" font-size="10" text-anchor="middle">4.78%</text>
+<rect x="680.0" y="150.0" width="58.0" height="26.0" rx="3" fill="#f87216"><title>mother in 1890s: 0.0478</title></rect>
+<text x="710.0" y="167.0" fill="#ffffff" font-size="10" text-anchor="middle">4.78%</text>
+<rect x="740.0" y="150.0" width="58.0" height="26.0" rx="3" fill="#f87216"><title>mother in 1900s: 0.0478</title></rect>
+<text x="770.0" y="167.0" fill="#ffffff" font-size="10" text-anchor="middle">4.78%</text>
+<rect x="800.0" y="150.0" width="58.0" height="26.0" rx="3" fill="#f87216"><title>mother in 1910s: 0.0479</title></rect>
+<text x="830.0" y="167.0" fill="#ffffff" font-size="10" text-anchor="middle">4.79%</text>
+<rect x="860.0" y="150.0" width="58.0" height="26.0" rx="3" fill="#f97316"><title>mother in 1920s: 0.0480</title></rect>
+<text x="890.0" y="167.0" fill="#ffffff" font-size="10" text-anchor="middle">4.80%</text>
+<text x="128" y="197.0" fill="#E2E8F0" font-size="13" text-anchor="end" font-weight="500">woman</text>
+<rect x="140.0" y="180.0" width="58.0" height="26.0" rx="3" fill="#d46418"><title>woman in 1800s: 0.0234</title></rect>
+<text x="170.0" y="197.0" fill="#ffffff" font-size="10" text-anchor="middle">2.34%</text>
+<rect x="200.0" y="180.0" width="58.0" height="26.0" rx="3" fill="#d66518"><title>woman in 1810s: 0.0236</title></rect>
+<text x="230.0" y="197.0" fill="#ffffff" font-size="10" text-anchor="middle">2.36%</text>
+<rect x="260.0" y="180.0" width="58.0" height="26.0" rx="3" fill="#d96618"><title>woman in 1820s: 0.0240</title></rect>
+<text x="290.0" y="197.0" fill="#ffffff" font-size="10" text-anchor="middle">2.40%</text>
+<rect x="320.0" y="180.0" width="58.0" height="26.0" rx="3" fill="#de6817"><title>woman in 1830s: 0.0246</title></rect>
+<text x="350.0" y="197.0" fill="#ffffff" font-size="10" text-anchor="middle">2.46%</text>
+<rect x="380.0" y="180.0" width="58.0" height="26.0" rx="3" fill="#e36a17"><title>woman in 1840s: 0.0252</title></rect>
+<text x="410.0" y="197.0" fill="#ffffff" font-size="10" text-anchor="middle">2.52%</text>
+<rect x="440.0" y="180.0" width="58.0" height="26.0" rx="3" fill="#e76b17"><title>woman in 1850s: 0.0256</title></rect>
+<text x="470.0" y="197.0" fill="#ffffff" font-size="10" text-anchor="middle">2.56%</text>
+<rect x="500.0" y="180.0" width="58.0" height="26.0" rx="3" fill="#ea6d17"><title>woman in 1860s: 0.0260</title></rect>
+<text x="530.0" y="197.0" fill="#ffffff" font-size="10" text-anchor="middle">2.60%</text>
+<rect x="560.0" y="180.0" width="58.0" height="26.0" rx="3" fill="#ed6e16"><title>woman in 1870s: 0.0263</title></rect>
+<text x="590.0" y="197.0" fill="#ffffff" font-size="10" text-anchor="middle">2.63%</text>
+<rect x="620.0" y="180.0" width="58.0" height="26.0" rx="3" fill="#ef6f16"><title>woman in 1880s: 0.0266</title></rect>
+<text x="650.0" y="197.0" fill="#ffffff" font-size="10" text-anchor="middle">2.66%</text>
+<rect x="680.0" y="180.0" width="58.0" height="26.0" rx="3" fill="#f27016"><title>woman in 1890s: 0.0269</title></rect>
+<text x="710.0" y="197.0" fill="#ffffff" font-size="10" text-anchor="middle">2.69%</text>
+<rect x="740.0" y="180.0" width="58.0" height="26.0" rx="3" fill="#f57116"><title>woman in 1900s: 0.0273</title></rect>
+<text x="770.0" y="197.0" fill="#ffffff" font-size="10" text-anchor="middle">2.73%</text>
+<rect x="800.0" y="180.0" width="58.0" height="26.0" rx="3" fill="#f87216"><title>woman in 1910s: 0.0276</title></rect>
+<text x="830.0" y="197.0" fill="#ffffff" font-size="10" text-anchor="middle">2.76%</text>
+<rect x="860.0" y="180.0" width="58.0" height="26.0" rx="3" fill="#f97316"><title>woman in 1920s: 0.0277</title></rect>
+<text x="890.0" y="197.0" fill="#ffffff" font-size="10" text-anchor="middle">2.77%</text>
+<text x="128" y="227.0" fill="#E2E8F0" font-size="13" text-anchor="end" font-weight="500">boy</text>
+<rect x="140.0" y="210.0" width="58.0" height="26.0" rx="3" fill="#cb6019"><title>boy in 1800s: 0.0135</title></rect>
+<text x="170.0" y="227.0" fill="#ffffff" font-size="10" text-anchor="middle">1.35%</text>
+<rect x="200.0" y="210.0" width="58.0" height="26.0" rx="3" fill="#cb6119"><title>boy in 1810s: 0.0136</title></rect>
+<text x="230.0" y="227.0" fill="#ffffff" font-size="10" text-anchor="middle">1.36%</text>
+<rect x="260.0" y="210.0" width="58.0" height="26.0" rx="3" fill="#ce6218"><title>boy in 1820s: 0.0138</title></rect>
+<text x="290.0" y="227.0" fill="#ffffff" font-size="10" text-anchor="middle">1.38%</text>
+<rect x="320.0" y="210.0" width="58.0" height="26.0" rx="3" fill="#d36418"><title>boy in 1830s: 0.0141</title></rect>
+<text x="350.0" y="227.0" fill="#ffffff" font-size="10" text-anchor="middle">1.41%</text>
+<rect x="380.0" y="210.0" width="58.0" height="26.0" rx="3" fill="#d86618"><title>boy in 1840s: 0.0145</title></rect>
+<text x="410.0" y="227.0" fill="#ffffff" font-size="10" text-anchor="middle">1.45%</text>
+<rect x="440.0" y="210.0" width="58.0" height="26.0" rx="3" fill="#dd6817"><title>boy in 1850s: 0.0149</title></rect>
+<text x="470.0" y="227.0" fill="#ffffff" font-size="10" text-anchor="middle">1.49%</text>
+<rect x="500.0" y="210.0" width="58.0" height="26.0" rx="3" fill="#e36a17"><title>boy in 1860s: 0.0153</title></rect>
+<text x="530.0" y="227.0" fill="#ffffff" font-size="10" text-anchor="middle">1.53%</text>
+<rect x="560.0" y="210.0" width="58.0" height="26.0" rx="3" fill="#e96c17"><title>boy in 1870s: 0.0157</title></rect>
+<text x="590.0" y="227.0" fill="#ffffff" font-size="10" text-anchor="middle">1.57%</text>
+<rect x="620.0" y="210.0" width="58.0" height="26.0" rx="3" fill="#ef6f16"><title>boy in 1880s: 0.0161</title></rect>
+<text x="650.0" y="227.0" fill="#ffffff" font-size="10" text-anchor="middle">1.61%</text>
+<rect x="680.0" y="210.0" width="58.0" height="26.0" rx="3" fill="#f17016"><title>boy in 1890s: 0.0163</title></rect>
+<text x="710.0" y="227.0" fill="#ffffff" font-size="10" text-anchor="middle">1.63%</text>
+<rect x="740.0" y="210.0" width="58.0" height="26.0" rx="3" fill="#f47116"><title>boy in 1900s: 0.0165</title></rect>
+<text x="770.0" y="227.0" fill="#ffffff" font-size="10" text-anchor="middle">1.65%</text>
+<rect x="800.0" y="210.0" width="58.0" height="26.0" rx="3" fill="#f77216"><title>boy in 1910s: 0.0167</title></rect>
+<text x="830.0" y="227.0" fill="#ffffff" font-size="10" text-anchor="middle">1.67%</text>
+<rect x="860.0" y="210.0" width="58.0" height="26.0" rx="3" fill="#f97316"><title>boy in 1920s: 0.0168</title></rect>
+<text x="890.0" y="227.0" fill="#ffffff" font-size="10" text-anchor="middle">1.68%</text>
+<text x="128" y="257.0" fill="#E2E8F0" font-size="13" text-anchor="end" font-weight="500">happy</text>
+<rect x="140.0" y="240.0" width="58.0" height="26.0" rx="3" fill="#f97316"><title>happy in 1800s: 0.0326</title></rect>
+<text x="170.0" y="257.0" fill="#ffffff" font-size="10" text-anchor="middle">3.26%</text>
+<rect x="200.0" y="240.0" width="58.0" height="26.0" rx="3" fill="#f77216"><title>happy in 1810s: 0.0324</title></rect>
+<text x="230.0" y="257.0" fill="#ffffff" font-size="10" text-anchor="middle">3.24%</text>
+<rect x="260.0" y="240.0" width="58.0" height="26.0" rx="3" fill="#f67116"><title>happy in 1820s: 0.0322</title></rect>
+<text x="290.0" y="257.0" fill="#ffffff" font-size="10" text-anchor="middle">3.22%</text>
+<rect x="320.0" y="240.0" width="58.0" height="26.0" rx="3" fill="#f27016"><title>happy in 1830s: 0.0317</title></rect>
+<text x="350.0" y="257.0" fill="#ffffff" font-size="10" text-anchor="middle">3.17%</text>
+<rect x="380.0" y="240.0" width="58.0" height="26.0" rx="3" fill="#ef6f16"><title>happy in 1840s: 0.0312</title></rect>
+<text x="410.0" y="257.0" fill="#ffffff" font-size="10" text-anchor="middle">3.12%</text>
+<rect x="440.0" y="240.0" width="58.0" height="26.0" rx="3" fill="#ec6e16"><title>happy in 1850s: 0.0309</title></rect>
+<text x="470.0" y="257.0" fill="#ffffff" font-size="10" text-anchor="middle">3.09%</text>
+<rect x="500.0" y="240.0" width="58.0" height="26.0" rx="3" fill="#eb6d16"><title>happy in 1860s: 0.0307</title></rect>
+<text x="530.0" y="257.0" fill="#ffffff" font-size="10" text-anchor="middle">3.07%</text>
+<rect x="560.0" y="240.0" width="58.0" height="26.0" rx="3" fill="#e96d17"><title>happy in 1870s: 0.0305</title></rect>
+<text x="590.0" y="257.0" fill="#ffffff" font-size="10" text-anchor="middle">3.05%</text>
+<rect x="620.0" y="240.0" width="58.0" height="26.0" rx="3" fill="#e86c17"><title>happy in 1880s: 0.0302</title></rect>
+<text x="650.0" y="257.0" fill="#ffffff" font-size="10" text-anchor="middle">3.02%</text>
+<rect x="680.0" y="240.0" width="58.0" height="26.0" rx="3" fill="#e66b17"><title>happy in 1890s: 0.0299</title></rect>
+<text x="710.0" y="257.0" fill="#ffffff" font-size="10" text-anchor="middle">2.99%</text>
+<rect x="740.0" y="240.0" width="58.0" height="26.0" rx="3" fill="#e46a17"><title>happy in 1900s: 0.0297</title></rect>
+<text x="770.0" y="257.0" fill="#ffffff" font-size="10" text-anchor="middle">2.97%</text>
+<rect x="800.0" y="240.0" width="58.0" height="26.0" rx="3" fill="#e26a17"><title>happy in 1910s: 0.0295</title></rect>
+<text x="830.0" y="257.0" fill="#ffffff" font-size="10" text-anchor="middle">2.95%</text>
+<rect x="860.0" y="240.0" width="58.0" height="26.0" rx="3" fill="#e26a17"><title>happy in 1920s: 0.0295</title></rect>
+<text x="890.0" y="257.0" fill="#ffffff" font-size="10" text-anchor="middle">2.95%</text>
+<text x="128" y="287.0" fill="#E2E8F0" font-size="13" text-anchor="end" font-weight="500">gentle</text>
+<rect x="140.0" y="270.0" width="58.0" height="26.0" rx="3" fill="#f97316"><title>gentle in 1800s: 0.0219</title></rect>
+<text x="170.0" y="287.0" fill="#ffffff" font-size="10" text-anchor="middle">2.19%</text>
+<rect x="200.0" y="270.0" width="58.0" height="26.0" rx="3" fill="#f87216"><title>gentle in 1810s: 0.0218</title></rect>
+<text x="230.0" y="287.0" fill="#ffffff" font-size="10" text-anchor="middle">2.18%</text>
+<rect x="260.0" y="270.0" width="58.0" height="26.0" rx="3" fill="#f67116"><title>gentle in 1820s: 0.0216</title></rect>
+<text x="290.0" y="287.0" fill="#ffffff" font-size="10" text-anchor="middle">2.16%</text>
+<rect x="320.0" y="270.0" width="58.0" height="26.0" rx="3" fill="#f17016"><title>gentle in 1830s: 0.0212</title></rect>
+<text x="350.0" y="287.0" fill="#ffffff" font-size="10" text-anchor="middle">2.12%</text>
+<rect x="380.0" y="270.0" width="58.0" height="26.0" rx="3" fill="#ed6e16"><title>gentle in 1840s: 0.0208</title></rect>
+<text x="410.0" y="287.0" fill="#ffffff" font-size="10" text-anchor="middle">2.08%</text>
+<rect x="440.0" y="270.0" width="58.0" height="26.0" rx="3" fill="#e86c17"><title>gentle in 1850s: 0.0204</title></rect>
+<text x="470.0" y="287.0" fill="#ffffff" font-size="10" text-anchor="middle">2.04%</text>
+<rect x="500.0" y="270.0" width="58.0" height="26.0" rx="3" fill="#e56b17"><title>gentle in 1860s: 0.0201</title></rect>
+<text x="530.0" y="287.0" fill="#ffffff" font-size="10" text-anchor="middle">2.01%</text>
+<rect x="560.0" y="270.0" width="58.0" height="26.0" rx="3" fill="#e26a17"><title>gentle in 1870s: 0.0198</title></rect>
+<text x="590.0" y="287.0" fill="#ffffff" font-size="10" text-anchor="middle">1.98%</text>
+<rect x="620.0" y="270.0" width="58.0" height="26.0" rx="3" fill="#e06917"><title>gentle in 1880s: 0.0196</title></rect>
+<text x="650.0" y="287.0" fill="#ffffff" font-size="10" text-anchor="middle">1.96%</text>
+<rect x="680.0" y="270.0" width="58.0" height="26.0" rx="3" fill="#de6817"><title>gentle in 1890s: 0.0194</title></rect>
+<text x="710.0" y="287.0" fill="#ffffff" font-size="10" text-anchor="middle">1.94%</text>
+<rect x="740.0" y="270.0" width="58.0" height="26.0" rx="3" fill="#db6718"><title>gentle in 1900s: 0.0191</title></rect>
+<text x="770.0" y="287.0" fill="#ffffff" font-size="10" text-anchor="middle">1.91%</text>
+<rect x="800.0" y="270.0" width="58.0" height="26.0" rx="3" fill="#d96618"><title>gentle in 1910s: 0.0189</title></rect>
+<text x="830.0" y="287.0" fill="#ffffff" font-size="10" text-anchor="middle">1.89%</text>
+<rect x="860.0" y="270.0" width="58.0" height="26.0" rx="3" fill="#d86618"><title>gentle in 1920s: 0.0188</title></rect>
+<text x="890.0" y="287.0" fill="#ffffff" font-size="10" text-anchor="middle">1.88%</text>
+<text x="128" y="317.0" fill="#E2E8F0" font-size="13" text-anchor="end" font-weight="500">bird</text>
+<rect x="140.0" y="300.0" width="58.0" height="26.0" rx="3" fill="#db6718"><title>bird in 1800s: 0.0178</title></rect>
+<text x="170.0" y="317.0" fill="#ffffff" font-size="10" text-anchor="middle">1.78%</text>
+<rect x="200.0" y="300.0" width="58.0" height="26.0" rx="3" fill="#da6618"><title>bird in 1810s: 0.0177</title></rect>
+<text x="230.0" y="317.0" fill="#ffffff" font-size="10" text-anchor="middle">1.77%</text>
+<rect x="260.0" y="300.0" width="58.0" height="26.0" rx="3" fill="#db6717"><title>bird in 1820s: 0.0178</title></rect>
+<text x="290.0" y="317.0" fill="#ffffff" font-size="10" text-anchor="middle">1.78%</text>
+<rect x="320.0" y="300.0" width="58.0" height="26.0" rx="3" fill="#dc6717"><title>bird in 1830s: 0.0179</title></rect>
+<text x="350.0" y="317.0" fill="#ffffff" font-size="10" text-anchor="middle">1.79%</text>
+<rect x="380.0" y="300.0" width="58.0" height="26.0" rx="3" fill="#de6817"><title>bird in 1840s: 0.0181</title></rect>
+<text x="410.0" y="317.0" fill="#ffffff" font-size="10" text-anchor="middle">1.81%</text>
+<rect x="440.0" y="300.0" width="58.0" height="26.0" rx="3" fill="#e26a17"><title>bird in 1850s: 0.0184</title></rect>
+<text x="470.0" y="317.0" fill="#ffffff" font-size="10" text-anchor="middle">1.84%</text>
+<rect x="500.0" y="300.0" width="58.0" height="26.0" rx="3" fill="#e76b17"><title>bird in 1860s: 0.0188</title></rect>
+<text x="530.0" y="317.0" fill="#ffffff" font-size="10" text-anchor="middle">1.88%</text>
+<rect x="560.0" y="300.0" width="58.0" height="26.0" rx="3" fill="#eb6d16"><title>bird in 1870s: 0.0192</title></rect>
+<text x="590.0" y="317.0" fill="#ffffff" font-size="10" text-anchor="middle">1.92%</text>
+<rect x="620.0" y="300.0" width="58.0" height="26.0" rx="3" fill="#ef6f16"><title>bird in 1880s: 0.0195</title></rect>
+<text x="650.0" y="317.0" fill="#ffffff" font-size="10" text-anchor="middle">1.95%</text>
+<rect x="680.0" y="300.0" width="58.0" height="26.0" rx="3" fill="#f27016"><title>bird in 1890s: 0.0198</title></rect>
+<text x="710.0" y="317.0" fill="#ffffff" font-size="10" text-anchor="middle">1.98%</text>
+<rect x="740.0" y="300.0" width="58.0" height="26.0" rx="3" fill="#f57116"><title>bird in 1900s: 0.0200</title></rect>
+<text x="770.0" y="317.0" fill="#ffffff" font-size="10" text-anchor="middle">2.00%</text>
+<rect x="800.0" y="300.0" width="58.0" height="26.0" rx="3" fill="#f77216"><title>bird in 1910s: 0.0203</title></rect>
+<text x="830.0" y="317.0" fill="#ffffff" font-size="10" text-anchor="middle">2.03%</text>
+<rect x="860.0" y="300.0" width="58.0" height="26.0" rx="3" fill="#f97316"><title>bird in 1920s: 0.0204</title></rect>
+<text x="890.0" y="317.0" fill="#ffffff" font-size="10" text-anchor="middle">2.04%</text>
+<text x="128" y="347.0" fill="#E2E8F0" font-size="13" text-anchor="end" font-weight="500">young</text>
+<rect x="140.0" y="330.0" width="58.0" height="26.0" rx="3" fill="#ed6e16"><title>young in 1800s: 0.0397</title></rect>
+<text x="170.0" y="347.0" fill="#ffffff" font-size="10" text-anchor="middle">3.97%</text>
+<rect x="200.0" y="330.0" width="58.0" height="26.0" rx="3" fill="#ee6e16"><title>young in 1810s: 0.0398</title></rect>
+<text x="230.0" y="347.0" fill="#ffffff" font-size="10" text-anchor="middle">3.98%</text>
+<rect x="260.0" y="330.0" width="58.0" height="26.0" rx="3" fill="#ed6e16"><title>young in 1820s: 0.0397</title></rect>
+<text x="290.0" y="347.0" fill="#ffffff" font-size="10" text-anchor="middle">3.97%</text>
+<rect x="320.0" y="330.0" width="58.0" height="26.0" rx="3" fill="#eb6d16"><title>young in 1830s: 0.0393</title></rect>
+<text x="350.0" y="347.0" fill="#ffffff" font-size="10" text-anchor="middle">3.93%</text>
+<rect x="380.0" y="330.0" width="58.0" height="26.0" rx="3" fill="#ea6d16"><title>young in 1840s: 0.0391</title></rect>
+<text x="410.0" y="347.0" fill="#ffffff" font-size="10" text-anchor="middle">3.91%</text>
+<rect x="440.0" y="330.0" width="58.0" height="26.0" rx="3" fill="#ea6d17"><title>young in 1850s: 0.0391</title></rect>
+<text x="470.0" y="347.0" fill="#ffffff" font-size="10" text-anchor="middle">3.91%</text>
+<rect x="500.0" y="330.0" width="58.0" height="26.0" rx="3" fill="#ea6d16"><title>young in 1860s: 0.0391</title></rect>
+<text x="530.0" y="347.0" fill="#ffffff" font-size="10" text-anchor="middle">3.91%</text>
+<rect x="560.0" y="330.0" width="58.0" height="26.0" rx="3" fill="#ec6e16"><title>young in 1870s: 0.0395</title></rect>
+<text x="590.0" y="347.0" fill="#ffffff" font-size="10" text-anchor="middle">3.95%</text>
+<rect x="620.0" y="330.0" width="58.0" height="26.0" rx="3" fill="#ee6e16"><title>young in 1880s: 0.0397</title></rect>
+<text x="650.0" y="347.0" fill="#ffffff" font-size="10" text-anchor="middle">3.97%</text>
+<rect x="680.0" y="330.0" width="58.0" height="26.0" rx="3" fill="#ef6f16"><title>young in 1890s: 0.0400</title></rect>
+<text x="710.0" y="347.0" fill="#ffffff" font-size="10" text-anchor="middle">4.00%</text>
+<rect x="740.0" y="330.0" width="58.0" height="26.0" rx="3" fill="#f37016"><title>young in 1900s: 0.0407</title></rect>
+<text x="770.0" y="347.0" fill="#ffffff" font-size="10" text-anchor="middle">4.07%</text>
+<rect x="800.0" y="330.0" width="58.0" height="26.0" rx="3" fill="#f67216"><title>young in 1910s: 0.0413</title></rect>
+<text x="830.0" y="347.0" fill="#ffffff" font-size="10" text-anchor="middle">4.13%</text>
+<rect x="860.0" y="330.0" width="58.0" height="26.0" rx="3" fill="#f97316"><title>young in 1920s: 0.0417</title></rect>
+<text x="890.0" y="347.0" fill="#ffffff" font-size="10" text-anchor="middle">4.17%</text>
+</svg>

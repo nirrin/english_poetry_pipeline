@@ -564,8 +564,7 @@ def get_thesis_tab_css() -> str:
        ========================================================================== */
     .thesis-container {
       width: 100%;
-      height: 100%;
-      overflow-y: auto;
+      min-height: 100%;
       background: #090d16;
       color: #e2e8f0;
       padding: 30px 40px;

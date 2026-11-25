@@ -1,0 +1,4511 @@
+{
+  "0": {
+    "topic_id": 0,
+    "topic_name": "T00: Sensory Color & Verdant Nature",
+    "H_norm": 0.8916,
+    "is_author_topic": false,
+    "top_author": "Julia C. R. Dorr",
+    "top_author_share": 0.22,
+    "contributing_authors_count": 25,
+    "authors": [
+      {
+        "author": "Julia C. R. Dorr",
+        "count": 11,
+        "share": 0.22,
+        "cumulative_share": 0.22,
+        "mean_theta": 0.3351
+      },
+      {
+        "author": "Christina Rossetti",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.32,
+        "mean_theta": 0.3877
+      },
+      {
+        "author": "George Meredith",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.4,
+        "mean_theta": 0.2777
+      },
+      {
+        "author": "Isabella Valancy Crawford",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.46,
+        "mean_theta": 0.3783
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.52,
+        "mean_theta": 0.2514
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.56,
+        "mean_theta": 0.2488
+      },
+      {
+        "author": "Felicia Hemans",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.6,
+        "mean_theta": 0.2575
+      },
+      {
+        "author": "William Cullen Bryant",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.64,
+        "mean_theta": 0.2412
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.68,
+        "mean_theta": 0.3327
+      },
+      {
+        "author": "Oscar Wilde",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.7,
+        "mean_theta": 0.3343
+      },
+      {
+        "author": "William Morris",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.72,
+        "mean_theta": 0.4119
+      },
+      {
+        "author": "James Weldon Johnson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.6261
+      },
+      {
+        "author": "D. H. Lawrence",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.5238
+      },
+      {
+        "author": "Vachel Lindsay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.2689
+      },
+      {
+        "author": "Charlotte, Emily & Anne Bront\u00eb",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.275
+      },
+      {
+        "author": "Adelaide Crapsey",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.3008
+      },
+      {
+        "author": "Lionel Johnson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.2595
+      },
+      {
+        "author": "James Joyce",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.2438
+      },
+      {
+        "author": "Algernon Charles Swinburne",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.2429
+      },
+      {
+        "author": "Henry Timrod",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.2423
+      },
+      {
+        "author": "Archibald Lampman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.2398
+      },
+      {
+        "author": "H. D. (Hilda Doolittle)",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.2396
+      },
+      {
+        "author": "Edgar Allan Poe",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.2356
+      },
+      {
+        "author": "Claude McKay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.233
+      },
+      {
+        "author": "E. Pauline Johnson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.2322
+      }
+    ]
+  },
+  "1": {
+    "topic_id": 1,
+    "topic_name": "T01: Chivalric Romance & Verse Saga",
+    "H_norm": 0.8997,
+    "is_author_topic": false,
+    "top_author": "Felicia Hemans",
+    "top_author_share": 0.24,
+    "contributing_authors_count": 25,
+    "authors": [
+      {
+        "author": "Felicia Hemans",
+        "count": 12,
+        "share": 0.24,
+        "cumulative_share": 0.24,
+        "mean_theta": 0.174
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.3,
+        "mean_theta": 0.1949
+      },
+      {
+        "author": "John Greenleaf Whittier",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.36,
+        "mean_theta": 0.1757
+      },
+      {
+        "author": "Alfred, Lord Tennyson",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.42,
+        "mean_theta": 0.2154
+      },
+      {
+        "author": "Bliss Carman & Richard Hovey",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.46,
+        "mean_theta": 0.2411
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.5,
+        "mean_theta": 0.1838
+      },
+      {
+        "author": "Gerard Manley Hopkins",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.54,
+        "mean_theta": 0.1924
+      },
+      {
+        "author": "William Cullen Bryant",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.58,
+        "mean_theta": 0.1767
+      },
+      {
+        "author": "Algernon Charles Swinburne",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.62,
+        "mean_theta": 0.2196
+      },
+      {
+        "author": "Lionel Johnson",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.66,
+        "mean_theta": 0.1411
+      },
+      {
+        "author": "Oscar Wilde",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.7,
+        "mean_theta": 0.1535
+      },
+      {
+        "author": "Isabella Valancy Crawford",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.1488
+      },
+      {
+        "author": "Stephen Crane",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.2407
+      },
+      {
+        "author": "Henry Wadsworth Longfellow",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.2324
+      },
+      {
+        "author": "Ezra Pound",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.187
+      },
+      {
+        "author": "Frances Ellen Watkins Harper",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.2154
+      },
+      {
+        "author": "Robert Browning",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.2044
+      },
+      {
+        "author": "E. Pauline Johnson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.1688
+      },
+      {
+        "author": "Sara Teasdale",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.1752
+      },
+      {
+        "author": "Archibald Lampman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.1783
+      },
+      {
+        "author": "Mary Robinson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.1675
+      },
+      {
+        "author": "William Morris",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.148
+      },
+      {
+        "author": "Edgar Lee Masters",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.1354
+      },
+      {
+        "author": "Vachel Lindsay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.1348
+      },
+      {
+        "author": "William Wordsworth",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.1334
+      }
+    ]
+  },
+  "2": {
+    "topic_id": 2,
+    "topic_name": "T02: Domestic Affection, Childhood & Maternal Ties",
+    "H_norm": 0.9625,
+    "is_author_topic": false,
+    "top_author": "Thomas Hood",
+    "top_author_share": 0.08,
+    "contributing_authors_count": 24,
+    "authors": [
+      {
+        "author": "Thomas Hood",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.08,
+        "mean_theta": 0.0922
+      },
+      {
+        "author": "Henry Timrod",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.14,
+        "mean_theta": 0.116
+      },
+      {
+        "author": "Christina Rossetti",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.2,
+        "mean_theta": 0.1083
+      },
+      {
+        "author": "Frances Ellen Watkins Harper",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.26,
+        "mean_theta": 0.114
+      },
+      {
+        "author": "Julia C. R. Dorr",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.32,
+        "mean_theta": 0.1008
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.38,
+        "mean_theta": 0.0958
+      },
+      {
+        "author": "William Ernest Henley",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.44,
+        "mean_theta": 0.0966
+      },
+      {
+        "author": "Robert Louis Stevenson",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.5,
+        "mean_theta": 0.1117
+      },
+      {
+        "author": "Eugene Field",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.56,
+        "mean_theta": 0.0926
+      },
+      {
+        "author": "John Greenleaf Whittier",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.62,
+        "mean_theta": 0.0875
+      },
+      {
+        "author": "Felicia Hemans",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.68,
+        "mean_theta": 0.0888
+      },
+      {
+        "author": "Thomas Hardy",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.72,
+        "mean_theta": 0.102
+      },
+      {
+        "author": "Joseph Rodman Drake",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.1277
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.0984
+      },
+      {
+        "author": "Gerard Manley Hopkins",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.1276
+      },
+      {
+        "author": "Edgar Allan Poe",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.1497
+      },
+      {
+        "author": "Sara Teasdale",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.1083
+      },
+      {
+        "author": "A. A. Milne",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.0923
+      },
+      {
+        "author": "Archibald Lampman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.0911
+      },
+      {
+        "author": "Emily Dickinson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.0889
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.0887
+      },
+      {
+        "author": "Edwin Arlington Robinson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.0863
+      },
+      {
+        "author": "William Wordsworth & Samuel Taylor Coleridge",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.0856
+      },
+      {
+        "author": "Langston Hughes",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.0834
+      }
+    ]
+  },
+  "3": {
+    "topic_id": 3,
+    "topic_name": "T03: Vernacular Portraiture & Antique Vignettes",
+    "H_norm": 0.8804,
+    "is_author_topic": false,
+    "top_author": "Walt Whitman",
+    "top_author_share": 0.24,
+    "contributing_authors_count": 27,
+    "authors": [
+      {
+        "author": "Walt Whitman",
+        "count": 12,
+        "share": 0.24,
+        "cumulative_share": 0.24,
+        "mean_theta": 0.0555
+      },
+      {
+        "author": "Wallace Stevens",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.34,
+        "mean_theta": 0.0555
+      },
+      {
+        "author": "Robert Louis Stevenson",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.4,
+        "mean_theta": 0.0575
+      },
+      {
+        "author": "Thomas Hardy",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.46,
+        "mean_theta": 0.0538
+      },
+      {
+        "author": "John Greenleaf Whittier",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.52,
+        "mean_theta": 0.0539
+      },
+      {
+        "author": "Langston Hughes",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.56,
+        "mean_theta": 0.0561
+      },
+      {
+        "author": "W. B. Yeats",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.6,
+        "mean_theta": 0.0562
+      },
+      {
+        "author": "Edwin Arlington Robinson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.62,
+        "mean_theta": 0.0592
+      },
+      {
+        "author": "Dorothy Parker",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.64,
+        "mean_theta": 0.0564
+      },
+      {
+        "author": "A. A. Milne",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.66,
+        "mean_theta": 0.0562
+      },
+      {
+        "author": "Bliss Carman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.68,
+        "mean_theta": 0.0607
+      },
+      {
+        "author": "Henry Wadsworth Longfellow",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.7,
+        "mean_theta": 0.0562
+      },
+      {
+        "author": "Ezra Pound",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.72,
+        "mean_theta": 0.0561
+      },
+      {
+        "author": "Emily Dickinson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.0551
+      },
+      {
+        "author": "Vachel Lindsay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.0552
+      },
+      {
+        "author": "Thomas Hood",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.0548
+      },
+      {
+        "author": "Marianne Moore",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.0544
+      },
+      {
+        "author": "William Ernest Henley",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.0543
+      },
+      {
+        "author": "Gerard Manley Hopkins",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.0543
+      },
+      {
+        "author": "Charlotte Mew",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.054
+      },
+      {
+        "author": "T. S. Eliot",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.0538
+      },
+      {
+        "author": "Bliss Carman & Richard Hovey",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.0535
+      },
+      {
+        "author": "Stephen Crane",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.0535
+      },
+      {
+        "author": "Eugene Field",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.0534
+      },
+      {
+        "author": "Edgar Lee Masters",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.0533
+      },
+      {
+        "author": "Christina Rossetti",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.053
+      },
+      {
+        "author": "John Keats",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.0527
+      }
+    ]
+  },
+  "4": {
+    "topic_id": 4,
+    "topic_name": "T04: Maritime Shore & Coastal Solace",
+    "H_norm": 0.4672,
+    "is_author_topic": true,
+    "top_author": "Felicia Hemans",
+    "top_author_share": 0.76,
+    "contributing_authors_count": 5,
+    "authors": [
+      {
+        "author": "Felicia Hemans",
+        "count": 38,
+        "share": 0.76,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.2376
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 9,
+        "share": 0.18,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.2283
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.2431
+      },
+      {
+        "author": "Joseph Rodman Drake",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.2251
+      },
+      {
+        "author": "Sara Teasdale",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.2117
+      }
+    ]
+  },
+  "5": {
+    "topic_id": 5,
+    "topic_name": "T05: Mortal Transience, Grave & Somber Horizons",
+    "H_norm": 0.8385,
+    "is_author_topic": false,
+    "top_author": "Emily Dickinson",
+    "top_author_share": 0.24,
+    "contributing_authors_count": 20,
+    "authors": [
+      {
+        "author": "Emily Dickinson",
+        "count": 12,
+        "share": 0.24,
+        "cumulative_share": 0.24,
+        "mean_theta": 0.0381
+      },
+      {
+        "author": "Thomas Hardy",
+        "count": 10,
+        "share": 0.2,
+        "cumulative_share": 0.44,
+        "mean_theta": 0.0383
+      },
+      {
+        "author": "William Wordsworth",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.52,
+        "mean_theta": 0.0387
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.6,
+        "mean_theta": 0.0375
+      },
+      {
+        "author": "Edgar Lee Masters",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.66,
+        "mean_theta": 0.0374
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.7,
+        "mean_theta": 0.0377
+      },
+      {
+        "author": "Edna St. Vincent Millay",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.0376
+      },
+      {
+        "author": "Robert Browning",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.0389
+      },
+      {
+        "author": "Stephen Crane",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.0382
+      },
+      {
+        "author": "W. B. Yeats",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.0383
+      },
+      {
+        "author": "Ella Wheeler Wilcox",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.038
+      },
+      {
+        "author": "Felicia Hemans",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.0383
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.038
+      },
+      {
+        "author": "Amy Lowell",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.0377
+      },
+      {
+        "author": "Sara Teasdale",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.0374
+      },
+      {
+        "author": "Dante Gabriel Rossetti",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.0373
+      },
+      {
+        "author": "Ezra Pound",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.0373
+      },
+      {
+        "author": "Edwin Arlington Robinson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.0373
+      },
+      {
+        "author": "Marianne Moore",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.0371
+      },
+      {
+        "author": "Wallace Stevens",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.037
+      }
+    ]
+  },
+  "6": {
+    "topic_id": 6,
+    "topic_name": "T06: Narrative Memory, Song & Pastoral Return",
+    "H_norm": 0.8232,
+    "is_author_topic": false,
+    "top_author": "Edgar Lee Masters",
+    "top_author_share": 0.3,
+    "contributing_authors_count": 19,
+    "authors": [
+      {
+        "author": "Edgar Lee Masters",
+        "count": 15,
+        "share": 0.3,
+        "cumulative_share": 0.3,
+        "mean_theta": 0.0484
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 8,
+        "share": 0.16,
+        "cumulative_share": 0.46,
+        "mean_theta": 0.0486
+      },
+      {
+        "author": "Robert Frost",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.54,
+        "mean_theta": 0.0502
+      },
+      {
+        "author": "Sara Teasdale",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.62,
+        "mean_theta": 0.0476
+      },
+      {
+        "author": "Thomas Hardy",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.68,
+        "mean_theta": 0.0482
+      },
+      {
+        "author": "Edna St. Vincent Millay",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.72,
+        "mean_theta": 0.0465
+      },
+      {
+        "author": "Edwin Arlington Robinson",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.0478
+      },
+      {
+        "author": "Ella Wheeler Wilcox",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.0511
+      },
+      {
+        "author": "E. Pauline Johnson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.0499
+      },
+      {
+        "author": "Countee Cullen",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.0491
+      },
+      {
+        "author": "William Ernest Henley",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.051
+      },
+      {
+        "author": "William Wordsworth",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.0495
+      },
+      {
+        "author": "Robert Louis Stevenson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.0488
+      },
+      {
+        "author": "Mary Robinson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.0482
+      },
+      {
+        "author": "Dorothy Parker",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.0485
+      },
+      {
+        "author": "W. B. Yeats",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.048
+      },
+      {
+        "author": "Eugene Field",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.0478
+      },
+      {
+        "author": "Emily Dickinson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.0476
+      },
+      {
+        "author": "John Hay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.0461
+      }
+    ]
+  },
+  "7": {
+    "topic_id": 7,
+    "topic_name": "T07: Lyrical Atmosphere, Spring Breeze & Music",
+    "H_norm": 0.854,
+    "is_author_topic": false,
+    "top_author": "Percy Bysshe Shelley",
+    "top_author_share": 0.26,
+    "contributing_authors_count": 18,
+    "authors": [
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 13,
+        "share": 0.26,
+        "cumulative_share": 0.26,
+        "mean_theta": 0.1043
+      },
+      {
+        "author": "William Cullen Bryant",
+        "count": 9,
+        "share": 0.18,
+        "cumulative_share": 0.44,
+        "mean_theta": 0.1075
+      },
+      {
+        "author": "Felicia Hemans",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.52,
+        "mean_theta": 0.0935
+      },
+      {
+        "author": "Lionel Johnson",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.58,
+        "mean_theta": 0.1115
+      },
+      {
+        "author": "Charlotte, Emily & Anne Bront\u00eb",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.64,
+        "mean_theta": 0.1002
+      },
+      {
+        "author": "Thomas Hood",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.68,
+        "mean_theta": 0.1059
+      },
+      {
+        "author": "Bliss Carman",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.72,
+        "mean_theta": 0.096
+      },
+      {
+        "author": "John Hay",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.0927
+      },
+      {
+        "author": "Duncan Campbell Scott",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.0952
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.1073
+      },
+      {
+        "author": "Christina Rossetti",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.0987
+      },
+      {
+        "author": "Edgar Allan Poe",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.0988
+      },
+      {
+        "author": "Algernon Charles Swinburne",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.0999
+      },
+      {
+        "author": "Lola Ridge",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.1
+      },
+      {
+        "author": "Adelaide Crapsey",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.0975
+      },
+      {
+        "author": "E. Pauline Johnson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.0974
+      },
+      {
+        "author": "Bliss Carman & Richard Hovey",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.0935
+      },
+      {
+        "author": "Sara Teasdale",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.093
+      }
+    ]
+  },
+  "8": {
+    "topic_id": 8,
+    "topic_name": "T08: Dialect, Colloquial Voice & Hearth Vignettes",
+    "H_norm": 0.3788,
+    "is_author_topic": true,
+    "top_author": "Paul Laurence Dunbar",
+    "top_author_share": 0.84,
+    "contributing_authors_count": 6,
+    "authors": [
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 42,
+        "share": 0.84,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.6621
+      },
+      {
+        "author": "Eugene Field",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.6008
+      },
+      {
+        "author": "A. A. Milne",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.7622
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.7808
+      },
+      {
+        "author": "A. E. Housman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.6324
+      },
+      {
+        "author": "Thomas Hood",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.6057
+      }
+    ]
+  },
+  "9": {
+    "topic_id": 9,
+    "topic_name": "T09: Dynamic Motion, Cyclical Passage & Ascent",
+    "H_norm": 0.9398,
+    "is_author_topic": false,
+    "top_author": "Sara Teasdale",
+    "top_author_share": 0.14,
+    "contributing_authors_count": 29,
+    "authors": [
+      {
+        "author": "Sara Teasdale",
+        "count": 7,
+        "share": 0.14,
+        "cumulative_share": 0.14,
+        "mean_theta": 0.148
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.22,
+        "mean_theta": 0.1546
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.28,
+        "mean_theta": 0.2762
+      },
+      {
+        "author": "Edwin Arlington Robinson",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.34,
+        "mean_theta": 0.1482
+      },
+      {
+        "author": "Felicia Hemans",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.4,
+        "mean_theta": 0.1302
+      },
+      {
+        "author": "D. H. Lawrence",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.44,
+        "mean_theta": 0.1365
+      },
+      {
+        "author": "Robert Frost",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.48,
+        "mean_theta": 0.132
+      },
+      {
+        "author": "Ella Wheeler Wilcox",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.52,
+        "mean_theta": 0.1495
+      },
+      {
+        "author": "Christina Rossetti",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.56,
+        "mean_theta": 0.1261
+      },
+      {
+        "author": "James Weldon Johnson",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.6,
+        "mean_theta": 0.1352
+      },
+      {
+        "author": "A. A. Milne",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.64,
+        "mean_theta": 0.1591
+      },
+      {
+        "author": "George Meredith",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.66,
+        "mean_theta": 0.3089
+      },
+      {
+        "author": "Langston Hughes",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.68,
+        "mean_theta": 0.2508
+      },
+      {
+        "author": "Julia C. R. Dorr",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.7,
+        "mean_theta": 0.1709
+      },
+      {
+        "author": "Matthew Arnold",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.72,
+        "mean_theta": 0.2045
+      },
+      {
+        "author": "John Hay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.1998
+      },
+      {
+        "author": "John Greenleaf Whittier",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.1894
+      },
+      {
+        "author": "Alfred Noyes",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.2686
+      },
+      {
+        "author": "Emily Dickinson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.1463
+      },
+      {
+        "author": "Algernon Charles Swinburne",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.141
+      },
+      {
+        "author": "Dorothy Parker",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.153
+      },
+      {
+        "author": "A. E. Housman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.1368
+      },
+      {
+        "author": "Wallace Stevens",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.1327
+      },
+      {
+        "author": "William Cullen Bryant",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.1322
+      },
+      {
+        "author": "Thomas Hardy",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.1324
+      },
+      {
+        "author": "Bliss Carman & Richard Hovey",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.1308
+      },
+      {
+        "author": "Adelaide Crapsey",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.1302
+      },
+      {
+        "author": "William Morris",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.1233
+      },
+      {
+        "author": "W. B. Yeats",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.1221
+      }
+    ]
+  },
+  "10": {
+    "topic_id": 10,
+    "topic_name": "T10: Pastoral Topography, Forest, River & Hills",
+    "H_norm": 0.9337,
+    "is_author_topic": false,
+    "top_author": "Walt Whitman",
+    "top_author_share": 0.12,
+    "contributing_authors_count": 24,
+    "authors": [
+      {
+        "author": "Walt Whitman",
+        "count": 6,
+        "share": 0.12,
+        "cumulative_share": 0.12,
+        "mean_theta": 0.3183
+      },
+      {
+        "author": "John Greenleaf Whittier",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.22,
+        "mean_theta": 0.3238
+      },
+      {
+        "author": "George Meredith",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.3,
+        "mean_theta": 0.357
+      },
+      {
+        "author": "Robert Louis Stevenson",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.38,
+        "mean_theta": 0.3305
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.44,
+        "mean_theta": 0.3432
+      },
+      {
+        "author": "E. Pauline Johnson",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.5,
+        "mean_theta": 0.3079
+      },
+      {
+        "author": "H. D. (Hilda Doolittle)",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.56,
+        "mean_theta": 0.3964
+      },
+      {
+        "author": "Christina Rossetti",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.62,
+        "mean_theta": 0.3656
+      },
+      {
+        "author": "Sara Teasdale",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.66,
+        "mean_theta": 0.2838
+      },
+      {
+        "author": "Amy Lowell",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.7,
+        "mean_theta": 0.2834
+      },
+      {
+        "author": "Bliss Carman",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.2988
+      },
+      {
+        "author": "A. A. Milne",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.4338
+      },
+      {
+        "author": "Matthew Arnold",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.3989
+      },
+      {
+        "author": "Rudyard Kipling",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.4188
+      },
+      {
+        "author": "Oscar Wilde",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.3776
+      },
+      {
+        "author": "A. E. Housman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.365
+      },
+      {
+        "author": "Claude McKay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.331
+      },
+      {
+        "author": "Henry Wadsworth Longfellow",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.3356
+      },
+      {
+        "author": "Duncan Campbell Scott",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.3485
+      },
+      {
+        "author": "Edgar Lee Masters",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.3593
+      },
+      {
+        "author": "William Morris",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.3112
+      },
+      {
+        "author": "Archibald Lampman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.3256
+      },
+      {
+        "author": "William Wordsworth",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.2812
+      },
+      {
+        "author": "Lionel Johnson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.2721
+      }
+    ]
+  },
+  "11": {
+    "topic_id": 11,
+    "topic_name": "T11: Vocal Release, Flight & Joyful Exultation",
+    "H_norm": 0.917,
+    "is_author_topic": false,
+    "top_author": "Emily Dickinson",
+    "top_author_share": 0.18,
+    "contributing_authors_count": 23,
+    "authors": [
+      {
+        "author": "Emily Dickinson",
+        "count": 9,
+        "share": 0.18,
+        "cumulative_share": 0.18,
+        "mean_theta": 0.035
+      },
+      {
+        "author": "Robert Louis Stevenson",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.26,
+        "mean_theta": 0.0353
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.34,
+        "mean_theta": 0.0377
+      },
+      {
+        "author": "Sara Teasdale",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.42,
+        "mean_theta": 0.0351
+      },
+      {
+        "author": "T. S. Eliot",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.48,
+        "mean_theta": 0.0351
+      },
+      {
+        "author": "Thomas Hardy",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.54,
+        "mean_theta": 0.0352
+      },
+      {
+        "author": "A. E. Housman",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.6,
+        "mean_theta": 0.0357
+      },
+      {
+        "author": "Vachel Lindsay",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.64,
+        "mean_theta": 0.035
+      },
+      {
+        "author": "W. B. Yeats",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.68,
+        "mean_theta": 0.0348
+      },
+      {
+        "author": "Christina Rossetti",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.72,
+        "mean_theta": 0.0366
+      },
+      {
+        "author": "John Greenleaf Whittier",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.0354
+      },
+      {
+        "author": "Amy Lowell",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.037
+      },
+      {
+        "author": "James Joyce",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.0383
+      },
+      {
+        "author": "William Ernest Henley",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.0354
+      },
+      {
+        "author": "Langston Hughes",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.0358
+      },
+      {
+        "author": "Robert Frost",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.0355
+      },
+      {
+        "author": "Oscar Wilde",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.0352
+      },
+      {
+        "author": "E. Pauline Johnson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.0349
+      },
+      {
+        "author": "Alfred, Lord Tennyson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.0348
+      },
+      {
+        "author": "Edgar Lee Masters",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.0347
+      },
+      {
+        "author": "Edna St. Vincent Millay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.0346
+      },
+      {
+        "author": "Charlotte Mew",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.0345
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.0344
+      }
+    ]
+  },
+  "12": {
+    "topic_id": 12,
+    "topic_name": "T12: Human Presence, Kinship, Hands & Eyes",
+    "H_norm": 0.8723,
+    "is_author_topic": false,
+    "top_author": "John Greenleaf Whittier",
+    "top_author_share": 0.24,
+    "contributing_authors_count": 23,
+    "authors": [
+      {
+        "author": "John Greenleaf Whittier",
+        "count": 12,
+        "share": 0.24,
+        "cumulative_share": 0.24,
+        "mean_theta": 0.0534
+      },
+      {
+        "author": "George Meredith",
+        "count": 6,
+        "share": 0.12,
+        "cumulative_share": 0.36,
+        "mean_theta": 0.0527
+      },
+      {
+        "author": "Edgar Lee Masters",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.46,
+        "mean_theta": 0.0523
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.52,
+        "mean_theta": 0.0536
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.56,
+        "mean_theta": 0.054
+      },
+      {
+        "author": "Countee Cullen",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.6,
+        "mean_theta": 0.0513
+      },
+      {
+        "author": "Edwin Arlington Robinson",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.64,
+        "mean_theta": 0.0526
+      },
+      {
+        "author": "W. B. Yeats",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.68,
+        "mean_theta": 0.0501
+      },
+      {
+        "author": "Alice Meynell",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.72,
+        "mean_theta": 0.0516
+      },
+      {
+        "author": "Ella Wheeler Wilcox",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.0554
+      },
+      {
+        "author": "Gerard Manley Hopkins",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.0577
+      },
+      {
+        "author": "Matthew Arnold",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.0523
+      },
+      {
+        "author": "William Ernest Henley",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.0552
+      },
+      {
+        "author": "Claude McKay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.0517
+      },
+      {
+        "author": "Elizabeth Barrett Browning",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.0508
+      },
+      {
+        "author": "Ezra Pound",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.0504
+      },
+      {
+        "author": "Robert Browning",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.0503
+      },
+      {
+        "author": "Thomas Hood",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.0503
+      },
+      {
+        "author": "Emily Dickinson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.0502
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.0501
+      },
+      {
+        "author": "Duncan Campbell Scott",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.05
+      },
+      {
+        "author": "William Wordsworth",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.0497
+      },
+      {
+        "author": "Wallace Stevens",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.0495
+      }
+    ]
+  },
+  "13": {
+    "topic_id": 13,
+    "topic_name": "T13: Affective Gaze, Smiles, Sighs & Yearning",
+    "H_norm": 0.9515,
+    "is_author_topic": false,
+    "top_author": "Emily Dickinson",
+    "top_author_share": 0.1,
+    "contributing_authors_count": 28,
+    "authors": [
+      {
+        "author": "Emily Dickinson",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.1,
+        "mean_theta": 0.0401
+      },
+      {
+        "author": "Sara Teasdale",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.2,
+        "mean_theta": 0.0401
+      },
+      {
+        "author": "Gerard Manley Hopkins",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.26,
+        "mean_theta": 0.0408
+      },
+      {
+        "author": "Dorothy Parker",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.32,
+        "mean_theta": 0.041
+      },
+      {
+        "author": "Edna St. Vincent Millay",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.38,
+        "mean_theta": 0.0394
+      },
+      {
+        "author": "A. E. Housman",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.42,
+        "mean_theta": 0.0407
+      },
+      {
+        "author": "Rupert Brooke",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.46,
+        "mean_theta": 0.0397
+      },
+      {
+        "author": "Elizabeth Barrett Browning",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.5,
+        "mean_theta": 0.0412
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.54,
+        "mean_theta": 0.0397
+      },
+      {
+        "author": "D. H. Lawrence",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.58,
+        "mean_theta": 0.0386
+      },
+      {
+        "author": "T. S. Eliot",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.62,
+        "mean_theta": 0.0395
+      },
+      {
+        "author": "Henry Timrod",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.66,
+        "mean_theta": 0.0404
+      },
+      {
+        "author": "Dante Gabriel Rossetti",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.7,
+        "mean_theta": 0.039
+      },
+      {
+        "author": "Edwin Arlington Robinson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.72,
+        "mean_theta": 0.0407
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.0423
+      },
+      {
+        "author": "James Weldon Johnson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.0407
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.0394
+      },
+      {
+        "author": "Wallace Stevens",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.0405
+      },
+      {
+        "author": "William Ernest Henley",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.0393
+      },
+      {
+        "author": "Robert Browning",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.0392
+      },
+      {
+        "author": "Thomas Hardy",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.0387
+      },
+      {
+        "author": "Edgar Lee Masters",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.0387
+      },
+      {
+        "author": "James Joyce",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.0387
+      },
+      {
+        "author": "Julia C. R. Dorr",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.0387
+      },
+      {
+        "author": "Stephen Crane",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.0386
+      },
+      {
+        "author": "Amy Lowell",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.0385
+      },
+      {
+        "author": "Robert Frost",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.0385
+      },
+      {
+        "author": "Edgar Allan Poe",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.0385
+      }
+    ]
+  },
+  "14": {
+    "topic_id": 14,
+    "topic_name": "T14: Emotional Inwardness, Heart Sorrow & Hope",
+    "H_norm": 0.7779,
+    "is_author_topic": false,
+    "top_author": "Felicia Hemans",
+    "top_author_share": 0.42,
+    "contributing_authors_count": 16,
+    "authors": [
+      {
+        "author": "Felicia Hemans",
+        "count": 21,
+        "share": 0.42,
+        "cumulative_share": 0.42,
+        "mean_theta": 0.115
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.52,
+        "mean_theta": 0.1163
+      },
+      {
+        "author": "Ella Wheeler Wilcox",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.6,
+        "mean_theta": 0.1113
+      },
+      {
+        "author": "William Wordsworth",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.66,
+        "mean_theta": 0.1086
+      },
+      {
+        "author": "Edgar Lee Masters",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.7,
+        "mean_theta": 0.1148
+      },
+      {
+        "author": "Charlotte, Emily & Anne Bront\u00eb",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.1046
+      },
+      {
+        "author": "Dante Gabriel Rossetti",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.1112
+      },
+      {
+        "author": "Archibald Lampman",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.117
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.1042
+      },
+      {
+        "author": "Lionel Johnson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.1237
+      },
+      {
+        "author": "William Cullen Bryant",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.1283
+      },
+      {
+        "author": "Edgar Allan Poe",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.1268
+      },
+      {
+        "author": "John Greenleaf Whittier",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.1097
+      },
+      {
+        "author": "Matthew Arnold",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.1101
+      },
+      {
+        "author": "Thomas Hood",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.1072
+      },
+      {
+        "author": "James Weldon Johnson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.108
+      }
+    ]
+  },
+  "15": {
+    "topic_id": 15,
+    "topic_name": "T15: Celestial Cosmos, Sun, Stars & Floral Dawn",
+    "H_norm": 0.8878,
+    "is_author_topic": false,
+    "top_author": "William Cullen Bryant",
+    "top_author_share": 0.28,
+    "contributing_authors_count": 13,
+    "authors": [
+      {
+        "author": "William Cullen Bryant",
+        "count": 14,
+        "share": 0.28,
+        "cumulative_share": 0.28,
+        "mean_theta": 0.1231
+      },
+      {
+        "author": "Felicia Hemans",
+        "count": 6,
+        "share": 0.12,
+        "cumulative_share": 0.4,
+        "mean_theta": 0.108
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.5,
+        "mean_theta": 0.1279
+      },
+      {
+        "author": "Charlotte, Emily & Anne Bront\u00eb",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.58,
+        "mean_theta": 0.1163
+      },
+      {
+        "author": "Julia C. R. Dorr",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.66,
+        "mean_theta": 0.1158
+      },
+      {
+        "author": "George Meredith",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.1083
+      },
+      {
+        "author": "Thomas Hood",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.1272
+      },
+      {
+        "author": "Christina Rossetti",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.1117
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.1339
+      },
+      {
+        "author": "Lionel Johnson",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.1118
+      },
+      {
+        "author": "Robert Louis Stevenson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.1114
+      },
+      {
+        "author": "Duncan Campbell Scott",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.1067
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.1039
+      }
+    ]
+  },
+  "16": {
+    "topic_id": 16,
+    "topic_name": "T16: Nocturnal Elegy, Love, Night & Mortality",
+    "H_norm": 0.9005,
+    "is_author_topic": false,
+    "top_author": "Paul Laurence Dunbar",
+    "top_author_share": 0.18,
+    "contributing_authors_count": 17,
+    "authors": [
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 9,
+        "share": 0.18,
+        "cumulative_share": 0.18,
+        "mean_theta": 0.5675
+      },
+      {
+        "author": "Sara Teasdale",
+        "count": 7,
+        "share": 0.14,
+        "cumulative_share": 0.32,
+        "mean_theta": 0.5796
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.42,
+        "mean_theta": 0.5917
+      },
+      {
+        "author": "Felicia Hemans",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.52,
+        "mean_theta": 0.5118
+      },
+      {
+        "author": "Algernon Charles Swinburne",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.6,
+        "mean_theta": 0.5151
+      },
+      {
+        "author": "Christina Rossetti",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.68,
+        "mean_theta": 0.6133
+      },
+      {
+        "author": "John Hay",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.6365
+      },
+      {
+        "author": "James Joyce",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.6075
+      },
+      {
+        "author": "Thomas Hood",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.6646
+      },
+      {
+        "author": "Julia C. R. Dorr",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.5453
+      },
+      {
+        "author": "Archibald Lampman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.6989
+      },
+      {
+        "author": "Eugene Field",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.678
+      },
+      {
+        "author": "Thomas Hardy",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.5332
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.5115
+      },
+      {
+        "author": "Charlotte, Emily & Anne Bront\u00eb",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.5091
+      },
+      {
+        "author": "Alfred, Lord Tennyson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.5081
+      },
+      {
+        "author": "Elizabeth Barrett Browning",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.5032
+      }
+    ]
+  },
+  "17": {
+    "topic_id": 17,
+    "topic_name": "T17: Rupture, Resonant Chimes & Open Thresholds",
+    "H_norm": 0.9224,
+    "is_author_topic": false,
+    "top_author": "D. H. Lawrence",
+    "top_author_share": 0.14,
+    "contributing_authors_count": 21,
+    "authors": [
+      {
+        "author": "D. H. Lawrence",
+        "count": 7,
+        "share": 0.14,
+        "cumulative_share": 0.14,
+        "mean_theta": 0.0496
+      },
+      {
+        "author": "Amy Lowell",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.24,
+        "mean_theta": 0.0477
+      },
+      {
+        "author": "Robert Frost",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.34,
+        "mean_theta": 0.0485
+      },
+      {
+        "author": "T. S. Eliot",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.42,
+        "mean_theta": 0.0522
+      },
+      {
+        "author": "Sara Teasdale",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.5,
+        "mean_theta": 0.0498
+      },
+      {
+        "author": "Edgar Lee Masters",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.58,
+        "mean_theta": 0.0487
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.64,
+        "mean_theta": 0.0497
+      },
+      {
+        "author": "Charlotte Mew",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.68,
+        "mean_theta": 0.0531
+      },
+      {
+        "author": "Edna St. Vincent Millay",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.72,
+        "mean_theta": 0.0494
+      },
+      {
+        "author": "Langston Hughes",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.0467
+      },
+      {
+        "author": "Emily Dickinson",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.0471
+      },
+      {
+        "author": "Adelaide Crapsey",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.0528
+      },
+      {
+        "author": "Edgar Allan Poe",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.0596
+      },
+      {
+        "author": "Vachel Lindsay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.0503
+      },
+      {
+        "author": "Siegfried Sassoon",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.0521
+      },
+      {
+        "author": "H. D. (Hilda Doolittle)",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.0487
+      },
+      {
+        "author": "Henry Wadsworth Longfellow",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.0488
+      },
+      {
+        "author": "Robert Browning",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.0479
+      },
+      {
+        "author": "Lola Ridge",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.0476
+      },
+      {
+        "author": "Christina Rossetti",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.0474
+      },
+      {
+        "author": "Wilfred Owen",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.0461
+      }
+    ]
+  },
+  "18": {
+    "topic_id": 18,
+    "topic_name": "T18: Corporeal Gesture, Stature, Hair & Motion",
+    "H_norm": 0.9227,
+    "is_author_topic": false,
+    "top_author": "William Morris",
+    "top_author_share": 0.14,
+    "contributing_authors_count": 24,
+    "authors": [
+      {
+        "author": "William Morris",
+        "count": 7,
+        "share": 0.14,
+        "cumulative_share": 0.14,
+        "mean_theta": 0.0878
+      },
+      {
+        "author": "Amy Lowell",
+        "count": 6,
+        "share": 0.12,
+        "cumulative_share": 0.26,
+        "mean_theta": 0.0772
+      },
+      {
+        "author": "A. A. Milne",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.34,
+        "mean_theta": 0.0758
+      },
+      {
+        "author": "D. H. Lawrence",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.42,
+        "mean_theta": 0.0747
+      },
+      {
+        "author": "Algernon Charles Swinburne",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.48,
+        "mean_theta": 0.0779
+      },
+      {
+        "author": "Robert Frost",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.54,
+        "mean_theta": 0.0742
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.58,
+        "mean_theta": 0.0863
+      },
+      {
+        "author": "H. D. (Hilda Doolittle)",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.62,
+        "mean_theta": 0.0845
+      },
+      {
+        "author": "Charlotte Mew",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.66,
+        "mean_theta": 0.0731
+      },
+      {
+        "author": "T. S. Eliot",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.7,
+        "mean_theta": 0.0734
+      },
+      {
+        "author": "Edgar Lee Masters",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.0796
+      },
+      {
+        "author": "Christina Rossetti",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.084
+      },
+      {
+        "author": "Langston Hughes",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.1044
+      },
+      {
+        "author": "William Ernest Henley",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.0871
+      },
+      {
+        "author": "Robert Browning",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.0934
+      },
+      {
+        "author": "Elizabeth Barrett Browning",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.0918
+      },
+      {
+        "author": "Siegfried Sassoon",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.079
+      },
+      {
+        "author": "Gerard Manley Hopkins",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.0798
+      },
+      {
+        "author": "Lola Ridge",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.0826
+      },
+      {
+        "author": "Countee Cullen",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.0815
+      },
+      {
+        "author": "Edna St. Vincent Millay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.0746
+      },
+      {
+        "author": "Adelaide Crapsey",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.0778
+      },
+      {
+        "author": "George Meredith",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.0737
+      },
+      {
+        "author": "Henry Wadsworth Longfellow",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.0726
+      }
+    ]
+  },
+  "19": {
+    "topic_id": 19,
+    "topic_name": "T19: Mythic Antiquity, Sublime Majesty & Wild Realm",
+    "H_norm": 0.759,
+    "is_author_topic": false,
+    "top_author": "Felicia Hemans",
+    "top_author_share": 0.4,
+    "contributing_authors_count": 18,
+    "authors": [
+      {
+        "author": "Felicia Hemans",
+        "count": 20,
+        "share": 0.4,
+        "cumulative_share": 0.4,
+        "mean_theta": 0.0522
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 8,
+        "share": 0.16,
+        "cumulative_share": 0.56,
+        "mean_theta": 0.0539
+      },
+      {
+        "author": "William Ernest Henley",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.62,
+        "mean_theta": 0.0495
+      },
+      {
+        "author": "William Cullen Bryant",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.68,
+        "mean_theta": 0.0524
+      },
+      {
+        "author": "Julia C. R. Dorr",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.72,
+        "mean_theta": 0.0501
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.0529
+      },
+      {
+        "author": "Alfred Noyes",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.0609
+      },
+      {
+        "author": "Frances Ellen Watkins Harper",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.0521
+      },
+      {
+        "author": "John Hay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.0524
+      },
+      {
+        "author": "Vachel Lindsay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.0544
+      },
+      {
+        "author": "Sara Teasdale",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.0513
+      },
+      {
+        "author": "Oscar Wilde",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.0519
+      },
+      {
+        "author": "Archibald Lampman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.0506
+      },
+      {
+        "author": "Edgar Lee Masters",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.0512
+      },
+      {
+        "author": "Alfred, Lord Tennyson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.0499
+      },
+      {
+        "author": "Gerard Manley Hopkins",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.0499
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.0493
+      },
+      {
+        "author": "Claude McKay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.0491
+      }
+    ]
+  },
+  "20": {
+    "topic_id": 20,
+    "topic_name": "T20: Quiet Resting, Earthly Slumber & Repose",
+    "H_norm": 0.9578,
+    "is_author_topic": false,
+    "top_author": "Walt Whitman",
+    "top_author_share": 0.1,
+    "contributing_authors_count": 24,
+    "authors": [
+      {
+        "author": "Walt Whitman",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.1,
+        "mean_theta": 0.0524
+      },
+      {
+        "author": "Thomas Hardy",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.18,
+        "mean_theta": 0.0486
+      },
+      {
+        "author": "Edwin Arlington Robinson",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.26,
+        "mean_theta": 0.0468
+      },
+      {
+        "author": "Ella Wheeler Wilcox",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.32,
+        "mean_theta": 0.0499
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.38,
+        "mean_theta": 0.0484
+      },
+      {
+        "author": "Edgar Lee Masters",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.44,
+        "mean_theta": 0.0471
+      },
+      {
+        "author": "Sara Teasdale",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.5,
+        "mean_theta": 0.0463
+      },
+      {
+        "author": "Matthew Arnold",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.54,
+        "mean_theta": 0.0504
+      },
+      {
+        "author": "Ezra Pound",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.58,
+        "mean_theta": 0.0457
+      },
+      {
+        "author": "W. B. Yeats",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.62,
+        "mean_theta": 0.0459
+      },
+      {
+        "author": "Robert Frost",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.66,
+        "mean_theta": 0.0465
+      },
+      {
+        "author": "Countee Cullen",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.7,
+        "mean_theta": 0.0476
+      },
+      {
+        "author": "Christina Rossetti",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.0463
+      },
+      {
+        "author": "Elizabeth Barrett Browning",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.0467
+      },
+      {
+        "author": "D. H. Lawrence",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.0468
+      },
+      {
+        "author": "Julia C. R. Dorr",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.0562
+      },
+      {
+        "author": "Alfred Noyes",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.0492
+      },
+      {
+        "author": "A. A. Milne",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.0486
+      },
+      {
+        "author": "George Meredith",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.0486
+      },
+      {
+        "author": "Gerard Manley Hopkins",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.0486
+      },
+      {
+        "author": "Edna St. Vincent Millay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.047
+      },
+      {
+        "author": "Isaac Rosenberg",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.0459
+      },
+      {
+        "author": "Felicia Hemans",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.0458
+      },
+      {
+        "author": "John McCrae",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.0456
+      }
+    ]
+  },
+  "21": {
+    "topic_id": 21,
+    "topic_name": "T21: Modern City, Street Realism & Urban Labor",
+    "H_norm": 0.8871,
+    "is_author_topic": false,
+    "top_author": "Edgar Lee Masters",
+    "top_author_share": 0.18,
+    "contributing_authors_count": 22,
+    "authors": [
+      {
+        "author": "Edgar Lee Masters",
+        "count": 9,
+        "share": 0.18,
+        "cumulative_share": 0.18,
+        "mean_theta": 0.0656
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 8,
+        "share": 0.16,
+        "cumulative_share": 0.34,
+        "mean_theta": 0.0664
+      },
+      {
+        "author": "W. B. Yeats",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.44,
+        "mean_theta": 0.0659
+      },
+      {
+        "author": "A. A. Milne",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.5,
+        "mean_theta": 0.0648
+      },
+      {
+        "author": "Vachel Lindsay",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.56,
+        "mean_theta": 0.0658
+      },
+      {
+        "author": "Rudyard Kipling",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.62,
+        "mean_theta": 0.0656
+      },
+      {
+        "author": "Edwin Arlington Robinson",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.66,
+        "mean_theta": 0.0644
+      },
+      {
+        "author": "Ezra Pound",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.7,
+        "mean_theta": 0.0647
+      },
+      {
+        "author": "Stephen Crane",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.0715
+      },
+      {
+        "author": "Wallace Stevens",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.0794
+      },
+      {
+        "author": "Bliss Carman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.0757
+      },
+      {
+        "author": "D. H. Lawrence",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.0672
+      },
+      {
+        "author": "John Greenleaf Whittier",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.0665
+      },
+      {
+        "author": "A. E. Housman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.0664
+      },
+      {
+        "author": "Robert Louis Stevenson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.0653
+      },
+      {
+        "author": "Dorothy Parker",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.0637
+      },
+      {
+        "author": "Emily Dickinson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.0637
+      },
+      {
+        "author": "William Wordsworth & Samuel Taylor Coleridge",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.062
+      },
+      {
+        "author": "Eugene Field",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.062
+      },
+      {
+        "author": "Robert Browning",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.0617
+      },
+      {
+        "author": "Siegfried Sassoon",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.0615
+      },
+      {
+        "author": "Amy Lowell",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.0607
+      }
+    ]
+  },
+  "22": {
+    "topic_id": 22,
+    "topic_name": "T22: Interpersonal Discourse, Speech & Living Voice",
+    "H_norm": 0.9287,
+    "is_author_topic": false,
+    "top_author": "John Greenleaf Whittier",
+    "top_author_share": 0.12,
+    "contributing_authors_count": 23,
+    "authors": [
+      {
+        "author": "John Greenleaf Whittier",
+        "count": 6,
+        "share": 0.12,
+        "cumulative_share": 0.12,
+        "mean_theta": 0.083
+      },
+      {
+        "author": "Julia C. R. Dorr",
+        "count": 6,
+        "share": 0.12,
+        "cumulative_share": 0.24,
+        "mean_theta": 0.0738
+      },
+      {
+        "author": "Henry Timrod",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.34,
+        "mean_theta": 0.0885
+      },
+      {
+        "author": "Christina Rossetti",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.42,
+        "mean_theta": 0.0765
+      },
+      {
+        "author": "Elizabeth Barrett Browning",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.48,
+        "mean_theta": 0.0745
+      },
+      {
+        "author": "Dante Gabriel Rossetti",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.54,
+        "mean_theta": 0.0811
+      },
+      {
+        "author": "Thomas Hood",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.58,
+        "mean_theta": 0.0829
+      },
+      {
+        "author": "John Hay",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.62,
+        "mean_theta": 0.0765
+      },
+      {
+        "author": "Ella Wheeler Wilcox",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.66,
+        "mean_theta": 0.0789
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.7,
+        "mean_theta": 0.0749
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.0787
+      },
+      {
+        "author": "Sara Teasdale",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.0718
+      },
+      {
+        "author": "Edgar Allan Poe",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.0955
+      },
+      {
+        "author": "Henry Wadsworth Longfellow",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.1128
+      },
+      {
+        "author": "Wallace Stevens",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.1094
+      },
+      {
+        "author": "Claude McKay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.0763
+      },
+      {
+        "author": "D. H. Lawrence",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.0762
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.0713
+      },
+      {
+        "author": "Thomas Hardy",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.0703
+      },
+      {
+        "author": "Oscar Wilde",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.0698
+      },
+      {
+        "author": "Stephen Crane",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.0696
+      },
+      {
+        "author": "Archibald Lampman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.0696
+      },
+      {
+        "author": "Dorothy Parker",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.0687
+      }
+    ]
+  },
+  "23": {
+    "topic_id": 23,
+    "topic_name": "T23: Martial Valor, Battlefield Flame & Conflict",
+    "H_norm": 0.9094,
+    "is_author_topic": false,
+    "top_author": "Walt Whitman",
+    "top_author_share": 0.14,
+    "contributing_authors_count": 20,
+    "authors": [
+      {
+        "author": "Walt Whitman",
+        "count": 7,
+        "share": 0.14,
+        "cumulative_share": 0.14,
+        "mean_theta": 0.2817
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 7,
+        "share": 0.14,
+        "cumulative_share": 0.28,
+        "mean_theta": 0.2549
+      },
+      {
+        "author": "Felicia Hemans",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.38,
+        "mean_theta": 0.2125
+      },
+      {
+        "author": "Frances Ellen Watkins Harper",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.46,
+        "mean_theta": 0.245
+      },
+      {
+        "author": "William Cullen Bryant",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.54,
+        "mean_theta": 0.2145
+      },
+      {
+        "author": "John Greenleaf Whittier",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.62,
+        "mean_theta": 0.2143
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.68,
+        "mean_theta": 0.2631
+      },
+      {
+        "author": "Joseph Rodman Drake",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.72,
+        "mean_theta": 0.2266
+      },
+      {
+        "author": "E. Pauline Johnson",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.2181
+      },
+      {
+        "author": "James Weldon Johnson",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.2061
+      },
+      {
+        "author": "Stephen Crane",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.2457
+      },
+      {
+        "author": "Robert Browning",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.2966
+      },
+      {
+        "author": "Gerard Manley Hopkins",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.242
+      },
+      {
+        "author": "Alfred, Lord Tennyson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.2237
+      },
+      {
+        "author": "John Hay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.2025
+      },
+      {
+        "author": "William Wordsworth",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.2021
+      },
+      {
+        "author": "Ezra Pound",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.2009
+      },
+      {
+        "author": "William Ernest Henley",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.1923
+      },
+      {
+        "author": "Alfred Noyes",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.1864
+      },
+      {
+        "author": "Thomas Babington Macaulay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.18
+      }
+    ]
+  },
+  "24": {
+    "topic_id": 24,
+    "topic_name": "T24: Moral Dilemma, Conscience, Fear & Shame",
+    "H_norm": 0.7442,
+    "is_author_topic": false,
+    "top_author": "John Greenleaf Whittier",
+    "top_author_share": 0.32,
+    "contributing_authors_count": 15,
+    "authors": [
+      {
+        "author": "John Greenleaf Whittier",
+        "count": 16,
+        "share": 0.32,
+        "cumulative_share": 0.32,
+        "mean_theta": 0.086
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 14,
+        "share": 0.28,
+        "cumulative_share": 0.6,
+        "mean_theta": 0.0928
+      },
+      {
+        "author": "Felicia Hemans",
+        "count": 6,
+        "share": 0.12,
+        "cumulative_share": 0.72,
+        "mean_theta": 0.0882
+      },
+      {
+        "author": "Charlotte, Emily & Anne Bront\u00eb",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.0938
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.0781
+      },
+      {
+        "author": "Alice Meynell",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.0867
+      },
+      {
+        "author": "Ella Wheeler Wilcox",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.0878
+      },
+      {
+        "author": "Elizabeth Barrett Browning",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.0854
+      },
+      {
+        "author": "Frances Ellen Watkins Harper",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.0853
+      },
+      {
+        "author": "George Meredith",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.0802
+      },
+      {
+        "author": "Bliss Carman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.0786
+      },
+      {
+        "author": "William Cullen Bryant",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.077
+      },
+      {
+        "author": "Edwin Arlington Robinson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.0769
+      },
+      {
+        "author": "Henry Wadsworth Longfellow",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.0763
+      },
+      {
+        "author": "Edgar Lee Masters",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.0756
+      }
+    ]
+  },
+  "25": {
+    "topic_id": 25,
+    "topic_name": "T25: Imagist Objecthood, Fire, Gold & Texture",
+    "H_norm": 0.7749,
+    "is_author_topic": false,
+    "top_author": "Amy Lowell",
+    "top_author_share": 0.38,
+    "contributing_authors_count": 14,
+    "authors": [
+      {
+        "author": "Amy Lowell",
+        "count": 19,
+        "share": 0.38,
+        "cumulative_share": 0.38,
+        "mean_theta": 0.1151
+      },
+      {
+        "author": "D. H. Lawrence",
+        "count": 10,
+        "share": 0.2,
+        "cumulative_share": 0.58,
+        "mean_theta": 0.1149
+      },
+      {
+        "author": "Lola Ridge",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.66,
+        "mean_theta": 0.1096
+      },
+      {
+        "author": "H. D. (Hilda Doolittle)",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.72,
+        "mean_theta": 0.1002
+      },
+      {
+        "author": "William Ernest Henley",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.1045
+      },
+      {
+        "author": "A. A. Milne",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.1112
+      },
+      {
+        "author": "Edna St. Vincent Millay",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.1022
+      },
+      {
+        "author": "T. S. Eliot",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.1036
+      },
+      {
+        "author": "Marianne Moore",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.1121
+      },
+      {
+        "author": "Langston Hughes",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.137
+      },
+      {
+        "author": "Oscar Wilde",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.0984
+      },
+      {
+        "author": "Wilfred Owen",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.0978
+      },
+      {
+        "author": "Siegfried Sassoon",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.0965
+      },
+      {
+        "author": "Dorothy Parker",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.0959
+      }
+    ]
+  },
+  "26": {
+    "topic_id": 26,
+    "topic_name": "T26: Intellectual Reflection, Work & Human Mind",
+    "H_norm": 0.7904,
+    "is_author_topic": false,
+    "top_author": "Walt Whitman",
+    "top_author_share": 0.4,
+    "contributing_authors_count": 22,
+    "authors": [
+      {
+        "author": "Walt Whitman",
+        "count": 20,
+        "share": 0.4,
+        "cumulative_share": 0.4,
+        "mean_theta": 0.2384
+      },
+      {
+        "author": "Robert Browning",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.46,
+        "mean_theta": 0.2327
+      },
+      {
+        "author": "Ella Wheeler Wilcox",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.52,
+        "mean_theta": 0.2215
+      },
+      {
+        "author": "Edwin Arlington Robinson",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.56,
+        "mean_theta": 0.2699
+      },
+      {
+        "author": "Edgar Lee Masters",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.6,
+        "mean_theta": 0.2238
+      },
+      {
+        "author": "William Wordsworth",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.64,
+        "mean_theta": 0.2118
+      },
+      {
+        "author": "Ezra Pound",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.68,
+        "mean_theta": 0.1895
+      },
+      {
+        "author": "George Meredith",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.72,
+        "mean_theta": 0.1952
+      },
+      {
+        "author": "Isaac Rosenberg",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.296
+      },
+      {
+        "author": "Henry David Thoreau",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.2766
+      },
+      {
+        "author": "Wallace Stevens",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.2633
+      },
+      {
+        "author": "William Ernest Henley",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.222
+      },
+      {
+        "author": "Matthew Arnold",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.2263
+      },
+      {
+        "author": "Thomas Hood",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.233
+      },
+      {
+        "author": "Marianne Moore",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.2158
+      },
+      {
+        "author": "Countee Cullen",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.218
+      },
+      {
+        "author": "Josephine Preston Peabody",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.2053
+      },
+      {
+        "author": "Felicia Hemans",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.214
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.2015
+      },
+      {
+        "author": "John Greenleaf Whittier",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.1956
+      },
+      {
+        "author": "John McCrae",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.1941
+      },
+      {
+        "author": "Thomas Hardy",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.1908
+      }
+    ]
+  },
+  "27": {
+    "topic_id": 27,
+    "topic_name": "T27: Glacial Winter, Pale Skies & Bleak Shores",
+    "H_norm": 0.8645,
+    "is_author_topic": false,
+    "top_author": "Sara Teasdale",
+    "top_author_share": 0.26,
+    "contributing_authors_count": 21,
+    "authors": [
+      {
+        "author": "Sara Teasdale",
+        "count": 13,
+        "share": 0.26,
+        "cumulative_share": 0.26,
+        "mean_theta": 0.0564
+      },
+      {
+        "author": "Isaac Rosenberg",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.36,
+        "mean_theta": 0.057
+      },
+      {
+        "author": "D. H. Lawrence",
+        "count": 5,
+        "share": 0.1,
+        "cumulative_share": 0.46,
+        "mean_theta": 0.059
+      },
+      {
+        "author": "Archibald Lampman",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.52,
+        "mean_theta": 0.061
+      },
+      {
+        "author": "Claude McKay",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.58,
+        "mean_theta": 0.0574
+      },
+      {
+        "author": "James Joyce",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.64,
+        "mean_theta": 0.055
+      },
+      {
+        "author": "William Cullen Bryant",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.7,
+        "mean_theta": 0.0558
+      },
+      {
+        "author": "Amy Lowell",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.0575
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.0743
+      },
+      {
+        "author": "Countee Cullen",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.0593
+      },
+      {
+        "author": "Lionel Johnson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.0614
+      },
+      {
+        "author": "Ella Wheeler Wilcox",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.0582
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.0571
+      },
+      {
+        "author": "Edgar Allan Poe",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.056
+      },
+      {
+        "author": "William Ernest Henley",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.0559
+      },
+      {
+        "author": "Wallace Stevens",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.0558
+      },
+      {
+        "author": "Bliss Carman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.0553
+      },
+      {
+        "author": "Paul Laurence Dunbar",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.0535
+      },
+      {
+        "author": "Robert W. Service",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.0529
+      },
+      {
+        "author": "Oscar Wilde",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.0527
+      },
+      {
+        "author": "Duncan Campbell Scott",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.0525
+      }
+    ]
+  },
+  "28": {
+    "topic_id": 28,
+    "topic_name": "T28: Sensual Ferocity, Modernist Pulse & Smoke",
+    "H_norm": 0.7865,
+    "is_author_topic": false,
+    "top_author": "Amy Lowell",
+    "top_author_share": 0.3,
+    "contributing_authors_count": 19,
+    "authors": [
+      {
+        "author": "Amy Lowell",
+        "count": 15,
+        "share": 0.3,
+        "cumulative_share": 0.3,
+        "mean_theta": 0.1779
+      },
+      {
+        "author": "D. H. Lawrence",
+        "count": 12,
+        "share": 0.24,
+        "cumulative_share": 0.54,
+        "mean_theta": 0.1568
+      },
+      {
+        "author": "Lola Ridge",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.6,
+        "mean_theta": 0.1667
+      },
+      {
+        "author": "Siegfried Sassoon",
+        "count": 3,
+        "share": 0.06,
+        "cumulative_share": 0.66,
+        "mean_theta": 0.1721
+      },
+      {
+        "author": "H. D. (Hilda Doolittle)",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.7,
+        "mean_theta": 0.1676
+      },
+      {
+        "author": "T. S. Eliot",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.74,
+        "mean_theta": 0.1751
+      },
+      {
+        "author": "Langston Hughes",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.76,
+        "mean_theta": 0.1859
+      },
+      {
+        "author": "A. A. Milne",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.78,
+        "mean_theta": 0.1681
+      },
+      {
+        "author": "Dorothy Parker",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.1677
+      },
+      {
+        "author": "Wilfred Owen",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.82,
+        "mean_theta": 0.1645
+      },
+      {
+        "author": "Gerard Manley Hopkins",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.1586
+      },
+      {
+        "author": "Christina Rossetti",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.1566
+      },
+      {
+        "author": "Marianne Moore",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.154
+      },
+      {
+        "author": "Vachel Lindsay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.1526
+      },
+      {
+        "author": "Isaac Rosenberg",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.1503
+      },
+      {
+        "author": "Edna St. Vincent Millay",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.1497
+      },
+      {
+        "author": "E. Pauline Johnson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.1495
+      },
+      {
+        "author": "William Ernest Henley",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.1484
+      },
+      {
+        "author": "Walt Whitman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.1408
+      }
+    ]
+  },
+  "29": {
+    "topic_id": 29,
+    "topic_name": "T29: Transcendental Spirit, Silence & Shadows",
+    "H_norm": 0.5813,
+    "is_author_topic": true,
+    "top_author": "Felicia Hemans",
+    "top_author_share": 0.64,
+    "contributing_authors_count": 12,
+    "authors": [
+      {
+        "author": "Felicia Hemans",
+        "count": 32,
+        "share": 0.64,
+        "cumulative_share": 0.64,
+        "mean_theta": 0.2449
+      },
+      {
+        "author": "Percy Bysshe Shelley",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.72,
+        "mean_theta": 0.2828
+      },
+      {
+        "author": "Charlotte, Emily & Anne Bront\u00eb",
+        "count": 4,
+        "share": 0.08,
+        "cumulative_share": 0.8,
+        "mean_theta": 0.2659
+      },
+      {
+        "author": "Edgar Allan Poe",
+        "count": 2,
+        "share": 0.04,
+        "cumulative_share": 0.84,
+        "mean_theta": 0.2533
+      },
+      {
+        "author": "William Wordsworth",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.86,
+        "mean_theta": 0.2648
+      },
+      {
+        "author": "Alice Meynell",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.88,
+        "mean_theta": 0.2588
+      },
+      {
+        "author": "Sara Teasdale",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.9,
+        "mean_theta": 0.2414
+      },
+      {
+        "author": "Duncan Campbell Scott",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.92,
+        "mean_theta": 0.2334
+      },
+      {
+        "author": "Bliss Carman",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.94,
+        "mean_theta": 0.231
+      },
+      {
+        "author": "Ezra Pound",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.96,
+        "mean_theta": 0.2308
+      },
+      {
+        "author": "Isaac Rosenberg",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 0.98,
+        "mean_theta": 0.2117
+      },
+      {
+        "author": "Lionel Johnson",
+        "count": 1,
+        "share": 0.02,
+        "cumulative_share": 1.0,
+        "mean_theta": 0.2102
+      }
+    ]
+  }
+}

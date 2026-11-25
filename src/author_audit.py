@@ -411,8 +411,13 @@ def build_stratified_fit_mask(
     year_col: str = "first_publication_year",
     cap_per_author_decade: int = 50,
     random_state: int = 42,
+    sampling_mode: str = "hard_cap",
 ) -> np.ndarray:
-    """Return boolean mask capping prolific authors at cap_per_author_decade chunks per decade.
+    """Return boolean mask capping prolific authors per decade.
+
+    Supports two sampling modes:
+    - 'hard_cap': Strict piecewise ceiling k = min(N, C).
+    - 'tanh': Option A Hyperbolic Soft-Saturation k = min(N, round(C * tanh(N / C))).
 
     Fitting UMAP/HDBSCAN on this subset prevents cluster capture while retaining
     sufficient representations for projection via transform().
@@ -425,8 +430,15 @@ def build_stratified_fit_mask(
 
     for _, group in work.groupby(["_decade_bin", author_col]):
         idx = group.index.to_numpy()
-        if len(idx) > cap_per_author_decade:
-            selected = rng.choice(idx, size=cap_per_author_decade, replace=False)
+        n_chunks = len(idx)
+        if sampling_mode == "tanh":
+            c_val = float(cap_per_author_decade)
+            target_k = min(n_chunks, max(1, int(round(c_val * np.tanh(n_chunks / c_val)))))
+        else:
+            target_k = min(n_chunks, cap_per_author_decade)
+
+        if n_chunks > target_k:
+            selected = rng.choice(idx, size=target_k, replace=False)
             fit_indices.extend(selected)
         else:
             fit_indices.extend(idx)
@@ -435,11 +447,89 @@ def build_stratified_fit_mask(
     mask[fit_indices] = True
 
     logger.info(
-        "Stratified fit mask: selected %d / %d chunks (%.1f%%) for UMAP/HDBSCAN fit. "
+        "Stratified fit mask (mode='%s'): selected %d / %d chunks (%.1f%%) for UMAP/HDBSCAN fit. "
         "%d held-out chunks will be projected via .transform().",
+        sampling_mode,
         int(mask.sum()),
         len(df),
         (mask.sum() / len(df)) * 100,
         int((~mask).sum()),
     )
     return mask
+
+
+# 13 contiguous decadal slices spanning 1798–1929 (1798-1799 folded into 1800s)
+DECADE_SLICES: List[str] = [f"{1800 + i * 10}s" for i in range(13)]
+
+
+def year_to_time_idx(year_val: object) -> int:
+    """Map publication year to contiguous integer index time_idx in {0, ..., 12}.
+
+    Decadal slices: 1800s -> 0, 1810s -> 1, ..., 1920s -> 12.
+    Years 1798–1799 are folded into the 1800s slice (time_idx = 0).
+    """
+    decade = extract_decade_int(year_val)
+    idx = (decade - 1800) // 10
+    return max(0, min(len(DECADE_SLICES) - 1, idx))
+
+
+def compute_document_weights(
+    df: pd.DataFrame,
+    author_col: str = "author",
+    year_col: str = "first_publication_year",
+    cap_per_author_decade: int = 50,
+    weight_func: str = "tanh",
+) -> np.ndarray:
+    """Compute per-document author weights to balance loss gradients.
+
+    Supports two weighting functions:
+    - 'tanh' (Option A: Hyperbolic Soft-Saturation, DEFAULT):
+        N_eff = C * tanh(N_{a,t} / C)
+        w_d = N_eff / N_{a,t} = (C / N_{a,t}) * tanh(N_{a,t} / C)
+        Smooth C^inf saturation without step-function derivative discontinuities.
+        For N << C, w_d approx 1 - N^2/(3C^2) approx 1.0 (preserves small/mid poets).
+        For N >> C, N_eff -> C asymptotically (dampens prolific poets like Masters/Hemans).
+    - 'hard_cap': Piecewise hard ceiling w_d = min(1.0, C / N_{a,t}).
+
+    Multiplied by each document's reconstruction and KL loss inside the
+    D-ETM PyTorch ELBO loop. Prevents prolific authors from dominating topic-word
+    distributions while keeping 100% of documents and vocabulary in the model.
+    """
+    work = df.copy()
+    work["_time_slice"] = work[year_col].apply(year_to_time_idx)
+
+    # Compute chunk count per (author, time_slice)
+    counts = work.groupby(["_time_slice", author_col]).size().to_dict()
+
+    weights = np.zeros(len(work), dtype=np.float32)
+    c_val = float(cap_per_author_decade)
+
+    for idx, (_, row) in enumerate(work.iterrows()):
+        t = row["_time_slice"]
+        a = row[author_col]
+        n_at = float(counts.get((t, a), 1))
+
+        if weight_func == "tanh":
+            if n_at <= 0.0:
+                w_d = 1.0
+            else:
+                x = n_at / c_val
+                # w = tanh(x) / x
+                w_d = float(np.tanh(x) / x)
+        else:  # 'hard_cap'
+            w_d = min(1.0, c_val / n_at)
+
+        weights[idx] = w_d
+
+    logger.info(
+        "Computed document weights (func='%s', C=%d): mean=%.4f, min=%.4f, max=%.4f; "
+        "%d documents capped (< 0.999).",
+        weight_func,
+        cap_per_author_decade,
+        float(weights.mean()),
+        float(weights.min()),
+        float(weights.max()),
+        int((weights < 0.999).sum()),
+    )
+    return weights
+

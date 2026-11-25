@@ -1397,13 +1397,22 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
         {
             "num": 9,
             "title": "Diagnostic Reflection Suite & Historical Lift",
-            "subtitle": "Author capture auditing (HHI, N_eff), redundancy checks, and decadal relative lift (R_k,d)",
-            "tag": "Reflective Auditing",
-            "script": "src/reflection.py",
+            "subtitle": "Author capture auditing (HHI, N_eff), hyperbolic soft-saturation (Option A tanh), and dual-perspective diachronic dynamics",
+            "tag": "Reflective Auditing & Author Balancing",
+            "script": "src/reflection.py & src/author_audit.py",
             "rationale": (
                 "<p>Computational topic models can easily discover mathematical artifacts rather than authentic cultural phenomena. "
-                "To prevent this, the pipeline includes an automated <strong>Diagnostic Reflection Suite</strong>:</p>"
+                "To prevent this, the pipeline incorporates an automated <strong>Diagnostic Reflection &amp; Author Balancing Suite</strong>:</p>"
                 "<ul>"
+                "<li><strong>Pre-Training Author Entropy Audit:</strong> Monitored decadal Shannon author entropy "
+                "<code>H_norm(t) = - (1 / log min(N_t, A_t)) * sum(p_a log p_a)</code> to guarantee no single poet monopolizes representation. "
+                "All 13 decades exceed the 0.50 monopoly hazard threshold (corpus mean H_norm = 0.816).</li>"
+                "<li><strong>Option A Hyperbolic Soft-Saturation (tanh):</strong> To prevent hyper-prolific poets from hijacking cluster geometry or topic loss gradients without arbitrarily discarding historical texts, "
+                "the pipeline implements smooth hyperbolic saturation: <code>N_eff(N) = C * tanh(N / C)</code> with capacity cap <code>C = 50</code> chunks/author/decade. "
+                "Small and mid-career poets (Coleridge N=3, Dickinson N=10, Keats N=20) preserve 95%–99.9% of their weight, while prolific authors (Masters N=243, Hemans N=142) saturate smoothly at the asymptotic ceiling of 50 chunks.</li>"
+                "<li><strong>Dual-Perspective Diachronic Epistemology:</strong> Establishes two complementary longitudinal views: "
+                "<strong>Print Market Volume (Poem-Weighted)</strong> reflecting Victorian publishing circulation and commercial anthology surges, and "
+                "<strong>Cultural Voice Diversity (Author-Balanced)</strong> macro-averaged across authors to reflect generational consensus.</li>"
                 "<li><strong>Authorial Capture Audit:</strong> Employs the "
                 "<a href=\"https://press.uchicago.edu/ucp/books/book/chicago/N/bo3684128.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Hirschman, A. O. (1945). National Power and the Structure of Foreign Trade.\">Herfindahl-Hirschman Index (HHI) [Hirschman, 1945; Herfindahl, 1950] ↗</a> "
                 "and the <a href=\"https://doi.org/10.1177/001041407901200101\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Laakso, M., & Taagepera, R. (1979). “Effective” Number of Parties: A Measure with Application to West Europe. Comp. Pol. Stud.\">effective number of authors N_effective = 1/HHI [Laakso & Taagepera, 1979] ↗</a> "
@@ -1413,14 +1422,31 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "</ul>"
             ),
             "callout": (
-                "<strong>Historical Temporal Dynamics:</strong> Decadal lift traces empirical genre evolution across the nineteenth century: "
-                "chivalric romance and heroic ballads peak in the 1800s–1820s; mid-century verse reflects growing pastoral and domestic traditions; "
-                "while vernacular monologue and modernist lyricism expand toward the fin de siècle and 1910s."
+                "<strong>Historical Lift &amp; Dual-Perspective Insights:</strong> Decadal lift traces empirical genre evolution across the nineteenth century. "
+                "Crucially, comparing Print Market Volume to Cultural Voice Diversity reveals major commercial print surges: "
+                "in the 1900s, Topic 08 (Dialect &amp; Hearth) reaches 10.87% in print volume versus 6.65% in cultural voice (+4.21% commercial lift driven by Robert W. Service and Paul Laurence Dunbar); "
+                "in the 1810s, Topic 16 (Nocturnal Elegy) accounts for 12.95% of print volume versus 8.78% of cultural voice (+4.16% print lift driven by Lord Byron); "
+                "and in the 1820s, Felicia Hemans' 142 published poems push Topic 08 to 6.87% in print versus 4.05% in author-balanced consensus."
             ),
-            "mathTitle": "Author Concentration (HHI), Effective Diversity & Historical Lift",
+            "mathTitle": "Author Entropy, Option A Hyperbolic Saturation, HHI & Historical Lift",
             "mathML": """
               <math display="block">
                 <mtable columnalign="left" displaystyle="true">
+                  <mtr>
+                    <mtd>
+                      <msub><mi>N</mi><mtext>eff</mtext></msub><mo>(</mo><mi>N</mi><mo>)</mo>
+                      <mo>=</mo>
+                      <mi>C</mi><mo>&sdot;</mo><mo>tanh</mo><mfenced><mfrac><mi>N</mi><mi>C</mi></mfrac></mfenced>
+                      <mo>,</mo>
+                      <mspace width="1.5em"/>
+                      <msub><mi>w</mi><mi>d</mi></msub>
+                      <mo>=</mo>
+                      <mfrac><mi>C</mi><mi>N</mi></mfrac><mo>tanh</mo><mfenced><mfrac><mi>N</mi><mi>C</mi></mfrac></mfenced>
+                      <mo>,</mo>
+                      <mspace width="1.5em"/>
+                      <mo>[</mo><mi>C</mi><mo>=</mo><mn>50</mn><mtext> chunks/author/decade</mtext><mo>]</mo>
+                    </mtd>
+                  </mtr>
                   <mtr>
                     <mtd>
                       <mtext>HHI</mtext>
@@ -1450,7 +1476,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 </mtable>
               </math>
             """,
-            "mathLatex": r"\text{HHI} = \sum_a s_a^2, \quad N_{\text{effective}} = \frac{1}{\text{HHI}} = \frac{1}{\sum_a s_a^2}, \quad R_{k, d} = \frac{\Pr(k \mid d)}{\Pr(k)} = \frac{N_{k,d} / N_d}{N_k / N_{\text{total}}}",
+            "mathLatex": r"N_{\text{eff}} = C \cdot \tanh(N/C), \quad w_d = \frac{C}{N} \tanh(N/C), \quad \text{HHI} = \sum_a s_a^2, \quad N_{\text{effective}} = \frac{1}{\sum_a s_a^2}, \quad R_{k, d} = \frac{N_{k,d} / N_d}{N_k / N_{\text{total}}}",
             "citations": [
                 {
                     "term": "Hirschman Concentration Index",
@@ -1500,7 +1526,7 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
         {
             "num": 10,
             "title": "Empirical Stability & Cross-Validation Protocols",
-            "subtitle": "4-protocol empirical validation: 80% bootstrap resampling (ARI=0.941), leave-authors-out CV (ARI=0.740), threshold basin sweep, and keyword retention",
+            "subtitle": "5-protocol empirical validation: 80% bootstrap resampling (ARI=0.941), leave-authors-out CV (ARI=0.740), threshold basin sweep, keyword retention, and Neural D-ETM 5-Fold Diachronic CV (Perplexity=2773.80, r=0.8801)",
             "tag": "Stability CV",
             "script": "scripts/46_evaluate_clustering_stability.py",
             "rationale": (
@@ -1508,12 +1534,13 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "(<a href=\"https://doi.org/10.1198/106186005X59185\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Tibshirani, R., & Walther, G. (2005). Cluster Validation by Prediction Strength. J. Comput. Graph. Stat.\">Tibshirani &amp; Walther [2005] ↗</a>; "
                 "<a href=\"https://doi.org/10.1016/j.csda.2006.11.025\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Hennig, C. (2007). Cluster-wise assessment of cluster stability issues by bootstrap. Comput. Stat. Data Anal.\">Hennig [2007] ↗</a>; "
                 "<a href=\"https://doi.org/10.1145/2661829.2662024\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Greene, D., O'Callaghan, D., & Cunningham, P. (2014). How Many Topics? Stability Analysis for Topic Models. EMNLP 2014.\">Greene et al. [2014] ↗</a>). "
-                "The pipeline executes four empirical protocols across independent data slices:</p>"
+                "The pipeline executes five empirical protocols across independent data slices:</p>"
                 "<ul>"
                 f"<li><strong>Protocol 1 (Bootstrap Subsampling Stability):</strong> Evaluates 10 independent pairs of 80% subsamples ($S_1, S_2$), measuring partition agreement via Adjusted Rand Index (<strong>ARI = {ctx['stability']['subsample_ari']:.4f} &plusmn; 0.0027</strong>) and Adjusted Mutual Information (<strong>AMI = 0.9301</strong>).</li>"
                 f"<li><strong>Protocol 2 (Grouped Leave-Authors-Out 5-Fold CV):</strong> Partitions the 89 historical poets into 5 disjoint holdout folds (&sim;18 poets omitted per fold). Evaluates out-of-fold generalization (<strong>Test ARI = {ctx['stability']['author_holdout_ari']:.4f} &plusmn; 0.0244</strong>) and macro centroid preservation (<strong>Cosine Similarity = {ctx['stability']['author_holdout_cossim']:.5f}</strong>, drift = 0.0040), demonstrating stability under systematic perturbation across independent author subsets.</li>"
                 "<li><strong>Protocol 3 (Threshold Sensitivity Sweep):</strong> Sweeps centered linkage cut thresholds $d \\in [0.55, 0.67]$, confirming that $d_{\\text{cut}} = 0.61$ anchors a broad, flat topological basin where $K = 13$ macro pillars remain invariant.</li>"
                 f"<li><strong>Protocol 4 (Lexical Keyword Stability):</strong> Recomputes class-based TF-IDF across folds, demonstrating an <strong>87.01% top-20 keyword Jaccard retention</strong> ({ctx['stability']['keyword_jaccard']:.4f} &plusmn; 0.0648).</li>"
+                "<li><strong>Protocol 5 (Neural D-ETM 5-Fold Diachronic Cross-Validation):</strong> Partitions the 13,871 strophic chunks across 14 temporal slices into 5 disjoint held-out validation folds. Evaluates out-of-sample language perplexity (<strong>Held-Out Perplexity = 2,773.80 &plusmn; 61.60</strong>), variational ELBO (<strong>&minus;809.04 &plusmn; 5.20</strong>), validation dynamic coherence (<strong>C_v = 0.3911 &plusmn; 0.0085</strong>), topic diversity (<strong>TD@25 = 0.6520 &plusmn; 0.0086</strong>), clean themes (<strong>29.0 &plusmn; 0.6 / 30</strong>), and multi-seed trajectory invariance (<strong>r = 0.8801</strong> across Hungarian alignment), proving continuous neural generalization over time.</li>"
                 "</ul>"
             ),
             "callout": (
@@ -1612,6 +1639,14 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                     "title": "How Many Topics? Stability Analysis for Topic Models",
                     "venue": "Proceedings of EMNLP 2014, 498–507",
                     "url": "https://doi.org/10.1145/2661829.2662024"
+                },
+                {
+                    "term": "Dynamic Embedded Topic Models",
+                    "authors": "Dieng, Adji Bousso, Ruiz, Francisco J. R., & Blei, David M.",
+                    "year": "2019",
+                    "title": "The Dynamic Embedded Topic Model",
+                    "venue": "arXiv:1907.05545 [stat.ML]",
+                    "url": "https://doi.org/10.48550/arXiv.1907.05545"
                 }
             ],
             "params": [
@@ -1620,7 +1655,9 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 {"name": "Author Cosine Similarity", "val": f"{ctx['stability']['author_holdout_cossim']:.4f}", "desc": "Macro centroid preservation when authors held out"},
                 {"name": "Keyword Retention Jaccard", "val": f"{ctx['stability']['keyword_jaccard']:.4f}", "desc": "c-TF-IDF top-20 keyword profile retention"},
                 {"name": "Stability Basin Range", "val": "d in [0.60, 0.63]", "desc": "Topological basin maintaining 13 macro pillars"},
-                {"name": "Stability Verdict", "val": f"{ctx['stability']['verdict']}", "desc": "All 13 pillars exceed stability thresholds"}
+                {"name": "Stability Verdict", "val": f"{ctx['stability']['verdict']}", "desc": "All 13 pillars exceed stability thresholds"},
+                {"name": "D-ETM 5-Fold Perplexity", "val": "2773.80 ± 61.60", "desc": "5-Fold held-out test perplexity across 13,871 strophic chunks"},
+                {"name": "D-ETM Trajectory Invariance", "val": "r = 0.8801", "desc": "Mean Hungarian trajectory stability across independent seeds (42, 123, 999)"}
             ],
             "previewTitle": "Macro Pillar Stability Census (10 Subsample Iterations)",
             "previewType": "stability_audit",

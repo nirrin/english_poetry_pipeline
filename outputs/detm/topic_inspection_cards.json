@@ -1,0 +1,4472 @@
+[
+  {
+    "topic_id": 0,
+    "top_lemmas": [
+      {
+        "lemma": "sweet",
+        "surface": "sweet",
+        "probability": 0.06882
+      },
+      {
+        "lemma": "fair",
+        "surface": "fair",
+        "probability": 0.05784
+      },
+      {
+        "lemma": "bright",
+        "surface": "bright",
+        "probability": 0.04302
+      },
+      {
+        "lemma": "green",
+        "surface": "green",
+        "probability": 0.03889
+      },
+      {
+        "lemma": "white",
+        "surface": "white",
+        "probability": 0.03813
+      },
+      {
+        "lemma": "golden",
+        "surface": "golden",
+        "probability": 0.03033
+      },
+      {
+        "lemma": "red",
+        "surface": "red",
+        "probability": 0.02596
+      },
+      {
+        "lemma": "blue",
+        "surface": "blue",
+        "probability": 0.02568
+      },
+      {
+        "lemma": "soft",
+        "surface": "soft",
+        "probability": 0.02342
+      },
+      {
+        "lemma": "gold",
+        "surface": "gold",
+        "probability": 0.01979
+      },
+      {
+        "lemma": "clear",
+        "surface": "clear",
+        "probability": 0.01971
+      },
+      {
+        "lemma": "rose",
+        "surface": "rose",
+        "probability": 0.01936
+      },
+      {
+        "lemma": "warm",
+        "surface": "warm",
+        "probability": 0.01901
+      },
+      {
+        "lemma": "rich",
+        "surface": "rich",
+        "probability": 0.01732
+      },
+      {
+        "lemma": "silver",
+        "surface": "silver",
+        "probability": 0.01304
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "sweet",
+      "fair",
+      "bright",
+      "green",
+      "white",
+      "golden",
+      "soft",
+      "blue",
+      "clear",
+      "red"
+    ],
+    "late_words_1900s_1920s": [
+      "sweet",
+      "fair",
+      "white",
+      "green",
+      "bright",
+      "red",
+      "golden",
+      "blue",
+      "rose",
+      "soft"
+    ],
+    "emerging_words": [
+      "white",
+      "red",
+      "rose",
+      "blue",
+      "gold",
+      "garden"
+    ],
+    "declining_words": [
+      "fair",
+      "bright",
+      "sweet",
+      "soft",
+      "clear",
+      "pure"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_01282_c000",
+        "poem_title": "What is pink? a rose is pink",
+        "author": "Christina Rossetti",
+        "publication_year": "1872",
+        "time_slice": "1870s",
+        "theta_score": 0.6368,
+        "text": "What is pink? a rose is pink\nBy the fountain\u2019s brink.\nWhat is red? a poppy\u2019s red\nIn its barlev bed.\nWhat is blue? the sky is blue"
+      },
+      {
+        "chunk_id": "poem_07187_c000",
+        "poem_title": "Venus In A Garden",
+        "author": "James Weldon Johnson",
+        "publication_year": "1917",
+        "time_slice": "1910s",
+        "theta_score": 0.6261,
+        "text": "VENUS IN A GARDEN\n'Twas at early morning,\nThe dawn was blushing in her purple bed,\nWhen in a sweet, embowered garden\nShe, the fairest of the goddesses,"
+      },
+      {
+        "chunk_id": "poem_06640_c000",
+        "poem_title": "Three Roses",
+        "author": "Julia C. R. Dorr",
+        "publication_year": "1871",
+        "time_slice": "1870s",
+        "theta_score": 0.621,
+        "text": "THREE ROSES\n\u201cOh, shall it be a red rose, a red rose, a red rose,\nA deep-tinted red rose?\u201d said she.\n\u201cIn the sunny garden closes,\nHow they burn, the dark-red roses,"
+      }
+    ]
+  },
+  {
+    "topic_id": 1,
+    "top_lemmas": [
+      {
+        "lemma": "king",
+        "surface": "king",
+        "probability": 0.03625
+      },
+      {
+        "lemma": "hand",
+        "surface": "hand",
+        "probability": 0.02808
+      },
+      {
+        "lemma": "son",
+        "surface": "son",
+        "probability": 0.01951
+      },
+      {
+        "lemma": "sword",
+        "surface": "sword",
+        "probability": 0.01551
+      },
+      {
+        "lemma": "knight",
+        "surface": "knight",
+        "probability": 0.01433
+      },
+      {
+        "lemma": "land",
+        "surface": "land",
+        "probability": 0.01263
+      },
+      {
+        "lemma": "hall",
+        "surface": "hall",
+        "probability": 0.01261
+      },
+      {
+        "lemma": "tale",
+        "surface": "tale",
+        "probability": 0.01095
+      },
+      {
+        "lemma": "father",
+        "surface": "father",
+        "probability": 0.01036
+      },
+      {
+        "lemma": "lady",
+        "surface": "lady",
+        "probability": 0.00961
+      },
+      {
+        "lemma": "brother",
+        "surface": "brother",
+        "probability": 0.0087
+      },
+      {
+        "lemma": "house",
+        "surface": "house",
+        "probability": 0.00852
+      },
+      {
+        "lemma": "friend",
+        "surface": "friend",
+        "probability": 0.00847
+      },
+      {
+        "lemma": "lord",
+        "surface": "lord",
+        "probability": 0.00834
+      },
+      {
+        "lemma": "daughter",
+        "surface": "daughter",
+        "probability": 0.00797
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "king",
+      "hand",
+      "son",
+      "sword",
+      "knight",
+      "land",
+      "hall",
+      "tale",
+      "father",
+      "lady"
+    ],
+    "late_words_1900s_1920s": [
+      "king",
+      "hand",
+      "son",
+      "sword",
+      "knight",
+      "land",
+      "hall",
+      "tale",
+      "father",
+      "lady"
+    ],
+    "emerging_words": [
+      "king",
+      "hand",
+      "sword",
+      "son",
+      "brother",
+      "house"
+    ],
+    "declining_words": [
+      "tale",
+      "hall",
+      "foe",
+      "court",
+      "band",
+      "maid"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_01362_c049",
+        "poem_title": "The Story of Sigurd the Volsung and the Fall of the Niblungs",
+        "author": "William Morris",
+        "publication_year": "1876",
+        "time_slice": "1870s",
+        "theta_score": 0.5177,
+        "text": "Then Sinfiotli and his fellows o'er the sea-flood sail away,\nAnd come to the land of the Volsungs: but Borghild heareth the tale,\nAnd into the hall she cometh with eager face and pale\nAs the kings were feasting together, and glad was Sigmund grown\nOf the words of Sinfiotli's battle, and the tale of his great renown:"
+      },
+      {
+        "chunk_id": "poem_00932_c005",
+        "poem_title": "The Coming of Arthur",
+        "author": "Alfred, Lord Tennyson",
+        "publication_year": "1869",
+        "time_slice": "1860s",
+        "theta_score": 0.4973,
+        "text": "So that the realm has gone to wrack:  but now,\nThis year, when Merlin (for his hour had come)\nBrought Arthur forth, and set him in the hall,\nProclaiming, \u2018Here is Uther\u2019s heir, your king,\u2019\nA hundred voices cried, \u2018Away with him!"
+      },
+      {
+        "chunk_id": "poem_01362_c203",
+        "poem_title": "The Story of Sigurd the Volsung and the Fall of the Niblungs",
+        "author": "William Morris",
+        "publication_year": "1876",
+        "time_slice": "1870s",
+        "theta_score": 0.4395,
+        "text": "On a day sit the Kings in the high-seat when Grimhild saith to her son:\n\"O Gunnar, King beloved, a fair life hast thou won;\nOn the flood, in the field hast thou wrought, and hung the chambers\nwith gold;\nFar abroad mid many a people are the tidings of thee told:"
+      }
+    ]
+  },
+  {
+    "topic_id": 2,
+    "top_lemmas": [
+      {
+        "lemma": "child",
+        "surface": "child",
+        "probability": 0.05651
+      },
+      {
+        "lemma": "mother",
+        "surface": "mother",
+        "probability": 0.04599
+      },
+      {
+        "lemma": "young",
+        "surface": "young",
+        "probability": 0.03991
+      },
+      {
+        "lemma": "friend",
+        "surface": "friend",
+        "probability": 0.03572
+      },
+      {
+        "lemma": "happy",
+        "surface": "happy",
+        "probability": 0.03084
+      },
+      {
+        "lemma": "art",
+        "surface": "art",
+        "probability": 0.02668
+      },
+      {
+        "lemma": "woman",
+        "surface": "woman",
+        "probability": 0.02576
+      },
+      {
+        "lemma": "gentle",
+        "surface": "gentle",
+        "probability": 0.02025
+      },
+      {
+        "lemma": "bird",
+        "surface": "bird",
+        "probability": 0.0189
+      },
+      {
+        "lemma": "good",
+        "surface": "good",
+        "probability": 0.01781
+      },
+      {
+        "lemma": "boy",
+        "surface": "boy",
+        "probability": 0.01522
+      },
+      {
+        "lemma": "maid",
+        "surface": "maid",
+        "probability": 0.01486
+      },
+      {
+        "lemma": "lover",
+        "surface": "lover",
+        "probability": 0.01473
+      },
+      {
+        "lemma": "wise",
+        "surface": "wise",
+        "probability": 0.01383
+      },
+      {
+        "lemma": "wife",
+        "surface": "wife",
+        "probability": 0.01107
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "child",
+      "mother",
+      "young",
+      "friend",
+      "happy",
+      "art",
+      "woman",
+      "gentle",
+      "bird",
+      "maid"
+    ],
+    "late_words_1900s_1920s": [
+      "child",
+      "mother",
+      "young",
+      "friend",
+      "happy",
+      "woman",
+      "art",
+      "good",
+      "bird",
+      "gentle"
+    ],
+    "emerging_words": [
+      "good",
+      "child",
+      "mother",
+      "woman",
+      "boy",
+      "bird"
+    ],
+    "declining_words": [
+      "art",
+      "gentle",
+      "happy",
+      "fond",
+      "bride",
+      "beloved"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_02234_c000",
+        "poem_title": "To My Mother",
+        "author": "Edgar Allan Poe",
+        "publication_year": "1849",
+        "time_slice": "1840s",
+        "theta_score": 0.1497,
+        "text": "TO MY MOTHER\n[Illustration]\nBecause I feel that, in the Heavens above,\nThe angels, whispering to one another,\nCan find, among their burning terms of love,"
+      },
+      {
+        "chunk_id": "poem_06324_c000",
+        "poem_title": "The Lily Confidante",
+        "author": "Henry Timrod",
+        "publication_year": "1860",
+        "time_slice": "1860s",
+        "theta_score": 0.1478,
+        "text": "The Lily Confidante\nLily! lady of the garden!\nLet me press my lip to thine!\nLove must tell its story, Lily!\nListen thou to mine."
+      },
+      {
+        "chunk_id": "poem_01862_c000",
+        "poem_title": "Jamie's Puzzle",
+        "author": "Frances Ellen Watkins Harper",
+        "publication_year": "1895",
+        "time_slice": "1890s",
+        "theta_score": 0.1428,
+        "text": "JAMIE'S PUZZLE.\nThere was grief within our household\nBecause of a vacant chair.\nOur mother, so loved and precious,\nNo longer was sitting there."
+      }
+    ]
+  },
+  {
+    "topic_id": 3,
+    "top_lemmas": [
+      {
+        "lemma": "old",
+        "surface": "old",
+        "probability": 0.08053
+      },
+      {
+        "lemma": "new",
+        "surface": "new",
+        "probability": 0.04707
+      },
+      {
+        "lemma": "small",
+        "surface": "small",
+        "probability": 0.00626
+      },
+      {
+        "lemma": "quaint",
+        "surface": "quaint",
+        "probability": 0.00525
+      },
+      {
+        "lemma": "gay",
+        "surface": "gay",
+        "probability": 0.00505
+      },
+      {
+        "lemma": "play",
+        "surface": "play",
+        "probability": 0.00432
+      },
+      {
+        "lemma": "young",
+        "surface": "young",
+        "probability": 0.00417
+      },
+      {
+        "lemma": "english",
+        "surface": "english",
+        "probability": 0.00398
+      },
+      {
+        "lemma": "brown",
+        "surface": "brown",
+        "probability": 0.00277
+      },
+      {
+        "lemma": "big",
+        "surface": "big",
+        "probability": 0.00264
+      },
+      {
+        "lemma": "dance",
+        "surface": "dance",
+        "probability": 0.00261
+      },
+      {
+        "lemma": "square",
+        "surface": "square",
+        "probability": 0.00254
+      },
+      {
+        "lemma": "goodly",
+        "surface": "goodly",
+        "probability": 0.00229
+      },
+      {
+        "lemma": "great",
+        "surface": "great",
+        "probability": 0.00227
+      },
+      {
+        "lemma": "golden",
+        "surface": "golden",
+        "probability": 0.00223
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "old",
+      "new",
+      "small",
+      "quaint",
+      "gay",
+      "play",
+      "young",
+      "english",
+      "brown",
+      "dance"
+    ],
+    "late_words_1900s_1920s": [
+      "old",
+      "new",
+      "small",
+      "quaint",
+      "gay",
+      "play",
+      "young",
+      "english",
+      "brown",
+      "big"
+    ],
+    "emerging_words": [
+      "old",
+      "new",
+      "small",
+      "big",
+      "brown",
+      "play"
+    ],
+    "declining_words": [
+      "stately",
+      "ancient",
+      "goodly",
+      "royal",
+      "festal",
+      "bridal"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_00888_c000",
+        "poem_title": "Hiawatha\u2019s Wedding-Feast",
+        "author": "Henry Wadsworth Longfellow",
+        "publication_year": "1855",
+        "time_slice": "1850s",
+        "theta_score": 0.0706,
+        "text": "XI\nHiawatha\u2019s Wedding-Feast\nYou shall hear how Pau-Puk-Keewis,\nHow the handsome Yenadizze\nDanced at Hiawatha\u2019s wedding;"
+      },
+      {
+        "chunk_id": "poem_00131_c189",
+        "poem_title": "Lalla Rookh",
+        "author": "Thomas Moore",
+        "publication_year": "1817",
+        "time_slice": "1810s",
+        "theta_score": 0.0687,
+        "text": "\u201cIn the centre of the plain, as it approaches the Lake, one of the\nDelhi Emperors, I believe Shah Jehan, constructed a spacious garden\ncalled the Shalimar, which is abundantly stored with fruit-trees and\nflowering shrubs. Some of the rivulets which intersect the plain are\nled into a canal at the back of the garden, and flowing through its"
+      },
+      {
+        "chunk_id": "poem_00131_c190",
+        "poem_title": "Lalla Rookh",
+        "author": "Thomas Moore",
+        "publication_year": "1817",
+        "time_slice": "1810s",
+        "theta_score": 0.0685,
+        "text": "\u201cThere is a part of Candahar, called Peria, or Fairy\nLand.\u201d\u2014_Thevenot._ In some of those countries to the north of India,\nvegetable gold is supposed to be produced.\nFootnote 356:\np. 310.\u2014_Had been by magic all set flying._"
+      }
+    ]
+  },
+  {
+    "topic_id": 4,
+    "top_lemmas": [
+      {
+        "lemma": "wave",
+        "surface": "waves",
+        "probability": 0.02972
+      },
+      {
+        "lemma": "rest",
+        "surface": "rest",
+        "probability": 0.02943
+      },
+      {
+        "lemma": "shore",
+        "surface": "shore",
+        "probability": 0.01756
+      },
+      {
+        "lemma": "land",
+        "surface": "land",
+        "probability": 0.01741
+      },
+      {
+        "lemma": "peace",
+        "surface": "peace",
+        "probability": 0.01653
+      },
+      {
+        "lemma": "free",
+        "surface": "free",
+        "probability": 0.01637
+      },
+      {
+        "lemma": "wing",
+        "surface": "wings",
+        "probability": 0.01585
+      },
+      {
+        "lemma": "mountain",
+        "surface": "mountain",
+        "probability": 0.01547
+      },
+      {
+        "lemma": "sweep",
+        "surface": "swept",
+        "probability": 0.01279
+      },
+      {
+        "lemma": "deep",
+        "surface": "deep",
+        "probability": 0.01167
+      },
+      {
+        "lemma": "tide",
+        "surface": "tide",
+        "probability": 0.00902
+      },
+      {
+        "lemma": "breast",
+        "surface": "breast",
+        "probability": 0.00844
+      },
+      {
+        "lemma": "repose",
+        "surface": "repose",
+        "probability": 0.00651
+      },
+      {
+        "lemma": "sail",
+        "surface": "sail",
+        "probability": 0.00609
+      },
+      {
+        "lemma": "fold",
+        "surface": "fold",
+        "probability": 0.00584
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "wave",
+      "rest",
+      "shore",
+      "mountain",
+      "land",
+      "wing",
+      "free",
+      "peace",
+      "sweep",
+      "deep"
+    ],
+    "late_words_1900s_1920s": [
+      "rest",
+      "wave",
+      "peace",
+      "land",
+      "shore",
+      "free",
+      "wing",
+      "mountain",
+      "sweep",
+      "deep"
+    ],
+    "emerging_words": [
+      "rest",
+      "peace",
+      "free",
+      "land",
+      "return",
+      "sail"
+    ],
+    "declining_words": [
+      "mountain",
+      "wave",
+      "midst",
+      "shore",
+      "lone",
+      "swell"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_03112_c005",
+        "poem_title": "Alastor: Or, the Spirit of Solitude",
+        "author": "Percy Bysshe Shelley",
+        "publication_year": "1816",
+        "time_slice": "1810s",
+        "theta_score": 0.3159,
+        "text": "Startled by his own thoughts he looked around.\nThere was no fair fiend near him, not a sight\nOr sound of awe but in his own deep mind.\nA little shallop floating near the shore\nCaught the impatient wandering of his gaze."
+      },
+      {
+        "chunk_id": "poem_03322_c000",
+        "poem_title": "HOMER\u2019S HYMN TO CASTOR AND POLLUX",
+        "author": "Percy Bysshe Shelley",
+        "publication_year": "1810",
+        "time_slice": "1810s",
+        "theta_score": 0.3138,
+        "text": "HOMER\u2019S HYMN TO CASTOR AND POLLUX.\nYe wild-eyed Muses, sing the Twins of Jove,\nWhom the fair-ankled Leda, mixed in love\nWith mighty Saturn\u2019s Heaven-obscuring Child,\nOn Taygetus, that lofty mountain wild,"
+      },
+      {
+        "chunk_id": "poem_05916_c000",
+        "poem_title": "THE RIVERS.",
+        "author": "Felicia Hemans",
+        "publication_year": "1808",
+        "time_slice": "1800s",
+        "theta_score": 0.3023,
+        "text": "THE RIVERS.\nGo! trace th\u2019 unnumber\u2019d streams, o\u2019er earth\nThat wind their devious course,\nThat draw from Alpine heights their birth,\nDeep vale, or cavern-source."
+      }
+    ]
+  },
+  {
+    "topic_id": 5,
+    "top_lemmas": [
+      {
+        "lemma": "place",
+        "surface": "place",
+        "probability": 0.05689
+      },
+      {
+        "lemma": "face",
+        "surface": "face",
+        "probability": 0.04956
+      },
+      {
+        "lemma": "end",
+        "surface": "end",
+        "probability": 0.03291
+      },
+      {
+        "lemma": "sight",
+        "surface": "sight",
+        "probability": 0.02728
+      },
+      {
+        "lemma": "grave",
+        "surface": "grave",
+        "probability": 0.0224
+      },
+      {
+        "lemma": "shadow",
+        "surface": "shadow",
+        "probability": 0.0195
+      },
+      {
+        "lemma": "spread",
+        "surface": "spread",
+        "probability": 0.01938
+      },
+      {
+        "lemma": "change",
+        "surface": "change",
+        "probability": 0.01785
+      },
+      {
+        "lemma": "wall",
+        "surface": "wall",
+        "probability": 0.01585
+      },
+      {
+        "lemma": "cast",
+        "surface": "cast",
+        "probability": 0.01376
+      },
+      {
+        "lemma": "view",
+        "surface": "view",
+        "probability": 0.01176
+      },
+      {
+        "lemma": "form",
+        "surface": "form",
+        "probability": 0.01109
+      },
+      {
+        "lemma": "bed",
+        "surface": "bed",
+        "probability": 0.01001
+      },
+      {
+        "lemma": "shape",
+        "surface": "shape",
+        "probability": 0.00811
+      },
+      {
+        "lemma": "room",
+        "surface": "room",
+        "probability": 0.00659
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "place",
+      "face",
+      "end",
+      "sight",
+      "grave",
+      "spread",
+      "shadow",
+      "change",
+      "wall",
+      "cast"
+    ],
+    "late_words_1900s_1920s": [
+      "place",
+      "face",
+      "end",
+      "sight",
+      "grave",
+      "shadow",
+      "spread",
+      "change",
+      "wall",
+      "cast"
+    ],
+    "emerging_words": [
+      "end",
+      "place",
+      "face",
+      "room",
+      "wall",
+      "door"
+    ],
+    "declining_words": [
+      "spread",
+      "form",
+      "cast",
+      "shape",
+      "grave",
+      "height"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_00131_c148",
+        "poem_title": "Lalla Rookh",
+        "author": "Thomas Moore",
+        "publication_year": "1817",
+        "time_slice": "1810s",
+        "theta_score": 0.0415,
+        "text": "This wonderful Throne was called The Star of the Genii. For a full\ndescription of it, see the Fragment, translated by Captain Franklin,\nfrom a Persian MS. entitled \u201cThe History of Jerusalem,\u201d _Oriental\nCollections_, vol. i. p. 235.\u2014When Soliman travelled, the eastern\nwriters say, \u201cHe had a carpet of green silk on which his throne was"
+      },
+      {
+        "chunk_id": "poem_01977_c000",
+        "poem_title": "CONTRAST.",
+        "author": "Emily Dickinson",
+        "publication_year": "1896",
+        "time_slice": "1890s",
+        "theta_score": 0.0404,
+        "text": "CONTRAST.\nA door just opened on a street --\nI, lost, was passing by --\nAn instant's width of warmth disclosed,\nAnd wealth, and company."
+      },
+      {
+        "chunk_id": "poem_00176_c000",
+        "poem_title": "Mesmerism",
+        "author": "Robert Browning",
+        "publication_year": "1845",
+        "time_slice": "1840s",
+        "theta_score": 0.0399,
+        "text": "MESMERISM\nI\nAll I believed is true!\nI am able yet\nAll I want, to get"
+      }
+    ]
+  },
+  {
+    "topic_id": 6,
+    "top_lemmas": [
+      {
+        "lemma": "tell",
+        "surface": "tell",
+        "probability": 0.05676
+      },
+      {
+        "lemma": "find",
+        "surface": "find",
+        "probability": 0.05337
+      },
+      {
+        "lemma": "hear",
+        "surface": "hear",
+        "probability": 0.0358
+      },
+      {
+        "lemma": "sing",
+        "surface": "sing",
+        "probability": 0.02969
+      },
+      {
+        "lemma": "forget",
+        "surface": "forget",
+        "probability": 0.01997
+      },
+      {
+        "lemma": "leave",
+        "surface": "left",
+        "probability": 0.01983
+      },
+      {
+        "lemma": "bring",
+        "surface": "bring",
+        "probability": 0.01654
+      },
+      {
+        "lemma": "ask",
+        "surface": "ask",
+        "probability": 0.01651
+      },
+      {
+        "lemma": "read",
+        "surface": "read",
+        "probability": 0.0121
+      },
+      {
+        "lemma": "sit",
+        "surface": "sit",
+        "probability": 0.01111
+      },
+      {
+        "lemma": "play",
+        "surface": "play",
+        "probability": 0.01057
+      },
+      {
+        "lemma": "build",
+        "surface": "built",
+        "probability": 0.00992
+      },
+      {
+        "lemma": "learn",
+        "surface": "learn",
+        "probability": 0.00934
+      },
+      {
+        "lemma": "pass",
+        "surface": "pass",
+        "probability": 0.00933
+      },
+      {
+        "lemma": "send",
+        "surface": "sent",
+        "probability": 0.00904
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "tell",
+      "find",
+      "hear",
+      "sing",
+      "leave",
+      "forget",
+      "bring",
+      "ask",
+      "read",
+      "sit"
+    ],
+    "late_words_1900s_1920s": [
+      "tell",
+      "find",
+      "hear",
+      "sing",
+      "forget",
+      "leave",
+      "ask",
+      "bring",
+      "read",
+      "sit"
+    ],
+    "emerging_words": [
+      "find",
+      "tell",
+      "know",
+      "forget",
+      "ask",
+      "leave"
+    ],
+    "declining_words": [
+      "hear",
+      "teach",
+      "bid",
+      "send",
+      "bend",
+      "greet"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_01108_c006",
+        "poem_title": "Enoch Arden",
+        "author": "Alfred, Lord Tennyson",
+        "publication_year": "1864",
+        "time_slice": "1860s",
+        "theta_score": 0.0557,
+        "text": "Now the third child was sickly-born and grew\nYet sicklier, tho' the mother cared for it\nWith all a mother's care: nevertheless,\nWhether her business often call'd her from it,\nOr thro' the want of what it needed most,"
+      },
+      {
+        "chunk_id": "poem_05448_c001",
+        "poem_title": "The Confessor A Sanctified Tale",
+        "author": "Mary Robinson",
+        "publication_year": "1800",
+        "time_slice": "1800s",
+        "theta_score": 0.053,
+        "text": "It happen\u2019d that this Farmer\u2019s wife\n(Call MISTRESS TWYFORD\u2014alias BRIDGET,)\nLed her poor spouse a weary life\u2014\nKeeping him, in an endless fidget!\nYet ev\u2019ry week she sought the cell"
+      },
+      {
+        "chunk_id": "poem_07823_c002",
+        "poem_title": "London Bridge",
+        "author": "Edwin Arlington Robinson",
+        "publication_year": "1920",
+        "time_slice": "1920s",
+        "theta_score": 0.0528,
+        "text": "\"Make believe!\nWhen you see me standing helpless on a plank above a whirlpool,\nDo I drown, or do I hear you when you say it?  Make believe?\nHow much more am I to say or do for you before I tell you\nThat I met him!  What's to follow now may be for you to choose."
+      }
+    ]
+  },
+  {
+    "topic_id": 7,
+    "top_lemmas": [
+      {
+        "lemma": "light",
+        "surface": "light",
+        "probability": 0.0762
+      },
+      {
+        "lemma": "air",
+        "surface": "air",
+        "probability": 0.05479
+      },
+      {
+        "lemma": "wind",
+        "surface": "wind",
+        "probability": 0.04206
+      },
+      {
+        "lemma": "sound",
+        "surface": "sound",
+        "probability": 0.03457
+      },
+      {
+        "lemma": "music",
+        "surface": "music",
+        "probability": 0.03018
+      },
+      {
+        "lemma": "tear",
+        "surface": "tears",
+        "probability": 0.01576
+      },
+      {
+        "lemma": "spring",
+        "surface": "spring",
+        "probability": 0.01407
+      },
+      {
+        "lemma": "gleam",
+        "surface": "gleam",
+        "probability": 0.01203
+      },
+      {
+        "lemma": "wing",
+        "surface": "wings",
+        "probability": 0.01162
+      },
+      {
+        "lemma": "flow",
+        "surface": "flow",
+        "probability": 0.01068
+      },
+      {
+        "lemma": "water",
+        "surface": "water",
+        "probability": 0.00949
+      },
+      {
+        "lemma": "dew",
+        "surface": "dew",
+        "probability": 0.00922
+      },
+      {
+        "lemma": "leaf",
+        "surface": "leaves",
+        "probability": 0.00763
+      },
+      {
+        "lemma": "breath",
+        "surface": "breath",
+        "probability": 0.0076
+      },
+      {
+        "lemma": "stream",
+        "surface": "stream",
+        "probability": 0.00756
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "light",
+      "air",
+      "wind",
+      "sound",
+      "music",
+      "tear",
+      "spring",
+      "gleam",
+      "wing",
+      "flow"
+    ],
+    "late_words_1900s_1920s": [
+      "light",
+      "air",
+      "wind",
+      "sound",
+      "music",
+      "spring",
+      "tear",
+      "gleam",
+      "wing",
+      "water"
+    ],
+    "emerging_words": [
+      "wind",
+      "light",
+      "spring",
+      "snow",
+      "night",
+      "rain"
+    ],
+    "declining_words": [
+      "sound",
+      "tear",
+      "flow",
+      "gleam",
+      "beam",
+      "glow"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_06314_c000",
+        "poem_title": "THE STREAM OF LIFE.",
+        "author": "William Cullen Bryant",
+        "publication_year": "1821",
+        "time_slice": "1820s",
+        "theta_score": 0.1314,
+        "text": "THE STREAM OF LIFE.\nOh silvery streamlet of the fields,\nThat flowest full and free!\nFor thee the rains of spring return,\nThe summer dews for thee;"
+      },
+      {
+        "chunk_id": "poem_06703_c000",
+        "poem_title": "Extracts from Leon: An Unfinished Poem",
+        "author": "Joseph Rodman Drake",
+        "publication_year": "1835",
+        "time_slice": "1830s",
+        "theta_score": 0.1314,
+        "text": "EXTRACTS FROM\nLEON.\nAN UNFINISHED POEM.\n* * * * *\nIt is a summer evening, calm and fair,"
+      },
+      {
+        "chunk_id": "poem_03117_c044",
+        "poem_title": "Prometheus Unbound",
+        "author": "Percy Bysshe Shelley",
+        "publication_year": "1820",
+        "time_slice": "1820s",
+        "theta_score": 0.1296,
+        "text": "IONE:\nI see a chariot like that thinnest boat,\nIn which the Mother of the Months is borne\nBy ebbing light into her western cave,\nWhen she upsprings from interlunar dreams;"
+      }
+    ]
+  },
+  {
+    "topic_id": 8,
+    "top_lemmas": [
+      {
+        "lemma": "good",
+        "surface": "good",
+        "probability": 0.04085
+      },
+      {
+        "lemma": "think",
+        "surface": "think",
+        "probability": 0.0358
+      },
+      {
+        "lemma": "little",
+        "surface": "little",
+        "probability": 0.03501
+      },
+      {
+        "lemma": "want",
+        "surface": "want",
+        "probability": 0.00793
+      },
+      {
+        "lemma": "mean",
+        "surface": "mean",
+        "probability": 0.00768
+      },
+      {
+        "lemma": "sort",
+        "surface": "sort",
+        "probability": 0.00732
+      },
+      {
+        "lemma": "talk",
+        "surface": "talk",
+        "probability": 0.00639
+      },
+      {
+        "lemma": "thing",
+        "surface": "things",
+        "probability": 0.00478
+      },
+      {
+        "lemma": "money",
+        "surface": "money",
+        "probability": 0.00443
+      },
+      {
+        "lemma": "small",
+        "surface": "small",
+        "probability": 0.00427
+      },
+      {
+        "lemma": "girl",
+        "surface": "girl",
+        "probability": 0.00409
+      },
+      {
+        "lemma": "bad",
+        "surface": "worse",
+        "probability": 0.00406
+      },
+      {
+        "lemma": "fun",
+        "surface": "fun",
+        "probability": 0.00396
+      },
+      {
+        "lemma": "eat",
+        "surface": "eat",
+        "probability": 0.00391
+      },
+      {
+        "lemma": "use",
+        "surface": "use",
+        "probability": 0.00367
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "good",
+      "think",
+      "little",
+      "mean",
+      "want",
+      "sort",
+      "talk",
+      "thing",
+      "small",
+      "money"
+    ],
+    "late_words_1900s_1920s": [
+      "little",
+      "good",
+      "think",
+      "want",
+      "sort",
+      "mean",
+      "talk",
+      "money",
+      "big",
+      "fun"
+    ],
+    "emerging_words": [
+      "little",
+      "want",
+      "big",
+      "tew",
+      "fur",
+      "rabbit"
+    ],
+    "declining_words": [
+      "good",
+      "mean",
+      "care",
+      "thing",
+      "work",
+      "chance"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_02888_c000",
+        "poem_title": "LULLABY",
+        "author": "Paul Laurence Dunbar",
+        "publication_year": "1899",
+        "time_slice": "1890s",
+        "theta_score": 0.8131,
+        "text": "LULLABY\nBedtime 's come fu' little boys.\nPo' little lamb.\nToo tiahed out to make a noise,\nPo' little lamb."
+      },
+      {
+        "chunk_id": "poem_05090_c000",
+        "poem_title": "THE GOOD LITTLE GIRL",
+        "author": "A. A. Milne",
+        "publication_year": "1927",
+        "time_slice": "1920s",
+        "theta_score": 0.8121,
+        "text": "THE GOOD LITTLE GIRL\nIt's funny how often they say to me, \"Jane?\n\"Have you been a _good_ girl?\"\n\"Have you been a _good_ girl?\"\nAnd when they have said it, they say it again,"
+      },
+      {
+        "chunk_id": "poem_02884_c000",
+        "poem_title": "POSSUM",
+        "author": "Paul Laurence Dunbar",
+        "publication_year": "1899",
+        "time_slice": "1890s",
+        "theta_score": 0.8109,
+        "text": "POSSUM\nEf dey 's anyt'ing dat riles me\nAn' jes' gits me out o' hitch,\nTwell I want to tek my coat off,\nSo 's to r'ar an' t'ar an' pitch,"
+      }
+    ]
+  },
+  {
+    "topic_id": 9,
+    "top_lemmas": [
+      {
+        "lemma": "come",
+        "surface": "come",
+        "probability": 0.24513
+      },
+      {
+        "lemma": "let",
+        "surface": "let",
+        "probability": 0.10068
+      },
+      {
+        "lemma": "stand",
+        "surface": "stood",
+        "probability": 0.06349
+      },
+      {
+        "lemma": "grow",
+        "surface": "grew",
+        "probability": 0.06084
+      },
+      {
+        "lemma": "rise",
+        "surface": "rose",
+        "probability": 0.05411
+      },
+      {
+        "lemma": "turn",
+        "surface": "turn",
+        "probability": 0.0473
+      },
+      {
+        "lemma": "fall",
+        "surface": "fall",
+        "probability": 0.03709
+      },
+      {
+        "lemma": "pass",
+        "surface": "pass",
+        "probability": 0.02053
+      },
+      {
+        "lemma": "leave",
+        "surface": "left",
+        "probability": 0.01674
+      },
+      {
+        "lemma": "sit",
+        "surface": "sit",
+        "probability": 0.0167
+      },
+      {
+        "lemma": "run",
+        "surface": "run",
+        "probability": 0.0143
+      },
+      {
+        "lemma": "draw",
+        "surface": "drew",
+        "probability": 0.01319
+      },
+      {
+        "lemma": "bring",
+        "surface": "bring",
+        "probability": 0.01126
+      },
+      {
+        "lemma": "send",
+        "surface": "sent",
+        "probability": 0.01098
+      },
+      {
+        "lemma": "burn",
+        "surface": "burning",
+        "probability": 0.00968
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "come",
+      "let",
+      "stand",
+      "grow",
+      "rise",
+      "turn",
+      "fall",
+      "pass",
+      "sit",
+      "leave"
+    ],
+    "late_words_1900s_1920s": [
+      "come",
+      "let",
+      "grow",
+      "stand",
+      "rise",
+      "turn",
+      "fall",
+      "pass",
+      "leave",
+      "sit"
+    ],
+    "emerging_words": [
+      "come",
+      "run",
+      "grow",
+      "bring",
+      "eat",
+      "git"
+    ],
+    "declining_words": [
+      "stand",
+      "rise",
+      "let",
+      "fall",
+      "sit",
+      "turn"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_00706_c000",
+        "poem_title": "Transpositions",
+        "author": "Walt Whitman",
+        "publication_year": "1855",
+        "time_slice": "1850s",
+        "theta_score": 0.3588,
+        "text": "Transpositions\nLet the reformers descend from the stands where they are forever\nbawling--let an idiot or insane person appear on each of the stands;\nLet judges and criminals be transposed--let the prison-keepers be\nput in prison--let those that were prisoners take the keys;"
+      },
+      {
+        "chunk_id": "poem_07028_c000",
+        "poem_title": "Song",
+        "author": "George Meredith",
+        "publication_year": "1851",
+        "time_slice": "1850s",
+        "theta_score": 0.3089,
+        "text": "SONG\nCOME to me in any shape!\nAs a victor crown\u2019d with vine,\nIn thy curls the clustering grape,\u2014\nOr a vanquished slave:"
+      },
+      {
+        "chunk_id": "poem_08121_c000",
+        "poem_title": "NAMESAKES",
+        "author": "Alfred Noyes",
+        "publication_year": "1919",
+        "time_slice": "1910s",
+        "theta_score": 0.2686,
+        "text": "NAMESAKES\nBut where's the brown drifter that went out alone?\n--_Roll and go, and fare you well_--\nWas her name Peggy Nutten? That name is my own.\n_Fare you well, my sailor._"
+      }
+    ]
+  },
+  {
+    "topic_id": 10,
+    "top_lemmas": [
+      {
+        "lemma": "sea",
+        "surface": "sea",
+        "probability": 0.04581
+      },
+      {
+        "lemma": "wind",
+        "surface": "wind",
+        "probability": 0.03397
+      },
+      {
+        "lemma": "wood",
+        "surface": "wood",
+        "probability": 0.02639
+      },
+      {
+        "lemma": "tree",
+        "surface": "tree",
+        "probability": 0.02506
+      },
+      {
+        "lemma": "river",
+        "surface": "river",
+        "probability": 0.02149
+      },
+      {
+        "lemma": "hill",
+        "surface": "hills",
+        "probability": 0.01951
+      },
+      {
+        "lemma": "water",
+        "surface": "water",
+        "probability": 0.01669
+      },
+      {
+        "lemma": "mountain",
+        "surface": "mountain",
+        "probability": 0.01319
+      },
+      {
+        "lemma": "forest",
+        "surface": "forest",
+        "probability": 0.01273
+      },
+      {
+        "lemma": "sky",
+        "surface": "sky",
+        "probability": 0.01154
+      },
+      {
+        "lemma": "black",
+        "surface": "black",
+        "probability": 0.01147
+      },
+      {
+        "lemma": "rain",
+        "surface": "rain",
+        "probability": 0.00911
+      },
+      {
+        "lemma": "land",
+        "surface": "land",
+        "probability": 0.0091
+      },
+      {
+        "lemma": "field",
+        "surface": "field",
+        "probability": 0.00904
+      },
+      {
+        "lemma": "ship",
+        "surface": "ship",
+        "probability": 0.00857
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "sea",
+      "wind",
+      "wood",
+      "tree",
+      "river",
+      "hill",
+      "water",
+      "mountain",
+      "forest",
+      "sky"
+    ],
+    "late_words_1900s_1920s": [
+      "sea",
+      "wind",
+      "tree",
+      "wood",
+      "river",
+      "hill",
+      "water",
+      "black",
+      "sky",
+      "mountain"
+    ],
+    "emerging_words": [
+      "wind",
+      "sea",
+      "tree",
+      "rain",
+      "black",
+      "sun"
+    ],
+    "declining_words": [
+      "mountain",
+      "wood",
+      "forest",
+      "field",
+      "river",
+      "rock"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_01329_c000",
+        "poem_title": "Boats sail on the rivers",
+        "author": "Christina Rossetti",
+        "publication_year": "1872",
+        "time_slice": "1870s",
+        "theta_score": 0.4934,
+        "text": "Boats sail on the rivers,\nAnd ships sail on the seas;\nBut clouds that sail across the sky\nAre prettier far than these.\nThere are bridges on the rivers,"
+      },
+      {
+        "chunk_id": "poem_00557_c001",
+        "poem_title": "Salut au Monde!",
+        "author": "Walt Whitman",
+        "publication_year": "1855",
+        "time_slice": "1850s",
+        "theta_score": 0.4683,
+        "text": "4\nWhat do you see Walt Whitman?\nWho are they you salute, and that one after another salute you?\nI see a great round wonder rolling through space,\nI see diminute farms, hamlets, ruins, graveyards, jails, factories,"
+      },
+      {
+        "chunk_id": "poem_02410_c000",
+        "poem_title": "The Helmsman",
+        "author": "H. D. (Hilda Doolittle)",
+        "publication_year": "1916",
+        "time_slice": "1910s",
+        "theta_score": 0.4542,
+        "text": "THE HELMSMAN\nO be swift--\nwe have always known you wanted us.\nWe fled inland with our flocks,\nwe pastured them in hollows,"
+      }
+    ]
+  },
+  {
+    "topic_id": 11,
+    "top_lemmas": [
+      {
+        "lemma": "sing",
+        "surface": "sing",
+        "probability": 0.04232
+      },
+      {
+        "lemma": "set",
+        "surface": "set",
+        "probability": 0.02834
+      },
+      {
+        "lemma": "fill",
+        "surface": "filled",
+        "probability": 0.02625
+      },
+      {
+        "lemma": "walk",
+        "surface": "walk",
+        "probability": 0.0233
+      },
+      {
+        "lemma": "run",
+        "surface": "run",
+        "probability": 0.02179
+      },
+      {
+        "lemma": "laugh",
+        "surface": "laugh",
+        "probability": 0.02103
+      },
+      {
+        "lemma": "break",
+        "surface": "break",
+        "probability": 0.01757
+      },
+      {
+        "lemma": "pass",
+        "surface": "pass",
+        "probability": 0.01735
+      },
+      {
+        "lemma": "watch",
+        "surface": "watch",
+        "probability": 0.01648
+      },
+      {
+        "lemma": "wait",
+        "surface": "wait",
+        "probability": 0.01453
+      },
+      {
+        "lemma": "dance",
+        "surface": "dance",
+        "probability": 0.01415
+      },
+      {
+        "lemma": "play",
+        "surface": "play",
+        "probability": 0.01258
+      },
+      {
+        "lemma": "beat",
+        "surface": "beat",
+        "probability": 0.01197
+      },
+      {
+        "lemma": "burn",
+        "surface": "burning",
+        "probability": 0.01197
+      },
+      {
+        "lemma": "ring",
+        "surface": "ring",
+        "probability": 0.0114
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "sing",
+      "set",
+      "fill",
+      "walk",
+      "run",
+      "laugh",
+      "break",
+      "pass",
+      "watch",
+      "wait"
+    ],
+    "late_words_1900s_1920s": [
+      "sing",
+      "set",
+      "fill",
+      "walk",
+      "run",
+      "laugh",
+      "break",
+      "pass",
+      "watch",
+      "dance"
+    ],
+    "emerging_words": [
+      "sing",
+      "run",
+      "walk",
+      "laugh",
+      "song",
+      "dance"
+    ],
+    "declining_words": [
+      "burn",
+      "fill",
+      "tear",
+      "roll",
+      "fall",
+      "wear"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_01130_c000",
+        "poem_title": "From Paumanok Starting I Fly Like A Bird",
+        "author": "Walt Whitman",
+        "publication_year": "1865",
+        "time_slice": "1860s",
+        "theta_score": 0.0412,
+        "text": "FROM PAUMANOK STARTING I FLY LIKE A BIRD\nFrom Paumanok starting I fly like a bird,\nAround and around to soar to sing the idea of all,\nTo the north betaking myself to sing there arctic songs,\nTo Kanada till I absorb Kanada in myself, to Michigan then,"
+      },
+      {
+        "chunk_id": "poem_00620_c000",
+        "poem_title": "From Paumanok Starting I Fly Like a Bird",
+        "author": "Walt Whitman",
+        "publication_year": "1855",
+        "time_slice": "1850s",
+        "theta_score": 0.0395,
+        "text": "From Paumanok Starting I Fly Like a Bird\nFrom Paumanok starting I fly like a bird,\nAround and around to soar to sing the idea of all,\nTo the north betaking myself to sing there arctic songs,\nTo Kanada till I absorb Kanada in myself, to Michigan then,"
+      },
+      {
+        "chunk_id": "poem_02377_c000",
+        "poem_title": "Chamber Music V: Lean Out Of The Window",
+        "author": "James Joyce",
+        "publication_year": "1907",
+        "time_slice": "1900s",
+        "theta_score": 0.0383,
+        "text": "V\nLean out of the window,\nGoldenhair,\nI hear you singing\nA merry air."
+      }
+    ]
+  },
+  {
+    "topic_id": 12,
+    "top_lemmas": [
+      {
+        "lemma": "man",
+        "surface": "man",
+        "probability": 0.073
+      },
+      {
+        "lemma": "eye",
+        "surface": "eyes",
+        "probability": 0.05584
+      },
+      {
+        "lemma": "word",
+        "surface": "words",
+        "probability": 0.03584
+      },
+      {
+        "lemma": "thing",
+        "surface": "things",
+        "probability": 0.03526
+      },
+      {
+        "lemma": "hand",
+        "surface": "hand",
+        "probability": 0.02993
+      },
+      {
+        "lemma": "woman",
+        "surface": "woman",
+        "probability": 0.0213
+      },
+      {
+        "lemma": "arm",
+        "surface": "arms",
+        "probability": 0.01719
+      },
+      {
+        "lemma": "child",
+        "surface": "child",
+        "probability": 0.01568
+      },
+      {
+        "lemma": "body",
+        "surface": "body",
+        "probability": 0.01504
+      },
+      {
+        "lemma": "law",
+        "surface": "law",
+        "probability": 0.01205
+      },
+      {
+        "lemma": "form",
+        "surface": "form",
+        "probability": 0.01184
+      },
+      {
+        "lemma": "half",
+        "surface": "half",
+        "probability": 0.00995
+      },
+      {
+        "lemma": "self",
+        "surface": "self",
+        "probability": 0.00938
+      },
+      {
+        "lemma": "ear",
+        "surface": "ear",
+        "probability": 0.00874
+      },
+      {
+        "lemma": "wrong",
+        "surface": "wrong",
+        "probability": 0.0071
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "man",
+      "eye",
+      "word",
+      "thing",
+      "hand",
+      "woman",
+      "arm",
+      "child",
+      "body",
+      "form"
+    ],
+    "late_words_1900s_1920s": [
+      "man",
+      "eye",
+      "thing",
+      "word",
+      "hand",
+      "woman",
+      "arm",
+      "body",
+      "child",
+      "law"
+    ],
+    "emerging_words": [
+      "man",
+      "thing",
+      "woman",
+      "body",
+      "eye",
+      "mouth"
+    ],
+    "declining_words": [
+      "form",
+      "arm",
+      "law",
+      "word",
+      "force",
+      "self"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_08789_c000",
+        "poem_title": "The Christian Slave",
+        "author": "John Greenleaf Whittier",
+        "publication_year": "1843",
+        "time_slice": "1840s",
+        "theta_score": 0.0639,
+        "text": "THE CHRISTIAN SLAVE.\nIn a publication of L. F. Tasistro--Random Shots and Southern Breezes--\nis a description of a slave auction at New Orleans, at which the\nauctioneer recommended the woman on the stand as \"A GOOD CHRISTIAN!\" It\nwas not uncommon to see advertisements of slaves for sale, in which they"
+      },
+      {
+        "chunk_id": "poem_02174_c006",
+        "poem_title": "Clive",
+        "author": "Robert Browning",
+        "publication_year": "1842",
+        "time_slice": "1840s",
+        "theta_score": 0.0596,
+        "text": "\"You--a soldier? You--at Plassy? Yours the faculty to nick\nInstantaneously occasion when your foe, if lightning-quick,\n--At his mercy, at his malice,--has you, through some stupid inch\nUndefended in your bulwark? Thus laid open,--not to flinch\n--That needs courage, you'll concede me. Then, look here! Suppose"
+      },
+      {
+        "chunk_id": "poem_00395_c044",
+        "poem_title": "The Princess",
+        "author": "Alfred, Lord Tennyson",
+        "publication_year": "1847",
+        "time_slice": "1840s",
+        "theta_score": 0.0588,
+        "text": "'Our land invaded, 'sdeath! and he himself\nYour captive, yet my father wills not war:\nAnd, 'sdeath! myself, what care I, war or no?\nbut then this question of your troth remains:\nAnd there's a downright honest meaning in her;"
+      }
+    ]
+  },
+  {
+    "topic_id": 13,
+    "top_lemmas": [
+      {
+        "lemma": "look",
+        "surface": "look",
+        "probability": 0.10586
+      },
+      {
+        "lemma": "eye",
+        "surface": "eyes",
+        "probability": 0.07051
+      },
+      {
+        "lemma": "smile",
+        "surface": "smile",
+        "probability": 0.02858
+      },
+      {
+        "lemma": "watch",
+        "surface": "watch",
+        "probability": 0.02615
+      },
+      {
+        "lemma": "sigh",
+        "surface": "sigh",
+        "probability": 0.01241
+      },
+      {
+        "lemma": "gaze",
+        "surface": "gaze",
+        "probability": 0.01079
+      },
+      {
+        "lemma": "listen",
+        "surface": "listen",
+        "probability": 0.00815
+      },
+      {
+        "lemma": "laugh",
+        "surface": "laugh",
+        "probability": 0.00764
+      },
+      {
+        "lemma": "glance",
+        "surface": "glance",
+        "probability": 0.00748
+      },
+      {
+        "lemma": "wear",
+        "surface": "wear",
+        "probability": 0.00739
+      },
+      {
+        "lemma": "read",
+        "surface": "read",
+        "probability": 0.00709
+      },
+      {
+        "lemma": "half",
+        "surface": "half",
+        "probability": 0.00658
+      },
+      {
+        "lemma": "walk",
+        "surface": "walk",
+        "probability": 0.00613
+      },
+      {
+        "lemma": "pause",
+        "surface": "pause",
+        "probability": 0.0059
+      },
+      {
+        "lemma": "sit",
+        "surface": "sit",
+        "probability": 0.00589
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "look",
+      "eye",
+      "smile",
+      "watch",
+      "sigh",
+      "gaze",
+      "glance",
+      "listen",
+      "wear",
+      "laugh"
+    ],
+    "late_words_1900s_1920s": [
+      "look",
+      "eye",
+      "smile",
+      "watch",
+      "sigh",
+      "gaze",
+      "listen",
+      "laugh",
+      "wear",
+      "read"
+    ],
+    "emerging_words": [
+      "look",
+      "watch",
+      "laugh",
+      "listen",
+      "walk",
+      "sing"
+    ],
+    "declining_words": [
+      "eye",
+      "smile",
+      "sigh",
+      "glance",
+      "gaze",
+      "mien"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_04225_c000",
+        "poem_title": ".     .     .     .     .     .     .     . HOPE holds to Christ the mind's own mirror out",
+        "author": "Gerard Manley Hopkins",
+        "publication_year": "1918",
+        "time_slice": "1910s",
+        "theta_score": 0.0435,
+        "text": "_57_\n.     .     .     .     .     .     .     .\nHOPE holds to Christ the mind's own mirror out\nTo take His lovely likeness more and more.\nIt will not well, so she would bring about"
+      },
+      {
+        "chunk_id": "poem_06911_c005",
+        "poem_title": "BIANCA'S DREAM",
+        "author": "Thomas Hood",
+        "publication_year": "1825",
+        "time_slice": "1820s",
+        "theta_score": 0.0434,
+        "text": "This, with more tender logic of the kind,\nHe pour'd into her small and shell-like ear,\nThat timidly against his lips inclin'd;\nMeanwhile her eyes glanced on the silver sphere\nThat even now began to steal behind"
+      },
+      {
+        "chunk_id": "poem_00141_c002",
+        "poem_title": "August, 1816 To Charles Cowden Clarke",
+        "author": "John Keats",
+        "publication_year": "1817",
+        "time_slice": "1810s",
+        "theta_score": 0.0432,
+        "text": "No, nor till cordially you shook my hand\nMid-way between our homes:--your accents bland\nStill sounded in my ears, when I no more\nCould hear your footsteps touch the grav'ly floor.\nSometimes I lost them, and then found again;"
+      }
+    ]
+  },
+  {
+    "topic_id": 14,
+    "top_lemmas": [
+      {
+        "lemma": "heart",
+        "surface": "heart",
+        "probability": 0.11832
+      },
+      {
+        "lemma": "soul",
+        "surface": "soul",
+        "probability": 0.04236
+      },
+      {
+        "lemma": "life",
+        "surface": "life",
+        "probability": 0.03438
+      },
+      {
+        "lemma": "pain",
+        "surface": "pain",
+        "probability": 0.02359
+      },
+      {
+        "lemma": "joy",
+        "surface": "joy",
+        "probability": 0.02003
+      },
+      {
+        "lemma": "art",
+        "surface": "art",
+        "probability": 0.015
+      },
+      {
+        "lemma": "sorrow",
+        "surface": "sorrow",
+        "probability": 0.01399
+      },
+      {
+        "lemma": "hope",
+        "surface": "hope",
+        "probability": 0.01297
+      },
+      {
+        "lemma": "passion",
+        "surface": "passion",
+        "probability": 0.01215
+      },
+      {
+        "lemma": "power",
+        "surface": "power",
+        "probability": 0.01178
+      },
+      {
+        "lemma": "beauty",
+        "surface": "beauty",
+        "probability": 0.01109
+      },
+      {
+        "lemma": "sake",
+        "surface": "sake",
+        "probability": 0.0096
+      },
+      {
+        "lemma": "grief",
+        "surface": "grief",
+        "probability": 0.00937
+      },
+      {
+        "lemma": "love",
+        "surface": "love",
+        "probability": 0.0086
+      },
+      {
+        "lemma": "fame",
+        "surface": "fame",
+        "probability": 0.00823
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "heart",
+      "soul",
+      "life",
+      "pain",
+      "joy",
+      "art",
+      "sorrow",
+      "hope",
+      "power",
+      "passion"
+    ],
+    "late_words_1900s_1920s": [
+      "heart",
+      "soul",
+      "life",
+      "pain",
+      "joy",
+      "art",
+      "sorrow",
+      "hope",
+      "passion",
+      "beauty"
+    ],
+    "emerging_words": [
+      "heart",
+      "life",
+      "soul",
+      "love",
+      "joy",
+      "earth"
+    ],
+    "declining_words": [
+      "art",
+      "power",
+      "fame",
+      "woe",
+      "fate",
+      "sorrow"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_05485_c000",
+        "poem_title": "Que estranho caso de amor! \u2014 Que estranho caso de amor!",
+        "author": "Felicia Hemans",
+        "publication_year": "1808",
+        "time_slice": "1800s",
+        "theta_score": 0.1578,
+        "text": "\u201cQue estranho caso de amor!\u201d\nHow strange a fate in love is mine!\nHow dearly prized the pains I feel!\nPangs, that to rend my soul combine,\nWith avarice I conceal:"
+      },
+      {
+        "chunk_id": "poem_03132_c000",
+        "poem_title": "TO HARRIET",
+        "author": "Percy Bysshe Shelley",
+        "publication_year": "1810",
+        "time_slice": "1810s",
+        "theta_score": 0.146,
+        "text": "TO HARRIET.\nThy look of love has power to calm\nThe stormiest passion of my soul;\nThy gentle words are drops of balm\nIn life\u2019s too bitter bowl;"
+      },
+      {
+        "chunk_id": "poem_08904_c001",
+        "poem_title": "The Female Martyr",
+        "author": "John Greenleaf Whittier",
+        "publication_year": "1833",
+        "time_slice": "1830s",
+        "theta_score": 0.1407,
+        "text": "Innocent teacher of the high\nAnd holy mysteries of Heaven!\nHow turned to thee each glazing eye,\nIn mute and awful sympathy,\nAs thy low prayers were given;"
+      }
+    ]
+  },
+  {
+    "topic_id": 15,
+    "top_lemmas": [
+      {
+        "lemma": "sun",
+        "surface": "sun",
+        "probability": 0.04936
+      },
+      {
+        "lemma": "flower",
+        "surface": "flowers",
+        "probability": 0.04864
+      },
+      {
+        "lemma": "star",
+        "surface": "stars",
+        "probability": 0.03982
+      },
+      {
+        "lemma": "tree",
+        "surface": "tree",
+        "probability": 0.02934
+      },
+      {
+        "lemma": "cloud",
+        "surface": "clouds",
+        "probability": 0.02311
+      },
+      {
+        "lemma": "bird",
+        "surface": "bird",
+        "probability": 0.02273
+      },
+      {
+        "lemma": "sky",
+        "surface": "sky",
+        "probability": 0.01615
+      },
+      {
+        "lemma": "morning",
+        "surface": "morning",
+        "probability": 0.01284
+      },
+      {
+        "lemma": "breast",
+        "surface": "breast",
+        "probability": 0.01195
+      },
+      {
+        "lemma": "summer",
+        "surface": "summer",
+        "probability": 0.01059
+      },
+      {
+        "lemma": "dew",
+        "surface": "dew",
+        "probability": 0.01058
+      },
+      {
+        "lemma": "morn",
+        "surface": "morn",
+        "probability": 0.01013
+      },
+      {
+        "lemma": "leaf",
+        "surface": "leaves",
+        "probability": 0.00955
+      },
+      {
+        "lemma": "earth",
+        "surface": "earth",
+        "probability": 0.00943
+      },
+      {
+        "lemma": "moon",
+        "surface": "moon",
+        "probability": 0.00936
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "flower",
+      "sun",
+      "star",
+      "tree",
+      "cloud",
+      "bird",
+      "sky",
+      "breast",
+      "morning",
+      "dew"
+    ],
+    "late_words_1900s_1920s": [
+      "sun",
+      "flower",
+      "star",
+      "tree",
+      "bird",
+      "cloud",
+      "sky",
+      "morning",
+      "breast",
+      "summer"
+    ],
+    "emerging_words": [
+      "sun",
+      "star",
+      "tree",
+      "flower",
+      "bird",
+      "morning"
+    ],
+    "declining_words": [
+      "shade",
+      "brow",
+      "hue",
+      "crown",
+      "robe",
+      "wing"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_06858_c000",
+        "poem_title": "AUTUMN",
+        "author": "Thomas Hood",
+        "publication_year": "1825",
+        "time_slice": "1820s",
+        "theta_score": 0.1584,
+        "text": "AUTUMN\nThe Autumn skies are flush'd with gold,\nAnd fair and bright the rivers run;\nThese are but streams of winter cold,\nAnd painted mists that quench the sun."
+      },
+      {
+        "chunk_id": "poem_03222_c000",
+        "poem_title": "The Sensitive Plant",
+        "author": "Percy Bysshe Shelley",
+        "publication_year": "1820",
+        "time_slice": "1820s",
+        "theta_score": 0.1581,
+        "text": "THE SENSITIVE PLANT.\nPART 1.\nA Sensitive Plant in a garden grew,\nAnd the young winds fed it with silver dew,\nAnd it opened its fan-like leaves to the light."
+      },
+      {
+        "chunk_id": "poem_03297_c000",
+        "poem_title": "FRAGMENT: \u2018WHEN SOFT WINDS AND SUNNY SKIES\u2019",
+        "author": "Percy Bysshe Shelley",
+        "publication_year": "1810",
+        "time_slice": "1810s",
+        "theta_score": 0.1505,
+        "text": "FRAGMENT: \u2018WHEN SOFT WINDS AND SUNNY SKIES\u2019.\nWhen soft winds and sunny skies\nWith the green earth harmonize,\nAnd the young and dewy dawn,\nBold as an unhunted fawn,"
+      }
+    ]
+  },
+  {
+    "topic_id": 16,
+    "top_lemmas": [
+      {
+        "lemma": "love",
+        "surface": "love",
+        "probability": 0.06322
+      },
+      {
+        "lemma": "day",
+        "surface": "day",
+        "probability": 0.06166
+      },
+      {
+        "lemma": "know",
+        "surface": "know",
+        "probability": 0.05476
+      },
+      {
+        "lemma": "night",
+        "surface": "night",
+        "probability": 0.03915
+      },
+      {
+        "lemma": "time",
+        "surface": "time",
+        "probability": 0.02655
+      },
+      {
+        "lemma": "dead",
+        "surface": "dead",
+        "probability": 0.01993
+      },
+      {
+        "lemma": "heart",
+        "surface": "heart",
+        "probability": 0.01881
+      },
+      {
+        "lemma": "die",
+        "surface": "die",
+        "probability": 0.01834
+      },
+      {
+        "lemma": "sleep",
+        "surface": "sleep",
+        "probability": 0.01704
+      },
+      {
+        "lemma": "long",
+        "surface": "long",
+        "probability": 0.01641
+      },
+      {
+        "lemma": "life",
+        "surface": "life",
+        "probability": 0.01563
+      },
+      {
+        "lemma": "light",
+        "surface": "light",
+        "probability": 0.01439
+      },
+      {
+        "lemma": "dream",
+        "surface": "dream",
+        "probability": 0.01428
+      },
+      {
+        "lemma": "voice",
+        "surface": "voice",
+        "probability": 0.0129
+      },
+      {
+        "lemma": "hear",
+        "surface": "hear",
+        "probability": 0.01177
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "love",
+      "day",
+      "know",
+      "night",
+      "time",
+      "heart",
+      "die",
+      "light",
+      "dead",
+      "sleep"
+    ],
+    "late_words_1900s_1920s": [
+      "know",
+      "day",
+      "love",
+      "night",
+      "time",
+      "dead",
+      "die",
+      "long",
+      "sleep",
+      "heart"
+    ],
+    "emerging_words": [
+      "know",
+      "night",
+      "day",
+      "time",
+      "love",
+      "dead"
+    ],
+    "declining_words": [
+      "voice",
+      "light",
+      "hope",
+      "eye",
+      "earth",
+      "look"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_06780_c000",
+        "poem_title": "Through The Long Days",
+        "author": "John Hay",
+        "publication_year": "1871",
+        "time_slice": "1870s",
+        "theta_score": 0.8563,
+        "text": "THROUGH THE LONG DAYS.\nThrough the long days and years\nWhat will my loved one be,\nParted from me?\nThrough the long days and years."
+      },
+      {
+        "chunk_id": "poem_01068_c000",
+        "poem_title": "Dead Hope",
+        "author": "Christina Rossetti",
+        "publication_year": "1866",
+        "time_slice": "1860s",
+        "theta_score": 0.7353,
+        "text": "DEAD HOPE\n(_Macmillan's Magazine_, May 1868.)\nHope new born one pleasant morn\nDied at even;\nHope dead lives nevermore."
+      },
+      {
+        "chunk_id": "poem_03247_c000",
+        "poem_title": "GOOD-NIGHT",
+        "author": "Percy Bysshe Shelley",
+        "publication_year": "1810",
+        "time_slice": "1810s",
+        "theta_score": 0.7133,
+        "text": "GOOD-NIGHT.\n1.\nGood-night? ah! no; the hour is ill\nWhich severs those it should unite;\nLet us remain together still,"
+      }
+    ]
+  },
+  {
+    "topic_id": 17,
+    "top_lemmas": [
+      {
+        "lemma": "open",
+        "surface": "open",
+        "probability": 0.02946
+      },
+      {
+        "lemma": "break",
+        "surface": "break",
+        "probability": 0.02885
+      },
+      {
+        "lemma": "bell",
+        "surface": "bells",
+        "probability": 0.0225
+      },
+      {
+        "lemma": "hold",
+        "surface": "hold",
+        "probability": 0.02229
+      },
+      {
+        "lemma": "blow",
+        "surface": "blow",
+        "probability": 0.02149
+      },
+      {
+        "lemma": "door",
+        "surface": "door",
+        "probability": 0.02069
+      },
+      {
+        "lemma": "close",
+        "surface": "close",
+        "probability": 0.01898
+      },
+      {
+        "lemma": "reach",
+        "surface": "reach",
+        "probability": 0.01471
+      },
+      {
+        "lemma": "set",
+        "surface": "set",
+        "probability": 0.0145
+      },
+      {
+        "lemma": "shut",
+        "surface": "shut",
+        "probability": 0.01421
+      },
+      {
+        "lemma": "hear",
+        "surface": "hear",
+        "probability": 0.01265
+      },
+      {
+        "lemma": "catch",
+        "surface": "caught",
+        "probability": 0.01051
+      },
+      {
+        "lemma": "window",
+        "surface": "window",
+        "probability": 0.00808
+      },
+      {
+        "lemma": "stir",
+        "surface": "stir",
+        "probability": 0.00769
+      },
+      {
+        "lemma": "lamp",
+        "surface": "lamp",
+        "probability": 0.00709
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "break",
+      "open",
+      "bell",
+      "hold",
+      "blow",
+      "door",
+      "close",
+      "reach",
+      "set",
+      "shut"
+    ],
+    "late_words_1900s_1920s": [
+      "open",
+      "break",
+      "hold",
+      "blow",
+      "door",
+      "bell",
+      "close",
+      "set",
+      "shut",
+      "reach"
+    ],
+    "emerging_words": [
+      "open",
+      "door",
+      "window",
+      "shut",
+      "set",
+      "blow"
+    ],
+    "declining_words": [
+      "bell",
+      "prayer",
+      "ring",
+      "break",
+      "fast",
+      "low"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_02218_c000",
+        "poem_title": "The Bells",
+        "author": "Edgar Allan Poe",
+        "publication_year": "1849",
+        "time_slice": "1840s",
+        "theta_score": 0.0612,
+        "text": "THE BELLS\n[Illustration]\n[Illustration: THE BELLS]\nI\nHear the sledges with the bells\u2014"
+      },
+      {
+        "chunk_id": "poem_03965_c000",
+        "poem_title": "The Narrow Door",
+        "author": "Charlotte Mew",
+        "publication_year": "1916",
+        "time_slice": "1910s",
+        "theta_score": 0.0573,
+        "text": "THE NARROW DOOR\nThe narrow door, the narrow door\nOn the three steps of which the caf\u00e9 children play\nMostly at shop with pebbles from the shore,\nIt is always shut this narrow door"
+      },
+      {
+        "chunk_id": "poem_02218_c001",
+        "poem_title": "The Bells",
+        "author": "Edgar Allan Poe",
+        "publication_year": "1849",
+        "time_slice": "1840s",
+        "theta_score": 0.0569,
+        "text": "Hear the tolling of the bells\u2014\nIron bells!\nWhat a world of solemn thought their monody compels!\nIn the silence of the night,\nHow we shiver with affright"
+      }
+    ]
+  },
+  {
+    "topic_id": 18,
+    "top_lemmas": [
+      {
+        "lemma": "head",
+        "surface": "head",
+        "probability": 0.06473
+      },
+      {
+        "lemma": "foot",
+        "surface": "feet",
+        "probability": 0.05972
+      },
+      {
+        "lemma": "way",
+        "surface": "way",
+        "probability": 0.0562
+      },
+      {
+        "lemma": "hair",
+        "surface": "hair",
+        "probability": 0.03236
+      },
+      {
+        "lemma": "hand",
+        "surface": "hand",
+        "probability": 0.02667
+      },
+      {
+        "lemma": "arm",
+        "surface": "arms",
+        "probability": 0.02319
+      },
+      {
+        "lemma": "right",
+        "surface": "right",
+        "probability": 0.02171
+      },
+      {
+        "lemma": "round",
+        "surface": "round",
+        "probability": 0.02033
+      },
+      {
+        "lemma": "face",
+        "surface": "face",
+        "probability": 0.01666
+      },
+      {
+        "lemma": "road",
+        "surface": "road",
+        "probability": 0.01013
+      },
+      {
+        "lemma": "wall",
+        "surface": "wall",
+        "probability": 0.00983
+      },
+      {
+        "lemma": "door",
+        "surface": "door",
+        "probability": 0.00855
+      },
+      {
+        "lemma": "ground",
+        "surface": "ground",
+        "probability": 0.00844
+      },
+      {
+        "lemma": "shoulder",
+        "surface": "shoulder",
+        "probability": 0.00806
+      },
+      {
+        "lemma": "gray",
+        "surface": "gray",
+        "probability": 0.0078
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "head",
+      "foot",
+      "way",
+      "hair",
+      "hand",
+      "arm",
+      "right",
+      "round",
+      "face",
+      "wall"
+    ],
+    "late_words_1900s_1920s": [
+      "way",
+      "foot",
+      "head",
+      "hair",
+      "hand",
+      "right",
+      "arm",
+      "round",
+      "face",
+      "road"
+    ],
+    "emerging_words": [
+      "way",
+      "face",
+      "foot",
+      "road",
+      "door",
+      "wall"
+    ],
+    "declining_words": [
+      "head",
+      "arm",
+      "hand",
+      "round",
+      "bow",
+      "rein"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_00921_c003",
+        "poem_title": "The Haystack in the Floods",
+        "author": "William Morris",
+        "publication_year": "1858",
+        "time_slice": "1850s",
+        "theta_score": 0.1533,
+        "text": "With a start\nUp Godmar rose, thrust them apart;\nFrom Robert's throat he loosed the bands\nOf silk and mail; with empty hands\nHeld out, she stood and gazed, and saw,"
+      },
+      {
+        "chunk_id": "poem_00921_c000",
+        "poem_title": "The Haystack in the Floods",
+        "author": "William Morris",
+        "publication_year": "1858",
+        "time_slice": "1850s",
+        "theta_score": 0.1412,
+        "text": "THE HAYSTACK IN THE FLOODS\nHad she come all the way for this,\nTo part at last without a kiss?\nYea, had she borne the dirt and rain\nThat her own eyes might see him slain"
+      },
+      {
+        "chunk_id": "poem_00908_c002",
+        "poem_title": "A Good Knight in Prison",
+        "author": "William Morris",
+        "publication_year": "1858",
+        "time_slice": "1850s",
+        "theta_score": 0.1091,
+        "text": "I said, I go to meet her now,\nAnd saying so, I felt a blow\nFrom some clench'd hand across my brow,\nAnd fell down on the sunflowers\nJust as a hammering smote my ears;"
+      }
+    ]
+  },
+  {
+    "topic_id": 19,
+    "top_lemmas": [
+      {
+        "lemma": "old",
+        "surface": "old",
+        "probability": 0.07888
+      },
+      {
+        "lemma": "great",
+        "surface": "great",
+        "probability": 0.06262
+      },
+      {
+        "lemma": "high",
+        "surface": "high",
+        "probability": 0.04764
+      },
+      {
+        "lemma": "wild",
+        "surface": "wild",
+        "probability": 0.03482
+      },
+      {
+        "lemma": "strange",
+        "surface": "strange",
+        "probability": 0.0308
+      },
+      {
+        "lemma": "mighty",
+        "surface": "mighty",
+        "probability": 0.02318
+      },
+      {
+        "lemma": "strong",
+        "surface": "strong",
+        "probability": 0.02274
+      },
+      {
+        "lemma": "ancient",
+        "surface": "ancient",
+        "probability": 0.01644
+      },
+      {
+        "lemma": "tower",
+        "surface": "tower",
+        "probability": 0.0149
+      },
+      {
+        "lemma": "loud",
+        "surface": "loud",
+        "probability": 0.01322
+      },
+      {
+        "lemma": "proud",
+        "surface": "proud",
+        "probability": 0.01022
+      },
+      {
+        "lemma": "vast",
+        "surface": "vast",
+        "probability": 0.00878
+      },
+      {
+        "lemma": "fierce",
+        "surface": "fierce",
+        "probability": 0.00792
+      },
+      {
+        "lemma": "wide",
+        "surface": "wide",
+        "probability": 0.00788
+      },
+      {
+        "lemma": "stern",
+        "surface": "stern",
+        "probability": 0.00727
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "old",
+      "great",
+      "high",
+      "wild",
+      "strange",
+      "mighty",
+      "strong",
+      "ancient",
+      "tower",
+      "loud"
+    ],
+    "late_words_1900s_1920s": [
+      "old",
+      "great",
+      "high",
+      "wild",
+      "strange",
+      "mighty",
+      "strong",
+      "ancient",
+      "tower",
+      "loud"
+    ],
+    "emerging_words": [
+      "old",
+      "great",
+      "strange",
+      "gray",
+      "ancient",
+      "grey"
+    ],
+    "declining_words": [
+      "wild",
+      "high",
+      "loud",
+      "proud",
+      "stern",
+      "tower"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_02515_c004",
+        "poem_title": "Ravenna",
+        "author": "Oscar Wilde",
+        "publication_year": "1878",
+        "time_slice": "1870s",
+        "theta_score": 0.0618,
+        "text": "O lone Ravenna! many a tale is told\nOf thy great glories in the days of old:\nTwo thousand years have passed since thou didst see\nC\u00e6sar ride forth to royal victory.\nMighty thy name when Rome\u2019s lean eagles flew"
+      },
+      {
+        "chunk_id": "poem_08111_c000",
+        "poem_title": "REPUBLIC AND MOTHERLAND",
+        "author": "Alfred Noyes",
+        "publication_year": "1919",
+        "time_slice": "1910s",
+        "theta_score": 0.0609,
+        "text": "REPUBLIC AND MOTHERLAND\n(_1912_)\n(Written after entering New York Harbor at Daybreak)\nUp the vast harbor with the morning sun\nThe ship swept in from sea;"
+      },
+      {
+        "chunk_id": "poem_02577_c042",
+        "poem_title": "The Ballad of the White Horse",
+        "author": "G. K. Chesterton",
+        "publication_year": "1911",
+        "time_slice": "1910s",
+        "theta_score": 0.0594,
+        "text": "\"But though they bridge St. Mary's sea,\nOr steal St. Michael's wing--\nThough they rear marvels over us,\nGreater than great Vergilius\nWrought for the Roman king;"
+      }
+    ]
+  },
+  {
+    "topic_id": 20,
+    "top_lemmas": [
+      {
+        "lemma": "lie",
+        "surface": "lie",
+        "probability": 0.06755
+      },
+      {
+        "lemma": "bear",
+        "surface": "born",
+        "probability": 0.05617
+      },
+      {
+        "lemma": "leave",
+        "surface": "left",
+        "probability": 0.05158
+      },
+      {
+        "lemma": "hear",
+        "surface": "hear",
+        "probability": 0.04709
+      },
+      {
+        "lemma": "lay",
+        "surface": "lay",
+        "probability": 0.04624
+      },
+      {
+        "lemma": "find",
+        "surface": "find",
+        "probability": 0.04476
+      },
+      {
+        "lemma": "hold",
+        "surface": "hold",
+        "probability": 0.04301
+      },
+      {
+        "lemma": "fall",
+        "surface": "fall",
+        "probability": 0.0426
+      },
+      {
+        "lemma": "lose",
+        "surface": "lost",
+        "probability": 0.03623
+      },
+      {
+        "lemma": "stand",
+        "surface": "stood",
+        "probability": 0.02628
+      },
+      {
+        "lemma": "bring",
+        "surface": "bring",
+        "probability": 0.02616
+      },
+      {
+        "lemma": "feel",
+        "surface": "feel",
+        "probability": 0.02012
+      },
+      {
+        "lemma": "fly",
+        "surface": "fly",
+        "probability": 0.01938
+      },
+      {
+        "lemma": "turn",
+        "surface": "turn",
+        "probability": 0.01291
+      },
+      {
+        "lemma": "sit",
+        "surface": "sit",
+        "probability": 0.01289
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "lie",
+      "bear",
+      "leave",
+      "hear",
+      "lay",
+      "find",
+      "fall",
+      "hold",
+      "lose",
+      "bring"
+    ],
+    "late_words_1900s_1920s": [
+      "lie",
+      "bear",
+      "leave",
+      "find",
+      "hear",
+      "lay",
+      "hold",
+      "fall",
+      "lose",
+      "bring"
+    ],
+    "emerging_words": [
+      "lie",
+      "find",
+      "lose",
+      "hold",
+      "live",
+      "stand"
+    ],
+    "declining_words": [
+      "bear",
+      "lay",
+      "hear",
+      "leave",
+      "fall",
+      "send"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_00665_c000",
+        "poem_title": "Reversals",
+        "author": "Walt Whitman",
+        "publication_year": "1855",
+        "time_slice": "1850s",
+        "theta_score": 0.0562,
+        "text": "Reversals\nLet that which stood in front go behind,\nLet that which was behind advance to the front,\nLet bigots, fools, unclean persons, offer new propositions,\nLet the old propositions be postponed,"
+      },
+      {
+        "chunk_id": "poem_06660_c000",
+        "poem_title": "Content",
+        "author": "Julia C. R. Dorr",
+        "publication_year": "1871",
+        "time_slice": "1870s",
+        "theta_score": 0.0562,
+        "text": "CONTENT\nNot asking how or why,\nBefore thy will,\nO Father, let my heart\nLie hushed and still!"
+      },
+      {
+        "chunk_id": "poem_00706_c000",
+        "poem_title": "Transpositions",
+        "author": "Walt Whitman",
+        "publication_year": "1855",
+        "time_slice": "1850s",
+        "theta_score": 0.0554,
+        "text": "Transpositions\nLet the reformers descend from the stands where they are forever\nbawling--let an idiot or insane person appear on each of the stands;\nLet judges and criminals be transposed--let the prison-keepers be\nput in prison--let those that were prisoners take the keys;"
+      }
+    ]
+  },
+  {
+    "topic_id": 21,
+    "top_lemmas": [
+      {
+        "lemma": "man",
+        "surface": "man",
+        "probability": 0.1273
+      },
+      {
+        "lemma": "world",
+        "surface": "world",
+        "probability": 0.0544
+      },
+      {
+        "lemma": "year",
+        "surface": "years",
+        "probability": 0.04823
+      },
+      {
+        "lemma": "poor",
+        "surface": "poor",
+        "probability": 0.03159
+      },
+      {
+        "lemma": "people",
+        "surface": "people",
+        "probability": 0.03023
+      },
+      {
+        "lemma": "street",
+        "surface": "street",
+        "probability": 0.02453
+      },
+      {
+        "lemma": "house",
+        "surface": "house",
+        "probability": 0.02312
+      },
+      {
+        "lemma": "city",
+        "surface": "city",
+        "probability": 0.02147
+      },
+      {
+        "lemma": "town",
+        "surface": "town",
+        "probability": 0.01729
+      },
+      {
+        "lemma": "boy",
+        "surface": "boy",
+        "probability": 0.01568
+      },
+      {
+        "lemma": "thing",
+        "surface": "things",
+        "probability": 0.0148
+      },
+      {
+        "lemma": "folk",
+        "surface": "folk",
+        "probability": 0.01092
+      },
+      {
+        "lemma": "ghost",
+        "surface": "ghost",
+        "probability": 0.01039
+      },
+      {
+        "lemma": "sin",
+        "surface": "sin",
+        "probability": 0.00939
+      },
+      {
+        "lemma": "woman",
+        "surface": "woman",
+        "probability": 0.00805
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "man",
+      "world",
+      "year",
+      "poor",
+      "people",
+      "street",
+      "house",
+      "city",
+      "town",
+      "boy"
+    ],
+    "late_words_1900s_1920s": [
+      "man",
+      "world",
+      "year",
+      "people",
+      "poor",
+      "street",
+      "house",
+      "city",
+      "town",
+      "thing"
+    ],
+    "emerging_words": [
+      "man",
+      "world",
+      "year",
+      "street",
+      "thing",
+      "house"
+    ],
+    "declining_words": [
+      "poor",
+      "city",
+      "boy",
+      "soldier",
+      "race",
+      "slave"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_04653_c000",
+        "poem_title": "Metaphors of a Magnifico",
+        "author": "Wallace Stevens",
+        "publication_year": "1923",
+        "time_slice": "1920s",
+        "theta_score": 0.0794,
+        "text": "Metaphors of a Magnifico\nTwenty men crossing a bridge,\nInto a village,\nAre twenty men crossing twenty bridges,\nInto twenty villages,"
+      },
+      {
+        "chunk_id": "poem_00848_c000",
+        "poem_title": "Mirages",
+        "author": "Walt Whitman",
+        "publication_year": "1855",
+        "time_slice": "1850s",
+        "theta_score": 0.0786,
+        "text": "Mirages\nMore experiences and sights, stranger, than you\u2019d think for;\nTimes again, now mostly just after sunrise or before sunset,\nSometimes in spring, oftener in autumn, perfectly clear weather, in\nplain sight,"
+      },
+      {
+        "chunk_id": "poem_05326_c000",
+        "poem_title": "Lillian Stewart",
+        "author": "Edgar Lee Masters",
+        "publication_year": "1915",
+        "time_slice": "1910s",
+        "theta_score": 0.0766,
+        "text": "Lillian Stewart\nI was the daughter of Lambert Hutchins,\nBorn in a cottage near the grist-mill,\nReared in the mansion there on the hill,\nWith its spires, bay-windows, and roof of slate."
+      }
+    ]
+  },
+  {
+    "topic_id": 22,
+    "top_lemmas": [
+      {
+        "lemma": "eye",
+        "surface": "eyes",
+        "probability": 0.06076
+      },
+      {
+        "lemma": "hand",
+        "surface": "hand",
+        "probability": 0.0518
+      },
+      {
+        "lemma": "word",
+        "surface": "words",
+        "probability": 0.04282
+      },
+      {
+        "lemma": "lip",
+        "surface": "lips",
+        "probability": 0.03919
+      },
+      {
+        "lemma": "answer",
+        "surface": "answered",
+        "probability": 0.03046
+      },
+      {
+        "lemma": "speak",
+        "surface": "speak",
+        "probability": 0.0287
+      },
+      {
+        "lemma": "ear",
+        "surface": "ear",
+        "probability": 0.02484
+      },
+      {
+        "lemma": "voice",
+        "surface": "voice",
+        "probability": 0.02389
+      },
+      {
+        "lemma": "smile",
+        "surface": "smile",
+        "probability": 0.02322
+      },
+      {
+        "lemma": "touch",
+        "surface": "touch",
+        "probability": 0.0201
+      },
+      {
+        "lemma": "tear",
+        "surface": "tears",
+        "probability": 0.01348
+      },
+      {
+        "lemma": "finger",
+        "surface": "fingers",
+        "probability": 0.01186
+      },
+      {
+        "lemma": "arm",
+        "surface": "arms",
+        "probability": 0.01096
+      },
+      {
+        "lemma": "spake",
+        "surface": "spake",
+        "probability": 0.01022
+      },
+      {
+        "lemma": "prayer",
+        "surface": "prayer",
+        "probability": 0.00953
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "eye",
+      "hand",
+      "word",
+      "lip",
+      "answer",
+      "speak",
+      "ear",
+      "voice",
+      "smile",
+      "touch"
+    ],
+    "late_words_1900s_1920s": [
+      "eye",
+      "hand",
+      "word",
+      "lip",
+      "answer",
+      "speak",
+      "ear",
+      "smile",
+      "voice",
+      "touch"
+    ],
+    "emerging_words": [
+      "hand",
+      "eye",
+      "lip",
+      "touch",
+      "word",
+      "finger"
+    ],
+    "declining_words": [
+      "speak",
+      "answer",
+      "tone",
+      "spake",
+      "prayer",
+      "voice"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_01362_c234",
+        "poem_title": "The Story of Sigurd the Volsung and the Fall of the Niblungs",
+        "author": "William Morris",
+        "publication_year": "1876",
+        "time_slice": "1870s",
+        "theta_score": 0.118,
+        "text": "Now is Brynhild wan as the dead, and she openeth her mouth to speak,\nBut no word cometh outward: then the green bank doth she seek,\nAnd casteth her raiment upon her, and flees o'er the meadow fair,\nAs though flames were burning beneath it, and red gleeds the daisies\nwere:"
+      },
+      {
+        "chunk_id": "poem_01091_c000",
+        "poem_title": "THE SPANISH JEW's TALE THE LEGEND OF RABBI BEN LEVI",
+        "author": "Henry Wadsworth Longfellow",
+        "publication_year": "1863",
+        "time_slice": "1860s",
+        "theta_score": 0.1128,
+        "text": "THE SPANISH JEW'S TALE.\nTHE LEGEND OF RABBI BEN LEVI.\nRabbi Ben Levi, on the Sabbath, read\nA volume of the Law, in which it said,\n\"No man shall look upon my face and live.\""
+      },
+      {
+        "chunk_id": "poem_04668_c000",
+        "poem_title": "The Worms at Heaven\u2019s Gate",
+        "author": "Wallace Stevens",
+        "publication_year": "1923",
+        "time_slice": "1920s",
+        "theta_score": 0.1094,
+        "text": "The Worms at Heaven\u2019s Gate\nOut of the tomb, we bring Badroulbadour,\nWithin our bellies, we her chariot.\nHere is an eye. And here are, one by one,\nThe lashes of that eye and its white lid."
+      }
+    ]
+  },
+  {
+    "topic_id": 23,
+    "top_lemmas": [
+      {
+        "lemma": "cry",
+        "surface": "cry",
+        "probability": 0.03257
+      },
+      {
+        "lemma": "blood",
+        "surface": "blood",
+        "probability": 0.02559
+      },
+      {
+        "lemma": "war",
+        "surface": "war",
+        "probability": 0.02297
+      },
+      {
+        "lemma": "great",
+        "surface": "great",
+        "probability": 0.02243
+      },
+      {
+        "lemma": "fear",
+        "surface": "fear",
+        "probability": 0.01753
+      },
+      {
+        "lemma": "fight",
+        "surface": "fight",
+        "probability": 0.01693
+      },
+      {
+        "lemma": "flame",
+        "surface": "flame",
+        "probability": 0.01682
+      },
+      {
+        "lemma": "battle",
+        "surface": "battle",
+        "probability": 0.01312
+      },
+      {
+        "lemma": "strong",
+        "surface": "strong",
+        "probability": 0.01167
+      },
+      {
+        "lemma": "shout",
+        "surface": "shout",
+        "probability": 0.01149
+      },
+      {
+        "lemma": "rush",
+        "surface": "rush",
+        "probability": 0.01046
+      },
+      {
+        "lemma": "high",
+        "surface": "high",
+        "probability": 0.00899
+      },
+      {
+        "lemma": "brave",
+        "surface": "brave",
+        "probability": 0.00898
+      },
+      {
+        "lemma": "thunder",
+        "surface": "thunder",
+        "probability": 0.00891
+      },
+      {
+        "lemma": "race",
+        "surface": "race",
+        "probability": 0.00872
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "cry",
+      "blood",
+      "war",
+      "great",
+      "fear",
+      "fight",
+      "flame",
+      "battle",
+      "strong",
+      "shout"
+    ],
+    "late_words_1900s_1920s": [
+      "cry",
+      "blood",
+      "great",
+      "war",
+      "flame",
+      "fear",
+      "fight",
+      "battle",
+      "strong",
+      "shout"
+    ],
+    "emerging_words": [
+      "cry",
+      "great",
+      "blood",
+      "flame",
+      "strong",
+      "thunder"
+    ],
+    "declining_words": [
+      "proud",
+      "noble",
+      "brave",
+      "race",
+      "banner",
+      "array"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_00646_c000",
+        "poem_title": "Race of Veterans",
+        "author": "Walt Whitman",
+        "publication_year": "1855",
+        "time_slice": "1850s",
+        "theta_score": 0.3513,
+        "text": "Race of Veterans\nRace of veterans--race of victors!\nRace of the soil, ready for conflict--race of the conquering march!\n(No more credulity\u2019s race, abiding-temper\u2019d race,)\nRace henceforth owning no law but the law of itself,"
+      },
+      {
+        "chunk_id": "poem_00131_c117",
+        "poem_title": "Lalla Rookh",
+        "author": "Thomas Moore",
+        "publication_year": "1817",
+        "time_slice": "1810s",
+        "theta_score": 0.3492,
+        "text": "But vainly hundreds, thousands bleed,\nStill hundreds, thousands more succeed;\nCountless as tow\u2019rds some flame at night\nThe North\u2019s dark insects wing their flight,\nAnd quench or perish in its light,"
+      },
+      {
+        "chunk_id": "poem_03406_c000",
+        "poem_title": "THE WANDERING JEW\u2019S SOLILOQUY",
+        "author": "Percy Bysshe Shelley",
+        "publication_year": "1810",
+        "time_slice": "1810s",
+        "theta_score": 0.3476,
+        "text": "THE WANDERING JEW\u2019S SOLILOQUY.\nIs it the Eternal Triune, is it He\nWho dares arrest the wheels of destiny\nAnd plunge me in the lowest Hell of Hells?\nWill not the lightning\u2019s blast destroy my frame?"
+      }
+    ]
+  },
+  {
+    "topic_id": 24,
+    "top_lemmas": [
+      {
+        "lemma": "fear",
+        "surface": "fear",
+        "probability": 0.02454
+      },
+      {
+        "lemma": "feel",
+        "surface": "feel",
+        "probability": 0.02123
+      },
+      {
+        "lemma": "speak",
+        "surface": "speak",
+        "probability": 0.01551
+      },
+      {
+        "lemma": "shame",
+        "surface": "shame",
+        "probability": 0.01539
+      },
+      {
+        "lemma": "seek",
+        "surface": "seek",
+        "probability": 0.01514
+      },
+      {
+        "lemma": "bear",
+        "surface": "born",
+        "probability": 0.01388
+      },
+      {
+        "lemma": "meet",
+        "surface": "meet",
+        "probability": 0.01231
+      },
+      {
+        "lemma": "need",
+        "surface": "need",
+        "probability": 0.01211
+      },
+      {
+        "lemma": "pride",
+        "surface": "pride",
+        "probability": 0.01171
+      },
+      {
+        "lemma": "dare",
+        "surface": "dare",
+        "probability": 0.01095
+      },
+      {
+        "lemma": "dust",
+        "surface": "dust",
+        "probability": 0.0102
+      },
+      {
+        "lemma": "woe",
+        "surface": "woe",
+        "probability": 0.00956
+      },
+      {
+        "lemma": "vain",
+        "surface": "vain",
+        "probability": 0.00943
+      },
+      {
+        "lemma": "curse",
+        "surface": "curse",
+        "probability": 0.00846
+      },
+      {
+        "lemma": "wrong",
+        "surface": "wrong",
+        "probability": 0.00819
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "fear",
+      "feel",
+      "speak",
+      "shame",
+      "seek",
+      "bear",
+      "pride",
+      "meet",
+      "dare",
+      "need"
+    ],
+    "late_words_1900s_1920s": [
+      "fear",
+      "feel",
+      "speak",
+      "seek",
+      "shame",
+      "need",
+      "bear",
+      "meet",
+      "pride",
+      "dare"
+    ],
+    "emerging_words": [
+      "need",
+      "dust",
+      "meet",
+      "feel",
+      "live",
+      "hear"
+    ],
+    "declining_words": [
+      "vain",
+      "pride",
+      "woe",
+      "fear",
+      "power",
+      "shame"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_03158_c000",
+        "poem_title": "OTHO",
+        "author": "Percy Bysshe Shelley",
+        "publication_year": "1810",
+        "time_slice": "1810s",
+        "theta_score": 0.1406,
+        "text": "OTHO.\n1.\nThou wert not, Cassius, and thou couldst not be,\nLast of the Romans, though thy memory claim\nFrom Brutus his own glory\u2014and on thee"
+      },
+      {
+        "chunk_id": "poem_03113_c097",
+        "poem_title": "The Revolt of Islam",
+        "author": "Percy Bysshe Shelley",
+        "publication_year": "1818",
+        "time_slice": "1810s",
+        "theta_score": 0.1253,
+        "text": "16.\n\u2018Ye turn to Heaven for aid in your distress;\nAlas, that ye, the mighty and the wise,\nWho, if ye dared, might not aspire to less\nThan ye conceive of power, should fear the lies"
+      },
+      {
+        "chunk_id": "poem_08814_c002",
+        "poem_title": "Derne",
+        "author": "John Greenleaf Whittier",
+        "publication_year": "1850",
+        "time_slice": "1850s",
+        "theta_score": 0.1249,
+        "text": "The tale is one of distant skies;\nThe dust of half a century lies\nUpon it; yet its hero's name\nStill lingers on the lips of Fame.\nMen speak the praise of him who gave"
+      }
+    ]
+  },
+  {
+    "topic_id": 25,
+    "top_lemmas": [
+      {
+        "lemma": "little",
+        "surface": "little",
+        "probability": 0.05078
+      },
+      {
+        "lemma": "round",
+        "surface": "round",
+        "probability": 0.02691
+      },
+      {
+        "lemma": "like",
+        "surface": "like",
+        "probability": 0.01716
+      },
+      {
+        "lemma": "fire",
+        "surface": "fire",
+        "probability": 0.01632
+      },
+      {
+        "lemma": "gold",
+        "surface": "gold",
+        "probability": 0.01343
+      },
+      {
+        "lemma": "low",
+        "surface": "low",
+        "probability": 0.01246
+      },
+      {
+        "lemma": "slow",
+        "surface": "slow",
+        "probability": 0.01233
+      },
+      {
+        "lemma": "stone",
+        "surface": "stone",
+        "probability": 0.01052
+      },
+      {
+        "lemma": "heavy",
+        "surface": "heavy",
+        "probability": 0.01023
+      },
+      {
+        "lemma": "wheel",
+        "surface": "wheel",
+        "probability": 0.00834
+      },
+      {
+        "lemma": "thin",
+        "surface": "thin",
+        "probability": 0.00684
+      },
+      {
+        "lemma": "dry",
+        "surface": "dry",
+        "probability": 0.00593
+      },
+      {
+        "lemma": "leaf",
+        "surface": "leaves",
+        "probability": 0.00553
+      },
+      {
+        "lemma": "silver",
+        "surface": "silver",
+        "probability": 0.00553
+      },
+      {
+        "lemma": "sharp",
+        "surface": "sharp",
+        "probability": 0.00521
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "little",
+      "round",
+      "like",
+      "fire",
+      "gold",
+      "low",
+      "slow",
+      "stone",
+      "heavy",
+      "wheel"
+    ],
+    "late_words_1900s_1920s": [
+      "little",
+      "round",
+      "like",
+      "fire",
+      "gold",
+      "slow",
+      "low",
+      "stone",
+      "heavy",
+      "wheel"
+    ],
+    "emerging_words": [
+      "little",
+      "fire",
+      "dry",
+      "like",
+      "big",
+      "thin"
+    ],
+    "declining_words": [
+      "round",
+      "low",
+      "gold",
+      "broken",
+      "golden",
+      "wheel"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_03926_c000",
+        "poem_title": "Red Slippers",
+        "author": "Amy Lowell",
+        "publication_year": "1916",
+        "time_slice": "1910s",
+        "theta_score": 0.1498,
+        "text": "I\nRed Slippers\nRed slippers in a shop-window, and outside in the street, flaws of grey,\nwindy sleet!\nBehind the polished glass, the slippers hang in long threads of red,"
+      },
+      {
+        "chunk_id": "poem_04597_c000",
+        "poem_title": "Peach",
+        "author": "D. H. Lawrence",
+        "publication_year": "1923",
+        "time_slice": "1920s",
+        "theta_score": 0.1424,
+        "text": "PEACH\nWould you like to throw a stone at me?\nHere, take all that\u2019s left of my peach.\nBlood-red, deep;\nHeaven knows how it came to pass."
+      },
+      {
+        "chunk_id": "poem_04628_c000",
+        "poem_title": "Turkey-Cock",
+        "author": "D. H. Lawrence",
+        "publication_year": "1923",
+        "time_slice": "1920s",
+        "theta_score": 0.1412,
+        "text": "TURKEY-COCK\nYou ruffled black blossom,\nYou glossy dark wind.\nYour sort of gorgeousness,\nDark and lustrous"
+      }
+    ]
+  },
+  {
+    "topic_id": 26,
+    "top_lemmas": [
+      {
+        "lemma": "man",
+        "surface": "man",
+        "probability": 0.04708
+      },
+      {
+        "lemma": "life",
+        "surface": "life",
+        "probability": 0.03597
+      },
+      {
+        "lemma": "world",
+        "surface": "world",
+        "probability": 0.0267
+      },
+      {
+        "lemma": "thing",
+        "surface": "things",
+        "probability": 0.0248
+      },
+      {
+        "lemma": "work",
+        "surface": "work",
+        "probability": 0.02346
+      },
+      {
+        "lemma": "human",
+        "surface": "human",
+        "probability": 0.01838
+      },
+      {
+        "lemma": "mind",
+        "surface": "mind",
+        "probability": 0.01245
+      },
+      {
+        "lemma": "care",
+        "surface": "care",
+        "probability": 0.01093
+      },
+      {
+        "lemma": "blind",
+        "surface": "blind",
+        "probability": 0.01057
+      },
+      {
+        "lemma": "nature",
+        "surface": "nature",
+        "probability": 0.00831
+      },
+      {
+        "lemma": "common",
+        "surface": "common",
+        "probability": 0.00744
+      },
+      {
+        "lemma": "mean",
+        "surface": "mean",
+        "probability": 0.00735
+      },
+      {
+        "lemma": "thought",
+        "surface": "thought",
+        "probability": 0.0072
+      },
+      {
+        "lemma": "age",
+        "surface": "age",
+        "probability": 0.00643
+      },
+      {
+        "lemma": "mortal",
+        "surface": "mortal",
+        "probability": 0.00593
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "man",
+      "life",
+      "world",
+      "work",
+      "thing",
+      "human",
+      "mind",
+      "care",
+      "blind",
+      "nature"
+    ],
+    "late_words_1900s_1920s": [
+      "man",
+      "life",
+      "world",
+      "thing",
+      "work",
+      "human",
+      "mind",
+      "blind",
+      "care",
+      "nature"
+    ],
+    "emerging_words": [
+      "man",
+      "world",
+      "thing",
+      "life",
+      "blind",
+      "mean"
+    ],
+    "declining_words": [
+      "human",
+      "toil",
+      "nature",
+      "mortal",
+      "common",
+      "force"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_00873_c020",
+        "poem_title": "Bishop Blougram's Apology",
+        "author": "Robert Browning",
+        "publication_year": "1855",
+        "time_slice": "1850s",
+        "theta_score": 0.5975,
+        "text": "\"Bishop Blougram's Apology\" is made over the wine after dinner to\ndefend himself from the criticisms of a doubting young literary man,\nwho despises him because he considers that he cannot be true to his\nconvictions in conforming to the doctrines of the Catholic Church.\nHe builds up his defence from the proposition that the problem of"
+      },
+      {
+        "chunk_id": "poem_00873_c011",
+        "poem_title": "Bishop Blougram's Apology",
+        "author": "Robert Browning",
+        "publication_year": "1855",
+        "time_slice": "1850s",
+        "theta_score": 0.555,
+        "text": "\"Ay, but since really you lack faith,\" you cry,\n\"You run the same risk really on all sides,\nIn cool indifference as bold unbelief.\nAs well be Strauss as swing 'twixt Paul and him.\nIt's not worth having, such imperfect faith,"
+      },
+      {
+        "chunk_id": "poem_00873_c021",
+        "poem_title": "Bishop Blougram's Apology",
+        "author": "Robert Browning",
+        "publication_year": "1855",
+        "time_slice": "1850s",
+        "theta_score": 0.4963,
+        "text": "declaring that doubts prove faith, and that man's free will\npreferring to have faith true to having doubt true tips the balance\nin favor of faith, and shows that man's instinct or aspiration is\ntoward belief; that unquestioning belief, such as that of the Past,\nhas no moral effect on man, but faith which knows itself through"
+      }
+    ]
+  },
+  {
+    "topic_id": 27,
+    "top_lemmas": [
+      {
+        "lemma": "dark",
+        "surface": "dark",
+        "probability": 0.06511
+      },
+      {
+        "lemma": "cold",
+        "surface": "cold",
+        "probability": 0.03123
+      },
+      {
+        "lemma": "pale",
+        "surface": "pale",
+        "probability": 0.03019
+      },
+      {
+        "lemma": "sky",
+        "surface": "sky",
+        "probability": 0.02883
+      },
+      {
+        "lemma": "white",
+        "surface": "white",
+        "probability": 0.02488
+      },
+      {
+        "lemma": "deep",
+        "surface": "deep",
+        "probability": 0.02354
+      },
+      {
+        "lemma": "sea",
+        "surface": "sea",
+        "probability": 0.02353
+      },
+      {
+        "lemma": "wild",
+        "surface": "wild",
+        "probability": 0.02196
+      },
+      {
+        "lemma": "black",
+        "surface": "black",
+        "probability": 0.01987
+      },
+      {
+        "lemma": "dim",
+        "surface": "dim",
+        "probability": 0.01777
+      },
+      {
+        "lemma": "bitter",
+        "surface": "bitter",
+        "probability": 0.01602
+      },
+      {
+        "lemma": "water",
+        "surface": "water",
+        "probability": 0.01433
+      },
+      {
+        "lemma": "grey",
+        "surface": "grey",
+        "probability": 0.01193
+      },
+      {
+        "lemma": "stone",
+        "surface": "stone",
+        "probability": 0.01172
+      },
+      {
+        "lemma": "red",
+        "surface": "red",
+        "probability": 0.0106
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "dark",
+      "cold",
+      "pale",
+      "sky",
+      "deep",
+      "wild",
+      "sea",
+      "white",
+      "dim",
+      "black"
+    ],
+    "late_words_1900s_1920s": [
+      "dark",
+      "cold",
+      "sky",
+      "pale",
+      "white",
+      "sea",
+      "black",
+      "deep",
+      "wild",
+      "dim"
+    ],
+    "emerging_words": [
+      "white",
+      "black",
+      "sea",
+      "sky",
+      "red",
+      "water"
+    ],
+    "declining_words": [
+      "deep",
+      "wild",
+      "cold",
+      "pale",
+      "dim",
+      "desert"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_03141_c000",
+        "poem_title": "LINES",
+        "author": "Percy Bysshe Shelley",
+        "publication_year": "1810",
+        "time_slice": "1810s",
+        "theta_score": 0.0743,
+        "text": "LINES.\n1.\nThe cold earth slept below,\nAbove the cold sky shone;\nAnd all around, with a chilling sound,"
+      },
+      {
+        "chunk_id": "poem_04607_c000",
+        "poem_title": "Tropic",
+        "author": "D. H. Lawrence",
+        "publication_year": "1923",
+        "time_slice": "1920s",
+        "theta_score": 0.0736,
+        "text": "TROPIC\nSun, dark sun\nSun of black void heat\nSun of the torrid mid-day\u2019s horrific darkness.\nBehold my hair twisting and going black."
+      },
+      {
+        "chunk_id": "poem_07389_c000",
+        "poem_title": "The Coming Of Winter",
+        "author": "Archibald Lampman",
+        "publication_year": "1888",
+        "time_slice": "1880s",
+        "theta_score": 0.0673,
+        "text": "THE COMING OF WINTER.\nOut of the Northland sombre weirds are calling;\nA shadow falleth southward day by day;\nSad summer's arms grow cold; his fire is falling;\nHis feet draw back to give the stern one way."
+      }
+    ]
+  },
+  {
+    "topic_id": 28,
+    "top_lemmas": [
+      {
+        "lemma": "fire",
+        "surface": "fire",
+        "probability": 0.01283
+      },
+      {
+        "lemma": "drop",
+        "surface": "drop",
+        "probability": 0.00848
+      },
+      {
+        "lemma": "drink",
+        "surface": "drink",
+        "probability": 0.00843
+      },
+      {
+        "lemma": "beat",
+        "surface": "beat",
+        "probability": 0.00824
+      },
+      {
+        "lemma": "blood",
+        "surface": "blood",
+        "probability": 0.00733
+      },
+      {
+        "lemma": "steel",
+        "surface": "steel",
+        "probability": 0.00656
+      },
+      {
+        "lemma": "smoke",
+        "surface": "smoke",
+        "probability": 0.00652
+      },
+      {
+        "lemma": "tear",
+        "surface": "tears",
+        "probability": 0.00639
+      },
+      {
+        "lemma": "flash",
+        "surface": "flash",
+        "probability": 0.00579
+      },
+      {
+        "lemma": "leap",
+        "surface": "leap",
+        "probability": 0.00541
+      },
+      {
+        "lemma": "laugh",
+        "surface": "laugh",
+        "probability": 0.00533
+      },
+      {
+        "lemma": "blow",
+        "surface": "blow",
+        "probability": 0.00496
+      },
+      {
+        "lemma": "break",
+        "surface": "break",
+        "probability": 0.00479
+      },
+      {
+        "lemma": "wine",
+        "surface": "wine",
+        "probability": 0.00471
+      },
+      {
+        "lemma": "stick",
+        "surface": "stick",
+        "probability": 0.00469
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "fire",
+      "drop",
+      "drink",
+      "beat",
+      "blood",
+      "tear",
+      "steel",
+      "smoke",
+      "flash",
+      "leap"
+    ],
+    "late_words_1900s_1920s": [
+      "fire",
+      "drop",
+      "drink",
+      "beat",
+      "blood",
+      "smoke",
+      "steel",
+      "tear",
+      "flash",
+      "leap"
+    ],
+    "emerging_words": [
+      "stick",
+      "cut",
+      "run",
+      "honey",
+      "smell",
+      "smoke"
+    ],
+    "declining_words": [
+      "tear",
+      "blood",
+      "flash",
+      "break",
+      "steel",
+      "flow"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_04620_c000",
+        "poem_title": "Man And Bat",
+        "author": "D. H. Lawrence",
+        "publication_year": "1923",
+        "time_slice": "1920s",
+        "theta_score": 0.2437,
+        "text": "MAN AND BAT\nWhen I went into my room, at mid-morning,\nSay ten o\u2019clock ...\nMy room, a crash-box over that great stone rattle\nThe Via de\u2019 Bardi...."
+      },
+      {
+        "chunk_id": "poem_03623_c000",
+        "poem_title": "After Hearing a Waltz by Bartok",
+        "author": "Amy Lowell",
+        "publication_year": "1914",
+        "time_slice": "1910s",
+        "theta_score": 0.2412,
+        "text": "After Hearing a Waltz by Bart\u00f3k\nBut why did I kill him?  Why?  Why?\nIn the small, gilded room, near the stair?\nMy ears rack and throb with his cry,\nAnd his eyes goggle under his hair,"
+      },
+      {
+        "chunk_id": "poem_03909_c007",
+        "poem_title": "The Hammers",
+        "author": "Amy Lowell",
+        "publication_year": "1916",
+        "time_slice": "1910s",
+        "theta_score": 0.2322,
+        "text": "And the hammer strokes fall like buzzing bees\nOr pattering rain,\nOr faster than these,\nLike the hum of a waterfall struck by a breeze.\nClank! from the bellows-chain pulled up and down."
+      }
+    ]
+  },
+  {
+    "topic_id": 29,
+    "top_lemmas": [
+      {
+        "lemma": "soul",
+        "surface": "soul",
+        "probability": 0.04212
+      },
+      {
+        "lemma": "death",
+        "surface": "death",
+        "probability": 0.02189
+      },
+      {
+        "lemma": "silence",
+        "surface": "silence",
+        "probability": 0.02168
+      },
+      {
+        "lemma": "spirit",
+        "surface": "spirit",
+        "probability": 0.02122
+      },
+      {
+        "lemma": "shadow",
+        "surface": "shadow",
+        "probability": 0.02113
+      },
+      {
+        "lemma": "thought",
+        "surface": "thought",
+        "probability": 0.02082
+      },
+      {
+        "lemma": "silent",
+        "surface": "silent",
+        "probability": 0.01733
+      },
+      {
+        "lemma": "beauty",
+        "surface": "beauty",
+        "probability": 0.0166
+      },
+      {
+        "lemma": "holy",
+        "surface": "holy",
+        "probability": 0.01531
+      },
+      {
+        "lemma": "dream",
+        "surface": "dream",
+        "probability": 0.0149
+      },
+      {
+        "lemma": "memory",
+        "surface": "memory",
+        "probability": 0.01353
+      },
+      {
+        "lemma": "lonely",
+        "surface": "lonely",
+        "probability": 0.01319
+      },
+      {
+        "lemma": "mind",
+        "surface": "mind",
+        "probability": 0.01283
+      },
+      {
+        "lemma": "past",
+        "surface": "past",
+        "probability": 0.01143
+      },
+      {
+        "lemma": "eternal",
+        "surface": "eternal",
+        "probability": 0.01054
+      }
+    ],
+    "early_words_1800s_1820s": [
+      "soul",
+      "spirit",
+      "thought",
+      "silence",
+      "death",
+      "shadow",
+      "silent",
+      "beauty",
+      "holy",
+      "dream"
+    ],
+    "late_words_1900s_1920s": [
+      "soul",
+      "death",
+      "shadow",
+      "silence",
+      "thought",
+      "spirit",
+      "beauty",
+      "silent",
+      "dream",
+      "holy"
+    ],
+    "emerging_words": [
+      "shadow",
+      "soul",
+      "death",
+      "dream",
+      "silence",
+      "past"
+    ],
+    "declining_words": [
+      "holy",
+      "spirit",
+      "power",
+      "calm",
+      "dread",
+      "prayer"
+    ],
+    "top_excerpts": [
+      {
+        "chunk_id": "poem_03208_c000",
+        "poem_title": "FRAGMENT: WEDDED SOULS",
+        "author": "Percy Bysshe Shelley",
+        "publication_year": "1810",
+        "time_slice": "1810s",
+        "theta_score": 0.3867,
+        "text": "FRAGMENT: WEDDED SOULS.\nI am as a spirit who has dwelt\nWithin his heart of hearts, and I have felt\nHis feelings, and have thought his thoughts, and known\nThe inmost converse of his soul, the tone"
+      },
+      {
+        "chunk_id": "poem_00388_c000",
+        "poem_title": "In Memory Of A Happy Day In February",
+        "author": "Charlotte, Emily & Anne Bront\u00eb",
+        "publication_year": "1846",
+        "time_slice": "1840s",
+        "theta_score": 0.3228,
+        "text": "IN MEMORY OF A HAPPY DAY IN FEBRUARY.\nBlessed be Thou for all the joy\nMy soul has felt to-day!\nOh, let its memory stay with me,\nAnd never pass away!"
+      },
+      {
+        "chunk_id": "poem_05483_c000",
+        "poem_title": "SONNET 23 \u2014 TO A LADY WHO DIED AT SEA",
+        "author": "Felicia Hemans",
+        "publication_year": "1808",
+        "time_slice": "1800s",
+        "theta_score": 0.3164,
+        "text": "SONNET 23.\nTO A LADY WHO DIED AT SEA.\n\u201cChara minha inimiga, em cuja mao.\u201d\nThou to whose power my hopes, my joys I gave,\nO fondly loved! my bosom\u2019s dearest care!"
+      }
+    ]
+  }
+]

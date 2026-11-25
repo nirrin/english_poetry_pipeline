@@ -52,7 +52,7 @@ def test_hub():
 
         for stage_key, stage_title in stages:
             print(f"\n=== Testing Stage: {stage_key} ({stage_title}) ===")
-            pill = page.locator(f"button.gallery-pill:has-text('{stage_title.split()[0]}')")
+            pill = page.locator(f"button.gallery-pill[data-key='{stage_key}']")
             if pill.count() > 0:
                 pill.first.click()
                 page.wait_for_timeout(400)

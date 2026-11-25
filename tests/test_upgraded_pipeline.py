@@ -122,11 +122,20 @@ def test_build_stratified_fit_mask():
         data.append({"author": "Author B", "first_publication_year": 1825, "word_count": 300})
     df = pd.DataFrame(data)
 
-    mask = build_stratified_fit_mask(df, cap_per_author_decade=50, random_state=42)
+    # 1. Hard cap (default)
+    mask = build_stratified_fit_mask(df, cap_per_author_decade=50, random_state=42, sampling_mode="hard_cap")
     # Author A should have exactly 50 selected, Author B should have all 10 selected -> total 60
     assert mask.sum() == 60
     assert df.loc[mask, "author"].value_counts()["Author A"] == 50
     assert df.loc[mask, "author"].value_counts()["Author B"] == 10
+
+    # 2. Option A: Tanh smooth soft-saturation
+    mask_tanh = build_stratified_fit_mask(df, cap_per_author_decade=50, random_state=42, sampling_mode="tanh")
+    # For A: round(50 * tanh(80/50)) = round(50 * 0.92166) = 46
+    # For B: round(50 * tanh(10/50)) = round(50 * 0.19737) = 10
+    assert mask_tanh.sum() == 56
+    assert df.loc[mask_tanh, "author"].value_counts()["Author A"] == 46
+    assert df.loc[mask_tanh, "author"].value_counts()["Author B"] == 10
 
 
 # ==============================================================================

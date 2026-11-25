@@ -31,6 +31,14 @@ from src.thesis_tab import (
     get_thesis_tab_css,
     get_thesis_tab_js,
 )
+from src.detm_tab import (
+    compute_detm_payload,
+    get_detm_tab_nav_button_html,
+    get_detm_tab_pane_html,
+    get_detm_tab_css,
+    get_detm_tab_js,
+)
+from src.detm import DETM_TOPIC_NAMES
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("consolidated_hub")
@@ -38,6 +46,7 @@ logger = logging.getLogger("consolidated_hub")
 ROOT = Path(__file__).resolve().parent.parent
 TOPICS_DIR = ROOT / "outputs/topic_discovery"
 DATA_TOPICS_DIR = ROOT / "data/topics"
+DETM_OUTPUT_DIR = ROOT / "outputs/detm"
 INDEX_OUTPUT = TOPICS_DIR / "index.html"
 INDEX_MIRROR = DATA_TOPICS_DIR / "index.html"
 
@@ -298,51 +307,131 @@ def generate_consolidated_hub() -> None:
             "title": "Hierarchical Agglomeration Dendrogram",
             "desc": "Natural Distance Cut (d_cut = 0.61 in 1,024D Jina-v3 space) naturally producing the 13 Emergent Macro Pillars at peak silhouette (0.185).",
             "path": TOPICS_DIR / "poetry_hierarchical_dendrogram.svg",
+            "pipeline": "Two-Tier Algorithmic Engine",
+            "pipeline_key": "twotier",
+            "pipeline_badge": "⚙️ Two-Tier Engine",
+            "derivation": "Phase 5–6: Hierarchical Agglomerative Clustering (d_cut = 0.61, Peak Silhouette 0.185)",
+            "pipeline_link": "twotier",
         },
         "lengths": {
             "title": "Poem-Length Distribution & Corpus Density Histogram",
             "desc": "Empirical word-count distribution, logarithmic macro density, summary statistics, and Phase 1 chunking threshold audit (500 words).",
             "path": TOPICS_DIR / "poetry_poem_length_histogram.svg",
+            "pipeline": "Historical Corpus Diagnostics",
+            "pipeline_key": "diagnostics",
+            "pipeline_badge": "📊 Corpus Diagnostics",
+            "derivation": "Phase 1: Historical Corpus Ingestion, Chunking Threshold (500 Words) & Density Analysis",
+            "pipeline_link": "process",
         },
         "author_entropy": {
             "title": "Time-Slice Author Entropy H_norm(t)",
             "desc": "Decadal trajectory of Normalized Shannon Entropy H_norm(t) across document chunks vs. total words (1800s–1920s), establishing single-author dominance thresholds.",
             "path": TOPICS_DIR / "poetry_author_entropy_trajectory.svg",
+            "pipeline": "Historical Corpus Diagnostics",
+            "pipeline_key": "diagnostics",
+            "pipeline_badge": "📊 Corpus Diagnostics",
+            "derivation": "Phase 2: Longitudinal Author Dominance Audit & Shannon Entropy H_norm(t) Balancing (C = 50)",
+            "pipeline_link": "process",
         },
         "lyric_narrative": {
             "title": "Lyric vs. Narrative Divergence",
             "desc": "Word count share (p_word) vs. document chunk share (p_doc) across all corpus poets, distinguishing short-lyric from epic-narrative bias with interactive author selection.",
             "path": TOPICS_DIR / "poetry_lyric_narrative_divergence.svg",
+            "pipeline": "Historical Corpus Diagnostics",
+            "pipeline_key": "diagnostics",
+            "pipeline_badge": "📊 Corpus Diagnostics",
+            "derivation": "Phase 2: Genre Word-Share (p_word) vs. Chunk-Share (p_doc) Divergence Across 89 Poets",
+            "pipeline_link": "process",
         },
         "posthumous": {
             "title": "Posthumous Publication Audit",
             "desc": "Bibliographic audit of all 10 posthumous collections across 8 historical poets, comparing verified first-edition print dates against creative composition eras.",
             "path": TOPICS_DIR / "poetry_posthumous_publications.svg",
+            "pipeline": "Historical Corpus Diagnostics",
+            "pipeline_key": "diagnostics",
+            "pipeline_badge": "📊 Corpus Diagnostics",
+            "derivation": "Phase 2: Bibliographic Validation of 10 Posthumous Collections across 8 Historical Poets",
+            "pipeline_link": "process",
         },
         "network": {
             "title": "Two-Tier Topic Hierarchy Network Graph",
             "desc": "13 Macro Thematic Hubs, 50 Orbiting Facets, and Inter-Macro Semantic Affinity Bridges (cos sim ≥ 0.855).",
             "path": TOPICS_DIR / "poetry_two_tier_topic_hierarchy.svg",
+            "pipeline": "Two-Tier Algorithmic Engine",
+            "pipeline_key": "twotier",
+            "pipeline_badge": "⚙️ Two-Tier Engine",
+            "derivation": "Phases 3–7: Two-Tier Topic Hierarchy (13 Macro Hubs, 50 Orbiting Facets, Bridges ≥ 0.855)",
+            "pipeline_link": "twotier",
         },
         "heatmaps": {
             "title": "Dual-Panel Cosine Similarity Heatmaps",
             "desc": "Panel A (13×13 Macro Matrix) & Panel B (50×50 Facet Matrix) establishing block-diagonal cluster cohesion.",
             "path": TOPICS_DIR / "macro_similarity_heatmap.svg",
+            "pipeline": "Two-Tier Algorithmic Engine",
+            "pipeline_key": "twotier",
+            "pipeline_badge": "⚙️ Two-Tier Engine",
+            "derivation": "Phase 6: Cluster Orthogonality & Block-Diagonal Cosine Cohesion (13×13 Macro & 50×50 Facet)",
+            "pipeline_link": "twotier",
         },
         "trends": {
             "title": "Decadal Longitudinal Trajectory Matrix",
             "desc": "13 Decadal Trend Sparklines (1790s–1920s) with Historical Lift R_(k,d) across 14 chronological eras.",
             "path": TOPICS_DIR / "macro_trends_over_time.svg",
+            "pipeline": "Two-Tier Algorithmic Engine",
+            "pipeline_key": "twotier",
+            "pipeline_badge": "⚙️ Two-Tier Engine",
+            "derivation": "Phase 8: c-TF-IDF Longitudinal Dynamics & Historical Era Lift Calculations R_(k,d)",
+            "pipeline_link": "twotier",
         },
         "donut": {
             "title": "Corpus Thematic Share Distribution Donut",
             "desc": "Macro Pillar relative volume distribution across all 13 pillars, showing balanced proportions (874 poems / 9.8% in Macro 1).",
             "path": TOPICS_DIR / "macro_pie_chart.svg",
+            "pipeline": "Two-Tier Algorithmic Engine",
+            "pipeline_key": "twotier",
+            "pipeline_badge": "⚙️ Two-Tier Engine",
+            "derivation": "Phase 7: Global Thematic Share & Topic Assignment Proportions across 8,924 Poems",
+            "pipeline_link": "twotier",
         },
         "radars": {
             "title": "Author Thematic Profiles & Radar Small Multiples",
             "desc": "13-dimensional thematic coordinates, authorial entropy, and breadth profiling across canon poets.",
             "path": TOPICS_DIR / "author_thematic_radars.svg",
+            "pipeline": "Two-Tier Algorithmic Engine",
+            "pipeline_key": "twotier",
+            "pipeline_badge": "⚙️ Two-Tier Engine",
+            "derivation": "Phase 9: 13-Dimensional Thematic Profiling & Authorial Thematic Entropy Coordinates",
+            "pipeline_link": "twotier",
+        },
+        "detm_prevalence": {
+            "title": "D-ETM Decadal Prevalence Trajectories",
+            "desc": "Continuous longitudinal topic proportions across 13 historical decades (1798–1929) under Option A Hyperbolic Soft-Saturation (C = 50 chunks/author/decade).",
+            "path": DETM_OUTPUT_DIR / "decadal_topic_prevalence.svg",
+            "pipeline": "Intrinsic Diachronic (D-ETM)",
+            "pipeline_key": "detm",
+            "pipeline_badge": "⏱️ D-ETM Diachronic",
+            "derivation": "Phases 1–6: Continuous Dynamic State-Space Model under Option A Hyperbolic Saturation",
+            "pipeline_link": "detm",
+        },
+        "detm_drift": {
+            "title": "D-ETM Intra-Topic Lexical Drift Heatmaps",
+            "desc": "Decadal vocabulary mutations and register evolution within persistent topics across 13 chronological eras (1798–1929).",
+            "path": DETM_OUTPUT_DIR / "lexical_drift_topic_00.svg",
+            "pipeline": "Intrinsic Diachronic (D-ETM)",
+            "pipeline_key": "detm",
+            "pipeline_badge": "⏱️ D-ETM Diachronic",
+            "derivation": "Phase 5: Continuous Lexical Evolution & Topic-Word Probability Distributions β_(k,t)(w)",
+            "pipeline_link": "detm",
+        },
+        "detm_arcs": {
+            "title": "D-ETM Long Poem Internal Narrative Arcs",
+            "desc": "Internal chunk-by-chunk topic dynamics and narrative arcs across extended canonical poems (Don Juan, Prelude, Sigurd the Volsung, In Memoriam, Song of Myself).",
+            "path": DETM_OUTPUT_DIR / "long_poem_internal_arc.svg",
+            "pipeline": "Intrinsic Diachronic (D-ETM)",
+            "pipeline_key": "detm",
+            "pipeline_badge": "⏱️ D-ETM Diachronic",
+            "derivation": "Phase 5: Sequential Stanza-Level Dynamic Variational Inference across Multi-Chunk Works",
+            "pipeline_link": "detm",
         },
     }
 
@@ -374,6 +463,11 @@ def generate_consolidated_hub() -> None:
                     "desc": info["desc"],
                     "filename": spath.name,
                     "svg": raw_svg,
+                    "pipeline": info.get("pipeline", "Two-Tier Algorithmic Engine"),
+                    "pipeline_key": info.get("pipeline_key", "twotier"),
+                    "pipeline_badge": info.get("pipeline_badge", "⚙️ Two-Tier Engine"),
+                    "derivation": info.get("derivation", "Two-Tier LDA/NMF/HDBSCAN Hierarchical Engine"),
+                    "pipeline_link": info.get("pipeline_link", "twotier"),
                 }
         else:
             logger.warning("SVG asset %s not found.", spath)
@@ -382,6 +476,11 @@ def generate_consolidated_hub() -> None:
                 "desc": info["desc"],
                 "filename": spath.name,
                 "svg": f"<svg viewBox='0 0 400 200'><text x='20' y='100' fill='white'>Asset {key} not found</text></svg>",
+                "pipeline": info.get("pipeline", "Two-Tier Algorithmic Engine"),
+                "pipeline_key": info.get("pipeline_key", "twotier"),
+                "pipeline_badge": info.get("pipeline_badge", "⚙️ Two-Tier Engine"),
+                "derivation": info.get("derivation", "Two-Tier LDA/NMF/HDBSCAN Hierarchical Engine"),
+                "pipeline_link": info.get("pipeline_link", "twotier"),
             }
 
     # 3. Read LLM Scholarly Evaluation Report
@@ -926,6 +1025,12 @@ def generate_consolidated_hub() -> None:
               <div style="font-size: 14px; font-weight: 800; color: #34D399; margin-top: 2px;">1910s (0.905) &bull; 1920s (0.962)</div>
               <div style="font-size: 11px; color: #6EE7B7; margin-top: 2px;">No author &gt; 13% &bull; Amy Lowell (12.9%), Sara Teasdale (10.6%)</div>
             </div>
+            <div style="background: rgba(56, 189, 248, 0.12); border: 1px solid #38BDF8; border-radius: 8px; padding: 10px 12px;">
+              <div style="font-size: 10px; font-weight: 700; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.5px;">Option A Hyperbolic Soft-Saturation</div>
+              <div style="font-size: 12px; font-weight: 700; color: #F8FAFC; margin-top: 2px; font-family: monospace;">N<sub>eff</sub> = C &sdot; tanh(N / C)</div>
+              <div style="font-size: 11px; color: #BAE6FD; margin-top: 2px;">Cap C = 50 chunks &bull; w<sub>d</sub> = (C / N) tanh(N / C)</div>
+              <div style="font-size: 10px; color: #94A3B8; margin-top: 2px;">Preserves Keats (95%) &amp; Dickinson (99%) while bounding Masters at 50</div>
+            </div>
             <div style="background: rgba(168, 85, 247, 0.12); border: 1px solid #A855F7; border-radius: 8px; padding: 10px 12px;">
               <div style="font-size: 10px; font-weight: 700; color: #C084FC; text-transform: uppercase; letter-spacing: 0.5px;">Lyric vs. Narrative Divergence</div>
               <div style="font-size: 11px; font-weight: 700; color: #F8FAFC; margin-top: 2px;">Short Lyrics: p(chunks) &gt; p(words)</div>
@@ -1113,14 +1218,77 @@ def generate_consolidated_hub() -> None:
             </section>
     """
 
+    # 4.6. Compute D-ETM Intrinsic Diachronic Analytics & Visuals
+    logger.info("Computing D-ETM Intrinsic Diachronic analytics and visuals...")
+    detm_payload = compute_detm_payload()
+    detm_pane_html = get_detm_tab_pane_html(detm_payload)
+    detm_css = get_detm_tab_css()
+    detm_js = get_detm_tab_js()
+    detm_nav_btn = get_detm_tab_nav_button_html()
+
+    # Precompute Canonical Topic Legend for D-ETM Decadal Prevalence in Gallery
+    from src.detm.visualization import DETM_TOPIC_COLORS
+    detm_colors = DETM_TOPIC_COLORS
+    detm_topics_table_rows = []
+    cards_list = detm_payload.get("cards", [])
+    for tidx in range(30):
+        c = detm_colors[tidx % len(detm_colors)]
+        raw_name = DETM_TOPIC_NAMES.get(tidx, f"T{tidx:02d}: Topic {tidx}")
+        clean_title = raw_name.split(": ", 1)[1] if ": " in raw_name else raw_name
+        tag_code = f"T{tidx:02d}"
+        
+        # Get signature words
+        card = cards_list[tidx] if tidx < len(cards_list) else {}
+        top_lemmas_raw = card.get("top_lemmas", [])[:4]
+        lemmas_clean = [w.get("surface", str(w)) if isinstance(w, dict) else str(w) for w in top_lemmas_raw]
+        lemmas_str = ", ".join(lemmas_clean)
+
+        detm_topics_table_rows.append(f"""
+          <tr class="detm-topic-table-row" id="detm-topic-row-{tidx}" data-topic-id="{tidx}" data-color="{c}"
+              onclick="selectGalleryDetmPrevalenceTopic({tidx})"
+              onmouseenter="hoverGalleryDetmPrevalenceTopic({tidx})"
+              onmouseleave="hoverGalleryDetmPrevalenceTopic(null)"
+              style="cursor:pointer;" title="Click to spotlight {html.escape(clean_title)} in prevalence trajectory graph">
+            <td style="width:44px; padding:6px 6px; vertical-align:middle;">
+              <span class="detm-topic-badge" style="background:{c}; color:#0A0E1A; font-weight:700; padding:2px 5px; border-radius:3px; font-size:10.5px; font-family:monospace;">{tag_code}</span>
+            </td>
+            <td style="padding:6px 8px; vertical-align:middle;">
+              <div class="detm-topic-title" style="font-size:12px; font-weight:600; color:#F8FAFC; line-height:1.3;">{html.escape(clean_title)}</div>
+              <div class="detm-topic-sub" style="font-size:10.5px; color:#94A3B8; margin-top:1px;">{html.escape(lemmas_str)}</div>
+            </td>
+            <td style="width:28px; text-align:right; padding:6px 6px; vertical-align:middle;">
+              <span class="detm-topic-pin-indicator" id="detm-pin-indicator-{tidx}" style="font-size:11px; opacity:0.3;">📍</span>
+            </td>
+          </tr>
+        """)
+    detm_topics_legend_str = "".join(detm_topics_table_rows)
+
+    def make_panel_header_provenance(item_info):
+        pkey = item_info.get('pipeline_key', 'twotier')
+        pbadge = item_info.get('pipeline_badge', '⚙️ Two-Tier Engine')
+        pderiv = item_info.get('derivation', '')
+        plink = item_info.get('pipeline_link', 'twotier')
+        return f"""
+                <div class="gallery-pipeline-provenance {pkey}">
+                  <span class="provenance-pill">{pbadge}</span>
+                  <span class="provenance-text"><strong>Pipeline Derivation:</strong> {html.escape(pderiv)}</span>
+                  <button class="provenance-jump-btn" onclick="navigateToPipeline('{plink}')" title="Inspect pipeline architecture &amp; mathematical derivations">
+                    View Methodology &amp; Derivations &rarr;
+                  </button>
+                </div>
+        """
+
     # Generate Gallery HTML & Select Options with Pan-Zoom Viewports
     gallery_nav_html = []
     gallery_panels_html = []
     for idx, (k, info) in enumerate(embedded_svgs.items()):
         active_class = "active" if idx == 0 else ""
+        p_key = info.get('pipeline_key', 'twotier')
+        p_badge = info.get('pipeline_badge', '')
         gallery_nav_html.append(f"""
-          <button class="gallery-pill {active_class}" data-key="{k}" onclick="switchGalleryTab('{k}', this)">
-            {info['title']}
+          <button class="gallery-pill {active_class}" data-key="{k}" data-pipeline="{p_key}" onclick="switchGalleryTab('{k}', this)">
+            <span class="gallery-pill-pipeline-badge {p_key}">{p_badge}</span>
+            <span class="gallery-pill-title">{info['title']}</span>
           </button>
         """)
         display_style = "block" if idx == 0 else "none"
@@ -1176,9 +1344,10 @@ def generate_consolidated_hub() -> None:
 
         if k == "radars":
             gallery_panels_html.append(f"""
-          <div id="panel-{k}" class="gallery-svg-panel" style="display: {display_style};">
+          <div id="panel-{k}" class="gallery-svg-panel" data-pipeline="{info.get('pipeline_key', 'twotier')}" style="display: {display_style};">
             <div class="panel-header">
               <div>
+                {make_panel_header_provenance(info)}
                 <h3>{info['title']}</h3>
                 <p>{info['desc']}</p>
               </div>
@@ -1270,9 +1439,10 @@ def generate_consolidated_hub() -> None:
             """)
         elif k == "lengths":
             gallery_panels_html.append(f"""
-          <div id="panel-{k}" class="gallery-svg-panel" style="display: {display_style};">
+          <div id="panel-{k}" class="gallery-svg-panel" data-pipeline="{info.get('pipeline_key', 'twotier')}" style="display: {display_style};">
             <div class="panel-header">
               <div>
+                {make_panel_header_provenance(info)}
                 <h3>{info['title']}</h3>
                 <p>{info['desc']}</p>
               </div>
@@ -1301,9 +1471,10 @@ def generate_consolidated_hub() -> None:
             """)
         elif k == "author_entropy":
             gallery_panels_html.append(f"""
-          <div id="panel-{k}" class="gallery-svg-panel" style="display: {display_style};">
+          <div id="panel-{k}" class="gallery-svg-panel" data-pipeline="{info.get('pipeline_key', 'twotier')}" style="display: {display_style};">
             <div class="panel-header">
               <div>
+                {make_panel_header_provenance(info)}
                 <h3>{info['title']}</h3>
                 <p>{info['desc']}</p>
               </div>
@@ -1332,9 +1503,10 @@ def generate_consolidated_hub() -> None:
             """)
         elif k == "lyric_narrative":
             gallery_panels_html.append(f"""
-          <div id="panel-{k}" class="gallery-svg-panel" style="display: {display_style};">
+          <div id="panel-{k}" class="gallery-svg-panel" data-pipeline="{info.get('pipeline_key', 'twotier')}" style="display: {display_style};">
             <div class="panel-header">
               <div>
+                {make_panel_header_provenance(info)}
                 <h3>{info['title']}</h3>
                 <p>{info['desc']}</p>
               </div>
@@ -1425,9 +1597,10 @@ def generate_consolidated_hub() -> None:
             """)
         elif k == "posthumous":
             gallery_panels_html.append(f"""
-          <div id="panel-{k}" class="gallery-svg-panel" style="display: {display_style};">
+          <div id="panel-{k}" class="gallery-svg-panel" data-pipeline="{info.get('pipeline_key', 'twotier')}" style="display: {display_style};">
             <div class="panel-header">
               <div>
+                {make_panel_header_provenance(info)}
                 <h3>{info['title']}</h3>
                 <p>{info['desc']}</p>
               </div>
@@ -1454,11 +1627,256 @@ def generate_consolidated_hub() -> None:
             {posthumous_table_card_html}
           </div>
             """)
-        else:
+        elif k == "detm_prevalence":
             gallery_panels_html.append(f"""
-          <div id="panel-{k}" class="gallery-svg-panel" style="display: {display_style};">
+          <div id="panel-{k}" class="gallery-svg-panel" data-pipeline="{info.get('pipeline_key', 'twotier')}" style="display: {display_style};">
             <div class="panel-header">
               <div>
+                {make_panel_header_provenance(info)}
+                <h3>{info['title']}</h3>
+                <p>{info['desc']}</p>
+              </div>
+              <div class="panel-actions">
+                <div class="zoom-toolbar">
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomOut()" title="Zoom Out (Scroll Down)">−</button>
+                  <span id="zoom-badge-{k}" class="zoom-badge">100%</span>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomIn()" title="Zoom In (Scroll Up)">+</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').reset()" title="Reset to Fit View">↺ Reset</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').toggleFullscreen()" title="Fullscreen">⛶</button>
+                </div>
+                <a class="download-link" id="dl-detm_prevalence" href="{info['filename']}" download title="Download raw SVG">💾 SVG</a>
+              </div>
+            </div>
+            <div class="gallery-viewport-layout">
+              <div class="svg-viewport" id="viewport-{k}">
+                <div class="svg-stage" id="stage-{k}">
+                  <div id="galleryDetmPrevAuthor" class="gallery-detm-prev-view" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                    {detm_payload['svgs'].get('prevalence', info['svg'])}
+                  </div>
+                  <div id="galleryDetmPrevMarket" class="gallery-detm-prev-view" style="width:100%; height:100%; display:none; align-items:center; justify-content:center;">
+                    {detm_payload['svgs'].get('prevalence_market', info['svg'])}
+                  </div>
+                </div>
+                <div class="zoom-hint">💡 Scroll to zoom • Drag to pan • Double-click to toggle 200%</div>
+              </div>
+              <aside class="gallery-legend-sidebar">
+                <div class="gallery-legend-header">
+                  <span class="gallery-legend-title">Epistemology Mode</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--border-subtle);">
+                  <button id="galleryPerspBtnAuthor" class="author-filter-tab active" style="text-align:left; padding:7px 10px; font-size:12px;" onclick="switchGalleryDetmPrevalence('author')">
+                    🏛️ Author-Balanced (Cultural Voice)
+                  </button>
+                  <button id="galleryPerspBtnMarket" class="author-filter-tab" style="text-align:left; padding:7px 10px; font-size:12px;" onclick="switchGalleryDetmPrevalence('market')">
+                    📜 Poem-Weighted (Print Market)
+                  </button>
+                </div>
+                <div style="padding: 8px 12px; border-bottom: 1px solid var(--border-subtle); display:flex; gap:8px;">
+                  <button class="gallery-reset-btn" style="flex:1; padding:6px 10px; background:rgba(56,189,248,0.12); border:1px solid #38BDF8; color:#38BDF8; font-weight:600; border-radius:4px; font-size:11.5px; cursor:pointer;" onclick="selectGalleryDetmPrevalenceTopic(null)">
+                    ↺ Reset Spotlight
+                  </button>
+                  <a href="detm_topics_over_time.html" target="_blank" class="gallery-reset-btn" style="display:flex; align-items:center; justify-content:center; padding:6px 10px; background:rgba(168,85,247,0.12); border:1px solid #C084FC; color:#C084FC; text-decoration:none; font-weight:600; border-radius:4px; font-size:11.5px;">
+                    ↗ Dedicated Graph
+                  </a>
+                </div>
+                <div class="gallery-legend-header" style="justify-content:space-between;">
+                  <span class="gallery-legend-title">Select Topic to Highlight</span>
+                  <span class="gallery-legend-sub">30 Topics</span>
+                </div>
+                <div style="padding: 6px 10px; border-bottom: 1px solid var(--border-subtle);">
+                  <input type="text" id="detmGalleryTopicFilter" placeholder="Filter 30 topics by title / lemma..." oninput="filterDetmGalleryTopics(this.value)" style="width:100%; background:#070b14; border:1px solid var(--border-subtle); border-radius:4px; padding:6px 8px; color:#F8FAFC; font-size:11.5px;">
+                </div>
+                <div class="gallery-legend-list" style="max-height: 440px; overflow-y: auto; padding: 2px 4px;">
+                  <table class="detm-selectable-topics-table" style="width:100%; border-collapse:collapse;">
+                    <tbody>
+                      {detm_topics_legend_str}
+                    </tbody>
+                  </table>
+                </div>
+              </aside>
+            </div>
+            <div class="lengths-table-card info-card" style="margin-top: 18px;">
+              <div class="card-title">
+                <span>📐 Option A Hyperbolic Soft-Saturation &amp; Analytical Epistemology</span>
+                <span class="card-badge">Methodology Comparison</span>
+              </div>
+              <div class="lengths-summary-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 14px; gap: 14px;">
+                <div class="stat-mini" style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px; padding: 12px 14px;">
+                  <div style="font-size: 11px; font-weight: 700; color: #38BDF8; text-transform: uppercase;">Option A Soft-Saturation Formulation</div>
+                  <div style="font-size: 13px; font-weight: 700; color: #F8FAFC; margin-top: 4px; font-family: monospace;">N<sub>eff</sub> = C &sdot; tanh(N / C)</div>
+                  <div style="font-size: 11px; color: #94A3B8; margin-top: 4px;">Cap C = 50 chunks &bull; Effective weight w<sub>d</sub> = (C / N) tanh(N / C)</div>
+                </div>
+                <div class="stat-mini" style="background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.25); border-radius: 8px; padding: 12px 14px;">
+                  <div style="font-size: 11px; font-weight: 700; color: #34D399; text-transform: uppercase;">Author Voice Preservation</div>
+                  <div style="font-size: 13px; font-weight: 700; color: #F8FAFC; margin-top: 4px;">Keats (95%) &bull; Dickinson (99%)</div>
+                  <div style="font-size: 11px; color: #94A3B8; margin-top: 4px;">Prolific writers bounded at 50 (Masters 50 chunks vs. 245 raw)</div>
+                </div>
+                <div class="stat-mini" style="background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.25); border-radius: 8px; padding: 12px 14px;">
+                  <div style="font-size: 11px; font-weight: 700; color: #C084FC; text-transform: uppercase;">Longitudinal Stability</div>
+                  <div style="font-size: 13px; font-weight: 700; color: #F8FAFC; margin-top: 4px;">Trajectory Correlation r = 0.8801</div>
+                  <div style="font-size: 11px; color: #94A3B8; margin-top: 4px;">5-Fold Test Perplexity: 2773.8 &plusmn; 61.6 across held-out folds</div>
+                </div>
+              </div>
+            </div>
+          </div>
+            """)
+        elif k == "detm_drift":
+            gallery_panels_html.append(f"""
+          <div id="panel-{k}" class="gallery-svg-panel" data-pipeline="{info.get('pipeline_key', 'twotier')}" style="display: {display_style};">
+            <div class="panel-header">
+              <div>
+                {make_panel_header_provenance(info)}
+                <h3>{info['title']}</h3>
+                <p>{info['desc']}</p>
+              </div>
+              <div class="panel-actions">
+                <div class="zoom-toolbar">
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomOut()" title="Zoom Out (Scroll Down)">−</button>
+                  <span id="zoom-badge-{k}" class="zoom-badge">100%</span>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomIn()" title="Zoom In (Scroll Up)">+</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').reset()" title="Reset to Fit View">↺ Reset</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').toggleFullscreen()" title="Fullscreen">⛶</button>
+                </div>
+                <a class="download-link" id="dl-detm_drift" href="lexical_drift_topic_00.svg" download title="Download raw SVG">💾 SVG</a>
+              </div>
+            </div>
+            <div class="gallery-viewport-layout">
+              <div class="svg-viewport" id="viewport-{k}">
+                <div class="svg-stage" id="stage-{k}">
+                  <div id="galleryHmView00" class="gallery-detm-hm-view" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                    {detm_payload['svgs'].get('drift_00', info['svg'])}
+                  </div>
+                  <div id="galleryHmView01" class="gallery-detm-hm-view" style="width:100%; height:100%; display:none; align-items:center; justify-content:center;">
+                    {detm_payload['svgs'].get('drift_01', info['svg'])}
+                  </div>
+                  <div id="galleryHmView02" class="gallery-detm-hm-view" style="width:100%; height:100%; display:none; align-items:center; justify-content:center;">
+                    {detm_payload['svgs'].get('drift_02', info['svg'])}
+                  </div>
+                  <div id="galleryHmView03" class="gallery-detm-hm-view" style="width:100%; height:100%; display:none; align-items:center; justify-content:center;">
+                    {detm_payload['svgs'].get('drift_03', info['svg'])}
+                  </div>
+                  <div id="galleryHmView04" class="gallery-detm-hm-view" style="width:100%; height:100%; display:none; align-items:center; justify-content:center;">
+                    {detm_payload['svgs'].get('drift_04', info['svg'])}
+                  </div>
+                </div>
+                <div class="zoom-hint">💡 Scroll to zoom • Drag to pan • Double-click to toggle 200%</div>
+              </div>
+              <aside class="gallery-legend-sidebar">
+                <div class="gallery-legend-header">
+                  <span class="gallery-legend-title">Select Topic (&beta;-Drift)</span>
+                  <span class="gallery-legend-sub">5 Topics</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 6px; padding: 10px 12px;">
+                  <button class="author-filter-tab gallery-detm-hm-btn active" style="text-align:left; padding:8px 10px; font-size:11.5px;" onclick="switchGalleryDetmHeatmap('00', this)">
+                    T00: Sensory Color &amp; Verdant Nature
+                  </button>
+                  <button class="author-filter-tab gallery-detm-hm-btn" style="text-align:left; padding:8px 10px; font-size:11.5px;" onclick="switchGalleryDetmHeatmap('01', this)">
+                    T01: Chivalric Romance &amp; Verse Saga
+                  </button>
+                  <button class="author-filter-tab gallery-detm-hm-btn" style="text-align:left; padding:8px 10px; font-size:11.5px;" onclick="switchGalleryDetmHeatmap('02', this)">
+                    T02: Domestic Affection, Childhood &amp; Maternal
+                  </button>
+                  <button class="author-filter-tab gallery-detm-hm-btn" style="text-align:left; padding:8px 10px; font-size:11.5px;" onclick="switchGalleryDetmHeatmap('03', this)">
+                    T03: Vernacular Portraiture &amp; Vignettes
+                  </button>
+                  <button class="author-filter-tab gallery-detm-hm-btn" style="text-align:left; padding:8px 10px; font-size:11.5px;" onclick="switchGalleryDetmHeatmap('04', this)">
+                    T04: Maritime Shore &amp; Coastal Solace
+                  </button>
+                </div>
+              </aside>
+            </div>
+            <div class="lengths-table-card info-card" style="margin-top: 18px;">
+              <div class="card-title">
+                <span>🔥 Intra-Topic Vocabulary Dynamics: Word Embedding Trajectories</span>
+                <span class="card-badge">Continuous State-Space</span>
+              </div>
+              <div class="prose" style="font-size:13.5px; color:var(--text-main); margin-top:10px;">
+                <p>Unlike static topic models where topic definitions are fixed for all time, D-ETM models continuous vocabulary mutation via a Gaussian random walk on topic vectors:
+                <code style="font-family:monospace; color:#38BDF8;">&beta;<sub>k,t</sub>(w) &prop; exp(&alpha;<sub>k,t</sub><sup>&top;</sup> &rho;<sub>w</sub>)</code>.
+                This enables observing subtle semantic transitions across the 19th-century: Romantic archaic diction (<em>sweet, fair, golden, green</em>) systematically yields to sharper, concrete Modernist noun registers (<em>white, red, rose, blue, gold</em>) while retaining the canonical thematic core.</p>
+              </div>
+            </div>
+          </div>
+            """)
+        elif k == "detm_arcs":
+            gallery_panels_html.append(f"""
+          <div id="panel-{k}" class="gallery-svg-panel" data-pipeline="{info.get('pipeline_key', 'twotier')}" style="display: {display_style};">
+            <div class="panel-header">
+              <div>
+                {make_panel_header_provenance(info)}
+                <h3>{info['title']}</h3>
+                <p>{info['desc']}</p>
+              </div>
+              <div class="panel-actions">
+                <div class="zoom-toolbar">
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomOut()" title="Zoom Out (Scroll Down)">−</button>
+                  <span id="zoom-badge-{k}" class="zoom-badge">100%</span>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomIn()" title="Zoom In (Scroll Up)">+</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').reset()" title="Reset to Fit View">↺ Reset</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').toggleFullscreen()" title="Fullscreen">⛶</button>
+                </div>
+                <a class="download-link" href="{info['filename']}" download title="Download raw SVG">💾 SVG</a>
+              </div>
+            </div>
+            <div class="gallery-viewport-layout">
+              <div class="svg-viewport" id="viewport-{k}">
+                <div class="svg-stage" id="stage-{k}">
+                  {detm_payload['svgs'].get('internal_arc', info['svg'])}
+                </div>
+                <div class="zoom-hint">💡 Scroll to zoom • Drag to pan • Double-click to toggle 200%</div>
+              </div>
+              <aside class="gallery-legend-sidebar">
+                <div class="gallery-legend-header">
+                  <span class="gallery-legend-title">Canonical Long Works</span>
+                </div>
+                <div style="padding: 10px 12px; font-size:12px; color:var(--text-muted); line-height:1.5;">
+                  <p><strong style="color:var(--text-main);">Lord Byron:</strong> <em>Don Juan</em> (335 chunks, satirical narrative arc)</p>
+                  <p style="margin-top:6px;"><strong style="color:var(--text-main);">William Morris:</strong> <em>Sigurd the Volsung</em> (343 chunks, Norse saga)</p>
+                  <p style="margin-top:6px;"><strong style="color:var(--text-main);">Wordsworth:</strong> <em>The Prelude</em> (Spiritual autobiographical arc)</p>
+                  <p style="margin-top:6px;"><strong style="color:var(--text-main);">Tennyson:</strong> <em>In Memoriam A.H.H.</em> (Elegiac cycle &amp; grief trajectory)</p>
+                  <p style="margin-top:6px;"><strong style="color:var(--text-main);">Whitman:</strong> <em>Song of Myself</em> (Polyphonic democratic catalog)</p>
+                </div>
+              </aside>
+            </div>
+            <div class="lengths-table-card info-card" style="margin-top: 18px;">
+              <div class="card-title">
+                <span>📜 Interactive Strophic Arc Explorer: All Multi-Chunk Works ({len(detm_payload.get('multi_arcs', {})):,} Poems)</span>
+                <span class="card-badge">Dynamic Strophic Parser</span>
+              </div>
+              <div class="detm-multi-poem-explorer" style="margin-top:14px;">
+                <div class="explorer-toolbar" style="display:flex; gap:16px; flex-wrap:wrap; align-items:flex-end;">
+                  <div class="explorer-field" style="flex:1; min-width:280px;">
+                    <label for="detmPoemSelectGallery"><strong>Select Extended Poem ({len(detm_payload.get('multi_arcs', {})):,} available):</strong></label>
+                    <select id="detmPoemSelectGallery" class="detm-poem-picker" onchange="renderDynamicPoemArcGallery()" style="width:100%; margin-top:4px;">
+                      <!-- Populated via JS -->
+                    </select>
+                  </div>
+                  <div class="explorer-field" style="flex:1; min-width:240px;">
+                    <label for="detmPoemFilterGallery"><strong>Quick Filter by Title / Poet:</strong></label>
+                    <input type="text" id="detmPoemFilterGallery" class="detm-poem-filter" placeholder="Filter Don Juan, Sigurd, Keats..." oninput="filterPoemSelectGallery()" style="width:100%; margin-top:4px;">
+                  </div>
+                </div>
+
+                <div class="dynamic-arc-chart-container" style="margin-top:14px; background:#040711; border:1px solid var(--border-subtle); border-radius:8px; padding:16px;">
+                  <div class="dynamic-arc-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <h4 id="dynamicArcTitleGallery" style="margin:0; font-size:15px; color:#38BDF8;">Poem Trajectory Chart</h4>
+                    <span id="dynamicArcMetaGallery" class="text-dim" style="font-size:12px;"></span>
+                  </div>
+                  <div class="detm-svg-wrapper">
+                    <svg id="dynamicArcSvgGallery" class="dynamic-arc-svg" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMid meet" style="width:100%; height:280px;"></svg>
+                  </div>
+                  <div class="dynamic-arc-legend" id="dynamicArcLegendGallery" style="margin-top:8px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+            """)
+        else:
+            gallery_panels_html.append(f"""
+          <div id="panel-{k}" class="gallery-svg-panel" data-pipeline="{info.get('pipeline_key', 'twotier')}" style="display: {display_style};">
+            <div class="panel-header">
+              <div>
+                {make_panel_header_provenance(info)}
                 <h3>{info['title']}</h3>
                 <p>{info['desc']}</p>
               </div>
@@ -1496,6 +1914,62 @@ def generate_consolidated_hub() -> None:
             </div>
           </div>
             """)
+
+    # 4.4. Append Interactive Application Views to Visual Analytics Gallery (Two-Tier Engine)
+    interactive_gallery_items = {
+        "temporal": {
+            "title": "English Poetry Topics Over Time (1798–1929)",
+            "desc": "Interactive decadal topic distribution trajectories, historical periodization, and polythematic dynamics across 14 chronological eras.",
+            "pipeline_key": "twotier",
+            "pipeline_badge": "⚙️ Two-Tier Engine",
+            "derivation": "Phase 7–8: Decadal Macro Proportion Aggregation & Longitudinal Lift Matrix R_(k,d)",
+            "pipeline_link": "twotier",
+            "html_file": "poetry_topics_over_time.html",
+        },
+        "landscape": {
+            "title": "2D Continuous Semantic Landscape (8,955 Poems)",
+            "desc": "Interactive 2D UMAP projection of the complete 8,955-poem corpus with interactive zoom, author filtering, and polythematic cluster boundary inspection.",
+            "pipeline_key": "twotier",
+            "pipeline_badge": "⚙️ Two-Tier Engine",
+            "derivation": "Phase 3: Dense UMAP Dimensionality Reduction on 768D Document Embeddings",
+            "pipeline_link": "twotier",
+            "html_file": "poetry_corpus_semantic_map.html",
+        },
+    }
+
+    for k, info in interactive_gallery_items.items():
+        gallery_nav_html.append(f"""
+          <button class="gallery-pill" data-key="{k}" data-pipeline="{info['pipeline_key']}" onclick="switchGalleryTab('{k}', this)">
+            <span class="gallery-pill-pipeline-badge {info['pipeline_key']}">{info['pipeline_badge']}</span>
+            <span class="gallery-pill-title">{info['title']}</span>
+          </button>
+        """)
+
+        gallery_panels_html.append(f"""
+          <div id="panel-{k}" class="gallery-svg-panel" data-pipeline="{info['pipeline_key']}" style="display: none;">
+            <div class="panel-header">
+              <div>
+                {make_panel_header_provenance(info)}
+                <h3>{info['title']}</h3>
+                <p>{info['desc']}</p>
+              </div>
+              <div class="panel-actions">
+                <div class="zoom-toolbar">
+                  <button class="zoom-btn" onclick="toggleFullScreen('frame-{k}')" title="Fullscreen">⛶ Fullscreen</button>
+                </div>
+                <a class="download-link" href="{info['html_file']}" target="_blank" title="Open standalone interactive application in new tab">↗ Dedicated View</a>
+              </div>
+            </div>
+            <div class="iframe-container" style="height: clamp(650px, calc(100vh - 260px), 1100px); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; background: #070B14;">
+              <iframe id="frame-{k}" class="app-iframe" sandbox="allow-scripts allow-same-origin" style="width: 100%; height: 100%; border: none;"></iframe>
+            </div>
+          </div>
+        """)
+
+    total_gallery_count = len(embedded_svgs) + len(interactive_gallery_items)
+    twotier_gallery_count = sum(1 for info in embedded_svgs.values() if info.get('pipeline_key') == 'twotier') + len(interactive_gallery_items)
+    detm_gallery_count = sum(1 for info in embedded_svgs.values() if info.get('pipeline_key') == 'detm')
+    diag_gallery_count = sum(1 for info in embedded_svgs.values() if info.get('pipeline_key') == 'diagnostics')
 
     # 4.5. Compute B.A. Thesis Metapoetics Analytics & Case Studies
     logger.info("Computing B.A. Thesis metapoetics analytics and case studies...")
@@ -1546,15 +2020,48 @@ def generate_consolidated_hub() -> None:
     }}
 
     html, body {{
-      height: 100%;
+      min-height: 100%;
+      width: 100%;
       background: var(--bg-base);
       color: var(--text-main);
       font-family: var(--font-sans);
-      overflow-x: hidden;
+      overflow-x: auto;
+    }}
+
+    * {{
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-light) transparent;
+    }}
+
+    ::-webkit-scrollbar {{
+      width: 6px;
+      height: 6px;
+    }}
+
+    ::-webkit-scrollbar-track {{
+      background: transparent;
+    }}
+
+    ::-webkit-scrollbar-thumb {{
+      background: var(--border-light);
+      border-radius: 4px;
+    }}
+
+    ::-webkit-scrollbar-thumb:hover {{
+      background: var(--border-focus);
+    }}
+
+    body {{
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow-y: auto;
+      overflow-x: auto;
     }}
 
     /* Global Header */
     .master-header {{
+      flex: 0 0 auto;
       background: linear-gradient(180deg, var(--bg-surface) 0%, rgba(14, 22, 38, 0.95) 100%);
       border-bottom: 1px solid var(--border-subtle);
       padding: 16px 28px 12px 28px;
@@ -1605,8 +2112,22 @@ def generate_consolidated_hub() -> None:
     .metrics-strip {{
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
       align-items: center;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-light) transparent;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      max-width: 100%;
+    }}
+
+    .metrics-strip::-webkit-scrollbar {{
+      height: 3px;
+    }}
+
+    .metrics-strip::-webkit-scrollbar-thumb {{
+      background: var(--border-light);
+      border-radius: 3px;
     }}
 
     .metric-chip {{
@@ -1617,6 +2138,8 @@ def generate_consolidated_hub() -> None:
       display: flex;
       align-items: baseline;
       gap: 6px;
+      flex-shrink: 0;
+      white-space: nowrap;
     }}
 
     .metric-chip .label {{
@@ -1638,17 +2161,112 @@ def generate_consolidated_hub() -> None:
     }}
 
     /* Master Tab Navigation */
+    .tab-bar-container {{
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      padding-top: 4px;
+    }}
+
     .tab-navigation {{
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      scrollbar-width: none;
-      padding-top: 4px;
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-light) transparent;
+      padding-bottom: 6px;
+      flex: 1;
+      min-width: 0;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+    }}
+
+    .tab-navigation.wrapped {{
+      flex-wrap: wrap;
+      overflow-x: visible;
     }}
 
     .tab-navigation::-webkit-scrollbar {{
-      display: none;
+      height: 6px;
+    }}
+
+    .tab-navigation::-webkit-scrollbar-track {{
+      background: rgba(14, 22, 38, 0.6);
+      border-radius: 4px;
+    }}
+
+    .tab-navigation::-webkit-scrollbar-thumb {{
+      background: var(--border-light);
+      border-radius: 4px;
+    }}
+
+    .tab-navigation::-webkit-scrollbar-thumb:hover {{
+      background: var(--border-focus);
+    }}
+
+    .tab-nav-arrow {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--text-accent);
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      z-index: 5;
+    }}
+
+    .tab-nav-arrow:hover {{
+      background: var(--bg-elevated);
+      border-color: var(--border-focus);
+      color: #FFFFFF;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+      transform: scale(1.05);
+    }}
+
+    .tab-nav-arrow.disabled {{
+      opacity: 0.3;
+      cursor: not-allowed;
+      pointer-events: none;
+    }}
+
+    .tab-wrap-toggle-btn {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }}
+
+    .tab-wrap-toggle-btn:hover {{
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border-color: var(--border-light);
+    }}
+
+    .tab-wrap-toggle-btn.active {{
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--border-focus);
+      color: var(--text-accent);
     }}
 
     .tab-btn {{
@@ -1664,6 +2282,7 @@ def generate_consolidated_hub() -> None:
       align-items: center;
       gap: 8px;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.15s ease;
     }}
 
@@ -1695,11 +2314,15 @@ def generate_consolidated_hub() -> None:
       color: var(--text-accent);
     }}
 
-    /* Main Content Container */
+    /* Main Content Container with dynamic flex vertical sizing */
     .main-viewport {{
-      height: calc(100vh - 122px);
+      flex: 1 1 auto;
+      min-height: 0;
       width: 100%;
       position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: auto;
     }}
 
     .view-pane {{
@@ -1708,12 +2331,350 @@ def generate_consolidated_hub() -> None:
       left: 0;
       width: 100%;
       height: 100%;
+      min-height: 0;
       display: none;
       background: var(--bg-base);
+      overflow-y: auto;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }}
 
     .view-pane.active {{
       display: block;
+    }}
+
+    /* Methodology & Process Two-Tier & D-ETM Sub-Tab Navigation */
+    #pane-process {{
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }}
+
+    #pane-process.active {{
+      display: flex;
+    }}
+
+    .process-subnav-container {{
+      flex: 0 0 auto;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 24px;
+      z-index: 10;
+    }}
+
+    .process-subnav-bar {{
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      overflow-x: auto;
+    }}
+
+    .process-subtab-btn {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }}
+
+    .process-subtab-btn:hover {{
+      color: var(--text-main);
+      border-color: var(--border-light);
+      background: var(--bg-elevated);
+    }}
+
+    /* Primary Methodology & Process Subtabs */
+    #proc-subtab-twotier {{
+      background: rgba(16, 185, 129, 0.05);
+      border-color: rgba(16, 185, 129, 0.25);
+    }}
+    #proc-subtab-twotier:hover {{
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #34D399;
+    }}
+    #proc-subtab-twotier.active {{
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.35)) !important;
+      border-color: #10B981 !important;
+      color: #34D399 !important;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.35) !important;
+    }}
+    #proc-subtab-twotier .badge {{
+      background: rgba(16, 185, 129, 0.12);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }}
+    #proc-subtab-twotier.active .badge {{
+      background: rgba(16, 185, 129, 0.28) !important;
+      color: #A7F3D0 !important;
+    }}
+
+    #proc-subtab-detm {{
+      background: rgba(168, 85, 247, 0.05);
+      border-color: rgba(168, 85, 247, 0.25);
+    }}
+    #proc-subtab-detm:hover {{
+      background: rgba(168, 85, 247, 0.12);
+      border-color: rgba(168, 85, 247, 0.45);
+      color: #C084FC;
+    }}
+    #proc-subtab-detm.active {{
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(124, 58, 237, 0.35)) !important;
+      border-color: #A855F7 !important;
+      color: #C084FC !important;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.35) !important;
+    }}
+    #proc-subtab-detm .badge {{
+      background: rgba(168, 85, 247, 0.12);
+      color: #D8B4FE;
+      border: 1px solid rgba(168, 85, 247, 0.2);
+    }}
+    #proc-subtab-detm.active .badge {{
+      background: rgba(168, 85, 247, 0.28) !important;
+      color: #F3E8FF !important;
+    }}
+
+    #proc-subpane-twotier {{
+      background: #040D14;
+    }}
+    #pane-detm {{
+      background: #090414;
+    }}
+
+    .proc-subpane {{
+      display: none;
+      flex: 1;
+      height: calc(100% - 49px);
+      overflow: hidden;
+    }}
+
+    .proc-subpane.active {{
+      display: flex;
+      flex-direction: column;
+    }}
+
+    .twotier-subnav-container {{
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #06151F;
+      border-bottom: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 6px 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+      z-index: 5;
+    }}
+
+    .twotier-subnav-bar {{
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }}
+
+    .twotier-view-btn {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }}
+
+    .twotier-view-btn:hover {{
+      color: var(--text-main);
+      border-color: var(--border-light);
+      background: var(--bg-elevated);
+    }}
+
+    .twotier-view-btn.active {{
+      background: rgba(16, 185, 129, 0.15);
+      border-color: #10B981;
+      color: #34D399;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.25);
+    }}
+
+    .twotier-view {{
+      display: none;
+      flex: 1;
+      height: calc(100% - 41px);
+      overflow: hidden;
+    }}
+
+    .twotier-view.active {{
+      display: flex;
+      flex-direction: column;
+    }}
+
+    .detm-subnav-container {{
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #080D1A;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 6px 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+      z-index: 5;
+    }}
+
+    .detm-subnav-bar {{
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }}
+
+    .detm-view-btn {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }}
+
+    .detm-view-btn:hover {{
+      color: var(--text-main);
+      border-color: var(--border-light);
+      background: var(--bg-elevated);
+    }}
+
+    .detm-view-btn.active {{
+      background: rgba(56, 189, 248, 0.15);
+      border-color: #38BDF8;
+      color: #38BDF8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+    }}
+
+    .detm-view {{
+      display: none;
+      flex: 1;
+      height: calc(100% - 41px);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }}
+
+    .detm-view.active {{
+      display: block;
+    }}
+
+    .detm-topic-table-row {{
+      transition: background 0.15s ease, border-color 0.15s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }}
+
+    .detm-topic-table-row:hover {{
+      background: rgba(56, 189, 248, 0.08);
+    }}
+
+    .detm-topic-table-row.selected {{
+      background: rgba(56, 189, 248, 0.18) !important;
+      border-left: 3px solid #38BDF8;
+    }}
+
+    #pane-detm.proc-subpane {{
+      display: none;
+      flex: 1;
+      height: calc(100% - 49px);
+      overflow: hidden;
+    }}
+
+    #pane-detm.proc-subpane.active {{
+      display: flex;
+      flex-direction: column;
+    }}
+
+    .gallery-detm-prev-view,
+    .gallery-detm-hm-view {{
+      width: 100%;
+      height: 100%;
+    }}
+
+    /* Responsive screen width and vertical scroll adaptation */
+    @media (max-width: 1200px) {{
+      body {{
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        overflow-x: auto;
+      }}
+      .main-viewport {{
+        height: auto;
+        min-height: calc(100vh - 160px);
+        overflow-x: auto;
+      }}
+      .view-pane {{
+        position: relative;
+        height: auto;
+        min-height: calc(100vh - 160px);
+        overflow-y: visible;
+        overflow-x: auto;
+      }}
+      #pane-detm, #pane-thesis {{
+        position: relative;
+        height: auto;
+        min-height: 100%;
+        overflow-y: visible;
+        overflow-x: auto;
+      }}
+      #pane-detm .detm-container, #pane-thesis .thesis-container {{
+        height: auto !important;
+        overflow-y: visible !important;
+        overflow-x: auto !important;
+      }}
+      .header-top {{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }}
+      .metrics-strip {{
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+      }}
+    }}
+
+    @media (max-width: 768px) {{
+      .master-header {{
+        padding: 12px 16px 10px 16px;
+      }}
+      .header-title-group h1 {{
+        font-size: 18px;
+      }}
+      .tab-btn {{
+        padding: 8px 10px;
+        font-size: 11.5px;
+      }}
+      .main-viewport {{
+        min-height: calc(100vh - 220px);
+      }}
+      .view-pane {{
+        min-height: calc(100vh - 220px);
+      }}
     }}
 
     /* Iframe Presentation Container */
@@ -1774,6 +2735,77 @@ def generate_consolidated_hub() -> None:
       overflow: hidden;
     }}
 
+    /* Gallery Pipeline Filter Bar */
+    .gallery-pipeline-filter-bar {{
+      background: #080D1A;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }}
+
+    .gallery-filter-label {{
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      margin-right: 4px;
+    }}
+
+    .gallery-pipeline-btn {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }}
+
+    .gallery-pipeline-btn:hover {{
+      color: var(--text-main);
+      border-color: var(--border-light);
+      background: var(--bg-elevated);
+    }}
+
+    .gallery-pipeline-btn.active[data-pipeline="all"] {{
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.15);
+    }}
+
+    .gallery-pipeline-btn.active[data-pipeline="twotier"] {{
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #10B981;
+      color: #34D399;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+    }}
+
+    .gallery-pipeline-btn.active[data-pipeline="detm"] {{
+      background: rgba(168, 85, 247, 0.22);
+      border-color: #A855F7;
+      color: #C084FC;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.35);
+    }}
+
+    .gallery-pipeline-btn.active[data-pipeline="diagnostics"] {{
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #F59E0B;
+      color: #FCD34D;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+    }}
+
     .gallery-nav-bar {{
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
@@ -1796,6 +2828,9 @@ def generate_consolidated_hub() -> None:
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }}
 
     .gallery-pill:hover {{
@@ -1803,17 +2838,157 @@ def generate_consolidated_hub() -> None:
       border-color: var(--border-light);
     }}
 
-    .gallery-pill.active {{
-      background: var(--accent-blue);
-      border-color: var(--accent-blue);
-      color: #FFFFFF;
+    .gallery-pill[data-pipeline="twotier"] {{
+      border-color: rgba(16, 185, 129, 0.25);
+      background: rgba(16, 185, 129, 0.05);
+    }}
+    .gallery-pill[data-pipeline="twotier"]:hover {{
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.12);
+      color: #34D399;
+    }}
+    .gallery-pill[data-pipeline="twotier"].active {{
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.35), rgba(5, 150, 105, 0.55)) !important;
+      border-color: #10B981 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.35) !important;
+    }}
+
+    .gallery-pill[data-pipeline="detm"] {{
+      border-color: rgba(168, 85, 247, 0.25);
+      background: rgba(168, 85, 247, 0.05);
+    }}
+    .gallery-pill[data-pipeline="detm"]:hover {{
+      border-color: rgba(168, 85, 247, 0.45);
+      background: rgba(168, 85, 247, 0.12);
+      color: #C084FC;
+    }}
+    .gallery-pill[data-pipeline="detm"].active {{
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(124, 58, 237, 0.55)) !important;
+      border-color: #A855F7 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.35) !important;
+    }}
+
+    .gallery-pill[data-pipeline="diagnostics"] {{
+      border-color: rgba(245, 158, 11, 0.25);
+      background: rgba(245, 158, 11, 0.05);
+    }}
+    .gallery-pill[data-pipeline="diagnostics"]:hover {{
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      color: #FCD34D;
+    }}
+    .gallery-pill[data-pipeline="diagnostics"].active {{
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.35), rgba(217, 119, 6, 0.55)) !important;
+      border-color: #F59E0B !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.35) !important;
+    }}
+
+    .gallery-pill-pipeline-badge {{
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }}
+
+    .gallery-pill-pipeline-badge.twotier {{
+      background: rgba(16, 185, 129, 0.18);
+      color: #34D399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }}
+
+    .gallery-pill-pipeline-badge.detm {{
+      background: rgba(168, 85, 247, 0.18);
+      color: #C084FC;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+    }}
+
+    .gallery-pill-pipeline-badge.diagnostics {{
+      background: rgba(245, 158, 11, 0.18);
+      color: #FCD34D;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }}
+
+    /* Pipeline Provenance Header inside Panels */
+    .gallery-pipeline-provenance {{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      flex-wrap: wrap;
+    }}
+
+    .gallery-pipeline-provenance.twotier {{
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }}
+
+    .gallery-pipeline-provenance.detm {{
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+    }}
+
+    .gallery-pipeline-provenance.diagnostics {{
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }}
+
+    .provenance-pill {{
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }}
+
+    .gallery-pipeline-provenance.twotier .provenance-pill {{
+      background: rgba(16, 185, 129, 0.22);
+      color: #34D399;
+    }}
+
+    .gallery-pipeline-provenance.detm .provenance-pill {{
+      background: rgba(168, 85, 247, 0.22);
+      color: #C084FC;
+    }}
+
+    .gallery-pipeline-provenance.diagnostics .provenance-pill {{
+      background: rgba(245, 158, 11, 0.22);
+      color: #FCD34D;
+    }}
+
+    .provenance-text {{
+      color: var(--text-main);
+      font-size: 11.5px;
+    }}
+
+    .provenance-jump-btn {{
+      background: transparent;
+      border: none;
+      color: var(--text-accent);
+      font-size: 11px;
       font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 2px 4px;
+      transition: color 0.15s ease;
+    }}
+
+    .provenance-jump-btn:hover {{
+      color: #FFFFFF;
     }}
 
     .gallery-body {{
       flex: 1;
       overflow-y: auto;
-      overflow-x: hidden;
+      overflow-x: auto;
       padding: 16px 24px;
       display: flex;
       flex-direction: column;
@@ -1832,6 +3007,124 @@ def generate_consolidated_hub() -> None:
       overflow-x: auto;
       scrollbar-width: thin;
       scrollbar-color: var(--border-light) var(--bg-surface);
+    }}
+
+    /* =========================================================================
+       PIPELINE-SPECIFIC THEMED BACKGROUNDS & ACCENTS (TWO-TIER VS D-ETM)
+       ========================================================================= */
+
+    /* TWO-TIER ALGORITHMIC ENGINE: PANELS & GENERATED GRAPHS (EMERALD / CYAN) */
+    .gallery-svg-panel[data-pipeline="twotier"] {{
+      background: linear-gradient(180deg, #071924 0%, #041018 100%) !important;
+      border: 1px solid rgba(16, 185, 129, 0.35) !important;
+      box-shadow: 0 8px 32px rgba(6, 78, 59, 0.25), inset 0 1px 0 rgba(52, 211, 153, 0.12) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="twotier"] .panel-header {{
+      border-bottom: 1px solid rgba(16, 185, 129, 0.25) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="twotier"] .panel-header h3 {{
+      color: #F0FDF4 !important;
+    }}
+    .gallery-svg-panel[data-pipeline="twotier"] .svg-viewport {{
+      background: #030B10 !important;
+      border: 1px solid rgba(16, 185, 129, 0.28) !important;
+      box-shadow: inset 0 0 45px rgba(6, 78, 59, 0.28) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="twotier"] .iframe-container {{
+      background: #030B10 !important;
+      border: 1px solid rgba(16, 185, 129, 0.28) !important;
+      box-shadow: inset 0 0 45px rgba(6, 78, 59, 0.28) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="twotier"] .gallery-legend-sidebar,
+    .gallery-svg-panel[data-pipeline="twotier"] .gallery-author-sidebar,
+    .gallery-svg-panel[data-pipeline="twotier"] .gallery-author-profile-sidebar {{
+      background: #05141D !important;
+      border: 1px solid rgba(16, 185, 129, 0.25) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="twotier"] .info-card,
+    .gallery-svg-panel[data-pipeline="twotier"] .lengths-table-card {{
+      background: #061622 !important;
+      border: 1px solid rgba(16, 185, 129, 0.25) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="twotier"] svg {{
+      background-color: transparent !important;
+    }}
+    .gallery-svg-panel[data-pipeline="twotier"]:fullscreen {{
+      background: #040D14 !important;
+    }}
+
+    /* INTRINSIC DIACHRONIC D-ETM: PANELS & GENERATED GRAPHS (ROYAL VIOLET / AMETHYST) */
+    .gallery-svg-panel[data-pipeline="detm"] {{
+      background: linear-gradient(180deg, #160D2C 0%, #0D061C 100%) !important;
+      border: 1px solid rgba(168, 85, 247, 0.4) !important;
+      box-shadow: 0 8px 32px rgba(88, 28, 135, 0.3), inset 0 1px 0 rgba(192, 132, 252, 0.12) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="detm"] .panel-header {{
+      border-bottom: 1px solid rgba(168, 85, 247, 0.28) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="detm"] .panel-header h3 {{
+      color: #FAF5FF !important;
+    }}
+    .gallery-svg-panel[data-pipeline="detm"] .svg-viewport {{
+      background: #0A0416 !important;
+      border: 1px solid rgba(168, 85, 247, 0.3) !important;
+      box-shadow: inset 0 0 45px rgba(88, 28, 135, 0.3) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="detm"] .gallery-detm-prev-view,
+    .gallery-svg-panel[data-pipeline="detm"] .gallery-detm-hm-view,
+    .gallery-svg-panel[data-pipeline="detm"] .dynamic-arc-chart-container {{
+      background: #0A0416 !important;
+      border-color: rgba(168, 85, 247, 0.28) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="detm"] .gallery-legend-sidebar {{
+      background: #120A24 !important;
+      border: 1px solid rgba(168, 85, 247, 0.28) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="detm"] .info-card,
+    .gallery-svg-panel[data-pipeline="detm"] .lengths-table-card {{
+      background: #140B28 !important;
+      border: 1px solid rgba(168, 85, 247, 0.28) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="detm"] svg {{
+      background-color: transparent !important;
+    }}
+    .gallery-svg-panel[data-pipeline="detm"]:fullscreen {{
+      background: #090414 !important;
+    }}
+
+    /* HISTORICAL CORPUS DIAGNOSTICS: PANELS & GENERATED GRAPHS (WARM BRONZE / AMBER) */
+    .gallery-svg-panel[data-pipeline="diagnostics"] {{
+      background: linear-gradient(180deg, #181105 0%, #0E0902 100%) !important;
+      border: 1px solid rgba(245, 158, 11, 0.35) !important;
+      box-shadow: 0 8px 32px rgba(120, 53, 15, 0.25), inset 0 1px 0 rgba(251, 191, 36, 0.12) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="diagnostics"] .panel-header {{
+      border-bottom: 1px solid rgba(245, 158, 11, 0.25) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="diagnostics"] .panel-header h3 {{
+      color: #FFFBEB !important;
+    }}
+    .gallery-svg-panel[data-pipeline="diagnostics"] .svg-viewport {{
+      background: #0C0802 !important;
+      border: 1px solid rgba(245, 158, 11, 0.28) !important;
+      box-shadow: inset 0 0 45px rgba(120, 53, 15, 0.25) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="diagnostics"] .gallery-legend-sidebar,
+    .gallery-svg-panel[data-pipeline="diagnostics"] .gallery-author-sidebar,
+    .gallery-svg-panel[data-pipeline="diagnostics"] .gallery-author-profile-sidebar {{
+      background: #140E04 !important;
+      border: 1px solid rgba(245, 158, 11, 0.25) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="diagnostics"] .info-card,
+    .gallery-svg-panel[data-pipeline="diagnostics"] .lengths-table-card {{
+      background: #150E05 !important;
+      border: 1px solid rgba(245, 158, 11, 0.25) !important;
+    }}
+    .gallery-svg-panel[data-pipeline="diagnostics"] svg {{
+      background-color: transparent !important;
+    }}
+    .gallery-svg-panel[data-pipeline="diagnostics"]:fullscreen {{
+      background: #0E0902 !important;
     }}
 
     .gallery-svg-panel::-webkit-scrollbar {{
@@ -2908,8 +4201,7 @@ def generate_consolidated_hub() -> None:
 
     /* LLM Evaluation Report Pane */
     .eval-container {{
-      height: 100%;
-      overflow-y: auto;
+      min-height: 100%;
       padding: 28px;
       display: flex;
       flex-direction: column;
@@ -3063,8 +4355,7 @@ def generate_consolidated_hub() -> None:
 
     /* Books Catalog Styles */
     .books-container {{
-      height: 100%;
-      overflow-y: auto;
+      min-height: 100%;
       padding: 28px;
       display: flex;
       flex-direction: column;
@@ -3643,6 +4934,7 @@ def generate_consolidated_hub() -> None:
     }}
 
 {thesis_css}
+{detm_css}
   </style>
 </head>
 <body>
@@ -3696,79 +4988,109 @@ def generate_consolidated_hub() -> None:
           <span class="label">Author H<sub>norm</sub></span>
           <span class="val">0.816</span>
         </div>
+        <div class="metric-chip highlight clickable" onclick="switchMainTab('detm'); setTimeout(() => {{ if (typeof switchDetmPhase === 'function') switchDetmPhase(6); const el = document.getElementById('detm-cv-summary-section'); if(el) el.scrollIntoView({{behavior:'smooth'}}); }}, 100);" title="View D-ETM 5-Fold Cross-Validation &amp; Generalization Audit in Pipeline Phase 06">
+          <span class="label">5-Fold CV</span>
+          <span class="val">2773.8 &plusmn; 61.6</span>
+          <span style="font-size: 9px; color: #10B981; margin-left: 2px;">🧪</span>
+        </div>
+        <div class="metric-chip highlight clickable" onclick="switchMainTab('detm'); setTimeout(() => {{ if (typeof switchDetmPhase === 'function') switchDetmPhase(6); const el = document.getElementById('detm-cv-summary-section'); if(el) el.scrollIntoView({{behavior:'smooth'}}); }}, 100);" title="View D-ETM Multi-Seed Trajectory Stability (r) in Pipeline Phase 06">
+          <span class="label">Trajectory Stability</span>
+          <span class="val">r = 0.8801</span>
+          <span style="font-size: 9px; color: #38BDF8; margin-left: 2px;">📈</span>
+        </div>
         <button class="btn-global-glossary" onclick="openGlobalGlossary()" title="Open Comprehensive Scientific &amp; Literary Glossary (Shortcut: Press 'G')">
           📖 Glossary (<span id="hubGlossaryCount">{glossary_count}</span>)
         </button>
       </div>
     </div>
 
-    <!-- PRIMARY TAB NAVIGATION -->
-    <nav class="tab-navigation">
-      <button class="tab-btn active" onclick="switchMainTab('process', this)">
-        <span>📖</span> Methodology &amp; Process <span class="badge">11 Phases</span>
-      </button>
-      <button class="tab-btn" onclick="switchMainTab('hierarchy', this)">
-        <span>🏛️</span> Multi-Tier Topic Hierarchy <span class="badge">{metrics['active_macros']} Pillars / {metrics['active_facets']} Facets</span>
-      </button>
-      <button class="tab-btn" onclick="switchMainTab('temporal', this)">
-        <span>📈</span> Longitudinal Dynamics <span class="badge">14 Decades</span>
-      </button>
-      <button class="tab-btn" onclick="switchMainTab('sunburst', this)">
-        <span>☀️</span> Sunburst &amp; Treemap <span class="badge">Interactive</span>
-      </button>
-      <button class="tab-btn" onclick="switchMainTab('landscape', this)">
-        <span>🌌</span> 2D Semantic Landscape <span class="badge">8,955 UMAP</span>
-      </button>
-      <button class="tab-btn" onclick="switchMainTab('gallery', this)">
-        <span>🎨</span> Visual Analytics Gallery <span class="badge">7 Publication SVGs</span>
-      </button>
-      <button class="tab-btn" onclick="switchMainTab('eval', this)">
-        <span>🤖</span> LLM Scholarly Evaluation <span class="badge">Qwen2.5-14B</span>
-      </button>
-      <button class="tab-btn" onclick="switchMainTab('thesis', this)">
-        <span>🎓</span> Thesis <span class="badge">DH Capstone</span>
-      </button>
-      <button class="tab-btn" onclick="switchMainTab('books', this)">
-        <span>📚</span> Poetry Books Catalog <span class="badge">150 Volumes</span>
-      </button>
-    </nav>
+    <!-- PRIMARY TAB NAVIGATION (WITH HORIZONTAL SCROLL ARROWS & WRAP TOGGLE) -->
+    <div class="tab-bar-container">
+      <button class="tab-nav-arrow tab-arrow-left" id="tabArrowLeft" onclick="scrollTabs('left')" title="Scroll tabs left (or use Mouse Wheel)">◀</button>
+      <nav class="tab-navigation" id="mainTabNav">
+        <button class="tab-btn active" onclick="switchMainTab('process', this)">
+          <span>📖</span> Methodology &amp; Process <span class="badge">Two Algorithmic Engines</span>
+        </button>
+        <button class="tab-btn" onclick="switchMainTab('sunburst', this)">
+          <span>☀️</span> Sunburst &amp; Treemap <span class="badge">Interactive</span>
+        </button>
+        <button class="tab-btn" onclick="switchMainTab('gallery', this)">
+          <span>🎨</span> Visual Analytics Gallery <span class="badge">{total_gallery_count} Visualizations</span>
+        </button>
+        <button class="tab-btn" onclick="switchMainTab('eval', this)">
+          <span>🤖</span> LLM Scholarly Evaluation <span class="badge">Qwen2.5-14B</span>
+        </button>
+        <button class="tab-btn" onclick="switchMainTab('thesis', this)">
+          <span>🎓</span> Thesis <span class="badge">DH Capstone</span>
+        </button>
+        <button class="tab-btn" onclick="switchMainTab('books', this)">
+          <span>📚</span> Poetry Books Catalog <span class="badge">150 Volumes</span>
+        </button>
+      </nav>
+      <button class="tab-nav-arrow tab-arrow-right" id="tabArrowRight" onclick="scrollTabs('right')" title="Scroll tabs right (or use Mouse Wheel)">▶</button>
+      <button class="tab-wrap-toggle-btn" id="tabWrapToggle" onclick="toggleTabWrap()" title="Toggle between single-row scroll and multi-row wrap">⊞ Wrap</button>
+    </div>
   </header>
 
   <!-- VIEWPORT FOR TAB PANES -->
   <main class="main-viewport">
 
-    <!-- TAB 1: Methodology Explainer -->
+    <!-- TAB 1: Methodology & Process -->
     <div id="pane-process" class="view-pane active">
-      <div class="iframe-container">
-        <div class="pane-toolbar">
-          <button class="tool-btn highlight" onclick="openAlternativesInFrame()" title="Open Architectural & Methodological Alternatives Drawer">⚡ Architectural Alternatives (5 Paradigms)</button>
-          <button class="tool-btn" onclick="toggleFullScreen('frame-process')">⛶ Fullscreen</button>
+      <div class="process-subnav-container">
+        <div class="process-subnav-bar">
+          <button class="tab-btn process-subtab-btn active" id="proc-subtab-twotier" onclick="switchProcessSubTab('twotier', this)">
+            <span>⚙️</span> Two-Tier Algorithmic Engine <span class="badge">11 Phases &bull; BERTopic + Agglomerative</span>
+          </button>
+          <button class="tab-btn process-subtab-btn" id="proc-subtab-detm" onclick="switchProcessSubTab('detm', this)">
+            <span>⏱️</span> INTRINSIC DIACHRONIC (D-ETM) <span class="badge">Continuous State-Space Model</span>
+          </button>
         </div>
-        <iframe id="frame-process" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
       </div>
+
+      <!-- SUB-PANE 1: Two-Tier Algorithmic Engine (Architecture + Multi-Tier Hierarchy) -->
+      <div id="proc-subpane-twotier" class="proc-subpane active">
+        <div class="twotier-subnav-container">
+          <div class="twotier-subnav-bar">
+            <button class="tab-btn twotier-view-btn active" id="twotier-btn-pipeline" onclick="switchTwoTierView('pipeline', this)">
+              <span>⚙️</span> 11-Phase Engine Architecture &amp; Mathematical Derivations
+            </button>
+            <button class="tab-btn twotier-view-btn" id="twotier-btn-hierarchy" onclick="switchTwoTierView('hierarchy', this)">
+              <span>🌳</span> Multi-Tier Topic Hierarchy <span class="badge" style="font-size:10.5px; background:rgba(255,255,255,0.08); padding:1px 6px; border-radius:8px;">{metrics['active_macros']} Pillars / {metrics['active_facets']} Facets</span>
+            </button>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-dim);">
+            Two-Tier Engine: K-Means/Agglomerative &bull; Silhouette-Guided Macro Synthesis
+          </div>
+        </div>
+
+        <!-- View 1: 11-Phase Algorithmic Pipeline -->
+        <div id="twotier-view-pipeline" class="twotier-view active">
+          <div class="iframe-container">
+            <div class="pane-toolbar">
+              <button class="tool-btn highlight" onclick="openAlternativesInFrame()" title="Open Architectural & Methodological Alternatives Drawer">⚡ Architectural Alternatives (5 Paradigms)</button>
+              <button class="tool-btn" onclick="toggleFullScreen('frame-process')">⛶ Fullscreen</button>
+            </div>
+            <iframe id="frame-process" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
+          </div>
+        </div>
+
+        <!-- View 2: Multi-Tier Topic Hierarchy (Integrated under Two-Tier Engine) -->
+        <div id="twotier-view-hierarchy" class="twotier-view" style="display:none;">
+          <div class="iframe-container">
+            <div class="pane-toolbar">
+              <button class="tool-btn" onclick="toggleFullScreen('frame-hierarchy')">⛶ Fullscreen</button>
+            </div>
+            <iframe id="frame-hierarchy" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PANE 2: Intrinsic Diachronic D-ETM Engine Methodology -->
+      {detm_pane_html}
     </div>
 
-    <!-- TAB 2: Topic Hierarchy Explorer -->
-    <div id="pane-hierarchy" class="view-pane">
-      <div class="iframe-container">
-        <div class="pane-toolbar">
-          <button class="tool-btn" onclick="toggleFullScreen('frame-hierarchy')">⛶ Fullscreen</button>
-        </div>
-        <iframe id="frame-hierarchy" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
-      </div>
-    </div>
-
-    <!-- TAB 3: Longitudinal Dynamics -->
-    <div id="pane-temporal" class="view-pane">
-      <div class="iframe-container">
-        <div class="pane-toolbar">
-          <button class="tool-btn" onclick="toggleFullScreen('frame-temporal')">⛶ Fullscreen</button>
-        </div>
-        <iframe id="frame-temporal" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
-      </div>
-    </div>
-
-    <!-- TAB 4: Sunburst & Treemap -->
+    <!-- TAB 2: Sunburst & Treemap -->
     <div id="pane-sunburst" class="view-pane">
       <div class="iframe-container">
         <div class="pane-toolbar">
@@ -3778,19 +5100,24 @@ def generate_consolidated_hub() -> None:
       </div>
     </div>
 
-    <!-- TAB 5: 2D Semantic Landscape -->
-    <div id="pane-landscape" class="view-pane">
-      <div class="iframe-container">
-        <div class="pane-toolbar">
-          <button class="tool-btn" onclick="toggleFullScreen('frame-landscape')">⛶ Fullscreen</button>
-        </div>
-        <iframe id="frame-landscape" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
-      </div>
-    </div>
-
-    <!-- TAB 6: Visual Analytics Gallery -->
+    <!-- TAB 3: Visual Analytics Gallery -->
     <div id="pane-gallery" class="view-pane">
       <div class="gallery-container">
+        <div class="gallery-pipeline-filter-bar">
+          <span class="gallery-filter-label">Filter Pipeline:</span>
+          <button class="gallery-pipeline-btn active" data-pipeline="all" onclick="filterGalleryByPipeline('all', this)">
+            All Visualizations ({total_gallery_count})
+          </button>
+          <button class="gallery-pipeline-btn" data-pipeline="twotier" onclick="filterGalleryByPipeline('twotier', this)">
+            ⚙️ Two-Tier Engine ({twotier_gallery_count})
+          </button>
+          <button class="gallery-pipeline-btn" data-pipeline="detm" onclick="filterGalleryByPipeline('detm', this)">
+            ⏱️ Intrinsic Diachronic D-ETM ({detm_gallery_count})
+          </button>
+          <button class="gallery-pipeline-btn" data-pipeline="diagnostics" onclick="filterGalleryByPipeline('diagnostics', this)">
+            📊 Corpus Diagnostics ({diag_gallery_count})
+          </button>
+        </div>
         <div class="gallery-nav-bar">
           {"".join(gallery_nav_html)}
         </div>
@@ -3945,19 +5272,234 @@ def generate_consolidated_hub() -> None:
 {js_apps_code}
     }};
 
+    // Tab Navigation Horizontal Scrolling & Layout Handlers
+    function scrollTabs(direction) {{
+      const tabNav = document.getElementById('mainTabNav') || document.querySelector('.tab-navigation');
+      if (!tabNav) return;
+      const scrollAmount = direction === 'left' ? -350 : 350;
+      tabNav.scrollBy({{ left: scrollAmount, behavior: 'smooth' }});
+      setTimeout(updateTabScrollArrows, 350);
+    }}
+
+    function toggleTabWrap() {{
+      const tabNav = document.getElementById('mainTabNav') || document.querySelector('.tab-navigation');
+      const btn = document.getElementById('tabWrapToggle');
+      if (!tabNav) return;
+      const isWrapped = tabNav.classList.toggle('wrapped');
+      if (btn) {{
+        btn.classList.toggle('active', isWrapped);
+        btn.innerHTML = isWrapped ? '⇄ Scroll' : '⊞ Wrap';
+        btn.title = isWrapped ? 'Switch to single-line horizontal scroll' : 'Switch to multi-line wrapping';
+      }}
+      updateTabScrollArrows();
+    }}
+
+    function updateTabScrollArrows() {{
+      const tabNav = document.getElementById('mainTabNav') || document.querySelector('.tab-navigation');
+      const leftArr = document.getElementById('tabArrowLeft');
+      const rightArr = document.getElementById('tabArrowRight');
+      if (!tabNav) return;
+
+      if (tabNav.classList.contains('wrapped')) {{
+        if (leftArr) leftArr.style.display = 'none';
+        if (rightArr) rightArr.style.display = 'none';
+        return;
+      }}
+
+      const canScrollLeft = tabNav.scrollLeft > 5;
+      const canScrollRight = (tabNav.scrollWidth - tabNav.clientWidth - tabNav.scrollLeft) > 5;
+
+      if (leftArr) {{
+        leftArr.style.display = (tabNav.scrollWidth > tabNav.clientWidth) ? 'inline-flex' : 'none';
+        leftArr.classList.toggle('disabled', !canScrollLeft);
+      }}
+      if (rightArr) {{
+        rightArr.style.display = (tabNav.scrollWidth > tabNav.clientWidth) ? 'inline-flex' : 'none';
+        rightArr.classList.toggle('disabled', !canScrollRight);
+      }}
+    }}
+
+    // Universal Mouse Wheel Horizontal Scroll & Drag Handler
+    function enableHorizontalScrollEnhancements(el, updateCallback) {{
+      if (!el) return;
+
+      // Mouse Wheel -> Horizontal Scroll
+      el.addEventListener('wheel', (e) => {{
+        if (el.classList.contains('wrapped')) return;
+        if (e.deltaY !== 0 && el.scrollWidth > el.clientWidth) {{
+          e.preventDefault();
+          el.scrollLeft += (e.deltaY * 1.5);
+          if (updateCallback) updateCallback();
+        }}
+      }}, {{ passive: false }});
+
+      // Mouse Drag-to-Scroll
+      let isDown = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+
+      el.addEventListener('mousedown', (e) => {{
+        if (el.classList.contains('wrapped')) return;
+        if (e.target.closest('button') || e.target.closest('a')) return;
+        isDown = true;
+        el.classList.add('dragging');
+        startX = e.pageX - el.offsetLeft;
+        startScrollLeft = el.scrollLeft;
+      }});
+
+      window.addEventListener('mouseup', () => {{
+        isDown = false;
+        el.classList.remove('dragging');
+      }});
+
+      el.addEventListener('mousemove', (e) => {{
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - el.offsetLeft;
+        const walk = (x - startX) * 1.5;
+        el.scrollLeft = startScrollLeft - walk;
+        if (updateCallback) updateCallback();
+      }});
+
+      el.addEventListener('scroll', () => {{
+        if (updateCallback) updateCallback();
+      }}, {{ passive: true }});
+    }}
+
+    // Sub-tab switcher for Methodology & Process (Two-Tier vs D-ETM)
+    function switchProcessSubTab(subKey, btnElement) {{
+      document.querySelectorAll('.process-subtab-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) {{
+        btnElement.classList.add('active');
+      }} else {{
+        const b = document.getElementById('proc-subtab-' + subKey);
+        if (b) b.classList.add('active');
+      }}
+
+      const pTwoTier = document.getElementById('proc-subpane-twotier');
+      const pDetm = document.getElementById('pane-detm');
+
+      if (subKey === 'twotier') {{
+        if (pTwoTier) pTwoTier.classList.add('active');
+        if (pDetm) pDetm.classList.remove('active');
+        const vHierarchy = document.getElementById('twotier-view-hierarchy');
+        if (vHierarchy && vHierarchy.classList.contains('active')) {{
+          const iframeH = document.getElementById('frame-hierarchy');
+          if (iframeH && !iframeH.dataset.loaded && EMBEDDED_APPS['hierarchy']) {{
+            iframeH.srcdoc = EMBEDDED_APPS['hierarchy'];
+            iframeH.dataset.loaded = "true";
+          }}
+        }} else {{
+          const iframeP = document.getElementById('frame-process');
+          if (iframeP && !iframeP.dataset.loaded && EMBEDDED_APPS['process']) {{
+            iframeP.srcdoc = EMBEDDED_APPS['process'];
+            iframeP.dataset.loaded = "true";
+          }}
+        }}
+      }} else if (subKey === 'detm') {{
+        if (pTwoTier) pTwoTier.classList.remove('active');
+        if (pDetm) pDetm.classList.add('active');
+        setTimeout(() => {{
+          if (typeof renderDynamicPoemArc === 'function') renderDynamicPoemArc();
+        }}, 50);
+      }}
+    }}
+
+    // Switch between 11-Phase Architecture and Multi-Tier Topic Hierarchy under Two-Tier Engine
+    function switchTwoTierView(viewKey, btnElement) {{
+      document.querySelectorAll('#proc-subpane-twotier .twotier-view-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) {{
+        btnElement.classList.add('active');
+      }} else {{
+        const b = document.getElementById('twotier-btn-' + viewKey);
+        if (b) b.classList.add('active');
+      }}
+
+      const vPipeline = document.getElementById('twotier-view-pipeline');
+      const vHierarchy = document.getElementById('twotier-view-hierarchy');
+
+      if (viewKey === 'pipeline') {{
+        if (vPipeline) {{
+          vPipeline.classList.add('active');
+          vPipeline.style.display = 'flex';
+        }}
+        if (vHierarchy) {{
+          vHierarchy.classList.remove('active');
+          vHierarchy.style.display = 'none';
+        }}
+        const iframe = document.getElementById('frame-process');
+        if (iframe && !iframe.dataset.loaded && EMBEDDED_APPS['process']) {{
+          iframe.srcdoc = EMBEDDED_APPS['process'];
+          iframe.dataset.loaded = "true";
+        }}
+      }} else if (viewKey === 'hierarchy') {{
+        if (vPipeline) {{
+          vPipeline.classList.remove('active');
+          vPipeline.style.display = 'none';
+        }}
+        if (vHierarchy) {{
+          vHierarchy.classList.add('active');
+          vHierarchy.style.display = 'flex';
+        }}
+        const iframe = document.getElementById('frame-hierarchy');
+        if (iframe && !iframe.dataset.loaded && EMBEDDED_APPS['hierarchy']) {{
+          iframe.srcdoc = EMBEDDED_APPS['hierarchy'];
+          iframe.dataset.loaded = "true";
+        }}
+      }}
+    }}
+
     // Lazy load and switch tabs
     function switchMainTab(tabKey, btnElement) {{
+      if (tabKey === 'detm') {{
+        const procBtn = document.querySelector('#mainTabNav .tab-btn[onclick*="process"]');
+        switchMainTab('process', procBtn);
+        switchProcessSubTab('detm', document.getElementById('proc-subtab-detm'));
+        return;
+      }}
+
+      if (tabKey === 'hierarchy') {{
+        const procBtn = document.querySelector('#mainTabNav .tab-btn[onclick*="process"]');
+        switchMainTab('process', procBtn);
+        switchProcessSubTab('twotier', document.getElementById('proc-subtab-twotier'));
+        switchTwoTierView('hierarchy', document.getElementById('twotier-btn-hierarchy'));
+        return;
+      }}
+
+      if (tabKey === 'temporal' || tabKey === 'landscape') {{
+        const galleryBtn = document.querySelector('#mainTabNav .tab-btn[onclick*="gallery"]');
+        switchMainTab('gallery', galleryBtn);
+        const pill = document.querySelector(`.gallery-pill[data-key="${{tabKey}}"]`);
+        if (pill) switchGalleryTab(tabKey, pill);
+        return;
+      }}
+
       // Update tab buttons
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('#mainTabNav .tab-btn').forEach(btn => btn.classList.remove('active'));
       if (btnElement) btnElement.classList.add('active');
 
       // Update panes
-      document.querySelectorAll('.view-pane').forEach(pane => pane.classList.remove('active'));
+      document.querySelectorAll('.main-viewport > .view-pane').forEach(pane => pane.classList.remove('active'));
       const activePane = document.getElementById('pane-' + tabKey);
       if (activePane) activePane.classList.add('active');
 
+      // Center active tab smoothly in navigation bar
+      if (btnElement && btnElement.scrollIntoView) {{
+        btnElement.scrollIntoView({{ behavior: 'smooth', block: 'nearest', inline: 'center' }});
+      }}
+      setTimeout(updateTabScrollArrows, 350);
+
       // Lazy load iframe content on demand
-      if (EMBEDDED_APPS[tabKey]) {{
+      if (tabKey === 'process') {{
+        const pTwoTier = document.getElementById('proc-subpane-twotier');
+        if (pTwoTier && pTwoTier.classList.contains('active')) {{
+          const iframe = document.getElementById('frame-process');
+          if (iframe && !iframe.dataset.loaded && EMBEDDED_APPS['process']) {{
+            iframe.srcdoc = EMBEDDED_APPS['process'];
+            iframe.dataset.loaded = "true";
+          }}
+        }}
+      }} else if (EMBEDDED_APPS[tabKey]) {{
         const iframe = document.getElementById('frame-' + tabKey);
         if (iframe && !iframe.dataset.loaded) {{
           iframe.srcdoc = EMBEDDED_APPS[tabKey];
@@ -4200,6 +5742,7 @@ def generate_consolidated_hub() -> None:
       }}
 
       updateTransform(smooth = false) {{
+        if (!this.stage) return;
         this.stage.style.transition = smooth ? 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)' : 'none';
         this.stage.style.transform = `translate(${{this.translateX}}px, ${{this.translateY}}px) scale(${{this.scale}})`;
         if (this.badge) {{
@@ -4208,6 +5751,7 @@ def generate_consolidated_hub() -> None:
       }}
 
       zoomAt(factor, clientX, clientY) {{
+        if (!this.stage || !this.viewport) return;
         const rect = this.viewport.getBoundingClientRect();
         const cx = clientX !== undefined ? clientX - rect.left - rect.width / 2 : 0;
         const cy = clientY !== undefined ? clientY - rect.top - rect.height / 2 : 0;
@@ -4241,6 +5785,7 @@ def generate_consolidated_hub() -> None:
       }}
 
       fitToViewport() {{
+        if (!this.stage) return;
         this.scale = 1.0;
         this.translateX = 0;
         this.translateY = 0;
@@ -4374,10 +5919,81 @@ def generate_consolidated_hub() -> None:
 
     const panZoomRegistry = {{}};
     function getPanZoom(key) {{
+      if (key === 'temporal' || key === 'landscape') return null;
       if (!panZoomRegistry[key]) {{
         panZoomRegistry[key] = new SVGPanZoom(key);
       }}
       return panZoomRegistry[key];
+    }}
+
+    // Filter Visual Analytics Gallery Pills by Model / Provenance Pipeline
+    function filterGalleryByPipeline(pipelineKey, btnElement) {{
+      document.querySelectorAll('.gallery-pipeline-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) {{
+        btnElement.classList.add('active');
+      }} else {{
+        const b = document.querySelector(`.gallery-pipeline-btn[data-pipeline="${{pipelineKey}}"]`);
+        if (b) b.classList.add('active');
+      }}
+
+      const pills = document.querySelectorAll('.gallery-pill');
+      let firstVisiblePill = null;
+      let activePillIsVisible = false;
+
+      pills.forEach(p => {{
+        const pKey = p.dataset.pipeline;
+        const matches = (pipelineKey === 'all') || (pKey === pipelineKey);
+        if (matches) {{
+          p.style.display = 'inline-flex';
+          if (!firstVisiblePill) firstVisiblePill = p;
+          if (p.classList.contains('active')) activePillIsVisible = true;
+        }} else {{
+          p.style.display = 'none';
+        }}
+      }});
+
+      // If currently active pill is now hidden by filter, switch to the first visible pill
+      if (!activePillIsVisible && firstVisiblePill) {{
+        const targetKey = firstVisiblePill.dataset.key;
+        switchGalleryTab(targetKey, firstVisiblePill);
+      }}
+    }}
+
+    // Provenance Jump: Navigate directly from a Gallery visualization to its derivation pipeline
+    function navigateToPipeline(target) {{
+      const procTabBtn = document.querySelector('#mainTabNav .tab-btn[onclick*="process"]');
+      if (typeof switchMainTab === 'function') {{
+        switchMainTab('process', procTabBtn);
+      }}
+      if (target === 'detm') {{
+        if (typeof switchProcessSubTab === 'function') {{
+          switchProcessSubTab('detm', document.getElementById('proc-subtab-detm'));
+        }}
+        if (typeof switchDetmSubView === 'function') {{
+          switchDetmSubView('pipeline', document.getElementById('detm-btn-pipeline'));
+        }}
+      }} else if (target === 'twotier') {{
+        if (typeof switchProcessSubTab === 'function') {{
+          switchProcessSubTab('twotier', document.getElementById('proc-subtab-twotier'));
+        }}
+        if (typeof switchTwoTierView === 'function') {{
+          switchTwoTierView('pipeline', document.getElementById('twotier-btn-pipeline'));
+        }}
+      }} else if (target === 'twotier_hierarchy') {{
+        if (typeof switchProcessSubTab === 'function') {{
+          switchProcessSubTab('twotier', document.getElementById('proc-subtab-twotier'));
+        }}
+        if (typeof switchTwoTierView === 'function') {{
+          switchTwoTierView('hierarchy', document.getElementById('twotier-btn-hierarchy'));
+        }}
+      }} else if (target === 'diagnostics') {{
+        if (typeof switchProcessSubTab === 'function') {{
+          switchProcessSubTab('twotier', document.getElementById('proc-subtab-twotier'));
+        }}
+        if (typeof switchTwoTierView === 'function') {{
+          switchTwoTierView('pipeline', document.getElementById('twotier-btn-pipeline'));
+        }}
+      }}
     }}
 
     // Switch between SVGs in the Visual Analytics Gallery
@@ -4385,10 +6001,21 @@ def generate_consolidated_hub() -> None:
       document.querySelectorAll('.gallery-pill').forEach(p => p.classList.remove('active'));
       if (btnElement) btnElement.classList.add('active');
 
-      document.querySelectorAll('.gallery-svg-panel').forEach(p => p.style.display = 'none');
+      document.querySelectorAll('.gallery-svg-panel').forEach(p => {{
+        p.style.display = 'none';
+        p.classList.remove('active');
+      }});
       const targetPanel = document.getElementById('panel-' + panelKey);
       if (targetPanel) {{
         targetPanel.style.display = 'block';
+        targetPanel.classList.add('active');
+        if (panelKey === 'temporal' || panelKey === 'landscape') {{
+          const iframe = document.getElementById('frame-' + panelKey);
+          if (iframe && !iframe.dataset.loaded && EMBEDDED_APPS[panelKey]) {{
+            iframe.srcdoc = EMBEDDED_APPS[panelKey];
+            iframe.dataset.loaded = "true";
+          }}
+        }}
         setTimeout(() => {{
           const pz = getPanZoom(panelKey);
           if (pz && pz.fitToViewport) pz.fitToViewport();
@@ -4405,9 +6032,263 @@ def generate_consolidated_hub() -> None:
             }} else {{
               clearLyricPoetHighlight();
             }}
+          }} else if (panelKey === 'detm_arcs') {{
+            initGalleryMultiPoemExplorer();
           }}
         }}, 20);
       }}
+    }}
+
+    function switchGalleryDetmPrevalence(mode) {{
+      const authorView = document.getElementById('galleryDetmPrevAuthor');
+      const marketView = document.getElementById('galleryDetmPrevMarket');
+      const btnAuthor = document.getElementById('galleryPerspBtnAuthor');
+      const btnMarket = document.getElementById('galleryPerspBtnMarket');
+      const dl = document.getElementById('dl-detm_prevalence');
+      if (mode === 'author') {{
+        if (authorView) authorView.style.display = 'flex';
+        if (marketView) marketView.style.display = 'none';
+        if (btnAuthor) btnAuthor.classList.add('active');
+        if (btnMarket) btnMarket.classList.remove('active');
+        if (dl) dl.href = 'decadal_topic_prevalence.svg';
+      }} else {{
+        if (authorView) authorView.style.display = 'none';
+        if (marketView) marketView.style.display = 'flex';
+        if (btnAuthor) btnAuthor.classList.remove('active');
+        if (btnMarket) btnMarket.classList.add('active');
+        if (dl) dl.href = 'decadal_topic_prevalence_market.svg';
+      }}
+      const pz = getPanZoom('detm_prevalence');
+      if (pz && pz.reset) pz.reset();
+      setTimeout(() => applyDetmPrevalenceHighlight(pinnedDetmPrevalenceTopicId), 50);
+    }}
+
+    let pinnedDetmPrevalenceTopicId = null;
+
+    function selectGalleryDetmPrevalenceTopic(topicId) {{
+      if (pinnedDetmPrevalenceTopicId === topicId || topicId === null) {{
+        pinnedDetmPrevalenceTopicId = null;
+      }} else {{
+        pinnedDetmPrevalenceTopicId = topicId;
+      }}
+      applyDetmPrevalenceHighlight(pinnedDetmPrevalenceTopicId);
+    }}
+
+    function hoverGalleryDetmPrevalenceTopic(topicId) {{
+      if (pinnedDetmPrevalenceTopicId !== null) return;
+      applyDetmPrevalenceHighlight(topicId);
+    }}
+
+    function applyDetmPrevalenceHighlight(topicId) {{
+      // Update table row styling & pin indicators
+      document.querySelectorAll('.detm-topic-table-row').forEach(row => {{
+        const tid = parseInt(row.getAttribute('data-topic-id'), 10);
+        const isTarget = (topicId !== null && tid === topicId);
+        row.classList.toggle('selected', isTarget);
+        const pin = row.querySelector('.detm-topic-pin-indicator');
+        if (pin) {{
+          pin.style.opacity = isTarget ? '1' : '0.3';
+          pin.style.transform = isTarget ? 'scale(1.3)' : 'scale(1)';
+        }}
+        if (isTarget) {{
+          row.style.background = 'rgba(56, 189, 248, 0.16)';
+          row.style.boxShadow = 'inset 2px 0 0 #38BDF8';
+        }} else {{
+          row.style.background = '';
+          row.style.boxShadow = '';
+        }}
+      }});
+
+      // Update SVG polylines in both author and market views
+      const svgs = document.querySelectorAll('#panel-detm_prevalence svg');
+      svgs.forEach(svg => {{
+        const lines = svg.querySelectorAll('polyline.detm-prev-line');
+        lines.forEach(line => {{
+          const tid = parseInt(line.getAttribute('data-topic-id'), 10);
+          const baseColor = line.getAttribute('data-color') || line.getAttribute('stroke');
+          if (topicId === null) {{
+            line.style.opacity = '0.85';
+            line.style.strokeWidth = '2.5';
+            line.setAttribute('stroke', baseColor);
+          }} else if (tid === topicId) {{
+            line.style.opacity = '1.0';
+            line.style.strokeWidth = '5.0';
+            line.setAttribute('stroke', baseColor);
+            line.parentNode.appendChild(line);
+          }} else {{
+            line.style.opacity = '0.12';
+            line.style.strokeWidth = '1.5';
+          }}
+        }});
+      }});
+    }}
+
+    function filterDetmGalleryTopics(query) {{
+      const q = (query || '').toLowerCase().trim();
+      document.querySelectorAll('.detm-topic-table-row').forEach(row => {{
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(q) ? '' : 'none';
+      }});
+    }}
+
+    function switchGalleryDetmHeatmap(tid, btn) {{
+      document.querySelectorAll('.gallery-detm-hm-view').forEach(v => v.style.display = 'none');
+      const target = document.getElementById('galleryHmView' + tid);
+      if (target) target.style.display = 'flex';
+
+      document.querySelectorAll('.gallery-detm-hm-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const dl = document.getElementById('dl-detm_drift');
+      if (dl) dl.href = 'lexical_drift_topic_' + tid + '.svg';
+
+      const pz = getPanZoom('detm_drift');
+      if (pz && pz.reset) pz.reset();
+    }}
+
+    // Initialize gallery multi-poem explorer
+    function initGalleryMultiPoemExplorer() {{
+      const select = document.getElementById('detmPoemSelectGallery');
+      if (!select || select.children.length > 0) return;
+
+      const data = typeof getMultiArcsData === 'function' ? getMultiArcsData() : null;
+      if (!data) return;
+      const poemIds = Object.keys(data);
+      if (poemIds.length === 0) return;
+
+      const sorted = poemIds.map(id => data[id]).sort((a,b) => b.chunks_count - a.chunks_count);
+
+      sorted.forEach(p => {{
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `${{p.author}} — "${{p.title.slice(0, 48)}}" (${{p.chunks_count}} chunks, ${{p.time_slice}})`;
+        select.appendChild(opt);
+      }});
+
+      renderDynamicPoemArcGallery();
+    }}
+
+    function filterPoemSelectGallery() {{
+      const q = (document.getElementById('detmPoemFilterGallery')?.value || '').toLowerCase().trim();
+      const select = document.getElementById('detmPoemSelectGallery');
+      if (!select) return;
+
+      const data = typeof getMultiArcsData === 'function' ? getMultiArcsData() : null;
+      if (!data) return;
+
+      select.innerHTML = '';
+      const poemIds = Object.keys(data);
+      const filtered = poemIds
+        .map(id => data[id])
+        .filter(p => !q || p.title.toLowerCase().includes(q) || p.author.toLowerCase().includes(q))
+        .sort((a,b) => b.chunks_count - a.chunks_count);
+
+      filtered.forEach(p => {{
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `${{p.author}} — "${{p.title.slice(0, 48)}}" (${{p.chunks_count}} chunks, ${{p.time_slice}})`;
+        select.appendChild(opt);
+      }});
+
+      renderDynamicPoemArcGallery();
+    }}
+
+    function renderDynamicPoemArcGallery() {{
+      const select = document.getElementById('detmPoemSelectGallery');
+      if (!select || !select.value) return;
+      const poemId = select.value;
+      const data = typeof getMultiArcsData === 'function' ? getMultiArcsData() : null;
+      if (!data || !data[poemId]) return;
+
+      const poem = data[poemId];
+      const titleEl = document.getElementById('dynamicArcTitleGallery');
+      const metaEl = document.getElementById('dynamicArcMetaGallery');
+      const legendEl = document.getElementById('dynamicArcLegendGallery');
+
+      if (titleEl) titleEl.textContent = `${{poem.author}}: "${{poem.title}}"`;
+      if (metaEl) metaEl.textContent = `Era: ${{poem.time_slice}} • Volume: ${{poem.book_title || 'Gutenberg'}} • Total Chunks: ${{poem.chunks_count}}`;
+
+      const svg = document.getElementById('dynamicArcSvgGallery');
+      if (!svg) return;
+      svg.innerHTML = '';
+
+      const width = 1000;
+      const height = 280;
+      const marginLeft = 55;
+      const marginRight = 30;
+      const marginTop = 30;
+      const marginBottom = 35;
+      const plotW = width - marginLeft - marginRight;
+      const plotH = height - marginTop - marginBottom;
+
+      const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      bg.setAttribute("x", marginLeft);
+      bg.setAttribute("y", marginTop);
+      bg.setAttribute("width", plotW);
+      bg.setAttribute("height", plotH);
+      bg.setAttribute("fill", "#0A0E1A");
+      bg.setAttribute("stroke", "#1E293B");
+      bg.setAttribute("rx", "6");
+      svg.appendChild(bg);
+
+      const nChunks = poem.chunks_count;
+      for (let c = 0; c < nChunks; c++) {{
+        const x = marginLeft + (c / Math.max(1, nChunks - 1)) * plotW;
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", x);
+        line.setAttribute("y1", marginTop);
+        line.setAttribute("x2", x);
+        line.setAttribute("y2", marginTop + plotH);
+        line.setAttribute("stroke", "#1E293B");
+        line.setAttribute("stroke-dasharray", "3,3");
+        svg.appendChild(line);
+
+        if (nChunks <= 25 || c % Math.ceil(nChunks / 15) === 0 || c === nChunks - 1) {{
+          const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          txt.setAttribute("x", x);
+          txt.setAttribute("y", marginTop + plotH + 18);
+          txt.setAttribute("fill", "#94A3B8");
+          txt.setAttribute("font-size", "10");
+          txt.setAttribute("text-anchor", "middle");
+          txt.textContent = `C${{c}}`;
+          svg.appendChild(txt);
+        }}
+      }}
+
+      const colors = ["#38BDF8", "#34D399", "#F87171", "#FBBF24", "#C084FC", "#F472B6"];
+      if (legendEl) legendEl.innerHTML = '';
+
+      (poem.dominant_topics || []).slice(0, 5).forEach((topTopic, idx) => {{
+        const k = topTopic.topic_id;
+        const col = colors[idx % colors.length];
+        const series = topTopic.trajectory || [];
+
+        let points = [];
+        series.forEach((v, c) => {{
+          const x = marginLeft + (c / Math.max(1, nChunks - 1)) * plotW;
+          const y = marginTop + plotH - (v * plotH * 1.5);
+          points.push(`${{x.toFixed(1)}},${{y.toFixed(1)}}`);
+        }});
+
+        const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        poly.setAttribute("fill", "none");
+        poly.setAttribute("stroke", col);
+        poly.setAttribute("stroke-width", "2.5");
+        poly.setAttribute("points", points.join(" "));
+        svg.appendChild(poly);
+
+        if (legendEl) {{
+          const item = document.createElement('span');
+          item.className = 'arc-legend-item';
+          item.style.display = 'inline-flex';
+          item.style.alignItems = 'center';
+          item.style.gap = '6px';
+          item.style.marginRight = '14px';
+          item.style.fontSize = '12px';
+          item.innerHTML = `<span style="display:inline-block; width:10px; height:10px; background:${{col}}; border-radius:50%;"></span> <strong>T${{k < 10 ? '0' + k : k}}</strong>: ${{topTopic.name || 'Topic ' + k}} (Mean: ${{(topTopic.mean_theta * 100).toFixed(1)}}%)`;
+          legendEl.appendChild(item);
+        }}
+      }});
     }}
 
     // Interactive Macro Key Selection across all 6 Gallery Visualizations
@@ -5270,6 +7151,7 @@ def generate_consolidated_hub() -> None:
     }});
 
 {thesis_js}
+{detm_js}
 
     // Initial load: render the default active tab
     window.addEventListener('DOMContentLoaded', () => {{
@@ -5283,6 +7165,16 @@ def generate_consolidated_hub() -> None:
       if (pz && pz.fitToViewport) {{
         setTimeout(() => pz.fitToViewport(), 50);
       }}
+      // Initialize tab navigation horizontal scrolling enhancements & arrows
+      const tabNav = document.getElementById('mainTabNav');
+      if (tabNav) {{
+        enableHorizontalScrollEnhancements(tabNav, updateTabScrollArrows);
+        updateTabScrollArrows();
+      }}
+      const galleryNav = document.querySelector('.gallery-nav-bar');
+      if (galleryNav) {{
+        enableHorizontalScrollEnhancements(galleryNav, null);
+      }}
       // Initialize books catalog
       initBooksCatalog();
       // Initialize global glossary
@@ -5292,12 +7184,15 @@ def generate_consolidated_hub() -> None:
       filterArchetypesTable('overlaid', null);
       // Initialize lyric vs narrative interactive gallery list
       initLyricPoetsList();
+      // Initialize gallery multi-poem explorer
+      initGalleryMultiPoemExplorer();
       // Initialize B.A. Thesis metapoetics analytics
       initThesisTab();
     }});
 
-    // Auto-fit active visualization on viewport resize
+    // Auto-fit active visualization on viewport resize and update tab arrows
     window.addEventListener('resize', () => {{
+      updateTabScrollArrows();
       const activePanel = document.querySelector('.gallery-svg-panel:not([style*="display: none"])');
       if (activePanel) {{
         const key = activePanel.id.replace('panel-', '');

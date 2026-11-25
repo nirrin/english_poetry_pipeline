@@ -1,0 +1,118 @@
+{
+  "model_architecture": "Dynamic Embedded Topic Model (D-ETM)",
+  "num_topics": 30,
+  "temporal_slices": 13,
+  "vocabulary_size": 12668,
+  "total_chunks": 13871,
+  "cross_validation": {
+    "num_folds": 5,
+    "epochs_per_fold": 18,
+    "folds": [
+      {
+        "fold": 1,
+        "train_chunks": 11096,
+        "val_chunks": 2775,
+        "val_perplexity": 2764.03,
+        "val_elbo": -802.41,
+        "val_nll_per_doc": 795.5,
+        "dynamic_cv": 0.3959,
+        "dynamic_npmi": -0.0269,
+        "topic_diversity": 0.6493,
+        "mean_author_entropy": 0.7131,
+        "flagged_author_topics": 1,
+        "cross_corpus_themes": 29,
+        "training_time_seconds": 67.0
+      },
+      {
+        "fold": 2,
+        "train_chunks": 11097,
+        "val_chunks": 2774,
+        "val_perplexity": 2805.22,
+        "val_elbo": -808.21,
+        "val_nll_per_doc": 801.22,
+        "dynamic_cv": 0.4027,
+        "dynamic_npmi": -0.0282,
+        "topic_diversity": 0.6413,
+        "mean_author_entropy": 0.7219,
+        "flagged_author_topics": 1,
+        "cross_corpus_themes": 29,
+        "training_time_seconds": 65.3
+      },
+      {
+        "fold": 3,
+        "train_chunks": 11097,
+        "val_chunks": 2774,
+        "val_perplexity": 2674.38,
+        "val_elbo": -806.12,
+        "val_nll_per_doc": 798.65,
+        "dynamic_cv": 0.3869,
+        "dynamic_npmi": -0.0346,
+        "topic_diversity": 0.652,
+        "mean_author_entropy": 0.6796,
+        "flagged_author_topics": 2,
+        "cross_corpus_themes": 28,
+        "training_time_seconds": 68.4
+      },
+      {
+        "fold": 4,
+        "train_chunks": 11097,
+        "val_chunks": 2774,
+        "val_perplexity": 2837.03,
+        "val_elbo": -813.4,
+        "val_nll_per_doc": 806.4,
+        "dynamic_cv": 0.3806,
+        "dynamic_npmi": -0.0402,
+        "topic_diversity": 0.6653,
+        "mean_author_entropy": 0.7007,
+        "flagged_author_topics": 0,
+        "cross_corpus_themes": 30,
+        "training_time_seconds": 68.6
+      },
+      {
+        "fold": 5,
+        "train_chunks": 11097,
+        "val_chunks": 2774,
+        "val_perplexity": 2788.32,
+        "val_elbo": -815.04,
+        "val_nll_per_doc": 807.94,
+        "dynamic_cv": 0.3893,
+        "dynamic_npmi": -0.0234,
+        "topic_diversity": 0.652,
+        "mean_author_entropy": 0.705,
+        "flagged_author_topics": 1,
+        "cross_corpus_themes": 29,
+        "training_time_seconds": 66.0
+      }
+    ],
+    "summary_statistics": {
+      "mean_val_perplexity": 2773.8,
+      "std_val_perplexity": 61.6,
+      "mean_val_elbo": -809.04,
+      "std_val_elbo": 5.2,
+      "mean_dynamic_cv": 0.3911,
+      "std_dynamic_cv": 0.0085,
+      "mean_dynamic_npmi": -0.0307,
+      "std_dynamic_npmi": 0.0067,
+      "mean_topic_diversity": 0.652,
+      "std_topic_diversity": 0.0086,
+      "mean_author_entropy": 0.7041,
+      "std_author_entropy": 0.0159,
+      "mean_clean_themes": 29.0,
+      "total_folds": 5,
+      "epochs_per_fold": 18
+    }
+  },
+  "multi_seed_stability": {
+    "seeds": [
+      42,
+      123,
+      999
+    ],
+    "pairwise_trajectory_correlations": [
+      0.8764,
+      0.8838
+    ],
+    "mean_trajectory_stability_r": 0.8801,
+    "stability_status": "High Diachronic Reproducibility (r > 0.85)"
+  }
+}

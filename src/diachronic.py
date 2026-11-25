@@ -12,6 +12,7 @@ from __future__ import annotations
 import logging
 from typing import Optional, Tuple
 
+import numpy as np
 import pandas as pd
 from bertopic import BERTopic
 
@@ -26,6 +27,7 @@ def compute_author_balanced_prevalence(
     exclude_outliers: bool = True,
 ) -> pd.DataFrame:
     """Macro-averages topic prevalence by author first, then across authors per decade.
+    (Cultural Voice Diversity Perspective)
 
     Args:
         df: DataFrame containing at least topic_col, decade_col, and author_col.
@@ -60,6 +62,83 @@ def compute_author_balanced_prevalence(
         len(topic_cols),
     )
     return balanced_prevalence
+
+
+def compute_poem_weighted_prevalence(
+    df: pd.DataFrame,
+    topic_col: str = "facet_id",
+    decade_col: str = "decade",
+    exclude_outliers: bool = True,
+) -> pd.DataFrame:
+    """Computes raw poem-weighted decadal topic prevalence without author normalization.
+    (Print Market Volume Perspective)
+
+    Reflects the actual aggregate volume of circulating poems printed in each decade.
+    """
+    valid = df.copy()
+    if exclude_outliers:
+        valid = valid[valid[topic_col] != -1]
+
+    dummies = pd.get_dummies(valid[topic_col], prefix="topic", dtype=float)
+    combined = pd.concat(
+        [valid[[decade_col]].reset_index(drop=True), dummies.reset_index(drop=True)],
+        axis=1,
+    )
+    topic_cols = list(dummies.columns)
+
+    poem_weighted = combined.groupby(decade_col)[topic_cols].mean().reset_index()
+    logger.info(
+        "Computed poem-weighted (market volume) prevalence across %d decades and %d topics.",
+        len(poem_weighted),
+        len(topic_cols),
+    )
+    return poem_weighted
+
+
+def compute_smooth_author_weighted_prevalence(
+    df: pd.DataFrame,
+    topic_col: str = "facet_id",
+    decade_col: str = "decade",
+    author_col: str = "author",
+    cap_c: float = 50.0,
+    exclude_outliers: bool = True,
+) -> pd.DataFrame:
+    """Computes decadal topic prevalence weighted by Option A Hyperbolic Soft-Saturation.
+    w_d = (C / N_{a,t}) * tanh(N_{a,t} / C).
+    """
+    valid = df.copy()
+    if exclude_outliers:
+        valid = valid[valid[topic_col] != -1]
+
+    # Compute chunk counts per author per decade
+    counts = valid.groupby([decade_col, author_col]).size().to_dict()
+    weights = []
+    for _, r in valid.iterrows():
+        n_at = float(counts.get((r[decade_col], r[author_col]), 1))
+        x = n_at / cap_c
+        w = float(np.tanh(x) / x) if x > 0 else 1.0
+        weights.append(w)
+    valid["_opt_a_weight"] = weights
+
+    dummies = pd.get_dummies(valid[topic_col], prefix="topic", dtype=float)
+    topic_cols = list(dummies.columns)
+    for c in topic_cols:
+        dummies[c] = dummies[c] * valid["_opt_a_weight"]
+
+    dummies[decade_col] = valid[decade_col].values
+    dummies["_weight"] = valid["_opt_a_weight"].values
+
+    grouped = dummies.groupby(decade_col)
+    sum_w = grouped["_weight"].sum()
+    sum_topics = grouped[topic_cols].sum()
+    smooth_prev = sum_topics.div(sum_w, axis=0).reset_index()
+
+    logger.info(
+        "Computed Option A hyperbolic-weighted prevalence across %d decades and %d topics.",
+        len(smooth_prev),
+        len(topic_cols),
+    )
+    return smooth_prev
 
 
 def run_diachronic_analysis(
