@@ -1,0 +1,252 @@
+{
+  "experiment": "Targeted Non-Modernist (19th-Century, 1798\u20131899) Two-Tier Clustering Ablation",
+  "sample_size": 4539,
+  "authors_count": 48,
+  "coherence": {
+    "tier1_macro_cv": 0.4689,
+    "tier2_facet_cv": 0.4309
+  },
+  "baseline_global_on_non_modernist": {
+    "abstained_poems": 1445,
+    "abstained_pct": 31.84,
+    "mean_macro_entropy": 2.6408
+  },
+  "isolated_non_modernist_two_tier": {
+    "active_facets": 40,
+    "active_macros": 13,
+    "abstained_poems": 1378,
+    "abstained_pct": 30.36,
+    "mean_macro_entropy": 2.5071,
+    "mean_cohesion": 0.8829,
+    "mean_competing_distance": 0.1341
+  },
+  "threshold_sweep": [
+    {
+      "d_cut": 0.45,
+      "k_macros": 25,
+      "silhouette": 0.1353
+    },
+    {
+      "d_cut": 0.5,
+      "k_macros": 21,
+      "silhouette": 0.1599
+    },
+    {
+      "d_cut": 0.55,
+      "k_macros": 17,
+      "silhouette": 0.1743
+    },
+    {
+      "d_cut": 0.6,
+      "k_macros": 13,
+      "silhouette": 0.174
+    },
+    {
+      "d_cut": 0.65,
+      "k_macros": 9,
+      "silhouette": 0.1801
+    },
+    {
+      "d_cut": 0.7,
+      "k_macros": 7,
+      "silhouette": 0.1745
+    }
+  ],
+  "macro_pillars": [
+    {
+      "macro_id": 0,
+      "macro_label": "Sea / River / Ship",
+      "poems": 367,
+      "share_pct": 8.09,
+      "facets_count": 2,
+      "cohesion": 0.8483,
+      "competing_distance": 0.1295,
+      "top_author": "Felicia Hemans",
+      "top_author_share": 0.1717,
+      "hhi": 0.0743,
+      "n_effective": 13.47,
+      "top_exemplar_authors": "Felicia Hemans (63), Walt Whitman (49), Emily Dickinson (33)",
+      "keywords": "sea, river, ship, stream, sail, waters, ships, flow, sails, hills, waves, andrew"
+    },
+    {
+      "macro_id": 1,
+      "macro_label": "Hiawatha / Wigwam / Paupukkeewis",
+      "poems": 137,
+      "share_pct": 3.02,
+      "facets_count": 1,
+      "cohesion": 1.0,
+      "competing_distance": 0.2056,
+      "top_author": "John Greenleaf Whittier",
+      "top_author_share": 0.3139,
+      "hhi": 0.1569,
+      "n_effective": 6.37,
+      "top_exemplar_authors": "John Greenleaf Whittier (43), Henry Wadsworth Longfellow (23), Felicia Hemans (19)",
+      "keywords": "hiawatha, wigwam, paupukkeewis, water, minnehaha, chibiabos, wampum, hiawathas, canoe, iagoo"
+    },
+    {
+      "macro_id": 2,
+      "macro_label": "Winter / Summer / Roses",
+      "poems": 496,
+      "share_pct": 10.93,
+      "facets_count": 4,
+      "cohesion": 0.8346,
+      "competing_distance": 0.1,
+      "top_author": "Emily Dickinson",
+      "top_author_share": 0.1573,
+      "hhi": 0.0723,
+      "n_effective": 13.83,
+      "top_exemplar_authors": "Emily Dickinson (78), Felicia Hemans (74), Julia C. R. Dorr (44)",
+      "keywords": "winter, summer, roses, spring, swallow, flower, dilly, april, flowers, snow, sap, summer sea"
+    },
+    {
+      "macro_id": 3,
+      "macro_label": "Osseo / Bird / Wind",
+      "poems": 331,
+      "share_pct": 7.29,
+      "facets_count": 4,
+      "cohesion": 0.8238,
+      "competing_distance": 0.0804,
+      "top_author": "Emily Dickinson",
+      "top_author_share": 0.1631,
+      "hhi": 0.0692,
+      "n_effective": 14.45,
+      "top_exemplar_authors": "Emily Dickinson (54), Felicia Hemans (42), Julia C. R. Dorr (24)",
+      "keywords": "osseo, bird, wind, sleep, dustman, coo, christus, dye, night, moon, butterfly, wanderest"
+    },
+    {
+      "macro_id": 4,
+      "macro_label": "Music / Songs / Heavenly",
+      "poems": 281,
+      "share_pct": 6.19,
+      "facets_count": 3,
+      "cohesion": 0.8734,
+      "competing_distance": 0.0857,
+      "top_author": "Felicia Hemans",
+      "top_author_share": 0.3772,
+      "hhi": 0.1726,
+      "n_effective": 5.8,
+      "top_exemplar_authors": "Felicia Hemans (106), Julia C. R. Dorr (28), Walt Whitman (27)",
+      "keywords": "music, songs, heavenly, poet, organ, divine, body, bless god, spirit, song, poets, strain"
+    },
+    {
+      "macro_id": 5,
+      "macro_label": "Home / Dead / Hills",
+      "poems": 274,
+      "share_pct": 6.04,
+      "facets_count": 4,
+      "cohesion": 0.851,
+      "competing_distance": 0.0804,
+      "top_author": "Felicia Hemans",
+      "top_author_share": 0.365,
+      "hhi": 0.1541,
+      "n_effective": 6.49,
+      "top_exemplar_authors": "Felicia Hemans (100), William Cullen Bryant (16), Julia C. R. Dorr (16)",
+      "keywords": "home, dead, hills, wolf, grave, mountain, tree, boys home, door, woods, gone, alps"
+    },
+    {
+      "macro_id": 6,
+      "macro_label": "Love / Lips / Lady Pain",
+      "poems": 439,
+      "share_pct": 9.67,
+      "facets_count": 3,
+      "cohesion": 0.8938,
+      "competing_distance": 0.1322,
+      "top_author": "Ella Wheeler Wilcox",
+      "top_author_share": 0.1162,
+      "hhi": 0.0593,
+      "n_effective": 16.86,
+      "top_exemplar_authors": "Ella Wheeler Wilcox (51), Dante Gabriel Rossetti (50), Felicia Hemans (40)",
+      "keywords": "love, lips, love speak, loves, lady pain, unfolded, kiss, woe love, fiddler, does love, ringlet, theei"
+    },
+    {
+      "macro_id": 7,
+      "macro_label": "Prayer / Years / Prudence",
+      "poems": 394,
+      "share_pct": 8.68,
+      "facets_count": 4,
+      "cohesion": 0.839,
+      "competing_distance": 0.1111,
+      "top_author": "Emily Dickinson",
+      "top_author_share": 0.231,
+      "hhi": 0.1032,
+      "n_effective": 9.69,
+      "top_exemplar_authors": "Emily Dickinson (91), Ella Wheeler Wilcox (51), Walt Whitman (51)",
+      "keywords": "prayer, years, prudence, death, camerado, youth, vanity vanities, memento, lowest place, year, vanities, weep"
+    },
+    {
+      "macro_id": 8,
+      "macro_label": "America / End Mans / States",
+      "poems": 279,
+      "share_pct": 6.15,
+      "facets_count": 2,
+      "cohesion": 0.7955,
+      "competing_distance": 0.1116,
+      "top_author": "Walt Whitman",
+      "top_author_share": 0.4265,
+      "hhi": 0.207,
+      "n_effective": 4.83,
+      "top_exemplar_authors": "Walt Whitman (119), Emily Dickinson (33), John Greenleaf Whittier (11)",
+      "keywords": "america, end mans, states, mans desire, lands, labor, cities, sickles, sing, hunger, persons, heigho"
+    },
+    {
+      "macro_id": 9,
+      "macro_label": "Rome / Freedom / Pro",
+      "poems": 488,
+      "share_pct": 10.75,
+      "facets_count": 8,
+      "cohesion": 0.8301,
+      "competing_distance": 0.1238,
+      "top_author": "Felicia Hemans",
+      "top_author_share": 0.2316,
+      "hhi": 0.1149,
+      "n_effective": 8.71,
+      "top_exemplar_authors": "Felicia Hemans (113), John Greenleaf Whittier (97), Walt Whitman (49)",
+      "keywords": "rome, freedom, pro, pioneers, soldier, vigil, rabbi, king, god, freedoms, elm, carolina"
+    },
+    {
+      "macro_id": 10,
+      "macro_label": "Faustine / Marguerite / Young Lady",
+      "poems": 386,
+      "share_pct": 8.5,
+      "facets_count": 3,
+      "cohesion": 0.8881,
+      "competing_distance": 0.1649,
+      "top_author": "Felicia Hemans",
+      "top_author_share": 0.1736,
+      "hhi": 0.062,
+      "n_effective": 16.12,
+      "top_exemplar_authors": "Felicia Hemans (67), Thomas Hood (28), John Greenleaf Whittier (27)",
+      "keywords": "faustine, marguerite, young lady, ford, lullaby, lady, johnnie, kate, young, mea, dame, smyrna"
+    },
+    {
+      "macro_id": 11,
+      "macro_label": "King / Sigurd / Hand",
+      "poems": 206,
+      "share_pct": 4.54,
+      "facets_count": 1,
+      "cohesion": 1.0,
+      "competing_distance": 0.152,
+      "top_author": "Thomas Hood",
+      "top_author_share": 0.1456,
+      "hhi": 0.0647,
+      "n_effective": 15.45,
+      "top_exemplar_authors": "Thomas Hood (30), Felicia Hemans (22), Alfred, Lord Tennyson (20)",
+      "keywords": "king, sigurd, hand, hall, face, stood, gold, golden, word, queen"
+    },
+    {
+      "macro_id": 12,
+      "macro_label": "Person / Simon / Conduct",
+      "poems": 461,
+      "share_pct": 10.16,
+      "facets_count": 1,
+      "cohesion": 1.0,
+      "competing_distance": 0.2657,
+      "top_author": "Edward Lear",
+      "top_author_share": 0.1974,
+      "hhi": 0.0919,
+      "n_effective": 10.88,
+      "top_exemplar_authors": "Edward Lear (91), Emily Dickinson (83), Walt Whitman (32)",
+      "keywords": "person, simon, conduct, derry, nose, peru, replied, rushed, lee, ate"
+    }
+  ]
+}
