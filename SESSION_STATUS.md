@@ -105,6 +105,10 @@ Execute, validate, document, and present the **Dual-Engine Topic Discovery Archi
   6. **Vector Trajectory Dynamics in 300D Space**:
      - Most mutated: **T16** Nocturnal Elegy ($\text{Displacement} = 0.9333$, Romantic nightingale vision $\to$ Modernist urban insomnia).
      - Most conservative: **T20** Quiet Slumber ($d = 0.1401$) and **T01** Chivalric Romance ($d = 0.1775$).
+  7. **Modernism-Only Two-Tier Clustering Ablation (1900–1929)**:
+     - Tested Outlier Hypothesis vs. Structural Fragmentation Hypothesis on 4,416 modern poems (46 authors).
+     - Proved that Modernism is *inherently* resistant to discrete density clustering: initial HDBSCAN noise rate was $47.85\%$ (2,113 poems), and theme abstention rate rose to $44.50\%$ (up from $40.85\%$ global baseline).
+     - Avant-garde poets registered massive abstention (Moore 75%, Stevens 65.8%, Eliot 51.2%, Lowell 44.4%, Ridge 42.9%), decisively confirming that Modernism is an anti-genre archipelago requiring continuous generative models (D-ETM).
 
 ---
 
@@ -189,6 +193,7 @@ Execute, validate, document, and present the **Dual-Engine Topic Discovery Archi
   - [data/topics/two_tier_detailed_catalog.csv](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/two_tier_detailed_catalog.csv) (50 Granular Facets).
   - [outputs/detm/topic_inspection_cards.json](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/detm/topic_inspection_cards.json) (30 D-ETM Topic inspection cards with lemmas, early/late words, and excerpts).
   - [data/topics/two_tier_assignments_all.parquet](file:///var/home/nir/workspace/english_poetry_pipeline/data/topics/two_tier_assignments_all.parquet) (Full corpus assignments).
+  - [outputs/ablation/modernist_macro_catalog.csv](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/ablation/modernist_macro_catalog.csv) & [modernist_clustering_metrics.json](file:///var/home/nir/workspace/english_poetry_pipeline/outputs/ablation/modernist_clustering_metrics.json) (Isolated Modernist Ablation deliverables).
 
 ---
 

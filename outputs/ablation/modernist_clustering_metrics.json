@@ -1,0 +1,207 @@
+{
+  "experiment": "Targeted Modernism-Only Two-Tier Clustering Ablation (1900-1929)",
+  "sample_size": 4416,
+  "authors_count": 46,
+  "coherence": {
+    "tier1_macro_cv": 0.4253,
+    "tier2_facet_cv": 0.3731
+  },
+  "baseline_global_on_modernist": {
+    "abstained_poems": 1804,
+    "abstained_pct": 40.85,
+    "mean_macro_entropy": 2.6919
+  },
+  "isolated_modernist_two_tier": {
+    "active_facets": 36,
+    "active_macros": 10,
+    "abstained_poems": 1965,
+    "abstained_pct": 44.5,
+    "mean_macro_entropy": 2.3993,
+    "mean_cohesion": 0.8643,
+    "mean_competing_distance": 0.1277
+  },
+  "threshold_sweep": [
+    {
+      "d_cut": 0.45,
+      "k_macros": 23,
+      "silhouette": 0.117
+    },
+    {
+      "d_cut": 0.5,
+      "k_macros": 18,
+      "silhouette": 0.131
+    },
+    {
+      "d_cut": 0.55,
+      "k_macros": 12,
+      "silhouette": 0.1532
+    },
+    {
+      "d_cut": 0.6,
+      "k_macros": 10,
+      "silhouette": 0.1626
+    },
+    {
+      "d_cut": 0.65,
+      "k_macros": 8,
+      "silhouette": 0.1743
+    },
+    {
+      "d_cut": 0.7,
+      "k_macros": 4,
+      "silhouette": 0.1314
+    }
+  ],
+  "macro_pillars": [
+    {
+      "macro_id": 0,
+      "macro_label": "Spirit / War / Room",
+      "poems": 509,
+      "share_pct": 11.53,
+      "facets_count": 7,
+      "cohesion": 0.8248,
+      "competing_distance": 0.103,
+      "top_author": "Percy Bysshe Shelley",
+      "top_author_share": 0.1631,
+      "hhi": 0.0577,
+      "n_effective": 17.32,
+      "top_exemplar_authors": "Percy Bysshe Shelley (83), Thomas Hardy (51), W. B. Yeats (33)",
+      "keywords": "spirit, war, room, boom, palefaces, dead, church, oer, soldiers, door, horror, lif"
+    },
+    {
+      "macro_id": 1,
+      "macro_label": "Spoon River / Dont / Married",
+      "poems": 758,
+      "share_pct": 17.16,
+      "facets_count": 3,
+      "cohesion": 0.8428,
+      "competing_distance": 0.1317,
+      "top_author": "Edgar Lee Masters",
+      "top_author_share": 0.2375,
+      "hhi": 0.0863,
+      "n_effective": 11.59,
+      "top_exemplar_authors": "Edgar Lee Masters (180), Paul Laurence Dunbar (66), Thomas Hardy (59)",
+      "keywords": "spoon river, dont, married, spoon, aint, cedar tree, river, huh, bank, yer, church, wen"
+    },
+    {
+      "macro_id": 2,
+      "macro_label": "Mary / Love / Phyllis",
+      "poems": 533,
+      "share_pct": 12.07,
+      "facets_count": 5,
+      "cohesion": 0.8425,
+      "competing_distance": 0.103,
+      "top_author": "Sara Teasdale",
+      "top_author_share": 0.1538,
+      "hhi": 0.0651,
+      "n_effective": 15.37,
+      "top_exemplar_authors": "Sara Teasdale (82), Paul Laurence Dunbar (53), Percy Bysshe Shelley (44)",
+      "keywords": "mary, love, phyllis, mother, years, lady, loves, hunger, baby, young, liza, loved"
+    },
+    {
+      "macro_id": 3,
+      "macro_label": "Hes / Bells / Possum",
+      "poems": 328,
+      "share_pct": 7.43,
+      "facets_count": 2,
+      "cohesion": 0.8288,
+      "competing_distance": 0.1509,
+      "top_author": "Eugene Field",
+      "top_author_share": 0.1433,
+      "hhi": 0.0619,
+      "n_effective": 16.14,
+      "top_exemplar_authors": "Eugene Field (47), Paul Laurence Dunbar (35), A. A. Milne (26)",
+      "keywords": "hes, bells, possum, boy, brer, baby, prairie, lamb, big, wee, brudder, bye"
+    },
+    {
+      "macro_id": 4,
+      "macro_label": "Song / Music / Singin",
+      "poems": 317,
+      "share_pct": 7.18,
+      "facets_count": 1,
+      "cohesion": 1.0,
+      "competing_distance": 0.1433,
+      "top_author": "Sara Teasdale",
+      "top_author_share": 0.1609,
+      "hhi": 0.0711,
+      "n_effective": 14.07,
+      "top_exemplar_authors": "Sara Teasdale (51), Paul Laurence Dunbar (43), Percy Bysshe Shelley (32)",
+      "keywords": "song, songs, music, sang, sing, sung, singin, singing, malindy, sings"
+    },
+    {
+      "macro_id": 5,
+      "macro_label": "Dancer / Jump / Blues",
+      "poems": 277,
+      "share_pct": 6.27,
+      "facets_count": 1,
+      "cohesion": 1.0,
+      "competing_distance": 0.1947,
+      "top_author": "Paul Laurence Dunbar",
+      "top_author_share": 0.2058,
+      "hhi": 0.0703,
+      "n_effective": 14.22,
+      "top_exemplar_authors": "Paul Laurence Dunbar (57), Langston Hughes (19), Vachel Lindsay (16)",
+      "keywords": "dancer, jump, blues, dance, critters, banjo, honey, chune, fiddle, banjos"
+    },
+    {
+      "macro_id": 6,
+      "macro_label": "Sleep / Moon / Night",
+      "poems": 472,
+      "share_pct": 10.69,
+      "facets_count": 4,
+      "cohesion": 0.8314,
+      "competing_distance": 0.1133,
+      "top_author": "Sara Teasdale",
+      "top_author_share": 0.1441,
+      "hhi": 0.0552,
+      "n_effective": 18.1,
+      "top_exemplar_authors": "Sara Teasdale (68), Paul Laurence Dunbar (46), Percy Bysshe Shelley (38)",
+      "keywords": "sleep, moon, night, dream, stars, robartes, weary, dreams, goodnight, star, soothe, dreamed"
+    },
+    {
+      "macro_id": 7,
+      "macro_label": "Garden / Spring / Roses",
+      "poems": 435,
+      "share_pct": 9.85,
+      "facets_count": 6,
+      "cohesion": 0.825,
+      "competing_distance": 0.112,
+      "top_author": "Sara Teasdale",
+      "top_author_share": 0.1103,
+      "hhi": 0.0529,
+      "n_effective": 18.89,
+      "top_exemplar_authors": "Sara Teasdale (48), Paul Laurence Dunbar (41), Bliss Carman (36)",
+      "keywords": "garden, spring, roses, summer, pierrot, mandy lou, april, rose, june, gold, hibiscus, lou"
+    },
+    {
+      "macro_id": 8,
+      "macro_label": "Wind / Rain / Snow",
+      "poems": 366,
+      "share_pct": 8.29,
+      "facets_count": 4,
+      "cohesion": 0.8207,
+      "competing_distance": 0.112,
+      "top_author": "Sara Teasdale",
+      "top_author_share": 0.194,
+      "hhi": 0.0758,
+      "n_effective": 13.19,
+      "top_exemplar_authors": "Sara Teasdale (71), Paul Laurence Dunbar (42), Robert Frost (32)",
+      "keywords": "wind, rain, snow, autumn, winter, november, north, cloud, christmas, october, lady, boughs"
+    },
+    {
+      "macro_id": 9,
+      "macro_label": "Sea / Road / Brook",
+      "poems": 421,
+      "share_pct": 9.53,
+      "facets_count": 3,
+      "cohesion": 0.8267,
+      "competing_distance": 0.1131,
+      "top_author": "Sara Teasdale",
+      "top_author_share": 0.1164,
+      "hhi": 0.0473,
+      "n_effective": 21.16,
+      "top_exemplar_authors": "Sara Teasdale (49), Percy Bysshe Shelley (33), Paul Laurence Dunbar (31)",
+      "keywords": "sea, road, brook, sail, avignon, water, waves, lovahs, tick, sand, lane, heighho"
+    }
+  ]
+}
