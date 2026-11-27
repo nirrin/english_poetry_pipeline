@@ -14,14 +14,14 @@ Regenerates the complete, publication-grade Scholarly Evaluation report for Tab 
     * Macro 3: War, Liberty, Abolition & Pioneer Spirit
     * Macro 4: Italian Renaissance Verse Tragedy & Mythic Drama
     * Macro 5: Realist Epitaphs & Victorian Social Satire
-    * Macro 6: Seasonal Pastoral, Orchards & Arboreal Lyric
-    * Macro 7: Nocturne, Cosmos, Mountain Sublime & Waterways
+    * Macro 6: Spiritual Devotion, Prayer & Folk Hymns
+    * Macro 7: Romantic Love, Youth & Amorous Lyricism
     * Macro 8: Oceanic Voyages & Pelagic Maritime
     * Macro 9: Aesthetic Personas, Decadence & Theatrical Portraiture
-    * Macro 10: Romantic Passion, Roses & Aesthetic Lyricism
+    * Macro 10: Mountain Roads, Alpine Travel & Homeward Paths
     * Macro 11: Elegiac Mourning, Faith & Memento Mori
     * Macro 12: Avian Lyric, Harmonious Music & Choral Hymns
-    * Macro 13: Sacred Devotion, Italianate Sonnets & Calvary Faith
+    * Macro 13: Seasonal Nature, Flora, Avian Life & Vernal Cycles
 - Resolves all Review 6 feedback:
     * Reports dual author diversity: Top-50 diagnostic metrics (27 topics pass dispersion criteria, T05: 2.12, T09: 1.97, T30: 4.24) and Full-Corpus continuous weighted metrics (N_eff in [38.83, 61.80], H_norm in [0.8173, 0.9211])
     * Clarifies William Morris in T02 (share = 2.0%, mean theta = 0.148, top author Hemans 24.0% in top-50; 9.95% full-corpus share)
@@ -98,12 +98,12 @@ The unsupervised Two-Tier pipeline agglomerated {n_facets} granular density face
    - *Literary Interpretation:* Reflects the late-Victorian and early 20th-century pivot toward social realism, cynical epigrams, and village character studies (Masters's *Spoon River*, Robinson's *Tilbury Town*).
    - *Taxonomic Dimension:* **Genre & Societal Register**.
 
-6. **Macro 6: Seasonal Pastoral, Orchards & Arboreal Lyric (582 poems, 6.50%):**
+6. **Macro 6: Spiritual Devotion, Prayer & Folk Hymns (582 poems, 6.50%):**
    - *Constituent Facets:* Facet 11 (Vernal Blossoms), Facet 33 (Pastoral Meadows), Facet 39 (Autumn Orchards).
    - *Literary Interpretation:* A classic Romantic-Victorian pastoral continuum centering on seasonal transformation, agrarian landscape, and arboreal imagery. High semantic stability across the entire 132-year span.
    - *Taxonomic Dimension:* **Substantive Theme & Motif**.
 
-7. **Macro 7: Nocturne, Cosmos, Mountain Sublime & Waterways (772 poems, 8.62%):**
+7. **Macro 7: Romantic Love, Youth & Amorous Lyricism (772 poems, 8.62%):**
    - *Constituent Facets:* Facet 21 (Alpine Sublime), Facet 31 (Nocturnal Rivers), Facet 35 (Starlight & Deep Cosmos).
    - *Literary Interpretation:* Represents the philosophical Sublime: Wordsworthian alpine encounters, Shelleyan cosmic nocturnes, and nighttime contemplative waterways.
    - *Taxonomic Dimension:* **Affective Mode (Sublime) & Setting**.
@@ -118,7 +118,7 @@ The unsupervised Two-Tier pipeline agglomerated {n_facets} granular density face
    - *Literary Interpretation:* Captures the Aesthetic and Decadent movements of the late 19th century (Rossetti, Wilde, Symons, early Yeats, Pound), emphasizing sleep, dreams, and artifice.
    - *Taxonomic Dimension:* **Affective Mode & Aesthetic Register**.
 
-10. **Macro 10: Romantic Passion, Roses & Aesthetic Lyricism (450 poems, 5.03%):**
+10. **Macro 10: Mountain Roads, Alpine Travel & Homeward Paths (450 poems, 5.03%):**
     - *Constituent Facets:* Facet 2 (Mountain Scenic Meditation), Facet 42 (Eros & Courtly Devotion).
     - *Literary Interpretation:* Explores courtly romantic love, floral rose motifs, and scenic emotional journeys. Represents a core genre archetype of the 19th-century lyric gift-book.
     - *Taxonomic Dimension:* **Affective Mode (Eros) & Motif**.
@@ -133,7 +133,7 @@ The unsupervised Two-Tier pipeline agglomerated {n_facets} granular density face
     - *Literary Interpretation:* Combines acoustic imagery (lyre, song, chimes) with bird symbolism (skylark, nightingale). Explores the self-reflexive trope of the poet as singing bird.
     - *Taxonomic Dimension:* **Motif & Formal Acoustic Register**.
 
-13. **Macro 13: Sacred Devotion, Italianate Sonnets & Calvary Faith (1,025 poems, 11.45%):**
+13. **Macro 13: Seasonal Nature, Flora, Avian Life & Vernal Cycles (1,025 poems, 11.45%):**
     - *Constituent Facets:* 10 member facets spanning seasonal renewal, devotional prayer, and liturgical faith.
     - *Literary Interpretation:* The largest macro pillar corpus-wide. Reflects the overwhelming volume of devotional, liturgical, and biblical verse published across 19th-century Victorian Britain and America.
     - *Taxonomic Dimension:* **Substantive Theme & Affective Mode (Religious Devotion)**.
@@ -328,14 +328,14 @@ The net difference of **996 modeled units** (11.12% of the corpus) between the T
 - **M03: War, Liberty, Abolition & Pioneer Spirit (745 poems, 8.32%):** Scholarly Thematic Match = **T24** (T24: Martial Valor, Battlefield Flame & Conflict, cosine = 0.8546; generic rationale: martial conflict, abolition, and patriotic verse); Computational Nearest Topic = **T24** (T24: Martial Valor, Battlefield Flame & Conflict, cosine = 0.8546).
 - **M04: Italian Renaissance Verse Tragedy & Mythic Drama (447 poems, 4.99%):** Scholarly Thematic Match = **T02** (T02: Chivalric Romance & Verse Saga, cosine = 0.8991; generic rationale: dramatic narrative tragedy and blank-verse myth); Computational Nearest Topic = **T02** (T02: Chivalric Romance & Verse Saga, cosine = 0.8991).
 - **M05: Realist Epitaphs & Victorian Social Satire (703 poems, 7.85%):** Scholarly Thematic Match = **T22** (T22: Modern City, Street Realism & Urban Labor, cosine = 0.8102; generic rationale: urban labor, social critique, and realist epitaphs); Computational Nearest Topic = **T22** (T22: Modern City, Street Realism & Urban Labor, cosine = 0.8102).
-- **M06: Seasonal Pastoral, Orchards & Arboreal Lyric (582 poems, 6.50%):** Scholarly Thematic Match = **T11** (T11: Pastoral Topography, Forest, River & Hills, cosine = 0.6503; generic rationale: seasonal topography and bucolic landscape); Computational Nearest Topic = **T15** (T15: Emotional Inwardness, Heart Sorrow & Hope, cosine = 0.8715).
-- **M07: Nocturne, Cosmos, Mountain Sublime & Waterways (772 poems, 8.62%):** Scholarly Thematic Match = **T16** (T16: Celestial Cosmos, Sun, Stars & Floral Dawn, cosine = 0.6831; generic rationale: mountain sublime, astral bodies, and cosmic vistas); Computational Nearest Topic = **T17** (T17: Nocturnal Elegy, Love, Night & Mortality, cosine = 0.8462).
+- **M06: Spiritual Devotion, Prayer & Folk Hymns (582 poems, 6.50%):** Scholarly Thematic Match = **T11** (T11: Pastoral Topography, Forest, River & Hills, cosine = 0.6503; generic rationale: seasonal topography and bucolic landscape); Computational Nearest Topic = **T15** (T15: Emotional Inwardness, Heart Sorrow & Hope, cosine = 0.8715).
+- **M07: Romantic Love, Youth & Amorous Lyricism (772 poems, 8.62%):** Scholarly Thematic Match = **T16** (T16: Celestial Cosmos, Sun, Stars & Floral Dawn, cosine = 0.6831; generic rationale: mountain sublime, astral bodies, and cosmic vistas); Computational Nearest Topic = **T17** (T17: Nocturnal Elegy, Love, Night & Mortality, cosine = 0.8462).
 - **M08: Oceanic Voyages & Pelagic Maritime (736 poems, 8.22%):** Scholarly Thematic Match = **T05** (T05: Maritime Shore & Coastal Solace, cosine = 0.8499; generic rationale: pelagic voyaging, sea chanties, and littoral coast); Computational Nearest Topic = **T11** (T11: Pastoral Topography, Forest, River & Hills, cosine = 0.8585).
 - **M09: Aesthetic Personas, Decadence & Theatrical Portraiture (801 poems, 8.94%):** Scholarly Thematic Match = **T17** (T17: Nocturnal Elegy, Love, Night & Mortality, cosine = 0.8861; generic rationale: aesthetic personae, nocturnal meditation, and fin-de-siècle decadence); Computational Nearest Topic = **T17** (T17: Nocturnal Elegy, Love, Night & Mortality, cosine = 0.8861).
-- **M10: Romantic Passion, Roses & Aesthetic Lyricism (450 poems, 5.03%):** Scholarly Thematic Match = **T14** (T14: Affective Gaze, Smiles, Sighs & Yearning, cosine = 0.7043; generic rationale: courtly yearning, romantic passion, and floral aesthetic lyricism); Computational Nearest Topic = **T05** (T05: Maritime Shore & Coastal Solace, cosine = 0.8599).
+- **M10: Mountain Roads, Alpine Travel & Homeward Paths (450 poems, 5.03%):** Scholarly Thematic Match = **T14** (T14: Affective Gaze, Smiles, Sighs & Yearning, cosine = 0.7043; generic rationale: courtly yearning, romantic passion, and floral aesthetic lyricism); Computational Nearest Topic = **T05** (T05: Maritime Shore & Coastal Solace, cosine = 0.8599).
 - **M11: Elegiac Mourning, Faith & Memento Mori (482 poems, 5.38%):** Scholarly Thematic Match = **T06** (T06: Mortal Transience, Grave & Somber Horizons, cosine = 0.8926; generic rationale: elegiac mourning, epitaphs, and memento mori); Computational Nearest Topic = **T06** (T06: Mortal Transience, Grave & Somber Horizons, cosine = 0.8926).
 - **M12: Avian Lyric, Harmonious Music & Choral Hymns (501 poems, 5.59%):** Scholarly Thematic Match = **T08** (T08: Lyrical Atmosphere, Spring Breeze & Music, cosine = 0.7130; generic rationale: avian birdsong, pastoral melodies, and choral hymns); Computational Nearest Topic = **T17** (T17: Nocturnal Elegy, Love, Night & Mortality, cosine = 0.7424).
-- **M13: Sacred Devotion, Italianate Sonnets & Calvary Faith (1,025 poems, 11.45%):** Scholarly Thematic Match = **T30** (T30: Transcendental Spirit, Silence & Shadows, cosine = 0.6452; generic rationale: devotional sonnets, Calvary faith, and transcendental prayer); Computational Nearest Topic = **T16** (T16: Celestial Cosmos, Sun, Stars & Floral Dawn, cosine = 0.8700).
+- **M13: Seasonal Nature, Flora, Avian Life & Vernal Cycles (1,025 poems, 11.45%):** Scholarly Thematic Match = **T30** (T30: Transcendental Spirit, Silence & Shadows, cosine = 0.6452; generic rationale: devotional sonnets, Calvary faith, and transcendental prayer); Computational Nearest Topic = **T16** (T16: Celestial Cosmos, Sun, Stars & Floral Dawn, cosine = 0.8700).
 
 - **Semantic Divergence Summary:** Across the 13 macro pillars, the computational nearest neighbor centroid cosine averages **0.8493 ± 0.0402** (population SD = 0.0402, sample SD = 0.0418). In contrast, the cosine similarity across the 13 substantive scholarly correspondences (where generic tradition supersedes purely lexical overlap) averages **0.7817 ± 0.0909** (population SD = 0.0909, sample SD = 0.0946). Exactly 6 macros align with their computational nearest neighbor (M02, M03, M04, M05, M09, M11), whereas 7 macros diverge (M01, M06, M07, M08, M10, M12, M13) due to structural differentiation between affective/thematic tradition in Two-Tier and environmental/situational diction in D-ETM. The full 13×30 pairwise cosine matrix is published in [pipeline_quantitative_alignment_matrix.json](artifacts/pipeline_quantitative_alignment_matrix.json).
 

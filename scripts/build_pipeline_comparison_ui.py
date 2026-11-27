@@ -99,7 +99,7 @@ def build_comparison_markup():
         },
         {
             "mid": "M06",
-            "macro_title": "Seasonal Pastoral, Orchards & Arboreal Lyric",
+            "macro_title": "Spiritual Devotion, Prayer & Folk Hymns",
             "poems": 582,
             "pct": 6.50,
             "facets": 6,
@@ -115,7 +115,7 @@ def build_comparison_markup():
         },
         {
             "mid": "M07",
-            "macro_title": "Nocturne, Cosmos, Mountain Sublime & Waterways",
+            "macro_title": "Romantic Love, Youth & Amorous Lyricism",
             "poems": 772,
             "pct": 8.62,
             "facets": 5,
@@ -163,7 +163,7 @@ def build_comparison_markup():
         },
         {
             "mid": "M10",
-            "macro_title": "Romantic Passion, Roses & Aesthetic Lyricism",
+            "macro_title": "Mountain Roads, Alpine Travel & Homeward Paths",
             "poems": 450,
             "pct": 5.03,
             "facets": 2,
@@ -211,7 +211,7 @@ def build_comparison_markup():
         },
         {
             "mid": "M13",
-            "macro_title": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
+            "macro_title": "Seasonal Nature, Flora, Avian Life & Vernal Cycles",
             "poems": 1025,
             "pct": 11.45,
             "facets": 10,

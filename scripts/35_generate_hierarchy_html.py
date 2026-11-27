@@ -29,14 +29,14 @@ DEFAULT_COLOR_PALETTE = {
     3: {"base": "#F97316", "light": "#FDBA74", "dark": "#C2410C", "family": "Martial & Liberty"},
     4: {"base": "#9333EA", "light": "#E9D5FF", "dark": "#6B21A8", "family": "Tragedy & Drama"},
     5: {"base": "#84CC16", "light": "#BEF264", "dark": "#4D7C0F", "family": "Realism & Satire"},
-    6: {"base": "#10B981", "light": "#6EE7B7", "dark": "#047857", "family": "Nature & Pastoral"},
-    7: {"base": "#0284C7", "light": "#7DD3FC", "dark": "#0369A1", "family": "Cosmos & Waterways"},
+    6: {"base": "#10B981", "light": "#6EE7B7", "dark": "#047857", "family": "Spiritual Devotion & Hymns"},
+    7: {"base": "#0284C7", "light": "#7DD3FC", "dark": "#0369A1", "family": "Romantic Love & Youth"},
     8: {"base": "#0D9488", "light": "#5EEAD4", "dark": "#0F766E", "family": "Maritime Voyages"},
     9: {"base": "#D946EF", "light": "#F5D0FE", "dark": "#A21CAF", "family": "Aestheticism & Decadence"},
-    10: {"base": "#EC4899", "light": "#FBCFE8", "dark": "#BE185D", "family": "Love & Lyric"},
+    10: {"base": "#EC4899", "light": "#FBCFE8", "dark": "#BE185D", "family": "Mountain Roads & Travel"},
     11: {"base": "#8B5CF6", "light": "#C4B5FD", "dark": "#5B21B6", "family": "Devotion & Elegy"},
     12: {"base": "#F59E0B", "light": "#FCD34D", "dark": "#B45309", "family": "Music & Birdsong"},
-    13: {"base": "#4F46E5", "light": "#C7D2FE", "dark": "#3730A3", "family": "Sacred Devotion & Sonnets"},
+    13: {"base": "#4F46E5", "light": "#C7D2FE", "dark": "#3730A3", "family": "Seasonal Nature & Vernal Cycles"},
 }
 
 FACET_DESCRIPTIVE_TITLES = {

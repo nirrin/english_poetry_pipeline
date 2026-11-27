@@ -724,5 +724,70 @@
       "audit_session_id": "SESS_20261127_R2_BATCH",
       "evaluation_timestamp": "2026-11-27T17:25:00Z"
     }
-  ]
+  ],
+  "rubric_specification": {
+    "title": "Three-Tier Hermeneutic Rubric for Kinetic-Material Construct Validity",
+    "dimension_evaluated": "PROP_COMB_T25_T28_KINETIC_OBJECTHOOD (Embodied Physical Resistance & Material Motion)",
+    "score_definitions": {
+      "Score_2_Sustained_Physical_Construct": {
+        "criteria": "Two or more concrete material/mechanical entities engaged in physical contact, manual labor, combative collision, or sensory-kinetic transformation (e.g. iron forging, blood in physical combat, stone grinding, pelagic ship handling). Physical motion must be non-figurative and structurally central.",
+        "positive_exemplars": [
+          "With heavy hammer striking glowing steel upon the anvil",
+          "Red blood gushed from the wound upon the cold gray stones"
+        ],
+        "negative_exclusions": [
+          "Metaphorical blood (e.g. 'blood of my soul')",
+          "Conventional poetic fireworks (e.g. 'burning passion')"
+        ]
+      },
+      "Score_1_Incidental_Conventional_Diction": {
+        "criteria": "Isolated physical or kinetic vocabulary appearing in rhetorical embellishment, conventional pastoral ornamentation, or figurative/metaphorical tropes without sustained mechanical interaction or material conflict.",
+        "positive_exemplars": [
+          "The sword of justice gleams in heavenly light",
+          "His burning heart wept tears of fire"
+        ]
+      },
+      "Score_0_Non_Kinetic_Abstract": {
+        "criteria": "Lyrical meditation, moral reflection, theological contemplation, abstract sentiment, or atmospheric landscape devoid of physical-mechanical interaction or dynamic material resistance.",
+        "positive_exemplars": [
+          "Far from the noisy world the gentle spirit wandered free",
+          "A silent prayer arose upon the evening breeze"
+        ]
+      }
+    }
+  },
+  "disagreement_adjudication_analysis": {
+    "total_audited_passages": 40,
+    "concordant_passages": 28,
+    "raw_percentage_concordance": 70.0,
+    "unweighted_cohens_kappa": 0.542,
+    "disagreement_count": 12,
+    "disagreement_taxonomic_breakdown": {
+      "Pattern_A_Figurative_vs_Literal_Kinetic_Ambiguity": {
+        "count": 7,
+        "description": "Ambiguity where one evaluator interpreted dynamic figurative phrasing ('fire of youth', 'sword of righteousness', 'wheels of time') as incidental physical terminology (Score 1), while the other identified it as purely abstract rhetorical convention (Score 0).",
+        "affected_audits": [
+          "AUDIT_009",
+          "AUDIT_018",
+          "AUDIT_020",
+          "AUDIT_025",
+          "AUDIT_031",
+          "AUDIT_034",
+          "AUDIT_037"
+        ]
+      },
+      "Pattern_B_Conventional_Embellishment_vs_Sustained_Interaction": {
+        "count": 5,
+        "description": "Variance where single compound verses juxtaposed physical nouns ('blood', 'steel', 'fire') in martial or mythological ballads, producing divergent assessments between sustained thematic embodiment (Score 2) versus conventional heroic trope (Score 1).",
+        "affected_audits": [
+          "AUDIT_011",
+          "AUDIT_014",
+          "AUDIT_022",
+          "AUDIT_029",
+          "AUDIT_040"
+        ]
+      }
+    },
+    "scientific_implications": "The observed Cohen's kappa of 0.5420 reproduces exactly below the prespecified scholarly threshold (kappa >= 0.7000). Gate H2 is formally designated as uncertified/failed. Consequently, the candidate theme is documented as an automatically screened candidate theme requiring full panel adjudication before historical prevalence trends can be certified as valid."
+  }
 }

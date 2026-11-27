@@ -18,94 +18,94 @@
 <g id="donut_panel" transform="translate(60, 110)">
   <rect width="1280" height="1210" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" filter="url(#shadow)"/>
 <g id="donut_chart">
-  <path d="M 640.00 155.00 A 450 450 0 0 1 936.53 266.52 L 814.62 405.67 A 265 265 0 0 0 640.00 340.00 Z" fill="#4F46E5" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="13"><title>Macro 13: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith
+  <path d="M 640.00 155.00 A 450 450 0 0 1 936.53 266.52 L 814.62 405.67 A 265 265 0 0 0 640.00 340.00 Z" fill="#4F46E5" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="13"><title>Macro 13: Seasonal Nature, Flora, Avian Life &amp; Vernal Cycles
 Keywords: Wind / Spring / Bird
 Primary Poems: 1,025 (11.4%)
-Corpus Prior Pr: 0.0907
+Corpus Prior Pr: 0.1145
 Intra-Pillar Cohesion: 0.7982
 Nearest Competing Distance: 0.0998
 Member Granular Facets: 10</title></path>
-  <path d="M 950.21 258.23 A 450 450 0 0 1 1090.99 490.56 L 911.21 534.20 A 265 265 0 0 0 828.31 397.38 Z" fill="#E11D48" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="1"><title>Macro 1: Chivalric Romance, Epic Myth &amp; Narrative Saga
+  <path d="M 950.21 258.23 A 450 450 0 0 1 1090.99 490.56 L 911.21 534.20 A 265 265 0 0 0 828.31 397.38 Z" fill="#E11D48" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="1"><title>Macro 1: Chivalric Romance &amp; Dramatic Character Ballads
 Keywords: Lady / James / Ford
 Primary Poems: 874 (9.8%)
-Corpus Prior Pr: 0.0867
+Corpus Prior Pr: 0.0976
 Intra-Pillar Cohesion: 0.8679
 Nearest Competing Distance: 0.1437
 Member Granular Facets: 3</title></path>
   <path d="M 1077.30 498.85 A 450 450 0 0 1 1062.82 759.03 L 888.99 695.70 A 265 265 0 0 0 897.52 542.49 Z" fill="#B45309" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="2"><title>Macro 2: Dialect, Oral Ballad &amp; Vernacular Monologue
 Keywords: Spoon / Letter / Poet
 Primary Poems: 837 (9.3%)
-Corpus Prior Pr: 0.0853
+Corpus Prior Pr: 0.0935
 Intra-Pillar Cohesion: 0.8273
 Nearest Competing Distance: 0.1245
 Member Granular Facets: 2</title></path>
-  <path d="M 1062.82 759.03 A 450 450 0 0 1 915.81 960.57 L 802.42 814.39 A 265 265 0 0 0 888.99 695.70 Z" fill="#D946EF" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="9"><title>Macro 9: Aesthetic Personas, Decadence &amp; Theatrical Portraiture
+  <path d="M 1062.82 759.03 A 450 450 0 0 1 915.81 960.57 L 802.42 814.39 A 265 265 0 0 0 888.99 695.70 Z" fill="#D946EF" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="9"><title>Macro 9: Aesthetic Personas, Nocturnal Reverie &amp; Decadence
 Keywords: Moon / Night / Osseo
 Primary Poems: 801 (8.9%)
-Corpus Prior Pr: 0.0822
+Corpus Prior Pr: 0.0894
 Intra-Pillar Cohesion: 0.8133
 Nearest Competing Distance: 0.1039
 Member Granular Facets: 5</title></path>
-  <path d="M 915.81 960.57 A 450 450 0 0 1 693.03 1051.86 L 671.23 868.15 A 265 265 0 0 0 802.42 814.39 Z" fill="#0284C7" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="7"><title>Macro 7: Nocturne, Cosmos, Mountain Sublime &amp; Waterways
+  <path d="M 915.81 960.57 A 450 450 0 0 1 693.03 1051.86 L 671.23 868.15 A 265 265 0 0 0 802.42 814.39 Z" fill="#0284C7" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="7"><title>Macro 7: Romantic Love, Youth &amp; Amorous Lyricism
 Keywords: Love / Youth / Year
 Primary Poems: 772 (8.6%)
-Corpus Prior Pr: 0.0799
+Corpus Prior Pr: 0.0862
 Intra-Pillar Cohesion: 0.8296
 Nearest Competing Distance: 0.0914
 Member Granular Facets: 5</title></path>
-  <path d="M 693.03 1051.86 A 450 450 0 0 1 462.84 1018.66 L 535.67 848.60 A 265 265 0 0 0 671.23 868.15 Z" fill="#F97316" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="3"><title>Macro 3: War, Liberty, Abolition &amp; Pioneer Spirit
+  <path d="M 693.03 1051.86 A 450 450 0 0 1 462.84 1018.66 L 535.67 848.60 A 265 265 0 0 0 671.23 868.15 Z" fill="#F97316" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="3"><title>Macro 3: War, Liberty, Abolition &amp; Martial Patriotism
 Keywords: Soldier / Freedom / States
 Primary Poems: 745 (8.3%)
-Corpus Prior Pr: 0.0819
+Corpus Prior Pr: 0.0832
 Intra-Pillar Cohesion: 0.8217
 Nearest Competing Distance: 0.1237
 Member Granular Facets: 3</title></path>
   <path d="M 462.84 1018.66 A 450 450 0 0 1 281.68 877.22 L 428.99 765.31 A 265 265 0 0 0 535.67 848.60 Z" fill="#0D9488" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="8"><title>Macro 8: Oceanic Voyages &amp; Pelagic Maritime
 Keywords: Sea / Ship / Waves
 Primary Poems: 736 (8.2%)
-Corpus Prior Pr: 0.0832
+Corpus Prior Pr: 0.0822
 Intra-Pillar Cohesion: 0.9110
 Nearest Competing Distance: 0.1676
 Member Granular Facets: 2</title></path>
   <path d="M 281.68 877.22 A 450 450 0 0 1 195.50 675.12 L 378.24 646.29 A 265 265 0 0 0 428.99 765.31 Z" fill="#84CC16" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="5"><title>Macro 5: Realist Epitaphs &amp; Victorian Social Satire
 Keywords: Person / Dont / Wolf
 Primary Poems: 703 (7.8%)
-Corpus Prior Pr: 0.0764
+Corpus Prior Pr: 0.0785
 Intra-Pillar Cohesion: 0.8121
 Nearest Competing Distance: 0.1240
 Member Granular Facets: 4</title></path>
-  <path d="M 195.50 675.12 A 450 450 0 0 1 204.21 492.82 L 383.37 538.94 A 265 265 0 0 0 378.24 646.29 Z" fill="#10B981" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="6"><title>Macro 6: Seasonal Pastoral, Orchards &amp; Arboreal Lyric
+  <path d="M 195.50 675.12 A 450 450 0 0 1 204.21 492.82 L 383.37 538.94 A 265 265 0 0 0 378.24 646.29 Z" fill="#10B981" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="6"><title>Macro 6: Spiritual Devotion, Prayer &amp; Folk Hymns
 Keywords: God / Prayer / Fiddler
 Primary Poems: 582 (6.5%)
-Corpus Prior Pr: 0.0702
+Corpus Prior Pr: 0.0650
 Intra-Pillar Cohesion: 0.8358
 Nearest Competing Distance: 0.0914
 Member Granular Facets: 6</title></path>
-  <path d="M 204.21 492.82 A 450 450 0 0 1 269.41 349.73 L 421.76 454.67 A 265 265 0 0 0 383.37 538.94 Z" fill="#F59E0B" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="12"><title>Macro 12: Avian Lyric, Harmonious Music &amp; Choral Hymns
+  <path d="M 204.21 492.82 A 450 450 0 0 1 269.41 349.73 L 421.76 454.67 A 265 265 0 0 0 383.37 538.94 Z" fill="#F59E0B" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="12"><title>Macro 12: Harmonious Song, Choral Bells &amp; Festive Music
 Keywords: Music / Christmas / Song
 Primary Poems: 501 (5.6%)
-Corpus Prior Pr: 0.0670
+Corpus Prior Pr: 0.0559
 Intra-Pillar Cohesion: 0.8337
 Nearest Competing Distance: 0.1225
 Member Granular Facets: 2</title></path>
-  <path d="M 269.41 349.73 A 450 450 0 0 1 375.04 241.28 L 483.97 390.81 A 265 265 0 0 0 421.76 454.67 Z" fill="#8B5CF6" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="11"><title>Macro 11: Elegiac Mourning, Faith &amp; Memento Mori
+  <path d="M 269.41 349.73 A 450 450 0 0 1 375.04 241.28 L 483.97 390.81 A 265 265 0 0 0 421.76 454.67 Z" fill="#8B5CF6" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="11"><title>Macro 11: Elegiac Mourning, Bereavement &amp; Memento Mori
 Keywords: House / Dead / Return
 Primary Poems: 482 (5.4%)
-Corpus Prior Pr: 0.0667
+Corpus Prior Pr: 0.0538
 Intra-Pillar Cohesion: 0.8281
 Nearest Competing Distance: 0.1035
 Member Granular Facets: 3</title></path>
-  <path d="M 375.04 241.28 A 450 450 0 0 1 501.21 176.94 L 558.27 352.92 A 265 265 0 0 0 483.97 390.81 Z" fill="#EC4899" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="10"><title>Macro 10: Romantic Passion, Roses &amp; Aesthetic Lyricism
+  <path d="M 375.04 241.28 A 450 450 0 0 1 501.21 176.94 L 558.27 352.92 A 265 265 0 0 0 483.97 390.81 Z" fill="#EC4899" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="10"><title>Macro 10: Mountain Roads, Alpine Travel &amp; Homeward Paths
 Keywords: Hills / Home / Road
 Primary Poems: 450 (5.0%)
-Corpus Prior Pr: 0.0655
+Corpus Prior Pr: 0.0503
 Intra-Pillar Cohesion: 0.8635
 Nearest Competing Distance: 0.0998
 Member Granular Facets: 2</title></path>
   <path d="M 501.21 176.94 A 450 450 0 0 1 640.00 155.00 L 640.00 340.00 A 265 265 0 0 0 558.27 352.92 Z" fill="#9333EA" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="4"><title>Macro 4: Italian Renaissance Verse Tragedy &amp; Mythic Drama
 Keywords: Human / King / Beatrice
 Primary Poems: 447 (5.0%)
-Corpus Prior Pr: 0.0645
+Corpus Prior Pr: 0.0499
 Intra-Pillar Cohesion: 0.8503
 Nearest Competing Distance: 0.1240
 Member Granular Facets: 3</title></path>
@@ -147,20 +147,20 @@ Member Granular Facets: 3</title></path>
   <text x="900" y="118" font-size="11.5" font-weight="700" fill="#94A3B8" text-anchor="end">Prior Pr(M)</text>
   <g class="table-row-group" data-macro-id="13">
     <circle cx="45" cy="166" r="7" fill="#4F46E5"/>
-    <text x="65" y="170" font-size="13" font-weight="700" fill="#F8FAFC">M13: Sacred Devotion, Italianate Sonnet...</text>
+    <text x="65" y="170" font-size="13" font-weight="700" fill="#F8FAFC">M13: Seasonal Nature, Flora, Avian Life...</text>
     <text x="65" y="190" font-size="11" font-weight="500" fill="#C7D2FE">[Wind / Spring / Bird]</text>
     <text x="580" y="174" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">1,025</text>
     <text x="730" y="174" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">11.4%</text>
-    <text x="900" y="174" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0907</text>
+    <text x="900" y="174" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.1145</text>
     <line x1="25" y1="204" x2="935" y2="204" stroke="#1E293B" stroke-width="0.8"/>
   </g>
   <g class="table-row-group" data-macro-id="1">
     <circle cx="45" cy="242" r="7" fill="#E11D48"/>
-    <text x="65" y="246" font-size="13" font-weight="700" fill="#F8FAFC">M1: Chivalric Romance, Epic Myth &amp; Nar...</text>
+    <text x="65" y="246" font-size="13" font-weight="700" fill="#F8FAFC">M1: Chivalric Romance &amp; Dramatic Chara...</text>
     <text x="65" y="266" font-size="11" font-weight="500" fill="#FECDD3">[Lady / James / Ford]</text>
     <text x="580" y="250" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">874</text>
     <text x="730" y="250" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">9.8%</text>
-    <text x="900" y="250" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0867</text>
+    <text x="900" y="250" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0976</text>
     <line x1="25" y1="280" x2="935" y2="280" stroke="#1E293B" stroke-width="0.8"/>
   </g>
   <g class="table-row-group" data-macro-id="2">
@@ -169,34 +169,34 @@ Member Granular Facets: 3</title></path>
     <text x="65" y="342" font-size="11" font-weight="500" fill="#FDE68A">[Spoon / Letter / Poet]</text>
     <text x="580" y="326" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">837</text>
     <text x="730" y="326" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">9.3%</text>
-    <text x="900" y="326" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0853</text>
+    <text x="900" y="326" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0935</text>
     <line x1="25" y1="356" x2="935" y2="356" stroke="#1E293B" stroke-width="0.8"/>
   </g>
   <g class="table-row-group" data-macro-id="9">
     <circle cx="45" cy="394" r="7" fill="#D946EF"/>
-    <text x="65" y="398" font-size="13" font-weight="700" fill="#F8FAFC">M9: Aesthetic Personas, Decadence &amp; Th...</text>
+    <text x="65" y="398" font-size="13" font-weight="700" fill="#F8FAFC">M9: Aesthetic Personas, Nocturnal Reve...</text>
     <text x="65" y="418" font-size="11" font-weight="500" fill="#F5D0FE">[Moon / Night / Osseo]</text>
     <text x="580" y="402" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">801</text>
     <text x="730" y="402" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">8.9%</text>
-    <text x="900" y="402" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0822</text>
+    <text x="900" y="402" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0894</text>
     <line x1="25" y1="432" x2="935" y2="432" stroke="#1E293B" stroke-width="0.8"/>
   </g>
   <g class="table-row-group" data-macro-id="7">
     <circle cx="45" cy="470" r="7" fill="#0284C7"/>
-    <text x="65" y="474" font-size="13" font-weight="700" fill="#F8FAFC">M7: Nocturne, Cosmos, Mountain Sublime...</text>
+    <text x="65" y="474" font-size="13" font-weight="700" fill="#F8FAFC">M7: Romantic Love, Youth &amp; Amorous Lyr...</text>
     <text x="65" y="494" font-size="11" font-weight="500" fill="#BAE6FD">[Love / Youth / Year]</text>
     <text x="580" y="478" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">772</text>
     <text x="730" y="478" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">8.6%</text>
-    <text x="900" y="478" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0799</text>
+    <text x="900" y="478" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0862</text>
     <line x1="25" y1="508" x2="935" y2="508" stroke="#1E293B" stroke-width="0.8"/>
   </g>
   <g class="table-row-group" data-macro-id="3">
     <circle cx="45" cy="546" r="7" fill="#F97316"/>
-    <text x="65" y="550" font-size="13" font-weight="700" fill="#F8FAFC">M3: War, Liberty, Abolition &amp; Pioneer ...</text>
+    <text x="65" y="550" font-size="13" font-weight="700" fill="#F8FAFC">M3: War, Liberty, Abolition &amp; Martial ...</text>
     <text x="65" y="570" font-size="11" font-weight="500" fill="#FED7AA">[Soldier / Freedom / States]</text>
     <text x="580" y="554" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">745</text>
     <text x="730" y="554" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">8.3%</text>
-    <text x="900" y="554" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0819</text>
+    <text x="900" y="554" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0832</text>
     <line x1="25" y1="584" x2="935" y2="584" stroke="#1E293B" stroke-width="0.8"/>
   </g>
   <g class="table-row-group" data-macro-id="8">
@@ -205,7 +205,7 @@ Member Granular Facets: 3</title></path>
     <text x="65" y="646" font-size="11" font-weight="500" fill="#99F6E4">[Sea / Ship / Waves]</text>
     <text x="580" y="630" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">736</text>
     <text x="730" y="630" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">8.2%</text>
-    <text x="900" y="630" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0832</text>
+    <text x="900" y="630" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0822</text>
     <line x1="25" y1="660" x2="935" y2="660" stroke="#1E293B" stroke-width="0.8"/>
   </g>
   <g class="table-row-group" data-macro-id="5">
@@ -214,43 +214,43 @@ Member Granular Facets: 3</title></path>
     <text x="65" y="722" font-size="11" font-weight="500" fill="#D9F99D">[Person / Dont / Wolf]</text>
     <text x="580" y="706" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">703</text>
     <text x="730" y="706" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">7.8%</text>
-    <text x="900" y="706" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0764</text>
+    <text x="900" y="706" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0785</text>
     <line x1="25" y1="736" x2="935" y2="736" stroke="#1E293B" stroke-width="0.8"/>
   </g>
   <g class="table-row-group" data-macro-id="6">
     <circle cx="45" cy="774" r="7" fill="#10B981"/>
-    <text x="65" y="778" font-size="13" font-weight="700" fill="#F8FAFC">M6: Seasonal Pastoral, Orchards &amp; Arbo...</text>
+    <text x="65" y="778" font-size="13" font-weight="700" fill="#F8FAFC">M6: Spiritual Devotion, Prayer &amp; Folk ...</text>
     <text x="65" y="798" font-size="11" font-weight="500" fill="#A7F3D0">[God / Prayer / Fiddler]</text>
     <text x="580" y="782" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">582</text>
     <text x="730" y="782" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">6.5%</text>
-    <text x="900" y="782" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0702</text>
+    <text x="900" y="782" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0650</text>
     <line x1="25" y1="812" x2="935" y2="812" stroke="#1E293B" stroke-width="0.8"/>
   </g>
   <g class="table-row-group" data-macro-id="12">
     <circle cx="45" cy="850" r="7" fill="#F59E0B"/>
-    <text x="65" y="854" font-size="13" font-weight="700" fill="#F8FAFC">M12: Avian Lyric, Harmonious Music &amp; Ch...</text>
+    <text x="65" y="854" font-size="13" font-weight="700" fill="#F8FAFC">M12: Harmonious Song, Choral Bells &amp; Fe...</text>
     <text x="65" y="874" font-size="11" font-weight="500" fill="#FDE68A">[Music / Christmas / Song]</text>
     <text x="580" y="858" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">501</text>
     <text x="730" y="858" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">5.6%</text>
-    <text x="900" y="858" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0670</text>
+    <text x="900" y="858" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0559</text>
     <line x1="25" y1="888" x2="935" y2="888" stroke="#1E293B" stroke-width="0.8"/>
   </g>
   <g class="table-row-group" data-macro-id="11">
     <circle cx="45" cy="926" r="7" fill="#8B5CF6"/>
-    <text x="65" y="930" font-size="13" font-weight="700" fill="#F8FAFC">M11: Elegiac Mourning, Faith &amp; Memento ...</text>
+    <text x="65" y="930" font-size="13" font-weight="700" fill="#F8FAFC">M11: Elegiac Mourning, Bereavement &amp; Me...</text>
     <text x="65" y="950" font-size="11" font-weight="500" fill="#DDD6FE">[House / Dead / Return]</text>
     <text x="580" y="934" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">482</text>
     <text x="730" y="934" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">5.4%</text>
-    <text x="900" y="934" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0667</text>
+    <text x="900" y="934" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0538</text>
     <line x1="25" y1="964" x2="935" y2="964" stroke="#1E293B" stroke-width="0.8"/>
   </g>
   <g class="table-row-group" data-macro-id="10">
     <circle cx="45" cy="1002" r="7" fill="#EC4899"/>
-    <text x="65" y="1006" font-size="13" font-weight="700" fill="#F8FAFC">M10: Romantic Passion, Roses &amp; Aestheti...</text>
+    <text x="65" y="1006" font-size="13" font-weight="700" fill="#F8FAFC">M10: Mountain Roads, Alpine Travel &amp; Ho...</text>
     <text x="65" y="1026" font-size="11" font-weight="500" fill="#FBCFE8">[Hills / Home / Road]</text>
     <text x="580" y="1010" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">450</text>
     <text x="730" y="1010" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">5.0%</text>
-    <text x="900" y="1010" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0655</text>
+    <text x="900" y="1010" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0503</text>
     <line x1="25" y1="1040" x2="935" y2="1040" stroke="#1E293B" stroke-width="0.8"/>
   </g>
   <g class="table-row-group" data-macro-id="4">
@@ -259,7 +259,7 @@ Member Granular Facets: 3</title></path>
     <text x="65" y="1102" font-size="11" font-weight="500" fill="#E9D5FF">[Human / King / Beatrice]</text>
     <text x="580" y="1086" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">447</text>
     <text x="730" y="1086" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">5.0%</text>
-    <text x="900" y="1086" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0645</text>
+    <text x="900" y="1086" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0499</text>
   </g>
 </g>
 </svg>

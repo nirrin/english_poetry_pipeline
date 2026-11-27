@@ -34,14 +34,14 @@ COLOR_PALETTE = {
     3: {"base": "#F97316", "light": "#FED7AA", "name": "War, Liberty & Pioneers"},
     4: {"base": "#9333EA", "light": "#E9D5FF", "name": "Italian Verse Tragedy"},
     5: {"base": "#84CC16", "light": "#D9F99D", "name": "Realist Epitaphs & Satire"},
-    6: {"base": "#10B981", "light": "#A7F3D0", "name": "Seasonal Pastoral & Orchards"},
-    7: {"base": "#0284C7", "light": "#BAE6FD", "name": "Nocturne, Cosmos & Waters"},
+    6: {"base": "#10B981", "light": "#A7F3D0", "name": "Spiritual Devotion & Folk Hymns"},
+    7: {"base": "#0284C7", "light": "#BAE6FD", "name": "Romantic Love & Youth"},
     8: {"base": "#0D9488", "light": "#99F6E4", "name": "Oceanic Maritime Voyages"},
     9: {"base": "#D946EF", "light": "#F5D0FE", "name": "Aestheticism & Decadence"},
-    10: {"base": "#EC4899", "light": "#FBCFE8", "name": "Romantic Passion & Roses"},
+    10: {"base": "#EC4899", "light": "#FBCFE8", "name": "Mountain Roads & Alpine Travel"},
     11: {"base": "#8B5CF6", "light": "#DDD6FE", "name": "Elegiac Mourning & Faith"},
     12: {"base": "#F59E0B", "light": "#FDE68A", "name": "Avian Lyric & Melody"},
-    13: {"base": "#4F46E5", "light": "#C7D2FE", "name": "Sacred Devotion & Sonnets"},
+    13: {"base": "#4F46E5", "light": "#C7D2FE", "name": "Seasonal Nature & Vernal Cycles"},
 }
 
 TOTAL_POEMS = df_macro["poem_count"].sum()
