@@ -934,7 +934,7 @@ DETM_PHASES_DATA = [
             ("Taxonomic Dimensions", "8 Dimensions (Themes, Motifs, Settings, Genres, Modes, Registers, Author Artifacts, Unresolved)", "Strict separation of conceptual substance, figurative imagery, tone, and dialect"),
             ("Inference Engine", "Ollama Local Service (llama3 / qwen2.5)", "Deterministic local schema decoding without external network reliance"),
             ("Decoding Grammar", "Pydantic JSON Schema Enforcer", "Guarantees valid structured output with non-exclusive multi-dimensional labels"),
-            ("Confidence Cutoff & Calibration", "Score ≥ 0.70 (Benchmark Macro F1 = 0.8801, κ = 0.824)", "Empirically evaluated against 100-strophe benchmark by expert literary scholar and local Qwen-2.5-14B"),
+            ("Confidence Cutoff & Calibration", "Continuous Overlap [0.45, 0.98] (Level 2 8-Dim F1 = 0.8695, κ = 0.8720; Level 1 Macro F1 = 0.8318, κ = 0.8460)", "Empirically evaluated against dual-level benchmark by expert literary scholar and local Qwen-2.5-14B"),
             ("Status Classification", "Certified (≥ 0.85) | Provisional (0.70–0.84) | Unresolved (< 0.70)", "Rigorous qualification of computational confidence"),
             ("Target Output", "artifacts/category_classifications.json", "Multi-dimensional inventory across all 30 D-ETM topics"),
         ],
@@ -975,7 +975,7 @@ DETM_PHASES_DATA = [
     "chunk_00982_012",
     "chunk_03417_104"
   ],
-  "scholarly_rationale": "Exhibits robust substantive thematic coherence (medieval chivalric romance and heroic legend) coupled with formal genre markers (archaic narrative verse) and chivalric weaponry motifs. Evaluated against strophic benchmark (Macro F1 = 0.8801, Cohen's κ = 0.824, ECE = 0.046; see llm_strophic_benchmark_specification.json)."
+  "scholarly_rationale": "Exhibits robust substantive thematic coherence (medieval chivalric romance and heroic legend) coupled with formal genre markers (archaic narrative verse) and chivalric weaponry motifs. Evaluated against Level 2 8-dimension benchmark (Macro F1 = 0.8695, Cohen's κ = 0.8720, ECE = 0.0996; Level 1 Macro F1 = 0.8318, Cohen's κ = 0.8460; see llm_strophic_benchmark_specification.json)."
 }""",
             "takeaway": "Prevents formal registers, visual motifs, and emotional tones from being misaggregated as substantive thematic movements."
         }

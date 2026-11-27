@@ -1364,12 +1364,12 @@ def main():
         if src.exists():
             shutil.copy2(src, artifacts_dir / src.name)
 
-    # Apply latest Review Version 13 updates (benchmarks, H2 pilot, Dirichlet null, macro keywords)
+    # Apply latest Review Version 14 updates (provenance, 8-dim nonredundant benchmark, dating, blind H2 audit, taxonomy)
     import importlib.util
-    v13_spec = importlib.util.spec_from_file_location("generate_review_v13_resolutions", ROOT / "scripts/generate_review_v13_resolutions.py")
-    v13_mod = importlib.util.module_from_spec(v13_spec)
-    v13_spec.loader.exec_module(v13_mod)
-    v13_mod.main()
+    v14_spec = importlib.util.spec_from_file_location("generate_review_v14_resolutions", ROOT / "scripts/generate_review_v14_resolutions.py")
+    v14_mod = importlib.util.module_from_spec(v14_spec)
+    v14_spec.loader.exec_module(v14_mod)
+    v14_mod.main()
 
     # Master list of all evidence artifacts
     artifact_filenames = [
@@ -1397,6 +1397,8 @@ def main():
         "llm_strophic_benchmark_annotations.json",
         "llm_strophic_benchmark_dimension_evaluations.csv",
         "llm_strophic_benchmark_dimension_evaluations.json",
+        "llm_benchmark_raw_inference_log.json",
+        "gate_h2_blind_human_audit_report.json",
         "topic_cooccurrence_joint_centrality_evidence.json",
         "unit_of_analysis_sensitivity_analysis.json",
         "technical_glossary_terms.json",

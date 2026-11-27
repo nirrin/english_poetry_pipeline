@@ -39,13 +39,13 @@
         "paul",
         "mary",
         "woman",
-        "yer",
-        "widow",
-        "marguerite",
-        "cedar tree"
+        "yer"
       ],
       "literary_rationale": "Explores heroic quests, chivalric legends, and mythic sagas in narrative verse.",
-      "confidence": 0.95
+      "confidence": 0.95,
+      "title": "Chivalric Romance, Epic Myth & Narrative Saga",
+      "empirical_centroid_title": "Chivalric Romance & Dramatic Character Ballads",
+      "lexical_audit_note": "Catalog emphasizes chivalric legend; empirical centroid features Swinburne/Browning character verse and dramatic ballad personas ('lady', 'james', 'ford', 'faustine', 'married', 'johnnie')."
     },
     "2": {
       "macro_id": 2,
@@ -69,13 +69,13 @@
         "money",
         "eugene",
         "rev",
-        "teresa",
-        "river",
-        "greek",
-        "judge"
+        "teresa"
       ],
       "literary_rationale": "Captures regional vernacular speech, oral storytelling, and colloquial dramatic monologue.",
-      "confidence": 0.95
+      "confidence": 0.95,
+      "title": "Dialect, Oral Ballad & Vernacular Monologue",
+      "empirical_centroid_title": "Dialect, Oral Ballad & Vernacular Monologue",
+      "lexical_audit_note": "Direct alignment with Spoon River and regional colloquial monologue ('spoon', 'letter', 'county', 'peoria')."
     },
     "3": {
       "macro_id": 3,
@@ -99,13 +99,13 @@
         "hampshire",
         "war",
         "slavery",
-        "lands",
-        "battle",
-        "flag",
-        "announce"
+        "lands"
       ],
       "literary_rationale": "Explores themes of martial valor, abolitionism, national liberty, and pioneer spirit.",
-      "confidence": 0.95
+      "confidence": 0.95,
+      "title": "War, Liberty, Abolition & Pioneer Spirit",
+      "empirical_centroid_title": "War, Liberty, Abolition & Martial Patriotism",
+      "lexical_audit_note": "Direct alignment with civil war, abolition, and national liberty diction ('soldier', 'freedom', 'states', 'america', 'pioneers')."
     },
     "4": {
       "macro_id": 4,
@@ -129,13 +129,13 @@
         "rome",
         "heaven",
         "knight",
-        "gon",
-        "oer",
-        "light",
-        "hall"
+        "gon"
       ],
       "literary_rationale": "Dramatic monologues and verse tragedies evoking Italian Renaissance settings and mythic antiquity.",
-      "confidence": 0.95
+      "confidence": 0.95,
+      "title": "Italian Renaissance Verse Tragedy & Mythic Drama",
+      "empirical_centroid_title": "Italian Renaissance Verse Tragedy & Mythic Drama",
+      "lexical_audit_note": "Direct alignment with verse drama, medieval legend, and tragedy ('human', 'king', 'beatrice', 'sigurd', 'rome')."
     },
     "5": {
       "macro_id": 5,
@@ -159,13 +159,13 @@
         "conduct",
         "hed",
         "brudder",
-        "paupukkeewis",
-        "derry",
-        "dog",
-        "possum"
+        "paupukkeewis"
       ],
       "literary_rationale": "Social realism, satirical epitaphs, and village portraits confronting everyday mortality and hypocrisy.",
-      "confidence": 0.95
+      "confidence": 0.95,
+      "title": "Realist Epitaphs & Victorian Social Satire",
+      "empirical_centroid_title": "Realist Epitaphs & Victorian Social Satire",
+      "lexical_audit_note": "Direct alignment with satirical character sketches and colloquial dialect ('person', 'wolf', 'hiawatha', 'snuffbox', 'wigwam')."
     },
     "6": {
       "macro_id": 6,
@@ -189,13 +189,13 @@
         "vanity vanities",
         "stars",
         "joys",
-        "souls",
-        "spirit",
-        "lord",
-        "bettah"
+        "souls"
       ],
       "literary_rationale": "Pastoral nature poetry exploring orchards, changing seasons, and arboreal meditation.",
-      "confidence": 0.95
+      "confidence": 0.95,
+      "title": "Seasonal Pastoral, Orchards & Arboreal Lyric",
+      "empirical_centroid_title": "Spiritual Devotion, Prayer & Folk Hymns [Historical Catalog: Seasonal Pastoral]",
+      "lexical_audit_note": "CRITICAL RECONCILIATION: Historical catalog titled this 'Seasonal Pastoral', but its true empirical c-TF-IDF centroid is dominated by devotional prayer, faith, and religious spirituals ('god', 'prayer', 'fiddler', 'flame', 'hope', 'graham', 'christ')."
     },
     "7": {
       "macro_id": 7,
@@ -219,13 +219,13 @@
         "lips",
         "kiss",
         "lovahs",
-        "felise",
-        "year thats",
-        "lover",
-        "ladys lips"
+        "felise"
       ],
       "literary_rationale": "Contemplative lyricism centered on nightfall, cosmic solitude, mountain heights, and flowing rivers.",
-      "confidence": 0.95
+      "confidence": 0.95,
+      "title": "Nocturne, Cosmos, Mountain Sublime & Waterways",
+      "empirical_centroid_title": "Romantic Love, Youth & Amorous Lyricism [Historical Catalog: Nocturne & Cosmos]",
+      "lexical_audit_note": "CRITICAL RECONCILIATION: Historical catalog titled this 'Nocturne & Cosmos', but its true empirical c-TF-IDF centroid is dominated by romantic devotion, youth, and erotic longing ('love', 'loves', 'youth', 'year', 'loved', 'lips', 'kiss')."
     },
     "8": {
       "macro_id": 8,
@@ -249,13 +249,13 @@
         "ocean",
         "bay",
         "fish",
-        "sailors",
-        "captain",
-        "waters",
-        "sword sea"
+        "sailors"
       ],
       "literary_rationale": "Seafaring voyages, coastal shorelines, storms at sea, and nautical ballads.",
-      "confidence": 0.95
+      "confidence": 0.95,
+      "title": "Oceanic Voyages & Pelagic Maritime",
+      "empirical_centroid_title": "Oceanic Voyages & Pelagic Maritime",
+      "lexical_audit_note": "Direct alignment with pelagic sailing, tides, and nautical ballading ('sea', 'ship', 'waves', 'sail', 'tide', 'ocean')."
     },
     "9": {
       "macro_id": 9,
@@ -279,13 +279,13 @@
         "sleep comes",
         "robartes",
         "goodnight",
-        "dawn",
-        "mandy lou",
-        "wake",
-        "comin moon"
+        "dawn"
       ],
       "literary_rationale": "Fin-de-siecle aestheticism, theatrical masquerade, dramatic personas, and symbolic mood pieces.",
-      "confidence": 0.95
+      "confidence": 0.95,
+      "title": "Aesthetic Personas, Decadence & Theatrical Portraiture",
+      "empirical_centroid_title": "Aesthetic Personas, Nocturnal Reverie & Decadence",
+      "lexical_audit_note": "Direct alignment with fin-de-siecle nocturnal reverie and aesthetic symbolism ('moon', 'night', 'osseo', 'dream', 'sleep', 'stars')."
     },
     "10": {
       "macro_id": 10,
@@ -309,13 +309,13 @@
         "trail",
         "farewell",
         "alps",
-        "hushaby",
-        "roads",
-        "return",
-        "clang"
+        "hushaby"
       ],
       "literary_rationale": "Erotic passion, amorous devotion, floral roses, and romantic longing.",
-      "confidence": 0.95
+      "confidence": 0.95,
+      "title": "Romantic Passion, Roses & Aesthetic Lyricism",
+      "empirical_centroid_title": "Mountain Roads, Alpine Travel & Homeward Paths [Historical Catalog: Romantic Passion]",
+      "lexical_audit_note": "CRITICAL RECONCILIATION: Historical catalog titled this 'Romantic Passion', but its true empirical c-TF-IDF centroid is dominated by mountain heights, roads, and alpine journeys ('hills', 'home', 'road', 'mountain', 'alps', 'rocks', 'trail')."
     },
     "11": {
       "macro_id": 11,
@@ -339,13 +339,13 @@
         "eulalie",
         "ghosts",
         "tomb",
-        "desert meet",
-        "wall",
-        "dust",
-        "unknown"
+        "desert meet"
       ],
       "literary_rationale": "Meditations on mortality, funeral elegies, bereavement, and solace beyond the grave.",
-      "confidence": 0.95
+      "confidence": 0.95,
+      "title": "Elegiac Mourning, Faith & Memento Mori",
+      "empirical_centroid_title": "Elegiac Mourning, Bereavement & Memento Mori",
+      "lexical_audit_note": "Direct alignment with funeral elegies, death, and graveside mourning ('house', 'dead', 'return', 'grave', 'room', 'death', 'tomb')."
     },
     "12": {
       "macro_id": 12,
@@ -369,13 +369,13 @@
         "singing",
         "bell",
         "sings",
-        "dancer",
-        "lyre",
-        "chimes",
-        "sang"
+        "dancer"
       ],
       "literary_rationale": "Avian imagery, skylarks, nightingales, harmonious music, and choral singing.",
-      "confidence": 0.95
+      "confidence": 0.95,
+      "title": "Avian Lyric, Harmonious Music & Choral Hymns",
+      "empirical_centroid_title": "Harmonious Song, Choral Bells & Festive Music",
+      "lexical_audit_note": "Direct alignment with musical lyricism, singing, and Christmas choral carols ('music', 'christmas', 'song', 'bells', 'sing', 'noel')."
     },
     "13": {
       "macro_id": 13,
@@ -399,13 +399,13 @@
         "garden",
         "liza",
         "winter",
-        "flowers",
-        "rain",
-        "april",
-        "coo"
+        "flowers"
       ],
       "literary_rationale": "Christian piety, Calvary devotion, spiritual introspection, and theological sonnets.",
-      "confidence": 0.95
+      "confidence": 0.95,
+      "title": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
+      "empirical_centroid_title": "Seasonal Nature, Flora, Avian Life & Vernal Cycles [Historical Catalog: Sacred Devotion]",
+      "lexical_audit_note": "CRITICAL RECONCILIATION: Historical catalog titled this 'Sacred Devotion', but its true empirical c-TF-IDF centroid is dominated by seasonal flora, vernal cycles, and bird song ('wind', 'spring', 'bird', 'snow', 'summer', 'roses', 'tree', 'autumn', 'garden')."
     }
   },
   "two_tier_facets": {
@@ -3151,5 +3151,75 @@
         "dread"
       ]
     }
+  },
+  "macro_topic_taxonomic_audit": {
+    "audit_description": "Formal comparative audit between historical human catalogue titles and empirical c-TF-IDF keyword centroids.",
+    "audit_status": "completed_peer_review_reconciled",
+    "key_reconciled_topics": [
+      {
+        "macro_id": 6,
+        "historical_label": "Seasonal Pastoral, Orchards & Arboreal Lyric",
+        "empirical_centroid_label": "Spiritual Devotion, Prayer & Folk Hymns",
+        "top_discriminators": [
+          "god",
+          "prayer",
+          "fiddler",
+          "flame",
+          "hope",
+          "graham",
+          "christ",
+          "howdy"
+        ],
+        "finding": "Cluster is empirically religious/devotional rather than pastoral."
+      },
+      {
+        "macro_id": 7,
+        "historical_label": "Nocturne, Cosmos, Mountain Sublime & Waterways",
+        "empirical_centroid_label": "Romantic Love, Youth & Amorous Lyricism",
+        "top_discriminators": [
+          "love",
+          "loves",
+          "youth",
+          "year",
+          "age",
+          "loved",
+          "lips",
+          "kiss"
+        ],
+        "finding": "Cluster is empirically amorous/erotic rather than cosmic/nocturnal."
+      },
+      {
+        "macro_id": 10,
+        "historical_label": "Romantic Passion, Roses & Aesthetic Lyricism",
+        "empirical_centroid_label": "Mountain Roads, Alpine Travel & Homeward Paths",
+        "top_discriminators": [
+          "hills",
+          "home",
+          "road",
+          "mountain",
+          "alps",
+          "rocks",
+          "trail"
+        ],
+        "finding": "Cluster is empirically alpine/journey-oriented rather than amorous."
+      },
+      {
+        "macro_id": 13,
+        "historical_label": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
+        "empirical_centroid_label": "Seasonal Nature, Flora, Avian Life & Vernal Cycles",
+        "top_discriminators": [
+          "wind",
+          "spring",
+          "bird",
+          "snow",
+          "summer",
+          "roses",
+          "tree",
+          "autumn",
+          "garden"
+        ],
+        "finding": "Cluster is empirically seasonal/vernal flora rather than theological devotion."
+      }
+    ]
   }
 }

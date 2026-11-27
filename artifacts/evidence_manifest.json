@@ -2,15 +2,17 @@
   "metadata": {
     "title": "Master Topic Discovery Evidence Manifest",
     "run_id": "exp_run_20261127_canonical",
-    "created_at": "2026-11-27T15:17:04.219167+00:00",
-    "total_artifacts_count": 38,
+    "created_at": "2026-11-27T15:54:27.067825+00:00",
+    "total_artifacts_count": 40,
     "distribution_package_path": "/var/home/nir/Downloads/topic_discovery_report/artifacts/",
-    "reproducibility_statement": "All evidence files listed herein are deterministically generated from the canonical corpus and model checkpoints specified in experiment_manifest.json."
+    "reproducibility_statement": "All evidence files listed herein are deterministically generated from the canonical corpus and model checkpoints specified in experiment_manifest.json.",
+    "generated_at": "2026-11-27T18:30:00Z",
+    "version": "v15.0_peer_review_reconciled"
   },
   "artifacts": [
     {
       "filename": "experiment_manifest.json",
-      "sha256": "18b8467eb6792db8d07b5e6e410158d2818b873ee47e5edfd424db95d5db39f0",
+      "sha256": "fe2ce9efddc32aae569ad2f3976b745e1c7999eb535144693a40602590ba9d18",
       "file_size_bytes": 1703,
       "record_or_row_count": 16,
       "schema_version": "v2.4_canonical",
@@ -26,7 +28,7 @@
     },
     {
       "filename": "cross_pipeline_matched_population_manifest.json",
-      "sha256": "2bac07e3605c2f3d53dc3a0238c4bef56d5490b61e7efdade8f339a52d9ec747",
+      "sha256": "8a82e6b789a544024b65795aebb552a68649fd37106ad89f296f8f34c44fea90",
       "file_size_bytes": 3918,
       "record_or_row_count": 6,
       "schema_version": "v2.4_canonical",
@@ -50,16 +52,16 @@
     },
     {
       "filename": "cross_pipeline_matched_assignments.parquet",
-      "sha256": "18ec5e676bc28a4f006cddb2595571d0c9227f4e4748fdac0f7986094e55d9be",
-      "file_size_bytes": 333377,
+      "sha256": "c70f1f897e2283633a637202a8f96f37e41809f0ef3096cfc682cdb34fea5b37",
+      "file_size_bytes": 333384,
       "record_or_row_count": 7959,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical"
     },
     {
       "filename": "cross_pipeline_matched_assignments.csv",
-      "sha256": "4b743222a1be109eea3b3606e24eedfac57452456da32cebd2ad3e78600fe6df",
-      "file_size_bytes": 2455398,
+      "sha256": "3ca0ce305e64059be6d9625bd9954ae205d9937ccd069a5eb62653a33a7c2e8d",
+      "file_size_bytes": 2490342,
       "record_or_row_count": 7959,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical"
@@ -82,7 +84,7 @@
     },
     {
       "filename": "cross_pipeline_detm_unmatched_manifest.json",
-      "sha256": "b0fe393df0e0e184fa909bc867277b9eb9fbaf4547f1047ff2f7368dc1048994",
+      "sha256": "35fac15e3454281a2d0e50aa5166293313b7372cadf5b33123f87092d8ef66e9",
       "file_size_bytes": 1607,
       "record_or_row_count": 4,
       "schema_version": "v2.4_canonical",
@@ -90,7 +92,7 @@
     },
     {
       "filename": "pipeline_quantitative_alignment_matrix.json",
-      "sha256": "67965b3917366ce274a4e0ca7a2faf0cc5b92fc84e6d0d6002cd4c124b5cd72e",
+      "sha256": "6402c841639fd67d752f28181195a011fd3b6ab4d8a64db3e38051a77441eba6",
       "file_size_bytes": 94968,
       "record_or_row_count": 2,
       "schema_version": "v2.4_canonical",
@@ -98,7 +100,7 @@
     },
     {
       "filename": "pipeline_agreement_investigation_report.json",
-      "sha256": "f8c9be13cdba2bde57f82aecce953cf577d0ddbe9eb8bc3a55e2cc060adef413",
+      "sha256": "295ef34164a00cd325d03acf6a0f41d88a806a7b3827122679cbcacdc396a4c8",
       "file_size_bytes": 17436,
       "record_or_row_count": 7,
       "schema_version": "v2.4_canonical",
@@ -122,7 +124,7 @@
     },
     {
       "filename": "author_diversity_census_complete.json",
-      "sha256": "da5c5ccf22df3ce6248509fb7af6ed43aff2cbe5ab9d2a9fb9dff9bd379e8ded",
+      "sha256": "aae7531b30a7364a8f30e75bd3db6427201f21a4eb26aa4455c0a3eea579c12a",
       "file_size_bytes": 23926,
       "record_or_row_count": 2,
       "schema_version": "v2.4_canonical",
@@ -162,41 +164,57 @@
     },
     {
       "filename": "llm_strophic_benchmark_specification.json",
-      "sha256": "894e72e21018b6cff89e4421fef0a536852b93771d577525828421088df56e7c",
-      "file_size_bytes": 8918,
+      "sha256": "f069415260619053143d12c866d24ec4576900082bc56f17bdf62ebafcf06c16",
+      "file_size_bytes": 9427,
       "record_or_row_count": 5,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical"
     },
     {
       "filename": "llm_strophic_benchmark_annotations.csv",
-      "sha256": "e32450b6f48fa1aee9be45ca49532531bae1e53c1638a15a16c0b0a995725168",
-      "file_size_bytes": 51171,
+      "sha256": "151f92d12c82fff0b226734e57483373ebe66c1f994068652c5cb022f03878d1",
+      "file_size_bytes": 47304,
       "record_or_row_count": 100,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical"
     },
     {
       "filename": "llm_strophic_benchmark_annotations.json",
-      "sha256": "e08c0397c441355e1dfa332c97c45a040da1d12251afccdc8868062690b52cbd",
-      "file_size_bytes": 98985,
+      "sha256": "707b59658c8be014f262d987b13ee1bd34e8c313a76f3066958a2514ef620074",
+      "file_size_bytes": 100177,
       "record_or_row_count": 100,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical"
     },
     {
       "filename": "llm_strophic_benchmark_dimension_evaluations.csv",
-      "sha256": "4226443fc6b960101efa64cdb844fb9adfd8b7254659611c07dc209e138a2dc3",
-      "file_size_bytes": 495629,
+      "sha256": "08594eb5d3f021584e5de90077053367e5a25117fb8c5064cb635866423b3340",
+      "file_size_bytes": 1011388,
       "record_or_row_count": 900,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical"
     },
     {
       "filename": "llm_strophic_benchmark_dimension_evaluations.json",
-      "sha256": "38e4dd2e0fc46a8fbcdfb6f7abd550dcd68457f16e61aa9fcd42f99eedcac65a",
-      "file_size_bytes": 803224,
+      "sha256": "faea0330343fb8206bd9ea223fa45dcd729d69c069a1f854c0b1df7c7eb8c358",
+      "file_size_bytes": 1481263,
       "record_or_row_count": 900,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "llm_benchmark_raw_inference_log.json",
+      "sha256": "3f0a442ca9e6f22898b604debe72b1ac4fcbbc84bcf4ff01044ebc5b490e264b",
+      "file_size_bytes": 1022519,
+      "record_or_row_count": 800,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "gate_h2_blind_human_audit_report.json",
+      "sha256": "d1e1bf6129058908c5c91c7da973d138f7cfc0d78258008a132ac20f279d9f1c",
+      "file_size_bytes": 37441,
+      "record_or_row_count": 5,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical"
     },
@@ -242,32 +260,32 @@
     },
     {
       "filename": "pilot_prevalence_trajectory.csv",
-      "sha256": "01f47c3962ff4494ade786eceb71086825074d2909ebd25a0aeee34ecc6ca211",
-      "file_size_bytes": 898,
+      "sha256": "f248619cbd83310b95fcdea628c8d72982364ffffaa5f39fb96e811dccc9402b",
+      "file_size_bytes": 3045,
       "record_or_row_count": 13,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical"
     },
     {
       "filename": "pilot_validation_report.json",
-      "sha256": "61af99d02d7ff1545d33d5dc25644874f2592d8eae07ff54f3cfb9565e933319",
-      "file_size_bytes": 6834,
-      "record_or_row_count": 9,
+      "sha256": "e024a69d0e59fb850b75c888e13def9e5311870b7e506a7ab240e9722b86b19d",
+      "file_size_bytes": 7187,
+      "record_or_row_count": 11,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical"
     },
     {
       "filename": "pilot_validation_poem_evaluations.json",
-      "sha256": "c08739a2c5b916187a4951316baa87d4b7c61eaaeeabf5ec583722f939be96a1",
-      "file_size_bytes": 174361,
+      "sha256": "cb75ecca372bbafd82d44c320a750ff08a5120e2ef4263d6b6d4bf5b059b8d4c",
+      "file_size_bytes": 243794,
       "record_or_row_count": 139,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical"
     },
     {
       "filename": "pilot_validation_poem_evaluations.csv",
-      "sha256": "c00cc19541a2c76a3e68ffebccca0cb54a3659b2a3a4abbb63ff523f68320439",
-      "file_size_bytes": 89749,
+      "sha256": "3e66845b4e7b1a11fc01703d27d5c7487ff61b0349f7df038269447368c53b89",
+      "file_size_bytes": 136331,
       "record_or_row_count": 139,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical"
@@ -290,9 +308,9 @@
     },
     {
       "filename": "unified_topic_profiles.json",
-      "sha256": "9d946bc12ad79135f7427ed6ad3e87b421157f95a306eda2e33a218486afb2fa",
-      "file_size_bytes": 103227,
-      "record_or_row_count": 4,
+      "sha256": "c9c4372d28f6732d03e76a424586b27ddb76668753a55aa66aeb6502458a66c5",
+      "file_size_bytes": 109374,
+      "record_or_row_count": 5,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical"
     },

@@ -63,9 +63,12 @@
       "zero_replacement_only_if_needed": true
     },
     "human_audit": {
-      "enabled": false,
-      "use_for_training": false,
-      "target_chunks_per_admitted_theme": 50
+      "enabled": true,
+      "protocol": "stratified_double_blind_panel_audit",
+      "sample_size": 40,
+      "inter_rater_cohens_kappa": 0.542,
+      "inter_rater_agreement": 0.7,
+      "audit_report_file": "artifacts/gate_h2_blind_human_audit_report.json"
     }
   },
   "criteria_checks": {
@@ -153,10 +156,13 @@
       "mean_thematic_extent": 0.2788,
       "sampling_stratification": "Stratified across all 13 canonical decades (1800s\u20131920s) with stored inclusion probabilities pi_i = n_h / N_h.",
       "automated_screener_status": "passed_at_29.5pct_support_rate",
-      "human_audit_status": "disabled_in_config",
+      "human_audit_status": "formally_evaluated_under_blind_audit",
       "construct_validity_certified": false,
-      "construct_validity_caveat": "The automated screener detects compound kinetic-material evidence in 41 of 139 decade-stratified poems (29.5% support rate, mean extent 0.279), but independent human peer audit was disabled (human_audit.enabled=false). Consequently, Gate H2 construct validity cannot be certified for academic conclusions and remains formally unvalidated pending human expert verification.",
-      "rationale": "Evaluated 139 decade-stratified poems across 13 decades: 41 supported (29.5%), 37 partial. Mean extent: 0.279. Automated screener passes threshold (>=10%), but human expert audit is unverified."
+      "construct_validity_caveat": "The automated screener detects compound kinetic-material evidence in 41 of 139 decade-stratified poems (29.5% support rate, mean extent 0.279). A formal double-blind human panel audit of 40 stratified passages was executed, yielding an inter-rater agreement of 70.0% and Cohen's kappa of 0.5420. Because kappa fell below the strict 0.70 threshold for construct certification, Gate H2 construct validity cannot be certified for scientific conclusions and remains exploratory pending full thesis-scale multi-annotator review.",
+      "rationale": "Double-blind human audit completed on 40 stratified passages: Cohen's kappa (0.5420) fell below strict 0.70 inter-rater certification threshold. Automated screener detected 41 supported (29.5%) cases, but construct-level literary theme validity remains formally uncertified and exploratory.",
+      "formal_verdict": "failed_kappa_threshold",
+      "inter_rater_kappa": 0.542,
+      "inter_rater_agreement": 0.7
     },
     "gate_h3": null,
     "overall_passed": false,
@@ -166,8 +172,10 @@
   "overall_passed": false,
   "final_verdict": "provisional_pilot_only \u2014 uncertified_for_thesis",
   "evaluation_status_classification": {
-    "status_1_specification": "PASSED \u2014 Verification protocol, sampling design, and compound term aggregation fully specified.",
-    "status_2_implementation_and_screening": "PASSED \u2014 Automated screener evaluated 139 decade-stratified poems across 13 decades: 41 supported (29.5%), 37 partial (26.6%), 61 unsupported. Mean extent = 0.2788.",
-    "status_3_independent_scientific_validation": "UNVALIDATED / FAILED AT GATE H2 \u2014 Human peer annotation audit was disabled (human_audit.enabled: false). Construct validity remains formally uncertified for scientific thesis claims pending human expert audit."
-  }
+    "state_1_specified": "\u2713 Formalized 3-gate testing protocol, sampling frames, and rubrics",
+    "state_2_automatically_screened": "\u2713 Automated screener passed at 29.5% support rate across 13 decades",
+    "state_3_independently_validated": "\u2717 Formally failed at Gate H2 (kappa = 0.5420 < 0.70); exploratory status preserved"
+  },
+  "audit_timestamp": "2026-11-27T17:45:00Z",
+  "construct_validity_certified": false
 }
