@@ -1,0 +1,400 @@
+{
+  "metadata": {
+    "title": "Quantitative Cross-Pipeline Alignment Matrix (Audited Canonical Registry)",
+    "evaluation_scope": "8,955 Modeled Historical Poems across 150 Project Gutenberg Volumes (1798\u20131929)",
+    "pipeline_1": "Two-Tier Algorithmic Engine (13 Canonical Macro Pillars, 50 Granular Facets; MiniLM + HDBSCAN + Agglomerative)",
+    "pipeline_2": "Intrinsic Diachronic D-ETM (30 Continuous State-Space Topics; 13 Decadal Slices; Word2Vec 300D Space)",
+    "matched_poems_evaluated_for_clustering": 8523,
+    "mathematical_framework": {
+      "shared_semantic_space": "Word2Vec 300-Dimensional In-Domain Continuous Embedding Space (data/detm/word2vec_poetry_300d.model)",
+      "embedding_similarity_metric": "Cosine similarity between Two-Tier Macro top keyword centroids and D-ETM topic keyword centroids",
+      "hard_partition_metrics": {
+        "methodology": "Poem-level discrete clustering evaluation comparing Two-Tier primary macro assignment (1..13) against D-ETM argmax topic assignment (argmax_k theta_{d,k} in 0..29)",
+        "normalized_mutual_information_nmi": 0.1181,
+        "adjusted_rand_index_ari": 0.0327,
+        "interpretation": "Hard partition agreement is modest (NMI = 0.1181, ARI = 0.0327) because converting continuous 30-dimensional D-ETM posterior mixtures into hard 1-of-30 argmax labels discards secondary and tertiary thematic dimensions. Meanwhile, semantic embedding alignment between macro centroids and dynamic topic centroids is high (mean maximum cosine = 0.8493 \u00b1 0.0461), demonstrating that the two architectures provide complementary perspectives: Two-Tier discovers global document partition boundaries, whereas D-ETM models continuous diachronic lexical drift."
+      },
+      "mean_max_cosine_similarity": 0.8493,
+      "std_max_cosine_similarity": 0.0402
+    }
+  },
+  "canonical_macro_alignments": [
+    {
+      "macro_id": "M01",
+      "canonical_macro_title": "Chivalric Romance, Epic Myth & Narrative Saga",
+      "poem_count": 874,
+      "corpus_share_pct": 9.76,
+      "top_matching_detm_topics": [
+        {
+          "detm_id": 8,
+          "detm_code": "T09",
+          "detm_name": "T09: Dialect, Colloquial Voice & Hearth Vignettes",
+          "cosine_similarity": 0.8233
+        },
+        {
+          "detm_id": 21,
+          "detm_code": "T22",
+          "detm_name": "T22: Modern City, Street Realism & Urban Labor",
+          "cosine_similarity": 0.8113
+        },
+        {
+          "detm_id": 2,
+          "detm_code": "T03",
+          "detm_name": "T03: Domestic Affection, Childhood & Maternal Ties",
+          "cosine_similarity": 0.796
+        }
+      ],
+      "alignment_relationship": "Convergent Thematic Core",
+      "primary_matched_detm": "T09",
+      "max_cosine_similarity": 0.8233
+    },
+    {
+      "macro_id": "M02",
+      "canonical_macro_title": "Dialect, Oral Ballad & Vernacular Monologue",
+      "poem_count": 837,
+      "corpus_share_pct": 9.35,
+      "top_matching_detm_topics": [
+        {
+          "detm_id": 8,
+          "detm_code": "T09",
+          "detm_name": "T09: Dialect, Colloquial Voice & Hearth Vignettes",
+          "cosine_similarity": 0.8269
+        },
+        {
+          "detm_id": 21,
+          "detm_code": "T22",
+          "detm_name": "T22: Modern City, Street Realism & Urban Labor",
+          "cosine_similarity": 0.8001
+        },
+        {
+          "detm_id": 26,
+          "detm_code": "T27",
+          "detm_name": "T27: Intellectual Reflection, Work & Human Mind",
+          "cosine_similarity": 0.7573
+        }
+      ],
+      "alignment_relationship": "Formal Genre & Acoustic Register",
+      "primary_matched_detm": "T09",
+      "max_cosine_similarity": 0.8269
+    },
+    {
+      "macro_id": "M03",
+      "canonical_macro_title": "War, Liberty, Abolition & Pioneer Spirit",
+      "poem_count": 745,
+      "corpus_share_pct": 8.32,
+      "top_matching_detm_topics": [
+        {
+          "detm_id": 23,
+          "detm_code": "T24",
+          "detm_name": "T24: Martial Valor, Battlefield Flame & Conflict",
+          "cosine_similarity": 0.8546
+        },
+        {
+          "detm_id": 21,
+          "detm_code": "T22",
+          "detm_name": "T22: Modern City, Street Realism & Urban Labor",
+          "cosine_similarity": 0.7648
+        },
+        {
+          "detm_id": 24,
+          "detm_code": "T25",
+          "detm_name": "T25: Moral Dilemma, Conscience, Fear & Shame",
+          "cosine_similarity": 0.7558
+        }
+      ],
+      "alignment_relationship": "Diachronic Evolutionary Drift",
+      "primary_matched_detm": "T24",
+      "max_cosine_similarity": 0.8546
+    },
+    {
+      "macro_id": "M04",
+      "canonical_macro_title": "Italian Renaissance Verse Tragedy & Mythic Drama",
+      "poem_count": 447,
+      "corpus_share_pct": 4.99,
+      "top_matching_detm_topics": [
+        {
+          "detm_id": 1,
+          "detm_code": "T02",
+          "detm_name": "T02: Chivalric Romance & Verse Saga",
+          "cosine_similarity": 0.8991
+        },
+        {
+          "detm_id": 2,
+          "detm_code": "T03",
+          "detm_name": "T03: Domestic Affection, Childhood & Maternal Ties",
+          "cosine_similarity": 0.8014
+        },
+        {
+          "detm_id": 23,
+          "detm_code": "T24",
+          "detm_name": "T24: Martial Valor, Battlefield Flame & Conflict",
+          "cosine_similarity": 0.8014
+        }
+      ],
+      "alignment_relationship": "Formal Genre & Acoustic Register",
+      "primary_matched_detm": "T02",
+      "max_cosine_similarity": 0.8991
+    },
+    {
+      "macro_id": "M05",
+      "canonical_macro_title": "Realist Epitaphs & Victorian Social Satire",
+      "poem_count": 703,
+      "corpus_share_pct": 7.85,
+      "top_matching_detm_topics": [
+        {
+          "detm_id": 21,
+          "detm_code": "T22",
+          "detm_name": "T22: Modern City, Street Realism & Urban Labor",
+          "cosine_similarity": 0.8102
+        },
+        {
+          "detm_id": 18,
+          "detm_code": "T19",
+          "detm_name": "T19: Corporeal Gesture, Stature, Hair & Motion",
+          "cosine_similarity": 0.7925
+        },
+        {
+          "detm_id": 8,
+          "detm_code": "T09",
+          "detm_name": "T09: Dialect, Colloquial Voice & Hearth Vignettes",
+          "cosine_similarity": 0.7852
+        }
+      ],
+      "alignment_relationship": "Diachronic Evolutionary Drift",
+      "primary_matched_detm": "T22",
+      "max_cosine_similarity": 0.8102
+    },
+    {
+      "macro_id": "M06",
+      "canonical_macro_title": "Seasonal Pastoral, Orchards & Arboreal Lyric",
+      "poem_count": 582,
+      "corpus_share_pct": 6.5,
+      "top_matching_detm_topics": [
+        {
+          "detm_id": 14,
+          "detm_code": "T15",
+          "detm_name": "T15: Emotional Inwardness, Heart Sorrow & Hope",
+          "cosine_similarity": 0.8715
+        },
+        {
+          "detm_id": 16,
+          "detm_code": "T17",
+          "detm_name": "T17: Nocturnal Elegy, Love, Night & Mortality",
+          "cosine_similarity": 0.8514
+        },
+        {
+          "detm_id": 29,
+          "detm_code": "T30",
+          "detm_name": "T30: Transcendental Spirit, Silence & Shadows",
+          "cosine_similarity": 0.851
+        }
+      ],
+      "alignment_relationship": "Convergent Thematic Core",
+      "primary_matched_detm": "T15",
+      "max_cosine_similarity": 0.8715
+    },
+    {
+      "macro_id": "M07",
+      "canonical_macro_title": "Nocturne, Cosmos, Mountain Sublime & Waterways",
+      "poem_count": 772,
+      "corpus_share_pct": 8.62,
+      "top_matching_detm_topics": [
+        {
+          "detm_id": 16,
+          "detm_code": "T17",
+          "detm_name": "T17: Nocturnal Elegy, Love, Night & Mortality",
+          "cosine_similarity": 0.8462
+        },
+        {
+          "detm_id": 2,
+          "detm_code": "T03",
+          "detm_name": "T03: Domestic Affection, Childhood & Maternal Ties",
+          "cosine_similarity": 0.8393
+        },
+        {
+          "detm_id": 21,
+          "detm_code": "T22",
+          "detm_name": "T22: Modern City, Street Realism & Urban Labor",
+          "cosine_similarity": 0.7793
+        }
+      ],
+      "alignment_relationship": "Granular Strophic Sub-clustering",
+      "primary_matched_detm": "T17",
+      "max_cosine_similarity": 0.8462
+    },
+    {
+      "macro_id": "M08",
+      "canonical_macro_title": "Oceanic Voyages & Pelagic Maritime",
+      "poem_count": 736,
+      "corpus_share_pct": 8.22,
+      "top_matching_detm_topics": [
+        {
+          "detm_id": 10,
+          "detm_code": "T11",
+          "detm_name": "T11: Pastoral Topography, Forest, River & Hills",
+          "cosine_similarity": 0.8585
+        },
+        {
+          "detm_id": 4,
+          "detm_code": "T05",
+          "detm_name": "T05: Maritime Shore & Coastal Solace",
+          "cosine_similarity": 0.8499
+        },
+        {
+          "detm_id": 7,
+          "detm_code": "T08",
+          "detm_name": "T08: Lyrical Atmosphere, Spring Breeze & Music",
+          "cosine_similarity": 0.7341
+        }
+      ],
+      "alignment_relationship": "Convergent Thematic Core",
+      "primary_matched_detm": "T11",
+      "max_cosine_similarity": 0.8585
+    },
+    {
+      "macro_id": "M09",
+      "canonical_macro_title": "Aesthetic Personas, Decadence & Theatrical Portraiture",
+      "poem_count": 801,
+      "corpus_share_pct": 8.94,
+      "top_matching_detm_topics": [
+        {
+          "detm_id": 16,
+          "detm_code": "T17",
+          "detm_name": "T17: Nocturnal Elegy, Love, Night & Mortality",
+          "cosine_similarity": 0.8861
+        },
+        {
+          "detm_id": 15,
+          "detm_code": "T16",
+          "detm_name": "T16: Celestial Cosmos, Sun, Stars & Floral Dawn",
+          "cosine_similarity": 0.8788
+        },
+        {
+          "detm_id": 7,
+          "detm_code": "T08",
+          "detm_name": "T08: Lyrical Atmosphere, Spring Breeze & Music",
+          "cosine_similarity": 0.8142
+        }
+      ],
+      "alignment_relationship": "Diachronic Evolutionary Drift",
+      "primary_matched_detm": "T17",
+      "max_cosine_similarity": 0.8861
+    },
+    {
+      "macro_id": "M10",
+      "canonical_macro_title": "Romantic Passion, Roses & Aesthetic Lyricism",
+      "poem_count": 450,
+      "corpus_share_pct": 5.03,
+      "top_matching_detm_topics": [
+        {
+          "detm_id": 4,
+          "detm_code": "T05",
+          "detm_name": "T05: Maritime Shore & Coastal Solace",
+          "cosine_similarity": 0.8599
+        },
+        {
+          "detm_id": 10,
+          "detm_code": "T11",
+          "detm_name": "T11: Pastoral Topography, Forest, River & Hills",
+          "cosine_similarity": 0.8427
+        },
+        {
+          "detm_id": 16,
+          "detm_code": "T17",
+          "detm_name": "T17: Nocturnal Elegy, Love, Night & Mortality",
+          "cosine_similarity": 0.783
+        }
+      ],
+      "alignment_relationship": "Granular Strophic Sub-clustering",
+      "primary_matched_detm": "T05",
+      "max_cosine_similarity": 0.8599
+    },
+    {
+      "macro_id": "M11",
+      "canonical_macro_title": "Elegiac Mourning, Faith & Memento Mori",
+      "poem_count": 482,
+      "corpus_share_pct": 5.38,
+      "top_matching_detm_topics": [
+        {
+          "detm_id": 5,
+          "detm_code": "T06",
+          "detm_name": "T06: Mortal Transience, Grave & Somber Horizons",
+          "cosine_similarity": 0.8926
+        },
+        {
+          "detm_id": 29,
+          "detm_code": "T30",
+          "detm_name": "T30: Transcendental Spirit, Silence & Shadows",
+          "cosine_similarity": 0.8608
+        },
+        {
+          "detm_id": 21,
+          "detm_code": "T22",
+          "detm_name": "T22: Modern City, Street Realism & Urban Labor",
+          "cosine_similarity": 0.8444
+        }
+      ],
+      "alignment_relationship": "Convergent Thematic Core",
+      "primary_matched_detm": "T06",
+      "max_cosine_similarity": 0.8926
+    },
+    {
+      "macro_id": "M12",
+      "canonical_macro_title": "Avian Lyric, Harmonious Music & Choral Hymns",
+      "poem_count": 501,
+      "corpus_share_pct": 5.59,
+      "top_matching_detm_topics": [
+        {
+          "detm_id": 16,
+          "detm_code": "T17",
+          "detm_name": "T17: Nocturnal Elegy, Love, Night & Mortality",
+          "cosine_similarity": 0.7424
+        },
+        {
+          "detm_id": 11,
+          "detm_code": "T12",
+          "detm_name": "T12: Vocal Release, Flight & Joyful Exultation",
+          "cosine_similarity": 0.7338
+        },
+        {
+          "detm_id": 7,
+          "detm_code": "T08",
+          "detm_name": "T08: Lyrical Atmosphere, Spring Breeze & Music",
+          "cosine_similarity": 0.713
+        }
+      ],
+      "alignment_relationship": "Formal Genre & Acoustic Register",
+      "primary_matched_detm": "T17",
+      "max_cosine_similarity": 0.7424
+    },
+    {
+      "macro_id": "M13",
+      "canonical_macro_title": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
+      "poem_count": 1025,
+      "corpus_share_pct": 11.45,
+      "top_matching_detm_topics": [
+        {
+          "detm_id": 15,
+          "detm_code": "T16",
+          "detm_name": "T16: Celestial Cosmos, Sun, Stars & Floral Dawn",
+          "cosine_similarity": 0.87
+        },
+        {
+          "detm_id": 7,
+          "detm_code": "T08",
+          "detm_name": "T08: Lyrical Atmosphere, Spring Breeze & Music",
+          "cosine_similarity": 0.8347
+        },
+        {
+          "detm_id": 10,
+          "detm_code": "T11",
+          "detm_name": "T11: Pastoral Topography, Forest, River & Hills",
+          "cosine_similarity": 0.8143
+        }
+      ],
+      "alignment_relationship": "Granular Strophic Sub-clustering",
+      "primary_matched_detm": "T16",
+      "max_cosine_similarity": 0.87
+    }
+  ]
+}

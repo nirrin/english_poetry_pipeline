@@ -1,0 +1,192 @@
+[
+  {
+    "theme_id": "PROP_T25_MATERIAL_CONCRETENESS",
+    "primary_topic": "T25",
+    "associated_topics": [],
+    "working_label": "Material Concreteness, Spatial Texture & Discrete Objecthood",
+    "inclusion_criteria": [
+      "Focuses on hard, discrete physical objects, spatial surfaces, textures, or mineral materials (e.g. stone, gold, iron, glass, flame).",
+      "Presents objects with perceptual directness or geometric clarity rather than purely vague sentimental allegory."
+    ],
+    "exclusion_criteria": [
+      "Passages mentioning natural landscape purely as conventional scenic scenery without tactile/mineral immediacy.",
+      "Abstract didactic philosophizing lacking sensory-tactile grounding."
+    ],
+    "counter_examples": [
+      "A conventional pastoral landscape with flowers where nature represents generalized peacefulness.",
+      "A religious poem where 'gold' is used strictly as a biblical metaphor for divine glory without tactile specificity."
+    ],
+    "coda_evidence": {
+      "topic": "T25",
+      "terms": [
+        "little",
+        "round",
+        "like",
+        "fire",
+        "gold",
+        "low",
+        "slow",
+        "stone",
+        "heavy",
+        "wheel"
+      ]
+    }
+  },
+  {
+    "theme_id": "PROP_T28_DYNAMIC_VITALISM",
+    "primary_topic": "T28",
+    "associated_topics": [],
+    "working_label": "Sensory Ferocity, Bodily Vitalism & Kinetic Friction",
+    "inclusion_criteria": [
+      "Evokes visceral bodily exertion, intense sensory pressure, physical combat, modern engine/smoke friction, or animalistic force.",
+      "Language exhibits kinetic velocity, jagged sensory impact, or acute tactile strain."
+    ],
+    "exclusion_criteria": [
+      "Gentle meditative musings on nature or tranquil repose.",
+      "Conventional romantic love poetry expressing polite sentimental longing."
+    ],
+    "counter_examples": [
+      "A peaceful pastoral walk describing the mild warmth of the sun.",
+      "A traditional elegy lamenting death through peaceful sleep imagery."
+    ],
+    "coda_evidence": {
+      "topic": "T28",
+      "terms": [
+        "fire",
+        "drop",
+        "drink",
+        "beat",
+        "blood",
+        "steel",
+        "smoke",
+        "tear",
+        "flash",
+        "leap"
+      ]
+    }
+  },
+  {
+    "theme_id": "PROP_COMB_T25_T28_KINETIC_OBJECTHOOD",
+    "primary_topic": "T25",
+    "associated_topics": [
+      "T28"
+    ],
+    "working_label": "Kinetic Objecthood: Material Concreteness Synthesized with Modern Sensory Friction",
+    "inclusion_criteria": [
+      "Combines hard tactile/mineral objecthood with visceral kinetic momentum or friction.",
+      "Presents physical matter under intense dynamic force, mechanical pressure, or perceptual urgency."
+    ],
+    "exclusion_criteria": [
+      "Passages with static decorative description lacking kinetic or vital force.",
+      "Pure emotional outpourings without concrete physical apparatus."
+    ],
+    "counter_examples": [
+      "A still life description of jewels sitting peacefully in a box.",
+      "A high-speed horseback ride described with conventional chivalric tropes."
+    ],
+    "coda_evidence": {
+      "pair": [
+        "T25",
+        "T28"
+      ],
+      "clr_correlation": 0.8839252522627914,
+      "mu_correlation": 0.8838733448172901,
+      "logratio_variation": 0.06107671931385994
+    }
+  },
+  {
+    "theme_id": "PROP_T04_MARITIME_THRESHOLD",
+    "primary_topic": "T04",
+    "associated_topics": [],
+    "working_label": "Maritime Shore, Coastal Boundary & Oceanic Solace",
+    "inclusion_criteria": [
+      "Central engagement with the maritime boundary, sea coast, breaking waves, or oceanic voyages.",
+      "The shoreline operates as an existential, reflective, or emotional threshold."
+    ],
+    "exclusion_criteria": [
+      "Incidental passing mention of a distant sea or small inland brook.",
+      "Pure navigational jargon without atmospheric or thematic resonance."
+    ],
+    "counter_examples": [
+      "A city poem that mentions a foreign port in one passing line."
+    ],
+    "coda_evidence": {
+      "topic": "T04",
+      "terms": [
+        "wave",
+        "rest",
+        "shore",
+        "land",
+        "peace",
+        "free",
+        "wing",
+        "mountain",
+        "sweep",
+        "deep"
+      ]
+    }
+  },
+  {
+    "theme_id": "PROP_T29_TRANSCENDENTAL_REFLECTION",
+    "primary_topic": "T29",
+    "associated_topics": [],
+    "working_label": "Transcendental Inwardness, Spiritual Mystery & Solemn Silence",
+    "inclusion_criteria": [
+      "Deep contemplation of the transcendent, the soul's unseen destiny, divine mystery, or eternal silence.",
+      "Ruminations on the boundary between mortality, spiritual communion, and cosmic vastness."
+    ],
+    "exclusion_criteria": [
+      "Purely formal liturgical church hymns with dogmatic boilerplate and no introspective depth.",
+      "Everyday cheerful social gatherings."
+    ],
+    "counter_examples": [
+      "A lighthearted children's bedtime prayer with conventional nursery rhymes."
+    ],
+    "coda_evidence": {
+      "topic": "T29",
+      "terms": [
+        "soul",
+        "death",
+        "silence",
+        "spirit",
+        "shadow",
+        "thought",
+        "silent",
+        "beauty",
+        "holy",
+        "dream"
+      ]
+    }
+  },
+  {
+    "theme_id": "PROP_T09_DYNAMIC_ASCENT",
+    "primary_topic": "T09",
+    "associated_topics": [],
+    "working_label": "Dynamic Motion, Upward Surge & Rhythmic Momentum",
+    "inclusion_criteria": [
+      "Marked by energetic rhythmic momentum, rapid verbs of flying, surging, rushing, or soaring.",
+      "Expresses vigorous physical or rhetorical ascent."
+    ],
+    "exclusion_criteria": [
+      "Passive rest, sleep, or static stillness."
+    ],
+    "counter_examples": [
+      "A stagnant pond on a windless day."
+    ],
+    "coda_evidence": {
+      "topic": "T09",
+      "terms": [
+        "come",
+        "let",
+        "stand",
+        "grow",
+        "rise",
+        "turn",
+        "fall",
+        "pass",
+        "leave",
+        "sit"
+      ]
+    }
+  }
+]

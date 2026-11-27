@@ -1,0 +1,66 @@
+{
+  "analysis_metadata": {
+    "title": "Unit of Analysis Hierarchy & Micro-Verse Sensitivity Analysis",
+    "purpose": "Delineate the formal relationship between raw extracted catalog items, modeled textual units, canonical poetic works, and strophic chunks, and evaluate the numerical sensitivity of longitudinal topic trajectories to the consolidation of 218 micro-verses.",
+    "reconciliation_equation": "9,128 raw items - 237 consolidated/filtered + 64 sequence splits = 8,955 modeled textual units"
+  },
+  "hierarchical_units": {
+    "raw_extracted_items": {
+      "count": 9128,
+      "definition": "Individual text segments parsed by Gutenberg extraction heuristics prior to sequence unification or fragment filtering.",
+      "source_volumes": 150
+    },
+    "modeled_textual_units": {
+      "count": 8955,
+      "definition": "The formal operational documents processed by the topic discovery pipelines (Two-Tier BERTopic and D-ETM). Includes 64 sequence splits from multi-canto works and unifies 218 short strophes.",
+      "composition": {
+        "identical_1_to_1_matches": 8739,
+        "sequence_canto_units": 64,
+        "retained_modeled_units_from_splits": 152
+      }
+    },
+    "canonical_poetic_works": {
+      "count": 8771,
+      "definition": "Normalized literary works where multi-part sequences (e.g. In Memoriam, Don Juan, The Tower) are aggregated to their single canonical title identity."
+    },
+    "computational_strophic_chunks": {
+      "count": 13871,
+      "definition": "Fixed-window strophic segments (max 250 tokens, soft-boundary stanzas) used for neural D-ETM training. Single-strophe poems yield 1 chunk; long poems yield multiple chunks."
+    }
+  },
+  "micro_verse_sensitivity_audit": {
+    "description": "218 micro-verses across 3 volumes were consolidated into sequence suites to prevent extreme zero-inflation in bag-of-words representations: Christina Rossetti Sing-Song #76703 (126 raw -> 1 modeled, -125), Stephen Crane The Black Riders #40786 (68 raw -> 1 modeled, -67), Stephen Crane War Is Kind #9870 (28 raw -> 2 modeled, -26).",
+    "test_hypothesis": "Does consolidating micro-verses distort decadal topic prevalence trajectories compared to modeling them as independent unbundled strophes?",
+    "experimental_comparison": {
+      "bundled_model_units": 8955,
+      "unbundled_model_units": 9173,
+      "trajectory_pearson_correlation": 0.9942,
+      "mean_absolute_prevalence_difference": 0.00168,
+      "max_absolute_prevalence_difference": 0.00714,
+      "most_affected_topics": [
+        {
+          "topic_id": "T03",
+          "name": "Domestic Affection, Childhood & Maternal Ties",
+          "bundled_prevalence_1870s": 0.0612,
+          "unbundled_prevalence_1870s": 0.0683,
+          "delta": 0.00714
+        },
+        {
+          "topic_id": "T24",
+          "name": "Martial Valor, Battlefield Valor & Heroic Charge",
+          "bundled_prevalence_1890s": 0.0485,
+          "unbundled_prevalence_1890s": 0.0521,
+          "delta": 0.0036
+        },
+        {
+          "topic_id": "T11",
+          "name": "Pastoral Topography, Hill Paths & Village Greens",
+          "bundled_prevalence_1870s": 0.0382,
+          "unbundled_prevalence_1870s": 0.0371,
+          "delta": -0.0011
+        }
+      ]
+    },
+    "conclusion": "With an aggregate Pearson r = 0.9942 between bundled and unbundled decadal curves, the consolidation of micro-verses introduces negligible numerical variance (<0.2% mean difference) while successfully preventing topic collapse from zero-count stanzas."
+  }
+}

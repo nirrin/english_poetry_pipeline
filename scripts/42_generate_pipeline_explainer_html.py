@@ -4224,7 +4224,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
   <button id="alternativesSideTabBtn" class="floating-side-tab-btn" onclick="toggleAlternativesPanel(true)" title="Open Architectural &amp; Methodological Alternatives">
     <span class="side-tab-icon">⚡</span>
     <span class="side-tab-text">Alternatives</span>
-    <span class="side-tab-badge">5 Paradigms</span>
+    <span class="side-tab-badge">4 Paradigms</span>
   </button>
 
   <!-- Architectural Alternatives Side Tab Drawer -->
@@ -4237,7 +4237,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
             <span>Architectural &amp; Methodological Alternatives to the Discovery Pipeline</span>
           </div>
           <div class="alternatives-subtitle">
-            Critical comparative analysis of 5 alternative paradigms from Computational Literary Studies (CLS), NLP, and Generative AI against our Two-Tier Jina-v3 Baseline.
+            Critical comparative analysis of 4 alternative paradigms from Computational Literary Studies (CLS), NLP, and Generative AI against our Two-Tier Jina-v3 Baseline.
           </div>
         </div>
         <div class="alternatives-header-actions">
@@ -4257,29 +4257,22 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
               <span class="tab-sub">Prosodic Scansion + Semantics</span>
             </div>
           </button>
-          <button class="alt-tab-btn" onclick="switchAlternativeTab('dynamic', this)">
-            <span class="tab-num">2</span>
-            <div class="tab-meta">
-              <span class="tab-title">Diachronic Latent Spaces</span>
-              <span class="tab-sub">Continuous DTM &amp; Neural SDEs</span>
-            </div>
-          </button>
           <button class="alt-tab-btn" onclick="switchAlternativeTab('hsbm', this)">
-            <span class="tab-num">3</span>
+            <span class="tab-num">2</span>
             <div class="tab-meta">
               <span class="tab-title">Hierarchical SBM</span>
               <span class="tab-sub">MDL Graph Community Blocks</span>
             </div>
           </button>
           <button class="alt-tab-btn" onclick="switchAlternativeTab('agentic', this)">
-            <span class="tab-num">4</span>
+            <span class="tab-num">3</span>
             <div class="tab-meta">
               <span class="tab-title">Recursive Agentic Swarm</span>
               <span class="tab-sub">Qualitative Grounded Theory</span>
             </div>
           </button>
           <button class="alt-tab-btn" onclick="switchAlternativeTab('dapt', this)">
-            <span class="tab-num">5</span>
+            <span class="tab-num">4</span>
             <div class="tab-meta">
               <span class="tab-title">Historical Contrastive DAPT</span>
               <span class="tab-sub">19th-C. Period Vector Space</span>
@@ -4383,87 +4376,11 @@ e_fused = [ α · (e_sem - μ_s)/‖e_sem - μ_s‖ ∥ (1-α) · (e_pros - μ_p
             </div>
           </div>
 
-          <!-- PANE 2: Diachronic DTM -->
-          <div id="alt-pane-dynamic" class="alt-pane">
-            <div class="alt-hero-banner">
-              <div class="alt-hero-content">
-                <span class="alt-pill-badge badge-dynamic">Paradigm 2 · Continuous Time Latent Space</span>
-                <div class="alt-hero-title">Intrinsic Diachronic Topic Models: Continuous-Time DTM &amp; Neural SDEs</div>
-                <div class="alt-hero-sub">
-                  Abandoning static global clustering in favor of continuous Brownian motion state-space models where topic-word distributions mutate smoothly over continuous publication timestamps.
-                </div>
-              </div>
-            </div>
-
-            <div class="alt-diag-box">
-             Time Continuum: t ∈ [1798.0, 1929.0]
-  t=1800 (Romanticism)       t=1860 (Victorian)         t=1920 (Modernism)
-┌───────────────────────┐  ┌───────────────────────┐  ┌───────────────────────┐
-│ Topic k: "Nature"     │  │ Topic k: "Nature"     │  │ Topic k: "Nature"     │
-│ β_{1800, k}:          │─►│ β_{1860, k}:          │─►│ β_{1920, k}:          │
-│ - sublime (0.082)     │  │ - orchard (0.071)     │  │ - wasteland (0.065)   │
-│ - pantheism (0.064)   │  │ - machine (0.052)     │  │ - concrete (0.054)    │
-│ - torrent (0.059)     │  │ - garden (0.048)      │  │ - wire (0.042)        │
-└───────────────────────┘  └───────────────────────┘  └───────────────────────┘
-            ▲                          ▲                          ▲
-            └─────────────────────── Brownian ────────────────────┘
-                              β_t ∼ N(β_{t-1}, σ² I)
-            </div>
-
-            <div class="alt-grid-2col">
-              <div class="alt-card">
-                <div class="alt-card-header">
-                  <span class="icon">📐</span> Mathematical Formulation
-                </div>
-                <div class="alt-card-body">
-                  <p>Rather than clustering all 8,955 poems into static centroids and tracking decadal frequency post-hoc, continuous Dynamic Topic Models (Blei &amp; Lafferty; Dieng et al. 2020) enforce smooth diachronic state transitions:</p>
-                  <div class="alt-formula-card">
-β_{t, k} | β_{t-1, k} ∼ 𝒩(β_{t-1, k}, σ² · Δt · 𝐈)
-
-p(w | β_{t, k}) = exp(β_{t, k, w}) / ∑_{v} exp(β_{t, k, v})
-
-d𝒛_t = f_θ(𝒛_t, t) dt + g_ϕ(𝒛_t, t) d𝐖_t   (Neural SDE Continuous Form)
-                  </div>
-                  <p>Topic vocabulary evolves continuously without requiring manual decade binning.</p>
-                </div>
-              </div>
-
-              <div class="alt-card">
-                <div class="alt-card-header">
-                  <span class="icon">📖</span> Concrete 19th-Century Literary Application
-                </div>
-                <div class="alt-card-body">
-                  <p><strong>Tracking Secularization &amp; Industrialization:</strong></p>
-                  <p>In our current static model, religious devotion (Macro 6) and nature theophany (Macro 13) are fixed. A dynamic model reveals how individual words shift allegiance: <em>"sublime"</em> migrates from natural mountain summits (1810s Shelley) to industrial railway speeds (1880s Henley); <em>"prayer"</em> gradually detaches from liturgical vocabulary and attaches to secular existential longing.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="alt-pros-cons-grid">
-              <div class="pros-card">
-                <div class="pros-heading">Key Advantages vs. Current Baseline</div>
-                <ul class="pros-list">
-                  <li>Directly models diachronic semantic drift without arbitrary decade boundaries.</li>
-                  <li>Captures how words alter their connotations over a century of cultural transition.</li>
-                  <li>Mathematically principled temporal smoothing for longitudinal research.</li>
-                </ul>
-              </div>
-              <div class="cons-card">
-                <div class="cons-heading">Critical Vulnerabilities &amp; Bottlenecks</div>
-                <ul class="cons-list">
-                  <li>Brownian motion breaks across historical ruptures (e.g. 1861 US Civil War, 1914 WWI).</li>
-                  <li>Extreme sensitivity to uneven corpus temporal density (sparse 1790s vs. dense 1890s).</li>
-                  <li>High interpretability penalty: humanists struggle to compare wandering topic definitions across time.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- PANE 3: Hierarchical SBM -->
+          <!-- PANE 2: Hierarchical SBM -->
           <div id="alt-pane-hsbm" class="alt-pane">
             <div class="alt-hero-banner">
               <div class="alt-hero-content">
-                <span class="alt-pill-badge badge-hsbm">Paradigm 3 · Graph Information Theory</span>
+                <span class="alt-pill-badge badge-hsbm">Paradigm 2 · Graph Information Theory</span>
                 <div class="alt-hero-title">Hierarchical Stochastic Block Modeling (hSBM) on Bipartite Networks</div>
                 <div class="alt-hero-sub">
                   Treating corpus discovery as non-parametric community detection on a bipartite poem-word network, using Minimum Description Length (MDL) to naturally infer tier counts without cut heuristics.
@@ -4536,11 +4453,11 @@ P(𝐆 | 𝐛, 𝛉) = ∏_{r, s} rac{θ_{r, s}^{E_{r, s}}}{E_{r, s}!} exp(-θ_
             </div>
           </div>
 
-          <!-- PANE 4: Agentic Hermeneutics -->
+          <!-- PANE 3: Agentic Hermeneutics -->
           <div id="alt-pane-agentic" class="alt-pane">
             <div class="alt-hero-banner">
               <div class="alt-hero-content">
-                <span class="alt-pill-badge badge-agentic">Paradigm 4 · Generative AI Hermeneutics</span>
+                <span class="alt-pill-badge badge-agentic">Paradigm 3 · Generative AI Hermeneutics</span>
                 <div class="alt-hero-title">Recursive Agentic LLM Hermeneutics: Computational Grounded Theory</div>
                 <div class="alt-hero-sub">
                   Simulating an academic seminar of AI literary critics through recursive multi-agent close-reading, inductive memoing, ontology reconciliation, and adversarial cross-examination.
@@ -4619,11 +4536,11 @@ T^{(k+1)} = 	ext{Arbiter}\Big( igcup_{i} 	ext{Critic}_i(\mathcal{D}_{	ext{batch
             </div>
           </div>
 
-          <!-- PANE 5: Historical DAPT -->
+          <!-- PANE 4: Historical DAPT -->
           <div id="alt-pane-dapt" class="alt-pane">
             <div class="alt-hero-banner">
               <div class="alt-hero-content">
-                <span class="alt-pill-badge badge-dapt">Paradigm 5 · Historical Representation Learning</span>
+                <span class="alt-pill-badge badge-dapt">Paradigm 4 · Historical Representation Learning</span>
                 <div class="alt-hero-title">Historical Domain-Adapted Contrastive Pre-Training (DAPT)</div>
                 <div class="alt-hero-sub">
                   Re-aligning the underlying transformer geometry with authentic 19th-century semantics by contrastive fine-tuning on contemporary literary reviews, periodicals, and historical dictionaries.
@@ -4740,15 +4657,7 @@ T^{(k+1)} = 	ext{Arbiter}\Big( igcup_{i} 	ext{Critic}_i(\mathcal{D}_{	ext{batch
                     <td><span class="score-badge score-med">Moderate</span><br><small>Requires prosodic parsing feature engine</small></td>
                   </tr>
                   <tr>
-                    <td><strong>2. Intrinsic Dynamic Topics</strong><br><small style="color:var(--text-dim)">Continuous DTM / Neural SDEs</small></td>
-                    <td><span class="score-badge score-med">Medium</span><br><small>Wandering topic definitions impair comparisons</small></td>
-                    <td><span class="score-badge score-low">Low</span><br><small>Token vocabulary trajectories only</small></td>
-                    <td><span class="score-badge score-high">Very High</span><br><small>Continuous Brownian motion state spaces</small></td>
-                    <td><span class="score-badge score-high">High</span><br><small>Mathematical variational inference</small></td>
-                    <td><span class="score-badge score-low">Heavy</span><br><small>Slow variational MCMC &amp; temporal skew</small></td>
-                  </tr>
-                  <tr>
-                    <td><strong>3. Hierarchical SBM</strong><br><small style="color:var(--text-dim)">MDL Bipartite Network Compression</small></td>
+                    <td><strong>2. Hierarchical SBM</strong><br><small style="color:var(--text-dim)">MDL Bipartite Network Compression</small></td>
                     <td><span class="score-badge score-high">High</span><br><small>Strict nested hierarchical block trees</small></td>
                     <td><span class="score-badge score-low">Low</span><br><small>Bipartite co-occurrence graph only</small></td>
                     <td><span class="score-badge score-med">Medium</span><br><small>Post-hoc temporal block projection</small></td>
@@ -4756,7 +4665,7 @@ T^{(k+1)} = 	ext{Arbiter}\Big( igcup_{i} 	ext{Critic}_i(\mathcal{D}_{	ext{batch
                     <td><span class="score-badge score-low">Heavy</span><br><small>Hours of MCMC graph sampling</small></td>
                   </tr>
                   <tr>
-                    <td><strong>4. Recursive Agentic Swarm</strong><br><small style="color:var(--text-dim)">Multi-Agent Grounded Hermeneutics</small></td>
+                    <td><strong>3. Recursive Agentic Swarm</strong><br><small style="color:var(--text-dim)">Multi-Agent Grounded Hermeneutics</small></td>
                     <td><span class="score-badge score-opt">Optimal</span><br><small>Rich qualitative close-reading prose</small></td>
                     <td><span class="score-badge score-high">High</span><br><small>Prompts inspect stanza structure directly</small></td>
                     <td><span class="score-badge score-high">High</span><br><small>Grounded historical framing</small></td>
@@ -4764,7 +4673,7 @@ T^{(k+1)} = 	ext{Arbiter}\Big( igcup_{i} 	ext{Critic}_i(\mathcal{D}_{	ext{batch
                     <td><span class="score-badge score-low">Very Heavy</span><br><small>Prohibitive token cost &amp; API latency</small></td>
                   </tr>
                   <tr>
-                    <td><strong>5. Historical Contrastive DAPT</strong><br><small style="color:var(--text-dim)">19th-Century Period-Adapted Transformer</small></td>
+                    <td><strong>4. Historical Contrastive DAPT</strong><br><small style="color:var(--text-dim)">19th-Century Period-Adapted Transformer</small></td>
                     <td><span class="score-badge score-high">High</span><br><small>Authentic period semantic affinities</small></td>
                     <td><span class="score-badge score-med">Medium</span><br><small>Embedded in historical token sequences</small></td>
                     <td><span class="score-badge score-med">Medium</span><br><small>Static 19th-century representation space</small></td>

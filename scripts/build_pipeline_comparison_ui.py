@@ -23,14 +23,14 @@ def build_comparison_markup():
             "pct": 9.76,
             "facets": 3,
             "detm_topics": [
-                {"id": 1, "code": "T01", "name": "T01: Chivalric Romance & Verse Saga"},
-                {"id": 19, "code": "T19", "name": "T19: Mythic Antiquity, Sublime Majesty & Wild Realm"}
+                {"id": 1, "code": "T02", "name": "T02: Chivalric Romance & Verse Saga"},
+                {"id": 19, "code": "T20", "name": "T20: Mythic Antiquity, Sublime Majesty & Wild Realm"}
             ],
             "align_type": "split",
             "align_label": "Granular 1:Many Split",
             "align_badge_class": "badge-cyan",
             "shared_vocab": ["knight", "king", "sword", "lord", "hall", "tale", "ancient", "high", "wild"],
-            "divergence": "<strong>Two-Tier Engine</strong> identifies epic chivalric romance and narrative verse as a cohesive structural macro form (Scott, Morris, Tennyson). <strong>D-ETM</strong> decomposes this macro by isolating the heroic feudal narrative action (T01) from archaic/sublime atmospheric landscape (T19), while capturing the diachronic shift of chivalric diction from medieval martial equipment in the 1810s to psychological/symbolic armor in the 1920s."
+            "divergence": "<strong>Two-Tier Engine</strong> identifies epic chivalric romance and narrative verse as a cohesive structural macro form (Scott, Morris, Tennyson). <strong>D-ETM</strong> decomposes this macro by isolating the heroic feudal narrative action (T02) from archaic/sublime atmospheric landscape (T20), while capturing the diachronic shift of chivalric diction from medieval martial equipment in the 1810s to psychological/symbolic armor in the 1920s."
         },
         {
             "mid": "M02",
@@ -39,14 +39,14 @@ def build_comparison_markup():
             "pct": 9.35,
             "facets": 2,
             "detm_topics": [
-                {"id": 8, "code": "T08", "name": "T08: Dialect, Colloquial Voice & Hearth Vignettes"},
-                {"id": 3, "code": "T03", "name": "T03: Vernacular Portraiture & Antique Vignettes"}
+                {"id": 8, "code": "T09", "name": "T09: Dialect, Colloquial Voice & Hearth Vignettes"},
+                {"id": 3, "code": "T04", "name": "T04: Vernacular Portraiture & Antique Vignettes"}
             ],
             "align_type": "split",
             "align_label": "Granular 1:Many Split",
             "align_badge_class": "badge-cyan",
             "shared_vocab": ["spoon", "letter", "county", "little", "quaint", "money", "talk", "small", "old"],
-            "divergence": "<strong>Two-Tier Engine</strong> isolates regional dialect monologues as a distinct macro cluster, heavily anchored by American regionalist works like Masters' <em>Spoon River Anthology</em> and Burnsian verse. <strong>D-ETM</strong> models vernacular voice as a pervasive register across the canon, distinguishing colloquial hearth conversational idioms (T08) from antique character portraiture (T03)."
+            "divergence": "<strong>Two-Tier Engine</strong> isolates regional dialect monologues as a distinct macro cluster, heavily anchored by American regionalist works like Masters' <em>Spoon River Anthology</em> and Burnsian verse. <strong>D-ETM</strong> models vernacular voice as a pervasive register across the canon, distinguishing colloquial hearth conversational idioms (T09) from antique character portraiture (T04)."
         },
         {
             "mid": "M03",
@@ -55,14 +55,14 @@ def build_comparison_markup():
             "pct": 8.32,
             "facets": 3,
             "detm_topics": [
-                {"id": 23, "code": "T23", "name": "T23: Martial Valor, Battlefield Flame & Conflict"},
-                {"id": 21, "code": "T21", "name": "T21: Modern City, Street Realism & Urban Labor"}
+                {"id": 23, "code": "T24", "name": "T24: Martial Valor, Battlefield Flame & Conflict"},
+                {"id": 21, "code": "T22", "name": "T22: Modern City, Street Realism & Urban Labor"}
             ],
             "align_type": "split",
             "align_label": "Granular 1:Many Split",
             "align_badge_class": "badge-cyan",
             "shared_vocab": ["war", "battle", "soldier", "fight", "blood", "freedom", "liberty", "street", "labor"],
-            "divergence": "<strong>Two-Tier Engine</strong> bundles 19th-century political ideology—abolition, civil liberty, and pioneering expansion—into an ideological civic pillar. <strong>D-ETM</strong> isolates the visceral sensory reality of physical combat (T23: <em>cry, blood, war, flame</em>) and maps civic struggle to socioeconomic urban conditions (T21: <em>poor, city, street, people</em>)."
+            "divergence": "<strong>Two-Tier Engine</strong> bundles 19th-century political ideology—abolition, civil liberty, and pioneering expansion—into an ideological civic pillar. <strong>D-ETM</strong> isolates the visceral sensory reality of physical combat (T24: <em>cry, blood, war, flame</em>) and maps civic struggle to socioeconomic urban conditions (T22: <em>poor, city, street, people</em>)."
         },
         {
             "mid": "M04",
@@ -71,15 +71,15 @@ def build_comparison_markup():
             "pct": 4.99,
             "facets": 3,
             "detm_topics": [
-                {"id": 1, "code": "T01", "name": "T01: Chivalric Romance & Verse Saga"},
-                {"id": 19, "code": "T19", "name": "T19: Mythic Antiquity, Sublime Majesty & Wild Realm"},
-                {"id": 24, "code": "T24", "name": "T24: Moral Dilemma, Conscience, Fear & Shame"}
+                {"id": 1, "code": "T02", "name": "T02: Chivalric Romance & Verse Saga"},
+                {"id": 19, "code": "T20", "name": "T20: Mythic Antiquity, Sublime Majesty & Wild Realm"},
+                {"id": 24, "code": "T25", "name": "T25: Moral Dilemma, Conscience, Fear & Shame"}
             ],
             "align_type": "modality",
             "align_label": "Lyrical & Affective Modality",
             "align_badge_class": "badge-amber",
             "shared_vocab": ["king", "blood", "spirit", "rome", "human", "fear", "speak", "shame", "bear"],
-            "divergence": "<strong>Two-Tier Engine</strong> captures dramatic verse tragedy by poetic genre and formal historical setting (e.g., Shelley's <em>The Cenci</em>, Byron's Renaissance dramas). <strong>D-ETM</strong> does not maintain a dedicated 'Italian tragedy' topic; instead, it distributes dramatic verse across mythic antiquity (T19), heroic action (T01), and psychological conscience (T24: <em>fear, feel, speak, shame</em>)."
+            "divergence": "<strong>Two-Tier Engine</strong> captures dramatic verse tragedy by poetic genre and formal historical setting (e.g., Shelley's <em>The Cenci</em>, Byron's Renaissance dramas). <strong>D-ETM</strong> does not maintain a dedicated 'Italian tragedy' topic; instead, it distributes dramatic verse across mythic antiquity (T20), heroic action (T02), and psychological conscience (T25: <em>fear, feel, speak, shame</em>)."
         },
         {
             "mid": "M05",
@@ -88,14 +88,14 @@ def build_comparison_markup():
             "pct": 7.85,
             "facets": 4,
             "detm_topics": [
-                {"id": 21, "code": "T21", "name": "T21: Modern City, Street Realism & Urban Labor"},
-                {"id": 3, "code": "T03", "name": "T03: Vernacular Portraiture & Antique Vignettes"}
+                {"id": 21, "code": "T22", "name": "T22: Modern City, Street Realism & Urban Labor"},
+                {"id": 3, "code": "T04", "name": "T04: Vernacular Portraiture & Antique Vignettes"}
             ],
             "align_type": "direct",
             "align_label": "Direct 1:1 Alignment",
             "align_badge_class": "badge-emerald",
             "shared_vocab": ["person", "street", "dustman", "poor", "world", "city", "people", "year", "work"],
-            "divergence": "<strong>Two-Tier Engine</strong> focuses on the satirical tone and character sketches of Victorian social verse. <strong>D-ETM</strong> traces the historical transformation from early-19th-century rural folk portraiture (T03) into Late Victorian / Edwardian urban industrial realism (T21: <em>poor, street, city, people, labor</em>)."
+            "divergence": "<strong>Two-Tier Engine</strong> focuses on the satirical tone and character sketches of Victorian social verse. <strong>D-ETM</strong> traces the historical transformation from early-19th-century rural folk portraiture (T04) into Late Victorian / Edwardian urban industrial realism (T22: <em>poor, street, city, people, labor</em>)."
         },
         {
             "mid": "M06",
@@ -104,14 +104,14 @@ def build_comparison_markup():
             "pct": 6.50,
             "facets": 6,
             "detm_topics": [
-                {"id": 10, "code": "T10", "name": "T10: Pastoral Topography, Forest, River & Hills"},
-                {"id": 0, "code": "T00", "name": "T00: Sensory Color & Verdant Nature"}
+                {"id": 10, "code": "T11", "name": "T11: Pastoral Topography, Forest, River & Hills"},
+                {"id": 0, "code": "T01", "name": "T01: Sensory Color & Verdant Nature"}
             ],
             "align_type": "split",
             "align_label": "Granular 1:Many Split",
             "align_badge_class": "badge-cyan",
             "shared_vocab": ["tree", "wood", "green", "flower", "rain", "fruit", "sweet", "bright", "hill", "river"],
-            "divergence": "<strong>Two-Tier Engine</strong> unifies seasonal agrarian pastoralism and arboreal lyric into a single ecological macro cluster. <strong>D-ETM</strong> disentangles fixed topographical landforms (T10: <em>river, hill, wood, tree</em>) from shifting chromatic and sensory visual perception (T00: <em>sweet, fair, bright, red, golden, blue</em>)."
+            "divergence": "<strong>Two-Tier Engine</strong> unifies seasonal agrarian pastoralism and arboreal lyric into a single ecological macro cluster. <strong>D-ETM</strong> disentangles fixed topographical landforms (T11: <em>river, hill, wood, tree</em>) from shifting chromatic and sensory visual perception (T01: <em>sweet, fair, bright, red, golden, blue</em>)."
         },
         {
             "mid": "M07",
@@ -120,14 +120,14 @@ def build_comparison_markup():
             "pct": 8.62,
             "facets": 5,
             "detm_topics": [
-                {"id": 15, "code": "T15", "name": "T15: Celestial Cosmos, Sun, Stars & Floral Dawn"},
-                {"id": 16, "code": "T16", "name": "T16: Nocturnal Elegy, Love, Night & Mortality"}
+                {"id": 15, "code": "T16", "name": "T16: Celestial Cosmos, Sun, Stars & Floral Dawn"},
+                {"id": 16, "code": "T17", "name": "T17: Nocturnal Elegy, Love, Night & Mortality"}
             ],
             "align_type": "split",
             "align_label": "Granular 1:Many Split",
             "align_badge_class": "badge-cyan",
             "shared_vocab": ["moon", "sun", "star", "night", "sky", "cloud", "morning", "sleep", "dream"],
-            "divergence": "<strong>Two-Tier Engine</strong> lumps nocturnal and cosmic nature into a single romantic sublime pillar. <strong>D-ETM</strong> establishes an ontological division between diurnal celestial mechanics and solar dawn (T15) versus nocturnal introspective elegy and mortal dreaming (T16)."
+            "divergence": "<strong>Two-Tier Engine</strong> lumps nocturnal and cosmic nature into a single romantic sublime pillar. <strong>D-ETM</strong> establishes an ontological division between diurnal celestial mechanics and solar dawn (T16) versus nocturnal introspective elegy and mortal dreaming (T17)."
         },
         {
             "mid": "M08",
@@ -136,14 +136,14 @@ def build_comparison_markup():
             "pct": 8.22,
             "facets": 2,
             "detm_topics": [
-                {"id": 4, "code": "T04", "name": "T04: Maritime Shore & Coastal Solace"},
-                {"id": 27, "code": "T27", "name": "T27: Glacial Winter, Pale Skies & Bleak Shores"}
+                {"id": 4, "code": "T05", "name": "T05: Maritime Shore & Coastal Solace"},
+                {"id": 27, "code": "T28", "name": "T28: Glacial Winter, Pale Skies & Bleak Shores"}
             ],
             "align_type": "direct",
             "align_label": "Direct 1:1 Alignment",
             "align_badge_class": "badge-emerald",
             "shared_vocab": ["sea", "ship", "waves", "sail", "tide", "shore", "sand", "ocean", "dark", "cold"],
-            "divergence": "Exceptionally strong thematic convergence. <strong>Two-Tier Engine</strong> groups maritime poems centered on navigation, ships, and pelagic voyages. <strong>D-ETM</strong> separates calm littoral shore solace (T04: <em>wave, rest, shore, peace</em>) from turbulent, sub-polar marine bleakness (T27: <em>dark, cold, pale, sky, deep, sea</em>)."
+            "divergence": "Exceptionally strong thematic convergence. <strong>Two-Tier Engine</strong> groups maritime poems centered on navigation, ships, and pelagic voyages. <strong>D-ETM</strong> separates calm littoral shore solace (T05: <em>wave, rest, shore, peace</em>) from turbulent, sub-polar marine bleakness (T28: <em>dark, cold, pale, sky, deep, sea</em>)."
         },
         {
             "mid": "M09",
@@ -152,14 +152,14 @@ def build_comparison_markup():
             "pct": 8.94,
             "facets": 5,
             "detm_topics": [
-                {"id": 16, "code": "T16", "name": "T16: Nocturnal Elegy, Love, Night & Mortality"},
-                {"id": 28, "code": "T28", "name": "T28: Sensual Ferocity, Modernist Pulse & Smoke"}
+                {"id": 16, "code": "T17", "name": "T17: Nocturnal Elegy, Love, Night & Mortality"},
+                {"id": 28, "code": "T29", "name": "T29: Sensual Ferocity, Modernist Pulse & Smoke"}
             ],
             "align_type": "modality",
             "align_label": "Lyrical & Affective Modality",
             "align_badge_class": "badge-amber",
             "shared_vocab": ["moon", "sleep", "dream", "fire", "drop", "beat", "blood", "smoke", "steel"],
-            "divergence": "<strong>Two-Tier Engine</strong> groups Late Victorian Aestheticism and Decadent personae (Swinburne, Symons, Dowson). <strong>D-ETM</strong> discovers the stylistic evolutionary link between Decadent sensory excess and the early Modernist visceral pulse (T28: <em>fire, drop, drink, beat, blood, steel, smoke</em>) emerging in the 1910s."
+            "divergence": "<strong>Two-Tier Engine</strong> groups Late Victorian Aestheticism and Decadent personae (Swinburne, Symons, Dowson). <strong>D-ETM</strong> discovers the stylistic evolutionary link between Decadent sensory excess and the early Modernist visceral pulse (T29: <em>fire, drop, drink, beat, blood, steel, smoke</em>) emerging in the 1910s."
         },
         {
             "mid": "M10",
@@ -168,14 +168,14 @@ def build_comparison_markup():
             "pct": 5.03,
             "facets": 2,
             "detm_topics": [
-                {"id": 13, "code": "T13", "name": "T13: Affective Gaze, Smiles, Sighs & Yearning"},
-                {"id": 14, "code": "T14", "name": "T14: Emotional Inwardness, Heart Sorrow & Hope"}
+                {"id": 13, "code": "T14", "name": "T14: Affective Gaze, Smiles, Sighs & Yearning"},
+                {"id": 14, "code": "T15", "name": "T15: Emotional Inwardness, Heart Sorrow & Hope"}
             ],
             "align_type": "direct",
             "align_label": "Direct 1:1 Alignment",
             "align_badge_class": "badge-emerald",
             "shared_vocab": ["love", "heart", "look", "eye", "smile", "kiss", "sigh", "tear", "pain", "sorrow"],
-            "divergence": "<strong>Two-Tier Engine</strong> classifies love poetry as a distinct thematic macro genre. <strong>D-ETM</strong> separates external corporeal semiotics of desire (T13: <em>look, eye, smile, gaze, sigh</em>) from internal subjective emotional strife and spiritual yearning (T14: <em>heart, soul, pain, joy, sorrow, hope</em>)."
+            "divergence": "<strong>Two-Tier Engine</strong> classifies love poetry as a distinct thematic macro genre. <strong>D-ETM</strong> separates external corporeal semiotics of desire (T14: <em>look, eye, smile, gaze, sigh</em>) from internal subjective emotional strife and spiritual yearning (T15: <em>heart, soul, pain, joy, sorrow, hope</em>)."
         },
         {
             "mid": "M11",
@@ -184,14 +184,14 @@ def build_comparison_markup():
             "pct": 5.38,
             "facets": 3,
             "detm_topics": [
-                {"id": 5, "code": "T05", "name": "T05: Mortal Transience, Grave & Somber Horizons"},
-                {"id": 29, "code": "T29", "name": "T29: Transcendental Spirit, Silence & Shadows"}
+                {"id": 5, "code": "T06", "name": "T06: Mortal Transience, Grave & Somber Horizons"},
+                {"id": 29, "code": "T30", "name": "T30: Transcendental Spirit, Silence & Shadows"}
             ],
             "align_type": "direct",
             "align_label": "Direct 1:1 Alignment",
             "align_badge_class": "badge-emerald",
             "shared_vocab": ["grave", "dead", "death", "tomb", "room", "memory", "soul", "silence", "shadow"],
-            "divergence": "<strong>Two-Tier Engine</strong> binds elegiac funerary rites, physical graves, and afterlife consolation into a memento mori pillar. <strong>D-ETM</strong> distinguishes physical burial, architecture, and mortal decay (T05: <em>grave, place, shadow, wall</em>) from meditative metaphysical transcendence and silent memory (T29: <em>soul, death, silence, spirit, shadow</em>)."
+            "divergence": "<strong>Two-Tier Engine</strong> binds elegiac funerary rites, physical graves, and afterlife consolation into a memento mori pillar. <strong>D-ETM</strong> distinguishes physical burial, architecture, and mortal decay (T06: <em>grave, place, shadow, wall</em>) from meditative metaphysical transcendence and silent memory (T30: <em>soul, death, silence, spirit, shadow</em>)."
         },
         {
             "mid": "M12",
@@ -200,14 +200,14 @@ def build_comparison_markup():
             "pct": 5.59,
             "facets": 2,
             "detm_topics": [
-                {"id": 7, "code": "T07", "name": "T07: Lyrical Atmosphere, Spring Breeze & Music"},
-                {"id": 11, "code": "T11", "name": "T11: Vocal Release, Flight & Joyful Exultation"}
+                {"id": 7, "code": "T08", "name": "T08: Lyrical Atmosphere, Spring Breeze & Music"},
+                {"id": 11, "code": "T12", "name": "T12: Vocal Release, Flight & Joyful Exultation"}
             ],
             "align_type": "direct",
             "align_label": "Direct 1:1 Alignment",
             "align_badge_class": "badge-emerald",
             "shared_vocab": ["music", "song", "bells", "sing", "sound", "air", "spring", "gleam", "laugh"],
-            "divergence": "<strong>Two-Tier Engine</strong> clusters poems centered on musical instruments, choral hymns, and birdsong. <strong>D-ETM</strong> models musicality along two independent axes: ambient acoustic atmosphere (T07: <em>air, wind, sound, music, gleam</em>) versus active physical vocalization and joyful kinetic release (T11: <em>sing, fill, walk, laugh, break</em>)."
+            "divergence": "<strong>Two-Tier Engine</strong> clusters poems centered on musical instruments, choral hymns, and birdsong. <strong>D-ETM</strong> models musicality along two independent axes: ambient acoustic atmosphere (T08: <em>air, wind, sound, music, gleam</em>) versus active physical vocalization and joyful kinetic release (T12: <em>sing, fill, walk, laugh, break</em>)."
         },
         {
             "mid": "M13",
@@ -216,15 +216,15 @@ def build_comparison_markup():
             "pct": 11.45,
             "facets": 10,
             "detm_topics": [
-                {"id": 29, "code": "T29", "name": "T29: Transcendental Spirit, Silence & Shadows"},
-                {"id": 24, "code": "T24", "name": "T24: Moral Dilemma, Conscience, Fear & Shame"},
-                {"id": 14, "code": "T14", "name": "T14: Emotional Inwardness, Heart Sorrow & Hope"}
+                {"id": 29, "code": "T30", "name": "T30: Transcendental Spirit, Silence & Shadows"},
+                {"id": 24, "code": "T25", "name": "T25: Moral Dilemma, Conscience, Fear & Shame"},
+                {"id": 14, "code": "T15", "name": "T15: Emotional Inwardness, Heart Sorrow & Hope"}
             ],
             "align_type": "direct",
             "align_label": "Direct 1:1 Alignment",
             "align_badge_class": "badge-emerald",
             "shared_vocab": ["god", "christ", "soul", "spirit", "prayer", "thought", "fear", "cross", "hope"],
-            "divergence": "<strong>Two-Tier Engine</strong>'s largest macro pillar (1,025 poems) captures religious devotion structured through formal sonnet traditions. <strong>D-ETM</strong> distributes sacred poetry across metaphysical contemplation (T29), ethical self-examination (T24), and affective longing for redemption (T14)."
+            "divergence": "<strong>Two-Tier Engine</strong>'s largest macro pillar (1,025 poems) captures religious devotion structured through formal sonnet traditions. <strong>D-ETM</strong> distributes sacred poetry across metaphysical contemplation (T30), ethical self-examination (T25), and affective longing for redemption (T15)."
         }
     ]
 
@@ -453,7 +453,7 @@ def build_comparison_markup():
                     <td><strong>Validation Metrics</strong></td>
                     <td>Silhouette Score (0.412), Davies-Bouldin, C<sub>v</sub> (0.485)</td>
                     <td>Dynamic C<sub>v</sub> (0.4325), 5-Fold CV Perplexity (2773.8), Stability r=0.88</td>
-                    <td>Both pipelines demonstrate gold-standard scientific cross-validation and stability.</td>
+                    <td>Both pipelines demonstrate convergent cross-validation and multi-seed stability diagnostics.</td>
                   </tr>
                   <tr>
                     <td><strong>Computational Invariants</strong></td>
@@ -473,6 +473,131 @@ def build_comparison_markup():
               <div class="section-tag">EMPIRICAL SYNTHESIS</div>
               <h2>Thematic Crosswalk Matrix: 13 Two-Tier Macros &harr; 30 D-ETM Topics</h2>
               <p class="section-desc">Exhaustive mapping detailing vocabulary overlaps, structural alignments, and semantic divergences across all discovered topics.</p>
+            </div>
+
+            <!-- Quantitative Cross-Pipeline Alignment Metrics & Empirical Investigation Card -->
+            <div style="background: rgba(22, 27, 34, 0.85); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 14px 18px; margin-bottom: 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+                <div style="font-weight: 600; font-size: 13.5px; color: #58a6ff; display: flex; align-items: center; gap: 8px;">
+                  <span>📐</span> Quantitative Cross-Pipeline Alignment &amp; Agreement Investigation (N = 7,959 Matched Modeled Units)
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <a href="artifacts/pipeline_agreement_investigation_report.json" download style="font-size: 11px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 3px 8px; border-radius: 4px; text-decoration: none;">📥 Agreement Investigation (JSON)</a>
+                  <a href="artifacts/pipeline_agreement_100_concordant_discordant.csv" download style="font-size: 11px; background: rgba(52, 211, 153, 0.15); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3); padding: 3px 8px; border-radius: 4px; text-decoration: none;">📥 100 Concordant/Discordant Dossier (CSV)</a>
+                  <a href="artifacts/pipeline_quantitative_alignment_matrix.json" download style="font-size: 11px; background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); padding: 3px 8px; border-radius: 4px; text-decoration: none;">📥 Alignment Matrix (JSON)</a>
+                </div>
+              </div>
+
+              <!-- Top Metrics Grid -->
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px;">
+                <div style="background: rgba(15, 23, 42, 0.6); padding: 10px 12px; border-radius: 6px; border-left: 3px solid #38bdf8;">
+                  <div style="font-size: 11px; color: #8b949e;">Semantic Embedding Space</div>
+                  <div style="font-size: 16px; font-weight: 700; color: #38bdf8;">0.8493 &plusmn; 0.0402</div>
+                  <div style="font-size: 10.5px; color: #c9d1d9;">Mean Max Word2Vec 300D Centroid Cosine (Sample SD: 0.0418)</div>
+                </div>
+                <div style="background: rgba(15, 23, 42, 0.6); padding: 10px 12px; border-radius: 6px; border-left: 3px solid #34d399;">
+                  <div style="font-size: 11px; color: #8b949e;">Hard Partition Agreement (13 vs 30)</div>
+                  <div style="font-size: 16px; font-weight: 700; color: #34d399;">NMI = 0.1262 &bull; ARI = 0.0339</div>
+                  <div style="font-size: 10.5px; color: #c9d1d9;">Two-Tier Primary (1..13) vs D-ETM Argmax (0..29)</div>
+                </div>
+                <div style="background: rgba(15, 23, 42, 0.6); padding: 10px 12px; border-radius: 6px; border-left: 3px solid #a78bfa;">
+                  <div style="font-size: 11px; color: #8b949e;">Mapped 13-vs-13 Topic Assignment</div>
+                  <div style="font-size: 16px; font-weight: 700; color: #a78bfa;">NMI = 0.1128 &bull; ARI = 0.0301</div>
+                  <div style="font-size: 10.5px; color: #c9d1d9;">Exact Match = 18.12% (Aggregated Simplex = 17.08%)</div>
+                </div>
+                <div style="background: rgba(15, 23, 42, 0.6); padding: 10px 12px; border-radius: 6px; border-left: 3px solid #38bdf8;">
+                  <div style="font-size: 11px; color: #8b949e;">Core Named-Macro Subset (N = 5,415)</div>
+                  <div style="font-size: 16px; font-weight: 700; color: #38bdf8;">Exact = 19.06% &bull; NMI = 0.1333</div>
+                  <div style="font-size: 10.5px; color: #c9d1d9;">ARI = 0.0324 (Abstained N=2,544: Exact=16.12%, NMI=0.0861)</div>
+                </div>
+                <div style="background: rgba(15, 23, 42, 0.6); padding: 10px 12px; border-radius: 6px; border-left: 3px solid #fbbf24;">
+                  <div style="font-size: 11px; color: #8b949e;">Continuous Soft Macro Recall</div>
+                  <div style="font-size: 16px; font-weight: 700; color: #fbbf24;">Top-3: 35.81% &bull; Mass: 0.1093</div>
+                  <div style="font-size: 10.5px; color: #c9d1d9;">1.42&times; Enrichment over Uniform (1.43&times; Frequency Baseline)</div>
+                </div>
+              </div>
+
+              <!-- Collapsible Investigation Details -->
+              <details style="background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(48, 54, 61, 0.6); border-radius: 6px; padding: 10px 12px; margin-bottom: 12px;">
+                <summary style="cursor: pointer; color: #58a6ff; font-weight: 600; font-size: 12px; outline: none;">
+                  🔬 Deep Dive: The 6 Cross-Pipeline Agreement Empirical Tests (Click to expand findings)
+                </summary>
+                <div style="margin-top: 10px; font-size: 11.5px; color: #c9d1d9; line-height: 1.5; display: grid; gap: 8px;">
+                  <div>
+                    <strong style="color: #38bdf8;">Test 1 (Mapped 13-vs-13 Alignment &amp; Subset Partition):</strong> Mapping all 30 D-ETM topics onto their corresponding Two-Tier macro pillar proves low partition agreement is not a cardinality artifact ($K=30$ vs $13$). Mapped argmax yields NMI = 0.1128, ARI = 0.0301, Exact Match = 18.12%. Across subsets: All Matched ($N=7,959$: Exact = 18.12%, NMI = 0.1128, ARI = 0.0301), Core Named-Macro ($N=5,415$: Exact = 19.06%, NMI = 0.1333, ARI = 0.0324), and Abstained Fallback ($N=2,544$: Exact = 16.12%, NMI = 0.0861, ARI = 0.0224). Aggregating continuous posterior probabilities &theta;<sub>d</sub> across mapped member topics into a 13D macro simplex vector yields NMI = 0.1041, ARI = 0.0383, Exact Match = 17.08%.
+                  </div>
+                  <div>
+                    <strong style="color: #34d399;">Test 2 (Statistical Permutation Baselines):</strong> A 1,000-trial Monte Carlo permutation test establishes baseline noise: Mean Permutation NMI = 0.00371 &plusmn; 0.00049, ARI = -0.00001 &plusmn; 0.00059, Accuracy = 8.17% (vs uniform random 13-class expectation = 7.69%). Observed agreement (18.12% match, NMI 0.1128) is statistically significantly above chance by &gt; 200 standard deviations (<em>z</em> = 220.8&sigma;, empirical <em>p</em> = 9.99 &times; 10<sup>-4</sup>), confirming genuine non-random thematic alignment despite structural divergence.
+                  </div>
+                  <div>
+                    <strong style="color: #fbbf24;">Test 3 (Continuous Soft Agreement):</strong> Evaluating the continuous posterior mixture vector reveals substantial soft alignment: Top-1 Soft Macro Recall = 17.08%, Top-2 Recall = 27.01%, Top-3 Recall = 35.81%. The mean D-ETM posterior mass on the Two-Tier assigned macro is 0.1093, representing a 1.42&times; concentration over uniform simplex expectation (0.0769) and 1.43&times; over frequency-preserving baseline (0.0765).
+                  </div>
+                  <div>
+                    <strong style="color: #f472b6;">Test 4 (Concordant vs Discordant Archetypes):</strong> An audit of 100 concordant and 100 discordant poems (<a href="artifacts/pipeline_agreement_100_concordant_discordant.csv" download style="color: #38bdf8;">pipeline_agreement_100_concordant_discordant.csv</a>) demonstrates why the models diverge with poem-specific textual keywords and genre rationales: Concordant poems feature singular, tightly focused lexical registers (e.g. pelagic sea chanties, chivalric medievalism, martial conflict) where stylistic diction matches substantive subject. Discordant poems exhibit structural orthogonalities: Two-Tier clusters poems by global rhetorical tradition or affective mode (e.g. Elegiac Mourning M11, Verse Tragedy M04), while D-ETM assigns them by concrete natural or situational diction (e.g. Mountain Sublime T21, Sensory Nature T01).
+                  </div>
+                  <div>
+                    <strong style="color: #a78bfa;">Test 5 (Sub-Population Stratification &amp; Heterogeneity):</strong> Agreement differs significantly across poetic forms (&chi;<sup>2</sup> = 21.63, <em>df</em> = 2, <em>p</em> = 2.01 &times; 10<sup>-5</sup>) and historical periods (&chi;<sup>2</sup> = 44.90, <em>df</em> = 12, <em>p</em> = 1.07 &times; 10<sup>-5</sup> across 13 analytical decades; &chi;<sup>2</sup> = 44.95, <em>df</em> = 13, <em>p</em> = 2.13 &times; 10<sup>-5</sup> across 14 calendar decades). Substantively, short lyrics achieve higher cross-pipeline concordance (Short Lyric &lt;150w: 19.70% [739/3,752, Wilson 95% CI: 18.45%–21.00%]; Medium Poem 150–500w: 17.87% [540/3,022, CI: 16.54%–19.28%]) because they sustain a single dominant topical register, whereas Extended Narrative (&gt;500w: 13.76% [163/1,185, CI: 11.91%–15.83%]) diverges due to multi-strophic thematic progression. Historically, concordance peaks in the mid-19th century (1830s: 22.67%, 1850s: 21.68%), while early decades require caution due to sparse corpus coverage (1790s <em>N</em>=23, 1810s <em>N</em>=23). Author concordance ranges from 28.45% (Masters) and 24.26% (Teasdale) down to 9.48% (Frost) and 8.50% (Hardy), reflecting concentrated genre focus vs diffuse lyricism. Subgroup populations sum exactly to 7,959 matched units.
+                  </div>
+                  <div>
+                    <strong style="color: #f43f5e;">Test 6 (D-ETM Posterior Null Analysis &amp; Simplex Concentration):</strong> Discrete winner-take-all assignment collapses the 30 D-ETM topics into an effective topic diversity of <em>N</em><sub>eff</sub> = 6.71 / 30 (Perplexity / Hill <em>q</em>=1) or 3.94 / 30 (Inverse Simpson <em>q</em>=2), where T17 captures 46.71% of all poems (3,718 / 7,959), leaving 9 topics with 0 discrete argmax appearances. In continuous Dirichlet simplex space (&theta; &in; &Delta;<sup>29</sup>), all 30 topics maintain non-zero participation (global <em>N</em><sub>eff</sub> = 27.65 / 30, per-poem mean <em>N</em><sub>eff</sub> = 23.57, median 24.53). Top-1 mass reaches 16.44% on average (median 13.86%, reaching up to 85.63%) with a +8.58% mean margin over Top-2 (median margin +0.0524; Top-2 mean 7.86%, median 7.33%). Standardized distances against a uniform Dirichlet null Dir(1<sub>30</sub>) baseline show that Top-1 mass exceeds the null mean (13.33%, &sigma; = 0.0340) by <em>z</em> = +0.91&sigma;, while the Top-1 vs. Top-2 margin (+8.58% vs null margin 3.35%, &sigma; = 0.0322) is <em>z</em> = +1.63&sigma; (and word-shuffled controls yield <em>z</em> = +7.29&sigma;). Furthermore, 76.34% of poems maintain Top-1 mass below 0.20. Rather than proving definitive multi-thematic mixtures, these continuous distributions reflect moderate topical concentration accompanied by substantial posterior uncertainty and a standard variational smoothing floor across the 30 dimensions (<a href="artifacts/detm_posterior_null_sensitivity_analysis.json" download style="color: #f43f5e;">detm_posterior_null_sensitivity_analysis.json</a>, <a href="artifacts/cross_pipeline_detm_thetas.parquet" download style="color: #f43f5e;">cross_pipeline_detm_thetas.parquet</a>).
+                  </div>
+                  <div>
+                    <strong style="color: #38bdf8;">Test 7 (Ontological Category Breakdown &amp; Theme Validation Limits):</strong> Cross-pipeline agreement varies systematically across formal ontological classes: <em>Style &amp; Vernacular Registers</em> (M02, M05, M09) achieve the highest concordance at <strong>41.31%</strong> (818/1,980, 95% CI: 39.15%–43.51%), because distinctive lexical dialect, proper nouns, and colloquial syntax provide unambiguous bag-of-words co-occurrence signals. <em>Settings &amp; Physical Subjects</em> (M07, M08) reach <strong>17.30%</strong> (231/1,335, CI: 15.35%–19.43%) on concrete environmental tokens (sea, ship, night, mountain). In contrast, <em>Motifs &amp; Imagery</em> (M06, M12: <strong>11.16%</strong> [105/941]), <em>Substantive Themes</em> (M03, M11, M13: <strong>10.14%</strong> [211/2,081]), and <em>Thematic Candidates</em> (M01, M04, M10: <strong>4.75%</strong> [77/1,622]) diverge substantially. This confirms that both methods readily align on distinctive linguistic registers, but statistical topic discovery does NOT establish construct-level substantive themes; identifying broad poetic themes remains a separate validation problem requiring independent hermeneutic verification (<a href="artifacts/category_classifications.json" download style="color: #38bdf8;">category_classifications.json</a>).
+                  </div>
+                </div>
+              </details>
+
+              <p style="font-size: 11.5px; color: #8b949e; line-height: 1.5; margin: 0;">
+                <em>Epistemological Conclusion:</em> The Two-Tier and D-ETM models exhibit measurable lexical-semantic correspondence, particularly in categories characterized by distinctive linguistic registers. Nevertheless, their poem-level assignments differ substantially, and agreement is markedly lower for broader thematic candidates and substantive themes. These findings suggest that the models capture partly overlapping but distinct dimensions of poetic organization. Whether the resulting clusters constitute independently validated literary themes remains an open question requiring further construct-level evaluation.
+              </p>
+            </div>
+
+            <!-- Population Reconciliation Card (8,955 -> 7,959) -->
+            <div style="background: rgba(22, 27, 34, 0.85); border: 1px solid rgba(52, 211, 153, 0.3); border-radius: 8px; padding: 14px 18px; margin-bottom: 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+                <div style="font-weight: 600; font-size: 13px; color: #34d399; display: flex; align-items: center; gap: 8px;">
+                  <span>🔍</span> Population Reconciliation: Two-Tier (N = 8,955) vs Matched Comparison (N = 7,959)
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <a href="artifacts/cross_pipeline_matched_population_manifest.json" download style="font-size: 11px; background: rgba(52, 211, 153, 0.15); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3); padding: 3px 8px; border-radius: 4px; text-decoration: none;">📥 Matched Population Manifest (JSON)</a>
+                  <a href="artifacts/cross_pipeline_excluded_breakdown.csv" download style="font-size: 11px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 3px 8px; border-radius: 4px; text-decoration: none;">📥 Excluded Breakdown (CSV)</a>
+                  <a href="artifacts/cross_pipeline_detm_unmatched_breakdown.csv" download style="font-size: 11px; background: rgba(167, 139, 250, 0.15); color: #a78bfa; border: 1px solid rgba(167, 139, 250, 0.3); padding: 3px 8px; border-radius: 4px; text-decoration: none;">📥 D-ETM Unmatched (CSV)</a>
+                  <a href="artifacts/cross_pipeline_excluded_432_breakdown.csv" download style="font-size: 11px; background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); padding: 3px 8px; border-radius: 4px; text-decoration: none;">📥 Historical 432 Alias (CSV)</a>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px;">
+                <div style="background: rgba(15, 23, 42, 0.6); padding: 8px 10px; border-radius: 6px; border-left: 3px solid #34d399;">
+                  <div style="font-size: 10.5px; color: #8b949e;">Total Two-Tier Modeled Units</div>
+                  <div style="font-size: 15px; font-weight: 700; color: #34d399;">8,955 poems</div>
+                  <div style="font-size: 10px; color: #c9d1d9;">Representing 8,771 canonical poetic works</div>
+                </div>
+                <div style="background: rgba(15, 23, 42, 0.6); padding: 8px 10px; border-radius: 6px; border-left: 3px solid #38bdf8;">
+                  <div style="font-size: 10.5px; color: #8b949e;">Matched Comparison Sample</div>
+                  <div style="font-size: 15px; font-weight: 700; color: #38bdf8;">7,959 poems</div>
+                  <div style="font-size: 10px; color: #c9d1d9;">88.88% cross-pipeline sample coverage</div>
+                </div>
+                <div style="background: rgba(15, 23, 42, 0.6); padding: 8px 10px; border-radius: 6px; border-left: 3px solid #fbbf24;">
+                  <div style="font-size: 10.5px; color: #8b949e;">Excluded Unmatched Units</div>
+                  <div style="font-size: 15px; font-weight: 700; color: #fbbf24;">996 poems (11.12%)</div>
+                  <div style="font-size: 10px; color: #c9d1d9;">7,959 + 996 = 8,955 (Zero overlap)</div>
+                </div>
+              </div>
+              <div style="font-size: 11.5px; color: #c9d1d9; line-height: 1.5;">
+                <strong>Reconciliation Breakdown:</strong>
+                <ul style="margin: 4px 0 6px 16px; padding: 0;">
+                  <li><strong>Ultra-Short Verses (907 poems, 91.06% of excluded):</strong> D-ETM enforces a minimum content token density ($W \\ge 20$ content tokens after vocabulary pruning with <code>min_df=5, max_df=0.90</code>) to reliably fit variational posteriors. Includes Edward Lear limericks (113), Adelaide Crapsey cinquains (26), Emily Dickinson epigrams (229), Sara Teasdale lyrics (98), and Stephen Crane aphorisms (25).</li>
+                  <li><strong>Title-Related &amp; Sequence Exclusions (89 poems, 8.94% of excluded):</strong> Comprising <strong>76 multi-part sequence splits / stanza partition variants</strong> (7.63%) and <strong>13 duplicate / generic title disambiguations</strong> in source Gutenberg editions (1.31%).</li>
+                  <li><strong>Resolution of Historical 432 Discrepancy:</strong> In Version 6, an un-disambiguated title join produced 8,523 rows containing 560 duplicate pairs over 7,963 unique poems. Subtracting 8,523 from 8,955 erroneously yielded 432 in text, while the accompanying CSV actually contained 992 unmerged records. Unambiguous 1-to-1 sequential and text-prefix matching establishes exactly 7,959 matched and 996 excluded units.</li>
+                </ul>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px;">
+                  <div style="background: rgba(52, 211, 153, 0.08); padding: 6px 10px; border-radius: 4px; border-left: 2px solid #34d399; font-size: 11px;">
+                    <em>Selection Bias Assessment:</em> Exclusions primarily filter ultra-short epigrams and Two-Tier HDBSCAN noise (705 of the 996 excluded units, or 70.78%, were already unassigned noise in Two-Tier). While the resulting decadal share shift is minimal (max 1.64% shift across any decade), the exclusion imposes author- and form-specific constraints by filtering out short lyric forms and epigrammatic verse from D-ETM variational inference.
+                  </div>
+                  <div style="background: rgba(56, 189, 248, 0.08); padding: 6px 10px; border-radius: 4px; border-left: 2px solid #38bdf8; font-size: 11px;">
+                    <strong style="color: #38bdf8;">Bidirectional Reconciliation (D-ETM N = 8,064):</strong> Exactly 7,943 unique D-ETM poems match 1-to-1 into Two-Tier units, leaving 121 unmatched D-ETM-only poems (Stephen Crane: 49 poems; Christina Rossetti: 32 poems). Additionally, 16 Two-Tier units are multi-part splits of D-ETM poems (7,943 + 16 = 7,959). Net difference: 8,064 &minus; 7,959 = 105 (<a href="artifacts/cross_pipeline_detm_unmatched_manifest.json" download style="color: #38bdf8;">manifest</a>).
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- Toolbar: Live Search & Category Filter Pills -->
@@ -570,7 +695,7 @@ def build_comparison_markup():
                   </div>
                 </div>
                 <div class="dynamics-implication">
-                  <strong>Epistemic Implication:</strong> The topic preserves its thematic core while evolving its linguistic vocabulary. For example, Topic T01 retains chivalric romance while its vocabulary modernizes from feudal swords to psychological armor.
+                  <strong>Epistemic Implication:</strong> The topic preserves its thematic core while evolving its linguistic vocabulary. For example, Topic T02 retains chivalric romance while its vocabulary modernizes from feudal swords to psychological armor.
                 </div>
               </div>
 
@@ -609,7 +734,7 @@ def build_comparison_markup():
                 </div>
                 <div class="case-body">
                   <p><strong>Two-Tier Discovery (M01):</strong> Clusters 874 narrative poems into an immutable epic romance genre characterized by archaic keywords (<em>lady, knight, faustine, ford, married</em>).</p>
-                  <p><strong>D-ETM Discovery (T01):</strong> Reveals that while chivalric romance appears in both 1800 and 1920, its linguistic register undergoes complete lexical turnover:</p>
+                  <p><strong>D-ETM Discovery (T02: Chivalric Romance &amp; Verse Saga):</strong> Reveals that while chivalric romance appears in both 1800 and 1920, its linguistic register undergoes complete lexical turnover:</p>
                   <div class="case-evolution-pills">
                     <span class="evo-pill early">Early (1800s): king, hand, son, sword, knight, hall, spear</span>
                     <span class="evo-arrow">&rarr;</span>
@@ -627,11 +752,11 @@ def build_comparison_markup():
                 </div>
                 <div class="case-body">
                   <p><strong>Two-Tier Discovery:</strong> Does not possess an isolated 'Objecthood' macro pillar. Poems featuring concrete objects are absorbed into either Aestheticism (M09) or Realist Satire (M05).</p>
-                  <p><strong>D-ETM Discovery (T25 &amp; T28):</strong> Discovers a dramatic emergence in the 1910s–1920s of hard, tactile, non-sentimental nouns representing early Imagism and Modernist poetry:</p>
+                  <p><strong>D-ETM Discovery (T26 &amp; T29):</strong> Discovers a dramatic emergence in the 1910s–1920s of hard, tactile, non-sentimental nouns representing early Imagism and Modernist poetry:</p>
                   <div class="case-evolution-pills">
-                    <span class="evo-pill early">T25: little, round, fire, gold, low, slow, stone, red</span>
+                    <span class="evo-pill early">T26: little, round, fire, gold, low, slow, stone, red</span>
                     <span class="evo-arrow">&bull;</span>
-                    <span class="evo-pill late">T28: fire, drop, drink, beat, blood, steel, smoke</span>
+                    <span class="evo-pill late">T29: fire, drop, drink, beat, blood, steel, smoke</span>
                   </div>
                   <div class="case-takeaway">D-ETM captures the revolutionary stylistic rupture of early Modernism (Pound, H.D., Lowell, Lawrence) that syntactic embeddings smooth over.</div>
                 </div>
@@ -645,7 +770,7 @@ def build_comparison_markup():
                 </div>
                 <div class="case-body">
                   <p><strong>Two-Tier Discovery (M06):</strong> Unifies orchards, gardens, and arboreal verses into an agrarian pastoral macro (582 poems), heavily linked to seasonal cyclic forms.</p>
-                  <p><strong>D-ETM Discovery (T10 &amp; T00):</strong> Decomposes nature into two distinct ontologies: immutable physical topography (T10: <em>sea, wind, wood, tree, river, hill</em>) and subjective sensory color perception (T00: <em>sweet, fair, bright, green, red, golden</em>).</p>
+                  <p><strong>D-ETM Discovery (T11 &amp; T01):</strong> Decomposes nature into two distinct ontologies: immutable physical topography (T11: <em>sea, wind, wood, tree, river, hill</em>) and subjective sensory color perception (T01: <em>sweet, fair, bright, green, red, golden</em>).</p>
                   <div class="case-takeaway">Two-Tier maps the ecological setting; D-ETM models how Victorian and Romantic poets projected human chromatic sensation onto that setting.</div>
                 </div>
               </div>
@@ -658,7 +783,7 @@ def build_comparison_markup():
                 </div>
                 <div class="case-body">
                   <p><strong>Two-Tier Discovery (M11):</strong> Merges funeral elegies, graves, and spiritual afterlife into a single memento mori pillar (482 poems).</p>
-                  <p><strong>D-ETM Discovery (T05 &amp; T29):</strong> Splits mourning along strict physical/metaphysical lines: physical grave architecture and corpse decay (T05: <em>grave, place, room, wall, dead</em>) versus silent transcendental meditation (T29: <em>soul, death, silence, spirit, shadow</em>).</p>
+                  <p><strong>D-ETM Discovery (T06 &amp; T30):</strong> Splits mourning along strict physical/metaphysical lines: physical grave architecture and corpse decay (T06: <em>grave, place, room, wall, dead</em>) versus silent transcendental meditation (T30: <em>soul, death, silence, spirit, shadow</em>).</p>
                   <div class="case-takeaway">D-ETM proves that 19th-century poets treated physical interment and transcendent grief as mathematically orthogonal linguistic registers.</div>
                 </div>
               </div>
@@ -723,8 +848,8 @@ def build_comparison_markup():
                 <button class="hub-jump-btn btn-teal" onclick="switchTwoTierView('hierarchy'); switchProcessSubTab('twotier');" title="View Multi-Tier Topic Hierarchy">
                   <span>🌳</span> Multi-Tier Topic Hierarchy (Two-Tier Subpane)
                 </button>
-                <button class="hub-jump-btn btn-amber" onclick="switchMainTab('sunburst')" title="Explore Interactive Sunburst & Treemap">
-                  <span>☀️</span> Interactive Sunburst &amp; Treemap
+                <button class="hub-jump-btn btn-amber" onclick="jumpToGalleryFromCompare('sunburst')" title="Explore Interactive Sunburst & Treemap in Visual Gallery">
+                  <span>☀️</span> Sunburst &amp; Treemap (Visual Gallery)
                 </button>
               </div>
             </div>
@@ -1654,20 +1779,25 @@ def apply_updates():
     html = html[:match.end()] + new_compare_btn + html[match.end():]
     print("Injected proc-subtab-compare button.")
 
-    # 3. Add Comparison subpane after #pane-detm
-    # Find target where #pane-detm ends: right before `<!-- TAB 2: Sunburst & Treemap -->`
-    tab2_marker = '<!-- TAB 2: Sunburst & Treemap -->'
+    # 3. Add Comparison subpane after #pane-detm, strictly INSIDE #pane-process
+    # Find target where #pane-detm ends: right before TAB 2 marker
+    tab2_marker = '<!-- TAB 2: Visual Analytics Gallery -->'
     tab2_idx = html.find(tab2_marker)
+    if tab2_idx == -1:
+        tab2_marker = '<!-- TAB 2: Sunburst & Treemap -->'
+        tab2_idx = html.find(tab2_marker)
     if tab2_idx == -1:
         raise ValueError("Could not find TAB 2 marker")
     
-    # We want to insert the comparison markup and closing div for pane-process right before TAB 2
-    # Check the preceding text to ensure we close properly
+    # Find the closing </div> of #pane-process that immediately precedes tab2_marker
+    close_proc_idx = html.rfind("</div>", 0, tab2_idx)
+    if close_proc_idx == -1:
+        raise ValueError("Could not find closing </div> of #pane-process")
+    
     subpane_markup = build_comparison_markup()
-    # Add closing div for pane-process
-    injection = subpane_markup + "\n\n    </div> <!-- Close #pane-process -->\n\n    "
-    html = html[:tab2_idx] + injection + html[tab2_idx:]
-    print("Injected #proc-subpane-compare and closed #pane-process.")
+    # Insert subpane_markup right BEFORE the closing </div> of #pane-process
+    html = html[:close_proc_idx] + subpane_markup + "\n    " + html[close_proc_idx:]
+    print("Injected #proc-subpane-compare inside #pane-process.")
 
     # 4. Update switchProcessSubTab in JS
     old_switch_subtab = """    // Sub-tab switcher for Methodology & Process (Two-Tier vs D-ETM)
@@ -1808,6 +1938,15 @@ def apply_updates():
     with open(html_path, 'w', encoding='utf-8') as f:
         f.write(html)
     print("Successfully updated index.html!")
+
+    # Mirror to data/topics/index.html, /var/home/nir/Downloads/english_poetry_index.html, and standalone distribution package
+    for mirror_path in ['data/topics/index.html', '/var/home/nir/Downloads/english_poetry_index.html', '/var/home/nir/Downloads/topic_discovery_report/index.html']:
+        try:
+            with open(mirror_path, 'w', encoding='utf-8') as f:
+                f.write(html)
+            print(f"Successfully mirrored to {mirror_path}!")
+        except Exception as e:
+            print(f"Could not mirror to {mirror_path}: {e}")
 
 if __name__ == '__main__':
     apply_updates()

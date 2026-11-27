@@ -1,0 +1,56 @@
+pipeline:
+  manifest_path: "artifacts/manifest.json"
+  seed: 42
+
+llm:
+  model: "llama3:latest" # Configured for local Ollama; can be set to qwen2.5:14b-instruct-q4_K_M or qwen2.5:7b
+  fallback_model: "llama3:latest"
+  temperature: 0.2
+  independent_runs: 3
+  constrained_decoding:
+    enabled: true
+    backend: "ollama_json_schema" # Alternatives: "outlines", "instructor", "mock"
+    max_retries: 2
+
+sampling:
+  evaluate_full_corpus: false # Reserve true strictly for top 3-5 headline themes in final thesis chapter
+  strategy: "stratified_two_stage"
+  primary_unit: "poem" # Sampling unit for historical poem-level prevalence
+  strata_columns: ["decade_idx", "author_id"]
+  author_balancing: true
+  min_poems_per_author_per_decade: 1 # Floor per active author-decade stratum where available
+  target_poems_per_theme: 300 # Pilot/variance-calibration floor; scale up if author-decade strata exceed 300
+  within_poem:
+    evaluate_all_chunks_if_below: 8
+    long_poem_strategy: "probability_sample"
+    max_chunks_per_poem: 12
+  store_poem_inclusion_probabilities: true
+  store_chunk_inclusion_probabilities: true
+
+chunk_aggregation:
+  textual_evaluation_unit: "chunk"
+  statistical_population_unit: "poem"
+  extent_method: "token_weighted" # Quantifies thematic extent, NOT thematic centrality
+  supported_token_threshold: 0.25 # Exploratory extent band only; not a theme admission rule
+  partial_token_threshold: 0.10
+  centrality_evaluation: "second_stage_llm_synthesis"
+  min_chunk_coverage_for_centrality: 0.20 # Fallback to 'unresolved' if sampled coverage is too sparse
+  distinguish_extent_from_centrality: true
+
+quote_verification:
+  normalize_whitespace: true
+  normalize_quotes: true
+  allow_elision_mapping: true
+  require_raw_stanza_pointer: true
+
+validation_thresholds:
+  effective_author_metric: "exp_shannon" # Primary metric; also log "inverse_herfindahl" as secondary diagnostic
+  min_effective_author_count: 4.0
+  min_inter_run_agreement: 0.80
+  coda_zero_replacement_epsilons: [1.0e-7, 1.0e-6, 1.0e-5]
+  zero_replacement_only_if_needed: true
+
+human_audit:
+  enabled: false # Set true only if independent expert evaluation is authorized
+  use_for_training: false
+  target_chunks_per_admitted_theme: 50

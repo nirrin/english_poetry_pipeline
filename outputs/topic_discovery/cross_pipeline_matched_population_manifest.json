@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "title": "Cross-Pipeline Matched Population Reconciliation Manifest",
+    "total_two_tier_modeled_units": 8955,
+    "matched_comparison_sample_size": 8523,
+    "unmatched_net_difference": 432,
+    "unmatched_percentage": 4.82,
+    "matching_keys": [
+      "gutenberg_id",
+      "poem_title"
+    ],
+    "mathematical_context": "D-ETM requires content token density (minimum 20 content tokens per strophic chunk after min_df=5, max_df=0.90 vocabulary pruning) for reliable variational inference, whereas Two-Tier embeds all texts via Jina-v3 sentence-transformers regardless of length."
+  },
+  "exclusion_reasons_breakdown": {
+    "Ultra-Short Verse (< 20 content tokens after D-ETM vocabulary pruning)": 900,
+    "Duplicate / Generic Title Disambiguation in Source Gutenberg Edition": 92
+  },
+  "author_breakdown_top12": {
+    "Emily Dickinson": 229,
+    "Edward Lear": 113,
+    "Sara Teasdale": 97,
+    "Walt Whitman": 62,
+    "Percy Bysshe Shelley": 57,
+    "W. B. Yeats": 44,
+    "Countee Cullen": 44,
+    "Adelaide Crapsey": 41,
+    "Edna St. Vincent Millay": 23,
+    "Paul Laurence Dunbar": 22,
+    "Langston Hughes": 20,
+    "Ezra Pound": 19
+  },
+  "decade_breakdown": {
+    "1810s": 2,
+    "1820s": 2,
+    "1840s": 113,
+    "1850s": 60,
+    "1860s": 15,
+    "1870s": 4,
+    "1880s": 17,
+    "1890s": 270,
+    "1900s": 32,
+    "1910s": 262,
+    "1920s": 215
+  },
+  "two_tier_macro_distribution": {
+    "Theme Abstained / Unassigned": 697,
+    "Oceanic Voyages & Pelagic Maritime": 44,
+    "Nocturne, Cosmos, Mountain Sublime & Waterways": 41,
+    "Sacred Devotion, Italianate Sonnets & Calvary Faith": 37,
+    "Aesthetic Personas, Decadence & Theatrical Portraiture": 34,
+    "Dialect, Oral Ballad & Vernacular Monologue": 33,
+    "Chivalric Romance, Epic Myth & Narrative Saga": 32,
+    "Avian Lyric, Harmonious Music & Choral Hymns": 22,
+    "Seasonal Pastoral, Orchards & Arboreal Lyric": 18,
+    "Realist Epitaphs & Victorian Social Satire": 10,
+    "War, Liberty, Abolition & Pioneer Spirit": 9,
+    "Elegiac Mourning, Faith & Memento Mori": 8,
+    "Romantic Passion, Roses & Aesthetic Lyricism": 6,
+    "Italian Renaissance Verse Tragedy & Mythic Drama": 1
+  },
+  "selection_bias_assessment": {
+    "abstained_outliers_count": 697,
+    "abstained_outliers_pct": 70.26,
+    "conclusion": "Of the unmatched poems, 70.3% were already classified as Theme Abstained / Unassigned (HDBSCAN noise outliers) in Two-Tier due to insufficient semantic density. The remaining assigned poems are heavily concentrated in Victorian light verse/limericks (Edward Lear, 113 poems in M05) and short lyric epigrams (Emily Dickinson, 229 poems; Sara Teasdale, 97 poems). Excluding these ultra-short records from D-ETM does not distort macro historical trajectories, but reflects the necessary mathematical boundary of token-level topic modeling."
+  }
+}

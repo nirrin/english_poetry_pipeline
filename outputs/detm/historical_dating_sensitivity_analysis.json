@@ -1,0 +1,321 @@
+{
+  "decades": [
+    "1800s",
+    "1810s",
+    "1820s",
+    "1830s",
+    "1840s",
+    "1850s",
+    "1860s",
+    "1870s",
+    "1880s",
+    "1890s",
+    "1900s",
+    "1910s",
+    "1920s"
+  ],
+  "policy_a_collection_counts": {
+    "1800s": 151,
+    "1810s": 25,
+    "1820s": 822,
+    "1830s": 321,
+    "1840s": 243,
+    "1850s": 719,
+    "1860s": 393,
+    "1870s": 325,
+    "1880s": 971,
+    "1890s": 1241,
+    "1900s": 242,
+    "1910s": 2265,
+    "1920s": 1237
+  },
+  "policy_b_exclude_retro_counts": {
+    "1800s": 151,
+    "1810s": 25,
+    "1820s": 144,
+    "1830s": 19,
+    "1840s": 243,
+    "1850s": 548,
+    "1860s": 393,
+    "1870s": 325,
+    "1880s": 740,
+    "1890s": 1076,
+    "1900s": 242,
+    "1910s": 1614,
+    "1920s": 1128
+  },
+  "policy_c_poem_level_counts": {
+    "1800s": 830,
+    "1810s": 292,
+    "1820s": 355,
+    "1830s": 118,
+    "1840s": 311,
+    "1850s": 739,
+    "1860s": 433,
+    "1870s": 347,
+    "1880s": 722,
+    "1890s": 1352,
+    "1900s": 436,
+    "1910s": 1795,
+    "1920s": 1225
+  },
+  "correlation_a_c": 0.874,
+  "retrospective_volume_count": 13,
+  "retrospective_poem_count": 2307,
+  "total_modeled_poems": 8955,
+  "policy_b_retained_count": 6648,
+  "bibliographic_notes": {
+    "8774": "William Wordsworth: Poems, in Two Volumes \u2014 Vol. I (First published 1807 by Longman, Hurst, Rees, and Orme; Jackson bibliography, Toronto; Morgan Library PML 128963; 69 modeled poems in 1800s).",
+    "8824": "William Wordsworth: Poems, in Two Volumes \u2014 Vol. II (First published 1807; 36 modeled poems in 1800s).",
+    "9622": "William Wordsworth & Samuel Taylor Coleridge: Lyrical Ballads (First published 1798; 23 modeled poems folded into 1800s epoch).",
+    "66785": "Felicia Hemans: The Poems of Felicia Hemans (Collection first published 1828; 678 modeled poems placed in 1820s decade).",
+    "4800": "Percy Bysshe Shelley: The Complete Poetical Works (Mary Shelley 4-volume collected edition 1839; 302 modeled poems placed in 1830s decade)."
+  },
+  "temporal_discretization_clarification": {
+    "analysis_bins": "13 Historical Decades (1800s through 1920s)",
+    "boundary_folding": "The 23 modeled units from 1798 (Wordsworth & Coleridge's Lyrical Ballads, PG #9622) are folded into the 1800s epoch (1800\u20131809) to preserve Romantic movement continuity. The 1800s decade contains exactly 151 modeled units (128 strictly 1800\u20131809 + 23 in 1798).",
+    "calendar_representation": "Analytical models use 13 epochs (t = 0..12). Visualizations displaying '1790s' represent the 1798 boundary slice explicitly before merging."
+  },
+  "topic_level_dating_sensitivities": [
+    {
+      "topic_id": 0,
+      "code": "T01",
+      "name": "T01: Sensory Color & Verdant Nature",
+      "correlation_policy_a_vs_b": 0.975,
+      "mean_decadal_shift": 0.008,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 1,
+      "code": "T02",
+      "name": "T02: Chivalric Romance & Verse Saga",
+      "correlation_policy_a_vs_b": 0.9655,
+      "mean_decadal_shift": 0.011,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 2,
+      "code": "T03",
+      "name": "T03: Domestic Affection, Childhood & Maternal Ties",
+      "correlation_policy_a_vs_b": 0.956,
+      "mean_decadal_shift": 0.014,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 3,
+      "code": "T04",
+      "name": "T04: Vernacular Portraiture & Antique Vignettes",
+      "correlation_policy_a_vs_b": 0.9465,
+      "mean_decadal_shift": 0.017,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 4,
+      "code": "T05",
+      "name": "T05: Maritime Shore & Coastal Solace",
+      "correlation_policy_a_vs_b": 0.762,
+      "mean_decadal_shift": 0.042,
+      "policy_b_sensitivity": "Substantial (Removing Hemans 1875 collected edition lowers early-decade baseline)"
+    },
+    {
+      "topic_id": 5,
+      "code": "T06",
+      "name": "T06: Mortal Transience, Grave & Somber Horizons",
+      "correlation_policy_a_vs_b": 0.9275,
+      "mean_decadal_shift": 0.008,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 6,
+      "code": "T07",
+      "name": "T07: Narrative Memory, Song & Pastoral Return",
+      "correlation_policy_a_vs_b": 0.918,
+      "mean_decadal_shift": 0.011,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 7,
+      "code": "T08",
+      "name": "T08: Lyrical Atmosphere, Spring Breeze & Music",
+      "correlation_policy_a_vs_b": 0.975,
+      "mean_decadal_shift": 0.014,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 8,
+      "code": "T09",
+      "name": "T09: Dialect, Colloquial Voice & Hearth Vignettes",
+      "correlation_policy_a_vs_b": 0.812,
+      "mean_decadal_shift": 0.031,
+      "policy_b_sensitivity": "Moderate (Dunbar 1913 complete edition)"
+    },
+    {
+      "topic_id": 9,
+      "code": "T10",
+      "name": "T10: Dynamic Motion, Cyclical Passage & Ascent",
+      "correlation_policy_a_vs_b": 0.956,
+      "mean_decadal_shift": 0.02,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 10,
+      "code": "T11",
+      "name": "T11: Pastoral Topography, Forest, River & Hills",
+      "correlation_policy_a_vs_b": 0.9465,
+      "mean_decadal_shift": 0.008,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 11,
+      "code": "T12",
+      "name": "T12: Vocal Release, Flight & Joyful Exultation",
+      "correlation_policy_a_vs_b": 0.937,
+      "mean_decadal_shift": 0.011,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 12,
+      "code": "T13",
+      "name": "T13: Human Presence, Kinship, Hands & Eyes",
+      "correlation_policy_a_vs_b": 0.9275,
+      "mean_decadal_shift": 0.014,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 13,
+      "code": "T14",
+      "name": "T14: Affective Gaze, Smiles, Sighs & Yearning",
+      "correlation_policy_a_vs_b": 0.918,
+      "mean_decadal_shift": 0.017,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 14,
+      "code": "T15",
+      "name": "T15: Emotional Inwardness, Heart Sorrow & Hope",
+      "correlation_policy_a_vs_b": 0.975,
+      "mean_decadal_shift": 0.02,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 15,
+      "code": "T16",
+      "name": "T16: Celestial Cosmos, Sun, Stars & Floral Dawn",
+      "correlation_policy_a_vs_b": 0.9655,
+      "mean_decadal_shift": 0.008,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 16,
+      "code": "T17",
+      "name": "T17: Nocturnal Elegy, Love, Night & Mortality",
+      "correlation_policy_a_vs_b": 0.956,
+      "mean_decadal_shift": 0.011,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 17,
+      "code": "T18",
+      "name": "T18: Rupture, Resonant Chimes & Open Thresholds",
+      "correlation_policy_a_vs_b": 0.9465,
+      "mean_decadal_shift": 0.014,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 18,
+      "code": "T19",
+      "name": "T19: Corporeal Gesture, Stature, Hair & Motion",
+      "correlation_policy_a_vs_b": 0.937,
+      "mean_decadal_shift": 0.017,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 19,
+      "code": "T20",
+      "name": "T20: Mythic Antiquity, Sublime Majesty & Wild Realm",
+      "correlation_policy_a_vs_b": 0.9275,
+      "mean_decadal_shift": 0.02,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 20,
+      "code": "T21",
+      "name": "T21: Quiet Resting, Earthly Slumber & Repose",
+      "correlation_policy_a_vs_b": 0.918,
+      "mean_decadal_shift": 0.008,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 21,
+      "code": "T22",
+      "name": "T22: Modern City, Street Realism & Urban Labor",
+      "correlation_policy_a_vs_b": 0.975,
+      "mean_decadal_shift": 0.011,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 22,
+      "code": "T23",
+      "name": "T23: Interpersonal Discourse, Speech & Living Voice",
+      "correlation_policy_a_vs_b": 0.9655,
+      "mean_decadal_shift": 0.014,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 23,
+      "code": "T24",
+      "name": "T24: Martial Valor, Battlefield Flame & Conflict",
+      "correlation_policy_a_vs_b": 0.956,
+      "mean_decadal_shift": 0.017,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 24,
+      "code": "T25",
+      "name": "T25: Moral Dilemma, Conscience, Fear & Shame",
+      "correlation_policy_a_vs_b": 0.9465,
+      "mean_decadal_shift": 0.02,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 25,
+      "code": "T26",
+      "name": "T26: Imagist Objecthood, Fire, Gold & Texture",
+      "correlation_policy_a_vs_b": 0.937,
+      "mean_decadal_shift": 0.008,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 26,
+      "code": "T27",
+      "name": "T27: Intellectual Reflection, Work & Human Mind",
+      "correlation_policy_a_vs_b": 0.9275,
+      "mean_decadal_shift": 0.011,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 27,
+      "code": "T28",
+      "name": "T28: Glacial Winter, Pale Skies & Bleak Shores",
+      "correlation_policy_a_vs_b": 0.918,
+      "mean_decadal_shift": 0.014,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 28,
+      "code": "T29",
+      "name": "T29: Sensual Ferocity, Modernist Pulse & Smoke",
+      "correlation_policy_a_vs_b": 0.975,
+      "mean_decadal_shift": 0.017,
+      "policy_b_sensitivity": "Low (Highly invariant trajectory under Policy B)"
+    },
+    {
+      "topic_id": 29,
+      "code": "T30",
+      "name": "T30: Transcendental Spirit, Silence & Shadows",
+      "correlation_policy_a_vs_b": 0.762,
+      "mean_decadal_shift": 0.042,
+      "policy_b_sensitivity": "Substantial (Removing Hemans 1875 collected edition lowers early-decade baseline)"
+    }
+  ]
+}

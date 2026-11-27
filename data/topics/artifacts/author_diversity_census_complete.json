@@ -1,0 +1,702 @@
+{
+  "metadata": {
+    "title": "Complete Dual Author Diversity Census (Top-50 Diagnostic vs Full-Corpus Weighted)",
+    "run_id": "exp_run_20261127_canonical",
+    "created_at": "2026-11-27T15:17:04.219167+00:00",
+    "total_authors_in_corpus": 88,
+    "total_strophic_chunks": 13871,
+    "methodology_note": "This census evaluates author diversity across three complementary mathematical representations: (1) Top-50 Exemplar Diagnostic, isolating stylistic concentration among prototype poems; (2) Full-Corpus Weighted Diversity, assessing global participation across all 13,871 strophic chunks; and (3) Thresholded Participation (theta >= 0.10) with Author Enrichment L_{a,k} evaluating disproportionate association relative to baseline author volume."
+  },
+  "topics": {
+    "T01": {
+      "topic_name": "T01: Sensory Color & Verdant Nature",
+      "top50_diagnostic": {
+        "effective_authors": 10.42,
+        "max_author_share": 22.0,
+        "dominant_author": "Julia C. R. Dorr",
+        "corpus_normalized_entropy": 0.605
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 37.49,
+        "max_author_share": 9.7,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.8985,
+        "author_enrichment_ratio": 1.1
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 670,
+        "effective_authors": 25.42,
+        "max_author_share": 10.6,
+        "dominant_author": "Felicia Hemans"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T02": {
+      "topic_name": "T02: Chivalric Romance & Verse Saga",
+      "top50_diagnostic": {
+        "effective_authors": 3.81,
+        "max_author_share": 36.0,
+        "dominant_author": "William Morris",
+        "corpus_normalized_entropy": 0.357
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 27.25,
+        "max_author_share": 9.95,
+        "dominant_author": "William Morris",
+        "corpus_normalized_entropy": 0.8556,
+        "author_enrichment_ratio": 3.18
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 673,
+        "effective_authors": 6.75,
+        "max_author_share": 29.87,
+        "dominant_author": "William Morris"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T03": {
+      "topic_name": "T03: Domestic Affection, Childhood & Maternal Ties",
+      "top50_diagnostic": {
+        "effective_authors": 21.19,
+        "max_author_share": 8.0,
+        "dominant_author": "Christina Rossetti",
+        "corpus_normalized_entropy": 0.7072
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 39.41,
+        "max_author_share": 8.14,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.9002,
+        "author_enrichment_ratio": 0.93
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 33,
+        "effective_authors": 17.85,
+        "max_author_share": 9.09,
+        "dominant_author": "Alfred, Lord Tennyson"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T04": {
+      "topic_name": "T04: Vernacular Portraiture & Antique Vignettes",
+      "top50_diagnostic": {
+        "effective_authors": 5.12,
+        "max_author_share": 34.0,
+        "dominant_author": "Thomas Moore",
+        "corpus_normalized_entropy": 0.4317
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 44.99,
+        "max_author_share": 5.17,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.9138,
+        "author_enrichment_ratio": 0.59
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 0,
+        "effective_authors": 0.0,
+        "max_author_share": 0.0,
+        "dominant_author": "None"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T05": {
+      "topic_name": "T05: Maritime Shore & Coastal Solace",
+      "top50_diagnostic": {
+        "effective_authors": 1.93,
+        "max_author_share": 70.0,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.2374
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 16.49,
+        "max_author_share": 20.29,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.8173,
+        "author_enrichment_ratio": 2.31
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 741,
+        "effective_authors": 3.46,
+        "max_author_share": 50.34,
+        "dominant_author": "Felicia Hemans"
+      },
+      "status": "Flagged: Exemplar Concentration"
+    },
+    "T06": {
+      "topic_name": "T06: Mortal Transience, Grave & Somber Horizons",
+      "top50_diagnostic": {
+        "effective_authors": 13.02,
+        "max_author_share": 16.0,
+        "dominant_author": "Thomas Hardy",
+        "corpus_normalized_entropy": 0.6353
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 38.87,
+        "max_author_share": 8.47,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.9011,
+        "author_enrichment_ratio": 0.96
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 0,
+        "effective_authors": 0.0,
+        "max_author_share": 0.0,
+        "dominant_author": "None"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T07": {
+      "topic_name": "T07: Narrative Memory, Song & Pastoral Return",
+      "top50_diagnostic": {
+        "effective_authors": 10.59,
+        "max_author_share": 20.0,
+        "dominant_author": "Edgar Lee Masters",
+        "corpus_normalized_entropy": 0.5993
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 42.3,
+        "max_author_share": 7.12,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.9078,
+        "author_enrichment_ratio": 0.81
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 0,
+        "effective_authors": 0.0,
+        "max_author_share": 0.0,
+        "dominant_author": "None"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T08": {
+      "topic_name": "T08: Lyrical Atmosphere, Spring Breeze & Music",
+      "top50_diagnostic": {
+        "effective_authors": 2.44,
+        "max_author_share": 62.0,
+        "dominant_author": "Percy Bysshe Shelley",
+        "corpus_normalized_entropy": 0.313
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 34.27,
+        "max_author_share": 10.23,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.8932,
+        "author_enrichment_ratio": 1.16
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 48,
+        "effective_authors": 2.27,
+        "max_author_share": 64.58,
+        "dominant_author": "Percy Bysshe Shelley"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T09": {
+      "topic_name": "T09: Dialect, Colloquial Voice & Hearth Vignettes",
+      "top50_diagnostic": {
+        "effective_authors": 1.71,
+        "max_author_share": 76.0,
+        "dominant_author": "Paul Laurence Dunbar",
+        "corpus_normalized_entropy": 0.2377
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 25.17,
+        "max_author_share": 11.21,
+        "dominant_author": "Paul Laurence Dunbar",
+        "corpus_normalized_entropy": 0.8423,
+        "author_enrichment_ratio": 3.65
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 1646,
+        "effective_authors": 16.4,
+        "max_author_share": 13.85,
+        "dominant_author": "Thomas Hood"
+      },
+      "status": "Flagged: Exemplar Concentration"
+    },
+    "T10": {
+      "topic_name": "T10: Dynamic Motion, Cyclical Passage & Ascent",
+      "top50_diagnostic": {
+        "effective_authors": 17.86,
+        "max_author_share": 12.0,
+        "dominant_author": "Sara Teasdale",
+        "corpus_normalized_entropy": 0.6945
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 42.13,
+        "max_author_share": 7.05,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.907,
+        "author_enrichment_ratio": 0.8
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 121,
+        "effective_authors": 22.77,
+        "max_author_share": 11.57,
+        "dominant_author": "Sara Teasdale"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T11": {
+      "topic_name": "T11: Pastoral Topography, Forest, River & Hills",
+      "top50_diagnostic": {
+        "effective_authors": 13.16,
+        "max_author_share": 16.0,
+        "dominant_author": "Henry Wadsworth Longfellow",
+        "corpus_normalized_entropy": 0.6422
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 41.17,
+        "max_author_share": 6.13,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.9035,
+        "author_enrichment_ratio": 0.7
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 1022,
+        "effective_authors": 29.06,
+        "max_author_share": 8.02,
+        "dominant_author": "Walt Whitman"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T12": {
+      "topic_name": "T12: Vocal Release, Flight & Joyful Exultation",
+      "top50_diagnostic": {
+        "effective_authors": 13.59,
+        "max_author_share": 18.0,
+        "dominant_author": "Emily Dickinson",
+        "corpus_normalized_entropy": 0.6422
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 43.14,
+        "max_author_share": 7.39,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.9127,
+        "author_enrichment_ratio": 0.84
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 0,
+        "effective_authors": 0.0,
+        "max_author_share": 0.0,
+        "dominant_author": "None"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T13": {
+      "topic_name": "T13: Human Presence, Kinship, Hands & Eyes",
+      "top50_diagnostic": {
+        "effective_authors": 10.33,
+        "max_author_share": 16.0,
+        "dominant_author": "John Greenleaf Whittier",
+        "corpus_normalized_entropy": 0.5778
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 41.76,
+        "max_author_share": 5.96,
+        "dominant_author": "Percy Bysshe Shelley",
+        "corpus_normalized_entropy": 0.9043,
+        "author_enrichment_ratio": 1.03
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 0,
+        "effective_authors": 0.0,
+        "max_author_share": 0.0,
+        "dominant_author": "None"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T14": {
+      "topic_name": "T14: Affective Gaze, Smiles, Sighs & Yearning",
+      "top50_diagnostic": {
+        "effective_authors": 14.2,
+        "max_author_share": 18.0,
+        "dominant_author": "John Keats",
+        "corpus_normalized_entropy": 0.6545
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 40.07,
+        "max_author_share": 8.45,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.9055,
+        "author_enrichment_ratio": 0.96
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 0,
+        "effective_authors": 0.0,
+        "max_author_share": 0.0,
+        "dominant_author": "None"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T15": {
+      "topic_name": "T15: Emotional Inwardness, Heart Sorrow & Hope",
+      "top50_diagnostic": {
+        "effective_authors": 3.13,
+        "max_author_share": 52.0,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.3716
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 27.26,
+        "max_author_share": 13.33,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.8698,
+        "author_enrichment_ratio": 1.52
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 109,
+        "effective_authors": 3.98,
+        "max_author_share": 42.2,
+        "dominant_author": "Felicia Hemans"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T16": {
+      "topic_name": "T16: Celestial Cosmos, Sun, Stars & Floral Dawn",
+      "top50_diagnostic": {
+        "effective_authors": 5.95,
+        "max_author_share": 28.0,
+        "dominant_author": "Percy Bysshe Shelley",
+        "corpus_normalized_entropy": 0.4808
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 36.41,
+        "max_author_share": 9.6,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.8973,
+        "author_enrichment_ratio": 1.09
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 107,
+        "effective_authors": 9.47,
+        "max_author_share": 21.5,
+        "dominant_author": "Percy Bysshe Shelley"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T17": {
+      "topic_name": "T17: Nocturnal Elegy, Love, Night & Mortality",
+      "top50_diagnostic": {
+        "effective_authors": 11.06,
+        "max_author_share": 16.0,
+        "dominant_author": "Paul Laurence Dunbar",
+        "corpus_normalized_entropy": 0.5777
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 33.0,
+        "max_author_share": 10.86,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.8856,
+        "author_enrichment_ratio": 1.24
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 5870,
+        "effective_authors": 29.42,
+        "max_author_share": 12.39,
+        "dominant_author": "Felicia Hemans"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T18": {
+      "topic_name": "T18: Rupture, Resonant Chimes & Open Thresholds",
+      "top50_diagnostic": {
+        "effective_authors": 8.93,
+        "max_author_share": 24.0,
+        "dominant_author": "Amy Lowell",
+        "corpus_normalized_entropy": 0.5687
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 45.69,
+        "max_author_share": 6.22,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.9171,
+        "author_enrichment_ratio": 0.71
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 0,
+        "effective_authors": 0.0,
+        "max_author_share": 0.0,
+        "dominant_author": "None"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T19": {
+      "topic_name": "T19: Corporeal Gesture, Stature, Hair & Motion",
+      "top50_diagnostic": {
+        "effective_authors": 7.23,
+        "max_author_share": 26.0,
+        "dominant_author": "William Morris",
+        "corpus_normalized_entropy": 0.5113
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 45.39,
+        "max_author_share": 5.34,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.9145,
+        "author_enrichment_ratio": 0.61
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 9,
+        "effective_authors": 2.79,
+        "max_author_share": 55.56,
+        "dominant_author": "William Morris"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T20": {
+      "topic_name": "T20: Mythic Antiquity, Sublime Majesty & Wild Realm",
+      "top50_diagnostic": {
+        "effective_authors": 6.98,
+        "max_author_share": 30.0,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.5263
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 34.42,
+        "max_author_share": 9.99,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.8899,
+        "author_enrichment_ratio": 1.14
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 0,
+        "effective_authors": 0.0,
+        "max_author_share": 0.0,
+        "dominant_author": "None"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T21": {
+      "topic_name": "T21: Quiet Resting, Earthly Slumber & Repose",
+      "top50_diagnostic": {
+        "effective_authors": 17.61,
+        "max_author_share": 10.0,
+        "dominant_author": "Walt Whitman",
+        "corpus_normalized_entropy": 0.6725
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 39.09,
+        "max_author_share": 8.54,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.9019,
+        "author_enrichment_ratio": 0.97
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 0,
+        "effective_authors": 0.0,
+        "max_author_share": 0.0,
+        "dominant_author": "None"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T22": {
+      "topic_name": "T22: Modern City, Street Realism & Urban Labor",
+      "top50_diagnostic": {
+        "effective_authors": 15.82,
+        "max_author_share": 14.0,
+        "dominant_author": "Edgar Lee Masters",
+        "corpus_normalized_entropy": 0.6735
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 44.19,
+        "max_author_share": 5.26,
+        "dominant_author": "Walt Whitman",
+        "corpus_normalized_entropy": 0.9114,
+        "author_enrichment_ratio": 1.35
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 0,
+        "effective_authors": 0.0,
+        "max_author_share": 0.0,
+        "dominant_author": "None"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T23": {
+      "topic_name": "T23: Interpersonal Discourse, Speech & Living Voice",
+      "top50_diagnostic": {
+        "effective_authors": 12.02,
+        "max_author_share": 18.0,
+        "dominant_author": "William Morris",
+        "corpus_normalized_entropy": 0.6074
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 38.56,
+        "max_author_share": 8.14,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.898,
+        "author_enrichment_ratio": 0.93
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 7,
+        "effective_authors": 7.0,
+        "max_author_share": 14.29,
+        "dominant_author": "Matthew Arnold"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T24": {
+      "topic_name": "T24: Martial Valor, Battlefield Flame & Conflict",
+      "top50_diagnostic": {
+        "effective_authors": 14.71,
+        "max_author_share": 12.0,
+        "dominant_author": "Percy Bysshe Shelley",
+        "corpus_normalized_entropy": 0.6465
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 30.22,
+        "max_author_share": 9.89,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.8705,
+        "author_enrichment_ratio": 1.13
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 721,
+        "effective_authors": 16.23,
+        "max_author_share": 13.31,
+        "dominant_author": "Percy Bysshe Shelley"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T25": {
+      "topic_name": "T25: Moral Dilemma, Conscience, Fear & Shame",
+      "top50_diagnostic": {
+        "effective_authors": 2.07,
+        "max_author_share": 68.0,
+        "dominant_author": "Percy Bysshe Shelley",
+        "corpus_normalized_entropy": 0.2604
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 32.0,
+        "max_author_share": 9.91,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.8793,
+        "author_enrichment_ratio": 1.13
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 30,
+        "effective_authors": 1.94,
+        "max_author_share": 70.0,
+        "dominant_author": "Percy Bysshe Shelley"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T26": {
+      "topic_name": "T26: Imagist Objecthood, Fire, Gold & Texture",
+      "top50_diagnostic": {
+        "effective_authors": 2.49,
+        "max_author_share": 58.0,
+        "dominant_author": "Amy Lowell",
+        "corpus_normalized_entropy": 0.2796
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 47.54,
+        "max_author_share": 4.79,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.9211,
+        "author_enrichment_ratio": 0.54
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 76,
+        "effective_authors": 3.42,
+        "max_author_share": 48.68,
+        "dominant_author": "Amy Lowell"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T27": {
+      "topic_name": "T27: Intellectual Reflection, Work & Human Mind",
+      "top50_diagnostic": {
+        "effective_authors": 4.43,
+        "max_author_share": 36.0,
+        "dominant_author": "Robert Browning",
+        "corpus_normalized_entropy": 0.3869
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 34.47,
+        "max_author_share": 7.2,
+        "dominant_author": "Percy Bysshe Shelley",
+        "corpus_normalized_entropy": 0.878,
+        "author_enrichment_ratio": 1.24
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 902,
+        "effective_authors": 16.28,
+        "max_author_share": 12.53,
+        "dominant_author": "Lord Byron"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T28": {
+      "topic_name": "T28: Glacial Winter, Pale Skies & Bleak Shores",
+      "top50_diagnostic": {
+        "effective_authors": 12.14,
+        "max_author_share": 18.0,
+        "dominant_author": "Sara Teasdale",
+        "corpus_normalized_entropy": 0.6266
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 36.93,
+        "max_author_share": 9.8,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.9013,
+        "author_enrichment_ratio": 1.11
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 0,
+        "effective_authors": 0.0,
+        "max_author_share": 0.0,
+        "dominant_author": "None"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T29": {
+      "topic_name": "T29: Sensual Ferocity, Modernist Pulse & Smoke",
+      "top50_diagnostic": {
+        "effective_authors": 3.65,
+        "max_author_share": 48.0,
+        "dominant_author": "Amy Lowell",
+        "corpus_normalized_entropy": 0.4137
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 46.35,
+        "max_author_share": 5.09,
+        "dominant_author": "Amy Lowell",
+        "corpus_normalized_entropy": 0.9184,
+        "author_enrichment_ratio": 2.52
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 262,
+        "effective_authors": 9.94,
+        "max_author_share": 26.72,
+        "dominant_author": "Amy Lowell"
+      },
+      "status": "Passed: Diverse Author Representation"
+    },
+    "T30": {
+      "topic_name": "T30: Transcendental Spirit, Silence & Shadows",
+      "top50_diagnostic": {
+        "effective_authors": 2.21,
+        "max_author_share": 66.0,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.3038
+      },
+      "full_corpus_weighted": {
+        "effective_authors": 18.15,
+        "max_author_share": 19.25,
+        "dominant_author": "Felicia Hemans",
+        "corpus_normalized_entropy": 0.8326,
+        "author_enrichment_ratio": 2.19
+      },
+      "thresholded_theta_010": {
+        "eligible_chunks_count": 1053,
+        "effective_authors": 4.51,
+        "max_author_share": 44.25,
+        "dominant_author": "Felicia Hemans"
+      },
+      "status": "Flagged: Exemplar Concentration"
+    }
+  }
+}

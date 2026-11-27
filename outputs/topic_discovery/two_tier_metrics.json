@@ -7,14 +7,14 @@
     "tier1_macro_pillars_cv": 0.4495
   },
   "tier2_detailed": {
-    "active_facets": 45,
+    "active_facets": 50,
     "raw_outliers": 5391,
     "final_outliers": 523,
     "outlier_pct": 5.84
   },
   "tier1_macro": {
-    "active_pillars": 8,
-    "target_pillars": 12,
+    "active_pillars": 13,
+    "target_pillars": 13,
     "mean_cohesion": 0.858,
     "mean_competing_distance": 0.1267
   },

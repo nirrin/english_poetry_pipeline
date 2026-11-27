@@ -1,0 +1,31 @@
+topic_id,topic_name,top50_effective_authors,top50_max_author_share,top50_dominant_author,top50_corpus_norm_entropy,full_corpus_effective_authors,full_corpus_max_author_share,full_corpus_dominant_author,full_corpus_norm_entropy,thresholded_effective_authors,thresholded_max_author_share,author_enrichment_L,diagnostic_status
+T01,T01: Sensory Color & Verdant Nature,10.42,22.0,Julia C. R. Dorr,0.605,37.49,9.7,Felicia Hemans,0.8985,25.42,10.6,1.1,Passed: Diverse Author Representation
+T02,T02: Chivalric Romance & Verse Saga,3.81,36.0,William Morris,0.357,27.25,9.95,William Morris,0.8556,6.75,29.87,3.18,Passed: Diverse Author Representation
+T03,"T03: Domestic Affection, Childhood & Maternal Ties",21.19,8.0,Christina Rossetti,0.7072,39.41,8.14,Felicia Hemans,0.9002,17.85,9.09,0.93,Passed: Diverse Author Representation
+T04,T04: Vernacular Portraiture & Antique Vignettes,5.12,34.0,Thomas Moore,0.4317,44.99,5.17,Felicia Hemans,0.9138,0.0,0.0,0.59,Passed: Diverse Author Representation
+T05,T05: Maritime Shore & Coastal Solace,1.93,70.0,Felicia Hemans,0.2374,16.49,20.29,Felicia Hemans,0.8173,3.46,50.34,2.31,Flagged: Exemplar Concentration
+T06,"T06: Mortal Transience, Grave & Somber Horizons",13.02,16.0,Thomas Hardy,0.6353,38.87,8.47,Felicia Hemans,0.9011,0.0,0.0,0.96,Passed: Diverse Author Representation
+T07,"T07: Narrative Memory, Song & Pastoral Return",10.59,20.0,Edgar Lee Masters,0.5993,42.3,7.12,Felicia Hemans,0.9078,0.0,0.0,0.81,Passed: Diverse Author Representation
+T08,"T08: Lyrical Atmosphere, Spring Breeze & Music",2.44,62.0,Percy Bysshe Shelley,0.313,34.27,10.23,Felicia Hemans,0.8932,2.27,64.58,1.16,Passed: Diverse Author Representation
+T09,"T09: Dialect, Colloquial Voice & Hearth Vignettes",1.71,76.0,Paul Laurence Dunbar,0.2377,25.17,11.21,Paul Laurence Dunbar,0.8423,16.4,13.85,3.65,Flagged: Exemplar Concentration
+T10,"T10: Dynamic Motion, Cyclical Passage & Ascent",17.86,12.0,Sara Teasdale,0.6945,42.13,7.05,Felicia Hemans,0.907,22.77,11.57,0.8,Passed: Diverse Author Representation
+T11,"T11: Pastoral Topography, Forest, River & Hills",13.16,16.0,Henry Wadsworth Longfellow,0.6422,41.17,6.13,Felicia Hemans,0.9035,29.06,8.02,0.7,Passed: Diverse Author Representation
+T12,"T12: Vocal Release, Flight & Joyful Exultation",13.59,18.0,Emily Dickinson,0.6422,43.14,7.39,Felicia Hemans,0.9127,0.0,0.0,0.84,Passed: Diverse Author Representation
+T13,"T13: Human Presence, Kinship, Hands & Eyes",10.33,16.0,John Greenleaf Whittier,0.5778,41.76,5.96,Percy Bysshe Shelley,0.9043,0.0,0.0,1.03,Passed: Diverse Author Representation
+T14,"T14: Affective Gaze, Smiles, Sighs & Yearning",14.2,18.0,John Keats,0.6545,40.07,8.45,Felicia Hemans,0.9055,0.0,0.0,0.96,Passed: Diverse Author Representation
+T15,"T15: Emotional Inwardness, Heart Sorrow & Hope",3.13,52.0,Felicia Hemans,0.3716,27.26,13.33,Felicia Hemans,0.8698,3.98,42.2,1.52,Passed: Diverse Author Representation
+T16,"T16: Celestial Cosmos, Sun, Stars & Floral Dawn",5.95,28.0,Percy Bysshe Shelley,0.4808,36.41,9.6,Felicia Hemans,0.8973,9.47,21.5,1.09,Passed: Diverse Author Representation
+T17,"T17: Nocturnal Elegy, Love, Night & Mortality",11.06,16.0,Paul Laurence Dunbar,0.5777,33.0,10.86,Felicia Hemans,0.8856,29.42,12.39,1.24,Passed: Diverse Author Representation
+T18,"T18: Rupture, Resonant Chimes & Open Thresholds",8.93,24.0,Amy Lowell,0.5687,45.69,6.22,Felicia Hemans,0.9171,0.0,0.0,0.71,Passed: Diverse Author Representation
+T19,"T19: Corporeal Gesture, Stature, Hair & Motion",7.23,26.0,William Morris,0.5113,45.39,5.34,Felicia Hemans,0.9145,2.79,55.56,0.61,Passed: Diverse Author Representation
+T20,"T20: Mythic Antiquity, Sublime Majesty & Wild Realm",6.98,30.0,Felicia Hemans,0.5263,34.42,9.99,Felicia Hemans,0.8899,0.0,0.0,1.14,Passed: Diverse Author Representation
+T21,"T21: Quiet Resting, Earthly Slumber & Repose",17.61,10.0,Walt Whitman,0.6725,39.09,8.54,Felicia Hemans,0.9019,0.0,0.0,0.97,Passed: Diverse Author Representation
+T22,"T22: Modern City, Street Realism & Urban Labor",15.82,14.0,Edgar Lee Masters,0.6735,44.19,5.26,Walt Whitman,0.9114,0.0,0.0,1.35,Passed: Diverse Author Representation
+T23,"T23: Interpersonal Discourse, Speech & Living Voice",12.02,18.0,William Morris,0.6074,38.56,8.14,Felicia Hemans,0.898,7.0,14.29,0.93,Passed: Diverse Author Representation
+T24,"T24: Martial Valor, Battlefield Flame & Conflict",14.71,12.0,Percy Bysshe Shelley,0.6465,30.22,9.89,Felicia Hemans,0.8705,16.23,13.31,1.13,Passed: Diverse Author Representation
+T25,"T25: Moral Dilemma, Conscience, Fear & Shame",2.07,68.0,Percy Bysshe Shelley,0.2604,32.0,9.91,Felicia Hemans,0.8793,1.94,70.0,1.13,Passed: Diverse Author Representation
+T26,"T26: Imagist Objecthood, Fire, Gold & Texture",2.49,58.0,Amy Lowell,0.2796,47.54,4.79,Felicia Hemans,0.9211,3.42,48.68,0.54,Passed: Diverse Author Representation
+T27,"T27: Intellectual Reflection, Work & Human Mind",4.43,36.0,Robert Browning,0.3869,34.47,7.2,Percy Bysshe Shelley,0.878,16.28,12.53,1.24,Passed: Diverse Author Representation
+T28,"T28: Glacial Winter, Pale Skies & Bleak Shores",12.14,18.0,Sara Teasdale,0.6266,36.93,9.8,Felicia Hemans,0.9013,0.0,0.0,1.11,Passed: Diverse Author Representation
+T29,"T29: Sensual Ferocity, Modernist Pulse & Smoke",3.65,48.0,Amy Lowell,0.4137,46.35,5.09,Amy Lowell,0.9184,9.94,26.72,2.52,Passed: Diverse Author Representation
+T30,"T30: Transcendental Spirit, Silence & Shadows",2.21,66.0,Felicia Hemans,0.3038,18.15,19.25,Felicia Hemans,0.8326,4.51,44.25,2.19,Flagged: Exemplar Concentration

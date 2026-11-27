@@ -169,15 +169,17 @@ def generate_dendrogram_plot(
     )
 
     # Titles and axis labels
+    n_facets = len(labels)
+    n_macros = len(macro_df) if "macro_df" in locals() and hasattr(macro_df, '__len__') else 13
     ax.set_title(
-        "Hierarchical Dendrogram of English Poetry Topics (1798–1929)\nCentered Average Linkage Agglomeration of 45 Granular Facets into 13 Natural Macro Pillars",
+        f"Hierarchical Dendrogram of English Poetry Topics (1798–1929)\nCentered Average Linkage Agglomeration of {n_facets} Granular Facets into {n_macros} Natural Macro Pillars",
         fontsize=16,
         fontweight="bold",
         color="#F8FAFC",
         pad=20,
     )
     ax.set_ylabel("Centered Cosine Distance (d_cos)", fontsize=13, fontweight="bold", color="#F8FAFC")
-    ax.set_xlabel("45 Granular Poetic Facets (Colored by Parent Macro Pillar)", fontsize=13, fontweight="bold", color="#F8FAFC", labelpad=15)
+    ax.set_xlabel(f"{n_facets} Granular Poetic Facets (Colored by Parent Macro Pillar)", fontsize=13, fontweight="bold", color="#F8FAFC", labelpad=15)
 
     # Grid and tick styling
     ax.tick_params(colors="#CBD5E1", labelsize=10)

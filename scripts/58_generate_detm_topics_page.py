@@ -7,7 +7,7 @@ Produces:
 
 Features:
 - Full-page interactive SVG chart displaying all 30 D-ETM topics (1798–1929).
-- Canonical topic names (T00 through T29) and authentic top words.
+- Canonical topic names (T01 through T30) and authentic top words.
 - Dedicated selectable and filterable legend on the right sidebar (outside the graph).
 - Interactive toggles: Select All, Clear All, Filter by Era (Romantic/Victorian/Modernist).
 - Bidirectional spotlighting: hovering legend item spotlights graph curve; hovering curve highlights legend item.
@@ -34,36 +34,36 @@ DETM_OUTPUT_DIR = ROOT / "outputs/detm"
 HUB_OUTPUT_DIR = ROOT / "outputs/topic_discovery"
 
 DETM_TOPIC_NAMES = {
-    0: "T00: Sensory Color & Verdant Nature",
-    1: "T01: Chivalric Romance & Verse Saga",
-    2: "T02: Domestic Affection, Childhood & Maternal Ties",
-    3: "T03: Vernacular Portraiture & Antique Vignettes",
-    4: "T04: Maritime Shore & Coastal Solace",
-    5: "T05: Mortal Transience, Grave & Somber Horizons",
-    6: "T06: Narrative Memory, Song & Pastoral Return",
-    7: "T07: Lyrical Atmosphere, Spring Breeze & Music",
-    8: "T08: Dialect, Colloquial Voice & Hearth Vignettes",
-    9: "T09: Dynamic Motion, Cyclical Passage & Ascent",
-    10: "T10: Pastoral Topography, Forest, River & Hills",
-    11: "T11: Vocal Release, Flight & Joyful Exultation",
-    12: "T12: Human Presence, Kinship, Hands & Eyes",
-    13: "T13: Affective Gaze, Smiles, Sighs & Yearning",
-    14: "T14: Emotional Inwardness, Heart Sorrow & Hope",
-    15: "T15: Celestial Cosmos, Sun, Stars & Floral Dawn",
-    16: "T16: Nocturnal Elegy, Love, Night & Mortality",
-    17: "T17: Rupture, Resonant Chimes & Open Thresholds",
-    18: "T18: Corporeal Gesture, Stature, Hair & Motion",
-    19: "T19: Mythic Antiquity, Sublime Majesty & Wild Realm",
-    20: "T20: Quiet Resting, Earthly Slumber & Repose",
-    21: "T21: Modern City, Street Realism & Urban Labor",
-    22: "T22: Interpersonal Discourse, Speech & Living Voice",
-    23: "T23: Martial Valor, Battlefield Flame & Conflict",
-    24: "T24: Moral Dilemma, Conscience, Fear & Shame",
-    25: "T25: Imagist Objecthood, Fire, Gold & Texture",
-    26: "T26: Intellectual Reflection, Work & Human Mind",
-    27: "T27: Glacial Winter, Pale Skies & Bleak Shores",
-    28: "T28: Sensual Ferocity, Modernist Pulse & Smoke",
-    29: "T29: Transcendental Spirit, Silence & Shadows",
+    0: "T01: Sensory Color & Verdant Nature",
+    1: "T02: Chivalric Romance & Verse Saga",
+    2: "T03: Domestic Affection, Childhood & Maternal Ties",
+    3: "T04: Vernacular Portraiture & Antique Vignettes",
+    4: "T05: Maritime Shore & Coastal Solace",
+    5: "T06: Mortal Transience, Grave & Somber Horizons",
+    6: "T07: Narrative Memory, Song & Pastoral Return",
+    7: "T08: Lyrical Atmosphere, Spring Breeze & Music",
+    8: "T09: Dialect, Colloquial Voice & Hearth Vignettes",
+    9: "T10: Dynamic Motion, Cyclical Passage & Ascent",
+    10: "T11: Pastoral Topography, Forest, River & Hills",
+    11: "T12: Vocal Release, Flight & Joyful Exultation",
+    12: "T13: Human Presence, Kinship, Hands & Eyes",
+    13: "T14: Affective Gaze, Smiles, Sighs & Yearning",
+    14: "T15: Emotional Inwardness, Heart Sorrow & Hope",
+    15: "T16: Celestial Cosmos, Sun, Stars & Floral Dawn",
+    16: "T17: Nocturnal Elegy, Love, Night & Mortality",
+    17: "T18: Rupture, Resonant Chimes & Open Thresholds",
+    18: "T19: Corporeal Gesture, Stature, Hair & Motion",
+    19: "T20: Mythic Antiquity, Sublime Majesty & Wild Realm",
+    20: "T21: Quiet Resting, Earthly Slumber & Repose",
+    21: "T22: Modern City, Street Realism & Urban Labor",
+    22: "T23: Interpersonal Discourse, Speech & Living Voice",
+    23: "T24: Martial Valor, Battlefield Flame & Conflict",
+    24: "T25: Moral Dilemma, Conscience, Fear & Shame",
+    25: "T26: Imagist Objecthood, Fire, Gold & Texture",
+    26: "T27: Intellectual Reflection, Work & Human Mind",
+    27: "T28: Glacial Winter, Pale Skies & Bleak Shores",
+    28: "T29: Sensual Ferocity, Modernist Pulse & Smoke",
+    29: "T30: Transcendental Spirit, Silence & Shadows",
 }
 
 COLORS_30 = [

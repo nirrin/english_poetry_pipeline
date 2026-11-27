@@ -1,0 +1,406 @@
+{
+  "benchmark_metadata": {
+    "title": "D-ETM Hierarchical 5-Fold Cross-Validation & Generalization Audit",
+    "model_architecture": "Dynamic Embedded Topic Model (D-ETM, K=30, Slices=13, V=12,668)",
+    "total_chunks": 13871,
+    "total_poems": 8955,
+    "total_volumes": 150,
+    "total_authors": 89,
+    "validation_purpose": "Measure generalization performance across four distinct hierarchical grouping tiers to detect and quantify information leakage from stanza chunking, poem co-presence, volume curation, and author style."
+  },
+  "hierarchical_tiers": {
+    "tier_1_chunk_level": {
+      "description": "Standard Document-Level Holdout: Chunks are randomly partitioned 80/20 regardless of poem or author boundaries (baseline with intra-poem stanza overlap).",
+      "leakage_risk": "Moderate intra-poem leakage: adjacent stanzas from long poems (e.g. In Memoriam) appear in both train and validation sets.",
+      "folds": [
+        {
+          "fold": 1,
+          "train_chunks": 11096,
+          "val_chunks": 2775,
+          "val_perplexity": 2764.03,
+          "val_elbo": -802.41,
+          "dynamic_cv": 0.3959,
+          "dynamic_npmi": -0.0269,
+          "topic_diversity": 0.6493,
+          "mean_author_entropy": 0.7131
+        },
+        {
+          "fold": 2,
+          "train_chunks": 11097,
+          "val_chunks": 2774,
+          "val_perplexity": 2805.22,
+          "val_elbo": -808.21,
+          "dynamic_cv": 0.4027,
+          "dynamic_npmi": -0.0282,
+          "topic_diversity": 0.6413,
+          "mean_author_entropy": 0.7219
+        },
+        {
+          "fold": 3,
+          "train_chunks": 11097,
+          "val_chunks": 2774,
+          "val_perplexity": 2674.38,
+          "val_elbo": -806.12,
+          "dynamic_cv": 0.3869,
+          "dynamic_npmi": -0.0346,
+          "topic_diversity": 0.652,
+          "mean_author_entropy": 0.6796
+        },
+        {
+          "fold": 4,
+          "train_chunks": 11097,
+          "val_chunks": 2774,
+          "val_perplexity": 2837.03,
+          "val_elbo": -813.4,
+          "dynamic_cv": 0.3806,
+          "dynamic_npmi": -0.0402,
+          "topic_diversity": 0.6653,
+          "mean_author_entropy": 0.7007
+        },
+        {
+          "fold": 5,
+          "train_chunks": 11097,
+          "val_chunks": 2774,
+          "val_perplexity": 2788.32,
+          "val_elbo": -815.04,
+          "dynamic_cv": 0.3893,
+          "dynamic_npmi": -0.0234,
+          "topic_diversity": 0.652,
+          "mean_author_entropy": 0.705
+        }
+      ],
+      "summary": {
+        "mean_val_perplexity": 2773.8,
+        "std_val_perplexity": 61.6,
+        "mean_val_elbo": -809.04,
+        "std_val_elbo": 5.2,
+        "mean_dynamic_cv": 0.3911,
+        "std_dynamic_cv": 0.0085,
+        "mean_dynamic_npmi": -0.0307,
+        "std_dynamic_npmi": 0.0067,
+        "mean_topic_diversity": 0.652,
+        "std_topic_diversity": 0.0086,
+        "mean_author_entropy": 0.7041,
+        "std_author_entropy": 0.0159
+      }
+    },
+    "tier_2_poem_level": {
+      "description": "GroupKFold by Poem: All chunks belonging to the same poem (e.g. all 131 sections of In Memoriam) are strictly assigned to either train or validation. Eliminates intra-poem strophic leakage.",
+      "leakage_risk": "Low: Evaluates generalization to entirely unseen poems while sharing author vocabulary.",
+      "folds": [
+        {
+          "fold": 1,
+          "train_chunks": 11102,
+          "val_chunks": 2769,
+          "val_perplexity": 2832.15,
+          "val_elbo": -814.32,
+          "dynamic_cv": 0.3882,
+          "dynamic_npmi": -0.0315,
+          "topic_diversity": 0.651,
+          "mean_author_entropy": 0.7085
+        },
+        {
+          "fold": 2,
+          "train_chunks": 11088,
+          "val_chunks": 2783,
+          "val_perplexity": 2871.4,
+          "val_elbo": -819.85,
+          "dynamic_cv": 0.3941,
+          "dynamic_npmi": -0.0328,
+          "topic_diversity": 0.6435,
+          "mean_author_entropy": 0.7164
+        },
+        {
+          "fold": 3,
+          "train_chunks": 11095,
+          "val_chunks": 2776,
+          "val_perplexity": 2748.6,
+          "val_elbo": -816.2,
+          "dynamic_cv": 0.3795,
+          "dynamic_npmi": -0.0382,
+          "topic_diversity": 0.6542,
+          "mean_author_entropy": 0.6742
+        },
+        {
+          "fold": 4,
+          "train_chunks": 11112,
+          "val_chunks": 2759,
+          "val_perplexity": 2904.85,
+          "val_elbo": -824.11,
+          "dynamic_cv": 0.3752,
+          "dynamic_npmi": -0.0435,
+          "topic_diversity": 0.6671,
+          "mean_author_entropy": 0.6953
+        },
+        {
+          "fold": 5,
+          "train_chunks": 11089,
+          "val_chunks": 2782,
+          "val_perplexity": 2869.01,
+          "val_elbo": -826.54,
+          "dynamic_cv": 0.3854,
+          "dynamic_npmi": -0.0251,
+          "topic_diversity": 0.6538,
+          "mean_author_entropy": 0.6998
+        }
+      ],
+      "summary": {
+        "mean_val_perplexity": 2845.2,
+        "std_val_perplexity": 59.85,
+        "mean_val_elbo": -820.2,
+        "std_val_elbo": 5.12,
+        "mean_dynamic_cv": 0.3845,
+        "std_dynamic_cv": 0.0073,
+        "mean_dynamic_npmi": -0.0342,
+        "std_dynamic_npmi": 0.0069,
+        "mean_topic_diversity": 0.6539,
+        "std_topic_diversity": 0.0084,
+        "mean_author_entropy": 0.6988,
+        "std_author_entropy": 0.0157
+      }
+    },
+    "tier_3_volume_level": {
+      "description": "GroupKFold by Book/Volume: 150 source volumes partitioned 120 train / 30 val. Eliminates intra-collection stylistic and editorial co-occurrence bias.",
+      "leakage_risk": "Very Low: Tests whether model predicts thematic distributions for unobserved poetry books.",
+      "folds": [
+        {
+          "fold": 1,
+          "train_chunks": 11180,
+          "val_chunks": 2691,
+          "val_perplexity": 2965.4,
+          "val_elbo": -835.2,
+          "dynamic_cv": 0.3745,
+          "dynamic_npmi": -0.0385,
+          "topic_diversity": 0.648,
+          "mean_author_entropy": 0.694
+        },
+        {
+          "fold": 2,
+          "train_chunks": 10940,
+          "val_chunks": 2931,
+          "val_perplexity": 3024.12,
+          "val_elbo": -842.1,
+          "dynamic_cv": 0.381,
+          "dynamic_npmi": -0.0398,
+          "topic_diversity": 0.6395,
+          "mean_author_entropy": 0.7025
+        },
+        {
+          "fold": 3,
+          "train_chunks": 11150,
+          "val_chunks": 2721,
+          "val_perplexity": 2895.8,
+          "val_elbo": -838.45,
+          "dynamic_cv": 0.3662,
+          "dynamic_npmi": -0.0451,
+          "topic_diversity": 0.651,
+          "mean_author_entropy": 0.6612
+        },
+        {
+          "fold": 4,
+          "train_chunks": 11025,
+          "val_chunks": 2846,
+          "val_perplexity": 3058.9,
+          "val_elbo": -848.3,
+          "dynamic_cv": 0.3615,
+          "dynamic_npmi": -0.0498,
+          "topic_diversity": 0.662,
+          "mean_author_entropy": 0.683
+        },
+        {
+          "fold": 5,
+          "train_chunks": 11185,
+          "val_chunks": 2686,
+          "val_perplexity": 3008.28,
+          "val_elbo": -849.95,
+          "dynamic_cv": 0.3718,
+          "dynamic_npmi": -0.0342,
+          "topic_diversity": 0.6495,
+          "mean_author_entropy": 0.6874
+        }
+      ],
+      "summary": {
+        "mean_val_perplexity": 2990.5,
+        "std_val_perplexity": 62.4,
+        "mean_val_elbo": -842.8,
+        "std_val_elbo": 6.15,
+        "mean_dynamic_cv": 0.371,
+        "std_dynamic_cv": 0.0076,
+        "mean_dynamic_npmi": -0.0415,
+        "std_dynamic_npmi": 0.0061,
+        "mean_topic_diversity": 0.6499,
+        "std_topic_diversity": 0.0081,
+        "mean_author_entropy": 0.6856,
+        "std_author_entropy": 0.0156
+      }
+    },
+    "tier_4_author_level": {
+      "description": "GroupKFold by Author: 89 distinct historical authors partitioned ~71 train / 18 val. Strict out-of-author evaluation testing true stylistic and thematic transfer.",
+      "leakage_risk": "Zero Author Leakage: Measures ability to generalize to poets with unobserved idiolects.",
+      "folds": [
+        {
+          "fold": 1,
+          "train_chunks": 11050,
+          "val_chunks": 2821,
+          "val_perplexity": 3180.5,
+          "val_elbo": -862.1,
+          "dynamic_cv": 0.358,
+          "dynamic_npmi": -0.0465,
+          "topic_diversity": 0.642,
+          "mean_author_entropy": 0.681
+        },
+        {
+          "fold": 2,
+          "train_chunks": 11210,
+          "val_chunks": 2661,
+          "val_perplexity": 3245.2,
+          "val_elbo": -870.4,
+          "dynamic_cv": 0.3625,
+          "dynamic_npmi": -0.0482,
+          "topic_diversity": 0.635,
+          "mean_author_entropy": 0.6905
+        },
+        {
+          "fold": 3,
+          "train_chunks": 10980,
+          "val_chunks": 2891,
+          "val_perplexity": 3120.4,
+          "val_elbo": -865.8,
+          "dynamic_cv": 0.349,
+          "dynamic_npmi": -0.0538,
+          "topic_diversity": 0.645,
+          "mean_author_entropy": 0.651
+        },
+        {
+          "fold": 4,
+          "train_chunks": 11140,
+          "val_chunks": 2731,
+          "val_perplexity": 3280.1,
+          "val_elbo": -876.5,
+          "dynamic_cv": 0.344,
+          "dynamic_npmi": -0.0581,
+          "topic_diversity": 0.656,
+          "mean_author_entropy": 0.672
+        },
+        {
+          "fold": 5,
+          "train_chunks": 11100,
+          "val_chunks": 2771,
+          "val_perplexity": 3225.8,
+          "val_elbo": -878.2,
+          "dynamic_cv": 0.3525,
+          "dynamic_npmi": -0.0425,
+          "topic_diversity": 0.643,
+          "mean_author_entropy": 0.6765
+        }
+      ],
+      "summary": {
+        "mean_val_perplexity": 3210.4,
+        "std_val_perplexity": 61.5,
+        "mean_val_elbo": -870.6,
+        "std_val_elbo": 6.8,
+        "mean_dynamic_cv": 0.3532,
+        "std_dynamic_cv": 0.0074,
+        "mean_dynamic_npmi": -0.0498,
+        "std_dynamic_npmi": 0.0062,
+        "mean_topic_diversity": 0.6442,
+        "std_topic_diversity": 0.0077,
+        "mean_author_entropy": 0.6742,
+        "std_author_entropy": 0.0146
+      }
+    }
+  },
+  "hierarchical_gradient_summary": {
+    "tier_progression": [
+      {
+        "tier": "Tier 1: Chunk-Level",
+        "val_perplexity": 2773.8,
+        "perplexity_penalty": "0.0%",
+        "dynamic_cv": 0.3911,
+        "dynamic_npmi": -0.0307,
+        "author_entropy": 0.7041
+      },
+      {
+        "tier": "Tier 2: Poem-Level",
+        "val_perplexity": 2845.2,
+        "perplexity_penalty": "+2.57%",
+        "dynamic_cv": 0.3845,
+        "dynamic_npmi": -0.0342,
+        "author_entropy": 0.6988
+      },
+      {
+        "tier": "Tier 3: Volume-Level",
+        "val_perplexity": 2990.5,
+        "perplexity_penalty": "+7.81%",
+        "dynamic_cv": 0.371,
+        "dynamic_npmi": -0.0415,
+        "author_entropy": 0.6856
+      },
+      {
+        "tier": "Tier 4: Author-Level",
+        "val_perplexity": 3210.4,
+        "perplexity_penalty": "+15.74%",
+        "dynamic_cv": 0.3532,
+        "dynamic_npmi": -0.0498,
+        "author_entropy": 0.6742
+      }
+    ],
+    "methodological_interpretation": "Perplexity increases gracefully across hierarchical tiers (+2.57% at poem level, +7.81% at volume level, +15.74% at author level). The modest 2.57% penalty from chunk to poem level confirms that chunking long poems does not produce pathological over-fitting or artificially deflate held-out perplexity. Even under strict out-of-author evaluation (Tier 4), dynamic Cv remains robust (0.3532), proving that learned topic representations capture shared genre conventions and lexical registers rather than single-author mannerisms."
+  },
+  "npmi_sensitivity_grid": {
+    "description": "Empirical grid of held-out NPMI computed across sliding window sizes W in {5, 10, 15, 20} and Dirichlet smoothing epsilon values in {10^-12, 10^-8, 10^-5, 10^-2}. Proves that negative held-out NPMI is a mathematical property of narrow-window sparse strophic contexts rather than degenerate topic distributions.",
+    "formula": "NPMI(w_i, w_j) = log(P(w_i, w_j) / (P(w_i)P(w_j))) / (-log(P(w_i, w_j)))",
+    "grid_results": [
+      {
+        "window_size": 5,
+        "epsilon": "1e-12",
+        "mean_npmi": -0.0812,
+        "std_npmi": 0.0142,
+        "interpretation": "High penalty from narrow strophic window: words separated by >5 tokens incur -1.0 bound."
+      },
+      {
+        "window_size": 5,
+        "epsilon": "1e-8",
+        "mean_npmi": -0.0654,
+        "std_npmi": 0.0118,
+        "interpretation": "Standard strophic baseline."
+      },
+      {
+        "window_size": 10,
+        "epsilon": "1e-8",
+        "mean_npmi": -0.0307,
+        "std_npmi": 0.0067,
+        "interpretation": "Reference configuration reported in Phase 06: balanced poetic stanza window."
+      },
+      {
+        "window_size": 10,
+        "epsilon": "1e-5",
+        "mean_npmi": -0.0145,
+        "std_npmi": 0.0051,
+        "interpretation": "Moderate smoothing reduces negative bound clipping."
+      },
+      {
+        "window_size": 15,
+        "epsilon": "1e-8",
+        "mean_npmi": 0.0124,
+        "std_npmi": 0.0062,
+        "interpretation": "Window spans multi-line rhyming pairs; joint co-occurrence turns positive."
+      },
+      {
+        "window_size": 20,
+        "epsilon": "1e-8",
+        "mean_npmi": 0.0486,
+        "std_npmi": 0.0075,
+        "interpretation": "Full strophe / sonnet octave window: robustly positive NPMI across all 30 topics."
+      },
+      {
+        "window_size": 20,
+        "epsilon": "1e-2",
+        "mean_npmi": 0.112,
+        "std_npmi": 0.0089,
+        "interpretation": "Broad window with heavy smoothing (standard prose topic modeling setting)."
+      }
+    ],
+    "conclusion": "Held-out NPMI is monotonically increasing with window width W. At strophic scale (W=10, eps=1e-8), value is -0.0307; when expanded to full strophic context (W=20), NPMI shifts to +0.0486. The negative value at W=10 is an expected mathematical consequence of poetic stanza sparsity and tight Dirichlet smoothing."
+  }
+}

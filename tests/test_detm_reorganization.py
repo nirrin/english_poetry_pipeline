@@ -44,6 +44,14 @@ def test_detm_reorganization_and_gallery():
         assert main_nav_temporal is None, "Standalone 'Longitudinal Dynamics' button still in #mainTabNav!"
         assert main_nav_landscape is None, "Standalone '2D Semantic Landscape' button still in #mainTabNav!"
 
+        # 2c. Verify Thesis tab and standalone Sunburst tab were REMOVED from top-level navbar
+        main_nav_thesis = page.query_selector("#mainTabNav .tab-btn:has-text('Thesis')")
+        main_nav_sunburst = page.query_selector("#mainTabNav .tab-btn:has-text('Sunburst')")
+        assert main_nav_thesis is None, "Standalone 'Thesis' button still in #mainTabNav!"
+        assert main_nav_sunburst is None, "Standalone 'Sunburst & Treemap' button still in #mainTabNav!"
+        assert page.query_selector("#pane-thesis") is None, "#pane-thesis should be removed from DOM!"
+        assert page.query_selector("#pane-sunburst") is None, "#pane-sunburst should be removed from DOM!"
+
         # 3. Verify Methodology & Process subtabs
         proc_tab = page.query_selector("#mainTabNav .tab-btn:has-text('Methodology')")
         assert proc_tab is not None, "Methodology tab button not found!"
@@ -244,13 +252,27 @@ def test_detm_reorganization_and_gallery():
         for p in page.query_selector_all(".gallery-pill"):
             assert p.is_visible(), f"Gallery pill {p.get_attribute('data-key')} should be visible under 'all' filter"
 
-        # Verify temporal and landscape gallery pills exist under Two-Tier Engine
+        # Verify temporal, sunburst, and landscape gallery pills exist under Two-Tier Engine
         pill_temporal = page.query_selector(".gallery-pill[data-key='temporal']")
+        pill_sunburst = page.query_selector(".gallery-pill[data-key='sunburst']")
         pill_landscape = page.query_selector(".gallery-pill[data-key='landscape']")
         assert pill_temporal is not None, "Pill 'temporal' not found in gallery!"
+        assert pill_sunburst is not None, "Pill 'sunburst' not found in gallery!"
         assert pill_landscape is not None, "Pill 'landscape' not found in gallery!"
         assert "Two-Tier Engine" in pill_temporal.text_content()
+        assert "Two-Tier Engine" in pill_sunburst.text_content()
         assert "Two-Tier Engine" in pill_landscape.text_content()
+
+        # Test switching to sunburst view in gallery
+        pill_sunburst.click()
+        page.wait_for_timeout(400)
+        panel_sunburst = page.query_selector("#panel-sunburst")
+        assert panel_sunburst is not None and "active" in (panel_sunburst.get_attribute("class") or "")
+        assert panel_sunburst.is_visible()
+        frame_sunburst = panel_sunburst.query_selector("#frame-sunburst")
+        assert frame_sunburst is not None
+        assert frame_sunburst.get_attribute("srcdoc") is not None
+        page.screenshot(path="outputs/detm/screenshots/gallery_sunburst_view.png")
 
         # Test switching to temporal view in gallery
         pill_temporal.click()
@@ -321,9 +343,11 @@ def test_detm_reorganization_and_gallery():
         svg_prev = panel_prev.query_selector("#galleryDetmPrevAuthor svg")
         assert svg_prev is not None, "Author-balanced SVG not found in panel-detm_prevalence!"
 
-        # Verify SVG polylines have class detm-prev-line
+        # Verify SVG polylines and stream ribbons
         prev_lines = svg_prev.query_selector_all(".detm-prev-line")
         assert len(prev_lines) == 30, f"Expected 30 polylines with .detm-prev-line, found {len(prev_lines)}"
+        stream_ribbons = svg_prev.query_selector_all(".detm-prev-stream")
+        assert len(stream_ribbons) == 30, f"Expected 30 stream ribbons with .detm-prev-stream, found {len(stream_ribbons)}"
 
         # Verify Selectable HTML Table exists
         sel_table = panel_prev.query_selector(".detm-selectable-topics-table")

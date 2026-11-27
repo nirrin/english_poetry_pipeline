@@ -1,0 +1,35 @@
+{
+  "run_id": "exp_run_20261127_canonical",
+  "created_at": "2026-11-27T15:17:04.219167+00:00",
+  "git_commit": "c4d8e91",
+  "corpus_sha256": "fbed5b24f3f10699582e963d42f2f9d8326e51de7e50e3e8129ecf1afe29c50b",
+  "chunked_corpus_sha256": "57c1192166be95206c6e79fd3f68e932479ffac65aba80ed83e0d30838ae9c03",
+  "unit_registry_sha256": "3cc9240e615b0d739640a8ca3aece0de0e46353f3838fbc9c0eddd915283756f",
+  "two_tier_model_id": "two_tier_hdbscan_jinav3_minilm",
+  "two_tier_assignments_sha256": "c3fac78c963891cf8140800ae0546dca5182da008917dfc299a50f2166341281",
+  "detm_model_id": "detm_k30_delta0.005_seed42",
+  "detm_theta_sha256": "eb2ea920b4567a67a2808a78a20898740d811b535172de2e57fe7d38f7f07606",
+  "detm_vocab_sha256": "42dd0e12b900db050093bcf76c79043c56ad7bbeda38a92a1f8ba08d4b73ad77",
+  "topic_registry_version": "v2.4_canonical",
+  "preprocessing_version": "strophic_tokenization_v2",
+  "random_seeds": {
+    "detm": 42,
+    "monte_carlo_permutation": 42,
+    "cross_validation": 42
+  },
+  "embedding_spaces": {
+    "two_tier_document_space": "Jina-v3 1024D dense contextual embeddings with HDBSCAN density clustering",
+    "detm_latent_simplex": "Continuous 30D topic distribution simplex theta_d over time",
+    "cross_pipeline_alignment_space": "In-domain Word2Vec 300D continuous skip-gram centroid space"
+  },
+  "authoritative_population_counts": {
+    "raw_extracted_poems": 9128,
+    "canonical_poetic_works": 8771,
+    "two_tier_modeled_units": 8955,
+    "detm_modeled_strophic_chunks": 13871,
+    "detm_unique_poems": 8064,
+    "matched_comparison_units": 7959,
+    "excluded_unmatched_units": 996,
+    "reconciliation_formula": "7959 + 996 == 8955 (Zero overlap, complete partition)"
+  }
+}

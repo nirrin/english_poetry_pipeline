@@ -1,0 +1,1516 @@
+{
+  "total_volumes": 150,
+  "total_raw_records": 9128,
+  "total_modeled_records": 8955,
+  "net_difference": -173,
+  "category_counts": {
+    "Exact 1:1 Match": 113,
+    "Multi-Part Sequence Split": 19,
+    "Filtered Epigraphs / Non-Poetic TOC": 13,
+    "Consolidated Micro-Verses": 3,
+    "Consolidated Sub-Lyric Fragments": 1,
+    "Filtered Sub-Lyric Fragments": 1
+  },
+  "volumes": [
+    {
+      "gutenberg_id": 19,
+      "author": "Henry Wadsworth Longfellow",
+      "title": "The Song of Hiawatha",
+      "raw_count": 23,
+      "modeled_count": 23,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 109,
+      "author": "Edna St. Vincent Millay",
+      "title": "Renascence and Other Poems",
+      "raw_count": 25,
+      "modeled_count": 25,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 136,
+      "author": "Robert Louis Stevenson",
+      "title": "A Child's Garden of Verses",
+      "raw_count": 65,
+      "modeled_count": 65,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 207,
+      "author": "Robert W. Service",
+      "title": "The Spell of the Yukon and Other Verses",
+      "raw_count": 33,
+      "modeled_count": 33,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 261,
+      "author": "Amy Lowell",
+      "title": "A Dome of Many-Coloured Glass",
+      "raw_count": 69,
+      "modeled_count": 69,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 313,
+      "author": "Edwin Arlington Robinson",
+      "title": "Children of the Night",
+      "raw_count": 57,
+      "modeled_count": 57,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 317,
+      "author": "Joseph Rodman Drake",
+      "title": "The Culprit Fay, and Other Poems",
+      "raw_count": 19,
+      "modeled_count": 19,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 353,
+      "author": "John McCrae",
+      "title": "In Flanders Fields and Other Poems",
+      "raw_count": 29,
+      "modeled_count": 29,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 400,
+      "author": "Sara Teasdale",
+      "title": "Helen of Troy, and Other Poems",
+      "raw_count": 84,
+      "modeled_count": 84,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 442,
+      "author": "Sara Teasdale",
+      "title": "Love Songs",
+      "raw_count": 72,
+      "modeled_count": 72,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 591,
+      "author": "Sara Teasdale",
+      "title": "Flame and Shadow",
+      "raw_count": 92,
+      "modeled_count": 97,
+      "difference": 5,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+5 modeled units)."
+    },
+    {
+      "gutenberg_id": 596,
+      "author": "Sara Teasdale",
+      "title": "Rivers to the Sea",
+      "raw_count": 91,
+      "modeled_count": 91,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 610,
+      "author": "Alfred, Lord Tennyson",
+      "title": "Idylls of the King",
+      "raw_count": 14,
+      "modeled_count": 14,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 651,
+      "author": "Lewis Carroll",
+      "title": "Phantasmagoria and Other Poems",
+      "raw_count": 17,
+      "modeled_count": 17,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 679,
+      "author": "Frances Ellen Watkins Harper",
+      "title": "Poems",
+      "raw_count": 42,
+      "modeled_count": 42,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 791,
+      "author": "Alfred, Lord Tennyson",
+      "title": "The Princess",
+      "raw_count": 1,
+      "modeled_count": 1,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 841,
+      "author": "Amy Lowell",
+      "title": "Men, Women and Ghosts",
+      "raw_count": 30,
+      "modeled_count": 30,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 845,
+      "author": "Henry Timrod",
+      "title": "Poems of Henry Timrod; with Memoir",
+      "raw_count": 82,
+      "modeled_count": 82,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 847,
+      "author": "Thomas Babington Macaulay",
+      "title": "Lays of Ancient Rome",
+      "raw_count": 4,
+      "modeled_count": 4,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1019,
+      "author": "Charlotte, Emily & Anne Brontë",
+      "title": "Poems by Currer, Ellis, and Acton Bell",
+      "raw_count": 85,
+      "modeled_count": 85,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1020,
+      "author": "Amy Lowell",
+      "title": "Sword Blades and Poppy Seed",
+      "raw_count": 54,
+      "modeled_count": 54,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1021,
+      "author": "Vachel Lindsay",
+      "title": "The Congo and Other Poems",
+      "raw_count": 79,
+      "modeled_count": 79,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1034,
+      "author": "Wilfred Owen",
+      "title": "Poems",
+      "raw_count": 21,
+      "modeled_count": 22,
+      "difference": 1,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+1 modeled units)."
+    },
+    {
+      "gutenberg_id": 1035,
+      "author": "Edwin Arlington Robinson",
+      "title": "The Man Against the Sky",
+      "raw_count": 29,
+      "modeled_count": 29,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1040,
+      "author": "Edwin Arlington Robinson",
+      "title": "The Three Taverns: A Book of Poems",
+      "raw_count": 30,
+      "modeled_count": 30,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1057,
+      "author": "Oscar Wilde",
+      "title": "Poems, with The Ballad of Reading Gaol",
+      "raw_count": 80,
+      "modeled_count": 80,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1247,
+      "author": "Edna St. Vincent Millay",
+      "title": "Second April",
+      "raw_count": 49,
+      "modeled_count": 49,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1280,
+      "author": "Edgar Lee Masters",
+      "title": "Spoon River Anthology",
+      "raw_count": 246,
+      "modeled_count": 246,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1321,
+      "author": "T. S. Eliot",
+      "title": "The Waste Land",
+      "raw_count": 5,
+      "modeled_count": 5,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1322,
+      "author": "Walt Whitman",
+      "title": "Leaves of Grass",
+      "raw_count": 379,
+      "modeled_count": 379,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1358,
+      "author": "Alfred, Lord Tennyson",
+      "title": "Enoch Arden, &c.",
+      "raw_count": 19,
+      "modeled_count": 19,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1381,
+      "author": "George Meredith",
+      "title": "Poems, Volume 1",
+      "raw_count": 86,
+      "modeled_count": 86,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1382,
+      "author": "George Meredith",
+      "title": "Poems, Volume 2",
+      "raw_count": 75,
+      "modeled_count": 75,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1459,
+      "author": "T. S. Eliot",
+      "title": "Prufrock and Other Observations",
+      "raw_count": 12,
+      "modeled_count": 12,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1567,
+      "author": "T. S. Eliot",
+      "title": "Poems",
+      "raw_count": 24,
+      "modeled_count": 24,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1568,
+      "author": "William Ernest Henley",
+      "title": "Poems",
+      "raw_count": 130,
+      "modeled_count": 130,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 1719,
+      "author": "G. K. Chesterton",
+      "title": "The Ballad of the White Horse",
+      "raw_count": 1,
+      "modeled_count": 1,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 2002,
+      "author": "Elizabeth Barrett Browning",
+      "title": "Sonnets from the Portuguese",
+      "raw_count": 44,
+      "modeled_count": 44,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 2039,
+      "author": "Henry Wadsworth Longfellow",
+      "title": "Evangeline: A Tale of Acadie",
+      "raw_count": 1,
+      "modeled_count": 1,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 2678,
+      "author": "Emily Dickinson",
+      "title": "Poems by Emily Dickinson, Series One",
+      "raw_count": 116,
+      "modeled_count": 116,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 2679,
+      "author": "Emily Dickinson",
+      "title": "Poems by Emily Dickinson, Series Two",
+      "raw_count": 167,
+      "modeled_count": 167,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 2817,
+      "author": "James Joyce",
+      "title": "Chamber Music",
+      "raw_count": 36,
+      "modeled_count": 36,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 2819,
+      "author": "Rudyard Kipling",
+      "title": "Barrack-Room Ballads",
+      "raw_count": 37,
+      "modeled_count": 36,
+      "difference": -1,
+      "reconciliation_category": "Filtered Epigraphs / Non-Poetic TOC",
+      "scholarly_rationale": "Non-poetic introductory prose epigraph or table-of-contents entry excluded during strophic validation (-1 adjustment)."
+    },
+    {
+      "gutenberg_id": 2863,
+      "author": "Thomas Hardy",
+      "title": "Satires of Circumstance",
+      "raw_count": 107,
+      "modeled_count": 107,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 3011,
+      "author": "Walter Scott",
+      "title": "The Lady of the Lake",
+      "raw_count": 1,
+      "modeled_count": 1,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 3021,
+      "author": "Robert Frost",
+      "title": "A Boy's Will",
+      "raw_count": 31,
+      "modeled_count": 31,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 3026,
+      "author": "Robert Frost",
+      "title": "North of Boston",
+      "raw_count": 17,
+      "modeled_count": 16,
+      "difference": -1,
+      "reconciliation_category": "Filtered Epigraphs / Non-Poetic TOC",
+      "scholarly_rationale": "Non-poetic introductory prose epigraph or table-of-contents entry excluded during strophic validation (-1 adjustment)."
+    },
+    {
+      "gutenberg_id": 3167,
+      "author": "Thomas Hardy",
+      "title": "Wessex Poems and Other Verses",
+      "raw_count": 51,
+      "modeled_count": 51,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 3168,
+      "author": "Thomas Hardy",
+      "title": "Poems of the Past and the Present",
+      "raw_count": 97,
+      "modeled_count": 97,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 3692,
+      "author": "Dante Gabriel Rossetti",
+      "title": "The House of Life",
+      "raw_count": 96,
+      "modeled_count": 96,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 4010,
+      "author": "Walter Scott",
+      "title": "Marmion: A Tale of Flodden Field",
+      "raw_count": 1,
+      "modeled_count": 1,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 4253,
+      "author": "Robert Browning",
+      "title": "Dramatic Romances",
+      "raw_count": 26,
+      "modeled_count": 25,
+      "difference": -1,
+      "reconciliation_category": "Filtered Epigraphs / Non-Poetic TOC",
+      "scholarly_rationale": "Non-poetic introductory prose epigraph or table-of-contents entry excluded during strophic validation (-1 adjustment)."
+    },
+    {
+      "gutenberg_id": 4332,
+      "author": "Lola Ridge",
+      "title": "The Ghetto, and Other Poems",
+      "raw_count": 42,
+      "modeled_count": 42,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 4399,
+      "author": "Edna St. Vincent Millay",
+      "title": "A Few Figs from Thistles",
+      "raw_count": 20,
+      "modeled_count": 21,
+      "difference": 1,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+1 modeled units)."
+    },
+    {
+      "gutenberg_id": 4800,
+      "author": "Percy Bysshe Shelley",
+      "title": "The Complete Poetical Works of Percy Bysshe Shelley — Complete",
+      "raw_count": 301,
+      "modeled_count": 302,
+      "difference": 1,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+1 modeled units)."
+    },
+    {
+      "gutenberg_id": 5131,
+      "author": "Lord Byron",
+      "title": "Childe Harold's Pilgrimage",
+      "raw_count": 1,
+      "modeled_count": 1,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 5625,
+      "author": "E. Pauline Johnson",
+      "title": "Flint and Feather: Collected Verse",
+      "raw_count": 88,
+      "modeled_count": 97,
+      "difference": 9,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+9 modeled units)."
+    },
+    {
+      "gutenberg_id": 5720,
+      "author": "A. E. Housman",
+      "title": "A Shropshire Lad",
+      "raw_count": 63,
+      "modeled_count": 63,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 6062,
+      "author": "John Hay",
+      "title": "Pike County Ballads and Other Poems",
+      "raw_count": 75,
+      "modeled_count": 75,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 6815,
+      "author": "Isabella Valancy Crawford",
+      "title": "Old Spookses' Pass, Malcolm's Katie, and Other Poems",
+      "raw_count": 43,
+      "modeled_count": 39,
+      "difference": -4,
+      "reconciliation_category": "Consolidated Sub-Lyric Fragments",
+      "scholarly_rationale": "Sub-lyric couplets consolidated into parent poems (-4 adjustment)."
+    },
+    {
+      "gutenberg_id": 8209,
+      "author": "John Keats",
+      "title": "Poems (1817)",
+      "raw_count": 19,
+      "modeled_count": 20,
+      "difference": 1,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+1 modeled units)."
+    },
+    {
+      "gutenberg_id": 8774,
+      "author": "William Wordsworth",
+      "title": "Poems, in Two Volumes — Vol. I",
+      "raw_count": 69,
+      "modeled_count": 69,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 8801,
+      "author": "Walt Whitman",
+      "title": "Drum-Taps",
+      "raw_count": 46,
+      "modeled_count": 46,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 8824,
+      "author": "William Wordsworth",
+      "title": "Poems, in Two Volumes — Vol. II",
+      "raw_count": 36,
+      "modeled_count": 36,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 8930,
+      "author": "Siegfried Sassoon",
+      "title": "Counter-Attack and Other Poems",
+      "raw_count": 41,
+      "modeled_count": 40,
+      "difference": -1,
+      "reconciliation_category": "Filtered Epigraphs / Non-Poetic TOC",
+      "scholarly_rationale": "Non-poetic introductory prose epigraph or table-of-contents entry excluded during strophic validation (-1 adjustment)."
+    },
+    {
+      "gutenberg_id": 9567,
+      "author": "John Greenleaf Whittier",
+      "title": "Narrative and Legendary Poems, Complete",
+      "raw_count": 95,
+      "modeled_count": 95,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 9580,
+      "author": "John Greenleaf Whittier",
+      "title": "Anti-Slavery Poems and Songs of Labor and Reform, Complete",
+      "raw_count": 136,
+      "modeled_count": 136,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 9622,
+      "author": "William Wordsworth & Samuel Taylor Coleridge",
+      "title": "Lyrical Ballads, with a Few Other Poems",
+      "raw_count": 23,
+      "modeled_count": 23,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 9870,
+      "author": "Stephen Crane",
+      "title": "War is Kind",
+      "raw_count": 28,
+      "modeled_count": 2,
+      "difference": -26,
+      "reconciliation_category": "Consolidated Micro-Verses",
+      "scholarly_rationale": "Raw nursery rhymes, aphorisms, or micro-couplets (<8 words) consolidated into unified poem sequence units (-26 net adjustment)."
+    },
+    {
+      "gutenberg_id": 12241,
+      "author": "Emily Dickinson",
+      "title": "Poems by Emily Dickinson, Third Series",
+      "raw_count": 166,
+      "modeled_count": 166,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 12413,
+      "author": "Archibald Lampman",
+      "title": "Among the Millet and Other Poems",
+      "raw_count": 71,
+      "modeled_count": 73,
+      "difference": 2,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+2 modeled units)."
+    },
+    {
+      "gutenberg_id": 13364,
+      "author": "Matthew Arnold",
+      "title": "Sohrab and Rustum, and Other Poems",
+      "raw_count": 34,
+      "modeled_count": 34,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 13646,
+      "author": "Edward Lear",
+      "title": "A Book of Nonsense",
+      "raw_count": 113,
+      "modeled_count": 113,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 14531,
+      "author": "Josephine Preston Peabody",
+      "title": "The Singing Man: A Book of Songs and Shadows",
+      "raw_count": 16,
+      "modeled_count": 16,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 15652,
+      "author": "Thomas Hood",
+      "title": "The Poetical Works of Thomas Hood",
+      "raw_count": 170,
+      "modeled_count": 171,
+      "difference": 1,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+1 modeled units)."
+    },
+    {
+      "gutenberg_id": 16341,
+      "author": "William Cullen Bryant",
+      "title": "Poems by William Cullen Bryant",
+      "raw_count": 131,
+      "modeled_count": 131,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 16776,
+      "author": "Ella Wheeler Wilcox",
+      "title": "Poems of Passion",
+      "raw_count": 85,
+      "modeled_count": 85,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 16950,
+      "author": "Christina Rossetti",
+      "title": "Goblin Market, The Prince's Progress, and Other Poems",
+      "raw_count": 141,
+      "modeled_count": 145,
+      "difference": 4,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+4 modeled units)."
+    },
+    {
+      "gutenberg_id": 17393,
+      "author": "Robert Browning",
+      "title": "Men and Women",
+      "raw_count": 14,
+      "modeled_count": 13,
+      "difference": -1,
+      "reconciliation_category": "Filtered Epigraphs / Non-Poetic TOC",
+      "scholarly_rationale": "Non-poetic introductory prose epigraph or table-of-contents entry excluded during strophic validation (-1 adjustment)."
+    },
+    {
+      "gutenberg_id": 17884,
+      "author": "James Weldon Johnson",
+      "title": "Fifty Years, & Other Poems",
+      "raw_count": 63,
+      "modeled_count": 62,
+      "difference": -1,
+      "reconciliation_category": "Filtered Epigraphs / Non-Poetic TOC",
+      "scholarly_rationale": "Non-poetic introductory prose epigraph or table-of-contents entry excluded during strophic validation (-1 adjustment)."
+    },
+    {
+      "gutenberg_id": 18007,
+      "author": "Bliss Carman & Richard Hovey",
+      "title": "More Songs from Vagabondia",
+      "raw_count": 54,
+      "modeled_count": 55,
+      "difference": 1,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+1 modeled units)."
+    },
+    {
+      "gutenberg_id": 18238,
+      "author": "Bliss Carman & Richard Hovey",
+      "title": "Songs from Vagabondia",
+      "raw_count": 33,
+      "modeled_count": 33,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 18242,
+      "author": "Bliss Carman",
+      "title": "Behind the Arras: A Book of the Unseen",
+      "raw_count": 18,
+      "modeled_count": 20,
+      "difference": 2,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+2 modeled units)."
+    },
+    {
+      "gutenberg_id": 18268,
+      "author": "Bliss Carman",
+      "title": "Ballads of Lost Haven: A Book of the Sea",
+      "raw_count": 17,
+      "modeled_count": 17,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 18328,
+      "author": "William Morris",
+      "title": "The Story of Sigurd the Volsung and the Fall of the Niblungs",
+      "raw_count": 1,
+      "modeled_count": 1,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 18338,
+      "author": "Paul Laurence Dunbar",
+      "title": "The Complete Poems of Paul Laurence Dunbar",
+      "raw_count": 433,
+      "modeled_count": 435,
+      "difference": 2,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+2 modeled units)."
+    },
+    {
+      "gutenberg_id": 21029,
+      "author": "Alfred Noyes",
+      "title": "The New Morning: Poems",
+      "raw_count": 54,
+      "modeled_count": 54,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 21700,
+      "author": "Lord Byron",
+      "title": "Don Juan",
+      "raw_count": 1,
+      "modeled_count": 1,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 22403,
+      "author": "Gerard Manley Hopkins",
+      "title": "Poems of Gerard Manley Hopkins",
+      "raw_count": 71,
+      "modeled_count": 72,
+      "difference": 1,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+1 modeled units)."
+    },
+    {
+      "gutenberg_id": 22531,
+      "author": "D. H. Lawrence",
+      "title": "Amores",
+      "raw_count": 59,
+      "modeled_count": 59,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 22650,
+      "author": "William Morris",
+      "title": "The Defence of Guenevere and Other Poems",
+      "raw_count": 30,
+      "modeled_count": 30,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 23394,
+      "author": "D. H. Lawrence",
+      "title": "Look! We Have Come Through!",
+      "raw_count": 61,
+      "modeled_count": 61,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 23538,
+      "author": "Ezra Pound",
+      "title": "Hugh Selwyn Mauberley",
+      "raw_count": 8,
+      "modeled_count": 7,
+      "difference": -1,
+      "reconciliation_category": "Filtered Epigraphs / Non-Poetic TOC",
+      "scholarly_rationale": "Non-poetic introductory prose epigraph or table-of-contents entry excluded during strophic validation (-1 adjustment)."
+    },
+    {
+      "gutenberg_id": 23684,
+      "author": "John Keats",
+      "title": "Keats: Poems Published in 1820",
+      "raw_count": 13,
+      "modeled_count": 13,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 24280,
+      "author": "John Keats",
+      "title": "Endymion: A Poetic Romance",
+      "raw_count": 1,
+      "modeled_count": 1,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 25153,
+      "author": "Henry Wadsworth Longfellow",
+      "title": "Tales of a Wayside Inn",
+      "raw_count": 22,
+      "modeled_count": 22,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 27731,
+      "author": "Witter Bynner",
+      "title": "The New World",
+      "raw_count": 1,
+      "modeled_count": 1,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 28665,
+      "author": "H. D. (Hilda Doolittle)",
+      "title": "Sea Garden",
+      "raw_count": 27,
+      "modeled_count": 27,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 29345,
+      "author": "Robert Frost",
+      "title": "Mountain Interval",
+      "raw_count": 32,
+      "modeled_count": 32,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 29888,
+      "author": "Lewis Carroll",
+      "title": "The Hunting of the Snark",
+      "raw_count": 1,
+      "modeled_count": 1,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 30652,
+      "author": "W. B. Yeats",
+      "title": "In the Seven Woods",
+      "raw_count": 12,
+      "modeled_count": 12,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 30669,
+      "author": "Alice Meynell",
+      "title": "A Father of Women, and Other Poems",
+      "raw_count": 17,
+      "modeled_count": 17,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 32233,
+      "author": "W. B. Yeats",
+      "title": "The Wind Among the Reeds",
+      "raw_count": 36,
+      "modeled_count": 36,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 32491,
+      "author": "W. B. Yeats",
+      "title": "The Wild Swans at Coole",
+      "raw_count": 40,
+      "modeled_count": 40,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 33417,
+      "author": "Bliss Carman",
+      "title": "Later Poems",
+      "raw_count": 111,
+      "modeled_count": 109,
+      "difference": -2,
+      "reconciliation_category": "Filtered Sub-Lyric Fragments",
+      "scholarly_rationale": "Short typographical artifacts or fragments filtered (-2 adjustment)."
+    },
+    {
+      "gutenberg_id": 33902,
+      "author": "Rupert Brooke",
+      "title": "1914, and Other Poems",
+      "raw_count": 32,
+      "modeled_count": 32,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 35402,
+      "author": "Algernon Charles Swinburne",
+      "title": "Poems and Ballads (First Series)",
+      "raw_count": 62,
+      "modeled_count": 62,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 36865,
+      "author": "W. B. Yeats",
+      "title": "Responsibilities and Other Poems",
+      "raw_count": 50,
+      "modeled_count": 50,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 40200,
+      "author": "Ezra Pound",
+      "title": "Exultations",
+      "raw_count": 27,
+      "modeled_count": 27,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 40786,
+      "author": "Stephen Crane",
+      "title": "The Black Riders, and Other Lines",
+      "raw_count": 68,
+      "modeled_count": 1,
+      "difference": -67,
+      "reconciliation_category": "Consolidated Micro-Verses",
+      "scholarly_rationale": "Raw nursery rhymes, aphorisms, or micro-couplets (<8 words) consolidated into unified poem sequence units (-67 net adjustment)."
+    },
+    {
+      "gutenberg_id": 41162,
+      "author": "Ezra Pound",
+      "title": "Personae",
+      "raw_count": 34,
+      "modeled_count": 37,
+      "difference": 3,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+3 modeled units)."
+    },
+    {
+      "gutenberg_id": 42850,
+      "author": "Robert Browning",
+      "title": "The Pied Piper of Hamelin, and Other Poems",
+      "raw_count": 15,
+      "modeled_count": 14,
+      "difference": -1,
+      "reconciliation_category": "Filtered Epigraphs / Non-Poetic TOC",
+      "scholarly_rationale": "Non-poetic introductory prose epigraph or table-of-contents entry excluded during strophic validation (-1 adjustment)."
+    },
+    {
+      "gutenberg_id": 45280,
+      "author": "Oliver Wendell Holmes Sr.",
+      "title": "The Wonderful One-Hoss-Shay, and Other Poems",
+      "raw_count": 4,
+      "modeled_count": 4,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 51614,
+      "author": "Ella Wheeler Wilcox",
+      "title": "Poems of Pleasure",
+      "raw_count": 77,
+      "modeled_count": 77,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 51992,
+      "author": "Ezra Pound",
+      "title": "Poems 1918–21",
+      "raw_count": 28,
+      "modeled_count": 27,
+      "difference": -1,
+      "reconciliation_category": "Filtered Epigraphs / Non-Poetic TOC",
+      "scholarly_rationale": "Non-poetic introductory prose epigraph or table-of-contents entry excluded during strophic validation (-1 adjustment)."
+    },
+    {
+      "gutenberg_id": 53053,
+      "author": "Bliss Carman",
+      "title": "By the Aurelian Wall, and Other Elegies",
+      "raw_count": 17,
+      "modeled_count": 17,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 53445,
+      "author": "Duncan Campbell Scott",
+      "title": "Labor and the Angel",
+      "raw_count": 39,
+      "modeled_count": 39,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 54912,
+      "author": "Julia C. R. Dorr",
+      "title": "Poems",
+      "raw_count": 210,
+      "modeled_count": 210,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 56300,
+      "author": "Bliss Carman",
+      "title": "Low Tide on Grand Pré: A Book of Lyrics",
+      "raw_count": 22,
+      "modeled_count": 22,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 56621,
+      "author": "Elizabeth Barrett Browning",
+      "title": "Aurora Leigh",
+      "raw_count": 1,
+      "modeled_count": 1,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 56913,
+      "author": "Alfred, Lord Tennyson",
+      "title": "Maud, and Other Poems",
+      "raw_count": 9,
+      "modeled_count": 9,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 58611,
+      "author": "Robert Frost",
+      "title": "New Hampshire",
+      "raw_count": 44,
+      "modeled_count": 44,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 59474,
+      "author": "Edna St. Vincent Millay",
+      "title": "The Harp-Weaver and Other Poems",
+      "raw_count": 67,
+      "modeled_count": 67,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 59988,
+      "author": "Henry David Thoreau",
+      "title": "Poems of Nature",
+      "raw_count": 49,
+      "modeled_count": 49,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 60337,
+      "author": "D. H. Lawrence",
+      "title": "Birds, Beasts and Flowers",
+      "raw_count": 48,
+      "modeled_count": 48,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 62833,
+      "author": "Marianne Moore",
+      "title": "Poems",
+      "raw_count": 24,
+      "modeled_count": 24,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 63010,
+      "author": "Adelaide Crapsey",
+      "title": "Verse",
+      "raw_count": 69,
+      "modeled_count": 68,
+      "difference": -1,
+      "reconciliation_category": "Filtered Epigraphs / Non-Poetic TOC",
+      "scholarly_rationale": "Non-poetic introductory prose epigraph or table-of-contents entry excluded during strophic validation (-1 adjustment)."
+    },
+    {
+      "gutenberg_id": 64989,
+      "author": "Claude McKay",
+      "title": "Harlem Shadows",
+      "raw_count": 74,
+      "modeled_count": 73,
+      "difference": -1,
+      "reconciliation_category": "Filtered Epigraphs / Non-Poetic TOC",
+      "scholarly_rationale": "Non-poetic introductory prose epigraph or table-of-contents entry excluded during strophic validation (-1 adjustment)."
+    },
+    {
+      "gutenberg_id": 66520,
+      "author": "Lionel Johnson",
+      "title": "Poems",
+      "raw_count": 87,
+      "modeled_count": 87,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 66785,
+      "author": "Felicia Hemans",
+      "title": "The Poems of Felicia Hemans",
+      "raw_count": 678,
+      "modeled_count": 678,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 66889,
+      "author": "Isaac Rosenberg",
+      "title": "Poems by Isaac Rosenberg",
+      "raw_count": 59,
+      "modeled_count": 59,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 68353,
+      "author": "Dorothy Parker",
+      "title": "Enough Rope",
+      "raw_count": 60,
+      "modeled_count": 59,
+      "difference": -1,
+      "reconciliation_category": "Filtered Epigraphs / Non-Poetic TOC",
+      "scholarly_rationale": "Non-poetic introductory prose epigraph or table-of-contents entry excluded during strophic validation (-1 adjustment)."
+    },
+    {
+      "gutenberg_id": 69866,
+      "author": "Sara Teasdale",
+      "title": "Dark of the Moon",
+      "raw_count": 59,
+      "modeled_count": 59,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 70266,
+      "author": "Mary Robinson",
+      "title": "Lyrical tales",
+      "raw_count": 22,
+      "modeled_count": 22,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 70271,
+      "author": "A. A. Milne",
+      "title": "When We Were Very Young",
+      "raw_count": 44,
+      "modeled_count": 44,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 70516,
+      "author": "A. A. Milne",
+      "title": "Now We Are Six",
+      "raw_count": 35,
+      "modeled_count": 35,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 70543,
+      "author": "Countee Cullen",
+      "title": "Color",
+      "raw_count": 74,
+      "modeled_count": 76,
+      "difference": 2,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+2 modeled units)."
+    },
+    {
+      "gutenberg_id": 70950,
+      "author": "Alfred, Lord Tennyson",
+      "title": "In Memoriam A.H.H.",
+      "raw_count": 1,
+      "modeled_count": 1,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 71305,
+      "author": "Charlotte Mew",
+      "title": "The Farmer's Bride",
+      "raw_count": 27,
+      "modeled_count": 27,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 72985,
+      "author": "W. B. Yeats",
+      "title": "The Tower",
+      "raw_count": 35,
+      "modeled_count": 50,
+      "difference": 15,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+15 modeled units)."
+    },
+    {
+      "gutenberg_id": 72987,
+      "author": "W. B. Yeats",
+      "title": "Michael Robartes and the Dancer",
+      "raw_count": 15,
+      "modeled_count": 24,
+      "difference": 9,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+9 modeled units)."
+    },
+    {
+      "gutenberg_id": 74745,
+      "author": "Langston Hughes",
+      "title": "The Weary Blues",
+      "raw_count": 63,
+      "modeled_count": 62,
+      "difference": -1,
+      "reconciliation_category": "Filtered Epigraphs / Non-Poetic TOC",
+      "scholarly_rationale": "Non-poetic introductory prose epigraph or table-of-contents entry excluded during strophic validation (-1 adjustment)."
+    },
+    {
+      "gutenberg_id": 75578,
+      "author": "Eugene Field",
+      "title": "Poems of childhood",
+      "raw_count": 94,
+      "modeled_count": 95,
+      "difference": 1,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+1 modeled units)."
+    },
+    {
+      "gutenberg_id": 76703,
+      "author": "Christina Rossetti",
+      "title": "Sing-Song: A Nursery Rhyme Book",
+      "raw_count": 126,
+      "modeled_count": 1,
+      "difference": -125,
+      "reconciliation_category": "Consolidated Micro-Verses",
+      "scholarly_rationale": "Raw nursery rhymes, aphorisms, or micro-couplets (<8 words) consolidated into unified poem sequence units (-125 net adjustment)."
+    },
+    {
+      "gutenberg_id": 76794,
+      "author": "Thomas Moore",
+      "title": "Lalla Rookh",
+      "raw_count": 1,
+      "modeled_count": 1,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 76996,
+      "author": "Edgar Allan Poe",
+      "title": "The Poems of Edgar Allan Poe",
+      "raw_count": 47,
+      "modeled_count": 47,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 77442,
+      "author": "Countee Cullen",
+      "title": "The Black Christ, and Other Poems",
+      "raw_count": 46,
+      "modeled_count": 46,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 78743,
+      "author": "Wallace Stevens",
+      "title": "Harmonium",
+      "raw_count": 73,
+      "modeled_count": 76,
+      "difference": 3,
+      "reconciliation_category": "Multi-Part Sequence Split",
+      "scholarly_rationale": "Canonical sequence poems with numbered cantos or sonnet sections modeled as discrete units for granular analysis (+3 modeled units)."
+    },
+    {
+      "gutenberg_id": 79402,
+      "author": "Alice Meynell",
+      "title": "Preludes",
+      "raw_count": 37,
+      "modeled_count": 37,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    },
+    {
+      "gutenberg_id": 79403,
+      "author": "Alice Meynell",
+      "title": "Ten poems, 1913-1915",
+      "raw_count": 11,
+      "modeled_count": 11,
+      "difference": 0,
+      "reconciliation_category": "Exact 1:1 Match",
+      "scholarly_rationale": "Raw poem count perfectly matches modeled poem count with zero modifications."
+    }
+  ]
+}

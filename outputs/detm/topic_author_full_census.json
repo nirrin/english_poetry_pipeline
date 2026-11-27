@@ -1,7 +1,7 @@
 {
   "0": {
     "topic_id": 0,
-    "topic_name": "T00: Sensory Color & Verdant Nature",
+    "topic_name": "T01: Sensory Color & Verdant Nature",
     "H_norm": 0.8916,
     "is_author_topic": false,
     "top_author": "Julia C. R. Dorr",
@@ -107,7 +107,7 @@
         "mean_theta": 0.2689
       },
       {
-        "author": "Charlotte, Emily & Anne Bront\u00eb",
+        "author": "Charlotte, Emily & Anne Brontë",
         "count": 1,
         "share": 0.02,
         "cumulative_share": 0.8,
@@ -187,7 +187,7 @@
   },
   "1": {
     "topic_id": 1,
-    "topic_name": "T01: Chivalric Romance & Verse Saga",
+    "topic_name": "T02: Chivalric Romance & Verse Saga",
     "H_norm": 0.8997,
     "is_author_topic": false,
     "top_author": "Felicia Hemans",
@@ -373,7 +373,7 @@
   },
   "2": {
     "topic_id": 2,
-    "topic_name": "T02: Domestic Affection, Childhood & Maternal Ties",
+    "topic_name": "T03: Domestic Affection, Childhood & Maternal Ties",
     "H_norm": 0.9625,
     "is_author_topic": false,
     "top_author": "Thomas Hood",
@@ -552,7 +552,7 @@
   },
   "3": {
     "topic_id": 3,
-    "topic_name": "T03: Vernacular Portraiture & Antique Vignettes",
+    "topic_name": "T04: Vernacular Portraiture & Antique Vignettes",
     "H_norm": 0.8804,
     "is_author_topic": false,
     "top_author": "Walt Whitman",
@@ -752,7 +752,7 @@
   },
   "4": {
     "topic_id": 4,
-    "topic_name": "T04: Maritime Shore & Coastal Solace",
+    "topic_name": "T05: Maritime Shore & Coastal Solace",
     "H_norm": 0.4672,
     "is_author_topic": true,
     "top_author": "Felicia Hemans",
@@ -798,7 +798,7 @@
   },
   "5": {
     "topic_id": 5,
-    "topic_name": "T05: Mortal Transience, Grave & Somber Horizons",
+    "topic_name": "T06: Mortal Transience, Grave & Somber Horizons",
     "H_norm": 0.8385,
     "is_author_topic": false,
     "top_author": "Emily Dickinson",
@@ -949,7 +949,7 @@
   },
   "6": {
     "topic_id": 6,
-    "topic_name": "T06: Narrative Memory, Song & Pastoral Return",
+    "topic_name": "T07: Narrative Memory, Song & Pastoral Return",
     "H_norm": 0.8232,
     "is_author_topic": false,
     "top_author": "Edgar Lee Masters",
@@ -1093,7 +1093,7 @@
   },
   "7": {
     "topic_id": 7,
-    "topic_name": "T07: Lyrical Atmosphere, Spring Breeze & Music",
+    "topic_name": "T08: Lyrical Atmosphere, Spring Breeze & Music",
     "H_norm": 0.854,
     "is_author_topic": false,
     "top_author": "Percy Bysshe Shelley",
@@ -1129,7 +1129,7 @@
         "mean_theta": 0.1115
       },
       {
-        "author": "Charlotte, Emily & Anne Bront\u00eb",
+        "author": "Charlotte, Emily & Anne Brontë",
         "count": 3,
         "share": 0.06,
         "cumulative_share": 0.64,
@@ -1230,7 +1230,7 @@
   },
   "8": {
     "topic_id": 8,
-    "topic_name": "T08: Dialect, Colloquial Voice & Hearth Vignettes",
+    "topic_name": "T09: Dialect, Colloquial Voice & Hearth Vignettes",
     "H_norm": 0.3788,
     "is_author_topic": true,
     "top_author": "Paul Laurence Dunbar",
@@ -1283,7 +1283,7 @@
   },
   "9": {
     "topic_id": 9,
-    "topic_name": "T09: Dynamic Motion, Cyclical Passage & Ascent",
+    "topic_name": "T10: Dynamic Motion, Cyclical Passage & Ascent",
     "H_norm": 0.9398,
     "is_author_topic": false,
     "top_author": "Sara Teasdale",
@@ -1497,7 +1497,7 @@
   },
   "10": {
     "topic_id": 10,
-    "topic_name": "T10: Pastoral Topography, Forest, River & Hills",
+    "topic_name": "T11: Pastoral Topography, Forest, River & Hills",
     "H_norm": 0.9337,
     "is_author_topic": false,
     "top_author": "Walt Whitman",
@@ -1676,7 +1676,7 @@
   },
   "11": {
     "topic_id": 11,
-    "topic_name": "T11: Vocal Release, Flight & Joyful Exultation",
+    "topic_name": "T12: Vocal Release, Flight & Joyful Exultation",
     "H_norm": 0.917,
     "is_author_topic": false,
     "top_author": "Emily Dickinson",
@@ -1848,7 +1848,7 @@
   },
   "12": {
     "topic_id": 12,
-    "topic_name": "T12: Human Presence, Kinship, Hands & Eyes",
+    "topic_name": "T13: Human Presence, Kinship, Hands & Eyes",
     "H_norm": 0.8723,
     "is_author_topic": false,
     "top_author": "John Greenleaf Whittier",
@@ -2020,7 +2020,7 @@
   },
   "13": {
     "topic_id": 13,
-    "topic_name": "T13: Affective Gaze, Smiles, Sighs & Yearning",
+    "topic_name": "T14: Affective Gaze, Smiles, Sighs & Yearning",
     "H_norm": 0.9515,
     "is_author_topic": false,
     "top_author": "Emily Dickinson",
@@ -2227,7 +2227,7 @@
   },
   "14": {
     "topic_id": 14,
-    "topic_name": "T14: Emotional Inwardness, Heart Sorrow & Hope",
+    "topic_name": "T15: Emotional Inwardness, Heart Sorrow & Hope",
     "H_norm": 0.7779,
     "is_author_topic": false,
     "top_author": "Felicia Hemans",
@@ -2270,7 +2270,7 @@
         "mean_theta": 0.1148
       },
       {
-        "author": "Charlotte, Emily & Anne Bront\u00eb",
+        "author": "Charlotte, Emily & Anne Brontë",
         "count": 2,
         "share": 0.04,
         "cumulative_share": 0.74,
@@ -2350,7 +2350,7 @@
   },
   "15": {
     "topic_id": 15,
-    "topic_name": "T15: Celestial Cosmos, Sun, Stars & Floral Dawn",
+    "topic_name": "T16: Celestial Cosmos, Sun, Stars & Floral Dawn",
     "H_norm": 0.8878,
     "is_author_topic": false,
     "top_author": "William Cullen Bryant",
@@ -2379,7 +2379,7 @@
         "mean_theta": 0.1279
       },
       {
-        "author": "Charlotte, Emily & Anne Bront\u00eb",
+        "author": "Charlotte, Emily & Anne Brontë",
         "count": 4,
         "share": 0.08,
         "cumulative_share": 0.58,
@@ -2452,7 +2452,7 @@
   },
   "16": {
     "topic_id": 16,
-    "topic_name": "T16: Nocturnal Elegy, Love, Night & Mortality",
+    "topic_name": "T17: Nocturnal Elegy, Love, Night & Mortality",
     "H_norm": 0.9005,
     "is_author_topic": false,
     "top_author": "Paul Laurence Dunbar",
@@ -2558,7 +2558,7 @@
         "mean_theta": 0.5115
       },
       {
-        "author": "Charlotte, Emily & Anne Bront\u00eb",
+        "author": "Charlotte, Emily & Anne Brontë",
         "count": 1,
         "share": 0.02,
         "cumulative_share": 0.96,
@@ -2582,7 +2582,7 @@
   },
   "17": {
     "topic_id": 17,
-    "topic_name": "T17: Rupture, Resonant Chimes & Open Thresholds",
+    "topic_name": "T18: Rupture, Resonant Chimes & Open Thresholds",
     "H_norm": 0.9224,
     "is_author_topic": false,
     "top_author": "D. H. Lawrence",
@@ -2740,7 +2740,7 @@
   },
   "18": {
     "topic_id": 18,
-    "topic_name": "T18: Corporeal Gesture, Stature, Hair & Motion",
+    "topic_name": "T19: Corporeal Gesture, Stature, Hair & Motion",
     "H_norm": 0.9227,
     "is_author_topic": false,
     "top_author": "William Morris",
@@ -2919,7 +2919,7 @@
   },
   "19": {
     "topic_id": 19,
-    "topic_name": "T19: Mythic Antiquity, Sublime Majesty & Wild Realm",
+    "topic_name": "T20: Mythic Antiquity, Sublime Majesty & Wild Realm",
     "H_norm": 0.759,
     "is_author_topic": false,
     "top_author": "Felicia Hemans",
@@ -3056,7 +3056,7 @@
   },
   "20": {
     "topic_id": 20,
-    "topic_name": "T20: Quiet Resting, Earthly Slumber & Repose",
+    "topic_name": "T21: Quiet Resting, Earthly Slumber & Repose",
     "H_norm": 0.9578,
     "is_author_topic": false,
     "top_author": "Walt Whitman",
@@ -3235,7 +3235,7 @@
   },
   "21": {
     "topic_id": 21,
-    "topic_name": "T21: Modern City, Street Realism & Urban Labor",
+    "topic_name": "T22: Modern City, Street Realism & Urban Labor",
     "H_norm": 0.8871,
     "is_author_topic": false,
     "top_author": "Edgar Lee Masters",
@@ -3400,7 +3400,7 @@
   },
   "22": {
     "topic_id": 22,
-    "topic_name": "T22: Interpersonal Discourse, Speech & Living Voice",
+    "topic_name": "T23: Interpersonal Discourse, Speech & Living Voice",
     "H_norm": 0.9287,
     "is_author_topic": false,
     "top_author": "John Greenleaf Whittier",
@@ -3572,7 +3572,7 @@
   },
   "23": {
     "topic_id": 23,
-    "topic_name": "T23: Martial Valor, Battlefield Flame & Conflict",
+    "topic_name": "T24: Martial Valor, Battlefield Flame & Conflict",
     "H_norm": 0.9094,
     "is_author_topic": false,
     "top_author": "Walt Whitman",
@@ -3723,7 +3723,7 @@
   },
   "24": {
     "topic_id": 24,
-    "topic_name": "T24: Moral Dilemma, Conscience, Fear & Shame",
+    "topic_name": "T25: Moral Dilemma, Conscience, Fear & Shame",
     "H_norm": 0.7442,
     "is_author_topic": false,
     "top_author": "John Greenleaf Whittier",
@@ -3752,7 +3752,7 @@
         "mean_theta": 0.0882
       },
       {
-        "author": "Charlotte, Emily & Anne Bront\u00eb",
+        "author": "Charlotte, Emily & Anne Brontë",
         "count": 2,
         "share": 0.04,
         "cumulative_share": 0.76,
@@ -3839,7 +3839,7 @@
   },
   "25": {
     "topic_id": 25,
-    "topic_name": "T25: Imagist Objecthood, Fire, Gold & Texture",
+    "topic_name": "T26: Imagist Objecthood, Fire, Gold & Texture",
     "H_norm": 0.7749,
     "is_author_topic": false,
     "top_author": "Amy Lowell",
@@ -3948,7 +3948,7 @@
   },
   "26": {
     "topic_id": 26,
-    "topic_name": "T26: Intellectual Reflection, Work & Human Mind",
+    "topic_name": "T27: Intellectual Reflection, Work & Human Mind",
     "H_norm": 0.7904,
     "is_author_topic": false,
     "top_author": "Walt Whitman",
@@ -4113,7 +4113,7 @@
   },
   "27": {
     "topic_id": 27,
-    "topic_name": "T27: Glacial Winter, Pale Skies & Bleak Shores",
+    "topic_name": "T28: Glacial Winter, Pale Skies & Bleak Shores",
     "H_norm": 0.8645,
     "is_author_topic": false,
     "top_author": "Sara Teasdale",
@@ -4271,7 +4271,7 @@
   },
   "28": {
     "topic_id": 28,
-    "topic_name": "T28: Sensual Ferocity, Modernist Pulse & Smoke",
+    "topic_name": "T29: Sensual Ferocity, Modernist Pulse & Smoke",
     "H_norm": 0.7865,
     "is_author_topic": false,
     "top_author": "Amy Lowell",
@@ -4415,7 +4415,7 @@
   },
   "29": {
     "topic_id": 29,
-    "topic_name": "T29: Transcendental Spirit, Silence & Shadows",
+    "topic_name": "T30: Transcendental Spirit, Silence & Shadows",
     "H_norm": 0.5813,
     "is_author_topic": true,
     "top_author": "Felicia Hemans",
@@ -4437,7 +4437,7 @@
         "mean_theta": 0.2828
       },
       {
-        "author": "Charlotte, Emily & Anne Bront\u00eb",
+        "author": "Charlotte, Emily & Anne Brontë",
         "count": 4,
         "share": 0.08,
         "cumulative_share": 0.8,

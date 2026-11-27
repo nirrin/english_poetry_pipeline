@@ -1,0 +1,316 @@
+{
+  "metadata": {
+    "title": "Master Topic Discovery Evidence Manifest",
+    "run_id": "exp_run_20261127_canonical",
+    "created_at": "2026-11-27T15:17:04.219167+00:00",
+    "total_artifacts_count": 38,
+    "distribution_package_path": "/var/home/nir/Downloads/topic_discovery_report/artifacts/",
+    "reproducibility_statement": "All evidence files listed herein are deterministically generated from the canonical corpus and model checkpoints specified in experiment_manifest.json."
+  },
+  "artifacts": [
+    {
+      "filename": "experiment_manifest.json",
+      "sha256": "18b8467eb6792db8d07b5e6e410158d2818b873ee47e5edfd424db95d5db39f0",
+      "file_size_bytes": 1703,
+      "record_or_row_count": 16,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "manifest.json",
+      "sha256": "d280f64a0b7cfb7da90cf328118269645974e1a1ee1ee9eeb77d83d2df271dda",
+      "file_size_bytes": 4813,
+      "record_or_row_count": 5,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "cross_pipeline_matched_population_manifest.json",
+      "sha256": "2bac07e3605c2f3d53dc3a0238c4bef56d5490b61e7efdade8f339a52d9ec747",
+      "file_size_bytes": 3918,
+      "record_or_row_count": 6,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "cross_pipeline_excluded_breakdown.csv",
+      "sha256": "b46a09b9f3434e17d4c8e5c6cd58c32b3e2e8c263d18df02b0d1d9b985c5304d",
+      "file_size_bytes": 633914,
+      "record_or_row_count": 996,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "cross_pipeline_excluded_432_breakdown.csv",
+      "sha256": "b46a09b9f3434e17d4c8e5c6cd58c32b3e2e8c263d18df02b0d1d9b985c5304d",
+      "file_size_bytes": 633914,
+      "record_or_row_count": 996,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "cross_pipeline_matched_assignments.parquet",
+      "sha256": "18ec5e676bc28a4f006cddb2595571d0c9227f4e4748fdac0f7986094e55d9be",
+      "file_size_bytes": 333377,
+      "record_or_row_count": 7959,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "cross_pipeline_matched_assignments.csv",
+      "sha256": "4b743222a1be109eea3b3606e24eedfac57452456da32cebd2ad3e78600fe6df",
+      "file_size_bytes": 2455398,
+      "record_or_row_count": 7959,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "cross_pipeline_detm_thetas.parquet",
+      "sha256": "879c264c727afe2f74402f9a438fb2c221e14054672272f151dcfb936557b087",
+      "file_size_bytes": 1462300,
+      "record_or_row_count": 7959,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "cross_pipeline_detm_unmatched_breakdown.csv",
+      "sha256": "39dcb339b5109d6ae4b03b83825f445d98769a2b8baa5921f8ec21545d2f3b26",
+      "file_size_bytes": 22811,
+      "record_or_row_count": 121,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "cross_pipeline_detm_unmatched_manifest.json",
+      "sha256": "b0fe393df0e0e184fa909bc867277b9eb9fbaf4547f1047ff2f7368dc1048994",
+      "file_size_bytes": 1607,
+      "record_or_row_count": 4,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "pipeline_quantitative_alignment_matrix.json",
+      "sha256": "67965b3917366ce274a4e0ca7a2faf0cc5b92fc84e6d0d6002cd4c124b5cd72e",
+      "file_size_bytes": 94968,
+      "record_or_row_count": 2,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "pipeline_agreement_investigation_report.json",
+      "sha256": "f8c9be13cdba2bde57f82aecce953cf577d0ddbe9eb8bc3a55e2cc060adef413",
+      "file_size_bytes": 17436,
+      "record_or_row_count": 7,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "pipeline_agreement_100_concordant_discordant.csv",
+      "sha256": "749ef7bdb68269b7ed4f66145f96a4b79db5de11b262065368873a546968aff7",
+      "file_size_bytes": 141291,
+      "record_or_row_count": 200,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "author_diversity_census_complete.csv",
+      "sha256": "865d58dc3c5a2327fdf36113a61cb1b2d3fc87812fd916ae94765f27495516d6",
+      "file_size_bytes": 5467,
+      "record_or_row_count": 30,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "author_diversity_census_complete.json",
+      "sha256": "da5c5ccf22df3ce6248509fb7af6ed43aff2cbe5ab9d2a9fb9dff9bd379e8ded",
+      "file_size_bytes": 23926,
+      "record_or_row_count": 2,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "book_level_reconciliation_manifest.csv",
+      "sha256": "0779ac692ff248733e703df6a68775082314081dd330ed0ab2a6e9be6559ee96",
+      "file_size_bytes": 24682,
+      "record_or_row_count": 150,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "book_level_reconciliation_manifest.json",
+      "sha256": "bd450d476fe70bd80541344c013d0b833b50712b20f039ca5e28a1317d9aed84",
+      "file_size_bytes": 55637,
+      "record_or_row_count": 6,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "hierarchical_cross_validation_report.json",
+      "sha256": "b839ec322141bc78f80d80ffadae8ecd128212cd9b39ef674e49a12fe4aa2ded",
+      "file_size_bytes": 14138,
+      "record_or_row_count": 4,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "historical_dating_sensitivity_analysis.json",
+      "sha256": "74e1b0461ea2c4e2731e0a200cba80815ee627d4761c9c47e86329c887205fb9",
+      "file_size_bytes": 10991,
+      "record_or_row_count": 12,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "llm_strophic_benchmark_specification.json",
+      "sha256": "894e72e21018b6cff89e4421fef0a536852b93771d577525828421088df56e7c",
+      "file_size_bytes": 8918,
+      "record_or_row_count": 5,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "llm_strophic_benchmark_annotations.csv",
+      "sha256": "e32450b6f48fa1aee9be45ca49532531bae1e53c1638a15a16c0b0a995725168",
+      "file_size_bytes": 51171,
+      "record_or_row_count": 100,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "llm_strophic_benchmark_annotations.json",
+      "sha256": "e08c0397c441355e1dfa332c97c45a040da1d12251afccdc8868062690b52cbd",
+      "file_size_bytes": 98985,
+      "record_or_row_count": 100,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "llm_strophic_benchmark_dimension_evaluations.csv",
+      "sha256": "4226443fc6b960101efa64cdb844fb9adfd8b7254659611c07dc209e138a2dc3",
+      "file_size_bytes": 495629,
+      "record_or_row_count": 900,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "llm_strophic_benchmark_dimension_evaluations.json",
+      "sha256": "38e4dd2e0fc46a8fbcdfb6f7abd550dcd68457f16e61aa9fcd42f99eedcac65a",
+      "file_size_bytes": 803224,
+      "record_or_row_count": 900,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "topic_cooccurrence_joint_centrality_evidence.json",
+      "sha256": "924eb7150096fa65aa69d6d24a10016952d4612530d8691cbc4060d3a03ca3d9",
+      "file_size_bytes": 14838,
+      "record_or_row_count": 2,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "unit_of_analysis_sensitivity_analysis.json",
+      "sha256": "656bb34cedf5f6646ab7e5ae6d3da5fa3eaf82641f7b9ea88b6a3d36744e8de7",
+      "file_size_bytes": 3553,
+      "record_or_row_count": 3,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "technical_glossary_terms.json",
+      "sha256": "1f7199b83d2b3ea6beed8b759c9b7fa2bf84f4a20d71ef813c2e058e28ebebcf",
+      "file_size_bytes": 57925,
+      "record_or_row_count": 69,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "candidate_theme_propositions.json",
+      "sha256": "4477f0e6cba233b7cc3e8bac0e13ddd7911937c964d1b86d0387149facf06f29",
+      "file_size_bytes": 6083,
+      "record_or_row_count": 6,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "category_classifications.json",
+      "sha256": "852b848c762a189d8966e220e250bd6f9652b9f8f01359ab64b8497287bf1b7e",
+      "file_size_bytes": 18372,
+      "record_or_row_count": 3,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "pilot_prevalence_trajectory.csv",
+      "sha256": "01f47c3962ff4494ade786eceb71086825074d2909ebd25a0aeee34ecc6ca211",
+      "file_size_bytes": 898,
+      "record_or_row_count": 13,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "pilot_validation_report.json",
+      "sha256": "61af99d02d7ff1545d33d5dc25644874f2592d8eae07ff54f3cfb9565e933319",
+      "file_size_bytes": 6834,
+      "record_or_row_count": 9,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "pilot_validation_poem_evaluations.json",
+      "sha256": "c08739a2c5b916187a4951316baa87d4b7c61eaaeeabf5ec583722f939be96a1",
+      "file_size_bytes": 174361,
+      "record_or_row_count": 139,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "pilot_validation_poem_evaluations.csv",
+      "sha256": "c00cc19541a2c76a3e68ffebccca0cb54a3659b2a3a4abbb63ff523f68320439",
+      "file_size_bytes": 89749,
+      "record_or_row_count": 139,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "detm_posterior_null_sensitivity_analysis.json",
+      "sha256": "3b38df2e9adeabfefc4ee97a6f4b3c79209a9297fdfb3e2f04ba1ff22f16392c",
+      "file_size_bytes": 4331,
+      "record_or_row_count": 5,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "topic_evidence_profiles.json",
+      "sha256": "d1777cb4fffbf9b79e673e2baba5e56f5ba530daccda4d06745d2b9461f44cb5",
+      "file_size_bytes": 657316,
+      "record_or_row_count": 30,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "unified_topic_profiles.json",
+      "sha256": "9d946bc12ad79135f7427ed6ad3e87b421157f95a306eda2e33a218486afb2fa",
+      "file_size_bytes": 103227,
+      "record_or_row_count": 4,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "dual_offset_registry.parquet",
+      "sha256": "d54797a96f330064cdde48f038d30f3a8c7318a831e4a474990a3b55722ef845",
+      "file_size_bytes": 28515757,
+      "record_or_row_count": 13871,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    },
+    {
+      "filename": "dual_offset_registry.json",
+      "sha256": "d597ae7ebeac27ccbbc2ad14aaf8ddc4d91874170473557816610dafbac3160c",
+      "file_size_bytes": 435194,
+      "record_or_row_count": 5,
+      "schema_version": "v2.4_canonical",
+      "run_id": "exp_run_20261127_canonical"
+    }
+  ]
+}

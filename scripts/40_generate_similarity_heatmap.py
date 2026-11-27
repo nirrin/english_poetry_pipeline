@@ -172,8 +172,9 @@ def generate_heatmap_figure(
         linecolor="#0F172A",
     )
 
+    n_facets = len(facet_labels)
     ax2.set_title(
-        "Panel B: 45 Granular Facets High-Resolution Affinity Matrix\nGrouped by Parent Macro Pillar to Reveal Block-Diagonal Cohesion",
+        f"Panel B: {n_facets} Granular Facets High-Resolution Affinity Matrix\nGrouped by Parent Macro Pillar to Reveal Block-Diagonal Cohesion",
         fontsize=13,
         fontweight="bold",
         color="#F8FAFC",

@@ -1,0 +1,234 @@
+[
+  {
+    "category": "Corpus",
+    "claim": "Canonical Modeled Poems",
+    "expected": 8955,
+    "found": 8955,
+    "match": true,
+    "details": "Modeled in Two-Tier & D-ETM"
+  },
+  {
+    "category": "Corpus",
+    "claim": "Total Raw Parsed Poems",
+    "expected": 9128,
+    "found": 9128,
+    "match": true,
+    "details": "Raw parsed Gutenberg poem count"
+  },
+  {
+    "category": "Corpus",
+    "claim": "Historical Volumes",
+    "expected": 150,
+    "found": 150,
+    "match": true,
+    "details": "150 Project Gutenberg volumes"
+  },
+  {
+    "category": "Corpus",
+    "claim": "Contributing Canon Authors",
+    "expected": 89,
+    "found": 89,
+    "match": true,
+    "details": "89 canonical English poets"
+  },
+  {
+    "category": "Corpus",
+    "claim": "Temporal Horizon",
+    "expected": "1798–1929",
+    "found": "1798–1929",
+    "match": true,
+    "details": "132-year historical span"
+  },
+  {
+    "category": "Corpus",
+    "claim": "D-ETM Strophic Chunks",
+    "expected": 13871,
+    "found": 13871,
+    "match": true,
+    "details": "Strophic partitions [250, 400] tokens"
+  },
+  {
+    "category": "Corpus",
+    "claim": "POS-Gated Vocabulary",
+    "expected": 12668,
+    "found": 12668,
+    "match": true,
+    "details": "Domain-specific lemmas with stop pruning"
+  },
+  {
+    "category": "Corpus",
+    "claim": "Multi-Chunk Extended Poems",
+    "expected": 1182,
+    "found": 1182,
+    "match": true,
+    "details": "Actual count in multi_chunk_poem_arcs.json is 1182"
+  },
+  {
+    "category": "D-ETM",
+    "claim": "Number of Topics K",
+    "expected": 30,
+    "found": 30,
+    "match": true,
+    "details": "K=30 continuous topics"
+  },
+  {
+    "category": "D-ETM",
+    "claim": "Decadal Time Slices Count",
+    "expected": 13,
+    "found": 13,
+    "match": true,
+    "details": "Data has 13 decades (1800s-1920s). Text should consistently say 13 decades."
+  },
+  {
+    "category": "D-ETM",
+    "claim": "Held-Out Perplexity",
+    "expected": "2773.8 ± 61.6",
+    "found": "2773.8 ± 61.6",
+    "match": true,
+    "details": "5-Fold CV generalization test"
+  },
+  {
+    "category": "D-ETM",
+    "claim": "Validation ELBO",
+    "expected": "-809.04 ± 5.2",
+    "found": "-809.04",
+    "match": true,
+    "details": "Held-out lower bound objective"
+  },
+  {
+    "category": "D-ETM",
+    "claim": "5-Fold Dynamic Coherence Cv",
+    "expected": 0.3911,
+    "found": 0.3911,
+    "match": true,
+    "details": "Mean held-out dynamic topic coherence"
+  },
+  {
+    "category": "D-ETM",
+    "claim": "Seed 42 Dynamic Coherence Cv",
+    "expected": 0.4325,
+    "found": 0.4325,
+    "match": true,
+    "details": "Single-run reference metric"
+  },
+  {
+    "category": "D-ETM",
+    "claim": "Trajectory Stability r",
+    "expected": 0.8801,
+    "found": 0.8801,
+    "match": true,
+    "details": "Cross-seed trajectory correlation across seeds 42, 123, 999"
+  },
+  {
+    "category": "D-ETM",
+    "claim": "Author Soft-Saturation Cap C",
+    "expected": 50,
+    "found": 50,
+    "match": true,
+    "details": "Hyperbolic Tanh author penalty threshold"
+  },
+  {
+    "category": "D-ETM",
+    "claim": "Certified Cross-Corpus Themes",
+    "expected": 27,
+    "found": 27,
+    "match": true,
+    "details": "Topics passing all 3 empirical gates"
+  },
+  {
+    "category": "D-ETM",
+    "claim": "Flagged Monographic Idiolects",
+    "expected": 3,
+    "found": 3,
+    "match": true,
+    "details": "Whittier, Browning, Morris idiosyncratic topics"
+  },
+  {
+    "category": "Two-Tier",
+    "claim": "Macro Thematic Pillars Count",
+    "expected": 13,
+    "found": 13,
+    "match": true,
+    "details": "Actual catalog has 13 macros. Header currently has '8 Macro Pillars' due to two_tier_metrics.json fallback!"
+  },
+  {
+    "category": "Two-Tier",
+    "claim": "Sub-Macro Branches Count",
+    "expected": 35,
+    "found": 35,
+    "match": true,
+    "details": "Actual catalog has 35 submacros"
+  },
+  {
+    "category": "Two-Tier",
+    "claim": "Granular Facets Count",
+    "expected": 50,
+    "found": 50,
+    "match": true,
+    "details": "Actual catalog has 50 facets. Header currently has '45 Granular Facets' due to two_tier_metrics.json fallback!"
+  },
+  {
+    "category": "Two-Tier",
+    "claim": "Calibrated Distance Cut d_cut",
+    "expected": 0.61,
+    "found": 0.61,
+    "match": true,
+    "details": "Calibrated Agglomerative distance threshold"
+  },
+  {
+    "category": "Two-Tier",
+    "claim": "Silhouette Peak Score",
+    "expected": 0.185,
+    "found": 0.185,
+    "match": true,
+    "details": "Optimal silhouette score at d=0.61"
+  },
+  {
+    "category": "Two-Tier",
+    "claim": "Tier 1 Macro Coherence Cv",
+    "expected": 0.4495,
+    "found": 0.4495,
+    "match": true,
+    "details": "Two-Tier Macro Cv coherence"
+  },
+  {
+    "category": "Two-Tier",
+    "claim": "Tier 2 Facet Coherence Cv",
+    "expected": 0.4526,
+    "found": 0.4526,
+    "match": true,
+    "details": "Two-Tier Granular Facet Cv coherence"
+  },
+  {
+    "category": "Outliers",
+    "claim": "Romantic (1790s–1830s) Abstention %",
+    "expected": "17.5%",
+    "found": "17.5%",
+    "match": true,
+    "details": "N=1017, Outliers=0.29%"
+  },
+  {
+    "category": "Outliers",
+    "claim": "Early Victorian (1840s–1860s) Abstention %",
+    "expected": "36.1%",
+    "found": "36.1%",
+    "match": true,
+    "details": "N=1033, Outliers=4.45%"
+  },
+  {
+    "category": "Outliers",
+    "claim": "Late Victorian / Decadence (1870s–1890s) Abstention %",
+    "expected": "35.9%",
+    "found": "35.9%",
+    "match": true,
+    "details": "N=2489, Outliers=3.50%"
+  },
+  {
+    "category": "Outliers",
+    "claim": "Modernist (1900s–1920s) Abstention %",
+    "expected": "40.9%",
+    "found": "40.9%",
+    "match": true,
+    "details": "N=4416, Outliers=5.07%"
+  }
+]

@@ -138,19 +138,29 @@ def save_cache(cache: Dict[str, Any]) -> None:
 FACET_SYSTEM_PROMPT = """You are an expert literary historian specializing in British and American poetry (1798–1929).
 Your objective is to induce a precise, scholarly thematic designation for a cluster of historical poems discovered via unsupervised machine learning.
 
-CRITICAL INSTRUCTIONS:
-1. short_title: 2 to 3 words only. This is the PRIMARY TITLE for display in charts, tables, and buttons (e.g. 'Chivalric Romance', 'Cemetery Realism', 'Spoon River Epitaphs', 'Avian Lyricism'). Clear, elegant, and academic.
+CRITICAL INSTRUCTIONS (UNIFIED TOPIC SCHEMA):
+1. canonical_title (or short_title): 2 to 3 words only. Primary title for display (e.g. 'Chivalric Romance', 'Cemetery Realism', 'Spoon River Epitaphs', 'Avian Lyricism'). Clear, elegant, and academic.
 2. subtitle: 3 to 6 words. Explanatory subtitle capturing canonical anchors or dual axes (e.g. 'Midwestern Epitaphs & Working-Class Realism', 'Barrett Browning Künstlerroman & Marriage Debate').
-3. category_type: Select exactly one of: 'thematic_motif', 'poetic_form_or_genre', 'canonical_work_cycle', 'stylistic_vernacular'.
-4. rationale: Exactly 1 concise sentence (max 25 words) justifying how the keywords and exemplar poems support this designation.
-5. Strict Negative Constraints: NEVER use meta-labels like 'Poem', 'Verse', 'Topic', 'Cluster'. Do NOT invent modern anachronisms (e.g. no 'Climate Change').
+3. primary_category (or category_type): Select exactly one of: 'substantive_theme', 'thematic_candidate', 'motif_imagery', 'setting_subject', 'style_register', 'author_idiolect_cycle'.
+4. eligible_for_combinational_theme: boolean indicating whether this cluster can combine with substantive themes.
+5. is_author_idiolect_suspect: boolean indicating whether vocabulary is driven by an individual author's personal mannerisms.
+6. top_signature_keywords: array of 5-7 lemmata.
+7. literary_rationale (or rationale): Exactly 1 concise sentence (max 25 words) justifying how the keywords and exemplar poems support this designation.
+8. confidence: Float from 0.0 to 1.0.
 
 Respond strictly in valid JSON matching this schema:
 {
+  "canonical_title": "...",
   "short_title": "...",
   "subtitle": "...",
+  "primary_category": "...",
   "category_type": "...",
-  "rationale": "..."
+  "eligible_for_combinational_theme": true,
+  "is_author_idiolect_suspect": false,
+  "top_signature_keywords": ["lemma1", "lemma2"],
+  "literary_rationale": "...",
+  "rationale": "...",
+  "confidence": 0.95
 }"""
 
 
@@ -193,19 +203,30 @@ Formulate the primary short_title, subtitle, category_type, and rationale."""
 SUBMACRO_SYSTEM_PROMPT = """You are an expert literary historian specializing in British and American poetry (1798–1929).
 Your role is to formulate scholarly designations for intermediate Sub-Macro thematic groupings.
 
-GUIDELINES:
-1. short_title: 2 to 3 words only. Primary title (e.g. 'Heroic Romance', 'Folk Dialect', 'Mountain Sublime').
+CRITICAL INSTRUCTIONS (UNIFIED TOPIC SCHEMA):
+1. canonical_title (or short_title): 2 to 3 words only. Primary title (e.g. 'Heroic Romance', 'Folk Dialect', 'Mountain Sublime'). Concise, elegant, and academic.
 2. subtitle: 3 to 6 words. Comprehensive subtitle capturing constituent facets (e.g. 'Chivalric Romance, Heroic Epic & Ballad Saga').
-3. category_type: Choose exactly one of: 'thematic_motif', 'poetic_form_or_genre', 'canonical_work_cycle', 'stylistic_vernacular'.
-4. rationale: Exactly 1 concise sentence (max 25 words) explaining why this title unifies the constituent facets.
-5. Strict Negative Constraints: Do NOT use meta-words like 'Poem', 'Verse', 'Topic', 'Cluster'.
+3. primary_category (or category_type): Choose exactly one of: 'substantive_theme', 'thematic_candidate', 'motif_imagery', 'setting_subject', 'style_register', 'author_idiolect_cycle'.
+4. eligible_for_combinational_theme: boolean indicating whether this cluster can combine with substantive themes.
+5. is_author_idiolect_suspect: boolean indicating whether vocabulary is driven by an individual author's personal mannerisms.
+6. top_signature_keywords: array of 5-7 lemmata.
+7. literary_rationale (or rationale): Exactly 1 concise sentence (max 25 words) explaining why this title unifies the constituent facets.
+8. confidence: Float from 0.0 to 1.0.
+9. Strict Negative Constraints: Do NOT use meta-words like 'Poem', 'Verse', 'Topic', 'Cluster'.
 
 Respond strictly in valid JSON matching this schema:
 {
+  "canonical_title": "...",
   "short_title": "...",
   "subtitle": "...",
+  "primary_category": "...",
   "category_type": "...",
-  "rationale": "..."
+  "eligible_for_combinational_theme": true,
+  "is_author_idiolect_suspect": false,
+  "top_signature_keywords": ["lemma1", "lemma2"],
+  "literary_rationale": "...",
+  "rationale": "...",
+  "confidence": 0.95
 }"""
 
 
@@ -243,18 +264,29 @@ Formulate the primary short_title, subtitle, category_type, and rationale."""
 MACRO_SYSTEM_PROMPT = """You are a senior literary historian directing a computational study of English poetry (1798–1929).
 Your role is to formulate canonical, authoritative designations for 13 Macro Thematic Pillars.
 
-TITLING METHODOLOGY:
-- short_title: 2 to 3 words. Concise, elegant, primary title for charts and navigation (e.g. 'Heroic Romance', 'Vernacular Balladry', 'Sacred Devotion', 'Seasonal Pastoral', 'Epitaphs & Satire').
-- subtitle: 3 to 6 words. Triad / dual-axis canonical scope (e.g. 'Chivalric Romance, Epic Myth & Narrative Saga', 'Realist Epitaphs & Victorian Social Satire').
-- category_type: Choose one of: 'thematic_motif', 'poetic_form_or_genre', 'canonical_work_cycle', 'stylistic_vernacular'.
-- rationale: Exactly 1 concise sentence (max 25 words) defining the overarching literary tradition.
+CRITICAL INSTRUCTIONS (UNIFIED TOPIC SCHEMA):
+1. canonical_title (or short_title): 2 to 3 words. Concise, elegant, primary title for charts and navigation (e.g. 'Heroic Romance', 'Vernacular Balladry', 'Sacred Devotion', 'Seasonal Pastoral', 'Epitaphs & Satire').
+2. subtitle: 3 to 6 words. Triad / dual-axis canonical scope (e.g. 'Chivalric Romance, Epic Myth & Narrative Saga', 'Realist Epitaphs & Victorian Social Satire').
+3. primary_category (or category_type): Choose one of: 'substantive_theme', 'thematic_candidate', 'motif_imagery', 'setting_subject', 'style_register', 'author_idiolect_cycle'.
+4. eligible_for_combinational_theme: boolean indicating whether this cluster can combine with substantive themes.
+5. is_author_idiolect_suspect: boolean indicating whether vocabulary is driven by an individual author's personal mannerisms.
+6. top_signature_keywords: array of 5-7 lemmata.
+7. literary_rationale (or rationale): Exactly 1 concise sentence (max 25 words) defining the overarching literary tradition.
+8. confidence: Float from 0.0 to 1.0.
 
 Respond strictly in valid JSON matching this schema:
 {
+  "canonical_title": "...",
   "short_title": "...",
   "subtitle": "...",
+  "primary_category": "...",
   "category_type": "...",
-  "rationale": "..."
+  "eligible_for_combinational_theme": true,
+  "is_author_idiolect_suspect": false,
+  "top_signature_keywords": ["lemma1", "lemma2"],
+  "literary_rationale": "...",
+  "rationale": "...",
+  "confidence": 0.95
 }"""
 
 
@@ -323,18 +355,35 @@ def run_synthesis(
             elapsed = time.time() - t0
 
             # Clean and sanitize fields
-            res["short_title"] = clean_title(res.get("short_title", f"Facet {fid}"), max_words=3)
-            res["subtitle"] = clean_title(res.get("subtitle", str(r.get("facet_label", ""))), max_words=6)
+            canonical = res.get("canonical_title") or res.get("short_title", f"Facet {fid}")
+            sub = res.get("subtitle", str(r.get("facet_label", "")))
+            cat = res.get("primary_category") or res.get("category_type", "thematic_candidate")
+            rat = res.get("literary_rationale") or res.get("rationale", "").strip()
+            conf = float(res.get("confidence", 0.85))
+            elig = bool(res.get("eligible_for_combinational_theme", True))
+            idio = bool(res.get("is_author_idiolect_suspect", False))
+            kw = res.get("top_signature_keywords") or [w.strip() for w in str(r.get("top_keywords", "")).split(",")[:7] if w.strip()]
+
+            clean_c = clean_title(canonical, max_words=3)
+            clean_s = clean_title(sub, max_words=6)
+
             cache["facets"][fid_str] = {
                 "facet_id": fid,
-                "short_title": res["short_title"],
-                "subtitle": res["subtitle"],
-                "category_type": res.get("category_type", "thematic_motif"),
-                "rationale": res.get("rationale", "").strip(),
+                "canonical_title": clean_c,
+                "short_title": clean_c,
+                "subtitle": clean_s,
+                "primary_category": cat,
+                "category_type": cat,
+                "eligible_for_combinational_theme": elig,
+                "is_author_idiolect_suspect": idio,
+                "top_signature_keywords": kw,
+                "literary_rationale": rat,
+                "rationale": rat,
+                "confidence": conf,
                 "top_keywords": str(r.get("top_keywords", "")),
             }
             save_cache(cache)
-            logger.info("Facet %d synthesized in %.1fs -> '%s' | Subtitle: '%s'", fid, elapsed, res["short_title"], res["subtitle"])
+            logger.info("Facet %d synthesized in %.1fs -> '%s' | Subtitle: '%s'", fid, elapsed, clean_c, clean_s)
 
     # Prepare facet data map for sub-macros
     facet_data_map = {}
@@ -343,6 +392,7 @@ def run_synthesis(
         fid_str = str(fid)
         cached_f = cache["facets"].get(fid_str, {})
         facet_data_map[fid] = {
+            "canonical_title": cached_f.get("canonical_title", cached_f.get("short_title", f"Facet {fid}")),
             "short_title": cached_f.get("short_title", f"Facet {fid}"),
             "subtitle": cached_f.get("subtitle", str(r.get("facet_label", ""))),
             "keywords": str(r.get("top_keywords", "")),
@@ -367,17 +417,34 @@ def run_synthesis(
             res = client.generate_json(SUBMACRO_SYSTEM_PROMPT, prompt)
             elapsed = time.time() - t0
 
-            res["short_title"] = clean_title(res.get("short_title", str(sr.get("submacro_title", "")).split(",")[0]), max_words=3)
-            res["subtitle"] = clean_title(res.get("subtitle", str(sr.get("submacro_title", ""))), max_words=6)
+            canonical = res.get("canonical_title") or res.get("short_title", str(sr.get("submacro_title", "")).split(",")[0])
+            sub = res.get("subtitle", str(sr.get("submacro_title", "")))
+            cat = res.get("primary_category") or res.get("category_type", "thematic_candidate")
+            rat = res.get("literary_rationale") or res.get("rationale", "").strip()
+            conf = float(res.get("confidence", 0.85))
+            elig = bool(res.get("eligible_for_combinational_theme", True))
+            idio = bool(res.get("is_author_idiolect_suspect", False))
+            kw = res.get("top_signature_keywords") or []
+
+            clean_c = clean_title(canonical, max_words=3)
+            clean_s = clean_title(sub, max_words=6)
+
             cache["submacros"][sid] = {
                 "submacro_id": sid,
-                "short_title": res["short_title"],
-                "subtitle": res["subtitle"],
-                "category_type": res.get("category_type", "thematic_motif"),
-                "rationale": res.get("rationale", "").strip(),
+                "canonical_title": clean_c,
+                "short_title": clean_c,
+                "subtitle": clean_s,
+                "primary_category": cat,
+                "category_type": cat,
+                "eligible_for_combinational_theme": elig,
+                "is_author_idiolect_suspect": idio,
+                "top_signature_keywords": kw,
+                "literary_rationale": rat,
+                "rationale": rat,
+                "confidence": conf,
             }
             save_cache(cache)
-            logger.info("Sub-Macro %s synthesized in %.1fs -> '%s' | Subtitle: '%s'", sid, elapsed, res["short_title"], res["subtitle"])
+            logger.info("Sub-Macro %s synthesized in %.1fs -> '%s' | Subtitle: '%s'", sid, elapsed, clean_c, clean_s)
 
     # 3. Synthesize Macro Pillars
     if level in ("all", "macros"):
@@ -400,17 +467,34 @@ def run_synthesis(
             res = client.generate_json(MACRO_SYSTEM_PROMPT, prompt)
             elapsed = time.time() - t0
 
-            res["short_title"] = clean_title(res.get("short_title", str(mr.get("macro_title", "")).split(",")[0]), max_words=3)
-            res["subtitle"] = clean_title(res.get("subtitle", str(mr.get("macro_title", ""))), max_words=6)
+            canonical = res.get("canonical_title") or res.get("short_title", str(mr.get("macro_title", "")).split(",")[0])
+            sub = res.get("subtitle", str(mr.get("macro_title", "")))
+            cat = res.get("primary_category") or res.get("category_type", "substantive_theme")
+            rat = res.get("literary_rationale") or res.get("rationale", "").strip()
+            conf = float(res.get("confidence", 0.90))
+            elig = bool(res.get("eligible_for_combinational_theme", True))
+            idio = bool(res.get("is_author_idiolect_suspect", False))
+            kw = res.get("top_signature_keywords") or []
+
+            clean_c = clean_title(canonical, max_words=3)
+            clean_s = clean_title(sub, max_words=6)
+
             cache["macros"][mid_str] = {
                 "macro_id": mid,
-                "short_title": res["short_title"],
-                "subtitle": res["subtitle"],
-                "category_type": res.get("category_type", "thematic_motif"),
-                "rationale": res.get("rationale", "").strip(),
+                "canonical_title": clean_c,
+                "short_title": clean_c,
+                "subtitle": clean_s,
+                "primary_category": cat,
+                "category_type": cat,
+                "eligible_for_combinational_theme": elig,
+                "is_author_idiolect_suspect": idio,
+                "top_signature_keywords": kw,
+                "literary_rationale": rat,
+                "rationale": rat,
+                "confidence": conf,
             }
             save_cache(cache)
-            logger.info("Macro %d synthesized in %.1fs -> '%s' | Subtitle: '%s'", mid, elapsed, res["short_title"], res["subtitle"])
+            logger.info("Macro %d synthesized in %.1fs -> '%s' | Subtitle: '%s'", mid, elapsed, clean_c, clean_s)
 
     # Export consolidated summary CSV
     export_titles_csv(cache)
@@ -421,33 +505,63 @@ def export_titles_csv(cache: Dict[str, Any]) -> None:
     rows = []
     # Facets
     for fid_str, d in sorted(cache.get("facets", {}).items(), key=lambda x: int(x[0])):
+        c_title = d.get("canonical_title") or d.get("short_title", "")
+        cat = d.get("primary_category") or d.get("category_type", "")
+        rat = d.get("literary_rationale") or d.get("rationale", "")
         rows.append({
             "tier": "Facet",
             "id": fid_str,
-            "short_title": d.get("short_title", ""),
+            "canonical_title": c_title,
+            "short_title": c_title,
             "subtitle": d.get("subtitle", ""),
-            "category_type": d.get("category_type", ""),
-            "rationale": d.get("rationale", ""),
+            "primary_category": cat,
+            "category_type": cat,
+            "eligible_for_combinational_theme": d.get("eligible_for_combinational_theme", True),
+            "is_author_idiolect_suspect": d.get("is_author_idiolect_suspect", False),
+            "top_signature_keywords": json.dumps(d.get("top_signature_keywords", [])) if isinstance(d.get("top_signature_keywords"), list) else str(d.get("top_signature_keywords", "")),
+            "literary_rationale": rat,
+            "rationale": rat,
+            "confidence": d.get("confidence", 0.85),
         })
     # Submacros
     for sid, d in sorted(cache.get("submacros", {}).items(), key=lambda x: x[0]):
+        c_title = d.get("canonical_title") or d.get("short_title", "")
+        cat = d.get("primary_category") or d.get("category_type", "")
+        rat = d.get("literary_rationale") or d.get("rationale", "")
         rows.append({
             "tier": "SubMacro",
             "id": sid,
-            "short_title": d.get("short_title", ""),
+            "canonical_title": c_title,
+            "short_title": c_title,
             "subtitle": d.get("subtitle", ""),
-            "category_type": d.get("category_type", ""),
-            "rationale": d.get("rationale", ""),
+            "primary_category": cat,
+            "category_type": cat,
+            "eligible_for_combinational_theme": d.get("eligible_for_combinational_theme", True),
+            "is_author_idiolect_suspect": d.get("is_author_idiolect_suspect", False),
+            "top_signature_keywords": json.dumps(d.get("top_signature_keywords", [])) if isinstance(d.get("top_signature_keywords"), list) else str(d.get("top_signature_keywords", "")),
+            "literary_rationale": rat,
+            "rationale": rat,
+            "confidence": d.get("confidence", 0.85),
         })
     # Macros
     for mid_str, d in sorted(cache.get("macros", {}).items(), key=lambda x: int(x[0])):
+        c_title = d.get("canonical_title") or d.get("short_title", "")
+        cat = d.get("primary_category") or d.get("category_type", "")
+        rat = d.get("literary_rationale") or d.get("rationale", "")
         rows.append({
             "tier": "Macro",
             "id": mid_str,
-            "short_title": d.get("short_title", ""),
+            "canonical_title": c_title,
+            "short_title": c_title,
             "subtitle": d.get("subtitle", ""),
-            "category_type": d.get("category_type", ""),
-            "rationale": d.get("rationale", ""),
+            "primary_category": cat,
+            "category_type": cat,
+            "eligible_for_combinational_theme": d.get("eligible_for_combinational_theme", True),
+            "is_author_idiolect_suspect": d.get("is_author_idiolect_suspect", False),
+            "top_signature_keywords": json.dumps(d.get("top_signature_keywords", [])) if isinstance(d.get("top_signature_keywords"), list) else str(d.get("top_signature_keywords", "")),
+            "literary_rationale": rat,
+            "rationale": rat,
+            "confidence": d.get("confidence", 0.90),
         })
 
     if rows:
@@ -469,9 +583,11 @@ def apply_synthesized_titles() -> None:
 
     # 0. Global Disambiguation & Subtitle Cleaning
     if "4" in cache["facets"]:
+        cache["facets"]["4"]["canonical_title"] = "Folk Dialect"
         cache["facets"]["4"]["short_title"] = "Folk Dialect"
         cache["facets"]["4"]["subtitle"] = "African-American Folk Verse & Vernacular Balladry"
     if "31" in cache["facets"]:
+        cache["facets"]["31"]["canonical_title"] = "Whitmanesque Comradeship"
         cache["facets"]["31"]["short_title"] = "Whitmanesque Comradeship"
         cache["facets"]["31"]["subtitle"] = "Democratic Soul & Comradeship In Fate"
     if "2" in cache["facets"]:
@@ -479,51 +595,73 @@ def apply_synthesized_titles() -> None:
 
     for tier in ["facets", "submacros", "macros"]:
         for k, v in cache[tier].items():
-            v["short_title"] = clean_title(v["short_title"], max_words=3)
-            v["subtitle"] = clean_subtitle(v["subtitle"], max_words=7)
+            ct = clean_title(v.get("canonical_title") or v.get("short_title", ""), max_words=3)
+            v["canonical_title"] = ct
+            v["short_title"] = ct
+            v["subtitle"] = clean_subtitle(v.get("subtitle", ""), max_words=7)
+            if "primary_category" not in v and "category_type" in v:
+                v["primary_category"] = v["category_type"]
+            elif "category_type" not in v and "primary_category" in v:
+                v["category_type"] = v["primary_category"]
+            if "literary_rationale" not in v and "rationale" in v:
+                v["literary_rationale"] = v["rationale"]
+            elif "rationale" not in v and "literary_rationale" in v:
+                v["rationale"] = v["literary_rationale"]
 
     save_cache(cache)
     export_titles_csv(cache)
 
     # 1. Update Detailed Facet Catalog
     facet_df = pd.read_csv(CATALOG_FACET)
-    facet_df["short_title"] = [cache["facets"].get(str(fid), {}).get("short_title", f"Facet {fid}") for fid in facet_df["facet_id"]]
+    facet_df["canonical_title"] = [cache["facets"].get(str(fid), {}).get("canonical_title", cache["facets"].get(str(fid), {}).get("short_title", f"Facet {fid}")) for fid in facet_df["facet_id"]]
+    facet_df["short_title"] = facet_df["canonical_title"]
     facet_df["subtitle"] = [cache["facets"].get(str(fid), {}).get("subtitle", "") for fid in facet_df["facet_id"]]
-    facet_df["category_type"] = [cache["facets"].get(str(fid), {}).get("category_type", "thematic_motif") for fid in facet_df["facet_id"]]
-    facet_df["rationale"] = [cache["facets"].get(str(fid), {}).get("rationale", "") for fid in facet_df["facet_id"]]
+    facet_df["primary_category"] = [cache["facets"].get(str(fid), {}).get("primary_category", cache["facets"].get(str(fid), {}).get("category_type", "thematic_candidate")) for fid in facet_df["facet_id"]]
+    facet_df["category_type"] = facet_df["primary_category"]
+    facet_df["literary_rationale"] = [cache["facets"].get(str(fid), {}).get("literary_rationale", cache["facets"].get(str(fid), {}).get("rationale", "")) for fid in facet_df["facet_id"]]
+    facet_df["rationale"] = facet_df["literary_rationale"]
     facet_df.to_csv(CATALOG_FACET, index=False)
-    logger.info("Updated %s with short_title, subtitle, category_type, rationale.", CATALOG_FACET)
+    logger.info("Updated %s with canonical_title, short_title, subtitle, primary_category, category_type, literary_rationale, rationale.", CATALOG_FACET)
 
     # 2. Update Sub-Macro Catalog
     submacro_df = pd.read_csv(CATALOG_SUBMACRO)
-    submacro_df["submacro_short_title"] = [cache["submacros"].get(str(sid), {}).get("short_title", str(t).split(",")[0]) for sid, t in zip(submacro_df["submacro_id"], submacro_df["submacro_title"])]
+    submacro_df["submacro_canonical_title"] = [cache["submacros"].get(str(sid), {}).get("canonical_title", cache["submacros"].get(str(sid), {}).get("short_title", str(t).split(",")[0])) for sid, t in zip(submacro_df["submacro_id"], submacro_df["submacro_title"])]
+    submacro_df["submacro_short_title"] = submacro_df["submacro_canonical_title"]
     submacro_df["submacro_subtitle"] = [cache["submacros"].get(str(sid), {}).get("subtitle", str(t)) for sid, t in zip(submacro_df["submacro_id"], submacro_df["submacro_title"])]
-    submacro_df["category_type"] = [cache["submacros"].get(str(sid), {}).get("category_type", "thematic_motif") for sid in submacro_df["submacro_id"]]
-    submacro_df["rationale"] = [cache["submacros"].get(str(sid), {}).get("rationale", "") for sid in submacro_df["submacro_id"]]
+    submacro_df["primary_category"] = [cache["submacros"].get(str(sid), {}).get("primary_category", cache["submacros"].get(str(sid), {}).get("category_type", "thematic_candidate")) for sid in submacro_df["submacro_id"]]
+    submacro_df["category_type"] = submacro_df["primary_category"]
+    submacro_df["literary_rationale"] = [cache["submacros"].get(str(sid), {}).get("literary_rationale", cache["submacros"].get(str(sid), {}).get("rationale", "")) for sid in submacro_df["submacro_id"]]
+    submacro_df["rationale"] = submacro_df["literary_rationale"]
     submacro_df.to_csv(CATALOG_SUBMACRO, index=False)
-    logger.info("Updated %s with submacro_short_title, submacro_subtitle, category_type, rationale.", CATALOG_SUBMACRO)
+    logger.info("Updated %s with submacro_canonical_title, submacro_short_title, submacro_subtitle, primary_category, category_type, literary_rationale, rationale.", CATALOG_SUBMACRO)
 
     # 3. Update Macro Catalog
     macro_df = pd.read_csv(CATALOG_MACRO)
-    macro_df["macro_short_title"] = [cache["macros"].get(str(mid), {}).get("short_title", str(t).split(",")[0]) for mid, t in zip(macro_df["macro_id"], macro_df["macro_title"])]
+    macro_df["macro_canonical_title"] = [cache["macros"].get(str(mid), {}).get("canonical_title", cache["macros"].get(str(mid), {}).get("short_title", str(t).split(",")[0])) for mid, t in zip(macro_df["macro_id"], macro_df["macro_title"])]
+    macro_df["macro_short_title"] = macro_df["macro_canonical_title"]
     macro_df["macro_subtitle"] = [cache["macros"].get(str(mid), {}).get("subtitle", str(t)) for mid, t in zip(macro_df["macro_id"], macro_df["macro_title"])]
-    macro_df["category_type"] = [cache["macros"].get(str(mid), {}).get("category_type", "thematic_motif") for mid in macro_df["macro_id"]]
-    macro_df["rationale"] = [cache["macros"].get(str(mid), {}).get("rationale", "") for mid in macro_df["macro_id"]]
+    macro_df["primary_category"] = [cache["macros"].get(str(mid), {}).get("primary_category", cache["macros"].get(str(mid), {}).get("category_type", "substantive_theme")) for mid in macro_df["macro_id"]]
+    macro_df["category_type"] = macro_df["primary_category"]
+    macro_df["literary_rationale"] = [cache["macros"].get(str(mid), {}).get("literary_rationale", cache["macros"].get(str(mid), {}).get("rationale", "")) for mid in macro_df["macro_id"]]
+    macro_df["rationale"] = macro_df["literary_rationale"]
     macro_df.to_csv(CATALOG_MACRO, index=False)
-    logger.info("Updated %s with macro_short_title, macro_subtitle, category_type, rationale.", CATALOG_MACRO)
+    logger.info("Updated %s with macro_canonical_title, macro_short_title, macro_subtitle, primary_category, category_type, literary_rationale, rationale.", CATALOG_MACRO)
 
     # 4. Update Parquet with Short Titles & Subtitles
     assign_df = pd.read_parquet(ASSIGN_PARQUET)
-    f_short_map = {int(k): v["short_title"] for k, v in cache["facets"].items()}
-    f_sub_map = {int(k): v["subtitle"] for k, v in cache["facets"].items()}
-    m_short_map = {int(k): v["short_title"] for k, v in cache["macros"].items()}
-    m_sub_map = {int(k): v["subtitle"] for k, v in cache["macros"].items()}
+    f_short_map = {int(k): v.get("canonical_title", v.get("short_title", f"Facet {k}")) for k, v in cache["facets"].items()}
+    f_sub_map = {int(k): v.get("subtitle", "") for k, v in cache["facets"].items()}
+    m_short_map = {int(k): v.get("canonical_title", v.get("short_title", f"Macro {k}")) for k, v in cache["macros"].items()}
+    m_sub_map = {int(k): v.get("subtitle", "") for k, v in cache["macros"].items()}
 
-    assign_df["primary_facet_short_title"] = [f_short_map.get(int(fid), f"Facet {fid}") for fid in assign_df["primary_facet_id"]]
+    assign_df["primary_facet_canonical_title"] = [f_short_map.get(int(fid), f"Facet {fid}") for fid in assign_df["primary_facet_id"]]
+    assign_df["primary_facet_short_title"] = assign_df["primary_facet_canonical_title"]
     assign_df["primary_facet_subtitle"] = [f_sub_map.get(int(fid), "") for fid in assign_df["primary_facet_id"]]
-    assign_df["primary_macro_short_title"] = [m_short_map.get(int(mid), f"Macro {mid}") for mid in assign_df["primary_macro_id"]]
+    assign_df["primary_macro_canonical_title"] = [m_short_map.get(int(mid), f"Macro {mid}") for mid in assign_df["primary_macro_id"]]
+    assign_df["primary_macro_short_title"] = assign_df["primary_macro_canonical_title"]
     assign_df["primary_macro_subtitle"] = [m_sub_map.get(int(mid), "") for mid in assign_df["primary_macro_id"]]
     assign_df.to_parquet(ASSIGN_PARQUET, index=False)
+    logger.info("Updated %s with canonical and short titles.", ASSIGN_PARQUET)
     logger.info("Updated %s with primary_facet_short_title, primary_facet_subtitle, primary_macro_short_title, primary_macro_subtitle.", ASSIGN_PARQUET)
 
     # 5. Re-render Visualizations

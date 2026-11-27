@@ -1,0 +1,187 @@
+{
+  "format_version": "1.0",
+  "created_at_iso": "2026-11-26T18:30:00Z",
+  "checkpoint": {
+    "checkpoint_id": "detm_k30_delta0.005_seed42",
+    "checkpoint_file": "data/detm/runs/detm_k30_delta0.005_seed42/detm_model.pt",
+    "num_topics": 30,
+    "num_temporal_slices": 13,
+    "embedding_dimension": 300,
+    "alpha_trajectory_shape": [
+      13,
+      30,
+      300
+    ],
+    "theta_chunks_shape": [
+      13871,
+      30
+    ],
+    "delta": 0.005,
+    "seed": 42
+  },
+  "temporal_slice_resolution": {
+    "canonical_T": 13,
+    "discrepancy_reconciliation": "Dashboard hero banner previously noted 14 slices (1790s-1920s). The trained D-ETM model and canonical preprocessing establish T=13 contiguous decadal epochs (1800s to 1920s), with historical poems from 1798-1799 (e.g. Lyrical Ballads) folded into the 1800s slice (slice_idx=0).",
+    "allocated_slices": 13,
+    "observed_slices": 13,
+    "empty_slices": 0,
+    "slice_lookup": {
+      "0": "1800s",
+      "1": "1810s",
+      "2": "1820s",
+      "3": "1830s",
+      "4": "1840s",
+      "5": "1850s",
+      "6": "1860s",
+      "7": "1870s",
+      "8": "1880s",
+      "9": "1890s",
+      "10": "1900s",
+      "11": "1910s",
+      "12": "1920s"
+    },
+    "slice_details": [
+      {
+        "slice_idx": 0,
+        "decade_label": "1800s",
+        "chunk_count": 1578,
+        "poem_count": 827,
+        "author_count": 6,
+        "min_year": 1798,
+        "max_year": 1808,
+        "folded_years": [
+          1798
+        ]
+      },
+      {
+        "slice_idx": 1,
+        "decade_label": "1810s",
+        "chunk_count": 1405,
+        "poem_count": 231,
+        "author_count": 5,
+        "min_year": 1810,
+        "max_year": 1819,
+        "folded_years": []
+      },
+      {
+        "slice_idx": 2,
+        "decade_label": "1820s",
+        "chunk_count": 879,
+        "poem_count": 352,
+        "author_count": 5,
+        "min_year": 1820,
+        "max_year": 1829,
+        "folded_years": []
+      },
+      {
+        "slice_idx": 3,
+        "decade_label": "1830s",
+        "chunk_count": 241,
+        "poem_count": 117,
+        "author_count": 5,
+        "min_year": 1830,
+        "max_year": 1839,
+        "folded_years": []
+      },
+      {
+        "slice_idx": 4,
+        "decade_label": "1840s",
+        "chunk_count": 535,
+        "poem_count": 199,
+        "author_count": 8,
+        "min_year": 1840,
+        "max_year": 1849,
+        "folded_years": []
+      },
+      {
+        "slice_idx": 5,
+        "decade_label": "1850s",
+        "chunk_count": 1661,
+        "poem_count": 672,
+        "author_count": 10,
+        "min_year": 1850,
+        "max_year": 1859,
+        "folded_years": []
+      },
+      {
+        "slice_idx": 6,
+        "decade_label": "1860s",
+        "chunk_count": 807,
+        "poem_count": 420,
+        "author_count": 9,
+        "min_year": 1860,
+        "max_year": 1869,
+        "folded_years": []
+      },
+      {
+        "slice_idx": 7,
+        "decade_label": "1870s",
+        "chunk_count": 872,
+        "poem_count": 376,
+        "author_count": 11,
+        "min_year": 1870,
+        "max_year": 1879,
+        "folded_years": []
+      },
+      {
+        "slice_idx": 8,
+        "decade_label": "1880s",
+        "chunk_count": 887,
+        "poem_count": 703,
+        "author_count": 11,
+        "min_year": 1880,
+        "max_year": 1889,
+        "folded_years": []
+      },
+      {
+        "slice_idx": 9,
+        "decade_label": "1890s",
+        "chunk_count": 1289,
+        "poem_count": 1130,
+        "author_count": 17,
+        "min_year": 1890,
+        "max_year": 1899,
+        "folded_years": []
+      },
+      {
+        "slice_idx": 10,
+        "decade_label": "1900s",
+        "chunk_count": 422,
+        "poem_count": 395,
+        "author_count": 6,
+        "min_year": 1901,
+        "max_year": 1909,
+        "folded_years": []
+      },
+      {
+        "slice_idx": 11,
+        "decade_label": "1910s",
+        "chunk_count": 2062,
+        "poem_count": 1616,
+        "author_count": 28,
+        "min_year": 1911,
+        "max_year": 1919,
+        "folded_years": []
+      },
+      {
+        "slice_idx": 12,
+        "decade_label": "1920s",
+        "chunk_count": 1233,
+        "poem_count": 1026,
+        "author_count": 18,
+        "min_year": 1920,
+        "max_year": 1929,
+        "folded_years": []
+      }
+    ]
+  },
+  "corpus_summary": {
+    "total_chunks": 13871,
+    "total_poems": 8064,
+    "total_authors": 88,
+    "overall_min_year": 1798,
+    "overall_max_year": 1929,
+    "source_publication_date_field": "poem_first_publication_year",
+    "preprocessing_version": "Track A normalized text (archaic elision expansion, preserved punctuation/casing) with Option A tanh author saturation weighting (C=50); Track B POS-lemmatized BoW (min_df=5, max_df=0.90, min_doc_len=20)."
+  }
+}

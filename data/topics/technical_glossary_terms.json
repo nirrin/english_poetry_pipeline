@@ -511,5 +511,113 @@
     "literaryExplanation": "Standard NLP pipelines drop words appearing in >50% of documents (max_df = 0.50), which catastrophically eliminates core poetic motifs like 'heart', 'soul', 'night', 'love', 'eye', and 'sea'. Relaxing max_df to 0.95 and filtering by POS guarantees that thematic anchors survive while grammatical noise is purged.",
     "example": "In Tennyson's Idylls of the King, pronouns ('he', 'she') and grammatical adverbs ('thus', 'yet') are stripped via POS tagging, while 'knight', 'grail', 'golden', and 'sword' are retained alongside essential thematic nouns like 'love' and 'death'.",
     "pipelineContext": "Stage 3 & 4 lexical filtering in src/preprocessing.py and class-based TF-IDF keyword extraction."
+  },
+  "detm": {
+    "title": "Dynamic Embedded Topic Model (D-ETM)",
+    "category": "nlp",
+    "categoryLabel": "NLP & Semantics",
+    "desc": "A continuous/discrete generative diachronic topic model (Dieng et al., 2020) that parametrizes topic-word distributions via embeddings: β_{k,t,w} ∝ exp(ρ_w^⊤ α_{k,t}), decoupling temporal topic trajectories from static lexical semantic spaces.",
+    "literaryExplanation": "Allows computational humanists to track how poetic discourses mutate over long historical horizons without assuming that words have fixed meanings or that topics stay static across centuries.",
+    "example": "Models how Topic T02 (Chivalric Romance) shifts from physical medieval weaponry (sword, knight, shield) in 1810s Scott to psychological/symbolic resistance in 1920s Modernism.",
+    "pipelineContext": "Core generative architecture of the Intrinsic Diachronic Pipeline (Phases 01–06)."
+  },
+  "temporal_trajectory_alpha": {
+    "title": "Temporal Topic Trajectory (α_{k,t})",
+    "category": "math",
+    "categoryLabel": "Mathematics & Geometry",
+    "desc": "The L-dimensional latent vector representation of topic k at decadal time slice t ∈ {0, ..., 12}, evolving through a first-order Markov Gaussian random walk: α_{k,t} ~ N(α_{k,t-1}, δ² I) with variance δ² = 0.005.",
+    "literaryExplanation": "Mathematically captures the continuous historical flow of poetic consciousness, ensuring that aesthetic changes between consecutive decades are smooth and historically plausible.",
+    "example": "Tracks the slow diachronic transition of Topic T16 (Celestial Cosmos) across 13 decades from Wordsworth's 1800s solar pantheism to Stevens's 1920s secular astronomy.",
+    "pipelineContext": "D-ETM generative state space formulation in Phase 05."
+  },
+  "word_embedding_rho": {
+    "title": "Static Word Embedding Matrix (ρ)",
+    "category": "nlp",
+    "categoryLabel": "NLP & Semantics",
+    "desc": "An in-domain Skip-gram continuous representation space ρ ∈ R^{V × 300} (V=12,668 domain lexemes) pre-trained across 228,000 historical poetry stanzas using a 5-token symmetric context window.",
+    "literaryExplanation": "Encodes intrinsic poetic affinities (e.g. lyre clustering near harp, zephyr near breeze) learned directly from 19th-century verse rather than modern Wikipedia prose.",
+    "example": "Preserves historical semantic associations such as carmine aligning with vermilion and azure rather than industrial paint nomenclature.",
+    "pipelineContext": "Phase 04 Word2Vec pre-training providing the semantic geometry for D-ETM."
+  },
+  "variational_mu": {
+    "title": "Pre-Softmax Variational Mean (μ_d)",
+    "category": "stats",
+    "categoryLabel": "Clustering & Statistics",
+    "desc": "The unconstrained Gaussian latent mean vector μ_d ∈ R^K produced by the variational inference inference network q_ϕ(θ_d | x_d) = N(μ_d, diag(σ_d²)) prior to Dirichlet/logistic-normal simplex projection.",
+    "literaryExplanation": "Essential for compositional co-occurrence analysis: computing topic co-variation on μ_d avoids the artificial negative correlation biases imposed by the simplex sum-to-one constraint.",
+    "example": "Reveals authentic stylistic co-occurrence between T17 (Nocturnal Elegy) and T30 (Transcendental Spirit) that would be distorted if measured on raw closed proportions.",
+    "pipelineContext": "Compositional co-occurrence proposition generation in Phase 10 / Literary Validation Phase 3."
+  },
+  "option_a_weighting": {
+    "title": "Option A Hyperbolic Soft-Saturation Weighting",
+    "category": "math",
+    "categoryLabel": "Mathematics & Geometry",
+    "desc": "Loss-weighting scheme scaling document chunk log-likelihoods by w_d = (C / N_{a,t}) * tanh(N_{a,t} / C) with author-decade capacity cap C=50 chunks.",
+    "literaryExplanation": "Dampens the empirical dominance of hyper-prolific poets (e.g., Byron's 335 chunks or Morris's 343 chunks) while preserving every single poem's localized strophic integrity without arbitrary document deletion.",
+    "example": "Prevents Lord Byron's prolific publication volume from monopolizing Romantic-era topic trajectories, allowing voices like Mary Robinson and Felicia Hemans to shape period models.",
+    "pipelineContext": "Phase 02 / Validation Phase 0 author balancing and stratified sampling weights."
+  },
+  "clr_transformation": {
+    "title": "Centered Log-Ratio (CLR) Transformation",
+    "category": "math",
+    "categoryLabel": "Mathematics & Geometry",
+    "desc": "Aitchison (1986) compositional data transformation mapping simplex proportions θ ∈ S^K to unconstrained Euclidean coordinates: clr(θ) = [ln(θ_k / g(θ))]_{k=1}^K where g(θ) = (prod θ_k)^{1/K}.",
+    "literaryExplanation": "Eliminates spurious negative correlation artifacts inherent in percentage data, enabling rigorous mathematical analysis of poetic multi-thematic blending.",
+    "example": "Validates whether a poet genuinely blends maritime solace (T05) with winter bleakness (T28) or if their co-occurrence is merely an arithmetic artifact of proportion closure.",
+    "pipelineContext": "Validation Phase 3 / Phase 10 Compositional Co-occurrence Analysis."
+  },
+  "dual_offset_registry": {
+    "title": "Dual-Offset Character Span Registry",
+    "category": "comp",
+    "categoryLabel": "Computational Hardware",
+    "desc": "A deterministic parquet registry storing exact raw Gutenberg UTF-8 byte/character offsets alongside clean normalized token spans, protected by cryptographic SHA-256 corpus checksums.",
+    "literaryExplanation": "Guarantees complete scholarly transparency: every algorithmic topic score, strophic chunk, and extracted quotation can be traced back to its exact typographic line in original 19th-century editions.",
+    "example": "Enables instant verification that an excerpt from Keats's Endymion corresponds to lines 124–148 of Gutenberg E-Book #8209.",
+    "pipelineContext": "Validation Phase 0 / Phase 07 reproducible corpus freezing."
+  },
+  "extent_vs_centrality": {
+    "title": "Strophic Extent vs. Holistic Centrality",
+    "category": "nlp",
+    "categoryLabel": "NLP & Semantics",
+    "desc": "A two-stage decoupled evaluation protocol where chunk-level thematic presence requires local strophic coverage e_{s,k} >= 0.15 with normalized evidence verification, while poem-level core classification requires holistic centrality c_{d,k} >= 0.40.",
+    "literaryExplanation": "Prevents passing mentions or isolated metaphors (e.g., an incidental mention of the sea in a love lyric) from corrupting holistic genre classification, distinguishing incidental tropes from core themes.",
+    "example": "Correctly classifies Tennyson's In Memoriam as holistically Elegiac (T06/T30) while recognizing localized strophic incursions of Arthurian myth (T02) and geological science.",
+    "pipelineContext": "Validation Phase 4 / Phase 11 Chunk-Level Extent vs. Centrality Synthesis."
+  },
+  "horvitz_thompson_hajek": {
+    "title": "Horvitz-Thompson & Hájek Prevalence Estimators",
+    "category": "stats",
+    "categoryLabel": "Clustering & Statistics",
+    "desc": "Design-unbiased survey sampling estimators computing decadal population theme prevalence π̂_{h,t} = sum_{i in S_t} (w_i y_{i,h} / π_i) / sum_{i in S_t} (w_i / π_i), correcting for non-uniform sampling probabilities under two-stage stratification.",
+    "literaryExplanation": "Ensures that longitudinal trend lines reflect true cultural print history rather than artifacts of which poems were sampled for qualitative LLM inspection.",
+    "example": "Guarantees that rare dialect ballads and frequent hymn forms receive mathematically unbiased decadal prevalence curves.",
+    "pipelineContext": "Validation Phase 7 / Phase 13 Unbiased Longitudinal Prevalence Estimation."
+  },
+  "n_eff_authors": {
+    "title": "Effective Number of Authors (N_eff)",
+    "category": "stats",
+    "categoryLabel": "Clustering & Statistics",
+    "desc": "The exponential of the author-distribution Shannon entropy for topic k: N_{eff}(k) = exp(-sum_a p_{a|k} ln p_{a|k}), evaluating authorial dispersion across the canon.",
+    "literaryExplanation": "Distinguishes authentic cross-corpus cultural discourses (N_{eff} >= 12.0, H_{norm} >= 0.40) from idiosyncratic author-silos (e.g., topics captured by a single prolific poet).",
+    "example": "Topic T01 (Sensory Color) scores N_{eff} = 24.3 across dozens of Victorian and Romantic poets, whereas author-flagged topics concentrate over 50% of their mass in a single poet.",
+    "pipelineContext": "Validation Phase 5 / Phase 12 Author Robustness & Influence Diagnostics."
+  },
+  "loao_sensitivity": {
+    "title": "Leave-One-Author-Out (LOAO) Sensitivity",
+    "category": "stats",
+    "categoryLabel": "Clustering & Statistics",
+    "desc": "Jackknife regression influence diagnostic calculating the maximum temporal slope perturbation |Δβ_{k,t}^{(-a)}| = |β_{k,t} - β_{k,t}^{(-a)}| across all 89 canon authors.",
+    "literaryExplanation": "Ensures that historical trajectories represent macro-cultural shifts across the English literary ecosystem rather than the idiosyncratic career arc of a single poet.",
+    "example": "Verifies that the rise of Modernist urban realism (T22) remains statistically significant even when T.S. Eliot or Carl Sandburg is completely removed from the dataset.",
+    "pipelineContext": "Validation Phase 5 / Phase 12 Author Robustness Diagnostics."
+  },
+  "three_gate_testing": {
+    "title": "Three-Gate Hypothesis Testing & FDR Control",
+    "category": "stats",
+    "categoryLabel": "Clustering & Statistics",
+    "desc": "A formal multi-gate statistical validation framework enforcing: Gate 1 (Non-zero temporal trend, Benjamini-Hochberg FDR q < 0.05), Gate 2 (Historical continuity across >= 3 consecutive decades), and Gate 3 (Author LOAO robustness).",
+    "literaryExplanation": "Prevents algorithmic hallucinations and statistical flukes from being reported as literary-historical discoveries in scholarly publications.",
+    "example": "Validates that the mid-Victorian surge in pelagic maritime verse (T05) represents an authentic historical movement passing all three statistical gates.",
+    "pipelineContext": "Validation Phase 8 / Phase 14 Hypothesis Testing & Diachronic Gatekeeping."
   }
 }

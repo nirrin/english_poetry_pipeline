@@ -88,7 +88,7 @@ def test_detm_tab_html_and_assets():
 
     # Check absence of word 'Motif' in titles
     assert "Motif</span>" not in pane_html
-    assert "T00: Sensory Color &amp; Verdant Nature" in pane_html
+    assert "T01: Sensory Color &amp; Verdant Nature" in pane_html
 
     # Check expanded author census & multi-chunk explorer
     assert "detmPoemSelect" in pane_html
@@ -103,6 +103,20 @@ def test_detm_tab_html_and_assets():
     assert "2773.8" in pane_html
     assert "0.8801" in pane_html
 
+    # Check all 14 phases
+    for p_num in range(1, 15):
+        assert f"Phase {p_num:02d}" in pane_html
+
+    # Check side-by-side narrative arc explorer & outlier diagnostics views
+    assert "detm-view-epics" in pane_html
+    assert "detm-view-outliers" in pane_html
+    assert "detmPoemSelectB" in pane_html
+    assert "dynamicArcSvgB" in pane_html
+    assert "epicComparativeSynthesis" in pane_html
+    assert "outlierCensusTable" in pane_html
+    assert "Romantic Era (1790s–1830s)" in pane_html
+    assert "Modernist (1900s–1920s)" in pane_html
+
     css = get_detm_tab_css()
     assert ".detm-container" in css
     assert ".detm-hero" in css
@@ -110,12 +124,17 @@ def test_detm_tab_html_and_assets():
     assert ".detm-cv-card" in css
     assert ".detm-cv-banner-section" in css
     assert ".detm-cv-table" in css
+    assert ".epic-dual-grid" in css
 
     js = get_detm_tab_js()
     assert "switchDetmSubTab" in js
     assert "filterDetmCards" in js
     assert "switchHeatmapSvg" in js
     assert "renderDynamicPoemArc" in js
+    assert "renderDynamicPoemArcB" in js
+    assert "loadEpicComparisonPreset" in js
     assert "toggleCensusDrawer" in js
     assert "filterCensusByAuthor" in js
+    assert "filterOutlierAuthorsTable" in js
+    assert "sortOutlierTable" in js
 

@@ -202,7 +202,7 @@ Share %
 
 ## 7. Qualitative Case Studies (Close Reading Selection)
 
-To prevent the thesis from becoming an abstract statistical report, Chapter 4 will anchor the numbers in three rigorous qualitative close-reading case studies:
+To prevent the thesis from becoming an abstract statistical report, Chapter 4 will anchor the numbers in three rigorous qualitative close-reading case studies, supported by corpus-wide quantitative outlier and abstention diagnostics:
 
 ```
 Case Study 1 (Romantic Peak)      Case Study 2 (Victorian Shift)     Case Study 3 (Modernist Nadir)
@@ -212,18 +212,38 @@ Case Study 1 (Romantic Peak)      Case Study 2 (Victorian Shift)     Case Study 
 │ • "Ode to a Nightingale"  │     │ • "Poets to Come" (1860)   │     │ • "Poetry" (1919)          │
 │ • "To a Skylark" (1820)   │     │ • "Fra Lippo Lippi" (1855) │     │ • "The Waste Land" (1922)  │
 │ ──> The Aeolian Harp      │     │ ──> The Workshop / Studio  │     │ ──> The Broken Instrument  │
+│ Abstention: 17.50%        │     │ Abstention: 36.11%         │     │ Abstention: 40.85% (Peak)  │
 └───────────────────────────┘     └────────────────────────────┘     └────────────────────────────┘
 ```
 
+### Quantitative Grounding: Era-Level Abstention & Author Outlier Census
+
+Chapter 4 bridges distant and close reading by grounding the qualitative case studies in macroscopic outlier diagnostics ($t = -1$) and theme abstention rates ($\tau_{\text{abstain}} < 0.45$) computed across all 8,955 poems and 89 canonical authors:
+
+| Literary Era | Span | Sample Size ($N$) | Outlier Rate (%) | Abstention Rate (%) | Mean Macro Entropy ($H$) | Genre Stability Regime |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **Romantic** | 1790s–1830s | 1,017 | 0.29% | **17.50%** | 2.6958 | High Genre Consensus (Shared Bardic & Pastoral Tropes) |
+| **Early Victorian** | 1840s–1860s | 1,033 | 4.45% | **36.11%** | 2.5453 | Industrial Transition & Dramatic Monologue Fragmentation |
+| **Late Victorian / Decadence** | 1870s–1890s | 2,489 | 3.50% | **35.92%** | 2.6580 | Aesthetic Pluralism & Formal Decadence |
+| **Modernist** | 1900s–1920s | 4,416 | 5.07% | **40.85%** | 2.6919 | **Genre Convention Collapse** (Anti-Genre & Free Verse) |
+
+#### Author-Level Typology: Conformity vs. Anti-Genre Idiosyncrasy
+* **High-Conformity Poets (Tight Genre Adherence)**:  
+  Poets whose verses consistently map into established thematic pillars: William Cullen Bryant (14.5% abstention), Alfred, Lord Tennyson (15.9%), Felicia Hemans (19.8%), and Sara Teasdale (23.1%). Their low abstention rates demonstrate the stability of Victorian narrative, elegiac, and domestic genre conventions.
+* **Anti-Genre / High-Idiosyncrasy Poets (Rejection of Genre Clusters)**:  
+  Poets whose works actively resist taxonomic capture: Marianne Moore (**75.0%** abstention), Wallace Stevens (**65.8%**), Emily Dickinson (**65.5%**), T.S. Eliot (**51.2%**), and Walt Whitman (**48.7%**). Rather than fitting into traditional romantic or elegiac molds, their high abstention rates provide empirical distant-reading proof of formal and semantic individuation.
+* **Manifold Recovery Dynamics (Edward Lear)**:  
+  Edward Lear exhibits an 87.6% global abstention rate under the 13-macro canon taxonomy (due to nonsense verse defying serious 19th-century didactic and sublime registers); however, when isolated within a dedicated 19th-century humorous manifold, his abstention drops to **8.0%**, demonstrating how local sub-manifolds recover genre structures obscured by global models.
+
 1. **The Romantic Prophet (1810s–1820s)**:
    * **Texts**: John Keats (*"Sleep and Poetry"*, *"Ode to a Nightingale"*); Percy Bysshe Shelley (*"To a Skylark"*).
-   * **Focus**: The myth of effortless, immortal song; the bird as the unattainable ideal poet; the tension between poetic vision and human mortality.
+   * **Focus**: The myth of effortless, immortal song; the bird as the unattainable ideal poet; the tension between poetic vision and human mortality. Supported by the era's low 17.50% abstention rate, reflecting high confidence in shared bardic archetypes.
 2. **The Victorian Moral Laborer & Democratic Builder (1850s–1870s)**:
    * **Texts**: Robert Browning (*"Fra Lippo Lippi"*, *"Andrea del Sarto"*); Walt Whitman (*"Poets to Come"*, *"Starting from Paumanok"*).
-   * **Focus**: The poet as a physical laborer; negotiating commercial utility and moral pedagogy; Whitman’s re-engineering of the bard as a democratic pioneer rather than a courtly artist.
+   * **Focus**: The poet as a physical laborer; negotiating commercial utility and moral pedagogy; Whitman’s re-engineering of the bard as a democratic pioneer rather than a courtly artist. Corresponds to the sharp doubling of abstention (36.11%) as industrialization and dramatic personae fracture lyric consensus.
 3. **The Modernist Disenchanted Skeptic (1910s–1920s)**:
    * **Texts**: Marianne Moore (*"Poetry"*, 1919: *"I, too, dislike it"*); T.S. Eliot (*The Waste Land*, 1922; *"East Coker"*: *"Words strain, / Crack and sometimes break"*).
-   * **Focus**: The conscious rejection of bardic pomposity; the nightingale degraded to *"Jug Jug to dirty ears"*; poetry defining itself through an explicit acknowledgment of its own inadequacy.
+   * **Focus**: The conscious rejection of bardic pomposity; the nightingale degraded to *"Jug Jug to dirty ears"*; poetry defining itself through an explicit acknowledgment of its own inadequacy. Empirically mirrored in peak Modernist abstention (40.85%), Moore's 75.0% abstention, and Eliot's 51.2% abstention—quantifying the historical breakdown of Victorian genre consensus.
 
 ---
 
@@ -254,10 +274,11 @@ In alignment with Digital Humanities standards, the thesis will include a web-ba
   * Macro-analysis of meta-poetic density across 14 decades.
   * The historical crossover: charting the collapse of the Lyre and the rise of the Craft ratio.
   * Topic model crosswalk: Facet 29 (*Poet’s Artisan*) and the fate of the Avian surrogate.
-* **Chapter 4: Qualitative Close Readings: Three Paradigms of Poetic Selfhood** *(9 pages)*
-  * *Section 4.1*: The Aeolian Lyre: Keats, Shelley, and Romantic Divination.
-  * *Section 4.2*: The Workshop and the Road: Browning's Artisans and Whitman's Democratic Calls.
-  * *Section 4.3*: "All This Fiddle": Moore, Eliot, and the Modernist Crisis of the Word.
+* **Chapter 4: Qualitative Close Readings: Three Paradigms of Poetic Selfhood & The Collapse of Genre Consensus** *(9 pages)*
+  * *Section 4.1*: The Quantitative Horizon: Era Abstention Doubling (17.5% to 40.85%) and the Author Idiosyncrasy Census.
+  * *Section 4.2*: The Aeolian Lyre: Keats, Shelley, and Romantic Divination.
+  * *Section 4.3*: The Workshop and the Road: Browning's Artisans and Whitman's Democratic Calls.
+  * *Section 4.4*: "All This Fiddle": Moore, Eliot, and the Modernist Crisis of the Word.
 * **Chapter 5: The Digital Artifact & Interactive Archive** *(2 pages)*
   * Architecture of the interactive visualization tool.
   * Principles of public humanities and data accessibility.

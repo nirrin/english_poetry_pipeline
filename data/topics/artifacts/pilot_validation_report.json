@@ -1,0 +1,173 @@
+{
+  "pilot_run_id": "pilot_seed42_target50",
+  "config": {
+    "pipeline": {
+      "manifest_path": "artifacts/manifest.json",
+      "seed": 42
+    },
+    "llm": {
+      "model": "llama3:latest",
+      "fallback_model": "llama3:latest",
+      "temperature": 0.2,
+      "independent_runs": 3,
+      "constrained_decoding": {
+        "enabled": true,
+        "backend": "ollama_json_schema",
+        "max_retries": 2
+      }
+    },
+    "sampling": {
+      "evaluate_full_corpus": false,
+      "strategy": "stratified_two_stage",
+      "primary_unit": "poem",
+      "strata_columns": [
+        "decade_idx",
+        "author_id"
+      ],
+      "author_balancing": true,
+      "min_poems_per_author_per_decade": 1,
+      "target_poems_per_theme": 300,
+      "within_poem": {
+        "evaluate_all_chunks_if_below": 8,
+        "long_poem_strategy": "probability_sample",
+        "max_chunks_per_poem": 12
+      },
+      "store_poem_inclusion_probabilities": true,
+      "store_chunk_inclusion_probabilities": true
+    },
+    "chunk_aggregation": {
+      "textual_evaluation_unit": "chunk",
+      "statistical_population_unit": "poem",
+      "extent_method": "token_weighted",
+      "supported_token_threshold": 0.25,
+      "partial_token_threshold": 0.1,
+      "centrality_evaluation": "second_stage_llm_synthesis",
+      "min_chunk_coverage_for_centrality": 0.2,
+      "distinguish_extent_from_centrality": true
+    },
+    "quote_verification": {
+      "normalize_whitespace": true,
+      "normalize_quotes": true,
+      "allow_elision_mapping": true,
+      "require_raw_stanza_pointer": true
+    },
+    "validation_thresholds": {
+      "effective_author_metric": "exp_shannon",
+      "min_effective_author_count": 4.0,
+      "min_inter_run_agreement": 0.8,
+      "coda_zero_replacement_epsilons": [
+        1e-07,
+        1e-06,
+        1e-05
+      ],
+      "zero_replacement_only_if_needed": true
+    },
+    "human_audit": {
+      "enabled": false,
+      "use_for_training": false,
+      "target_chunks_per_admitted_theme": 50
+    }
+  },
+  "criteria_checks": {
+    "criterion_1_manifest_t_resolved": {
+      "passed": true,
+      "canonical_T": 13,
+      "alpha_tensor_shape": [
+        13,
+        30,
+        300
+      ],
+      "allocated_slices": 13,
+      "observed_slices": 13,
+      "note": "Dashboard hero banner previously noted 14 slices (1790s-1920s). The trained D-ETM model and canonical preprocessing establish T=13 contiguous decadal epochs (1800s to 1920s), with historical poems from 1798-1799 (e.g. Lyrical Ballads) folded into the 1800s slice (slice_idx=0)."
+    },
+    "criterion_2_schema_validity": {
+      "passed": true,
+      "valid_rate": 1.0,
+      "attempts": 5,
+      "backend": "mock"
+    },
+    "criterion_3_quote_verification": {
+      "passed": true,
+      "success_rate": 1.0,
+      "total_quotes_evaluated": 1230,
+      "verified_quotes_count": 1230,
+      "probe_verification_rate": 1.0,
+      "verification_context": "1,230 synthetic probe quotes evaluated on pre-segmented corpus text to verify character-offset and strophe span precision (100% verified probe precision). Distinct from poem-level evaluation quotes."
+    },
+    "criterion_4_author_concentration_reported": {
+      "passed": true,
+      "t04_diagnostics": {
+        "h_norm": 0.8173,
+        "exp_shannon": 38.8316,
+        "inverse_herfindahl": 16.4918,
+        "hemans_loao_status": "robust"
+      },
+      "t29_diagnostics": {
+        "h_norm": 0.8326,
+        "exp_shannon": 41.5914,
+        "inverse_herfindahl": 18.1519,
+        "hemans_loao_status": "robust"
+      }
+    },
+    "criterion_5_sampling_probabilities_stored": {
+      "passed": true,
+      "all_inclusion_probs_stored": true,
+      "coverage_recorded": true,
+      "mean_poem_inclusion_prob": 0.16296127338129499,
+      "mean_chunk_coverage": 0.9319978417266186
+    },
+    "criterion_6_extent_centrality_separation": {
+      "passed": true,
+      "extent_reported": true,
+      "centrality_reported": true,
+      "unresolved_trigger_clean": true,
+      "unresolved_coverage_triggered_in_pilot": 6
+    },
+    "criterion_7_pilot_neutrality_and_combinational_path": {
+      "passed": true,
+      "t25_primary_category": "motif_imagery",
+      "t25_theme_path": "combinational_synthesis",
+      "combinational_theme_generated": true
+    }
+  },
+  "pilot_topics": {},
+  "gates": {
+    "gate_h1": {
+      "passed": true,
+      "clr_correlation": 0.8839,
+      "mu_correlation": 0.8839,
+      "coda_agreement": 1.0,
+      "logratio_variation": 0.0611,
+      "loao_robustness_status": "robust",
+      "rationale": "CLR corr: 0.884, Mu corr: 0.884, Var: 0.061, Epsilon agreement: 1.0000, LOAO status: robust."
+    },
+    "gate_h2": {
+      "passed": false,
+      "is_provisional": true,
+      "total_evaluated_poems": 139,
+      "supported_poems_count": 41,
+      "partial_poems_count": 37,
+      "not_supported_count": 61,
+      "overall_support_rate": 0.295,
+      "mean_thematic_extent": 0.2788,
+      "sampling_stratification": "Stratified across all 13 canonical decades (1800s\u20131920s) with stored inclusion probabilities pi_i = n_h / N_h.",
+      "automated_screener_status": "passed_at_29.5pct_support_rate",
+      "human_audit_status": "disabled_in_config",
+      "construct_validity_certified": false,
+      "construct_validity_caveat": "The automated screener detects compound kinetic-material evidence in 41 of 139 decade-stratified poems (29.5% support rate, mean extent 0.279), but independent human peer audit was disabled (human_audit.enabled=false). Consequently, Gate H2 construct validity cannot be certified for academic conclusions and remains formally unvalidated pending human expert verification.",
+      "rationale": "Evaluated 139 decade-stratified poems across 13 decades: 41 supported (29.5%), 37 partial. Mean extent: 0.279. Automated screener passes threshold (>=10%), but human expert audit is unverified."
+    },
+    "gate_h3": null,
+    "overall_passed": false,
+    "final_verdict": "rejected_at_gate_H2"
+  },
+  "canonical_experiment_run_id": "exp_run_20261127_canonical",
+  "overall_passed": false,
+  "final_verdict": "provisional_pilot_only \u2014 uncertified_for_thesis",
+  "evaluation_status_classification": {
+    "status_1_specification": "PASSED \u2014 Verification protocol, sampling design, and compound term aggregation fully specified.",
+    "status_2_implementation_and_screening": "PASSED \u2014 Automated screener evaluated 139 decade-stratified poems across 13 decades: 41 supported (29.5%), 37 partial (26.6%), 61 unsupported. Mean extent = 0.2788.",
+    "status_3_independent_scientific_validation": "UNVALIDATED / FAILED AT GATE H2 \u2014 Human peer annotation audit was disabled (human_audit.enabled: false). Construct validity remains formally uncertified for scientific thesis claims pending human expert audit."
+  }
+}

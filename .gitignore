@@ -31,6 +31,7 @@ data/topics/*_scores_long.csv
 Thumbs.db
 *.log
 *.bak
+*.bak*
 .env
 .env.*
 

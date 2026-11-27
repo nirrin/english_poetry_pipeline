@@ -1,0 +1,2947 @@
+{
+  "metadata": {
+    "title": "Unified Multi-Model Topic Characterization Catalog",
+    "schema_version": "1.0.0",
+    "models_included": [
+      "Two-Tier ModernBERT-HDBSCAN",
+      "Intrinsic Diachronic D-ETM"
+    ],
+    "ontology_categories": [
+      "substantive_theme",
+      "thematic_candidate",
+      "motif_imagery",
+      "setting_subject",
+      "style_register",
+      "author_idiolect_cycle",
+      "mixed_or_noise"
+    ]
+  },
+  "two_tier_macros": {
+    "1": {
+      "macro_id": 1,
+      "short_title": "Chivalric Romance",
+      "subtitle": "Epic Myth & Narrative Saga",
+      "category_type": "thematic_candidate",
+      "rationale": "Explores heroic quests, chivalric legends, and mythic sagas in narrative verse.",
+      "canonical_title": "Chivalric Romance, Epic Myth & Narrative Saga",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [],
+      "literary_rationale": "Explores heroic quests, chivalric legends, and mythic sagas in narrative verse.",
+      "confidence": 0.95
+    },
+    "2": {
+      "macro_id": 2,
+      "short_title": "Dialect & Oral Ballad",
+      "subtitle": "Vernacular Speech & Monologue",
+      "category_type": "style_register",
+      "rationale": "Captures regional vernacular speech, oral storytelling, and colloquial dramatic monologue.",
+      "canonical_title": "Dialect, Oral Ballad & Vernacular Monologue",
+      "primary_category": "style_register",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [],
+      "literary_rationale": "Captures regional vernacular speech, oral storytelling, and colloquial dramatic monologue.",
+      "confidence": 0.95
+    },
+    "3": {
+      "macro_id": 3,
+      "short_title": "War, Liberty & Pioneer Spirit",
+      "subtitle": "Abolition & Martial Patriotism",
+      "category_type": "substantive_theme",
+      "rationale": "Explores themes of martial valor, abolitionism, national liberty, and pioneer spirit.",
+      "canonical_title": "War, Liberty, Abolition & Pioneer Spirit",
+      "primary_category": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [],
+      "literary_rationale": "Explores themes of martial valor, abolitionism, national liberty, and pioneer spirit.",
+      "confidence": 0.95
+    },
+    "4": {
+      "macro_id": 4,
+      "short_title": "Italian Verse Tragedy",
+      "subtitle": "Renaissance Drama & Mythic Verse",
+      "category_type": "thematic_candidate",
+      "rationale": "Dramatic monologues and verse tragedies evoking Italian Renaissance settings and mythic antiquity.",
+      "canonical_title": "Italian Renaissance Verse Tragedy & Mythic Drama",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [],
+      "literary_rationale": "Dramatic monologues and verse tragedies evoking Italian Renaissance settings and mythic antiquity.",
+      "confidence": 0.95
+    },
+    "5": {
+      "macro_id": 5,
+      "short_title": "Realist Epitaphs & Satire",
+      "subtitle": "Victorian Satire & Spoon River",
+      "category_type": "style_register",
+      "rationale": "Social realism, satirical epitaphs, and village portraits confronting everyday mortality and hypocrisy.",
+      "canonical_title": "Realist Epitaphs & Victorian Social Satire",
+      "primary_category": "style_register",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [],
+      "literary_rationale": "Social realism, satirical epitaphs, and village portraits confronting everyday mortality and hypocrisy.",
+      "confidence": 0.95
+    },
+    "6": {
+      "macro_id": 6,
+      "short_title": "Seasonal Pastoral & Arboreal",
+      "subtitle": "Orchards & Arboreal Lyric",
+      "category_type": "motif_imagery",
+      "rationale": "Pastoral nature poetry exploring orchards, changing seasons, and arboreal meditation.",
+      "canonical_title": "Seasonal Pastoral, Orchards & Arboreal Lyric",
+      "primary_category": "motif_imagery",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [],
+      "literary_rationale": "Pastoral nature poetry exploring orchards, changing seasons, and arboreal meditation.",
+      "confidence": 0.95
+    },
+    "7": {
+      "macro_id": 7,
+      "short_title": "Nocturne & Mountain Sublime",
+      "subtitle": "Cosmos & Waterways",
+      "category_type": "setting_subject",
+      "rationale": "Contemplative lyricism centered on nightfall, cosmic solitude, mountain heights, and flowing rivers.",
+      "canonical_title": "Nocturne, Cosmos, Mountain Sublime & Waterways",
+      "primary_category": "setting_subject",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [],
+      "literary_rationale": "Contemplative lyricism centered on nightfall, cosmic solitude, mountain heights, and flowing rivers.",
+      "confidence": 0.95
+    },
+    "8": {
+      "macro_id": 8,
+      "short_title": "Oceanic Voyages & Maritime",
+      "subtitle": "Pelagic Seafaring & Nautical Ballads",
+      "category_type": "setting_subject",
+      "rationale": "Seafaring voyages, coastal shorelines, storms at sea, and nautical ballads.",
+      "canonical_title": "Oceanic Voyages & Pelagic Maritime",
+      "primary_category": "setting_subject",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [],
+      "literary_rationale": "Seafaring voyages, coastal shorelines, storms at sea, and nautical ballads.",
+      "confidence": 0.95
+    },
+    "9": {
+      "macro_id": 9,
+      "short_title": "Aesthetic Personas & Decadence",
+      "subtitle": "Theatrical Portraiture & Decadence",
+      "category_type": "style_register",
+      "rationale": "Fin-de-siecle aestheticism, theatrical masquerade, dramatic personas, and symbolic mood pieces.",
+      "canonical_title": "Aesthetic Personas, Decadence & Theatrical Portraiture",
+      "primary_category": "style_register",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [],
+      "literary_rationale": "Fin-de-siecle aestheticism, theatrical masquerade, dramatic personas, and symbolic mood pieces.",
+      "confidence": 0.95
+    },
+    "10": {
+      "macro_id": 10,
+      "short_title": "Romantic Passion & Roses",
+      "subtitle": "Aesthetic Amorous Lyricism",
+      "category_type": "thematic_candidate",
+      "rationale": "Erotic passion, amorous devotion, floral roses, and romantic longing.",
+      "canonical_title": "Romantic Passion, Roses & Aesthetic Lyricism",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [],
+      "literary_rationale": "Erotic passion, amorous devotion, floral roses, and romantic longing.",
+      "confidence": 0.95
+    },
+    "11": {
+      "macro_id": 11,
+      "short_title": "Elegiac Mourning & Faith",
+      "subtitle": "Memento Mori & Funeral Elegy",
+      "category_type": "substantive_theme",
+      "rationale": "Meditations on mortality, funeral elegies, bereavement, and solace beyond the grave.",
+      "canonical_title": "Elegiac Mourning, Faith & Memento Mori",
+      "primary_category": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [],
+      "literary_rationale": "Meditations on mortality, funeral elegies, bereavement, and solace beyond the grave.",
+      "confidence": 0.95
+    },
+    "12": {
+      "macro_id": 12,
+      "short_title": "Avian Lyric & Choral Hymns",
+      "subtitle": "Harmonious Songbirds & Hymns",
+      "category_type": "motif_imagery",
+      "rationale": "Avian imagery, skylarks, nightingales, harmonious music, and choral singing.",
+      "canonical_title": "Avian Lyric, Harmonious Music & Choral Hymns",
+      "primary_category": "motif_imagery",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [],
+      "literary_rationale": "Avian imagery, skylarks, nightingales, harmonious music, and choral singing.",
+      "confidence": 0.95
+    },
+    "13": {
+      "macro_id": 13,
+      "short_title": "Sacred Devotion & Calvary Faith",
+      "subtitle": "Italianate Sonnets & Sacred Piety",
+      "category_type": "substantive_theme",
+      "rationale": "Christian piety, Calvary devotion, spiritual introspection, and theological sonnets.",
+      "canonical_title": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
+      "primary_category": "substantive_theme",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [],
+      "literary_rationale": "Christian piety, Calvary devotion, spiritual introspection, and theological sonnets.",
+      "confidence": 0.95
+    }
+  },
+  "two_tier_facets": {
+    "1": {
+      "facet_id": 0,
+      "short_title": "Warfare Lament",
+      "subtitle": "Soldiers Farewell & Battle Loss",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems focus on the emotional farewell and loss of soldiers in war, reflecting the era's conflict and human cost.",
+      "top_keywords": "soldier, soldiers, pioneers, war, battle, march, guns, fight, army, sword",
+      "canonical_title": "Warfare Lament",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "soldier",
+        "soldiers",
+        "pioneers",
+        "war",
+        "battle",
+        "march",
+        "guns"
+      ],
+      "literary_rationale": "The poems focus on the emotional farewell and loss of soldiers in war, reflecting the era's conflict and human cost.",
+      "confidence": 0.92
+    },
+    "2": {
+      "facet_id": 1,
+      "short_title": "Mountain Lyricism",
+      "subtitle": "Romantic Scenic Meditation",
+      "category_type": "setting_subject",
+      "rationale": "The poems evoke Romantic-era contemplation of natural landscapes, focusing on mountainous terrain and rural roads.",
+      "top_keywords": "hills, road, mountain, mountains, trail, alps, roads, clang, ride, rocks",
+      "canonical_title": "Mountain Lyricism",
+      "primary_category": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "hills",
+        "road",
+        "mountain",
+        "mountains",
+        "trail",
+        "alps",
+        "roads"
+      ],
+      "literary_rationale": "The poems evoke Romantic-era contemplation of natural landscapes, focusing on mountainous terrain and rural roads.",
+      "confidence": 0.92
+    },
+    "3": {
+      "facet_id": 2,
+      "short_title": "Nocturnal Reverie",
+      "subtitle": "Pastoral Reflections On Seasonal Cycles",
+      "category_type": "setting_subject",
+      "rationale": "The poems focus on nighttime imagery, celestial bodies, and the atmospheric qualities of night, reflecting a thematic preoccupation with nocturnal aesthetics and introspection.",
+      "top_keywords": "night, stars, goodnight, vigil, nightingale, star, street, midsummer, moon, nights",
+      "canonical_title": "Nocturnal Reverie",
+      "primary_category": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "night",
+        "stars",
+        "goodnight",
+        "vigil",
+        "nightingale",
+        "star",
+        "street"
+      ],
+      "literary_rationale": "The poems focus on nighttime imagery, celestial bodies, and the atmospheric qualities of night, reflecting a thematic preoccupation with nocturnal aesthetics and introspection.",
+      "confidence": 0.92
+    },
+    "4": {
+      "facet_id": 3,
+      "short_title": "Avian Lyricism",
+      "subtitle": "Music, Song, And Natures Harmony",
+      "category_type": "substantive_theme",
+      "rationale": "The poems emphasize the transformative power of music and song, often linking them to natural and avian imagery.",
+      "top_keywords": "music, song, songs, sing, singing, sings, lyre, sang, melody, strain",
+      "canonical_title": "Avian Lyricism",
+      "primary_category": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "music",
+        "song",
+        "songs",
+        "sing",
+        "singing",
+        "sings",
+        "lyre"
+      ],
+      "literary_rationale": "The poems emphasize the transformative power of music and song, often linking them to natural and avian imagery.",
+      "confidence": 0.92
+    },
+    "5": {
+      "facet_id": 4,
+      "short_title": "Folk Dialect",
+      "subtitle": "African-American Folk Verse & Vernacular Balladry",
+      "category_type": "substantive_theme",
+      "rationale": "The poems emphasize themes of liberty, abolition, and patriotic freedom, reflecting Whittier's and others' commitment to these causes.",
+      "top_keywords": "freedom, freedoms, liberty, slavery, flag, slave, free, pennant, god, banner",
+      "canonical_title": "Folk Dialect",
+      "primary_category": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "freedom",
+        "freedoms",
+        "liberty",
+        "slavery",
+        "flag",
+        "slave",
+        "free"
+      ],
+      "literary_rationale": "The poems emphasize themes of liberty, abolition, and patriotic freedom, reflecting Whittier's and others' commitment to these causes.",
+      "confidence": 0.92
+    },
+    "6": {
+      "facet_id": 5,
+      "short_title": "Haunted Dwelling",
+      "subtitle": "Elegiac Ghost Stories",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems explore abandoned, haunted houses as sites of elegiac mourning and spectral reminiscence.",
+      "top_keywords": "house, door, room, ghosts, wall, haunted, ghost, place, cellar, windows",
+      "canonical_title": "Haunted Dwelling",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "house",
+        "door",
+        "room",
+        "ghosts",
+        "wall",
+        "haunted",
+        "ghost"
+      ],
+      "literary_rationale": "The poems explore abandoned, haunted houses as sites of elegiac mourning and spectral reminiscence.",
+      "confidence": 0.92
+    },
+    "7": {
+      "facet_id": 6,
+      "short_title": "Storm Devotion",
+      "subtitle": "Natures Wrath & Sacred Faith",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems explore natural forces like wind and storm through a lens of religious reverence, blending sacred devotion with the power of nature.",
+      "top_keywords": "wind, rain, christus, storm, boom, winds, wind sad, wanderest, blows, sky",
+      "canonical_title": "Storm Devotion",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "wind",
+        "rain",
+        "christus",
+        "storm",
+        "boom",
+        "winds",
+        "wind sad"
+      ],
+      "literary_rationale": "The poems explore natural forces like wind and storm through a lens of religious reverence, blending sacred devotion with the power of nature.",
+      "confidence": 0.92
+    },
+    "8": {
+      "facet_id": 7,
+      "short_title": "Spring Devotion",
+      "subtitle": "Italianate Sonnets & Easter Renewal",
+      "category_type": "motif_imagery",
+      "rationale": "The poems celebrate spring's renewal and divine connection, featuring seasonal imagery and religious undertones.",
+      "top_keywords": "spring, april, sap, easter, year, birds, tulips, robin, flowers, narcissus",
+      "canonical_title": "Spring Devotion",
+      "primary_category": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "spring",
+        "april",
+        "sap",
+        "easter",
+        "year",
+        "birds",
+        "tulips"
+      ],
+      "literary_rationale": "The poems celebrate spring's renewal and divine connection, featuring seasonal imagery and religious undertones.",
+      "confidence": 0.92
+    },
+    "9": {
+      "facet_id": 8,
+      "short_title": "Lady Praise",
+      "subtitle": "Chivalric Elegy & Romantic Devotion",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems celebrate and mourn women with chivalric and romantic reverence, reflecting a motif of idealized feminine beauty and virtue.",
+      "top_keywords": "lady, faustine, huh, woman, marguerite, mary, young lady, girl, hair, mea",
+      "canonical_title": "Lady Praise",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "lady",
+        "faustine",
+        "huh",
+        "woman",
+        "marguerite",
+        "mary",
+        "young lady"
+      ],
+      "literary_rationale": "The poems celebrate and mourn women with chivalric and romantic reverence, reflecting a motif of idealized feminine beauty and virtue.",
+      "confidence": 0.92
+    },
+    "10": {
+      "facet_id": 9,
+      "short_title": "Avian Allegory",
+      "subtitle": "Faith & Nature Symbolism",
+      "category_type": "motif_imagery",
+      "rationale": "The poems use birds as symbols for spiritual and moral themes, reflecting sacred devotion and nature's divine order.",
+      "top_keywords": "bird, coo, nest, eagle, butterfly, wings, birds, blackbird, dove, robin",
+      "canonical_title": "Avian Allegory",
+      "primary_category": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "bird",
+        "coo",
+        "nest",
+        "eagle",
+        "butterfly",
+        "wings",
+        "birds"
+      ],
+      "literary_rationale": "The poems use birds as symbols for spiritual and moral themes, reflecting sacred devotion and nature's divine order.",
+      "confidence": 0.92
+    },
+    "11": {
+      "facet_id": 10,
+      "short_title": "Solar Devotions",
+      "subtitle": "Aesthetic Dawn & Sunset",
+      "category_type": "motif_imagery",
+      "rationale": "The poems celebrate the sun's daily cycle, emphasizing dawn and sunset as transformative moments in nature.",
+      "top_keywords": "osseo, sun, dawn, tods, sunset, evening, morning, noon, darkness, algonquin",
+      "canonical_title": "Solar Devotions",
+      "primary_category": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "osseo",
+        "sun",
+        "dawn",
+        "tods",
+        "sunset",
+        "evening",
+        "morning"
+      ],
+      "literary_rationale": "The poems celebrate the sun's daily cycle, emphasizing dawn and sunset as transformative moments in nature.",
+      "confidence": 0.92
+    },
+    "12": {
+      "facet_id": 11,
+      "short_title": "Divine Admonition",
+      "subtitle": "Religious Caution & Sin",
+      "category_type": "substantive_theme",
+      "rationale": "The poems explore religious themes of divine warning, sin, and redemption, featuring prominent religious figures and concepts.",
+      "top_keywords": "god, christ, lord, sin, rabbi, hell, gods, satan, angel, judas",
+      "canonical_title": "Divine Admonition",
+      "primary_category": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "god",
+        "christ",
+        "lord",
+        "sin",
+        "rabbi",
+        "hell",
+        "gods"
+      ],
+      "literary_rationale": "The poems explore religious themes of divine warning, sin, and redemption, featuring prominent religious figures and concepts.",
+      "confidence": 0.92
+    },
+    "13": {
+      "facet_id": 12,
+      "short_title": "Winter Solitude",
+      "subtitle": "Natures Silence & Spiritual Contemplation",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems explore winter's isolating beauty and its metaphorical depth in spiritual and existential reflection.",
+      "top_keywords": "snow, winter, dilly, icicle, frost, northland, wintah, winters, wen, den",
+      "canonical_title": "Winter Solitude",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "snow",
+        "winter",
+        "dilly",
+        "icicle",
+        "frost",
+        "northland",
+        "wintah"
+      ],
+      "literary_rationale": "The poems explore winter's isolating beauty and its metaphorical depth in spiritual and existential reflection.",
+      "confidence": 0.92
+    },
+    "14": {
+      "facet_id": 13,
+      "short_title": "Elegiac Mourning",
+      "subtitle": "Graveyard Poetics & Memento Mori",
+      "category_type": "substantive_theme",
+      "rationale": "The poems focus on death, graves, and mourning, reflecting themes of elegy and memento mori prevalent in the 1910s.",
+      "top_keywords": "dead, grave, death, tomb, dust, funeral, grief, memory, tears, rest",
+      "canonical_title": "Elegiac Mourning",
+      "primary_category": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "dead",
+        "grave",
+        "death",
+        "tomb",
+        "dust",
+        "funeral",
+        "grief"
+      ],
+      "literary_rationale": "The poems focus on death, graves, and mourning, reflecting themes of elegy and memento mori prevalent in the 1910s.",
+      "confidence": 0.92
+    },
+    "15": {
+      "facet_id": 14,
+      "short_title": "Old Man Satire",
+      "subtitle": "Edward Lears Absurdist Epitaphs",
+      "category_type": "thematic_candidate",
+      "rationale": "Edward Lear's poems satirize absurd and exaggerated scenarios involving elderly characters, reflecting Victorian social critique.",
+      "top_keywords": "person, snuffbox, conduct, derry, peru, nose, rushed, replied, ate, chickens",
+      "canonical_title": "Old Man Satire",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "person",
+        "snuffbox",
+        "conduct",
+        "derry",
+        "peru",
+        "nose",
+        "rushed"
+      ],
+      "literary_rationale": "Edward Lear's poems satirize absurd and exaggerated scenarios involving elderly characters, reflecting Victorian social critique.",
+      "confidence": 0.92
+    },
+    "16": {
+      "facet_id": 15,
+      "short_title": "Maritime Piloting",
+      "subtitle": "Oceanic Navigation & Nautical Leadership",
+      "category_type": "setting_subject",
+      "rationale": "Focuses on themes of maritime navigation, leadership, and the challenges faced by sailors and captains.",
+      "top_keywords": "ship, sea, sail, ships, sails, bay, sailors, captain, sword sea, boat",
+      "canonical_title": "Maritime Piloting",
+      "primary_category": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "ship",
+        "sea",
+        "sail",
+        "ships",
+        "sails",
+        "bay",
+        "sailors"
+      ],
+      "literary_rationale": "Focuses on themes of maritime navigation, leadership, and the challenges faced by sailors and captains.",
+      "confidence": 0.92
+    },
+    "17": {
+      "facet_id": 16,
+      "short_title": "Mythic Revolt",
+      "subtitle": "Shelleys Verse Tragedy & Hemans Humanism",
+      "category_type": "substantive_theme",
+      "rationale": "Focuses on Shelley's mythic rebellion and Hemans' exploration of human spirit, blood, and light.",
+      "top_keywords": "human, blood, spirit, heaven, light, air, young, romney, oer, lips",
+      "canonical_title": "Mythic Revolt",
+      "primary_category": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "human",
+        "blood",
+        "spirit",
+        "heaven",
+        "light",
+        "air",
+        "young"
+      ],
+      "literary_rationale": "Focuses on Shelley's mythic rebellion and Hemans' exploration of human spirit, blood, and light.",
+      "confidence": 0.92
+    },
+    "18": {
+      "facet_id": 17,
+      "short_title": "Christmas Bells",
+      "subtitle": "Lyricism & Holiday Merriment",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems celebrate Christmas through joyful bells and music, reflecting holiday merriment and cultural traditions.",
+      "top_keywords": "christmas, bells, noel, joseph, bell, dancer, chimes, wid, banjo, deys",
+      "canonical_title": "Christmas Bells",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "christmas",
+        "bells",
+        "noel",
+        "joseph",
+        "bell",
+        "dancer",
+        "chimes"
+      ],
+      "literary_rationale": "The poems celebrate Christmas through joyful bells and music, reflecting holiday merriment and cultural traditions.",
+      "confidence": 0.92
+    },
+    "19": {
+      "facet_id": 18,
+      "short_title": "Summer Devotions",
+      "subtitle": "Italianate Sonnets & Natural Reverie",
+      "category_type": "setting_subject",
+      "rationale": "The poems celebrate summer's magic, blue skies, and natural elements, blending sacred devotion with Italianate sonnet forms.",
+      "top_keywords": "summer, june, winter, swallow, summer sea, summers, hot, blue, sun, bee",
+      "canonical_title": "Summer Devotions",
+      "primary_category": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "summer",
+        "june",
+        "winter",
+        "swallow",
+        "summer sea",
+        "summers",
+        "hot"
+      ],
+      "literary_rationale": "The poems celebrate summer's magic, blue skies, and natural elements, blending sacred devotion with Italianate sonnet forms.",
+      "confidence": 0.92
+    },
+    "20": {
+      "facet_id": 19,
+      "short_title": "Dream Visions",
+      "subtitle": "Aesthetic Dreamscape & Psychological Portraiture",
+      "category_type": "thematic_candidate",
+      "rationale": "The cluster centers on dream-themed poems exploring psychological and aesthetic realms, featuring prominent authors like Poe and Dunbar.",
+      "top_keywords": "dream, dreams, mandy lou, dye, lou, mandy, dreamed, whaih, fades dream, dreamer",
+      "canonical_title": "Dream Visions",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "dream",
+        "dreams",
+        "mandy lou",
+        "dye",
+        "lou",
+        "mandy",
+        "dreamed"
+      ],
+      "literary_rationale": "The cluster centers on dream-themed poems exploring psychological and aesthetic realms, featuring prominent authors like Poe and Dunbar.",
+      "confidence": 0.92
+    },
+    "21": {
+      "facet_id": 20,
+      "short_title": "Rose Devotion",
+      "subtitle": "Italianate Sonnets & Sacred Imagery",
+      "category_type": "substantive_theme",
+      "rationale": "The poems center on the rose as a symbol of devotion and beauty, reflecting Italianate sonnet traditions and sacred imagery.",
+      "top_keywords": "roses, rose, sings roses, rose thats, bird sings, red rose, rose white, white garden, red roses, guendolen",
+      "canonical_title": "Rose Devotion",
+      "primary_category": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "roses",
+        "rose",
+        "sings roses",
+        "rose thats",
+        "bird sings",
+        "red rose",
+        "rose white"
+      ],
+      "literary_rationale": "The poems center on the rose as a symbol of devotion and beauty, reflecting Italianate sonnet traditions and sacred imagery.",
+      "confidence": 0.92
+    },
+    "22": {
+      "facet_id": 21,
+      "short_title": "Woodland Devotion",
+      "subtitle": "Italianate Sonnets & Nature Mysticism",
+      "category_type": "setting_subject",
+      "rationale": "The poems focus on sacred devotion through nature imagery, particularly trees and woods, reflecting Italianate sonnet traditions and mystical connections.",
+      "top_keywords": "tree, maple, trees, woods, leaves, boughs, green, llewellyn, roots, wood",
+      "canonical_title": "Woodland Devotion",
+      "primary_category": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "tree",
+        "maple",
+        "trees",
+        "woods",
+        "leaves",
+        "boughs",
+        "green"
+      ],
+      "literary_rationale": "The poems focus on sacred devotion through nature imagery, particularly trees and woods, reflecting Italianate sonnet traditions and mystical connections.",
+      "confidence": 0.92
+    },
+    "23": {
+      "facet_id": 22,
+      "short_title": "Spoon River Epitaphs",
+      "subtitle": "Midwestern Monologues & Social Commentary",
+      "category_type": "setting_subject",
+      "rationale": "The poems focus on vernacular monologues set in Midwestern towns, critiquing social and economic issues.",
+      "top_keywords": "spoon, spoon river, county, peoria, money, rev, river, judge, peet, advised",
+      "canonical_title": "Spoon River Epitaphs",
+      "primary_category": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "spoon",
+        "spoon river",
+        "county",
+        "peoria",
+        "money",
+        "rev",
+        "river"
+      ],
+      "literary_rationale": "The poems focus on vernacular monologues set in Midwestern towns, critiquing social and economic issues.",
+      "confidence": 0.92
+    },
+    "24": {
+      "facet_id": 23,
+      "short_title": "Arthurian Romance",
+      "subtitle": "Chivalric Myth And Medieval Kingship",
+      "category_type": "motif_imagery",
+      "rationale": "The poems focus on medieval chivalric figures like Lancelot and King Arthur, emphasizing themes of courtly love and knightly honor.",
+      "top_keywords": "king, sigurd, kings, knight, hall, queen, lord, lancelot, sword, gold",
+      "canonical_title": "Arthurian Romance",
+      "primary_category": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "king",
+        "sigurd",
+        "kings",
+        "knight",
+        "hall",
+        "queen",
+        "lord"
+      ],
+      "literary_rationale": "The poems focus on medieval chivalric figures like Lancelot and King Arthur, emphasizing themes of courtly love and knightly honor.",
+      "confidence": 0.92
+    },
+    "25": {
+      "facet_id": 24,
+      "short_title": "Divine Soliloquy",
+      "subtitle": "Prayer & Spiritual Solitude",
+      "category_type": "substantive_theme",
+      "rationale": "The cluster emphasizes intimate prayer and spiritual contemplation, reflecting personal faith and existential struggle.",
+      "top_keywords": "prayer, howdy, bettah, yosef, ike, pray, god, grin, beggar, hunger",
+      "canonical_title": "Divine Soliloquy",
+      "primary_category": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "prayer",
+        "howdy",
+        "bettah",
+        "yosef",
+        "ike",
+        "pray",
+        "god"
+      ],
+      "literary_rationale": "The cluster emphasizes intimate prayer and spiritual contemplation, reflecting personal faith and existential struggle.",
+      "confidence": 0.92
+    },
+    "26": {
+      "facet_id": 25,
+      "short_title": "Italian Tragedy",
+      "subtitle": "Verse Lament & Mythic Drama",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems evoke themes of Italian historical and mythic tragedy, focusing on fallen glory and national lament.",
+      "top_keywords": "beatrice, pro, rome, gon, elm, lucretia, een, oer, scene, vit",
+      "canonical_title": "Italian Tragedy",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "beatrice",
+        "pro",
+        "rome",
+        "gon",
+        "elm",
+        "lucretia",
+        "een"
+      ],
+      "literary_rationale": "The poems evoke themes of Italian historical and mythic tragedy, focusing on fallen glory and national lament.",
+      "confidence": 0.92
+    },
+    "27": {
+      "facet_id": 26,
+      "short_title": "Vanity And Reason",
+      "subtitle": "Wisdom And Mortality",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems explore themes of vanity, wisdom, and the transient nature of life, reflecting on human folly and mortality.",
+      "top_keywords": "fiddler, vanity vanities, vanities, prudence, fates, lifes, reason, wear mask, wisdom, drink",
+      "canonical_title": "Vanity And Reason",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "fiddler",
+        "vanity vanities",
+        "vanities",
+        "prudence",
+        "fates",
+        "lifes",
+        "reason"
+      ],
+      "literary_rationale": "The poems explore themes of vanity, wisdom, and the transient nature of life, reflecting on human folly and mortality.",
+      "confidence": 0.92
+    },
+    "28": {
+      "facet_id": 27,
+      "short_title": "Sleeping Solace",
+      "subtitle": "Aesthetic Personas & Decadence",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems explore sleep as a balm for sorrow and a refuge from life's turmoil, reflecting aesthetic and decadent themes.",
+      "top_keywords": "sleep, sleep comes, wake, comes soothe, ere sleep, malise, dreams, awake, gentle sleep, sleeping",
+      "canonical_title": "Sleeping Solace",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "sleep",
+        "sleep comes",
+        "wake",
+        "comes soothe",
+        "ere sleep",
+        "malise",
+        "dreams"
+      ],
+      "literary_rationale": "The poems explore sleep as a balm for sorrow and a refuge from life's turmoil, reflecting aesthetic and decadent themes.",
+      "confidence": 0.92
+    },
+    "29": {
+      "facet_id": 28,
+      "short_title": "Poets Artisan",
+      "subtitle": "Vernacular Monologue & Self-Reflection",
+      "category_type": "thematic_candidate",
+      "rationale": "Focuses on poets' self-reflection and the nature of poetry, emphasizing vernacular monologues and personal artistic identity.",
+      "top_keywords": "letter, poet, small, poets, eugene, teresa, greek, crispin, poetry, artist",
+      "canonical_title": "Poets Artisan",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "letter",
+        "poet",
+        "small",
+        "poets",
+        "eugene",
+        "teresa",
+        "greek"
+      ],
+      "literary_rationale": "Focuses on poets' self-reflection and the nature of poetry, emphasizing vernacular monologues and personal artistic identity.",
+      "confidence": 0.92
+    },
+    "30": {
+      "facet_id": 29,
+      "short_title": "Erotic Lyrical Love",
+      "subtitle": "Romantic Intimacy & Desire",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems focus on the intimate and passionate expressions of love, emphasizing physical and emotional intimacy.",
+      "top_keywords": "loves, love, lovahs, ladys lips, jump, lips, kiss, love speak, lovers, lane",
+      "canonical_title": "Erotic Lyrical Love",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "loves",
+        "love",
+        "lovahs",
+        "ladys lips",
+        "jump",
+        "lips",
+        "kiss"
+      ],
+      "literary_rationale": "The poems focus on the intimate and passionate expressions of love, emphasizing physical and emotional intimacy.",
+      "confidence": 0.92
+    },
+    "31": {
+      "facet_id": 30,
+      "short_title": "Autumnal Lament",
+      "subtitle": "Seasonal Elegy & Italianate Sonnets",
+      "category_type": "substantive_theme",
+      "rationale": "The poems evoke autumn's melancholy through seasonal imagery and sonnet form, reflecting themes of aging and mortality.",
+      "top_keywords": "autumn, november, october, leaves, song autumn, autumnal, year, sing song, yellow, trees",
+      "canonical_title": "Autumnal Lament",
+      "primary_category": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "autumn",
+        "november",
+        "october",
+        "leaves",
+        "song autumn",
+        "autumnal",
+        "year"
+      ],
+      "literary_rationale": "The poems evoke autumn's melancholy through seasonal imagery and sonnet form, reflecting themes of aging and mortality.",
+      "confidence": 0.92
+    },
+    "32": {
+      "facet_id": 31,
+      "short_title": "Whitmanesque Comradeship",
+      "subtitle": "Democratic Soul & Comradeship In Fate",
+      "category_type": "setting_subject",
+      "rationale": "The poems evoke a profound sense of maritime yearning and coastal solitude, emphasizing the sea's vastness and its emotional resonance.",
+      "top_keywords": "sea, waves, tide, sand, ocean, fish, sail, waters, shore, shores",
+      "canonical_title": "Whitmanesque Comradeship",
+      "primary_category": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "sea",
+        "waves",
+        "tide",
+        "sand",
+        "ocean",
+        "fish",
+        "sail"
+      ],
+      "literary_rationale": "The poems evoke a profound sense of maritime yearning and coastal solitude, emphasizing the sea's vastness and its emotional resonance.",
+      "confidence": 0.92
+    },
+    "33": {
+      "facet_id": 32,
+      "short_title": "Youthful Contemplation",
+      "subtitle": "Age Reflections & Memento Mori",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems explore the themes of youth, aging, and the transient nature of life, reflecting on personal growth and mortality.",
+      "top_keywords": "youth, age, years, phyllis, young, youths, youth age, present, agittin, memento mori",
+      "canonical_title": "Youthful Contemplation",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "youth",
+        "age",
+        "years",
+        "phyllis",
+        "young",
+        "youths",
+        "youth age"
+      ],
+      "literary_rationale": "The poems explore the themes of youth, aging, and the transient nature of life, reflecting on personal growth and mortality.",
+      "confidence": 0.92
+    },
+    "34": {
+      "facet_id": 33,
+      "short_title": "Lunar Portraiture",
+      "subtitle": "Aesthetic Persona & Decadence",
+      "category_type": "motif_imagery",
+      "rationale": "The cluster focuses on poetic depictions of the moon, emphasizing aesthetic and decadent themes.",
+      "top_keywords": "moon, robartes, comin moon, comin, moons, gorham, john gorham, crescent, waning moon, wayland",
+      "canonical_title": "Lunar Portraiture",
+      "primary_category": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "moon",
+        "robartes",
+        "comin moon",
+        "comin",
+        "moons",
+        "gorham",
+        "john gorham"
+      ],
+      "literary_rationale": "The cluster focuses on poetic depictions of the moon, emphasizing aesthetic and decadent themes.",
+      "confidence": 0.92
+    },
+    "35": {
+      "facet_id": 34,
+      "short_title": "Celestial Lyricism",
+      "subtitle": "Spiritual Illumination & Inner Light",
+      "category_type": "substantive_theme",
+      "rationale": "The poems explore themes of spiritual enlightenment and the interplay between the mind, body, and soul through celestial imagery.",
+      "top_keywords": "flame, stars, spirit, light, mind, body, sky, drops, sun stars, wonderful",
+      "canonical_title": "Celestial Lyricism",
+      "primary_category": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "flame",
+        "stars",
+        "spirit",
+        "light",
+        "mind",
+        "body",
+        "sky"
+      ],
+      "literary_rationale": "The poems explore themes of spiritual enlightenment and the interplay between the mind, body, and soul through celestial imagery.",
+      "confidence": 0.92
+    },
+    "36": {
+      "facet_id": 35,
+      "short_title": "Floral Devotion",
+      "subtitle": "Garden Imagery & Sacred Giving",
+      "category_type": "motif_imagery",
+      "rationale": "The poems emphasize floral imagery and the act of gift-giving as sacred expressions of devotion and love.",
+      "top_keywords": "garden, flowers, flower, hibiscus, violets, hoop, salvia, stella, bring flowers, basket",
+      "canonical_title": "Floral Devotion",
+      "primary_category": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "garden",
+        "flowers",
+        "flower",
+        "hibiscus",
+        "violets",
+        "hoop",
+        "salvia"
+      ],
+      "literary_rationale": "The poems emphasize floral imagery and the act of gift-giving as sacred expressions of devotion and love.",
+      "confidence": 0.92
+    },
+    "37": {
+      "facet_id": 36,
+      "short_title": "Epping Satire",
+      "subtitle": "Hoods Realist Epitaphs & Rural Humor",
+      "category_type": "thematic_candidate",
+      "rationale": "Focuses on Thomas Hood's satirical rural scenes and epitaphs, capturing 1910s realist and humorous social commentary.",
+      "top_keywords": "dont, hes, hed, dog, yer, didnt, aint, ive, thats, ill",
+      "canonical_title": "Epping Satire",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "dont",
+        "hes",
+        "hed",
+        "dog",
+        "yer",
+        "didnt",
+        "aint"
+      ],
+      "literary_rationale": "Focuses on Thomas Hood's satirical rural scenes and epitaphs, capturing 1910s realist and humorous social commentary.",
+      "confidence": 0.92
+    },
+    "38": {
+      "facet_id": 37,
+      "short_title": "Romantic Parting",
+      "subtitle": "Loves Farewell And Loss",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems explore themes of love, loss, and farewell, emphasizing emotional depth and the pain of separation.",
+      "top_keywords": "love, loves, felise, lips, forget, lover, loved, years, kisses, lovers",
+      "canonical_title": "Romantic Parting",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "love",
+        "loves",
+        "felise",
+        "lips",
+        "forget",
+        "lover",
+        "loved"
+      ],
+      "literary_rationale": "The poems explore themes of love, loss, and farewell, emphasizing emotional depth and the pain of separation.",
+      "confidence": 0.92
+    },
+    "39": {
+      "facet_id": 38,
+      "short_title": "Temporal Reflections",
+      "subtitle": "Poetic Meditation On Times Passage",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems focus on the fleeting nature of time, using motifs like years, anniversaries, and temporal progression.",
+      "top_keywords": "year, years, year thats, yesterday, year ago, ago, today, remember, ergo, yesterday today",
+      "canonical_title": "Temporal Reflections",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "year",
+        "years",
+        "year thats",
+        "yesterday",
+        "year ago",
+        "ago",
+        "today"
+      ],
+      "literary_rationale": "The poems focus on the fleeting nature of time, using motifs like years, anniversaries, and temporal progression.",
+      "confidence": 0.92
+    },
+    "40": {
+      "facet_id": 39,
+      "short_title": "Savage Hunt",
+      "subtitle": "Realist Epitaphs & Wilderness Pursuit",
+      "category_type": "setting_subject",
+      "rationale": "The motif of the wild hunt and natural predators reflects realist themes of survival and social critique through nature imagery.",
+      "top_keywords": "wolf, dustman, brudder, possum, door, run, better run, forest, deer, hill",
+      "canonical_title": "Savage Hunt",
+      "primary_category": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "wolf",
+        "dustman",
+        "brudder",
+        "possum",
+        "door",
+        "run",
+        "better run"
+      ],
+      "literary_rationale": "The motif of the wild hunt and natural predators reflects realist themes of survival and social critique through nature imagery.",
+      "confidence": 0.92
+    },
+    "41": {
+      "facet_id": 40,
+      "short_title": "American Patriotism",
+      "subtitle": "Whitmans Vision & Frontier Ideals",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems emphasize themes of American identity, patriotism, and the pioneering spirit, centered around Whitman's vision of a unified nation.",
+      "top_keywords": "states, america, hampshire, lands, announce, served, persons, idea, american, real",
+      "canonical_title": "American Patriotism",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "states",
+        "america",
+        "hampshire",
+        "lands",
+        "announce",
+        "served",
+        "persons"
+      ],
+      "literary_rationale": "The poems emphasize themes of American identity, patriotism, and the pioneering spirit, centered around Whitman's vision of a unified nation.",
+      "confidence": 0.92
+    },
+    "42": {
+      "facet_id": 41,
+      "short_title": "Home Lament",
+      "subtitle": "Domestic Longing & Farewell",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems express profound themes of homecoming, familial longing, and farewell, anchored by Hemans' works from the 1820s.",
+      "top_keywords": "home, agnes, boys home, lullaby, farewell, hushaby, return, brother, goodbye, gone home",
+      "canonical_title": "Home Lament",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "home",
+        "agnes",
+        "boys home",
+        "lullaby",
+        "farewell",
+        "hushaby",
+        "return"
+      ],
+      "literary_rationale": "The poems express profound themes of homecoming, familial longing, and farewell, anchored by Hemans' works from the 1820s.",
+      "confidence": 0.92
+    },
+    "43": {
+      "facet_id": 42,
+      "short_title": "Romantic Woe",
+      "subtitle": "Loves Suffering And Devotion",
+      "category_type": "substantive_theme",
+      "rationale": "The poems emphasize themes of passionate love and its attendant sorrows, reflecting the Romantic era's focus on emotional intensity and personal suffering.",
+      "top_keywords": "love, woe love, loved, kiss, loves, huh, blame, lover, theei, single",
+      "canonical_title": "Romantic Woe",
+      "primary_category": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "love",
+        "woe love",
+        "loved",
+        "kiss",
+        "loves",
+        "huh",
+        "blame"
+      ],
+      "literary_rationale": "The poems emphasize themes of passionate love and its attendant sorrows, reflecting the Romantic era's focus on emotional intensity and personal suffering.",
+      "confidence": 0.92
+    },
+    "44": {
+      "facet_id": 43,
+      "short_title": "Spoon River Epitaphs",
+      "subtitle": "Midwestern Realism & Rural Tragedy",
+      "category_type": "setting_subject",
+      "rationale": "The poems focus on Midwestern characters and their poignant life stories through epitaphs, reflecting rural realism and tragedy.",
+      "top_keywords": "james, married, elmer, yer, cedar tree, jake, spoon river, spoon, aint, daniel",
+      "canonical_title": "Spoon River Epitaphs",
+      "primary_category": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "james",
+        "married",
+        "elmer",
+        "yer",
+        "cedar tree",
+        "jake",
+        "spoon river"
+      ],
+      "literary_rationale": "The poems focus on Midwestern characters and their poignant life stories through epitaphs, reflecting rural realism and tragedy.",
+      "confidence": 0.92
+    },
+    "45": {
+      "facet_id": 44,
+      "short_title": "Infantile Lyrical",
+      "subtitle": "Childhood Innocence & Playful Verse",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems focus on the innocence and playfulness of childhood, using endearing language and playful tone.",
+      "top_keywords": "liza, lil, pierrot, baby, wee, lamb, bye, shuteye, dearie, babe",
+      "canonical_title": "Infantile Lyrical",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "liza",
+        "lil",
+        "pierrot",
+        "baby",
+        "wee",
+        "lamb",
+        "bye"
+      ],
+      "literary_rationale": "The poems focus on the innocence and playfulness of childhood, using endearing language and playful tone.",
+      "confidence": 0.92
+    },
+    "46": {
+      "facet_id": 45,
+      "short_title": "Eulogic Desolation",
+      "subtitle": "Elegiac Mourning & Desolate Landscapes",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems evoke a sense of loss and desolation, reflecting themes of elegiac mourning and bleak natural settings.",
+      "top_keywords": "return, lyonnesse, eulalie, desert meet, unknown, wonderland, trodden, sky, upturnd faces, voice loved",
+      "canonical_title": "Eulogic Desolation",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "return",
+        "lyonnesse",
+        "eulalie",
+        "desert meet",
+        "unknown",
+        "wonderland",
+        "trodden"
+      ],
+      "literary_rationale": "The poems evoke a sense of loss and desolation, reflecting themes of elegiac mourning and bleak natural settings.",
+      "confidence": 0.92
+    },
+    "47": {
+      "facet_id": 46,
+      "short_title": "Hiawatha Cycle",
+      "subtitle": "Longfellows Native American Epic",
+      "category_type": "thematic_candidate",
+      "rationale": "The cluster is dominated by Longfellow's 'The Song of Hiawatha', featuring distinctive vocabulary and Native American motifs.",
+      "top_keywords": "hiawatha, wigwam, paupukkeewis, minnehaha, chibiabos, water, hiawathas, wampum, lodge, iagoo",
+      "canonical_title": "Hiawatha Cycle",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "hiawatha",
+        "wigwam",
+        "paupukkeewis",
+        "minnehaha",
+        "chibiabos",
+        "water",
+        "hiawathas"
+      ],
+      "literary_rationale": "The cluster is dominated by Longfellow's 'The Song of Hiawatha', featuring distinctive vocabulary and Native American motifs.",
+      "confidence": 0.92
+    },
+    "48": {
+      "facet_id": 47,
+      "short_title": "Hopeful Pastoral",
+      "subtitle": "Seasonal Joy & Despair",
+      "category_type": "motif_imagery",
+      "rationale": "The poems emphasize seasonal pastoral themes, focusing on hope, joy, and the transient nature of happiness.",
+      "top_keywords": "hope, joys, white poppy, joy, skylarks wing, skylarks, hastens, weep, happiest, despair",
+      "canonical_title": "Hopeful Pastoral",
+      "primary_category": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "hope",
+        "joys",
+        "white poppy",
+        "joy",
+        "skylarks wing",
+        "skylarks",
+        "hastens"
+      ],
+      "literary_rationale": "The poems emphasize seasonal pastoral themes, focusing on hope, joy, and the transient nature of happiness.",
+      "confidence": 0.92
+    },
+    "49": {
+      "facet_id": 48,
+      "short_title": "Village Tragedy",
+      "subtitle": "Local Realism & Rural Despair",
+      "category_type": "thematic_candidate",
+      "rationale": "The poems depict small-town and rural tragedies, focusing on personal and communal despair.",
+      "top_keywords": "ford, johnnie, paul, widow, lazarus, dont, mary, martha, mis, willy",
+      "canonical_title": "Village Tragedy",
+      "primary_category": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "ford",
+        "johnnie",
+        "paul",
+        "widow",
+        "lazarus",
+        "dont",
+        "mary"
+      ],
+      "literary_rationale": "The poems depict small-town and rural tragedies, focusing on personal and communal despair.",
+      "confidence": 0.92
+    },
+    "50": {
+      "facet_id": 49,
+      "short_title": "Heavenly Invocation",
+      "subtitle": "Spiritual Quest & Divine Communication",
+      "category_type": "substantive_theme",
+      "rationale": "The poems invoke spiritual realms and seek divine answers, reflecting a thematic focus on heavenly communication and visionary quests.",
+      "top_keywords": "graham, souls, heavenly, heaven, heavens, voice, answer, spirits, spirit, skies",
+      "canonical_title": "Heavenly Invocation",
+      "primary_category": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "graham",
+        "souls",
+        "heavenly",
+        "heaven",
+        "heavens",
+        "voice",
+        "answer"
+      ],
+      "literary_rationale": "The poems invoke spiritual realms and seek divine answers, reflecting a thematic focus on heavenly communication and visionary quests.",
+      "confidence": 0.92
+    }
+  },
+  "detm_topics": {
+    "T01": {
+      "topic_id": "T01",
+      "raw_id": 0,
+      "canonical_title": "Sensory Color & Verdant Nature",
+      "short_title": "Sensory Color & Verdant Nature",
+      "subtitle": "Sensory Color & Verdant Nature & Diachronic Drift",
+      "primary_category": "motif_imagery",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "sweet",
+        "fair",
+        "bright",
+        "green",
+        "white",
+        "golden",
+        "red"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in sensory color & verdant nature.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in sensory color & verdant nature.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "sweet",
+        "fair",
+        "bright",
+        "green",
+        "white",
+        "golden"
+      ],
+      "late_words_1920s": [
+        "sweet",
+        "fair",
+        "white",
+        "green",
+        "bright",
+        "red"
+      ],
+      "emerging_words": [
+        "white",
+        "red",
+        "rose",
+        "blue",
+        "gold"
+      ],
+      "declining_words": [
+        "fair",
+        "bright",
+        "sweet",
+        "soft",
+        "clear"
+      ]
+    },
+    "T02": {
+      "topic_id": "T02",
+      "raw_id": 1,
+      "canonical_title": "Chivalric Romance & Verse Saga",
+      "short_title": "Chivalric Romance & Verse Saga",
+      "subtitle": "Chivalric Romance & Verse Saga & Diachronic Drift",
+      "primary_category": "style_register",
+      "category_type": "style_register",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "king",
+        "hand",
+        "son",
+        "sword",
+        "knight",
+        "land",
+        "hall"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in chivalric romance & verse saga.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in chivalric romance & verse saga.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "king",
+        "hand",
+        "son",
+        "sword",
+        "knight",
+        "land"
+      ],
+      "late_words_1920s": [
+        "king",
+        "hand",
+        "son",
+        "sword",
+        "knight",
+        "land"
+      ],
+      "emerging_words": [
+        "king",
+        "hand",
+        "sword",
+        "son",
+        "brother"
+      ],
+      "declining_words": [
+        "tale",
+        "hall",
+        "foe",
+        "court",
+        "band"
+      ]
+    },
+    "T03": {
+      "topic_id": "T03",
+      "raw_id": 2,
+      "canonical_title": "Domestic Affection, Childhood & Maternal Ties",
+      "short_title": "Domestic Affection, Childhood & Maternal Ties",
+      "subtitle": "Domestic Affection, Childhood & Maternal Ties & Diachronic Drift",
+      "primary_category": "motif_imagery",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "child",
+        "mother",
+        "young",
+        "friend",
+        "happy",
+        "art",
+        "woman"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in domestic affection, childhood & maternal ties.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in domestic affection, childhood & maternal ties.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "child",
+        "mother",
+        "young",
+        "friend",
+        "happy",
+        "art"
+      ],
+      "late_words_1920s": [
+        "child",
+        "mother",
+        "young",
+        "friend",
+        "happy",
+        "woman"
+      ],
+      "emerging_words": [
+        "good",
+        "child",
+        "mother",
+        "woman",
+        "boy"
+      ],
+      "declining_words": [
+        "art",
+        "gentle",
+        "happy",
+        "fond",
+        "bride"
+      ]
+    },
+    "T04": {
+      "topic_id": "T04",
+      "raw_id": 3,
+      "canonical_title": "Vernacular Portraiture & Antique Vignettes",
+      "short_title": "Vernacular Portraiture & Antique Vignettes",
+      "subtitle": "Vernacular Portraiture & Antique Vignettes & Diachronic Drift",
+      "primary_category": "motif_imagery",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "old",
+        "new",
+        "small",
+        "quaint",
+        "gay",
+        "play",
+        "young"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in vernacular portraiture & antique vignettes.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in vernacular portraiture & antique vignettes.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "old",
+        "new",
+        "small",
+        "quaint",
+        "gay",
+        "play"
+      ],
+      "late_words_1920s": [
+        "old",
+        "new",
+        "small",
+        "quaint",
+        "gay",
+        "play"
+      ],
+      "emerging_words": [
+        "old",
+        "new",
+        "small",
+        "big",
+        "brown"
+      ],
+      "declining_words": [
+        "stately",
+        "ancient",
+        "goodly",
+        "royal",
+        "festal"
+      ]
+    },
+    "T05": {
+      "topic_id": "T05",
+      "raw_id": 4,
+      "canonical_title": "Maritime Shore & Coastal Solace",
+      "short_title": "Maritime Shore & Coastal Solace",
+      "subtitle": "Maritime Shore & Coastal Solace & Diachronic Drift",
+      "primary_category": "setting_subject",
+      "category_type": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "wave",
+        "rest",
+        "shore",
+        "land",
+        "peace",
+        "free",
+        "wing"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in maritime shore & coastal solace.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in maritime shore & coastal solace.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "wave",
+        "rest",
+        "shore",
+        "mountain",
+        "land",
+        "wing"
+      ],
+      "late_words_1920s": [
+        "rest",
+        "wave",
+        "peace",
+        "land",
+        "shore",
+        "free"
+      ],
+      "emerging_words": [
+        "rest",
+        "peace",
+        "free",
+        "land",
+        "return"
+      ],
+      "declining_words": [
+        "mountain",
+        "wave",
+        "midst",
+        "shore",
+        "lone"
+      ]
+    },
+    "T06": {
+      "topic_id": "T06",
+      "raw_id": 5,
+      "canonical_title": "Mortal Transience, Grave & Somber Horizons",
+      "short_title": "Mortal Transience, Grave & Somber Horizons",
+      "subtitle": "Mortal Transience, Grave & Somber Horizons & Diachronic Drift",
+      "primary_category": "substantive_theme",
+      "category_type": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "place",
+        "face",
+        "end",
+        "sight",
+        "grave",
+        "shadow",
+        "spread"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in mortal transience, grave & somber horizons.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in mortal transience, grave & somber horizons.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "place",
+        "face",
+        "end",
+        "sight",
+        "grave",
+        "spread"
+      ],
+      "late_words_1920s": [
+        "place",
+        "face",
+        "end",
+        "sight",
+        "grave",
+        "shadow"
+      ],
+      "emerging_words": [
+        "end",
+        "place",
+        "face",
+        "room",
+        "wall"
+      ],
+      "declining_words": [
+        "spread",
+        "form",
+        "cast",
+        "shape",
+        "grave"
+      ]
+    },
+    "T07": {
+      "topic_id": "T07",
+      "raw_id": 6,
+      "canonical_title": "Narrative Memory, Song & Pastoral Return",
+      "short_title": "Narrative Memory, Song & Pastoral Return",
+      "subtitle": "Narrative Memory, Song & Pastoral Return & Diachronic Drift",
+      "primary_category": "substantive_theme",
+      "category_type": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "tell",
+        "find",
+        "hear",
+        "sing",
+        "forget",
+        "leave",
+        "bring"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in narrative memory, song & pastoral return.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in narrative memory, song & pastoral return.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "tell",
+        "find",
+        "hear",
+        "sing",
+        "leave",
+        "forget"
+      ],
+      "late_words_1920s": [
+        "tell",
+        "find",
+        "hear",
+        "sing",
+        "forget",
+        "leave"
+      ],
+      "emerging_words": [
+        "find",
+        "tell",
+        "know",
+        "forget",
+        "ask"
+      ],
+      "declining_words": [
+        "hear",
+        "teach",
+        "bid",
+        "send",
+        "bend"
+      ]
+    },
+    "T08": {
+      "topic_id": "T08",
+      "raw_id": 7,
+      "canonical_title": "Lyrical Atmosphere, Spring Breeze & Music",
+      "short_title": "Lyrical Atmosphere, Spring Breeze & Music",
+      "subtitle": "Lyrical Atmosphere, Spring Breeze & Music & Diachronic Drift",
+      "primary_category": "motif_imagery",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "light",
+        "air",
+        "wind",
+        "sound",
+        "music",
+        "tear",
+        "spring"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in lyrical atmosphere, spring breeze & music.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in lyrical atmosphere, spring breeze & music.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "light",
+        "air",
+        "wind",
+        "sound",
+        "music",
+        "tear"
+      ],
+      "late_words_1920s": [
+        "light",
+        "air",
+        "wind",
+        "sound",
+        "music",
+        "spring"
+      ],
+      "emerging_words": [
+        "wind",
+        "light",
+        "spring",
+        "snow",
+        "night"
+      ],
+      "declining_words": [
+        "sound",
+        "tear",
+        "flow",
+        "gleam",
+        "beam"
+      ]
+    },
+    "T09": {
+      "topic_id": "T09",
+      "raw_id": 8,
+      "canonical_title": "Dialect, Colloquial Voice & Hearth Vignettes",
+      "short_title": "Dialect, Colloquial Voice & Hearth Vignettes",
+      "subtitle": "Dialect, Colloquial Voice & Hearth Vignettes & Diachronic Drift",
+      "primary_category": "style_register",
+      "category_type": "style_register",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "good",
+        "think",
+        "little",
+        "want",
+        "mean",
+        "sort",
+        "talk"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in dialect, colloquial voice & hearth vignettes.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in dialect, colloquial voice & hearth vignettes.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "good",
+        "think",
+        "little",
+        "mean",
+        "want",
+        "sort"
+      ],
+      "late_words_1920s": [
+        "little",
+        "good",
+        "think",
+        "want",
+        "sort",
+        "mean"
+      ],
+      "emerging_words": [
+        "little",
+        "want",
+        "big",
+        "tew",
+        "fur"
+      ],
+      "declining_words": [
+        "good",
+        "mean",
+        "care",
+        "thing",
+        "work"
+      ]
+    },
+    "T10": {
+      "topic_id": "T10",
+      "raw_id": 9,
+      "canonical_title": "Dynamic Motion, Cyclical Passage & Ascent",
+      "short_title": "Dynamic Motion, Cyclical Passage & Ascent",
+      "subtitle": "Dynamic Motion, Cyclical Passage & Ascent & Diachronic Drift",
+      "primary_category": "motif_imagery",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "come",
+        "let",
+        "stand",
+        "grow",
+        "rise",
+        "turn",
+        "fall"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in dynamic motion, cyclical passage & ascent.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in dynamic motion, cyclical passage & ascent.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "come",
+        "let",
+        "stand",
+        "grow",
+        "rise",
+        "turn"
+      ],
+      "late_words_1920s": [
+        "come",
+        "let",
+        "grow",
+        "stand",
+        "rise",
+        "turn"
+      ],
+      "emerging_words": [
+        "come",
+        "run",
+        "grow",
+        "bring",
+        "eat"
+      ],
+      "declining_words": [
+        "stand",
+        "rise",
+        "let",
+        "fall",
+        "sit"
+      ]
+    },
+    "T11": {
+      "topic_id": "T11",
+      "raw_id": 10,
+      "canonical_title": "Pastoral Topography, Forest, River & Hills",
+      "short_title": "Pastoral Topography, Forest, River & Hills",
+      "subtitle": "Pastoral Topography, Forest, River & Hills & Diachronic Drift",
+      "primary_category": "setting_subject",
+      "category_type": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "sea",
+        "wind",
+        "wood",
+        "tree",
+        "river",
+        "hill",
+        "water"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in pastoral topography, forest, river & hills.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in pastoral topography, forest, river & hills.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "sea",
+        "wind",
+        "wood",
+        "tree",
+        "river",
+        "hill"
+      ],
+      "late_words_1920s": [
+        "sea",
+        "wind",
+        "tree",
+        "wood",
+        "river",
+        "hill"
+      ],
+      "emerging_words": [
+        "wind",
+        "sea",
+        "tree",
+        "rain",
+        "black"
+      ],
+      "declining_words": [
+        "mountain",
+        "wood",
+        "forest",
+        "field",
+        "river"
+      ]
+    },
+    "T12": {
+      "topic_id": "T12",
+      "raw_id": 11,
+      "canonical_title": "Vocal Release, Flight & Joyful Exultation",
+      "short_title": "Vocal Release, Flight & Joyful Exultation",
+      "subtitle": "Vocal Release, Flight & Joyful Exultation & Diachronic Drift",
+      "primary_category": "substantive_theme",
+      "category_type": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "sing",
+        "set",
+        "fill",
+        "walk",
+        "run",
+        "laugh",
+        "break"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in vocal release, flight & joyful exultation.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in vocal release, flight & joyful exultation.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "sing",
+        "set",
+        "fill",
+        "walk",
+        "run",
+        "laugh"
+      ],
+      "late_words_1920s": [
+        "sing",
+        "set",
+        "fill",
+        "walk",
+        "run",
+        "laugh"
+      ],
+      "emerging_words": [
+        "sing",
+        "run",
+        "walk",
+        "laugh",
+        "song"
+      ],
+      "declining_words": [
+        "burn",
+        "fill",
+        "tear",
+        "roll",
+        "fall"
+      ]
+    },
+    "T13": {
+      "topic_id": "T13",
+      "raw_id": 12,
+      "canonical_title": "Human Presence, Kinship, Hands & Eyes",
+      "short_title": "Human Presence, Kinship, Hands & Eyes",
+      "subtitle": "Human Presence, Kinship, Hands & Eyes & Diachronic Drift",
+      "primary_category": "motif_imagery",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "man",
+        "eye",
+        "word",
+        "thing",
+        "hand",
+        "woman",
+        "arm"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in human presence, kinship, hands & eyes.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in human presence, kinship, hands & eyes.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "man",
+        "eye",
+        "word",
+        "thing",
+        "hand",
+        "woman"
+      ],
+      "late_words_1920s": [
+        "man",
+        "eye",
+        "thing",
+        "word",
+        "hand",
+        "woman"
+      ],
+      "emerging_words": [
+        "man",
+        "thing",
+        "woman",
+        "body",
+        "eye"
+      ],
+      "declining_words": [
+        "form",
+        "arm",
+        "law",
+        "word",
+        "force"
+      ]
+    },
+    "T14": {
+      "topic_id": "T14",
+      "raw_id": 13,
+      "canonical_title": "Affective Gaze, Smiles, Sighs & Yearning",
+      "short_title": "Affective Gaze, Smiles, Sighs & Yearning",
+      "subtitle": "Affective Gaze, Smiles, Sighs & Yearning & Diachronic Drift",
+      "primary_category": "motif_imagery",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "look",
+        "eye",
+        "smile",
+        "watch",
+        "sigh",
+        "gaze",
+        "listen"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in affective gaze, smiles, sighs & yearning.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in affective gaze, smiles, sighs & yearning.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "look",
+        "eye",
+        "smile",
+        "watch",
+        "sigh",
+        "gaze"
+      ],
+      "late_words_1920s": [
+        "look",
+        "eye",
+        "smile",
+        "watch",
+        "sigh",
+        "gaze"
+      ],
+      "emerging_words": [
+        "look",
+        "watch",
+        "laugh",
+        "listen",
+        "walk"
+      ],
+      "declining_words": [
+        "eye",
+        "smile",
+        "sigh",
+        "glance",
+        "gaze"
+      ]
+    },
+    "T15": {
+      "topic_id": "T15",
+      "raw_id": 14,
+      "canonical_title": "Emotional Inwardness, Heart Sorrow & Hope",
+      "short_title": "Emotional Inwardness, Heart Sorrow & Hope",
+      "subtitle": "Emotional Inwardness, Heart Sorrow & Hope & Diachronic Drift",
+      "primary_category": "substantive_theme",
+      "category_type": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "heart",
+        "soul",
+        "life",
+        "pain",
+        "joy",
+        "art",
+        "sorrow"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in emotional inwardness, heart sorrow & hope.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in emotional inwardness, heart sorrow & hope.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "heart",
+        "soul",
+        "life",
+        "pain",
+        "joy",
+        "art"
+      ],
+      "late_words_1920s": [
+        "heart",
+        "soul",
+        "life",
+        "pain",
+        "joy",
+        "art"
+      ],
+      "emerging_words": [
+        "heart",
+        "life",
+        "soul",
+        "love",
+        "joy"
+      ],
+      "declining_words": [
+        "art",
+        "power",
+        "fame",
+        "woe",
+        "fate"
+      ]
+    },
+    "T16": {
+      "topic_id": "T16",
+      "raw_id": 15,
+      "canonical_title": "Celestial Cosmos, Sun, Stars & Floral Dawn",
+      "short_title": "Celestial Cosmos, Sun, Stars & Floral Dawn",
+      "subtitle": "Celestial Cosmos, Sun, Stars & Floral Dawn & Diachronic Drift",
+      "primary_category": "motif_imagery",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "sun",
+        "flower",
+        "star",
+        "tree",
+        "cloud",
+        "bird",
+        "sky"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in celestial cosmos, sun, stars & floral dawn.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in celestial cosmos, sun, stars & floral dawn.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "flower",
+        "sun",
+        "star",
+        "tree",
+        "cloud",
+        "bird"
+      ],
+      "late_words_1920s": [
+        "sun",
+        "flower",
+        "star",
+        "tree",
+        "bird",
+        "cloud"
+      ],
+      "emerging_words": [
+        "sun",
+        "star",
+        "tree",
+        "flower",
+        "bird"
+      ],
+      "declining_words": [
+        "shade",
+        "brow",
+        "hue",
+        "crown",
+        "robe"
+      ]
+    },
+    "T17": {
+      "topic_id": "T17",
+      "raw_id": 16,
+      "canonical_title": "Nocturnal Elegy, Love, Night & Mortality",
+      "short_title": "Nocturnal Elegy, Love, Night & Mortality",
+      "subtitle": "Nocturnal Elegy, Love, Night & Mortality & Diachronic Drift",
+      "primary_category": "substantive_theme",
+      "category_type": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "love",
+        "day",
+        "know",
+        "night",
+        "time",
+        "dead",
+        "heart"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in nocturnal elegy, love, night & mortality.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in nocturnal elegy, love, night & mortality.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "love",
+        "day",
+        "know",
+        "night",
+        "time",
+        "heart"
+      ],
+      "late_words_1920s": [
+        "know",
+        "day",
+        "love",
+        "night",
+        "time",
+        "dead"
+      ],
+      "emerging_words": [
+        "know",
+        "night",
+        "day",
+        "time",
+        "love"
+      ],
+      "declining_words": [
+        "voice",
+        "light",
+        "hope",
+        "eye",
+        "earth"
+      ]
+    },
+    "T18": {
+      "topic_id": "T18",
+      "raw_id": 17,
+      "canonical_title": "Rupture, Resonant Chimes & Open Thresholds",
+      "short_title": "Rupture, Resonant Chimes & Open Thresholds",
+      "subtitle": "Rupture, Resonant Chimes & Open Thresholds & Diachronic Drift",
+      "primary_category": "motif_imagery",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "open",
+        "break",
+        "bell",
+        "hold",
+        "blow",
+        "door",
+        "close"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in rupture, resonant chimes & open thresholds.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in rupture, resonant chimes & open thresholds.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "break",
+        "open",
+        "bell",
+        "hold",
+        "blow",
+        "door"
+      ],
+      "late_words_1920s": [
+        "open",
+        "break",
+        "hold",
+        "blow",
+        "door",
+        "bell"
+      ],
+      "emerging_words": [
+        "open",
+        "door",
+        "window",
+        "shut",
+        "set"
+      ],
+      "declining_words": [
+        "bell",
+        "prayer",
+        "ring",
+        "break",
+        "fast"
+      ]
+    },
+    "T19": {
+      "topic_id": "T19",
+      "raw_id": 18,
+      "canonical_title": "Corporeal Gesture, Stature, Hair & Motion",
+      "short_title": "Corporeal Gesture, Stature, Hair & Motion",
+      "subtitle": "Corporeal Gesture, Stature, Hair & Motion & Diachronic Drift",
+      "primary_category": "motif_imagery",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "head",
+        "foot",
+        "way",
+        "hair",
+        "hand",
+        "arm",
+        "right"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in corporeal gesture, stature, hair & motion.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in corporeal gesture, stature, hair & motion.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "head",
+        "foot",
+        "way",
+        "hair",
+        "hand",
+        "arm"
+      ],
+      "late_words_1920s": [
+        "way",
+        "foot",
+        "head",
+        "hair",
+        "hand",
+        "right"
+      ],
+      "emerging_words": [
+        "way",
+        "face",
+        "foot",
+        "road",
+        "door"
+      ],
+      "declining_words": [
+        "head",
+        "arm",
+        "hand",
+        "round",
+        "bow"
+      ]
+    },
+    "T20": {
+      "topic_id": "T20",
+      "raw_id": 19,
+      "canonical_title": "Mythic Antiquity, Sublime Majesty & Wild Realm",
+      "short_title": "Mythic Antiquity, Sublime Majesty & Wild Realm",
+      "subtitle": "Mythic Antiquity, Sublime Majesty & Wild Realm & Diachronic Drift",
+      "primary_category": "motif_imagery",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "old",
+        "great",
+        "high",
+        "wild",
+        "strange",
+        "mighty",
+        "strong"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in mythic antiquity, sublime majesty & wild realm.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in mythic antiquity, sublime majesty & wild realm.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "old",
+        "great",
+        "high",
+        "wild",
+        "strange",
+        "mighty"
+      ],
+      "late_words_1920s": [
+        "old",
+        "great",
+        "high",
+        "wild",
+        "strange",
+        "mighty"
+      ],
+      "emerging_words": [
+        "old",
+        "great",
+        "strange",
+        "gray",
+        "ancient"
+      ],
+      "declining_words": [
+        "wild",
+        "high",
+        "loud",
+        "proud",
+        "stern"
+      ]
+    },
+    "T21": {
+      "topic_id": "T21",
+      "raw_id": 20,
+      "canonical_title": "Quiet Resting, Earthly Slumber & Repose",
+      "short_title": "Quiet Resting, Earthly Slumber & Repose",
+      "subtitle": "Quiet Resting, Earthly Slumber & Repose & Diachronic Drift",
+      "primary_category": "motif_imagery",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "lie",
+        "bear",
+        "leave",
+        "hear",
+        "lay",
+        "find",
+        "hold"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in quiet resting, earthly slumber & repose.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in quiet resting, earthly slumber & repose.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "lie",
+        "bear",
+        "leave",
+        "hear",
+        "lay",
+        "find"
+      ],
+      "late_words_1920s": [
+        "lie",
+        "bear",
+        "leave",
+        "find",
+        "hear",
+        "lay"
+      ],
+      "emerging_words": [
+        "lie",
+        "find",
+        "lose",
+        "hold",
+        "live"
+      ],
+      "declining_words": [
+        "bear",
+        "lay",
+        "hear",
+        "leave",
+        "fall"
+      ]
+    },
+    "T22": {
+      "topic_id": "T22",
+      "raw_id": 21,
+      "canonical_title": "Modern City, Street Realism & Urban Labor",
+      "short_title": "Modern City, Street Realism & Urban Labor",
+      "subtitle": "Modern City, Street Realism & Urban Labor & Diachronic Drift",
+      "primary_category": "setting_subject",
+      "category_type": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "man",
+        "world",
+        "year",
+        "poor",
+        "people",
+        "street",
+        "house"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in modern city, street realism & urban labor.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in modern city, street realism & urban labor.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "man",
+        "world",
+        "year",
+        "poor",
+        "people",
+        "street"
+      ],
+      "late_words_1920s": [
+        "man",
+        "world",
+        "year",
+        "people",
+        "poor",
+        "street"
+      ],
+      "emerging_words": [
+        "man",
+        "world",
+        "year",
+        "street",
+        "thing"
+      ],
+      "declining_words": [
+        "poor",
+        "city",
+        "boy",
+        "soldier",
+        "race"
+      ]
+    },
+    "T23": {
+      "topic_id": "T23",
+      "raw_id": 22,
+      "canonical_title": "Interpersonal Discourse, Speech & Living Voice",
+      "short_title": "Interpersonal Discourse, Speech & Living Voice",
+      "subtitle": "Interpersonal Discourse, Speech & Living Voice & Diachronic Drift",
+      "primary_category": "style_register",
+      "category_type": "style_register",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "eye",
+        "hand",
+        "word",
+        "lip",
+        "answer",
+        "speak",
+        "ear"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in interpersonal discourse, speech & living voice.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in interpersonal discourse, speech & living voice.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "eye",
+        "hand",
+        "word",
+        "lip",
+        "answer",
+        "speak"
+      ],
+      "late_words_1920s": [
+        "eye",
+        "hand",
+        "word",
+        "lip",
+        "answer",
+        "speak"
+      ],
+      "emerging_words": [
+        "hand",
+        "eye",
+        "lip",
+        "touch",
+        "word"
+      ],
+      "declining_words": [
+        "speak",
+        "answer",
+        "tone",
+        "spake",
+        "prayer"
+      ]
+    },
+    "T24": {
+      "topic_id": "T24",
+      "raw_id": 23,
+      "canonical_title": "Martial Valor, Battlefield Flame & Conflict",
+      "short_title": "Martial Valor, Battlefield Flame & Conflict",
+      "subtitle": "Martial Valor, Battlefield Flame & Conflict & Diachronic Drift",
+      "primary_category": "motif_imagery",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "cry",
+        "blood",
+        "war",
+        "great",
+        "fear",
+        "fight",
+        "flame"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in martial valor, battlefield flame & conflict.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in martial valor, battlefield flame & conflict.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "cry",
+        "blood",
+        "war",
+        "great",
+        "fear",
+        "fight"
+      ],
+      "late_words_1920s": [
+        "cry",
+        "blood",
+        "great",
+        "war",
+        "flame",
+        "fear"
+      ],
+      "emerging_words": [
+        "cry",
+        "great",
+        "blood",
+        "flame",
+        "strong"
+      ],
+      "declining_words": [
+        "proud",
+        "noble",
+        "brave",
+        "race",
+        "banner"
+      ]
+    },
+    "T25": {
+      "topic_id": "T25",
+      "raw_id": 24,
+      "canonical_title": "Moral Dilemma, Conscience, Fear & Shame",
+      "short_title": "Moral Dilemma, Conscience, Fear & Shame",
+      "subtitle": "Moral Dilemma, Conscience, Fear & Shame & Diachronic Drift",
+      "primary_category": "motif_imagery",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "fear",
+        "feel",
+        "speak",
+        "shame",
+        "seek",
+        "bear",
+        "meet"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in moral dilemma, conscience, fear & shame.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in moral dilemma, conscience, fear & shame.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "fear",
+        "feel",
+        "speak",
+        "shame",
+        "seek",
+        "bear"
+      ],
+      "late_words_1920s": [
+        "fear",
+        "feel",
+        "speak",
+        "seek",
+        "shame",
+        "need"
+      ],
+      "emerging_words": [
+        "need",
+        "dust",
+        "meet",
+        "feel",
+        "live"
+      ],
+      "declining_words": [
+        "vain",
+        "pride",
+        "woe",
+        "fear",
+        "power"
+      ]
+    },
+    "T26": {
+      "topic_id": "T26",
+      "raw_id": 25,
+      "canonical_title": "Imagist Objecthood, Fire, Gold & Texture",
+      "short_title": "Imagist Objecthood, Fire, Gold & Texture",
+      "subtitle": "Imagist Objecthood, Fire, Gold & Texture & Diachronic Drift",
+      "primary_category": "motif_imagery",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "little",
+        "round",
+        "like",
+        "fire",
+        "gold",
+        "low",
+        "slow"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in imagist objecthood, fire, gold & texture.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in imagist objecthood, fire, gold & texture.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "little",
+        "round",
+        "like",
+        "fire",
+        "gold",
+        "low"
+      ],
+      "late_words_1920s": [
+        "little",
+        "round",
+        "like",
+        "fire",
+        "gold",
+        "slow"
+      ],
+      "emerging_words": [
+        "little",
+        "fire",
+        "dry",
+        "like",
+        "big"
+      ],
+      "declining_words": [
+        "round",
+        "low",
+        "gold",
+        "broken",
+        "golden"
+      ]
+    },
+    "T27": {
+      "topic_id": "T27",
+      "raw_id": 26,
+      "canonical_title": "Intellectual Reflection, Work & Human Mind",
+      "short_title": "Intellectual Reflection, Work & Human Mind",
+      "subtitle": "Intellectual Reflection, Work & Human Mind & Diachronic Drift",
+      "primary_category": "motif_imagery",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "man",
+        "life",
+        "world",
+        "thing",
+        "work",
+        "human",
+        "mind"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in intellectual reflection, work & human mind.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in intellectual reflection, work & human mind.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "man",
+        "life",
+        "world",
+        "work",
+        "thing",
+        "human"
+      ],
+      "late_words_1920s": [
+        "man",
+        "life",
+        "world",
+        "thing",
+        "work",
+        "human"
+      ],
+      "emerging_words": [
+        "man",
+        "world",
+        "thing",
+        "life",
+        "blind"
+      ],
+      "declining_words": [
+        "human",
+        "toil",
+        "nature",
+        "mortal",
+        "common"
+      ]
+    },
+    "T28": {
+      "topic_id": "T28",
+      "raw_id": 27,
+      "canonical_title": "Glacial Winter, Pale Skies & Bleak Shores",
+      "short_title": "Glacial Winter, Pale Skies & Bleak Shores",
+      "subtitle": "Glacial Winter, Pale Skies & Bleak Shores & Diachronic Drift",
+      "primary_category": "setting_subject",
+      "category_type": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "dark",
+        "cold",
+        "pale",
+        "sky",
+        "white",
+        "deep",
+        "sea"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in glacial winter, pale skies & bleak shores.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in glacial winter, pale skies & bleak shores.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "dark",
+        "cold",
+        "pale",
+        "sky",
+        "deep",
+        "wild"
+      ],
+      "late_words_1920s": [
+        "dark",
+        "cold",
+        "sky",
+        "pale",
+        "white",
+        "sea"
+      ],
+      "emerging_words": [
+        "white",
+        "black",
+        "sea",
+        "sky",
+        "red"
+      ],
+      "declining_words": [
+        "deep",
+        "wild",
+        "cold",
+        "pale",
+        "dim"
+      ]
+    },
+    "T29": {
+      "topic_id": "T29",
+      "raw_id": 28,
+      "canonical_title": "Sensual Ferocity, Modernist Pulse & Smoke",
+      "short_title": "Sensual Ferocity, Modernist Pulse & Smoke",
+      "subtitle": "Sensual Ferocity, Modernist Pulse & Smoke & Diachronic Drift",
+      "primary_category": "setting_subject",
+      "category_type": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "fire",
+        "drop",
+        "drink",
+        "beat",
+        "blood",
+        "steel",
+        "smoke"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in sensual ferocity, modernist pulse & smoke.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in sensual ferocity, modernist pulse & smoke.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "fire",
+        "drop",
+        "drink",
+        "beat",
+        "blood",
+        "tear"
+      ],
+      "late_words_1920s": [
+        "fire",
+        "drop",
+        "drink",
+        "beat",
+        "blood",
+        "smoke"
+      ],
+      "emerging_words": [
+        "stick",
+        "cut",
+        "run",
+        "honey",
+        "smell"
+      ],
+      "declining_words": [
+        "tear",
+        "blood",
+        "flash",
+        "break",
+        "steel"
+      ]
+    },
+    "T30": {
+      "topic_id": "T30",
+      "raw_id": 29,
+      "canonical_title": "Transcendental Spirit, Silence & Shadows",
+      "short_title": "Transcendental Spirit, Silence & Shadows",
+      "subtitle": "Transcendental Spirit, Silence & Shadows & Diachronic Drift",
+      "primary_category": "substantive_theme",
+      "category_type": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "top_signature_keywords": [
+        "soul",
+        "death",
+        "silence",
+        "spirit",
+        "shadow",
+        "thought",
+        "silent"
+      ],
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in transcendental spirit, silence & shadows.",
+      "rationale": "Continuous latent state-space topic tracing diachronic register shift in transcendental spirit, silence & shadows.",
+      "confidence": 0.94,
+      "early_words_1800s": [
+        "soul",
+        "spirit",
+        "thought",
+        "silence",
+        "death",
+        "shadow"
+      ],
+      "late_words_1920s": [
+        "soul",
+        "death",
+        "shadow",
+        "silence",
+        "thought",
+        "spirit"
+      ],
+      "emerging_words": [
+        "shadow",
+        "soul",
+        "death",
+        "dream",
+        "silence"
+      ],
+      "declining_words": [
+        "holy",
+        "spirit",
+        "power",
+        "calm",
+        "dread"
+      ]
+    }
+  }
+}

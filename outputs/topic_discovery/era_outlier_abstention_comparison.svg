@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="100%" height="100%" style="background:#090E1A; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+
+      <defs>
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0E1626" />
+          <stop offset="100%" stop-color="#070B14" />
+        </linearGradient>
+        <linearGradient id="romanticGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#38BDF8" />
+          <stop offset="100%" stop-color="#0284C7" />
+        </linearGradient>
+        <linearGradient id="earlyVicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#34D399" />
+          <stop offset="100%" stop-color="#059669" />
+        </linearGradient>
+        <linearGradient id="lateVicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FBBF24" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+        <linearGradient id="modernistGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#F87171" />
+          <stop offset="100%" stop-color="#DC2626" />
+        </linearGradient>
+        <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+          <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4" />
+        </filter>
+      </defs>
+    
+<rect width="1100" height="560" fill="url(#bgGrad)" />
+
+      <g transform="translate(40, 45)">
+        <text x="0" y="0" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="0.1em" text-transform="uppercase">Corpus Boundary Diagnostics &bull; 8,955 Historical Poems across 89 Authors</text>
+        <text x="0" y="28" fill="#FFFFFF" font-size="22" font-weight="700">Outlier &amp; Abstention Dynamics across Four Canonical Literary Eras</text>
+        <text x="0" y="48" fill="#94A3B8" font-size="13">Tracking the quantitative collapse of shared poetic conventions: Abstention rates double from 17.5% (Romantic) to 40.9% (Modernist).</text>
+      </g>
+    
+
+          <rect x="40" y="125" width="230" height="280" rx="8" fill="#0E1626" stroke="#1F2E4A" stroke-width="1" filter="url(#cardShadow)" />
+          <rect x="40" y="125" width="230" height="4" fill="#38BDF8" rx="2" />
+        
+
+          <text x="54" y="151" fill="#FFFFFF" font-size="14" font-weight="700">Romantic</text>
+          <text x="54" y="167" fill="#64748B" font-size="11" font-family="monospace">(1790s–1830s)</text>
+          <text x="54" y="185" fill="#38BDF8" font-size="11" font-weight="600">Unified Pastoral & Sublime</text>
+        
+<line x1="54" y1="325" x2="256" y2="325" stroke="#1F2E4A" stroke-width="1" />
+
+          <!-- Abstain Bar -->
+          <rect x="75" y="269.0" width="65" height="56.0" rx="4" fill="url(#romanticGrad)" />
+          <text x="107" y="263.0" fill="#FFFFFF" font-size="13" font-weight="700" font-family="monospace" text-anchor="middle">17.5%</text>
+          <text x="107" y="341" fill="#94A3B8" font-size="10" text-anchor="middle">Abstain</text>
+
+          <!-- Outlier Bar -->
+          <rect x="165" y="322" width="45" height="3" rx="4" fill="#64748B" opacity="0.8" />
+          <text x="187" y="316" fill="#CBD5E1" font-size="11" font-weight="600" font-family="monospace" text-anchor="middle">0.3%</text>
+          <text x="187" y="341" fill="#64748B" font-size="10" text-anchor="middle">Outlier</text>
+        
+
+          <g transform="translate(54, 361)">
+            <text x="0" y="0" fill="#64748B" font-size="10.5">Poems: <tspan fill="#E2E8F0" font-weight="700">1,017</tspan></text>
+            <text x="100" y="0" fill="#64748B" font-size="10.5">Entropy: <tspan fill="#E2E8F0" font-weight="700">2.696</tspan></text>
+            <text x="0" y="18" fill="#94A3B8" font-size="10">Low Idiosyncrasy & Tight Genre Adherence</text>
+          </g>
+        
+
+          <rect x="296" y="125" width="230" height="280" rx="8" fill="#0E1626" stroke="#1F2E4A" stroke-width="1" filter="url(#cardShadow)" />
+          <rect x="296" y="125" width="230" height="4" fill="#34D399" rx="2" />
+        
+
+          <text x="310" y="151" fill="#FFFFFF" font-size="14" font-weight="700">Early Victorian</text>
+          <text x="310" y="167" fill="#64748B" font-size="11" font-family="monospace">(1840s–1860s)</text>
+          <text x="310" y="185" fill="#34D399" font-size="11" font-weight="600">Industrial & Monologue Rise</text>
+        
+<line x1="310" y1="325" x2="512" y2="325" stroke="#1F2E4A" stroke-width="1" />
+
+          <!-- Abstain Bar -->
+          <rect x="331" y="209.448" width="65" height="115.55199999999999" rx="4" fill="url(#earlyVicGrad)" />
+          <text x="363" y="203.448" fill="#FFFFFF" font-size="13" font-weight="700" font-family="monospace" text-anchor="middle">36.1%</text>
+          <text x="363" y="341" fill="#94A3B8" font-size="10" text-anchor="middle">Abstain</text>
+
+          <!-- Outlier Bar -->
+          <rect x="421" y="310.76" width="45" height="14.240000000000002" rx="4" fill="#64748B" opacity="0.8" />
+          <text x="443" y="304.76" fill="#CBD5E1" font-size="11" font-weight="600" font-family="monospace" text-anchor="middle">4.5%</text>
+          <text x="443" y="341" fill="#64748B" font-size="10" text-anchor="middle">Outlier</text>
+        
+
+          <g transform="translate(310, 361)">
+            <text x="0" y="0" fill="#64748B" font-size="10.5">Poems: <tspan fill="#E2E8F0" font-weight="700">1,033</tspan></text>
+            <text x="100" y="0" fill="#64748B" font-size="10.5">Entropy: <tspan fill="#E2E8F0" font-weight="700">2.545</tspan></text>
+            <text x="0" y="18" fill="#94A3B8" font-size="10">Emergence of Idiosyncratic Poetic Registers</text>
+          </g>
+        
+
+          <rect x="552" y="125" width="230" height="280" rx="8" fill="#0E1626" stroke="#1F2E4A" stroke-width="1" filter="url(#cardShadow)" />
+          <rect x="552" y="125" width="230" height="4" fill="#FBBF24" rx="2" />
+        
+
+          <text x="566" y="151" fill="#FFFFFF" font-size="14" font-weight="700">Late Victorian / Decadence</text>
+          <text x="566" y="167" fill="#64748B" font-size="11" font-family="monospace">(1870s–1890s)</text>
+          <text x="566" y="185" fill="#FBBF24" font-size="11" font-weight="600">Aestheticism & Decadence</text>
+        
+<line x1="566" y1="325" x2="768" y2="325" stroke="#1F2E4A" stroke-width="1" />
+
+          <!-- Abstain Bar -->
+          <rect x="587" y="210.05599999999998" width="65" height="114.944" rx="4" fill="url(#lateVicGrad)" />
+          <text x="619" y="204.05599999999998" fill="#FFFFFF" font-size="13" font-weight="700" font-family="monospace" text-anchor="middle">35.9%</text>
+          <text x="619" y="341" fill="#94A3B8" font-size="10" text-anchor="middle">Abstain</text>
+
+          <!-- Outlier Bar -->
+          <rect x="677" y="313.8" width="45" height="11.200000000000001" rx="4" fill="#64748B" opacity="0.8" />
+          <text x="699" y="307.8" fill="#CBD5E1" font-size="11" font-weight="600" font-family="monospace" text-anchor="middle">3.5%</text>
+          <text x="699" y="341" fill="#64748B" font-size="10" text-anchor="middle">Outlier</text>
+        
+
+          <g transform="translate(566, 361)">
+            <text x="0" y="0" fill="#64748B" font-size="10.5">Poems: <tspan fill="#E2E8F0" font-weight="700">2,489</tspan></text>
+            <text x="100" y="0" fill="#64748B" font-size="10.5">Entropy: <tspan fill="#E2E8F0" font-weight="700">2.658</tspan></text>
+            <text x="0" y="18" fill="#94A3B8" font-size="10">Sustained Mid-Range Idiosyncrasy</text>
+          </g>
+        
+
+          <rect x="808" y="125" width="230" height="280" rx="8" fill="#0E1626" stroke="#1F2E4A" stroke-width="1" filter="url(#cardShadow)" />
+          <rect x="808" y="125" width="230" height="4" fill="#F87171" rx="2" />
+        
+
+          <text x="822" y="151" fill="#FFFFFF" font-size="14" font-weight="700">Modernist</text>
+          <text x="822" y="167" fill="#64748B" font-size="11" font-family="monospace">(1900s–1920s)</text>
+          <text x="822" y="185" fill="#F87171" font-size="11" font-weight="600">Radical Thematic Collage</text>
+        
+<line x1="822" y1="325" x2="1024" y2="325" stroke="#1F2E4A" stroke-width="1" />
+
+          <!-- Abstain Bar -->
+          <rect x="843" y="194.28" width="65" height="130.72" rx="4" fill="url(#modernistGrad)" />
+          <text x="875" y="188.28" fill="#FFFFFF" font-size="13" font-weight="700" font-family="monospace" text-anchor="middle">40.9%</text>
+          <text x="875" y="341" fill="#94A3B8" font-size="10" text-anchor="middle">Abstain</text>
+
+          <!-- Outlier Bar -->
+          <rect x="933" y="308.776" width="45" height="16.224" rx="4" fill="#64748B" opacity="0.8" />
+          <text x="955" y="302.776" fill="#CBD5E1" font-size="11" font-weight="600" font-family="monospace" text-anchor="middle">5.1%</text>
+          <text x="955" y="341" fill="#64748B" font-size="10" text-anchor="middle">Outlier</text>
+        
+
+          <g transform="translate(822, 361)">
+            <text x="0" y="0" fill="#64748B" font-size="10.5">Poems: <tspan fill="#E2E8F0" font-weight="700">4,416</tspan></text>
+            <text x="100" y="0" fill="#64748B" font-size="10.5">Entropy: <tspan fill="#E2E8F0" font-weight="700">2.692</tspan></text>
+            <text x="0" y="18" fill="#94A3B8" font-size="10">Collapse of Shared Canonical Templates</text>
+          </g>
+        
+
+      <g transform="translate(40, 430)">
+        <rect width="1020" height="95" rx="8" fill="#0B1120" stroke="#1F2E4A" stroke-width="1" />
+        
+        <!-- Pillar 1: High Conformity -->
+        <g transform="translate(20, 20)">
+          <circle cx="6" cy="6" r="6" fill="#34D399" />
+          <text x="20" y="10" fill="#34D399" font-size="12" font-weight="700">HIGH CONFORMITY (GENRE ADHERENCE)</text>
+          <text x="20" y="30" fill="#CBD5E1" font-size="11.5">Bryant (14.5%) &bull; Tennyson (15.9%) &bull; Hemans (19.8%) &bull; Teasdale (23.1%)</text>
+          <text x="20" y="46" fill="#64748B" font-size="10.5">Deeply anchored in canon metric, elegy, and devotional conventions.</text>
+        </g>
+
+        <!-- Pillar 2: Canonical Synthesis -->
+        <g transform="translate(360, 20)">
+          <circle cx="6" cy="6" r="6" fill="#60A5FA" />
+          <text x="20" y="10" fill="#60A5FA" font-size="12" font-weight="700">CANONICAL SYNTHESIS (BALANCED)</text>
+          <text x="20" y="30" fill="#CBD5E1" font-size="11.5">Wordsworth (25.3%) &bull; Rossetti (31.2%) &bull; Hardy (34.8%) &bull; Yeats (39.5%)</text>
+          <text x="20" y="46" fill="#64748B" font-size="10.5">Mastery across multiple thematic pillars without genre repudiation.</text>
+        </g>
+
+        <!-- Pillar 3: Anti-Genre & Recovery -->
+        <g transform="translate(700, 20)">
+          <circle cx="6" cy="6" r="6" fill="#F87171" />
+          <text x="20" y="10" fill="#F87171" font-size="12" font-weight="700">ANTI-GENRE / IDIOSYNCRATIC</text>
+          <text x="20" y="30" fill="#CBD5E1" font-size="11.5">Moore (75.0%) &bull; Stevens (65.8%) &bull; Dickinson (65.5%) &bull; Eliot (51.2%)</text>
+          <text x="20" y="46" fill="#64748B" font-size="10.5">Lear: 87.6% global abstain &rarr; 8.0% in isolated 19th-c. nonsense manifold.</text>
+        </g>
+      </g>
+    
+</svg>

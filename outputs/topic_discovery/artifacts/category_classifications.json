@@ -1,0 +1,390 @@
+{
+  "metadata": {
+    "title": "Poetry Topic Discovery Literary Category Classifications",
+    "schema_version": "v2.4_canonical",
+    "ontology_categories": [
+      "substantive_theme",
+      "thematic_candidate",
+      "motif_imagery",
+      "setting_subject",
+      "style_register",
+      "author_idiolect_cycle",
+      "mixed_or_noise"
+    ],
+    "description": "Literary ontology classifications across Two-Tier macros and D-ETM topics (thematic candidate, motif/imagery, style/register, etc.)"
+  },
+  "two_tier_macros": {
+    "1": {
+      "macro_id": 1,
+      "canonical_title": "Chivalric Romance, Epic Myth & Narrative Saga",
+      "short_title": "Chivalric Romance",
+      "subtitle": "Epic Myth & Narrative Saga",
+      "category_type": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Explores heroic quests, chivalric legends, and mythic sagas in narrative verse."
+    },
+    "2": {
+      "macro_id": 2,
+      "canonical_title": "Dialect, Oral Ballad & Vernacular Monologue",
+      "short_title": "Dialect & Oral Ballad",
+      "subtitle": "Vernacular Speech & Monologue",
+      "category_type": "style_register",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Captures regional vernacular speech, oral storytelling, and colloquial dramatic monologue."
+    },
+    "3": {
+      "macro_id": 3,
+      "canonical_title": "War, Liberty, Abolition & Pioneer Spirit",
+      "short_title": "War, Liberty & Pioneer Spirit",
+      "subtitle": "Abolition & Martial Patriotism",
+      "category_type": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Explores themes of martial valor, abolitionism, national liberty, and pioneer spirit."
+    },
+    "4": {
+      "macro_id": 4,
+      "canonical_title": "Italian Renaissance Verse Tragedy & Mythic Drama",
+      "short_title": "Italian Verse Tragedy",
+      "subtitle": "Renaissance Drama & Mythic Verse",
+      "category_type": "thematic_candidate",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Dramatic monologues and verse tragedies evoking Italian Renaissance settings and mythic antiquity."
+    },
+    "5": {
+      "macro_id": 5,
+      "canonical_title": "Realist Epitaphs & Victorian Social Satire",
+      "short_title": "Realist Epitaphs & Satire",
+      "subtitle": "Victorian Satire & Spoon River",
+      "category_type": "style_register",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Social realism, satirical epitaphs, and village portraits confronting everyday mortality and hypocrisy."
+    },
+    "6": {
+      "macro_id": 6,
+      "canonical_title": "Seasonal Pastoral, Orchards & Arboreal Lyric",
+      "short_title": "Seasonal Pastoral & Arboreal",
+      "subtitle": "Orchards & Arboreal Lyric",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Pastoral nature poetry exploring orchards, changing seasons, and arboreal meditation."
+    },
+    "7": {
+      "macro_id": 7,
+      "canonical_title": "Nocturne, Cosmos, Mountain Sublime & Waterways",
+      "short_title": "Nocturne & Mountain Sublime",
+      "subtitle": "Cosmos & Waterways",
+      "category_type": "setting_subject",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Contemplative lyricism centered on nightfall, cosmic solitude, mountain heights, and flowing rivers."
+    },
+    "8": {
+      "macro_id": 8,
+      "canonical_title": "Oceanic Voyages & Pelagic Maritime",
+      "short_title": "Oceanic Voyages & Maritime",
+      "subtitle": "Pelagic Seafaring & Nautical Ballads",
+      "category_type": "setting_subject",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Seafaring voyages, coastal shorelines, storms at sea, and nautical ballads."
+    },
+    "9": {
+      "macro_id": 9,
+      "canonical_title": "Aesthetic Personas, Decadence & Theatrical Portraiture",
+      "short_title": "Aesthetic Personas & Decadence",
+      "subtitle": "Theatrical Portraiture & Decadence",
+      "category_type": "style_register",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Fin-de-siecle aestheticism, theatrical masquerade, dramatic personas, and symbolic mood pieces."
+    },
+    "10": {
+      "macro_id": 10,
+      "canonical_title": "Romantic Passion, Roses & Aesthetic Lyricism",
+      "short_title": "Romantic Passion & Roses",
+      "subtitle": "Aesthetic Amorous Lyricism",
+      "category_type": "thematic_candidate",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Erotic passion, amorous devotion, floral roses, and romantic longing."
+    },
+    "11": {
+      "macro_id": 11,
+      "canonical_title": "Elegiac Mourning, Faith & Memento Mori",
+      "short_title": "Elegiac Mourning & Faith",
+      "subtitle": "Memento Mori & Funeral Elegy",
+      "category_type": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Meditations on mortality, funeral elegies, bereavement, and solace beyond the grave."
+    },
+    "12": {
+      "macro_id": 12,
+      "canonical_title": "Avian Lyric, Harmonious Music & Choral Hymns",
+      "short_title": "Avian Lyric & Choral Hymns",
+      "subtitle": "Harmonious Songbirds & Hymns",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Avian imagery, skylarks, nightingales, harmonious music, and choral singing."
+    },
+    "13": {
+      "macro_id": 13,
+      "canonical_title": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
+      "short_title": "Sacred Devotion & Calvary Faith",
+      "subtitle": "Italianate Sonnets & Sacred Piety",
+      "category_type": "substantive_theme",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Christian piety, Calvary devotion, spiritual introspection, and theological sonnets."
+    }
+  },
+  "detm_topics": {
+    "T01": {
+      "topic_id": "T01",
+      "canonical_title": "Sensory Color & Verdant Nature",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in sensory color & verdant nature."
+    },
+    "T02": {
+      "topic_id": "T02",
+      "canonical_title": "Chivalric Romance & Verse Saga",
+      "category_type": "style_register",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in chivalric romance & verse saga."
+    },
+    "T03": {
+      "topic_id": "T03",
+      "canonical_title": "Domestic Affection, Childhood & Maternal Ties",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in domestic affection, childhood & maternal ties."
+    },
+    "T04": {
+      "topic_id": "T04",
+      "canonical_title": "Vernacular Portraiture & Antique Vignettes",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in vernacular portraiture & antique vignettes."
+    },
+    "T05": {
+      "topic_id": "T05",
+      "canonical_title": "Maritime Shore & Coastal Solace",
+      "category_type": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in maritime shore & coastal solace."
+    },
+    "T06": {
+      "topic_id": "T06",
+      "canonical_title": "Mortal Transience, Grave & Somber Horizons",
+      "category_type": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in mortal transience, grave & somber horizons."
+    },
+    "T07": {
+      "topic_id": "T07",
+      "canonical_title": "Narrative Memory, Song & Pastoral Return",
+      "category_type": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in narrative memory, song & pastoral return."
+    },
+    "T08": {
+      "topic_id": "T08",
+      "canonical_title": "Lyrical Atmosphere, Spring Breeze & Music",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in lyrical atmosphere, spring breeze & music."
+    },
+    "T09": {
+      "topic_id": "T09",
+      "canonical_title": "Dialect, Colloquial Voice & Hearth Vignettes",
+      "category_type": "style_register",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in dialect, colloquial voice & hearth vignettes."
+    },
+    "T10": {
+      "topic_id": "T10",
+      "canonical_title": "Dynamic Motion, Cyclical Passage & Ascent",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in dynamic motion, cyclical passage & ascent."
+    },
+    "T11": {
+      "topic_id": "T11",
+      "canonical_title": "Pastoral Topography, Forest, River & Hills",
+      "category_type": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in pastoral topography, forest, river & hills."
+    },
+    "T12": {
+      "topic_id": "T12",
+      "canonical_title": "Vocal Release, Flight & Joyful Exultation",
+      "category_type": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in vocal release, flight & joyful exultation."
+    },
+    "T13": {
+      "topic_id": "T13",
+      "canonical_title": "Human Presence, Kinship, Hands & Eyes",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in human presence, kinship, hands & eyes."
+    },
+    "T14": {
+      "topic_id": "T14",
+      "canonical_title": "Affective Gaze, Smiles, Sighs & Yearning",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in affective gaze, smiles, sighs & yearning."
+    },
+    "T15": {
+      "topic_id": "T15",
+      "canonical_title": "Emotional Inwardness, Heart Sorrow & Hope",
+      "category_type": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in emotional inwardness, heart sorrow & hope."
+    },
+    "T16": {
+      "topic_id": "T16",
+      "canonical_title": "Celestial Cosmos, Sun, Stars & Floral Dawn",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in celestial cosmos, sun, stars & floral dawn."
+    },
+    "T17": {
+      "topic_id": "T17",
+      "canonical_title": "Nocturnal Elegy, Love, Night & Mortality",
+      "category_type": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in nocturnal elegy, love, night & mortality."
+    },
+    "T18": {
+      "topic_id": "T18",
+      "canonical_title": "Rupture, Resonant Chimes & Open Thresholds",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in rupture, resonant chimes & open thresholds."
+    },
+    "T19": {
+      "topic_id": "T19",
+      "canonical_title": "Corporeal Gesture, Stature, Hair & Motion",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in corporeal gesture, stature, hair & motion."
+    },
+    "T20": {
+      "topic_id": "T20",
+      "canonical_title": "Mythic Antiquity, Sublime Majesty & Wild Realm",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in mythic antiquity, sublime majesty & wild realm."
+    },
+    "T21": {
+      "topic_id": "T21",
+      "canonical_title": "Quiet Resting, Earthly Slumber & Repose",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in quiet resting, earthly slumber & repose."
+    },
+    "T22": {
+      "topic_id": "T22",
+      "canonical_title": "Modern City, Street Realism & Urban Labor",
+      "category_type": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in modern city, street realism & urban labor."
+    },
+    "T23": {
+      "topic_id": "T23",
+      "canonical_title": "Interpersonal Discourse, Speech & Living Voice",
+      "category_type": "style_register",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in interpersonal discourse, speech & living voice."
+    },
+    "T24": {
+      "topic_id": "T24",
+      "canonical_title": "Martial Valor, Battlefield Flame & Conflict",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in martial valor, battlefield flame & conflict."
+    },
+    "T25": {
+      "topic_id": "T25",
+      "canonical_title": "Moral Dilemma, Conscience, Fear & Shame",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in moral dilemma, conscience, fear & shame."
+    },
+    "T26": {
+      "topic_id": "T26",
+      "canonical_title": "Imagist Objecthood, Fire, Gold & Texture",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in imagist objecthood, fire, gold & texture."
+    },
+    "T27": {
+      "topic_id": "T27",
+      "canonical_title": "Intellectual Reflection, Work & Human Mind",
+      "category_type": "motif_imagery",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in intellectual reflection, work & human mind."
+    },
+    "T28": {
+      "topic_id": "T28",
+      "canonical_title": "Glacial Winter, Pale Skies & Bleak Shores",
+      "category_type": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in glacial winter, pale skies & bleak shores."
+    },
+    "T29": {
+      "topic_id": "T29",
+      "canonical_title": "Sensual Ferocity, Modernist Pulse & Smoke",
+      "category_type": "setting_subject",
+      "eligible_for_combinational_theme": true,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in sensual ferocity, modernist pulse & smoke."
+    },
+    "T30": {
+      "topic_id": "T30",
+      "canonical_title": "Transcendental Spirit, Silence & Shadows",
+      "category_type": "substantive_theme",
+      "eligible_for_combinational_theme": false,
+      "is_author_idiolect_suspect": false,
+      "literary_rationale": "Continuous latent state-space topic tracing diachronic register shift in transcendental spirit, silence & shadows."
+    }
+  }
+}

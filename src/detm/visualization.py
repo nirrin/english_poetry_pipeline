@@ -29,36 +29,36 @@ from src.taxonomy_sync import most_common_surface
 logger = logging.getLogger(__name__)
 
 DETM_TOPIC_NAMES = {
-    0: "T00: Sensory Color & Verdant Nature",
-    1: "T01: Chivalric Romance & Verse Saga",
-    2: "T02: Domestic Affection, Childhood & Maternal Ties",
-    3: "T03: Vernacular Portraiture & Antique Vignettes",
-    4: "T04: Maritime Shore & Coastal Solace",
-    5: "T05: Mortal Transience, Grave & Somber Horizons",
-    6: "T06: Narrative Memory, Song & Pastoral Return",
-    7: "T07: Lyrical Atmosphere, Spring Breeze & Music",
-    8: "T08: Dialect, Colloquial Voice & Hearth Vignettes",
-    9: "T09: Dynamic Motion, Cyclical Passage & Ascent",
-    10: "T10: Pastoral Topography, Forest, River & Hills",
-    11: "T11: Vocal Release, Flight & Joyful Exultation",
-    12: "T12: Human Presence, Kinship, Hands & Eyes",
-    13: "T13: Affective Gaze, Smiles, Sighs & Yearning",
-    14: "T14: Emotional Inwardness, Heart Sorrow & Hope",
-    15: "T15: Celestial Cosmos, Sun, Stars & Floral Dawn",
-    16: "T16: Nocturnal Elegy, Love, Night & Mortality",
-    17: "T17: Rupture, Resonant Chimes & Open Thresholds",
-    18: "T18: Corporeal Gesture, Stature, Hair & Motion",
-    19: "T19: Mythic Antiquity, Sublime Majesty & Wild Realm",
-    20: "T20: Quiet Resting, Earthly Slumber & Repose",
-    21: "T21: Modern City, Street Realism & Urban Labor",
-    22: "T22: Interpersonal Discourse, Speech & Living Voice",
-    23: "T23: Martial Valor, Battlefield Flame & Conflict",
-    24: "T24: Moral Dilemma, Conscience, Fear & Shame",
-    25: "T25: Imagist Objecthood, Fire, Gold & Texture",
-    26: "T26: Intellectual Reflection, Work & Human Mind",
-    27: "T27: Glacial Winter, Pale Skies & Bleak Shores",
-    28: "T28: Sensual Ferocity, Modernist Pulse & Smoke",
-    29: "T29: Transcendental Spirit, Silence & Shadows",
+    0: "T01: Sensory Color & Verdant Nature",
+    1: "T02: Chivalric Romance & Verse Saga",
+    2: "T03: Domestic Affection, Childhood & Maternal Ties",
+    3: "T04: Vernacular Portraiture & Antique Vignettes",
+    4: "T05: Maritime Shore & Coastal Solace",
+    5: "T06: Mortal Transience, Grave & Somber Horizons",
+    6: "T07: Narrative Memory, Song & Pastoral Return",
+    7: "T08: Lyrical Atmosphere, Spring Breeze & Music",
+    8: "T09: Dialect, Colloquial Voice & Hearth Vignettes",
+    9: "T10: Dynamic Motion, Cyclical Passage & Ascent",
+    10: "T11: Pastoral Topography, Forest, River & Hills",
+    11: "T12: Vocal Release, Flight & Joyful Exultation",
+    12: "T13: Human Presence, Kinship, Hands & Eyes",
+    13: "T14: Affective Gaze, Smiles, Sighs & Yearning",
+    14: "T15: Emotional Inwardness, Heart Sorrow & Hope",
+    15: "T16: Celestial Cosmos, Sun, Stars & Floral Dawn",
+    16: "T17: Nocturnal Elegy, Love, Night & Mortality",
+    17: "T18: Rupture, Resonant Chimes & Open Thresholds",
+    18: "T19: Corporeal Gesture, Stature, Hair & Motion",
+    19: "T20: Mythic Antiquity, Sublime Majesty & Wild Realm",
+    20: "T21: Quiet Resting, Earthly Slumber & Repose",
+    21: "T22: Modern City, Street Realism & Urban Labor",
+    22: "T23: Interpersonal Discourse, Speech & Living Voice",
+    23: "T24: Martial Valor, Battlefield Flame & Conflict",
+    24: "T25: Moral Dilemma, Conscience, Fear & Shame",
+    25: "T26: Imagist Objecthood, Fire, Gold & Texture",
+    26: "T27: Intellectual Reflection, Work & Human Mind",
+    27: "T28: Glacial Winter, Pale Skies & Bleak Shores",
+    28: "T29: Sensual Ferocity, Modernist Pulse & Smoke",
+    29: "T30: Transcendental Spirit, Silence & Shadows",
 }
 
 
@@ -537,11 +537,11 @@ def generate_decadal_prevalence_svg(
     trends_df: pd.DataFrame,
     topic_cols: List[str],
     output_path: Path,
-    title: str = "D-ETM Author-Macro-Averaged Decadal Topic Prevalence (1798–1929)",
+    title: str = "D-ETM Author-Macro-Averaged Decadal Topic Prevalence Streamgraph (1798–1929)",
     subtitle: Optional[str] = None,
     include_legend: bool = False,
 ) -> None:
-    """Generate high-resolution SVG area/line chart of decadal prevalence."""
+    """Generate high-resolution publication-grade SVG Streamgraph of decadal topic prevalence."""
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -549,7 +549,7 @@ def generate_decadal_prevalence_svg(
     n_decades = len(decades)
     n_topics = len(topic_cols)
 
-    # Chart dimensions - maximize plotting space when in-graph legend is removed
+    # Chart dimensions
     width = 1100
     height = 540
     margin_left = 65
@@ -561,11 +561,22 @@ def generate_decadal_prevalence_svg(
     plot_height = height - margin_top - margin_bottom
 
     colors = DETM_TOPIC_COLORS
+    sub_text = subtitle or "Longitudinal thematic streamgraph balanced across 89 authors (13 decades: 1798–1929)"
 
-    max_val = max(0.01, float(trends_df[topic_cols].max().max()))
-    y_scale = max_val * 1.15
+    # Precompute cumulative stacked bounds for all topics across all decades
+    # matrix[d][k] = value of topic k at decade d
+    cum_bot = [[0.0] * n_topics for _ in range(n_decades)]
+    cum_top = [[0.0] * n_topics for _ in range(n_decades)]
 
-    sub_text = subtitle or "Longitudinal thematic trajectories balanced across 89 authors (13 decades: 1798–1929)"
+    for d in range(n_decades):
+        running = 0.0
+        for k_idx, col in enumerate(topic_cols):
+            val = float(trends_df[col].iloc[d])
+            cum_bot[d][k_idx] = running
+            running += val
+            cum_top[d][k_idx] = running
+
+    max_stack = max(1.0, max(cum_top[d][-1] for d in range(n_decades)))
 
     # Build SVG
     svg_parts = [
@@ -574,41 +585,72 @@ def generate_decadal_prevalence_svg(
         f'<text x="{margin_left}" y="50" fill="#94A3B8" font-size="12">{html.escape(sub_text)}</text>',
     ]
 
-    # Gridlines and X-axis
+    # Gridlines and X-axis (Decades)
     for i, dec in enumerate(decades):
         x = margin_left + (i / max(1, n_decades - 1)) * plot_width
         svg_parts.append(f'<line x1="{x:.1f}" y1="{margin_top}" x2="{x:.1f}" y2="{margin_top + plot_height}" stroke="#1E293B" stroke-dasharray="3,3" stroke-width="1"/>')
         svg_parts.append(f'<text x="{x:.1f}" y="{margin_top + plot_height + 22}" fill="#94A3B8" font-size="11" text-anchor="middle">{html.escape(dec)}</text>')
 
-    # Y-axis ticks
-    for y_val in np.linspace(0, y_scale, 5):
-        y_pos = margin_top + plot_height - (y_val / y_scale) * plot_height
+    # Y-axis ticks & gridlines (0% to 100% cumulative share)
+    for ratio in [0.0, 0.25, 0.50, 0.75, 1.0]:
+        y_pos = margin_top + plot_height - ratio * plot_height
         svg_parts.append(f'<line x1="{margin_left}" y1="{y_pos:.1f}" x2="{margin_left + plot_width}" y2="{y_pos:.1f}" stroke="#162032" stroke-width="1"/>')
-        svg_parts.append(f'<text x="{margin_left - 8}" y="{y_pos + 4:.1f}" fill="#94A3B8" font-size="10" text-anchor="end">{y_val * 100:.1f}%</text>')
+        svg_parts.append(f'<text x="{margin_left - 8}" y="{y_pos + 4:.1f}" fill="#94A3B8" font-size="10" text-anchor="end">{ratio * 100:.0f}%</text>')
 
-    # Plot topic lines
+    # Plot each topic as a smooth Streamgraph ribbon
     for k_idx, col in enumerate(topic_cols):
         color = colors[k_idx % len(colors)]
-        values = trends_df[col].tolist()
-
-        points = []
-        for i, val in enumerate(values):
-            x = margin_left + (i / max(1, n_decades - 1)) * plot_width
-            y = margin_top + plot_height - (val / y_scale) * plot_height
-            points.append(f"{x:.1f},{y:.1f}")
-
-        polyline = " ".join(points)
         raw_topic_num = int(col.replace("topic_", "")) if col.replace("topic_", "").isdigit() else k_idx
-        topic_title = DETM_TOPIC_NAMES.get(raw_topic_num, f"T{raw_topic_num:02d}: Topic {raw_topic_num}")
+        topic_title = DETM_TOPIC_NAMES.get(raw_topic_num, f"T{raw_topic_num+1:02d}: Topic {raw_topic_num+1}")
+
+        top_pts = []
+        bot_pts = []
+        mid_pts = []
+
+        for d in range(n_decades):
+            x = margin_left + (d / max(1, n_decades - 1)) * plot_width
+            y_t = margin_top + plot_height - (cum_top[d][k_idx] / max_stack) * plot_height
+            y_b = margin_top + plot_height - (cum_bot[d][k_idx] / max_stack) * plot_height
+            y_m = (y_t + y_b) / 2.0
+
+            top_pts.append((x, y_t))
+            bot_pts.append((x, y_b))
+            mid_pts.append(f"{x:.1f},{y_m:.1f}")
+
+        # Construct smooth cubic bezier stream path
+        path_cmds = [f"M {top_pts[0][0]:.1f},{top_pts[0][1]:.1f}"]
+        for d in range(n_decades - 1):
+            xc = (top_pts[d][0] + top_pts[d + 1][0]) / 2.0
+            path_cmds.append(f"C {xc:.1f},{top_pts[d][1]:.1f} {xc:.1f},{top_pts[d+1][1]:.1f} {top_pts[d+1][0]:.1f},{top_pts[d+1][1]:.1f}")
+        
+        path_cmds.append(f"L {bot_pts[-1][0]:.1f},{bot_pts[-1][1]:.1f}")
+        for d in range(n_decades - 1, 0, -1):
+            xc = (bot_pts[d][0] + bot_pts[d - 1][0]) / 2.0
+            path_cmds.append(f"C {xc:.1f},{bot_pts[d][1]:.1f} {xc:.1f},{bot_pts[d-1][1]:.1f} {bot_pts[d-1][0]:.1f},{bot_pts[d-1][1]:.1f}")
+        
+        path_cmds.append("Z")
+        stream_d = " ".join(path_cmds)
+        midline_pts = " ".join(mid_pts)
+
+        # Stream ribbon path
         svg_parts.append(
-            f'<polyline id="detm-prev-line-{raw_topic_num}" class="detm-prev-line" '
+            f'<path id="detm-static-prev-area-{raw_topic_num}" class="detm-prev-area detm-prev-stream" '
             f'data-topic-id="{raw_topic_num}" data-color="{color}" '
-            f'fill="none" stroke="{color}" stroke-width="2.5" opacity="0.85" points="{polyline}">'
+            f'd="{stream_d}" fill="{color}" fill-opacity="0.80" stroke="{color}" stroke-width="1.2">'
+            f'<title>{html.escape(topic_title)}</title>'
+            f'</path>'
+        )
+
+        # Midline spine (for spotlighting)
+        svg_parts.append(
+            f'<polyline id="detm-static-prev-line-{raw_topic_num}" class="detm-prev-line" '
+            f'data-topic-id="{raw_topic_num}" data-color="{color}" '
+            f'fill="none" stroke="{color}" stroke-width="2.5" opacity="0" points="{midline_pts}">'
             f'<title>{html.escape(topic_title)}</title>'
             f'</polyline>'
         )
 
-        # Optional in-graph legend (only if explicitly requested)
+        # Optional in-graph legend
         if include_legend:
             leg_x = margin_left + plot_width + 20
             leg_y = margin_top + 10 + k_idx * 17
@@ -619,7 +661,7 @@ def generate_decadal_prevalence_svg(
     svg_parts.append('</svg>')
     with open(output_path, "w", encoding="utf-8") as f:
         f.write("\n".join(svg_parts))
-    logger.info("Saved Decadal Prevalence SVG to %s (include_legend=%s).", output_path, include_legend)
+    logger.info("Saved Decadal Prevalence Streamgraph SVG to %s (include_legend=%s).", output_path, include_legend)
 
 
 def generate_intra_topic_lexical_drift_heatmap_svg(
