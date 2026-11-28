@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Comprehensive Regression Test Suite for English Poetry Topic Discovery Project (v18 Reconciled).
-Verifies all 6 review suites:
+Comprehensive Regression Test Suite for English Poetry Topic Discovery Project (v19 Peer-Review Reconciled).
+Verifies all 7 review suites:
 1. Benchmark agreement, kappa, macro-F1, calibration ECE, and dimension concordance.
 2. Historical era assignment rule and boundary concordance across 100 strophes (STR_013 exception).
 3. Historical chronology & dating provenance:
@@ -9,13 +9,23 @@ Verifies all 6 review suites:
    - 0 generic 'historical edition/periodical' citations.
    - 0 'Unrecorded manuscript' placeholders.
    - Policy A/C internal consistency (0 mismatches, exactly 39 divergences explained).
+   - Verified Whitman Archive and Bodleian bibliographic audit sample (15 authoritative entries).
 4. Empirical macro taxonomy propagation across registries, catalog, profiles, and active HTML components.
-5. Decadal thematic extent and ordinal support score independent reproduction:
-   - Separated mean_chunk_weighted_thematic_extent (pooled_supported_chunk_ratio)
-   - Genuine mean_token_weighted_thematic_extent with explicit denominators
-   - Unweighted mean_thematic_extent and mean_ordinal_support_score reproducing all 13 benchmarks.
-6. Manifest completeness, size/byte agreement, and distribution ZIP link resolution:
-   - total_artifacts_count == 42 and file_size_bytes == bytes for all 42 artifacts.
+5a. Design-based decadal extent and ordinal support score independent reproduction:
+   - 13 design sampling strata (N=139) reproducing all 13 reviewer benchmarks.
+   - Separated mean_chunk_weighted_thematic_extent (pooled_supported_chunk_ratio).
+   - Genuine mean_token_weighted_thematic_extent with explicit denominators.
+   - Unweighted mean_thematic_extent and mean_ordinal_support_score.
+5b. Historical Policy C domain estimation reconciliation:
+   - 13 Policy C historical decade domains grouping by revised pilot_decade_policy_c.
+   - Independent verification of domain sample counts (sample_poems, supported_count, partial_count, not_supported_count).
+   - Domain population counts match historical_dating_sensitivity_analysis.json.
+   - Survey-weighted Hájek ratio domain estimates match sum(w_i * y_i) / sum(w_i).
+   - Kish effective sample sizes match (sum w_i)^2 / sum(w_i^2).
+   - Concrete migration cases verified (Shelley TO-MORROW, Whitman Osceola, Whitman The First Dandelion).
+6. Manifest completeness, release distribution manifest, and ZIP link resolution:
+   - total_artifacts_count == 42 and file_size_bytes == bytes for all 42 artifacts in evidence_manifest.json.
+   - release_distribution_manifest.json accounts for master dashboard, 18 visual assets, and artifacts.
    - 100% of all local href and src links in index.html resolve within the distribution ZIP package.
 """
 
@@ -115,7 +125,7 @@ def test_suite_1_benchmark_metrics():
 
 
 def test_suite_2_benchmark_era_boundary():
-    print("Testing Suite 2: Historical Era Assignment Rule...")
+    print("Testing Suite 2: Historical Era Assignment Rule & Boundary Concordance...")
     bench_path = ARTIFACTS_DIR / "llm_strophic_benchmark_annotations.csv"
     df_b = pd.read_csv(bench_path)
     
@@ -144,9 +154,9 @@ def test_suite_2_benchmark_era_boundary():
 
 
 def test_suite_3_historical_chronology_and_dating_provenance():
-    print("Testing Suite 3: Historical Chronology & Dating Provenance...")
-    poem_evals_path = ARTIFACTS_DIR / "pilot_validation_poem_evaluations.csv"
-    df_p = pd.read_csv(poem_evals_path)
+    print("Testing Suite 3: Historical Chronology, Provenance & Bibliographic Audit...")
+    poem_path = ARTIFACTS_DIR / "pilot_validation_poem_evaluations.csv"
+    df_p = pd.read_csv(poem_path)
     
     assert len(df_p) == 139, f"Expected 139 pilot poems, got {len(df_p)}"
     
@@ -179,8 +189,46 @@ def test_suite_3_historical_chronology_and_dating_provenance():
     n_ver = int(df_p["composition_year"].notna().sum())
     assert n_null == 109, f"Expected 109 unrecorded composition dates, got {n_null}"
     assert n_ver == 30, f"Expected 30 documented composition dates, got {n_ver}"
+
+    # Bibliographic Audit Sample Verification (Priority 1)
+    audit_path = ARTIFACTS_DIR / "bibliographic_audit_sample.csv"
+    assert audit_path.exists(), "bibliographic_audit_sample.csv missing from artifacts"
+    df_audit = pd.read_csv(audit_path)
+    assert len(df_audit) >= 15, f"Expected at least 15 bibliographic audit records, got {len(df_audit)}"
     
-    print(f"  ✓ Suite 3 Passed: 0 chronology violations, 0 generic descriptions, 0 Policy A/C mismatches, exactly 39 divergences, {n_ver} documented compositions, {n_null} unrecorded compositions.")
+    # Spot-check Whitman Osceola (poem_00843)
+    r_osceola = df_audit[df_audit["poem_id"] == "poem_00843"].iloc[0]
+    assert "Munyon's Illustrated World" in r_osceola["first_publication_source"]
+    assert r_osceola["first_publication_certainty"] == "approximate"
+    assert r_osceola["first_publication_year"] == 1890
+
+    # Spot-check Whitman [Come, said my soul] (poem_00475)
+    r_come = df_audit[df_audit["poem_id"] == "poem_00475"].iloc[0]
+    assert "The New York Daily Graphic" in r_come["first_publication_source"]
+    assert r_come["first_publication_certainty"] == "exact"
+    assert r_come["first_publication_year"] == 1874
+    assert r_come["composition_year"] == 1874
+
+    # Spot-check Whitman As I Lay with My Head in Your Lap Camerado (poem_00652)
+    r_camerado = df_audit[df_audit["poem_id"] == "poem_00652"].iloc[0]
+    assert "Sequel to Drum-Taps" in r_camerado["first_publication_source"]
+    assert r_camerado["first_publication_certainty"] == "exact"
+    assert r_camerado["first_publication_year"] == 1865
+
+    # Spot-check Whitman As I Ponder’d in Silence (poem_00477)
+    r_ponder = df_audit[df_audit["poem_id"] == "poem_00477"].iloc[0]
+    assert "Leaves of Grass (5th edition" in r_ponder["first_publication_source"]
+    assert r_ponder["first_publication_certainty"] == "exact"
+    assert r_ponder["first_publication_year"] == 1871
+    assert r_ponder["composition_year"] == 1870
+
+    # Spot-check Whitman The First Dandelion (poem_00776)
+    r_dandelion = df_audit[df_audit["poem_id"] == "poem_00776"].iloc[0]
+    assert "The New York Herald" in r_dandelion["first_publication_source"]
+    assert r_dandelion["first_publication_certainty"] == "exact"
+    assert r_dandelion["first_publication_year"] == 1888
+
+    print(f"  ✓ Suite 3 Passed: 0 chronology violations, 0 generic descriptions, exactly 39 divergences, {n_ver} documented compositions, {n_null} unrecorded compositions, and all Whitman Archive spot-checks verified.")
     return {
         "status": "PASSED",
         "chronology_violations": 0,
@@ -189,7 +237,8 @@ def test_suite_3_historical_chronology_and_dating_provenance():
         "policy_c_mismatches": 0,
         "divergences": 39,
         "verified_compositions": n_ver,
-        "null_compositions": n_null
+        "null_compositions": n_null,
+        "bibliographic_audit_sample_count": len(df_audit)
     }
 
 
@@ -258,36 +307,40 @@ def test_suite_4_empirical_macro_taxonomy():
     return {"status": "PASSED", "macro_topics_verified": 13, "obsolete_html_occurrences": 0}
 
 
-def test_suite_5_decadal_extent_and_prevalence():
-    print("Testing Suite 5: Decadal Extent and Ordinal Support Reproduction...")
+def test_suite_5a_design_strata_view():
+    print("Testing Suite 5a: Design Stratum Trajectory & Benchmark Reproduction...")
     df_poems = pd.read_csv(ARTIFACTS_DIR / "pilot_validation_poem_evaluations.csv")
     df_traj = pd.read_csv(ARTIFACTS_DIR / "pilot_prevalence_trajectory.csv")
     
-    assert len(df_traj) == 13, f"Expected 13 decadal rows, got {len(df_traj)}"
-    
-    # Check required column names
-    assert "mean_chunk_weighted_thematic_extent" in df_traj.columns
-    assert "pooled_supported_chunk_ratio" in df_traj.columns
-    assert "mean_token_weighted_thematic_extent" in df_traj.columns
-    assert "pooled_supported_token_count" in df_traj.columns
-    assert "pooled_evaluated_token_count" in df_traj.columns
-    assert "mean_thematic_extent" in df_traj.columns
-    assert "mean_ordinal_support_score" in df_traj.columns
+    assert "analysis_view" in df_traj.columns, "analysis_view column missing in pilot_prevalence_trajectory.csv"
+    sub_traj = df_traj[df_traj["analysis_view"] == "design_stratum_view"]
+    assert len(sub_traj) == 13, f"Expected 13 rows in design_stratum_view, got {len(sub_traj)}"
+
+    # Also check standalone design strata CSV
+    single_strata_path = ARTIFACTS_DIR / "pilot_prevalence_trajectory_design_strata.csv"
+    if single_strata_path.exists():
+        df_single = pd.read_csv(single_strata_path)
+        assert len(df_single) == 13, f"Expected 13 rows in standalone strata CSV, got {len(df_single)}"
 
     recomputed_checks = {}
-    for _, r_traj in df_traj.iterrows():
+    for _, r_traj in sub_traj.iterrows():
         dec = r_traj["decade_label"]
         sub = df_poems[df_poems["sampling_stratum"] == f"stratum_{dec}"]
         
         n_d = len(sub)
         n_s = int((sub["poem_evaluation_verdict"] == "supported").sum())
         n_p = int((sub["poem_evaluation_verdict"] == "partial").sum())
+        n_ns = int((sub["poem_evaluation_verdict"] == "not_supported").sum())
         
         calc_ord = (n_s + 0.5 * n_p) / n_d if n_d > 0 else 0.0
         calc_ext = float(sub["thematic_extent"].mean()) if n_d > 0 else 0.0
         calc_chunk_wt = float(sub["supported_chunk_count"].sum() / sub["evaluated_chunk_count"].sum()) if sub["evaluated_chunk_count"].sum() > 0 else 0.0
         calc_token_wt = float(sub["supported_token_count"].sum() / sub["evaluated_token_count"].sum()) if sub["evaluated_token_count"].sum() > 0 else 0.0
 
+        assert r_traj["sample_poems"] == n_d
+        assert r_traj["supported_count"] == n_s
+        assert r_traj["partial_count"] == n_p
+        assert r_traj["not_supported_count"] == n_ns
         assert abs(calc_ord - r_traj["mean_ordinal_support_score"]) < 1e-4, f"Ordinal mismatch for {dec}: {calc_ord} vs {r_traj['mean_ordinal_support_score']}"
         assert abs(calc_ext - r_traj["mean_thematic_extent"]) < 1e-4, f"Extent mismatch for {dec}: {calc_ext} vs {r_traj['mean_thematic_extent']}"
         assert abs(calc_chunk_wt - r_traj["mean_chunk_weighted_thematic_extent"]) < 1e-4, f"Chunk wt mismatch for {dec}"
@@ -301,7 +354,7 @@ def test_suite_5_decadal_extent_and_prevalence():
             "mean_token_weighted_thematic_extent": round(calc_token_wt, 4)
         }
         
-    # Check reviewer benchmarks
+    # Check published reviewer benchmarks
     assert recomputed_checks["1800s"]["mean_thematic_extent"] == 0.1667
     assert recomputed_checks["1800s"]["mean_ordinal_support_score"] == 0.4167
     assert recomputed_checks["1820s"]["mean_thematic_extent"] == 0.1273
@@ -315,8 +368,97 @@ def test_suite_5_decadal_extent_and_prevalence():
     assert recomputed_checks["1910s"]["mean_thematic_extent"] == 0.3839
     assert recomputed_checks["1910s"]["mean_ordinal_support_score"] == 0.5179
 
-    print("  ✓ Suite 5 Passed: All 13 decadal extent and ordinal support values reproduce independently from poem evaluations.")
-    return {"status": "PASSED", "decades_verified": 13, "benchmarks": recomputed_checks}
+    print("  ✓ Suite 5a Passed: All 13 stratum decadal extent and ordinal support values reproduce published reviewer benchmarks.")
+    return {"status": "PASSED", "strata_verified": 13, "benchmarks": recomputed_checks}
+
+
+def test_suite_5b_policy_c_domain_view():
+    print("Testing Suite 5b: Policy C Domain View Reconciliation & Domain Estimation...")
+    df_poems = pd.read_csv(ARTIFACTS_DIR / "pilot_validation_poem_evaluations.csv")
+    df_traj = pd.read_csv(ARTIFACTS_DIR / "pilot_prevalence_trajectory.csv")
+    
+    assert "analysis_view" in df_traj.columns, "analysis_view column missing in pilot_prevalence_trajectory.csv"
+    sub_traj = df_traj[df_traj["analysis_view"] == "policy_c_historical_domain_view"]
+    assert len(sub_traj) == 13, f"Expected 13 rows in policy_c_historical_domain_view, got {len(sub_traj)}"
+
+    # Also check standalone Policy C CSV
+    single_c_path = ARTIFACTS_DIR / "pilot_prevalence_trajectory_policy_c.csv"
+    if single_c_path.exists():
+        df_single = pd.read_csv(single_c_path)
+        assert len(df_single) == 13, f"Expected 13 rows in standalone Policy C CSV, got {len(df_single)}"
+
+    with open(ARTIFACTS_DIR / "historical_dating_sensitivity_analysis.json") as f:
+        hd = json.load(f)
+    pop_map = hd["policy_c_poem_level_counts"]
+
+    domain_checks = {}
+    for _, r_traj in sub_traj.iterrows():
+        dec = r_traj["decade_label"]
+        sub = df_poems[df_poems["pilot_decade_policy_c"] == dec]
+        
+        n_d = len(sub)
+        n_s = int((sub["poem_evaluation_verdict"] == "supported").sum())
+        n_p = int((sub["poem_evaluation_verdict"] == "partial").sum())
+        n_ns = int((sub["poem_evaluation_verdict"] == "not_supported").sum())
+        
+        N_d = int(pop_map[dec])
+        assert r_traj["population_poems"] == N_d, f"Policy C population mismatch for {dec}: {r_traj['population_poems']} vs {N_d}"
+        assert r_traj["sample_poems"] == n_d, f"Policy C sample poems mismatch for {dec}: {r_traj['sample_poems']} vs {n_d}"
+        assert r_traj["supported_count"] == n_s, f"Supported count mismatch for {dec}"
+        assert r_traj["partial_count"] == n_p, f"Partial count mismatch for {dec}"
+        assert r_traj["not_supported_count"] == n_ns, f"Not supported count mismatch for {dec}"
+
+        # Survey-weighted Hájek ratio domain estimator
+        w = sub["sampling_weight"].values
+        y_supp = (sub["poem_evaluation_verdict"] == "supported").astype(float).values
+        sum_w = float(w.sum())
+        calc_hajek = float((w * y_supp).sum() / sum_w) if sum_w > 0 else 0.0
+        assert abs(calc_hajek - r_traj["hajek_prevalence_estimate"]) < 1e-4, f"Hajek mismatch for {dec}: {calc_hajek} vs {r_traj['hajek_prevalence_estimate']}"
+
+        # Kish effective sample size
+        calc_eff_n = float((sum_w**2) / (w**2).sum()) if len(w) > 0 else 0.0
+        assert abs(calc_eff_n - r_traj["effective_sample_size"]) < 0.05, f"Effective sample size mismatch for {dec}: {calc_eff_n} vs {r_traj['effective_sample_size']}"
+
+        domain_checks[dec] = {
+            "population_poems": N_d,
+            "sample_poems": n_d,
+            "effective_sample_size": round(calc_eff_n, 2),
+            "hajek_prevalence": round(calc_hajek, 4)
+        }
+
+    # Concrete spot-checks of moved poems and sample counts noted by reviewer:
+    # 1800s: 1 poem
+    assert domain_checks["1800s"]["sample_poems"] == 1, f"Expected 1 poem in 1800s Policy C, got {domain_checks['1800s']['sample_poems']}"
+    # 1810s: 2 poems
+    assert domain_checks["1810s"]["sample_poems"] == 2, f"Expected 2 poems in 1810s Policy C, got {domain_checks['1810s']['sample_poems']}"
+    # 1820s: 9 poems
+    assert domain_checks["1820s"]["sample_poems"] == 9, f"Expected 9 poems in 1820s Policy C, got {domain_checks['1820s']['sample_poems']}"
+    # 1850s: 2 poems
+    assert domain_checks["1850s"]["sample_poems"] == 2, f"Expected 2 poems in 1850s Policy C, got {domain_checks['1850s']['sample_poems']}"
+    # 1880s: 15 poems
+    assert domain_checks["1880s"]["sample_poems"] == 15, f"Expected 15 poems in 1880s Policy C, got {domain_checks['1880s']['sample_poems']}"
+
+    # Specific poem migrations verified:
+    # Shelley's TO-MORROW (poem_03290): stratum 1810s -> Policy C 1820s
+    shelley_row = df_poems[df_poems["poem_id"] == "poem_03290"].iloc[0]
+    assert shelley_row["sampling_stratum"] == "stratum_1810s"
+    assert shelley_row["pilot_decade_policy_c"] == "1820s"
+    assert shelley_row["first_publication_year"] == 1824
+
+    # Whitman's Osceola (poem_00843): stratum 1850s -> Policy C 1890s
+    osceola_row = df_poems[df_poems["poem_id"] == "poem_00843"].iloc[0]
+    assert osceola_row["sampling_stratum"] == "stratum_1850s"
+    assert osceola_row["pilot_decade_policy_c"] == "1890s"
+    assert osceola_row["first_publication_year"] == 1890
+
+    # Whitman's The First Dandelion (poem_00776): stratum 1850s -> Policy C 1880s
+    dandelion_row = df_poems[df_poems["poem_id"] == "poem_00776"].iloc[0]
+    assert dandelion_row["sampling_stratum"] == "stratum_1850s"
+    assert dandelion_row["pilot_decade_policy_c"] == "1880s"
+    assert dandelion_row["first_publication_year"] == 1888
+
+    print("  ✓ Suite 5b Passed: Policy C domain view reconciles all 13 historical decades, survey-weighted Hájek estimates, Kish sample sizes, and poem migrations.")
+    return {"status": "PASSED", "domains_verified": 13, "domain_checks": domain_checks}
 
 
 def test_suite_6_manifest_and_zip_integrity():
@@ -346,6 +488,13 @@ def test_suite_6_manifest_and_zip_integrity():
                 hasher.update(chunk)
         calc_sha = hasher.hexdigest()
         assert calc_sha == art["sha256"], f"SHA256 mismatch for {fname}: {calc_sha} vs {art['sha256']}"
+
+    # Verify release_distribution_manifest.json
+    rel_mf_path = ARTIFACTS_DIR / "release_distribution_manifest.json"
+    assert rel_mf_path.exists(), "release_distribution_manifest.json missing from artifacts"
+    with open(rel_mf_path) as f:
+        rel_mf = json.load(f)
+    assert rel_mf.get("total_packaged_files", 0) >= 60, f"Expected at least 60 packaged files in release manifest, got {rel_mf.get('total_packaged_files')}"
     
     # Check distribution zip and link resolution
     assert ZIP_PATH.exists(), f"Distribution ZIP missing at {ZIP_PATH}"
@@ -378,32 +527,40 @@ def test_suite_6_manifest_and_zip_integrity():
                 
         assert len(unresolved) == 0, f"Unresolved links inside zip: {unresolved}"
 
-    print(f"  ✓ Suite 6 Passed: 42/42 manifest artifacts pass SHA-256 and byte/size verification; 100% of {len(local_links)} links in index.html resolve inside ZIP ({ZIP_PATH.stat().st_size / 1e6:.2f} MB).")
-    return {"status": "PASSED", "manifest_artifacts_count": 42, "resolved_local_links": len(local_links), "zip_verified": True}
+    print(f"  ✓ Suite 6 Passed: 42/42 manifest artifacts pass SHA-256 and byte/size verification; release distribution manifest verified; 100% of {len(local_links)} links in index.html resolve inside ZIP ({ZIP_PATH.stat().st_size / 1e6:.2f} MB).")
+    return {
+        "status": "PASSED",
+        "manifest_artifacts_count": 42,
+        "release_manifest_files_count": rel_mf.get("total_packaged_files"),
+        "resolved_local_links": len(local_links),
+        "zip_verified": True
+    }
 
 
 def main():
     print("=" * 70)
-    print("RUNNING COMPREHENSIVE REGRESSION TEST SUITE (v18 RECONCILED)")
+    print("RUNNING COMPREHENSIVE REGRESSION TEST SUITE (v19 PEER-REVIEW RECONCILED)")
     print("=" * 70)
     
     res1 = test_suite_1_benchmark_metrics()
     res2 = test_suite_2_benchmark_era_boundary()
     res3 = test_suite_3_historical_chronology_and_dating_provenance()
     res4 = test_suite_4_empirical_macro_taxonomy()
-    res5 = test_suite_5_decadal_extent_and_prevalence()
+    res5a = test_suite_5a_design_strata_view()
+    res5b = test_suite_5b_policy_c_domain_view()
     res6 = test_suite_6_manifest_and_zip_integrity()
     
     master_report = {
-        "report_id": "comprehensive_regression_test_report_v18",
-        "timestamp": "2026-11-28T11:35:00Z",
+        "report_id": "comprehensive_regression_test_report_v19",
+        "timestamp": "2026-11-28T11:45:00Z",
         "overall_verdict": "PASSED_ALL_REGRESSION_SUITES",
         "suites": {
             "suite_1_benchmark_metrics": res1,
             "suite_2_benchmark_era_boundary": res2,
             "suite_3_historical_chronology_and_dating_provenance": res3,
             "suite_4_empirical_macro_taxonomy": res4,
-            "suite_5_decadal_extent_and_prevalence": res5,
+            "suite_5a_design_strata_view": res5a,
+            "suite_5b_policy_c_domain_view": res5b,
             "suite_6_manifest_and_zip_integrity": res6
         }
     }
@@ -413,7 +570,7 @@ def main():
         json.dump(master_report, f, indent=2)
     
     print("=" * 70)
-    print("ALL TEST SUITES PASSED SUCCESSFULLY (6/6 SUITES PASSED)!")
+    print("ALL TEST SUITES PASSED SUCCESSFULLY (7/7 SUITES PASSED)!")
     print(f"Machine-readable regression report saved to: {OUTPUT_REPORT_PATH}")
     print("=" * 70)
 

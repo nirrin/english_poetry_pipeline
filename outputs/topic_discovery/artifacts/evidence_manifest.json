@@ -6,8 +6,8 @@
     "total_artifacts_count": 42,
     "distribution_package_path": "/var/home/nir/Downloads/topic_discovery_report/artifacts/",
     "reproducibility_statement": "All evidence files listed herein are deterministically generated from the canonical corpus and model checkpoints specified in experiment_manifest.json.",
-    "generated_at": "2026-11-28T11:30:00Z",
-    "version": "v18.0_peer_review_reconciled",
+    "generated_at": "2026-11-28T11:45:00Z",
+    "version": "v19.0_peer_review_reconciled",
     "total_artifacts": 42
   },
   "artifacts": [
@@ -292,12 +292,12 @@
     },
     {
       "filename": "pilot_prevalence_trajectory.csv",
-      "sha256": "ee859b4ada65d92989dd2c2d4f07f45c29dd857a765fcf1baac8a832b2bf87dc",
-      "file_size_bytes": 2030,
+      "sha256": "75e0ce19d0e64b1822a46d625ab2c8edba2356ef79b7c9ee1c80faf421ba7012",
+      "file_size_bytes": 4360,
       "record_or_row_count": 13,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 2030
+      "bytes": 4360
     },
     {
       "filename": "pilot_validation_report.json",
@@ -310,21 +310,21 @@
     },
     {
       "filename": "pilot_validation_poem_evaluations.json",
-      "sha256": "d45dc3b8e5adb5df873ed8fcb4b53c28901b5289c41983484e2f6913bf207919",
-      "file_size_bytes": 357411,
+      "sha256": "d6fee56cea3463eaaee775f6682fc798f1cbec19b612a6eea65751d8496d2c67",
+      "file_size_bytes": 357722,
       "record_or_row_count": 139,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 357411
+      "bytes": 357722
     },
     {
       "filename": "pilot_validation_poem_evaluations.csv",
-      "sha256": "7e596bbd84ed2f6503cc8fd34bed0d5a1e349737cdcc0ad5835aa8120d4f5734",
-      "file_size_bytes": 195335,
+      "sha256": "260e6e83010963856ad695d150af0bc0826f332a8d37e86028971401ba1df4dd",
+      "file_size_bytes": 195646,
       "record_or_row_count": 139,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 195335
+      "bytes": 195646
     },
     {
       "filename": "detm_posterior_null_sensitivity_analysis.json",
@@ -388,7 +388,7 @@
       "bytes": 36337
     }
   ],
-  "manifest_version": "v18.0_peer_review_reconciled",
-  "verification_timestamp": "2026-11-28T11:30:00Z",
+  "manifest_version": "v19.0_peer_review_reconciled",
+  "verification_timestamp": "2026-11-28T11:45:00Z",
   "total_artifacts": 42
 }
