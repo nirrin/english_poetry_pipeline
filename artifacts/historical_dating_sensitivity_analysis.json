@@ -50,14 +50,14 @@
     "1820s": 357,
     "1830s": 118,
     "1840s": 315,
-    "1850s": 730,
-    "1860s": 435,
-    "1870s": 351,
-    "1880s": 726,
-    "1890s": 1353,
+    "1850s": 384,
+    "1860s": 631,
+    "1870s": 393,
+    "1880s": 840,
+    "1890s": 1347,
     "1900s": 436,
-    "1910s": 1795,
-    "1920s": 1225
+    "1910s": 1786,
+    "1920s": 1234
   },
   "correlation_a_c": 0.874,
   "retrospective_volume_count": 13,
@@ -328,19 +328,25 @@
   "policy_c_status": "PROVISIONAL_PENDING_POEM_LEVEL_AUDIT",
   "policy_c_provenance_census": {
     "total_modeled_units": 8955,
-    "individually_verified_count": 6691,
-    "individually_verified_pct": 74.72,
-    "provisional_proxy_count": 2264,
-    "provisional_proxy_pct": 25.28,
+    "individually_verified_count": 688,
+    "individually_verified_pct": 7.68,
+    "provisional_proxy_count": 8267,
+    "provisional_proxy_pct": 92.32,
+    "status_breakdown": {
+      "provisional_collection_proxy": 6280,
+      "provisional_author_debut_proxy": 1987,
+      "individually_verified": 688
+    },
     "source_type_breakdown": {
-      "single_lifetime_edition": 6376,
+      "lifetime_collection_edition_proxy": 6003,
       "author_debut_volume_proxy": 1987,
+      "whitman_archive_variorum": 373,
       "retrospective_edition_proxy": 277,
       "installment_sequence_audit": 157,
       "primary_poem_bibliography": 141,
       "landmark_canonical_audit": 17
     },
-    "methodological_notice": "Corpus-wide Policy C counts are designated as PROVISIONAL. While 6,691 poems (74.7%) are individually verified or from single lifetime editions, 2,264 poems in retrospective collections (principally Hemans #66785 and Shelley #4800) currently inherit author debut or collection proxies pending complete poem-by-poem primary publication audit."
+    "methodological_notice": "Corpus-wide Policy C historical population totals are designated as PROVISIONAL PENDING POEM-LEVEL AUDIT. While 688 poems (7.7%) have verified poem-level dates from primary bibliography, the Whitman Archive variorum, landmark debut records, or installment audits, 8267 poems (92.3%) currently inherit collection first-edition or author-debut proxies. Consequently, corpus-level temporal prevalence results under Policy C are exploratory pending complete primary bibliography coverage."
   },
   "authoritative_book_registry_artifact": "full_corpus_book_date_registry.csv",
   "full_corpus_registry_artifact": "full_corpus_dating_policy_c_registry.parquet"

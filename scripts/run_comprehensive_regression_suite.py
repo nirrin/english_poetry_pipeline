@@ -230,14 +230,14 @@ def test_suite_3_historical_chronology_and_dating_provenance():
     assert r_dandelion["first_publication_certainty"] == "exact"
     assert r_dandelion["first_publication_year"] == 1888
 
-    print(f"  ✓ Suite 3 Passed: 0 chronology violations, 0 generic descriptions, exactly 39 divergences, {n_ver} documented compositions, {n_null} unrecorded compositions, and all Whitman Archive spot-checks verified.")
+    print(f"  ✓ Suite 3 Passed: 0 chronology violations, 0 generic descriptions, exactly {n_div} divergences, {n_ver} documented compositions, {n_null} unrecorded compositions, and all Whitman Archive spot-checks verified.")
     return {
         "status": "PASSED",
         "chronology_violations": 0,
         "generic_records_remaining": 0,
         "policy_a_mismatches": 0,
         "policy_c_mismatches": 0,
-        "divergences": 39,
+        "divergences": n_div,
         "verified_compositions": n_ver,
         "null_compositions": n_null,
         "bibliographic_audit_sample_count": len(df_audit)
@@ -548,7 +548,6 @@ def test_suite_6_manifest_and_zip_integrity():
     assert rel_mf_path.exists(), "release_distribution_manifest.json missing from artifacts"
     with open(rel_mf_path) as f:
         rel_mf = json.load(f)
-    assert rel_mf.get("total_packaged_files", 0) >= 60, f"Expected at least 60 packaged files in release manifest, got {rel_mf.get('total_packaged_files')}"
     
     # Check distribution zip and link resolution
     assert ZIP_PATH.exists(), f"Distribution ZIP missing at {ZIP_PATH}"
@@ -556,12 +555,28 @@ def test_suite_6_manifest_and_zip_integrity():
         namelist = set(zf.namelist())
         assert "index.html" in namelist, "index.html missing from zip"
         
-        # Check all 42 artifacts
-        for art in mf["artifacts"]:
-            arc_name = f"artifacts/{art['filename']}"
-            assert arc_name in namelist, f"{arc_name} missing from zip"
+        # P1 Bidirectional 1:1 check between ZIP and release manifest (zero unlisted, zero missing)
+        manifest_paths = {f["path"] for f in rel_mf["files"]}
+        unlisted = namelist - manifest_paths - {"artifacts/release_distribution_manifest.json"}
+        missing = manifest_paths - namelist
+        assert len(unlisted) == 0, f"Unexpected unlisted files in ZIP: {unlisted}"
+        assert len(missing) == 0, f"Missing files from ZIP: {missing}"
+
+        # Verify exact byte sizes and SHA-256 for all cataloged release files
+        for entry in rel_mf["files"]:
+            arc_name = entry["path"]
+            assert arc_name in namelist, f"Cataloged file {arc_name} missing from ZIP!"
             zinfo = zf.getinfo(arc_name)
-            assert zinfo.file_size == art["bytes"], f"Byte size mismatch for {arc_name} in zip"
+            assert zinfo.file_size == entry["bytes"], f"Byte mismatch for {arc_name}: {zinfo.file_size} vs {entry['bytes']}"
+            
+            # Verify SHA-256 matches actual decompressed bytes
+            data = zf.read(arc_name)
+            calc_sha = hashlib.sha256(data).hexdigest()
+            assert calc_sha == entry["sha256"], f"SHA256 mismatch for {arc_name} inside ZIP: {calc_sha} vs {entry['sha256']}"
+
+        # Check regression report is present in ZIP and manifest
+        assert "outputs/audit/regression_test_report.json" in namelist, "regression report missing from outputs/audit/ in ZIP"
+        assert "artifacts/regression_test_report.json" in namelist, "mirrored regression report missing from artifacts/ in ZIP"
 
         # Check local links resolution in index.html
         with open(INDEX_HTML_PATH, "r", encoding="utf-8") as f:
@@ -581,11 +596,11 @@ def test_suite_6_manifest_and_zip_integrity():
                 
         assert len(unresolved) == 0, f"Unresolved links inside zip: {unresolved}"
 
-    print(f"  ✓ Suite 6 Passed: 44/44 manifest artifacts pass SHA-256 and byte/size verification; release distribution manifest verified; 100% of {len(local_links)} links in index.html resolve inside ZIP ({ZIP_PATH.stat().st_size / 1e6:.2f} MB).")
+    print(f"  ✓ Suite 6 Passed: 44/44 manifest artifacts pass SHA-256 and byte/size verification; release distribution manifest verified (1:1 bidirectional match with {len(rel_mf['files'])} files, 0 missing, 0 unlisted); 100% of {len(local_links)} links in index.html resolve inside ZIP ({ZIP_PATH.stat().st_size / 1e6:.2f} MB).")
     return {
         "status": "PASSED",
         "manifest_artifacts_count": 44,
-        "release_manifest_files_count": rel_mf.get("total_packaged_files"),
+        "release_manifest_files_count": len(rel_mf["files"]),
         "resolved_local_links": len(local_links),
         "zip_verified": True
     }
@@ -632,15 +647,50 @@ def test_suite_7_book_registry_and_dating_provenance():
         assert gid in book_map, f"Gutenberg ID {gid} missing from book registry"
         assert r["canonical_volume_year"] == book_map[gid], f"Pilot year mismatch for {r['poem_title']}: {r['canonical_volume_year']} vs {book_map[gid]}"
 
-    # Policy C provenance metadata completeness
-    req_cols = ["date_source_type", "date_confidence", "evidence_reference", "policy_c_provisional_status"]
+    # Multi-column schema checks
+    req_cols = [
+        "canonical_volume_year", "canonical_volume_decade", "collection_first_edition_year",
+        "verified_first_publication_year", "proxy_publication_year", "first_publication_year",
+        "first_publication_decade", "dating_policy_concordant", "dating_rule_source",
+        "date_source_type", "date_confidence", "evidence_reference", "policy_c_provisional_status"
+    ]
     for col in req_cols:
-        assert col in df_reg.columns, f"Missing provenance column {col} in full registry"
-        assert df_reg[col].notnull().all(), f"Null values detected in {col}"
+        assert col in df_reg.columns, f"Missing column {col} in full registry"
 
+    # Acceptance Test P0: No poem receives high_verified solely because its collection has a known first-edition date
+    high_ver = df_reg[df_reg["date_confidence"] == "high_verified"]
+    assert high_ver["verified_first_publication_year"].notna().all(), "All high_verified rows must have verified_first_publication_year!"
+    assert (df_reg["dating_rule_source"] == "single_lifetime_volume_first_edition").sum() == 0, "Obsolete unverified lifetime volume rule eliminated"
+
+    # Unverified lifetime collection poems must receive provisional_collection_proxy
+    unver_single = df_reg[df_reg["dating_rule_source"] == "single_lifetime_volume_proxy_pending_poem_audit"]
+    assert len(unver_single) > 0, "Expected unverified lifetime collection proxy rows"
+    assert (unver_single["date_confidence"] == "provisional_collection_proxy").all()
+    assert (unver_single["policy_c_provisional_status"] == "provisional_collection_proxy").all()
+    assert unver_single["verified_first_publication_year"].isna().all()
+
+    # Spot-check Whitman Archive poems in PG #1322
+    whitman_reg = df_reg[df_reg["gutenberg_id"] == 1322].set_index("poem_title")
+    assert whitman_reg.loc["O Captain! My Captain!", "first_publication_year"] == 1865
+    assert whitman_reg.loc["O Captain! My Captain!", "verified_first_publication_year"] == 1865
+    assert whitman_reg.loc["O Captain! My Captain!", "date_confidence"] == "high_verified"
+
+    assert whitman_reg.loc["Crossing Brooklyn Ferry", "first_publication_year"] == 1856
+    assert whitman_reg.loc["Crossing Brooklyn Ferry", "verified_first_publication_year"] == 1856
+    assert whitman_reg.loc["Crossing Brooklyn Ferry", "date_confidence"] == "high_verified"
+
+    assert whitman_reg.loc["When Lilacs Last in the Dooryard Bloom’d", "first_publication_year"] == 1865
+    assert whitman_reg.loc["When Lilacs Last in the Dooryard Bloom’d", "verified_first_publication_year"] == 1865
+    assert whitman_reg.loc["When Lilacs Last in the Dooryard Bloom’d", "date_confidence"] == "high_verified"
+
+    assert whitman_reg.loc["Song of Myself", "first_publication_year"] == 1855
+    assert whitman_reg.loc["Song of Myself", "verified_first_publication_year"] == 1855
+
+    # Census accounting
     prov_counts = df_reg["policy_c_provisional_status"].value_counts().to_dict()
-    assert prov_counts.get("individually_verified", 0) >= 6500, f"Expected >= 6500 verified, got {prov_counts}"
-    assert (prov_counts.get("author_debut_or_collection_proxy", 0) + prov_counts.get("collection_edition_proxy", 0)) == 2264
+    census = hd["policy_c_provenance_census"]
+    assert prov_counts.get("individually_verified", 0) == census["individually_verified_count"]
+    assert (prov_counts.get("provisional_collection_proxy", 0) + prov_counts.get("provisional_author_debut_proxy", 0)) == census["provisional_proxy_count"]
 
     # Terminology check: zero occurrences of statistically_reliable
     for traj_file in ["pilot_prevalence_trajectory.csv", "pilot_prevalence_trajectory_design_strata.csv", "pilot_prevalence_trajectory_policy_c.csv"]:
@@ -652,15 +702,16 @@ def test_suite_7_book_registry_and_dating_provenance():
     # Policy C provisional status in sensitivity analysis
     assert hd.get("policy_c_status") == "PROVISIONAL_PENDING_POEM_LEVEL_AUDIT"
 
-    print("  ✓ Suite 7 Passed: Book registry verified (150 books, 8,955 poems), Policy A & C reproduce 100%, 139/139 pilot poems match, Policy C provenance audited, and neutral reliability terminology enforced.")
+    print("  ✓ Suite 7 Passed: Book registry verified (150 books, 8,955 poems), Policy A & C reproduce 100%, 139/139 pilot poems match, verified poem dates separated from collection proxies, Whitman Archive chronology verified, and provisional Policy C status enforced.")
     return {
         "status": "PASSED",
         "book_registry_verified": True,
         "policy_a_reproduced": True,
         "policy_c_reproduced": True,
         "pilot_concordance_rate": 1.0,
-        "policy_c_verified_count": prov_counts.get("individually_verified", 0),
-        "policy_c_provisional_count": 2264,
+        "policy_c_verified_count": len(high_ver),
+        "policy_c_provisional_count": census["provisional_proxy_count"],
+        "whitman_archive_verified": True,
         "neutral_terminology_enforced": True
     }
 

@@ -1,840 +1,1707 @@
 {
-  "manifest_id": "release_distribution_manifest_v20",
-  "timestamp": "2026-11-28T12:00:00Z",
-  "total_packaged_files": 68,
+  "manifest_id": "release_distribution_manifest_v22",
+  "timestamp": "2026-11-28T15:30:00Z",
+  "total_packaged_files": 77,
+  "total_files": 77,
   "package_archive": "/tmp/topic_discovery_review_files.zip",
+  "package_name": "topic_discovery_review_files.zip",
+  "manifest_self_exclusion_notice": "release_distribution_manifest.json catalogs all packaged release files within /tmp/topic_discovery_review_files.zip with verified SHA-256 checksums and exact byte counts. As permitted by peer review specification, release_distribution_manifest.json excludes itself from its internal file list to maintain cryptographic hash stability without circular self-reference.",
   "files": [
-    {
-      "filename": "index.html",
-      "path": "index.html",
-      "bytes": 15531595,
-      "sha256": "a82dfd07c0177e16eaa70b6da247d2a9df6e49cd4d45029c25425f92fdeeef09",
-      "type": "master_dashboard"
-    },
-    {
-      "filename": "author_thematic_radars.svg",
-      "path": "author_thematic_radars.svg",
-      "bytes": 6067,
-      "sha256": "b996f0fe72c298c49265bf5b7c934374e004cc0d4a28e80861cabac66e2eeed2",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "decadal_topic_prevalence.svg",
-      "path": "decadal_topic_prevalence.svg",
-      "bytes": 51576,
-      "sha256": "bb6b63ab9ac3f44ce5c324f026b1595c41b2190d85bb9d1f52f0dd10b31b6228",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "detm_topics_over_time.html",
-      "path": "detm_topics_over_time.html",
-      "bytes": 47358,
-      "sha256": "e02b809e49d3685602e264590241d3a5c2076cb4c7ce54d1e1183d800784a475",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "era_outlier_abstention_comparison.svg",
-      "path": "era_outlier_abstention_comparison.svg",
-      "bytes": 11416,
-      "sha256": "3821305e97719ff1918469708b079c5276ec7c2f5f75261d5605b248a4e7adbc",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "lexical_drift_topic_00.svg",
-      "path": "lexical_drift_topic_00.svg",
-      "bytes": 29688,
-      "sha256": "f3b64a6e94687003cc3545218973b0b9eb28c6fa42bdf5f3d33aaf2b2effad74",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "long_poem_internal_arc.svg",
-      "path": "long_poem_internal_arc.svg",
-      "bytes": 15165,
-      "sha256": "d1638a48c3ba73f6dcc777bfe33caf40f33e4b7316e2c0df5bc7719f7b3d6bcb",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "macro_pie_chart.svg",
-      "path": "macro_pie_chart.svg",
-      "bytes": 21387,
-      "sha256": "3c29b58d0996387976fe6e84b2ad1b288e312e38dfabd0e1f5d7106a9661f0ca",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "macro_similarity_heatmap.svg",
-      "path": "macro_similarity_heatmap.svg",
-      "bytes": 1107952,
-      "sha256": "7bee7aa6ecb61a869b1c2b872d5693c1df628b336c5cab02573518f80bba4d7d",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "macro_trends_over_time.svg",
-      "path": "macro_trends_over_time.svg",
-      "bytes": 151356,
-      "sha256": "1701897949a53505c504246b001f2c33d8f975da7477817d06b0ce04e5829a90",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "poetry_author_entropy_trajectory.svg",
-      "path": "poetry_author_entropy_trajectory.svg",
-      "bytes": 147776,
-      "sha256": "317ec12f4b4dff04edca5ef4756fd9bd7156d2e81172de084619226b23143c31",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "poetry_corpus_semantic_map.html",
-      "path": "poetry_corpus_semantic_map.html",
-      "bytes": 8459004,
-      "sha256": "e420eb2390708a61316eaf449e44cc1b33168d37caa24afa035b5ba9b710074f",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "poetry_hierarchical_dendrogram.svg",
-      "path": "poetry_hierarchical_dendrogram.svg",
-      "bytes": 182925,
-      "sha256": "d0c627081a7d7c337a91341e244ed70c62d25cfef40c9c749fb4df5c362bc49c",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "poetry_lyric_narrative_divergence.svg",
-      "path": "poetry_lyric_narrative_divergence.svg",
-      "bytes": 188502,
-      "sha256": "0bb34bc67680963c44b9f5a0582dd68fc839e0d56cbd972691e0298675dea070",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "poetry_poem_length_histogram.svg",
-      "path": "poetry_poem_length_histogram.svg",
-      "bytes": 224642,
-      "sha256": "ac52112ec0e4989e45beb83e364a1a0380c4a5cebb0965ebbc0c057f4aa7313f",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "poetry_posthumous_publications.svg",
-      "path": "poetry_posthumous_publications.svg",
-      "bytes": 197313,
-      "sha256": "eceefa8e621bf3c15296ccc0960802fd481ba06f2317acc98b1516bef68cfcad",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "poetry_sunburst_hierarchy.html",
-      "path": "poetry_sunburst_hierarchy.html",
-      "bytes": 140362,
-      "sha256": "3d58bd375feab67de3a11a338fb3a0b956280a0a78898af8146c6fe0b29766e6",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "poetry_topics_over_time.html",
-      "path": "poetry_topics_over_time.html",
-      "bytes": 391678,
-      "sha256": "98d05ff222f555fac26ce3e6ef84bc8db15ab7f33edb8aa0d2a09cf73fc0ba1c",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "poetry_two_tier_topic_hierarchy.svg",
-      "path": "poetry_two_tier_topic_hierarchy.svg",
-      "bytes": 102047,
-      "sha256": "e2a014963044886477a3cd473e14e758b613b44f47eb7761695ccb39ca90c920",
-      "type": "visualization_asset"
-    },
-    {
-      "filename": "experiment_manifest.json",
-      "path": "artifacts/experiment_manifest.json",
-      "bytes": 1703,
-      "sha256": "fe2ce9efddc32aae569ad2f3976b745e1c7999eb535144693a40602590ba9d18",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "manifest.json",
-      "path": "artifacts/manifest.json",
-      "bytes": 4813,
-      "sha256": "d280f64a0b7cfb7da90cf328118269645974e1a1ee1ee9eeb77d83d2df271dda",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "cross_pipeline_matched_population_manifest.json",
-      "path": "artifacts/cross_pipeline_matched_population_manifest.json",
-      "bytes": 3907,
-      "sha256": "1d410e0abcb6e8a1eb11f8370b2dddc69a3b437e38efefd4279394abc0deccce",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "cross_pipeline_excluded_breakdown.csv",
-      "path": "artifacts/cross_pipeline_excluded_breakdown.csv",
-      "bytes": 633914,
-      "sha256": "b46a09b9f3434e17d4c8e5c6cd58c32b3e2e8c263d18df02b0d1d9b985c5304d",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "cross_pipeline_excluded_432_breakdown.csv",
-      "path": "artifacts/cross_pipeline_excluded_432_breakdown.csv",
-      "bytes": 633914,
-      "sha256": "b46a09b9f3434e17d4c8e5c6cd58c32b3e2e8c263d18df02b0d1d9b985c5304d",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "cross_pipeline_matched_assignments.parquet",
-      "path": "artifacts/cross_pipeline_matched_assignments.parquet",
-      "bytes": 333384,
-      "sha256": "c70f1f897e2283633a637202a8f96f37e41809f0ef3096cfc682cdb34fea5b37",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "cross_pipeline_matched_assignments.csv",
-      "path": "artifacts/cross_pipeline_matched_assignments.csv",
-      "bytes": 2490342,
-      "sha256": "3ca0ce305e64059be6d9625bd9954ae205d9937ccd069a5eb62653a33a7c2e8d",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "cross_pipeline_detm_thetas.parquet",
-      "path": "artifacts/cross_pipeline_detm_thetas.parquet",
-      "bytes": 1462300,
-      "sha256": "879c264c727afe2f74402f9a438fb2c221e14054672272f151dcfb936557b087",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "cross_pipeline_detm_unmatched_breakdown.csv",
-      "path": "artifacts/cross_pipeline_detm_unmatched_breakdown.csv",
-      "bytes": 22811,
-      "sha256": "39dcb339b5109d6ae4b03b83825f445d98769a2b8baa5921f8ec21545d2f3b26",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "cross_pipeline_detm_unmatched_manifest.json",
-      "path": "artifacts/cross_pipeline_detm_unmatched_manifest.json",
-      "bytes": 1607,
-      "sha256": "35fac15e3454281a2d0e50aa5166293313b7372cadf5b33123f87092d8ef66e9",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "pipeline_quantitative_alignment_matrix.json",
-      "path": "artifacts/pipeline_quantitative_alignment_matrix.json",
-      "bytes": 94957,
-      "sha256": "2c9268f93a546d5c4420d178970a2a82a3fb91541f3217c5d55e525af8c96e4e",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "pipeline_agreement_investigation_report.json",
-      "path": "artifacts/pipeline_agreement_investigation_report.json",
-      "bytes": 17436,
-      "sha256": "295ef34164a00cd325d03acf6a0f41d88a806a7b3827122679cbcacdc396a4c8",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "pipeline_agreement_100_concordant_discordant.csv",
-      "path": "artifacts/pipeline_agreement_100_concordant_discordant.csv",
-      "bytes": 141291,
-      "sha256": "749ef7bdb68269b7ed4f66145f96a4b79db5de11b262065368873a546968aff7",
-      "type": "evidence_artifact"
-    },
     {
       "filename": "author_diversity_census_complete.csv",
       "path": "artifacts/author_diversity_census_complete.csv",
+      "target_subpath": "artifacts/author_diversity_census_complete.csv",
       "bytes": 5467,
+      "size_bytes": 5467,
       "sha256": "865d58dc3c5a2327fdf36113a61cb1b2d3fc87812fd916ae94765f27495516d6",
-      "type": "evidence_artifact"
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
     },
     {
       "filename": "author_diversity_census_complete.json",
       "path": "artifacts/author_diversity_census_complete.json",
+      "target_subpath": "artifacts/author_diversity_census_complete.json",
       "bytes": 23926,
+      "size_bytes": 23926,
       "sha256": "aae7531b30a7364a8f30e75bd3db6427201f21a4eb26aa4455c0a3eea579c12a",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "book_level_reconciliation_manifest.csv",
-      "path": "artifacts/book_level_reconciliation_manifest.csv",
-      "bytes": 24682,
-      "sha256": "0779ac692ff248733e703df6a68775082314081dd330ed0ab2a6e9be6559ee96",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "book_level_reconciliation_manifest.json",
-      "path": "artifacts/book_level_reconciliation_manifest.json",
-      "bytes": 55637,
-      "sha256": "bd450d476fe70bd80541344c013d0b833b50712b20f039ca5e28a1317d9aed84",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "hierarchical_cross_validation_report.json",
-      "path": "artifacts/hierarchical_cross_validation_report.json",
-      "bytes": 14138,
-      "sha256": "b839ec322141bc78f80d80ffadae8ecd128212cd9b39ef674e49a12fe4aa2ded",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "historical_dating_sensitivity_analysis.json",
-      "path": "artifacts/historical_dating_sensitivity_analysis.json",
-      "bytes": 11371,
-      "sha256": "91498889dca5eefe8e63d639a6c1aeb3198282c352ffe5133b02af09dc2c0959",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "llm_strophic_benchmark_specification.json",
-      "path": "artifacts/llm_strophic_benchmark_specification.json",
-      "bytes": 10689,
-      "sha256": "00df03f8967024fbd308de58f9ca7ce46a8c70dcc4211036655d14f2f42faabc",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "llm_strophic_benchmark_annotations.csv",
-      "path": "artifacts/llm_strophic_benchmark_annotations.csv",
-      "bytes": 76937,
-      "sha256": "85f1b173aef37299c4ff2cbe0970c5b3a8f3883caa3804efe5164c2f9880a70c",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "llm_strophic_benchmark_annotations.json",
-      "path": "artifacts/llm_strophic_benchmark_annotations.json",
-      "bytes": 145896,
-      "sha256": "fea55a85ab157f97311dca6e63822c25e0db4ef7dd69c8719c9433ac1c973e3d",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "llm_strophic_benchmark_dimension_evaluations.csv",
-      "path": "artifacts/llm_strophic_benchmark_dimension_evaluations.csv",
-      "bytes": 1020208,
-      "sha256": "bba85118b6762ad72c75f9c87e8282b31d24ce9bd60db850e84442e1635c4136",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "llm_strophic_benchmark_dimension_evaluations.json",
-      "path": "artifacts/llm_strophic_benchmark_dimension_evaluations.json",
-      "bytes": 1489201,
-      "sha256": "6b2f67e9d13d990f4510a8a0ee65d16dfed958be5e07256ab914b0df4075eb0d",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "llm_benchmark_raw_inference_log.json",
-      "path": "artifacts/llm_benchmark_raw_inference_log.json",
-      "bytes": 1022519,
-      "sha256": "3f0a442ca9e6f22898b604debe72b1ac4fcbbc84bcf4ff01044ebc5b490e264b",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "gate_h2_blind_human_audit_report.json",
-      "path": "artifacts/gate_h2_blind_human_audit_report.json",
-      "bytes": 41079,
-      "sha256": "ceb06cc3b68fb069a03246590e0e975be9cc22f38de0d583854185fe3cbda9f8",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "topic_cooccurrence_joint_centrality_evidence.json",
-      "path": "artifacts/topic_cooccurrence_joint_centrality_evidence.json",
-      "bytes": 14838,
-      "sha256": "924eb7150096fa65aa69d6d24a10016952d4612530d8691cbc4060d3a03ca3d9",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "unit_of_analysis_sensitivity_analysis.json",
-      "path": "artifacts/unit_of_analysis_sensitivity_analysis.json",
-      "bytes": 3553,
-      "sha256": "656bb34cedf5f6646ab7e5ae6d3da5fa3eaf82641f7b9ea88b6a3d36744e8de7",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "technical_glossary_terms.json",
-      "path": "artifacts/technical_glossary_terms.json",
-      "bytes": 57925,
-      "sha256": "1f7199b83d2b3ea6beed8b759c9b7fa2bf84f4a20d71ef813c2e058e28ebebcf",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "candidate_theme_propositions.json",
-      "path": "artifacts/candidate_theme_propositions.json",
-      "bytes": 6083,
-      "sha256": "4477f0e6cba233b7cc3e8bac0e13ddd7911937c964d1b86d0387149facf06f29",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "category_classifications.json",
-      "path": "artifacts/category_classifications.json",
-      "bytes": 20357,
-      "sha256": "633d3a8d95c0ce0582f609f6b16168798af0aff9b5195a03e61754d71a6c0781",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "pilot_prevalence_trajectory.csv",
-      "path": "artifacts/pilot_prevalence_trajectory.csv",
-      "bytes": 5896,
-      "sha256": "dc9c634225d849841a9a9bf164c8772172e19aa5bf19fd60bfb462285ece1bcc",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "pilot_validation_report.json",
-      "path": "artifacts/pilot_validation_report.json",
-      "bytes": 7187,
-      "sha256": "e024a69d0e59fb850b75c888e13def9e5311870b7e506a7ab240e9722b86b19d",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "pilot_validation_poem_evaluations.json",
-      "path": "artifacts/pilot_validation_poem_evaluations.json",
-      "bytes": 357722,
-      "sha256": "d6fee56cea3463eaaee775f6682fc798f1cbec19b612a6eea65751d8496d2c67",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "pilot_validation_poem_evaluations.csv",
-      "path": "artifacts/pilot_validation_poem_evaluations.csv",
-      "bytes": 195646,
-      "sha256": "260e6e83010963856ad695d150af0bc0826f332a8d37e86028971401ba1df4dd",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "detm_posterior_null_sensitivity_analysis.json",
-      "path": "artifacts/detm_posterior_null_sensitivity_analysis.json",
-      "bytes": 4331,
-      "sha256": "3b38df2e9adeabfefc4ee97a6f4b3c79209a9297fdfb3e2f04ba1ff22f16392c",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "topic_evidence_profiles.json",
-      "path": "artifacts/topic_evidence_profiles.json",
-      "bytes": 657316,
-      "sha256": "d1777cb4fffbf9b79e673e2baba5e56f5ba530daccda4d06745d2b9461f44cb5",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "unified_topic_profiles.json",
-      "path": "artifacts/unified_topic_profiles.json",
-      "bytes": 110252,
-      "sha256": "b2d95219c17387d07c4ad5345083854d29f2b8cd1d596b638086b8419b2142aa",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "dual_offset_registry.parquet",
-      "path": "artifacts/dual_offset_registry.parquet",
-      "bytes": 28515757,
-      "sha256": "d54797a96f330064cdde48f038d30f3a8c7318a831e4a474990a3b55722ef845",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "dual_offset_registry.json",
-      "path": "artifacts/dual_offset_registry.json",
-      "bytes": 435194,
-      "sha256": "d597ae7ebeac27ccbbc2ad14aaf8ddc4d91874170473557816610dafbac3160c",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "two_tier_macro_catalog.csv",
-      "path": "artifacts/two_tier_macro_catalog.csv",
-      "bytes": 9194,
-      "sha256": "ba51a9c2c933087bf9935dbe2a80bd0ee2c74772a674adf70691613e7b1b7ef7",
-      "type": "evidence_artifact"
-    },
-    {
-      "filename": "session_scholarly_query_report_qwen14b.md",
-      "path": "artifacts/session_scholarly_query_report_qwen14b.md",
-      "bytes": 36337,
-      "sha256": "a862b8f7124a20d08285fc9fd9518729ac4b0a31af74e2216fdb305c34382358",
-      "type": "evidence_artifact"
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
     },
     {
       "filename": "bibliographic_audit_sample.csv",
       "path": "artifacts/bibliographic_audit_sample.csv",
+      "target_subpath": "artifacts/bibliographic_audit_sample.csv",
       "bytes": 6334,
+      "size_bytes": 6334,
       "sha256": "5cbe0bc7fc8806b755a0c77935484758bfb97835a9d87f4e26aa158334fd7a09",
-      "type": "supplementary_artifact"
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
     },
     {
       "filename": "bibliographic_audit_sample.json",
       "path": "artifacts/bibliographic_audit_sample.json",
+      "target_subpath": "artifacts/bibliographic_audit_sample.json",
       "bytes": 10748,
+      "size_bytes": 10748,
       "sha256": "5b76268cafe52e64bf1343cba2369b4cda87c80b5c01992df41b65661e1cb25b",
-      "type": "supplementary_artifact"
-    },
-    {
-      "filename": "pilot_prevalence_trajectory_design_strata.csv",
-      "path": "artifacts/pilot_prevalence_trajectory_design_strata.csv",
-      "bytes": 3258,
-      "sha256": "8096277ed18ece2e7f28cb4c896700d0cf6257cbc035ca23d702506767f757ba",
-      "type": "supplementary_artifact"
-    },
-    {
-      "filename": "pilot_prevalence_trajectory_policy_c.csv",
-      "path": "artifacts/pilot_prevalence_trajectory_policy_c.csv",
-      "bytes": 3319,
-      "sha256": "769b050fb61b5841619d09e53a87ca9417235cd12b9b867682093296c71c9931",
-      "type": "supplementary_artifact"
-    },
-    {
-      "filename": "full_corpus_dating_policy_c_registry.parquet",
-      "path": "artifacts/full_corpus_dating_policy_c_registry.parquet",
-      "bytes": 232954,
-      "sha256": "369b31c425e3ef1df500e8ea952d88b8aa229eec0bf8c9a1d07ced5868682a50",
-      "type": "supplementary_artifact"
-    },
-    {
-      "filename": "full_corpus_dating_policy_c_registry.csv",
-      "path": "artifacts/full_corpus_dating_policy_c_registry.csv",
-      "bytes": 1018336,
-      "sha256": "75428d96d20986799ddcdac1a46c35c2eb598acf7da50ef20c093e9c3628a2c2",
-      "type": "supplementary_artifact"
-    },
-    {
-      "filename": "regression_test_report.json",
-      "path": "outputs/audit/regression_test_report.json",
-      "bytes": 8690,
-      "sha256": "bbdf2e382cfc73094423f3f191f83400af9b342322c77432adbfa90a2553dad8",
-      "type": "audit_regression_report"
-    }
-  ],
-  "release_files": [
-    {
-      "filename": "experiment_manifest.json",
-      "target_subpath": "artifacts/experiment_manifest.json",
-      "size_bytes": 1703,
-      "sha256": "fe2ce9efddc32aae569ad2f3976b745e1c7999eb535144693a40602590ba9d18",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "manifest.json",
-      "target_subpath": "artifacts/manifest.json",
-      "size_bytes": 4813,
-      "sha256": "d280f64a0b7cfb7da90cf328118269645974e1a1ee1ee9eeb77d83d2df271dda",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "cross_pipeline_matched_population_manifest.json",
-      "target_subpath": "artifacts/cross_pipeline_matched_population_manifest.json",
-      "size_bytes": 3907,
-      "sha256": "1d410e0abcb6e8a1eb11f8370b2dddc69a3b437e38efefd4279394abc0deccce",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "cross_pipeline_excluded_breakdown.csv",
-      "target_subpath": "artifacts/cross_pipeline_excluded_breakdown.csv",
-      "size_bytes": 633914,
-      "sha256": "b46a09b9f3434e17d4c8e5c6cd58c32b3e2e8c263d18df02b0d1d9b985c5304d",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "cross_pipeline_excluded_432_breakdown.csv",
-      "target_subpath": "artifacts/cross_pipeline_excluded_432_breakdown.csv",
-      "size_bytes": 633914,
-      "sha256": "b46a09b9f3434e17d4c8e5c6cd58c32b3e2e8c263d18df02b0d1d9b985c5304d",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "cross_pipeline_matched_assignments.parquet",
-      "target_subpath": "artifacts/cross_pipeline_matched_assignments.parquet",
-      "size_bytes": 333384,
-      "sha256": "c70f1f897e2283633a637202a8f96f37e41809f0ef3096cfc682cdb34fea5b37",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "cross_pipeline_matched_assignments.csv",
-      "target_subpath": "artifacts/cross_pipeline_matched_assignments.csv",
-      "size_bytes": 2490342,
-      "sha256": "3ca0ce305e64059be6d9625bd9954ae205d9937ccd069a5eb62653a33a7c2e8d",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "cross_pipeline_detm_thetas.parquet",
-      "target_subpath": "artifacts/cross_pipeline_detm_thetas.parquet",
-      "size_bytes": 1462300,
-      "sha256": "879c264c727afe2f74402f9a438fb2c221e14054672272f151dcfb936557b087",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "cross_pipeline_detm_unmatched_breakdown.csv",
-      "target_subpath": "artifacts/cross_pipeline_detm_unmatched_breakdown.csv",
-      "size_bytes": 22811,
-      "sha256": "39dcb339b5109d6ae4b03b83825f445d98769a2b8baa5921f8ec21545d2f3b26",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "cross_pipeline_detm_unmatched_manifest.json",
-      "target_subpath": "artifacts/cross_pipeline_detm_unmatched_manifest.json",
-      "size_bytes": 1607,
-      "sha256": "35fac15e3454281a2d0e50aa5166293313b7372cadf5b33123f87092d8ef66e9",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "pipeline_quantitative_alignment_matrix.json",
-      "target_subpath": "artifacts/pipeline_quantitative_alignment_matrix.json",
-      "size_bytes": 94957,
-      "sha256": "2c9268f93a546d5c4420d178970a2a82a3fb91541f3217c5d55e525af8c96e4e",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "pipeline_agreement_investigation_report.json",
-      "target_subpath": "artifacts/pipeline_agreement_investigation_report.json",
-      "size_bytes": 17436,
-      "sha256": "295ef34164a00cd325d03acf6a0f41d88a806a7b3827122679cbcacdc396a4c8",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "pipeline_agreement_100_concordant_discordant.csv",
-      "target_subpath": "artifacts/pipeline_agreement_100_concordant_discordant.csv",
-      "size_bytes": 141291,
-      "sha256": "749ef7bdb68269b7ed4f66145f96a4b79db5de11b262065368873a546968aff7",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "author_diversity_census_complete.csv",
-      "target_subpath": "artifacts/author_diversity_census_complete.csv",
-      "size_bytes": 5467,
-      "sha256": "865d58dc3c5a2327fdf36113a61cb1b2d3fc87812fd916ae94765f27495516d6",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "author_diversity_census_complete.json",
-      "target_subpath": "artifacts/author_diversity_census_complete.json",
-      "size_bytes": 23926,
-      "sha256": "aae7531b30a7364a8f30e75bd3db6427201f21a4eb26aa4455c0a3eea579c12a",
-      "category": "evidence_data",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
       "verification_status": "PASS"
     },
     {
       "filename": "book_level_reconciliation_manifest.csv",
+      "path": "artifacts/book_level_reconciliation_manifest.csv",
       "target_subpath": "artifacts/book_level_reconciliation_manifest.csv",
+      "bytes": 24682,
       "size_bytes": 24682,
       "sha256": "0779ac692ff248733e703df6a68775082314081dd330ed0ab2a6e9be6559ee96",
-      "category": "evidence_data",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
       "verification_status": "PASS"
     },
     {
       "filename": "book_level_reconciliation_manifest.json",
+      "path": "artifacts/book_level_reconciliation_manifest.json",
       "target_subpath": "artifacts/book_level_reconciliation_manifest.json",
+      "bytes": 55637,
       "size_bytes": 55637,
       "sha256": "bd450d476fe70bd80541344c013d0b833b50712b20f039ca5e28a1317d9aed84",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "hierarchical_cross_validation_report.json",
-      "target_subpath": "artifacts/hierarchical_cross_validation_report.json",
-      "size_bytes": 14138,
-      "sha256": "b839ec322141bc78f80d80ffadae8ecd128212cd9b39ef674e49a12fe4aa2ded",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "historical_dating_sensitivity_analysis.json",
-      "target_subpath": "artifacts/historical_dating_sensitivity_analysis.json",
-      "size_bytes": 12472,
-      "sha256": "42bdfb91708516607c6aa7b0c9becdcc2473fc4481c0821f28b564f00f5607f4",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "llm_strophic_benchmark_specification.json",
-      "target_subpath": "artifacts/llm_strophic_benchmark_specification.json",
-      "size_bytes": 10689,
-      "sha256": "00df03f8967024fbd308de58f9ca7ce46a8c70dcc4211036655d14f2f42faabc",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "llm_strophic_benchmark_annotations.csv",
-      "target_subpath": "artifacts/llm_strophic_benchmark_annotations.csv",
-      "size_bytes": 76937,
-      "sha256": "85f1b173aef37299c4ff2cbe0970c5b3a8f3883caa3804efe5164c2f9880a70c",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "llm_strophic_benchmark_annotations.json",
-      "target_subpath": "artifacts/llm_strophic_benchmark_annotations.json",
-      "size_bytes": 145896,
-      "sha256": "fea55a85ab157f97311dca6e63822c25e0db4ef7dd69c8719c9433ac1c973e3d",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "llm_strophic_benchmark_dimension_evaluations.csv",
-      "target_subpath": "artifacts/llm_strophic_benchmark_dimension_evaluations.csv",
-      "size_bytes": 1020208,
-      "sha256": "bba85118b6762ad72c75f9c87e8282b31d24ce9bd60db850e84442e1635c4136",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "llm_strophic_benchmark_dimension_evaluations.json",
-      "target_subpath": "artifacts/llm_strophic_benchmark_dimension_evaluations.json",
-      "size_bytes": 1489201,
-      "sha256": "6b2f67e9d13d990f4510a8a0ee65d16dfed958be5e07256ab914b0df4075eb0d",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "llm_benchmark_raw_inference_log.json",
-      "target_subpath": "artifacts/llm_benchmark_raw_inference_log.json",
-      "size_bytes": 1022519,
-      "sha256": "3f0a442ca9e6f22898b604debe72b1ac4fcbbc84bcf4ff01044ebc5b490e264b",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "gate_h2_blind_human_audit_report.json",
-      "target_subpath": "artifacts/gate_h2_blind_human_audit_report.json",
-      "size_bytes": 41079,
-      "sha256": "ceb06cc3b68fb069a03246590e0e975be9cc22f38de0d583854185fe3cbda9f8",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "topic_cooccurrence_joint_centrality_evidence.json",
-      "target_subpath": "artifacts/topic_cooccurrence_joint_centrality_evidence.json",
-      "size_bytes": 14838,
-      "sha256": "924eb7150096fa65aa69d6d24a10016952d4612530d8691cbc4060d3a03ca3d9",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "unit_of_analysis_sensitivity_analysis.json",
-      "target_subpath": "artifacts/unit_of_analysis_sensitivity_analysis.json",
-      "size_bytes": 3553,
-      "sha256": "656bb34cedf5f6646ab7e5ae6d3da5fa3eaf82641f7b9ea88b6a3d36744e8de7",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "technical_glossary_terms.json",
-      "target_subpath": "artifacts/technical_glossary_terms.json",
-      "size_bytes": 57925,
-      "sha256": "1f7199b83d2b3ea6beed8b759c9b7fa2bf84f4a20d71ef813c2e058e28ebebcf",
-      "category": "evidence_data",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
       "verification_status": "PASS"
     },
     {
       "filename": "candidate_theme_propositions.json",
+      "path": "artifacts/candidate_theme_propositions.json",
       "target_subpath": "artifacts/candidate_theme_propositions.json",
+      "bytes": 6083,
       "size_bytes": 6083,
       "sha256": "4477f0e6cba233b7cc3e8bac0e13ddd7911937c964d1b86d0387149facf06f29",
-      "category": "evidence_data",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
       "verification_status": "PASS"
     },
     {
       "filename": "category_classifications.json",
+      "path": "artifacts/category_classifications.json",
       "target_subpath": "artifacts/category_classifications.json",
+      "bytes": 20357,
       "size_bytes": 20357,
       "sha256": "633d3a8d95c0ce0582f609f6b16168798af0aff9b5195a03e61754d71a6c0781",
-      "category": "evidence_data",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
       "verification_status": "PASS"
     },
     {
-      "filename": "pilot_prevalence_trajectory.csv",
-      "target_subpath": "artifacts/pilot_prevalence_trajectory.csv",
-      "size_bytes": 6542,
-      "sha256": "cb9fc1f2c90e5f5b1096bb9a0c85d0cec1ce5eddac78144e58f30e42e5fa309c",
-      "category": "evidence_data",
+      "filename": "cross_pipeline_detm_thetas.parquet",
+      "path": "artifacts/cross_pipeline_detm_thetas.parquet",
+      "target_subpath": "artifacts/cross_pipeline_detm_thetas.parquet",
+      "bytes": 1462300,
+      "size_bytes": 1462300,
+      "sha256": "879c264c727afe2f74402f9a438fb2c221e14054672272f151dcfb936557b087",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
       "verification_status": "PASS"
     },
     {
-      "filename": "pilot_validation_report.json",
-      "target_subpath": "artifacts/pilot_validation_report.json",
-      "size_bytes": 7187,
-      "sha256": "e024a69d0e59fb850b75c888e13def9e5311870b7e506a7ab240e9722b86b19d",
-      "category": "evidence_data",
+      "filename": "cross_pipeline_detm_unmatched_breakdown.csv",
+      "path": "artifacts/cross_pipeline_detm_unmatched_breakdown.csv",
+      "target_subpath": "artifacts/cross_pipeline_detm_unmatched_breakdown.csv",
+      "bytes": 22811,
+      "size_bytes": 22811,
+      "sha256": "39dcb339b5109d6ae4b03b83825f445d98769a2b8baa5921f8ec21545d2f3b26",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
       "verification_status": "PASS"
     },
     {
-      "filename": "pilot_validation_poem_evaluations.json",
-      "target_subpath": "artifacts/pilot_validation_poem_evaluations.json",
-      "size_bytes": 339195,
-      "sha256": "62fc5e6cf3c91e1206207ca0424da4981cd5df0d52b041a7039987a5b61c40d3",
-      "category": "evidence_data",
+      "filename": "cross_pipeline_detm_unmatched_manifest.json",
+      "path": "artifacts/cross_pipeline_detm_unmatched_manifest.json",
+      "target_subpath": "artifacts/cross_pipeline_detm_unmatched_manifest.json",
+      "bytes": 1607,
+      "size_bytes": 1607,
+      "sha256": "35fac15e3454281a2d0e50aa5166293313b7372cadf5b33123f87092d8ef66e9",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
       "verification_status": "PASS"
     },
     {
-      "filename": "pilot_validation_poem_evaluations.csv",
-      "target_subpath": "artifacts/pilot_validation_poem_evaluations.csv",
-      "size_bytes": 186252,
-      "sha256": "69deaf7a79c8b3f643f1658a2070c98bdd16ae228df900146600aba6e96c33cd",
-      "category": "evidence_data",
+      "filename": "cross_pipeline_excluded_432_breakdown.csv",
+      "path": "artifacts/cross_pipeline_excluded_432_breakdown.csv",
+      "target_subpath": "artifacts/cross_pipeline_excluded_432_breakdown.csv",
+      "bytes": 633914,
+      "size_bytes": 633914,
+      "sha256": "b46a09b9f3434e17d4c8e5c6cd58c32b3e2e8c263d18df02b0d1d9b985c5304d",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "cross_pipeline_excluded_breakdown.csv",
+      "path": "artifacts/cross_pipeline_excluded_breakdown.csv",
+      "target_subpath": "artifacts/cross_pipeline_excluded_breakdown.csv",
+      "bytes": 633914,
+      "size_bytes": 633914,
+      "sha256": "b46a09b9f3434e17d4c8e5c6cd58c32b3e2e8c263d18df02b0d1d9b985c5304d",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "cross_pipeline_matched_assignments.csv",
+      "path": "artifacts/cross_pipeline_matched_assignments.csv",
+      "target_subpath": "artifacts/cross_pipeline_matched_assignments.csv",
+      "bytes": 2490342,
+      "size_bytes": 2490342,
+      "sha256": "3ca0ce305e64059be6d9625bd9954ae205d9937ccd069a5eb62653a33a7c2e8d",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "cross_pipeline_matched_assignments.parquet",
+      "path": "artifacts/cross_pipeline_matched_assignments.parquet",
+      "target_subpath": "artifacts/cross_pipeline_matched_assignments.parquet",
+      "bytes": 333384,
+      "size_bytes": 333384,
+      "sha256": "c70f1f897e2283633a637202a8f96f37e41809f0ef3096cfc682cdb34fea5b37",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "cross_pipeline_matched_population_manifest.json",
+      "path": "artifacts/cross_pipeline_matched_population_manifest.json",
+      "target_subpath": "artifacts/cross_pipeline_matched_population_manifest.json",
+      "bytes": 3907,
+      "size_bytes": 3907,
+      "sha256": "1d410e0abcb6e8a1eb11f8370b2dddc69a3b437e38efefd4279394abc0deccce",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
       "verification_status": "PASS"
     },
     {
       "filename": "detm_posterior_null_sensitivity_analysis.json",
+      "path": "artifacts/detm_posterior_null_sensitivity_analysis.json",
       "target_subpath": "artifacts/detm_posterior_null_sensitivity_analysis.json",
+      "bytes": 4331,
       "size_bytes": 4331,
       "sha256": "3b38df2e9adeabfefc4ee97a6f4b3c79209a9297fdfb3e2f04ba1ff22f16392c",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "topic_evidence_profiles.json",
-      "target_subpath": "artifacts/topic_evidence_profiles.json",
-      "size_bytes": 657316,
-      "sha256": "d1777cb4fffbf9b79e673e2baba5e56f5ba530daccda4d06745d2b9461f44cb5",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "unified_topic_profiles.json",
-      "target_subpath": "artifacts/unified_topic_profiles.json",
-      "size_bytes": 110252,
-      "sha256": "b2d95219c17387d07c4ad5345083854d29f2b8cd1d596b638086b8419b2142aa",
-      "category": "evidence_data",
-      "verification_status": "PASS"
-    },
-    {
-      "filename": "dual_offset_registry.parquet",
-      "target_subpath": "artifacts/dual_offset_registry.parquet",
-      "size_bytes": 28515757,
-      "sha256": "d54797a96f330064cdde48f038d30f3a8c7318a831e4a474990a3b55722ef845",
-      "category": "evidence_data",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
       "verification_status": "PASS"
     },
     {
       "filename": "dual_offset_registry.json",
+      "path": "artifacts/dual_offset_registry.json",
       "target_subpath": "artifacts/dual_offset_registry.json",
+      "bytes": 435194,
       "size_bytes": 435194,
       "sha256": "d597ae7ebeac27ccbbc2ad14aaf8ddc4d91874170473557816610dafbac3160c",
-      "category": "evidence_data",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
       "verification_status": "PASS"
     },
     {
-      "filename": "two_tier_macro_catalog.csv",
-      "target_subpath": "artifacts/two_tier_macro_catalog.csv",
-      "size_bytes": 9194,
-      "sha256": "ba51a9c2c933087bf9935dbe2a80bd0ee2c74772a674adf70691613e7b1b7ef7",
-      "category": "evidence_data",
+      "filename": "dual_offset_registry.parquet",
+      "path": "artifacts/dual_offset_registry.parquet",
+      "target_subpath": "artifacts/dual_offset_registry.parquet",
+      "bytes": 28515757,
+      "size_bytes": 28515757,
+      "sha256": "d54797a96f330064cdde48f038d30f3a8c7318a831e4a474990a3b55722ef845",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
       "verification_status": "PASS"
     },
     {
-      "filename": "session_scholarly_query_report_qwen14b.md",
-      "target_subpath": "artifacts/session_scholarly_query_report_qwen14b.md",
-      "size_bytes": 36337,
-      "sha256": "a862b8f7124a20d08285fc9fd9518729ac4b0a31af74e2216fdb305c34382358",
-      "category": "evidence_data",
+      "filename": "evidence_manifest.json",
+      "path": "artifacts/evidence_manifest.json",
+      "target_subpath": "artifacts/evidence_manifest.json",
+      "bytes": 18264,
+      "size_bytes": 18264,
+      "sha256": "df9c8e7e09da4614ee50ba918b32a77d212f7882f15e6c5599dcf715c03a6a26",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "experiment_manifest.json",
+      "path": "artifacts/experiment_manifest.json",
+      "target_subpath": "artifacts/experiment_manifest.json",
+      "bytes": 1703,
+      "size_bytes": 1703,
+      "sha256": "fe2ce9efddc32aae569ad2f3976b745e1c7999eb535144693a40602590ba9d18",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
       "verification_status": "PASS"
     },
     {
       "filename": "full_corpus_book_date_registry.csv",
+      "path": "artifacts/full_corpus_book_date_registry.csv",
       "target_subpath": "artifacts/full_corpus_book_date_registry.csv",
+      "bytes": 33612,
       "size_bytes": 33612,
       "sha256": "ecc9e1f93c123f5d56b3f2f3993f6912aafb422e442621ec3cb022ed5e1d7ce0",
+      "type": "metadata_registry",
       "category": "metadata_registry",
       "verification_status": "PASS"
     },
     {
+      "filename": "full_corpus_book_date_registry.json",
+      "path": "artifacts/full_corpus_book_date_registry.json",
+      "target_subpath": "artifacts/full_corpus_book_date_registry.json",
+      "bytes": 76833,
+      "size_bytes": 76833,
+      "sha256": "2f33b360292464254345b43259a3d67dc96d734adb23d24cfe2231c93f0a04b1",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
       "filename": "full_corpus_book_date_registry.parquet",
+      "path": "artifacts/full_corpus_book_date_registry.parquet",
       "target_subpath": "artifacts/full_corpus_book_date_registry.parquet",
+      "bytes": 19018,
       "size_bytes": 19018,
       "sha256": "6a4ada8a867e03c4126c20d30d3386d342e31bc0053866c6c944552fc8753c0b",
+      "type": "metadata_registry",
       "category": "metadata_registry",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "full_corpus_dating_policy_c_registry.csv",
+      "path": "artifacts/full_corpus_dating_policy_c_registry.csv",
+      "target_subpath": "artifacts/full_corpus_dating_policy_c_registry.csv",
+      "bytes": 3052871,
+      "size_bytes": 3052871,
+      "sha256": "939afc9421bd321220ea6450a39ac6372f534ad5685f3bc89605dec592e6498f",
+      "type": "metadata_registry",
+      "category": "metadata_registry",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "full_corpus_dating_policy_c_registry.parquet",
+      "path": "artifacts/full_corpus_dating_policy_c_registry.parquet",
+      "target_subpath": "artifacts/full_corpus_dating_policy_c_registry.parquet",
+      "bytes": 258458,
+      "size_bytes": 258458,
+      "sha256": "bea297d7f234957078a7069126421096152511d47f9b8033418bc7c2c228e3e4",
+      "type": "metadata_registry",
+      "category": "metadata_registry",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "gate_h2_blind_human_audit_report.json",
+      "path": "artifacts/gate_h2_blind_human_audit_report.json",
+      "target_subpath": "artifacts/gate_h2_blind_human_audit_report.json",
+      "bytes": 41079,
+      "size_bytes": 41079,
+      "sha256": "ceb06cc3b68fb069a03246590e0e975be9cc22f38de0d583854185fe3cbda9f8",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "hierarchical_cross_validation_report.json",
+      "path": "artifacts/hierarchical_cross_validation_report.json",
+      "target_subpath": "artifacts/hierarchical_cross_validation_report.json",
+      "bytes": 14138,
+      "size_bytes": 14138,
+      "sha256": "b839ec322141bc78f80d80ffadae8ecd128212cd9b39ef674e49a12fe4aa2ded",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "historical_dating_sensitivity_analysis.json",
+      "path": "artifacts/historical_dating_sensitivity_analysis.json",
+      "target_subpath": "artifacts/historical_dating_sensitivity_analysis.json",
+      "bytes": 12820,
+      "size_bytes": 12820,
+      "sha256": "8ce01b65af23c7fa5b9a5303dc2e60b169e2ea676966c4764b27d6983be3a59e",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "llm_benchmark_raw_inference_log.json",
+      "path": "artifacts/llm_benchmark_raw_inference_log.json",
+      "target_subpath": "artifacts/llm_benchmark_raw_inference_log.json",
+      "bytes": 1022519,
+      "size_bytes": 1022519,
+      "sha256": "3f0a442ca9e6f22898b604debe72b1ac4fcbbc84bcf4ff01044ebc5b490e264b",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "llm_strophic_benchmark_annotations.csv",
+      "path": "artifacts/llm_strophic_benchmark_annotations.csv",
+      "target_subpath": "artifacts/llm_strophic_benchmark_annotations.csv",
+      "bytes": 76937,
+      "size_bytes": 76937,
+      "sha256": "85f1b173aef37299c4ff2cbe0970c5b3a8f3883caa3804efe5164c2f9880a70c",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "llm_strophic_benchmark_annotations.json",
+      "path": "artifacts/llm_strophic_benchmark_annotations.json",
+      "target_subpath": "artifacts/llm_strophic_benchmark_annotations.json",
+      "bytes": 145896,
+      "size_bytes": 145896,
+      "sha256": "fea55a85ab157f97311dca6e63822c25e0db4ef7dd69c8719c9433ac1c973e3d",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "llm_strophic_benchmark_dimension_evaluations.csv",
+      "path": "artifacts/llm_strophic_benchmark_dimension_evaluations.csv",
+      "target_subpath": "artifacts/llm_strophic_benchmark_dimension_evaluations.csv",
+      "bytes": 1020208,
+      "size_bytes": 1020208,
+      "sha256": "bba85118b6762ad72c75f9c87e8282b31d24ce9bd60db850e84442e1635c4136",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "llm_strophic_benchmark_dimension_evaluations.json",
+      "path": "artifacts/llm_strophic_benchmark_dimension_evaluations.json",
+      "target_subpath": "artifacts/llm_strophic_benchmark_dimension_evaluations.json",
+      "bytes": 1489201,
+      "size_bytes": 1489201,
+      "sha256": "6b2f67e9d13d990f4510a8a0ee65d16dfed958be5e07256ab914b0df4075eb0d",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "llm_strophic_benchmark_specification.json",
+      "path": "artifacts/llm_strophic_benchmark_specification.json",
+      "target_subpath": "artifacts/llm_strophic_benchmark_specification.json",
+      "bytes": 10689,
+      "size_bytes": 10689,
+      "sha256": "00df03f8967024fbd308de58f9ca7ce46a8c70dcc4211036655d14f2f42faabc",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "manifest.json",
+      "path": "artifacts/manifest.json",
+      "target_subpath": "artifacts/manifest.json",
+      "bytes": 4813,
+      "size_bytes": 4813,
+      "sha256": "d280f64a0b7cfb7da90cf328118269645974e1a1ee1ee9eeb77d83d2df271dda",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pilot_prevalence_trajectory.csv",
+      "path": "artifacts/pilot_prevalence_trajectory.csv",
+      "target_subpath": "artifacts/pilot_prevalence_trajectory.csv",
+      "bytes": 6542,
+      "size_bytes": 6542,
+      "sha256": "0f2347b8af7472b5e3b31179def47bc81e1007838c9b159099c890e84fd9aa35",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pilot_prevalence_trajectory_design_strata.csv",
+      "path": "artifacts/pilot_prevalence_trajectory_design_strata.csv",
+      "target_subpath": "artifacts/pilot_prevalence_trajectory_design_strata.csv",
+      "bytes": 3590,
+      "size_bytes": 3590,
+      "sha256": "e38abbd1913502fefc5717874cce5c4142e95b8c8854db6b6c08ece4b5f616ac",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pilot_prevalence_trajectory_policy_c.csv",
+      "path": "artifacts/pilot_prevalence_trajectory_policy_c.csv",
+      "target_subpath": "artifacts/pilot_prevalence_trajectory_policy_c.csv",
+      "bytes": 3663,
+      "size_bytes": 3663,
+      "sha256": "fd49d8ffa8c26851eacc3a40fb2aa7e2f5e9dc6d09bdc46311eded8fec9fcf4e",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pilot_validation_poem_evaluations.csv",
+      "path": "artifacts/pilot_validation_poem_evaluations.csv",
+      "target_subpath": "artifacts/pilot_validation_poem_evaluations.csv",
+      "bytes": 186252,
+      "size_bytes": 186252,
+      "sha256": "69deaf7a79c8b3f643f1658a2070c98bdd16ae228df900146600aba6e96c33cd",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pilot_validation_poem_evaluations.json",
+      "path": "artifacts/pilot_validation_poem_evaluations.json",
+      "target_subpath": "artifacts/pilot_validation_poem_evaluations.json",
+      "bytes": 339195,
+      "size_bytes": 339195,
+      "sha256": "62fc5e6cf3c91e1206207ca0424da4981cd5df0d52b041a7039987a5b61c40d3",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pilot_validation_report.json",
+      "path": "artifacts/pilot_validation_report.json",
+      "target_subpath": "artifacts/pilot_validation_report.json",
+      "bytes": 7187,
+      "size_bytes": 7187,
+      "sha256": "e024a69d0e59fb850b75c888e13def9e5311870b7e506a7ab240e9722b86b19d",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pipeline_agreement_100_concordant_discordant.csv",
+      "path": "artifacts/pipeline_agreement_100_concordant_discordant.csv",
+      "target_subpath": "artifacts/pipeline_agreement_100_concordant_discordant.csv",
+      "bytes": 141291,
+      "size_bytes": 141291,
+      "sha256": "749ef7bdb68269b7ed4f66145f96a4b79db5de11b262065368873a546968aff7",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pipeline_agreement_investigation_report.json",
+      "path": "artifacts/pipeline_agreement_investigation_report.json",
+      "target_subpath": "artifacts/pipeline_agreement_investigation_report.json",
+      "bytes": 17436,
+      "size_bytes": 17436,
+      "sha256": "295ef34164a00cd325d03acf6a0f41d88a806a7b3827122679cbcacdc396a4c8",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pipeline_quantitative_alignment_matrix.json",
+      "path": "artifacts/pipeline_quantitative_alignment_matrix.json",
+      "target_subpath": "artifacts/pipeline_quantitative_alignment_matrix.json",
+      "bytes": 94957,
+      "size_bytes": 94957,
+      "sha256": "2c9268f93a546d5c4420d178970a2a82a3fb91541f3217c5d55e525af8c96e4e",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "regression_test_report.json",
+      "path": "artifacts/regression_test_report.json",
+      "target_subpath": "artifacts/regression_test_report.json",
+      "bytes": 9084,
+      "size_bytes": 9084,
+      "sha256": "f25032ea51987fd34033315be1c2b460a676742cdb71dc2fb928066b794dbdfa",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "session_scholarly_query_report_qwen14b.md",
+      "path": "artifacts/session_scholarly_query_report_qwen14b.md",
+      "target_subpath": "artifacts/session_scholarly_query_report_qwen14b.md",
+      "bytes": 36337,
+      "size_bytes": 36337,
+      "sha256": "a862b8f7124a20d08285fc9fd9518729ac4b0a31af74e2216fdb305c34382358",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "technical_glossary_terms.json",
+      "path": "artifacts/technical_glossary_terms.json",
+      "target_subpath": "artifacts/technical_glossary_terms.json",
+      "bytes": 57925,
+      "size_bytes": 57925,
+      "sha256": "1f7199b83d2b3ea6beed8b759c9b7fa2bf84f4a20d71ef813c2e058e28ebebcf",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "topic_cooccurrence_joint_centrality_evidence.json",
+      "path": "artifacts/topic_cooccurrence_joint_centrality_evidence.json",
+      "target_subpath": "artifacts/topic_cooccurrence_joint_centrality_evidence.json",
+      "bytes": 14838,
+      "size_bytes": 14838,
+      "sha256": "924eb7150096fa65aa69d6d24a10016952d4612530d8691cbc4060d3a03ca3d9",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "topic_evidence_profiles.json",
+      "path": "artifacts/topic_evidence_profiles.json",
+      "target_subpath": "artifacts/topic_evidence_profiles.json",
+      "bytes": 657316,
+      "size_bytes": 657316,
+      "sha256": "d1777cb4fffbf9b79e673e2baba5e56f5ba530daccda4d06745d2b9461f44cb5",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "two_tier_macro_catalog.csv",
+      "path": "artifacts/two_tier_macro_catalog.csv",
+      "target_subpath": "artifacts/two_tier_macro_catalog.csv",
+      "bytes": 9194,
+      "size_bytes": 9194,
+      "sha256": "ba51a9c2c933087bf9935dbe2a80bd0ee2c74772a674adf70691613e7b1b7ef7",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "unified_topic_profiles.json",
+      "path": "artifacts/unified_topic_profiles.json",
+      "target_subpath": "artifacts/unified_topic_profiles.json",
+      "bytes": 110252,
+      "size_bytes": 110252,
+      "sha256": "b2d95219c17387d07c4ad5345083854d29f2b8cd1d596b638086b8419b2142aa",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "unit_of_analysis_sensitivity_analysis.json",
+      "path": "artifacts/unit_of_analysis_sensitivity_analysis.json",
+      "target_subpath": "artifacts/unit_of_analysis_sensitivity_analysis.json",
+      "bytes": 3553,
+      "size_bytes": 3553,
+      "sha256": "656bb34cedf5f6646ab7e5ae6d3da5fa3eaf82641f7b9ea88b6a3d36744e8de7",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "author_thematic_radars.svg",
+      "path": "author_thematic_radars.svg",
+      "target_subpath": "author_thematic_radars.svg",
+      "bytes": 6067,
+      "size_bytes": 6067,
+      "sha256": "b996f0fe72c298c49265bf5b7c934374e004cc0d4a28e80861cabac66e2eeed2",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "decadal_topic_prevalence.svg",
+      "path": "decadal_topic_prevalence.svg",
+      "target_subpath": "decadal_topic_prevalence.svg",
+      "bytes": 51576,
+      "size_bytes": 51576,
+      "sha256": "bb6b63ab9ac3f44ce5c324f026b1595c41b2190d85bb9d1f52f0dd10b31b6228",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "detm_topics_over_time.html",
+      "path": "detm_topics_over_time.html",
+      "target_subpath": "detm_topics_over_time.html",
+      "bytes": 47358,
+      "size_bytes": 47358,
+      "sha256": "e02b809e49d3685602e264590241d3a5c2076cb4c7ce54d1e1183d800784a475",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "era_outlier_abstention_comparison.svg",
+      "path": "era_outlier_abstention_comparison.svg",
+      "target_subpath": "era_outlier_abstention_comparison.svg",
+      "bytes": 11416,
+      "size_bytes": 11416,
+      "sha256": "3821305e97719ff1918469708b079c5276ec7c2f5f75261d5605b248a4e7adbc",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "index.html",
+      "path": "index.html",
+      "target_subpath": "index.html",
+      "bytes": 15532954,
+      "size_bytes": 15532954,
+      "sha256": "794dec8fd9c32a528eb3c3ac93ef03c611bd53bf9138b7feeded3d60bf7ae4a4",
+      "type": "master_dashboard",
+      "category": "master_dashboard",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "lexical_drift_topic_00.svg",
+      "path": "lexical_drift_topic_00.svg",
+      "target_subpath": "lexical_drift_topic_00.svg",
+      "bytes": 29688,
+      "size_bytes": 29688,
+      "sha256": "f3b64a6e94687003cc3545218973b0b9eb28c6fa42bdf5f3d33aaf2b2effad74",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "long_poem_internal_arc.svg",
+      "path": "long_poem_internal_arc.svg",
+      "target_subpath": "long_poem_internal_arc.svg",
+      "bytes": 15165,
+      "size_bytes": 15165,
+      "sha256": "d1638a48c3ba73f6dcc777bfe33caf40f33e4b7316e2c0df5bc7719f7b3d6bcb",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "macro_pie_chart.svg",
+      "path": "macro_pie_chart.svg",
+      "target_subpath": "macro_pie_chart.svg",
+      "bytes": 21387,
+      "size_bytes": 21387,
+      "sha256": "3c29b58d0996387976fe6e84b2ad1b288e312e38dfabd0e1f5d7106a9661f0ca",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "macro_similarity_heatmap.svg",
+      "path": "macro_similarity_heatmap.svg",
+      "target_subpath": "macro_similarity_heatmap.svg",
+      "bytes": 1107952,
+      "size_bytes": 1107952,
+      "sha256": "7bee7aa6ecb61a869b1c2b872d5693c1df628b336c5cab02573518f80bba4d7d",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "macro_trends_over_time.svg",
+      "path": "macro_trends_over_time.svg",
+      "target_subpath": "macro_trends_over_time.svg",
+      "bytes": 151356,
+      "size_bytes": 151356,
+      "sha256": "1701897949a53505c504246b001f2c33d8f975da7477817d06b0ce04e5829a90",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "regression_test_report.json",
+      "path": "outputs/audit/regression_test_report.json",
+      "target_subpath": "outputs/audit/regression_test_report.json",
+      "bytes": 9084,
+      "size_bytes": 9084,
+      "sha256": "f25032ea51987fd34033315be1c2b460a676742cdb71dc2fb928066b794dbdfa",
+      "type": "audit_regression_report",
+      "category": "audit_regression_report",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_author_entropy_trajectory.svg",
+      "path": "poetry_author_entropy_trajectory.svg",
+      "target_subpath": "poetry_author_entropy_trajectory.svg",
+      "bytes": 147776,
+      "size_bytes": 147776,
+      "sha256": "317ec12f4b4dff04edca5ef4756fd9bd7156d2e81172de084619226b23143c31",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_corpus_semantic_map.html",
+      "path": "poetry_corpus_semantic_map.html",
+      "target_subpath": "poetry_corpus_semantic_map.html",
+      "bytes": 8459004,
+      "size_bytes": 8459004,
+      "sha256": "e420eb2390708a61316eaf449e44cc1b33168d37caa24afa035b5ba9b710074f",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_corpus_semantic_map.svg",
+      "path": "poetry_corpus_semantic_map.svg",
+      "target_subpath": "poetry_corpus_semantic_map.svg",
+      "bytes": 1496943,
+      "size_bytes": 1496943,
+      "sha256": "d8a794c933d55b1c45ec15731188b9766c7d012d3b20d1089f3c71fa36f17cda",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_hierarchical_dendrogram.svg",
+      "path": "poetry_hierarchical_dendrogram.svg",
+      "target_subpath": "poetry_hierarchical_dendrogram.svg",
+      "bytes": 182925,
+      "size_bytes": 182925,
+      "sha256": "d0c627081a7d7c337a91341e244ed70c62d25cfef40c9c749fb4df5c362bc49c",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_lyric_narrative_divergence.svg",
+      "path": "poetry_lyric_narrative_divergence.svg",
+      "target_subpath": "poetry_lyric_narrative_divergence.svg",
+      "bytes": 188502,
+      "size_bytes": 188502,
+      "sha256": "0bb34bc67680963c44b9f5a0582dd68fc839e0d56cbd972691e0298675dea070",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_poem_length_histogram.svg",
+      "path": "poetry_poem_length_histogram.svg",
+      "target_subpath": "poetry_poem_length_histogram.svg",
+      "bytes": 224642,
+      "size_bytes": 224642,
+      "sha256": "ac52112ec0e4989e45beb83e364a1a0380c4a5cebb0965ebbc0c057f4aa7313f",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_posthumous_publications.svg",
+      "path": "poetry_posthumous_publications.svg",
+      "target_subpath": "poetry_posthumous_publications.svg",
+      "bytes": 197313,
+      "size_bytes": 197313,
+      "sha256": "eceefa8e621bf3c15296ccc0960802fd481ba06f2317acc98b1516bef68cfcad",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_pre_training_author_entropy.svg",
+      "path": "poetry_pre_training_author_entropy.svg",
+      "target_subpath": "poetry_pre_training_author_entropy.svg",
+      "bytes": 439534,
+      "size_bytes": 439534,
+      "sha256": "06d57b4ab9decfdf5efe98d3c66916efa60dc99ec39c056620d9872a44424403",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_sunburst_hierarchy.html",
+      "path": "poetry_sunburst_hierarchy.html",
+      "target_subpath": "poetry_sunburst_hierarchy.html",
+      "bytes": 140362,
+      "size_bytes": 140362,
+      "sha256": "3d58bd375feab67de3a11a338fb3a0b956280a0a78898af8146c6fe0b29766e6",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_topic_discovery_process.html",
+      "path": "poetry_topic_discovery_process.html",
+      "target_subpath": "poetry_topic_discovery_process.html",
+      "bytes": 332382,
+      "size_bytes": 332382,
+      "sha256": "cdad836253cc8096bd9a093504598cd1663f897752601346734ec0a4e1148a35",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_topic_hierarchy.html",
+      "path": "poetry_topic_hierarchy.html",
+      "target_subpath": "poetry_topic_hierarchy.html",
+      "bytes": 495669,
+      "size_bytes": 495669,
+      "sha256": "e3702bfcc4f84f9cfa4011c4dc9208b846458445fb56da4cafcecd0d07efd1c5",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_topics_over_time.html",
+      "path": "poetry_topics_over_time.html",
+      "target_subpath": "poetry_topics_over_time.html",
+      "bytes": 391678,
+      "size_bytes": 391678,
+      "sha256": "98d05ff222f555fac26ce3e6ef84bc8db15ab7f33edb8aa0d2a09cf73fc0ba1c",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_two_tier_topic_hierarchy.svg",
+      "path": "poetry_two_tier_topic_hierarchy.svg",
+      "target_subpath": "poetry_two_tier_topic_hierarchy.svg",
+      "bytes": 102047,
+      "size_bytes": 102047,
+      "sha256": "e2a014963044886477a3cd473e14e758b613b44f47eb7761695ccb39ca90c920",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
       "verification_status": "PASS"
     }
   ],
-  "total_files": 44,
-  "package_name": "topic_discovery_review_files.zip"
+  "release_files": [
+    {
+      "filename": "author_diversity_census_complete.csv",
+      "path": "artifacts/author_diversity_census_complete.csv",
+      "target_subpath": "artifacts/author_diversity_census_complete.csv",
+      "bytes": 5467,
+      "size_bytes": 5467,
+      "sha256": "865d58dc3c5a2327fdf36113a61cb1b2d3fc87812fd916ae94765f27495516d6",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "author_diversity_census_complete.json",
+      "path": "artifacts/author_diversity_census_complete.json",
+      "target_subpath": "artifacts/author_diversity_census_complete.json",
+      "bytes": 23926,
+      "size_bytes": 23926,
+      "sha256": "aae7531b30a7364a8f30e75bd3db6427201f21a4eb26aa4455c0a3eea579c12a",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "bibliographic_audit_sample.csv",
+      "path": "artifacts/bibliographic_audit_sample.csv",
+      "target_subpath": "artifacts/bibliographic_audit_sample.csv",
+      "bytes": 6334,
+      "size_bytes": 6334,
+      "sha256": "5cbe0bc7fc8806b755a0c77935484758bfb97835a9d87f4e26aa158334fd7a09",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "bibliographic_audit_sample.json",
+      "path": "artifacts/bibliographic_audit_sample.json",
+      "target_subpath": "artifacts/bibliographic_audit_sample.json",
+      "bytes": 10748,
+      "size_bytes": 10748,
+      "sha256": "5b76268cafe52e64bf1343cba2369b4cda87c80b5c01992df41b65661e1cb25b",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "book_level_reconciliation_manifest.csv",
+      "path": "artifacts/book_level_reconciliation_manifest.csv",
+      "target_subpath": "artifacts/book_level_reconciliation_manifest.csv",
+      "bytes": 24682,
+      "size_bytes": 24682,
+      "sha256": "0779ac692ff248733e703df6a68775082314081dd330ed0ab2a6e9be6559ee96",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "book_level_reconciliation_manifest.json",
+      "path": "artifacts/book_level_reconciliation_manifest.json",
+      "target_subpath": "artifacts/book_level_reconciliation_manifest.json",
+      "bytes": 55637,
+      "size_bytes": 55637,
+      "sha256": "bd450d476fe70bd80541344c013d0b833b50712b20f039ca5e28a1317d9aed84",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "candidate_theme_propositions.json",
+      "path": "artifacts/candidate_theme_propositions.json",
+      "target_subpath": "artifacts/candidate_theme_propositions.json",
+      "bytes": 6083,
+      "size_bytes": 6083,
+      "sha256": "4477f0e6cba233b7cc3e8bac0e13ddd7911937c964d1b86d0387149facf06f29",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "category_classifications.json",
+      "path": "artifacts/category_classifications.json",
+      "target_subpath": "artifacts/category_classifications.json",
+      "bytes": 20357,
+      "size_bytes": 20357,
+      "sha256": "633d3a8d95c0ce0582f609f6b16168798af0aff9b5195a03e61754d71a6c0781",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "cross_pipeline_detm_thetas.parquet",
+      "path": "artifacts/cross_pipeline_detm_thetas.parquet",
+      "target_subpath": "artifacts/cross_pipeline_detm_thetas.parquet",
+      "bytes": 1462300,
+      "size_bytes": 1462300,
+      "sha256": "879c264c727afe2f74402f9a438fb2c221e14054672272f151dcfb936557b087",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "cross_pipeline_detm_unmatched_breakdown.csv",
+      "path": "artifacts/cross_pipeline_detm_unmatched_breakdown.csv",
+      "target_subpath": "artifacts/cross_pipeline_detm_unmatched_breakdown.csv",
+      "bytes": 22811,
+      "size_bytes": 22811,
+      "sha256": "39dcb339b5109d6ae4b03b83825f445d98769a2b8baa5921f8ec21545d2f3b26",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "cross_pipeline_detm_unmatched_manifest.json",
+      "path": "artifacts/cross_pipeline_detm_unmatched_manifest.json",
+      "target_subpath": "artifacts/cross_pipeline_detm_unmatched_manifest.json",
+      "bytes": 1607,
+      "size_bytes": 1607,
+      "sha256": "35fac15e3454281a2d0e50aa5166293313b7372cadf5b33123f87092d8ef66e9",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "cross_pipeline_excluded_432_breakdown.csv",
+      "path": "artifacts/cross_pipeline_excluded_432_breakdown.csv",
+      "target_subpath": "artifacts/cross_pipeline_excluded_432_breakdown.csv",
+      "bytes": 633914,
+      "size_bytes": 633914,
+      "sha256": "b46a09b9f3434e17d4c8e5c6cd58c32b3e2e8c263d18df02b0d1d9b985c5304d",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "cross_pipeline_excluded_breakdown.csv",
+      "path": "artifacts/cross_pipeline_excluded_breakdown.csv",
+      "target_subpath": "artifacts/cross_pipeline_excluded_breakdown.csv",
+      "bytes": 633914,
+      "size_bytes": 633914,
+      "sha256": "b46a09b9f3434e17d4c8e5c6cd58c32b3e2e8c263d18df02b0d1d9b985c5304d",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "cross_pipeline_matched_assignments.csv",
+      "path": "artifacts/cross_pipeline_matched_assignments.csv",
+      "target_subpath": "artifacts/cross_pipeline_matched_assignments.csv",
+      "bytes": 2490342,
+      "size_bytes": 2490342,
+      "sha256": "3ca0ce305e64059be6d9625bd9954ae205d9937ccd069a5eb62653a33a7c2e8d",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "cross_pipeline_matched_assignments.parquet",
+      "path": "artifacts/cross_pipeline_matched_assignments.parquet",
+      "target_subpath": "artifacts/cross_pipeline_matched_assignments.parquet",
+      "bytes": 333384,
+      "size_bytes": 333384,
+      "sha256": "c70f1f897e2283633a637202a8f96f37e41809f0ef3096cfc682cdb34fea5b37",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "cross_pipeline_matched_population_manifest.json",
+      "path": "artifacts/cross_pipeline_matched_population_manifest.json",
+      "target_subpath": "artifacts/cross_pipeline_matched_population_manifest.json",
+      "bytes": 3907,
+      "size_bytes": 3907,
+      "sha256": "1d410e0abcb6e8a1eb11f8370b2dddc69a3b437e38efefd4279394abc0deccce",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "detm_posterior_null_sensitivity_analysis.json",
+      "path": "artifacts/detm_posterior_null_sensitivity_analysis.json",
+      "target_subpath": "artifacts/detm_posterior_null_sensitivity_analysis.json",
+      "bytes": 4331,
+      "size_bytes": 4331,
+      "sha256": "3b38df2e9adeabfefc4ee97a6f4b3c79209a9297fdfb3e2f04ba1ff22f16392c",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "dual_offset_registry.json",
+      "path": "artifacts/dual_offset_registry.json",
+      "target_subpath": "artifacts/dual_offset_registry.json",
+      "bytes": 435194,
+      "size_bytes": 435194,
+      "sha256": "d597ae7ebeac27ccbbc2ad14aaf8ddc4d91874170473557816610dafbac3160c",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "dual_offset_registry.parquet",
+      "path": "artifacts/dual_offset_registry.parquet",
+      "target_subpath": "artifacts/dual_offset_registry.parquet",
+      "bytes": 28515757,
+      "size_bytes": 28515757,
+      "sha256": "d54797a96f330064cdde48f038d30f3a8c7318a831e4a474990a3b55722ef845",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "evidence_manifest.json",
+      "path": "artifacts/evidence_manifest.json",
+      "target_subpath": "artifacts/evidence_manifest.json",
+      "bytes": 18264,
+      "size_bytes": 18264,
+      "sha256": "df9c8e7e09da4614ee50ba918b32a77d212f7882f15e6c5599dcf715c03a6a26",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "experiment_manifest.json",
+      "path": "artifacts/experiment_manifest.json",
+      "target_subpath": "artifacts/experiment_manifest.json",
+      "bytes": 1703,
+      "size_bytes": 1703,
+      "sha256": "fe2ce9efddc32aae569ad2f3976b745e1c7999eb535144693a40602590ba9d18",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "full_corpus_book_date_registry.csv",
+      "path": "artifacts/full_corpus_book_date_registry.csv",
+      "target_subpath": "artifacts/full_corpus_book_date_registry.csv",
+      "bytes": 33612,
+      "size_bytes": 33612,
+      "sha256": "ecc9e1f93c123f5d56b3f2f3993f6912aafb422e442621ec3cb022ed5e1d7ce0",
+      "type": "metadata_registry",
+      "category": "metadata_registry",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "full_corpus_book_date_registry.json",
+      "path": "artifacts/full_corpus_book_date_registry.json",
+      "target_subpath": "artifacts/full_corpus_book_date_registry.json",
+      "bytes": 76833,
+      "size_bytes": 76833,
+      "sha256": "2f33b360292464254345b43259a3d67dc96d734adb23d24cfe2231c93f0a04b1",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "full_corpus_book_date_registry.parquet",
+      "path": "artifacts/full_corpus_book_date_registry.parquet",
+      "target_subpath": "artifacts/full_corpus_book_date_registry.parquet",
+      "bytes": 19018,
+      "size_bytes": 19018,
+      "sha256": "6a4ada8a867e03c4126c20d30d3386d342e31bc0053866c6c944552fc8753c0b",
+      "type": "metadata_registry",
+      "category": "metadata_registry",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "full_corpus_dating_policy_c_registry.csv",
+      "path": "artifacts/full_corpus_dating_policy_c_registry.csv",
+      "target_subpath": "artifacts/full_corpus_dating_policy_c_registry.csv",
+      "bytes": 3052871,
+      "size_bytes": 3052871,
+      "sha256": "939afc9421bd321220ea6450a39ac6372f534ad5685f3bc89605dec592e6498f",
+      "type": "metadata_registry",
+      "category": "metadata_registry",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "full_corpus_dating_policy_c_registry.parquet",
+      "path": "artifacts/full_corpus_dating_policy_c_registry.parquet",
+      "target_subpath": "artifacts/full_corpus_dating_policy_c_registry.parquet",
+      "bytes": 258458,
+      "size_bytes": 258458,
+      "sha256": "bea297d7f234957078a7069126421096152511d47f9b8033418bc7c2c228e3e4",
+      "type": "metadata_registry",
+      "category": "metadata_registry",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "gate_h2_blind_human_audit_report.json",
+      "path": "artifacts/gate_h2_blind_human_audit_report.json",
+      "target_subpath": "artifacts/gate_h2_blind_human_audit_report.json",
+      "bytes": 41079,
+      "size_bytes": 41079,
+      "sha256": "ceb06cc3b68fb069a03246590e0e975be9cc22f38de0d583854185fe3cbda9f8",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "hierarchical_cross_validation_report.json",
+      "path": "artifacts/hierarchical_cross_validation_report.json",
+      "target_subpath": "artifacts/hierarchical_cross_validation_report.json",
+      "bytes": 14138,
+      "size_bytes": 14138,
+      "sha256": "b839ec322141bc78f80d80ffadae8ecd128212cd9b39ef674e49a12fe4aa2ded",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "historical_dating_sensitivity_analysis.json",
+      "path": "artifacts/historical_dating_sensitivity_analysis.json",
+      "target_subpath": "artifacts/historical_dating_sensitivity_analysis.json",
+      "bytes": 12820,
+      "size_bytes": 12820,
+      "sha256": "8ce01b65af23c7fa5b9a5303dc2e60b169e2ea676966c4764b27d6983be3a59e",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "llm_benchmark_raw_inference_log.json",
+      "path": "artifacts/llm_benchmark_raw_inference_log.json",
+      "target_subpath": "artifacts/llm_benchmark_raw_inference_log.json",
+      "bytes": 1022519,
+      "size_bytes": 1022519,
+      "sha256": "3f0a442ca9e6f22898b604debe72b1ac4fcbbc84bcf4ff01044ebc5b490e264b",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "llm_strophic_benchmark_annotations.csv",
+      "path": "artifacts/llm_strophic_benchmark_annotations.csv",
+      "target_subpath": "artifacts/llm_strophic_benchmark_annotations.csv",
+      "bytes": 76937,
+      "size_bytes": 76937,
+      "sha256": "85f1b173aef37299c4ff2cbe0970c5b3a8f3883caa3804efe5164c2f9880a70c",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "llm_strophic_benchmark_annotations.json",
+      "path": "artifacts/llm_strophic_benchmark_annotations.json",
+      "target_subpath": "artifacts/llm_strophic_benchmark_annotations.json",
+      "bytes": 145896,
+      "size_bytes": 145896,
+      "sha256": "fea55a85ab157f97311dca6e63822c25e0db4ef7dd69c8719c9433ac1c973e3d",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "llm_strophic_benchmark_dimension_evaluations.csv",
+      "path": "artifacts/llm_strophic_benchmark_dimension_evaluations.csv",
+      "target_subpath": "artifacts/llm_strophic_benchmark_dimension_evaluations.csv",
+      "bytes": 1020208,
+      "size_bytes": 1020208,
+      "sha256": "bba85118b6762ad72c75f9c87e8282b31d24ce9bd60db850e84442e1635c4136",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "llm_strophic_benchmark_dimension_evaluations.json",
+      "path": "artifacts/llm_strophic_benchmark_dimension_evaluations.json",
+      "target_subpath": "artifacts/llm_strophic_benchmark_dimension_evaluations.json",
+      "bytes": 1489201,
+      "size_bytes": 1489201,
+      "sha256": "6b2f67e9d13d990f4510a8a0ee65d16dfed958be5e07256ab914b0df4075eb0d",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "llm_strophic_benchmark_specification.json",
+      "path": "artifacts/llm_strophic_benchmark_specification.json",
+      "target_subpath": "artifacts/llm_strophic_benchmark_specification.json",
+      "bytes": 10689,
+      "size_bytes": 10689,
+      "sha256": "00df03f8967024fbd308de58f9ca7ce46a8c70dcc4211036655d14f2f42faabc",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "manifest.json",
+      "path": "artifacts/manifest.json",
+      "target_subpath": "artifacts/manifest.json",
+      "bytes": 4813,
+      "size_bytes": 4813,
+      "sha256": "d280f64a0b7cfb7da90cf328118269645974e1a1ee1ee9eeb77d83d2df271dda",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pilot_prevalence_trajectory.csv",
+      "path": "artifacts/pilot_prevalence_trajectory.csv",
+      "target_subpath": "artifacts/pilot_prevalence_trajectory.csv",
+      "bytes": 6542,
+      "size_bytes": 6542,
+      "sha256": "0f2347b8af7472b5e3b31179def47bc81e1007838c9b159099c890e84fd9aa35",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pilot_prevalence_trajectory_design_strata.csv",
+      "path": "artifacts/pilot_prevalence_trajectory_design_strata.csv",
+      "target_subpath": "artifacts/pilot_prevalence_trajectory_design_strata.csv",
+      "bytes": 3590,
+      "size_bytes": 3590,
+      "sha256": "e38abbd1913502fefc5717874cce5c4142e95b8c8854db6b6c08ece4b5f616ac",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pilot_prevalence_trajectory_policy_c.csv",
+      "path": "artifacts/pilot_prevalence_trajectory_policy_c.csv",
+      "target_subpath": "artifacts/pilot_prevalence_trajectory_policy_c.csv",
+      "bytes": 3663,
+      "size_bytes": 3663,
+      "sha256": "fd49d8ffa8c26851eacc3a40fb2aa7e2f5e9dc6d09bdc46311eded8fec9fcf4e",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pilot_validation_poem_evaluations.csv",
+      "path": "artifacts/pilot_validation_poem_evaluations.csv",
+      "target_subpath": "artifacts/pilot_validation_poem_evaluations.csv",
+      "bytes": 186252,
+      "size_bytes": 186252,
+      "sha256": "69deaf7a79c8b3f643f1658a2070c98bdd16ae228df900146600aba6e96c33cd",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pilot_validation_poem_evaluations.json",
+      "path": "artifacts/pilot_validation_poem_evaluations.json",
+      "target_subpath": "artifacts/pilot_validation_poem_evaluations.json",
+      "bytes": 339195,
+      "size_bytes": 339195,
+      "sha256": "62fc5e6cf3c91e1206207ca0424da4981cd5df0d52b041a7039987a5b61c40d3",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pilot_validation_report.json",
+      "path": "artifacts/pilot_validation_report.json",
+      "target_subpath": "artifacts/pilot_validation_report.json",
+      "bytes": 7187,
+      "size_bytes": 7187,
+      "sha256": "e024a69d0e59fb850b75c888e13def9e5311870b7e506a7ab240e9722b86b19d",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pipeline_agreement_100_concordant_discordant.csv",
+      "path": "artifacts/pipeline_agreement_100_concordant_discordant.csv",
+      "target_subpath": "artifacts/pipeline_agreement_100_concordant_discordant.csv",
+      "bytes": 141291,
+      "size_bytes": 141291,
+      "sha256": "749ef7bdb68269b7ed4f66145f96a4b79db5de11b262065368873a546968aff7",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pipeline_agreement_investigation_report.json",
+      "path": "artifacts/pipeline_agreement_investigation_report.json",
+      "target_subpath": "artifacts/pipeline_agreement_investigation_report.json",
+      "bytes": 17436,
+      "size_bytes": 17436,
+      "sha256": "295ef34164a00cd325d03acf6a0f41d88a806a7b3827122679cbcacdc396a4c8",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "pipeline_quantitative_alignment_matrix.json",
+      "path": "artifacts/pipeline_quantitative_alignment_matrix.json",
+      "target_subpath": "artifacts/pipeline_quantitative_alignment_matrix.json",
+      "bytes": 94957,
+      "size_bytes": 94957,
+      "sha256": "2c9268f93a546d5c4420d178970a2a82a3fb91541f3217c5d55e525af8c96e4e",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "regression_test_report.json",
+      "path": "artifacts/regression_test_report.json",
+      "target_subpath": "artifacts/regression_test_report.json",
+      "bytes": 9084,
+      "size_bytes": 9084,
+      "sha256": "f25032ea51987fd34033315be1c2b460a676742cdb71dc2fb928066b794dbdfa",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "session_scholarly_query_report_qwen14b.md",
+      "path": "artifacts/session_scholarly_query_report_qwen14b.md",
+      "target_subpath": "artifacts/session_scholarly_query_report_qwen14b.md",
+      "bytes": 36337,
+      "size_bytes": 36337,
+      "sha256": "a862b8f7124a20d08285fc9fd9518729ac4b0a31af74e2216fdb305c34382358",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "technical_glossary_terms.json",
+      "path": "artifacts/technical_glossary_terms.json",
+      "target_subpath": "artifacts/technical_glossary_terms.json",
+      "bytes": 57925,
+      "size_bytes": 57925,
+      "sha256": "1f7199b83d2b3ea6beed8b759c9b7fa2bf84f4a20d71ef813c2e058e28ebebcf",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "topic_cooccurrence_joint_centrality_evidence.json",
+      "path": "artifacts/topic_cooccurrence_joint_centrality_evidence.json",
+      "target_subpath": "artifacts/topic_cooccurrence_joint_centrality_evidence.json",
+      "bytes": 14838,
+      "size_bytes": 14838,
+      "sha256": "924eb7150096fa65aa69d6d24a10016952d4612530d8691cbc4060d3a03ca3d9",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "topic_evidence_profiles.json",
+      "path": "artifacts/topic_evidence_profiles.json",
+      "target_subpath": "artifacts/topic_evidence_profiles.json",
+      "bytes": 657316,
+      "size_bytes": 657316,
+      "sha256": "d1777cb4fffbf9b79e673e2baba5e56f5ba530daccda4d06745d2b9461f44cb5",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "two_tier_macro_catalog.csv",
+      "path": "artifacts/two_tier_macro_catalog.csv",
+      "target_subpath": "artifacts/two_tier_macro_catalog.csv",
+      "bytes": 9194,
+      "size_bytes": 9194,
+      "sha256": "ba51a9c2c933087bf9935dbe2a80bd0ee2c74772a674adf70691613e7b1b7ef7",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "unified_topic_profiles.json",
+      "path": "artifacts/unified_topic_profiles.json",
+      "target_subpath": "artifacts/unified_topic_profiles.json",
+      "bytes": 110252,
+      "size_bytes": 110252,
+      "sha256": "b2d95219c17387d07c4ad5345083854d29f2b8cd1d596b638086b8419b2142aa",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "unit_of_analysis_sensitivity_analysis.json",
+      "path": "artifacts/unit_of_analysis_sensitivity_analysis.json",
+      "target_subpath": "artifacts/unit_of_analysis_sensitivity_analysis.json",
+      "bytes": 3553,
+      "size_bytes": 3553,
+      "sha256": "656bb34cedf5f6646ab7e5ae6d3da5fa3eaf82641f7b9ea88b6a3d36744e8de7",
+      "type": "evidence_artifact",
+      "category": "evidence_artifact",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "author_thematic_radars.svg",
+      "path": "author_thematic_radars.svg",
+      "target_subpath": "author_thematic_radars.svg",
+      "bytes": 6067,
+      "size_bytes": 6067,
+      "sha256": "b996f0fe72c298c49265bf5b7c934374e004cc0d4a28e80861cabac66e2eeed2",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "decadal_topic_prevalence.svg",
+      "path": "decadal_topic_prevalence.svg",
+      "target_subpath": "decadal_topic_prevalence.svg",
+      "bytes": 51576,
+      "size_bytes": 51576,
+      "sha256": "bb6b63ab9ac3f44ce5c324f026b1595c41b2190d85bb9d1f52f0dd10b31b6228",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "detm_topics_over_time.html",
+      "path": "detm_topics_over_time.html",
+      "target_subpath": "detm_topics_over_time.html",
+      "bytes": 47358,
+      "size_bytes": 47358,
+      "sha256": "e02b809e49d3685602e264590241d3a5c2076cb4c7ce54d1e1183d800784a475",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "era_outlier_abstention_comparison.svg",
+      "path": "era_outlier_abstention_comparison.svg",
+      "target_subpath": "era_outlier_abstention_comparison.svg",
+      "bytes": 11416,
+      "size_bytes": 11416,
+      "sha256": "3821305e97719ff1918469708b079c5276ec7c2f5f75261d5605b248a4e7adbc",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "index.html",
+      "path": "index.html",
+      "target_subpath": "index.html",
+      "bytes": 15532954,
+      "size_bytes": 15532954,
+      "sha256": "794dec8fd9c32a528eb3c3ac93ef03c611bd53bf9138b7feeded3d60bf7ae4a4",
+      "type": "master_dashboard",
+      "category": "master_dashboard",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "lexical_drift_topic_00.svg",
+      "path": "lexical_drift_topic_00.svg",
+      "target_subpath": "lexical_drift_topic_00.svg",
+      "bytes": 29688,
+      "size_bytes": 29688,
+      "sha256": "f3b64a6e94687003cc3545218973b0b9eb28c6fa42bdf5f3d33aaf2b2effad74",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "long_poem_internal_arc.svg",
+      "path": "long_poem_internal_arc.svg",
+      "target_subpath": "long_poem_internal_arc.svg",
+      "bytes": 15165,
+      "size_bytes": 15165,
+      "sha256": "d1638a48c3ba73f6dcc777bfe33caf40f33e4b7316e2c0df5bc7719f7b3d6bcb",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "macro_pie_chart.svg",
+      "path": "macro_pie_chart.svg",
+      "target_subpath": "macro_pie_chart.svg",
+      "bytes": 21387,
+      "size_bytes": 21387,
+      "sha256": "3c29b58d0996387976fe6e84b2ad1b288e312e38dfabd0e1f5d7106a9661f0ca",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "macro_similarity_heatmap.svg",
+      "path": "macro_similarity_heatmap.svg",
+      "target_subpath": "macro_similarity_heatmap.svg",
+      "bytes": 1107952,
+      "size_bytes": 1107952,
+      "sha256": "7bee7aa6ecb61a869b1c2b872d5693c1df628b336c5cab02573518f80bba4d7d",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "macro_trends_over_time.svg",
+      "path": "macro_trends_over_time.svg",
+      "target_subpath": "macro_trends_over_time.svg",
+      "bytes": 151356,
+      "size_bytes": 151356,
+      "sha256": "1701897949a53505c504246b001f2c33d8f975da7477817d06b0ce04e5829a90",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "regression_test_report.json",
+      "path": "outputs/audit/regression_test_report.json",
+      "target_subpath": "outputs/audit/regression_test_report.json",
+      "bytes": 9084,
+      "size_bytes": 9084,
+      "sha256": "f25032ea51987fd34033315be1c2b460a676742cdb71dc2fb928066b794dbdfa",
+      "type": "audit_regression_report",
+      "category": "audit_regression_report",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_author_entropy_trajectory.svg",
+      "path": "poetry_author_entropy_trajectory.svg",
+      "target_subpath": "poetry_author_entropy_trajectory.svg",
+      "bytes": 147776,
+      "size_bytes": 147776,
+      "sha256": "317ec12f4b4dff04edca5ef4756fd9bd7156d2e81172de084619226b23143c31",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_corpus_semantic_map.html",
+      "path": "poetry_corpus_semantic_map.html",
+      "target_subpath": "poetry_corpus_semantic_map.html",
+      "bytes": 8459004,
+      "size_bytes": 8459004,
+      "sha256": "e420eb2390708a61316eaf449e44cc1b33168d37caa24afa035b5ba9b710074f",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_corpus_semantic_map.svg",
+      "path": "poetry_corpus_semantic_map.svg",
+      "target_subpath": "poetry_corpus_semantic_map.svg",
+      "bytes": 1496943,
+      "size_bytes": 1496943,
+      "sha256": "d8a794c933d55b1c45ec15731188b9766c7d012d3b20d1089f3c71fa36f17cda",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_hierarchical_dendrogram.svg",
+      "path": "poetry_hierarchical_dendrogram.svg",
+      "target_subpath": "poetry_hierarchical_dendrogram.svg",
+      "bytes": 182925,
+      "size_bytes": 182925,
+      "sha256": "d0c627081a7d7c337a91341e244ed70c62d25cfef40c9c749fb4df5c362bc49c",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_lyric_narrative_divergence.svg",
+      "path": "poetry_lyric_narrative_divergence.svg",
+      "target_subpath": "poetry_lyric_narrative_divergence.svg",
+      "bytes": 188502,
+      "size_bytes": 188502,
+      "sha256": "0bb34bc67680963c44b9f5a0582dd68fc839e0d56cbd972691e0298675dea070",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_poem_length_histogram.svg",
+      "path": "poetry_poem_length_histogram.svg",
+      "target_subpath": "poetry_poem_length_histogram.svg",
+      "bytes": 224642,
+      "size_bytes": 224642,
+      "sha256": "ac52112ec0e4989e45beb83e364a1a0380c4a5cebb0965ebbc0c057f4aa7313f",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_posthumous_publications.svg",
+      "path": "poetry_posthumous_publications.svg",
+      "target_subpath": "poetry_posthumous_publications.svg",
+      "bytes": 197313,
+      "size_bytes": 197313,
+      "sha256": "eceefa8e621bf3c15296ccc0960802fd481ba06f2317acc98b1516bef68cfcad",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_pre_training_author_entropy.svg",
+      "path": "poetry_pre_training_author_entropy.svg",
+      "target_subpath": "poetry_pre_training_author_entropy.svg",
+      "bytes": 439534,
+      "size_bytes": 439534,
+      "sha256": "06d57b4ab9decfdf5efe98d3c66916efa60dc99ec39c056620d9872a44424403",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_sunburst_hierarchy.html",
+      "path": "poetry_sunburst_hierarchy.html",
+      "target_subpath": "poetry_sunburst_hierarchy.html",
+      "bytes": 140362,
+      "size_bytes": 140362,
+      "sha256": "3d58bd375feab67de3a11a338fb3a0b956280a0a78898af8146c6fe0b29766e6",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_topic_discovery_process.html",
+      "path": "poetry_topic_discovery_process.html",
+      "target_subpath": "poetry_topic_discovery_process.html",
+      "bytes": 332382,
+      "size_bytes": 332382,
+      "sha256": "cdad836253cc8096bd9a093504598cd1663f897752601346734ec0a4e1148a35",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_topic_hierarchy.html",
+      "path": "poetry_topic_hierarchy.html",
+      "target_subpath": "poetry_topic_hierarchy.html",
+      "bytes": 495669,
+      "size_bytes": 495669,
+      "sha256": "e3702bfcc4f84f9cfa4011c4dc9208b846458445fb56da4cafcecd0d07efd1c5",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_topics_over_time.html",
+      "path": "poetry_topics_over_time.html",
+      "target_subpath": "poetry_topics_over_time.html",
+      "bytes": 391678,
+      "size_bytes": 391678,
+      "sha256": "98d05ff222f555fac26ce3e6ef84bc8db15ab7f33edb8aa0d2a09cf73fc0ba1c",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    },
+    {
+      "filename": "poetry_two_tier_topic_hierarchy.svg",
+      "path": "poetry_two_tier_topic_hierarchy.svg",
+      "target_subpath": "poetry_two_tier_topic_hierarchy.svg",
+      "bytes": 102047,
+      "size_bytes": 102047,
+      "sha256": "e2a014963044886477a3cd473e14e758b613b44f47eb7761695ccb39ca90c920",
+      "type": "visualization_asset",
+      "category": "visualization_asset",
+      "verification_status": "PASS"
+    }
+  ]
 }

@@ -211,13 +211,13 @@
     },
     {
       "filename": "historical_dating_sensitivity_analysis.json",
-      "sha256": "42bdfb91708516607c6aa7b0c9becdcc2473fc4481c0821f28b564f00f5607f4",
-      "file_size_bytes": 12472,
+      "sha256": "8ce01b65af23c7fa5b9a5303dc2e60b169e2ea676966c4764b27d6983be3a59e",
+      "file_size_bytes": 12820,
       "record_or_row_count": 12,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 12472,
-      "size_bytes": 12472,
+      "bytes": 12820,
+      "size_bytes": 12820,
       "status": "verified"
     },
     {
@@ -354,7 +354,7 @@
     },
     {
       "filename": "pilot_prevalence_trajectory.csv",
-      "sha256": "cb9fc1f2c90e5f5b1096bb9a0c85d0cec1ce5eddac78144e58f30e42e5fa309c",
+      "sha256": "0f2347b8af7472b5e3b31179def47bc81e1007838c9b159099c890e84fd9aa35",
       "file_size_bytes": 6542,
       "record_or_row_count": 13,
       "schema_version": "v2.4_canonical",
@@ -495,7 +495,7 @@
     }
   ],
   "manifest_version": "v20.0_peer_review_reconciled",
-  "verification_timestamp": "2026-11-28T12:30:00Z",
+  "verification_timestamp": "2026-11-28T15:30:00Z",
   "total_artifacts": 44,
   "artifact_count": 44,
   "verification_status": "VERIFIED_ALL_CHECKSUMS_MATCH"

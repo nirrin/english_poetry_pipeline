@@ -30,7 +30,7 @@
       "generic_records_remaining": 0,
       "policy_a_mismatches": 0,
       "policy_c_mismatches": 0,
-      "divergences": 39,
+      "divergences": 33,
       "verified_compositions": 30,
       "null_compositions": 109,
       "bibliographic_audit_sample_count": 15
@@ -186,7 +186,7 @@
           ]
         },
         "1850s": {
-          "population_poems": 730,
+          "population_poems": 384,
           "sample_poems": 2,
           "effective_sample_size": 2.0,
           "hajek_prevalence": 0.5,
@@ -197,7 +197,7 @@
           ]
         },
         "1860s": {
-          "population_poems": 435,
+          "population_poems": 631,
           "sample_poems": 10,
           "effective_sample_size": 9.84,
           "hajek_prevalence": 0.2874,
@@ -208,7 +208,7 @@
           ]
         },
         "1870s": {
-          "population_poems": 351,
+          "population_poems": 393,
           "sample_poems": 15,
           "effective_sample_size": 13.47,
           "hajek_prevalence": 0.2213,
@@ -219,7 +219,7 @@
           ]
         },
         "1880s": {
-          "population_poems": 726,
+          "population_poems": 840,
           "sample_poems": 15,
           "effective_sample_size": 14.91,
           "hajek_prevalence": 0.3233,
@@ -230,7 +230,7 @@
           ]
         },
         "1890s": {
-          "population_poems": 1353,
+          "population_poems": 1347,
           "sample_poems": 18,
           "effective_sample_size": 18.0,
           "hajek_prevalence": 0.3887,
@@ -252,7 +252,7 @@
           ]
         },
         "1910s": {
-          "population_poems": 1795,
+          "population_poems": 1786,
           "sample_poems": 28,
           "effective_sample_size": 28.0,
           "hajek_prevalence": 0.3929,
@@ -263,7 +263,7 @@
           ]
         },
         "1920s": {
-          "population_poems": 1225,
+          "population_poems": 1234,
           "sample_poems": 18,
           "effective_sample_size": 18.0,
           "hajek_prevalence": 0.2778,
@@ -278,7 +278,7 @@
     "suite_6_manifest_and_zip_integrity": {
       "status": "PASSED",
       "manifest_artifacts_count": 44,
-      "release_manifest_files_count": 68,
+      "release_manifest_files_count": 77,
       "resolved_local_links": 49,
       "zip_verified": true
     },
@@ -288,8 +288,9 @@
       "policy_a_reproduced": true,
       "policy_c_reproduced": true,
       "pilot_concordance_rate": 1.0,
-      "policy_c_verified_count": 6691,
-      "policy_c_provisional_count": 2264,
+      "policy_c_verified_count": 688,
+      "policy_c_provisional_count": 8267,
+      "whitman_archive_verified": true,
       "neutral_terminology_enforced": true
     }
   }
