@@ -6,8 +6,8 @@
     "total_artifacts_count": 42,
     "distribution_package_path": "/var/home/nir/Downloads/topic_discovery_report/artifacts/",
     "reproducibility_statement": "All evidence files listed herein are deterministically generated from the canonical corpus and model checkpoints specified in experiment_manifest.json.",
-    "generated_at": "2026-11-28T11:45:00Z",
-    "version": "v19.0_peer_review_reconciled",
+    "generated_at": "2026-11-28T12:00:00Z",
+    "version": "v20.0_peer_review_reconciled",
     "total_artifacts": 42
   },
   "artifacts": [
@@ -175,12 +175,12 @@
     },
     {
       "filename": "historical_dating_sensitivity_analysis.json",
-      "sha256": "74e1b0461ea2c4e2731e0a200cba80815ee627d4761c9c47e86329c887205fb9",
-      "file_size_bytes": 10991,
+      "sha256": "91498889dca5eefe8e63d639a6c1aeb3198282c352ffe5133b02af09dc2c0959",
+      "file_size_bytes": 11371,
       "record_or_row_count": 12,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 10991
+      "bytes": 11371
     },
     {
       "filename": "llm_strophic_benchmark_specification.json",
@@ -292,12 +292,12 @@
     },
     {
       "filename": "pilot_prevalence_trajectory.csv",
-      "sha256": "75e0ce19d0e64b1822a46d625ab2c8edba2356ef79b7c9ee1c80faf421ba7012",
-      "file_size_bytes": 4360,
+      "sha256": "dc9c634225d849841a9a9bf164c8772172e19aa5bf19fd60bfb462285ece1bcc",
+      "file_size_bytes": 5896,
       "record_or_row_count": 13,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 4360
+      "bytes": 5896
     },
     {
       "filename": "pilot_validation_report.json",
@@ -388,7 +388,7 @@
       "bytes": 36337
     }
   ],
-  "manifest_version": "v19.0_peer_review_reconciled",
-  "verification_timestamp": "2026-11-28T11:45:00Z",
+  "manifest_version": "v20.0_peer_review_reconciled",
+  "verification_timestamp": "2026-11-28T12:00:00Z",
   "total_artifacts": 42
 }

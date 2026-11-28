@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Comprehensive Regression Test Suite for English Poetry Topic Discovery Project (v19 Peer-Review Reconciled).
+Comprehensive Regression Test Suite for English Poetry Topic Discovery Project (v20 Peer-Review Reconciled).
 Verifies all 7 review suites:
 1. Benchmark agreement, kappa, macro-F1, calibration ECE, and dimension concordance.
 2. Historical era assignment rule and boundary concordance across 100 strophes (STR_013 exception).
@@ -11,17 +11,19 @@ Verifies all 7 review suites:
    - Policy A/C internal consistency (0 mismatches, exactly 39 divergences explained).
    - Verified Whitman Archive and Bodleian bibliographic audit sample (15 authoritative entries).
 4. Empirical macro taxonomy propagation across registries, catalog, profiles, and active HTML components.
-5a. Design-based decadal extent and ordinal support score independent reproduction:
-   - 13 design sampling strata (N=139) reproducing all 13 reviewer benchmarks.
-   - Separated mean_chunk_weighted_thematic_extent (pooled_supported_chunk_ratio).
-   - Genuine mean_token_weighted_thematic_extent with explicit denominators.
-   - Unweighted mean_thematic_extent and mean_ordinal_support_score.
-5b. Historical Policy C domain estimation reconciliation:
-   - 13 Policy C historical decade domains grouping by revised pilot_decade_policy_c.
-   - Independent verification of domain sample counts (sample_poems, supported_count, partial_count, not_supported_count).
-   - Domain population counts match historical_dating_sensitivity_analysis.json.
+5a. Design-based decadal extent, ordinal support, and sampling-frame reconciliation:
+   - Sampling-frame population totals reconcile 100% to declared frame N_h = [827, 231, ..., 1026] (Total: 8,064).
+   - Displayed population_poems equals stratum_population_N and equals sum_sampling_weights.
+   - All 13 stratum benchmarks reproduced independently from poem evaluations.
+   - Interval behavior: zero-success cells (1900s, n_s=0) flag design-based CI as unavailable (no fake 0.001 SE floor),
+     reporting defensible Wilson score CIs.
+5b. Historical Policy C domain estimation reconciliation & defensible uncertainty:
+   - Traceability: Policy C population totals traceable to full_corpus_dating_policy_c_registry.parquet (N=8,955).
+   - Domain sample counts (sample_poems, supported_count, partial_count, not_supported_count) match revised dates.
    - Survey-weighted Hájek ratio domain estimates match sum(w_i * y_i) / sum(w_i).
    - Kish effective sample sizes match (sum w_i)^2 / sum(w_i^2).
+   - Sparse domains (1800s, 1810s, 1830s, 1850s, 1900s) flag design-based CI as unavailable (NaN),
+     with wide, defensible effective Wilson score CIs (e.g. 1800s: [0, 79.35%]).
    - Concrete migration cases verified (Shelley TO-MORROW, Whitman Osceola, Whitman The First Dandelion).
 6. Manifest completeness, release distribution manifest, and ZIP link resolution:
    - total_artifacts_count == 42 and file_size_bytes == bytes for all 42 artifacts in evidence_manifest.json.
@@ -190,7 +192,7 @@ def test_suite_3_historical_chronology_and_dating_provenance():
     assert n_null == 109, f"Expected 109 unrecorded composition dates, got {n_null}"
     assert n_ver == 30, f"Expected 30 documented composition dates, got {n_ver}"
 
-    # Bibliographic Audit Sample Verification (Priority 1)
+    # Bibliographic Audit Sample Verification
     audit_path = ARTIFACTS_DIR / "bibliographic_audit_sample.csv"
     assert audit_path.exists(), "bibliographic_audit_sample.csv missing from artifacts"
     df_audit = pd.read_csv(audit_path)
@@ -308,7 +310,7 @@ def test_suite_4_empirical_macro_taxonomy():
 
 
 def test_suite_5a_design_strata_view():
-    print("Testing Suite 5a: Design Stratum Trajectory & Benchmark Reproduction...")
+    print("Testing Suite 5a: Design Stratum Trajectory, Sampling Frame Reconciliation & Benchmark Reproduction...")
     df_poems = pd.read_csv(ARTIFACTS_DIR / "pilot_validation_poem_evaluations.csv")
     df_traj = pd.read_csv(ARTIFACTS_DIR / "pilot_prevalence_trajectory.csv")
     
@@ -316,21 +318,36 @@ def test_suite_5a_design_strata_view():
     sub_traj = df_traj[df_traj["analysis_view"] == "design_stratum_view"]
     assert len(sub_traj) == 13, f"Expected 13 rows in design_stratum_view, got {len(sub_traj)}"
 
-    # Also check standalone design strata CSV
+    # Check standalone design strata CSV
     single_strata_path = ARTIFACTS_DIR / "pilot_prevalence_trajectory_design_strata.csv"
-    if single_strata_path.exists():
-        df_single = pd.read_csv(single_strata_path)
-        assert len(df_single) == 13, f"Expected 13 rows in standalone strata CSV, got {len(df_single)}"
+    assert single_strata_path.exists(), "pilot_prevalence_trajectory_design_strata.csv missing"
+    df_single = pd.read_csv(single_strata_path)
+    assert len(df_single) == 13, f"Expected 13 rows in standalone strata CSV, got {len(df_single)}"
+
+    # Frame population map: [827, 231, 352, 117, 199, 672, 420, 376, 703, 1130, 395, 1616, 1026] (Total: 8,064)
+    expected_frame_N = {
+        "1800s": 827, "1810s": 231, "1820s": 352, "1830s": 117, "1840s": 199,
+        "1850s": 672, "1860s": 420, "1870s": 376, "1880s": 703, "1890s": 1130,
+        "1900s": 395, "1910s": 1616, "1920s": 1026
+    }
+    assert sum(expected_frame_N.values()) == 8064
 
     recomputed_checks = {}
     for _, r_traj in sub_traj.iterrows():
         dec = r_traj["decade_label"]
-        sub = df_poems[df_poems["sampling_stratum"] == f"stratum_{dec}"]
+        stratum_key = f"stratum_{dec}"
+        sub = df_poems[df_poems["sampling_stratum"] == stratum_key]
         
         n_d = len(sub)
         n_s = int((sub["poem_evaluation_verdict"] == "supported").sum())
         n_p = int((sub["poem_evaluation_verdict"] == "partial").sum())
         n_ns = int((sub["poem_evaluation_verdict"] == "not_supported").sum())
+        
+        # Priority 0 Check 1: population_poems must reconcile to actual sampling frame N_h
+        N_frame = expected_frame_N[dec]
+        assert r_traj["population_poems"] == N_frame, f"Frame population mismatch for {dec}: {r_traj['population_poems']} vs {N_frame}"
+        assert r_traj["sampling_frame_population_N"] == N_frame
+        assert abs(r_traj["sum_sampling_weights"] - N_frame) < 0.05, f"Weights sum mismatch for {dec}: {r_traj['sum_sampling_weights']} vs {N_frame}"
         
         calc_ord = (n_s + 0.5 * n_p) / n_d if n_d > 0 else 0.0
         calc_ext = float(sub["thematic_extent"].mean()) if n_d > 0 else 0.0
@@ -346,6 +363,17 @@ def test_suite_5a_design_strata_view():
         assert abs(calc_chunk_wt - r_traj["mean_chunk_weighted_thematic_extent"]) < 1e-4, f"Chunk wt mismatch for {dec}"
         assert abs(calc_chunk_wt - r_traj["pooled_supported_chunk_ratio"]) < 1e-4, f"Chunk ratio alias mismatch for {dec}"
         assert abs(calc_token_wt - r_traj["mean_token_weighted_thematic_extent"]) < 1e-4, f"Token wt mismatch for {dec}"
+
+        # Interval behavior check for zero-success cell (1900s)
+        if n_s == 0:
+            assert pd.isna(r_traj["hajek_std_err"]) or r_traj["hajek_std_err"] is None
+            assert pd.isna(r_traj["hajek_ci_lower_95"])
+            assert pd.isna(r_traj["hajek_ci_upper_95"])
+            assert r_traj["design_based_ci_status"] == "unavailable_zero_success"
+            assert r_traj["wilson_ci_upper_95"] > 0.30, f"Wilson CI expected wide for {dec}, got {r_traj['wilson_ci_upper_95']}"
+        else:
+            assert r_traj["design_based_ci_status"] == "normal_approximation_valid"
+            assert not pd.isna(r_traj["hajek_std_err"])
 
         recomputed_checks[dec] = {
             "mean_thematic_extent": round(calc_ext, 4),
@@ -368,12 +396,12 @@ def test_suite_5a_design_strata_view():
     assert recomputed_checks["1910s"]["mean_thematic_extent"] == 0.3839
     assert recomputed_checks["1910s"]["mean_ordinal_support_score"] == 0.5179
 
-    print("  ✓ Suite 5a Passed: All 13 stratum decadal extent and ordinal support values reproduce published reviewer benchmarks.")
-    return {"status": "PASSED", "strata_verified": 13, "benchmarks": recomputed_checks}
+    print("  ✓ Suite 5a Passed: Sampling-frame population totals (8,064) reconciled to weights; all 13 benchmarks reproduced; zero-success intervals flagged unavailable.")
+    return {"status": "PASSED", "strata_verified": 13, "sampling_frame_total": 8064, "benchmarks": recomputed_checks}
 
 
 def test_suite_5b_policy_c_domain_view():
-    print("Testing Suite 5b: Policy C Domain View Reconciliation & Domain Estimation...")
+    print("Testing Suite 5b: Policy C Domain View Traceability & Defensible Uncertainty Estimation...")
     df_poems = pd.read_csv(ARTIFACTS_DIR / "pilot_validation_poem_evaluations.csv")
     df_traj = pd.read_csv(ARTIFACTS_DIR / "pilot_prevalence_trajectory.csv")
     
@@ -381,11 +409,20 @@ def test_suite_5b_policy_c_domain_view():
     sub_traj = df_traj[df_traj["analysis_view"] == "policy_c_historical_domain_view"]
     assert len(sub_traj) == 13, f"Expected 13 rows in policy_c_historical_domain_view, got {len(sub_traj)}"
 
-    # Also check standalone Policy C CSV
+    # Check standalone Policy C CSV
     single_c_path = ARTIFACTS_DIR / "pilot_prevalence_trajectory_policy_c.csv"
-    if single_c_path.exists():
-        df_single = pd.read_csv(single_c_path)
-        assert len(df_single) == 13, f"Expected 13 rows in standalone Policy C CSV, got {len(df_single)}"
+    assert single_c_path.exists(), "pilot_prevalence_trajectory_policy_c.csv missing"
+    df_single = pd.read_csv(single_c_path)
+    assert len(df_single) == 13, f"Expected 13 rows in standalone Policy C CSV, got {len(df_single)}"
+
+    # Check traceability to full_corpus_dating_policy_c_registry
+    registry_path = ARTIFACTS_DIR / "full_corpus_dating_policy_c_registry.parquet"
+    assert registry_path.exists(), "full_corpus_dating_policy_c_registry.parquet missing from artifacts"
+    df_reg = pd.read_parquet(registry_path)
+    assert len(df_reg) == 8955, f"Expected 8955 records in full corpus registry, got {len(df_reg)}"
+    
+    reg_counts = df_reg["first_publication_decade"].value_counts().to_dict()
+    assert sum(reg_counts.values()) == 8955
 
     with open(ARTIFACTS_DIR / "historical_dating_sensitivity_analysis.json") as f:
         hd = json.load(f)
@@ -402,6 +439,8 @@ def test_suite_5b_policy_c_domain_view():
         n_ns = int((sub["poem_evaluation_verdict"] == "not_supported").sum())
         
         N_d = int(pop_map[dec])
+        # Traceability check: Policy C population matches full-corpus registry
+        assert N_d == reg_counts[dec], f"Registry count mismatch for {dec}: {N_d} vs {reg_counts[dec]}"
         assert r_traj["population_poems"] == N_d, f"Policy C population mismatch for {dec}: {r_traj['population_poems']} vs {N_d}"
         assert r_traj["sample_poems"] == n_d, f"Policy C sample poems mismatch for {dec}: {r_traj['sample_poems']} vs {n_d}"
         assert r_traj["supported_count"] == n_s, f"Supported count mismatch for {dec}"
@@ -419,24 +458,39 @@ def test_suite_5b_policy_c_domain_view():
         calc_eff_n = float((sum_w**2) / (w**2).sum()) if len(w) > 0 else 0.0
         assert abs(calc_eff_n - r_traj["effective_sample_size"]) < 0.05, f"Effective sample size mismatch for {dec}: {calc_eff_n} vs {r_traj['effective_sample_size']}"
 
+        # Priority 0 Check 2: Defensible uncertainty behavior for sparse domains
+        is_sparse = bool(n_d < 5 or calc_eff_n < 5.0)
+        is_boundary = bool(n_s == 0 or n_s == n_d)
+
+        if is_sparse or is_boundary:
+            assert r_traj["design_based_ci_status"] == "unavailable_sparse_domain", f"Sparse domain {dec} should have unavailable design CI"
+            assert pd.isna(r_traj["hajek_std_err"]) or r_traj["hajek_std_err"] is None
+            assert pd.isna(r_traj["hajek_ci_lower_95"])
+            assert pd.isna(r_traj["hajek_ci_upper_95"])
+            # Defensible Wilson score intervals must be reported
+            assert r_traj["wilson_ci_upper_95"] > 0.35, f"Expected wide Wilson CI for sparse {dec}, got {r_traj['wilson_ci_upper_95']}"
+        else:
+            assert r_traj["design_based_ci_status"] == "normal_approximation_valid"
+            assert not pd.isna(r_traj["hajek_std_err"])
+            assert not pd.isna(r_traj["hajek_ci_lower_95"])
+            assert not pd.isna(r_traj["hajek_ci_upper_95"])
+
         domain_checks[dec] = {
             "population_poems": N_d,
             "sample_poems": n_d,
             "effective_sample_size": round(calc_eff_n, 2),
-            "hajek_prevalence": round(calc_hajek, 4)
+            "hajek_prevalence": round(calc_hajek, 4),
+            "ci_status": r_traj["design_based_ci_status"],
+            "wilson_ci": [r_traj["wilson_ci_lower_95"], r_traj["wilson_ci_upper_95"]]
         }
 
-    # Concrete spot-checks of moved poems and sample counts noted by reviewer:
-    # 1800s: 1 poem
-    assert domain_checks["1800s"]["sample_poems"] == 1, f"Expected 1 poem in 1800s Policy C, got {domain_checks['1800s']['sample_poems']}"
-    # 1810s: 2 poems
-    assert domain_checks["1810s"]["sample_poems"] == 2, f"Expected 2 poems in 1810s Policy C, got {domain_checks['1810s']['sample_poems']}"
-    # 1820s: 9 poems
-    assert domain_checks["1820s"]["sample_poems"] == 9, f"Expected 9 poems in 1820s Policy C, got {domain_checks['1820s']['sample_poems']}"
-    # 1850s: 2 poems
-    assert domain_checks["1850s"]["sample_poems"] == 2, f"Expected 2 poems in 1850s Policy C, got {domain_checks['1850s']['sample_poems']}"
-    # 1880s: 15 poems
-    assert domain_checks["1880s"]["sample_poems"] == 15, f"Expected 15 poems in 1880s Policy C, got {domain_checks['1880s']['sample_poems']}"
+    # Verify specific sparse decades cited by reviewer:
+    # 1800s: n=1, supported=0 -> Wilson upper bound is ~79.35% (NOT 0.2%!)
+    assert abs(domain_checks["1800s"]["wilson_ci"][1] - 0.7935) < 0.01
+    # 1810s: n=2, supported=0 -> Wilson upper bound is ~65.76% (NOT 0.2%!)
+    assert abs(domain_checks["1810s"]["wilson_ci"][1] - 0.6576) < 0.01
+    # 1900s: n=6, supported=0 -> Wilson upper bound is ~39.03% (NOT 0.19%!)
+    assert abs(domain_checks["1900s"]["wilson_ci"][1] - 0.3903) < 0.01
 
     # Specific poem migrations verified:
     # Shelley's TO-MORROW (poem_03290): stratum 1810s -> Policy C 1820s
@@ -457,8 +511,8 @@ def test_suite_5b_policy_c_domain_view():
     assert dandelion_row["pilot_decade_policy_c"] == "1880s"
     assert dandelion_row["first_publication_year"] == 1888
 
-    print("  ✓ Suite 5b Passed: Policy C domain view reconciles all 13 historical decades, survey-weighted Hájek estimates, Kish sample sizes, and poem migrations.")
-    return {"status": "PASSED", "domains_verified": 13, "domain_checks": domain_checks}
+    print("  ✓ Suite 5b Passed: Policy C population traceable to full-corpus registry (8,955); sparse domain intervals defensible and flagged unavailable.")
+    return {"status": "PASSED", "domains_verified": 13, "full_corpus_traceable": True, "domain_checks": domain_checks}
 
 
 def test_suite_6_manifest_and_zip_integrity():
@@ -539,7 +593,7 @@ def test_suite_6_manifest_and_zip_integrity():
 
 def main():
     print("=" * 70)
-    print("RUNNING COMPREHENSIVE REGRESSION TEST SUITE (v19 PEER-REVIEW RECONCILED)")
+    print("RUNNING COMPREHENSIVE REGRESSION TEST SUITE (v20 PEER-REVIEW RECONCILED)")
     print("=" * 70)
     
     res1 = test_suite_1_benchmark_metrics()
@@ -551,8 +605,8 @@ def main():
     res6 = test_suite_6_manifest_and_zip_integrity()
     
     master_report = {
-        "report_id": "comprehensive_regression_test_report_v19",
-        "timestamp": "2026-11-28T11:45:00Z",
+        "report_id": "comprehensive_regression_test_report_v20",
+        "timestamp": "2026-11-28T12:00:00Z",
         "overall_verdict": "PASSED_ALL_REGRESSION_SUITES",
         "suites": {
             "suite_1_benchmark_metrics": res1,

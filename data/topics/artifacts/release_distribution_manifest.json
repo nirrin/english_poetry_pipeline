@@ -1,14 +1,14 @@
 {
-  "manifest_id": "release_distribution_manifest_v19",
-  "timestamp": "2026-11-28T11:45:00Z",
-  "total_packaged_files": 66,
+  "manifest_id": "release_distribution_manifest_v20",
+  "timestamp": "2026-11-28T12:00:00Z",
+  "total_packaged_files": 68,
   "package_archive": "/tmp/topic_discovery_review_files.zip",
   "files": [
     {
       "filename": "index.html",
       "path": "index.html",
-      "bytes": 15530538,
-      "sha256": "9739bf4cc34701488ae137420b924e9715349d4e8b884373fb4e60487941ee68",
+      "bytes": 15531595,
+      "sha256": "a82dfd07c0177e16eaa70b6da247d2a9df6e49cd4d45029c25425f92fdeeef09",
       "type": "master_dashboard"
     },
     {
@@ -64,7 +64,7 @@
       "filename": "macro_similarity_heatmap.svg",
       "path": "macro_similarity_heatmap.svg",
       "bytes": 1107952,
-      "sha256": "9c3b2152ca2c0d7b9b2251e3e3663a0827ce4c36315c895d05bfaf8a5b50d898",
+      "sha256": "7bee7aa6ecb61a869b1c2b872d5693c1df628b336c5cab02573518f80bba4d7d",
       "type": "visualization_asset"
     },
     {
@@ -85,7 +85,7 @@
       "filename": "poetry_corpus_semantic_map.html",
       "path": "poetry_corpus_semantic_map.html",
       "bytes": 8459004,
-      "sha256": "7161e8114daf039c608cb4d99bd7649fb3d90d35a506fc0ef9f87cf9a745e837",
+      "sha256": "e420eb2390708a61316eaf449e44cc1b33168d37caa24afa035b5ba9b710074f",
       "type": "visualization_asset"
     },
     {
@@ -266,8 +266,8 @@
     {
       "filename": "historical_dating_sensitivity_analysis.json",
       "path": "artifacts/historical_dating_sensitivity_analysis.json",
-      "bytes": 10991,
-      "sha256": "74e1b0461ea2c4e2731e0a200cba80815ee627d4761c9c47e86329c887205fb9",
+      "bytes": 11371,
+      "sha256": "91498889dca5eefe8e63d639a6c1aeb3198282c352ffe5133b02af09dc2c0959",
       "type": "evidence_artifact"
     },
     {
@@ -357,8 +357,8 @@
     {
       "filename": "pilot_prevalence_trajectory.csv",
       "path": "artifacts/pilot_prevalence_trajectory.csv",
-      "bytes": 4360,
-      "sha256": "75e0ce19d0e64b1822a46d625ab2c8edba2356ef79b7c9ee1c80faf421ba7012",
+      "bytes": 5896,
+      "sha256": "dc9c634225d849841a9a9bf164c8772172e19aa5bf19fd60bfb462285ece1bcc",
       "type": "evidence_artifact"
     },
     {
@@ -448,22 +448,36 @@
     {
       "filename": "pilot_prevalence_trajectory_design_strata.csv",
       "path": "artifacts/pilot_prevalence_trajectory_design_strata.csv",
-      "bytes": 2405,
-      "sha256": "b067bdf6dc9b6f006f698315626ccf505b4a216b730a4b3759731b972544dc0e",
+      "bytes": 3258,
+      "sha256": "8096277ed18ece2e7f28cb4c896700d0cf6257cbc035ca23d702506767f757ba",
       "type": "supplementary_artifact"
     },
     {
       "filename": "pilot_prevalence_trajectory_policy_c.csv",
       "path": "artifacts/pilot_prevalence_trajectory_policy_c.csv",
-      "bytes": 2526,
-      "sha256": "b19d2c73a838ef479feb71a757fa1b012e6168ada7aea1d4fd86d284ae62e8f9",
+      "bytes": 3319,
+      "sha256": "769b050fb61b5841619d09e53a87ca9417235cd12b9b867682093296c71c9931",
+      "type": "supplementary_artifact"
+    },
+    {
+      "filename": "full_corpus_dating_policy_c_registry.parquet",
+      "path": "artifacts/full_corpus_dating_policy_c_registry.parquet",
+      "bytes": 232954,
+      "sha256": "369b31c425e3ef1df500e8ea952d88b8aa229eec0bf8c9a1d07ced5868682a50",
+      "type": "supplementary_artifact"
+    },
+    {
+      "filename": "full_corpus_dating_policy_c_registry.csv",
+      "path": "artifacts/full_corpus_dating_policy_c_registry.csv",
+      "bytes": 1018336,
+      "sha256": "75428d96d20986799ddcdac1a46c35c2eb598acf7da50ef20c093e9c3628a2c2",
       "type": "supplementary_artifact"
     },
     {
       "filename": "regression_test_report.json",
       "path": "outputs/audit/regression_test_report.json",
-      "bytes": 6946,
-      "sha256": "9a029ac0ee3e0f5a26a00833bde2bea3e71e5b72046e108377fc2195b4de3b8a",
+      "bytes": 8690,
+      "sha256": "bbdf2e382cfc73094423f3f191f83400af9b342322c77432adbfa90a2553dad8",
       "type": "audit_regression_report"
     }
   ]

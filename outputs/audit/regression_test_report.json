@@ -1,6 +1,6 @@
 {
-  "report_id": "comprehensive_regression_test_report_v19",
-  "timestamp": "2026-11-28T11:45:00Z",
+  "report_id": "comprehensive_regression_test_report_v20",
+  "timestamp": "2026-11-28T12:00:00Z",
   "overall_verdict": "PASSED_ALL_REGRESSION_SUITES",
   "suites": {
     "suite_1_benchmark_metrics": {
@@ -43,6 +43,7 @@
     "suite_5a_design_strata_view": {
       "status": "PASSED",
       "strata_verified": 13,
+      "sampling_frame_total": 8064,
       "benchmarks": {
         "1800s": {
           "mean_thematic_extent": 0.1667,
@@ -127,92 +128,158 @@
     "suite_5b_policy_c_domain_view": {
       "status": "PASSED",
       "domains_verified": 13,
+      "full_corpus_traceable": true,
       "domain_checks": {
         "1800s": {
-          "population_poems": 830,
+          "population_poems": 825,
           "sample_poems": 1,
           "effective_sample_size": 1.0,
-          "hajek_prevalence": 0.0
+          "hajek_prevalence": 0.0,
+          "ci_status": "unavailable_sparse_domain",
+          "wilson_ci": [
+            0.0,
+            0.7935
+          ]
         },
         "1810s": {
-          "population_poems": 292,
+          "population_poems": 289,
           "sample_poems": 2,
           "effective_sample_size": 2.0,
-          "hajek_prevalence": 0.0
+          "hajek_prevalence": 0.0,
+          "ci_status": "unavailable_sparse_domain",
+          "wilson_ci": [
+            0.0,
+            0.6576
+          ]
         },
         "1820s": {
-          "population_poems": 355,
+          "population_poems": 357,
           "sample_poems": 9,
           "effective_sample_size": 8.0,
-          "hajek_prevalence": 0.22
+          "hajek_prevalence": 0.22,
+          "ci_status": "normal_approximation_valid",
+          "wilson_ci": [
+            0.058,
+            0.5636
+          ]
         },
         "1830s": {
           "population_poems": 118,
           "sample_poems": 5,
           "effective_sample_size": 4.0,
-          "hajek_prevalence": 0.1253
+          "hajek_prevalence": 0.1253,
+          "ci_status": "unavailable_sparse_domain",
+          "wilson_ci": [
+            0.0132,
+            0.6047
+          ]
         },
         "1840s": {
-          "population_poems": 311,
+          "population_poems": 315,
           "sample_poems": 10,
           "effective_sample_size": 8.2,
-          "hajek_prevalence": 0.2549
+          "hajek_prevalence": 0.2549,
+          "ci_status": "normal_approximation_valid",
+          "wilson_ci": [
+            0.0748,
+            0.5913
+          ]
         },
         "1850s": {
-          "population_poems": 739,
+          "population_poems": 730,
           "sample_poems": 2,
           "effective_sample_size": 2.0,
-          "hajek_prevalence": 0.5
+          "hajek_prevalence": 0.5,
+          "ci_status": "unavailable_sparse_domain",
+          "wilson_ci": [
+            0.0945,
+            0.9055
+          ]
         },
         "1860s": {
-          "population_poems": 433,
+          "population_poems": 435,
           "sample_poems": 10,
           "effective_sample_size": 9.84,
-          "hajek_prevalence": 0.2874
+          "hajek_prevalence": 0.2874,
+          "ci_status": "normal_approximation_valid",
+          "wilson_ci": [
+            0.1,
+            0.5941
+          ]
         },
         "1870s": {
-          "population_poems": 347,
+          "population_poems": 351,
           "sample_poems": 15,
           "effective_sample_size": 13.47,
-          "hajek_prevalence": 0.2213
+          "hajek_prevalence": 0.2213,
+          "ci_status": "normal_approximation_valid",
+          "wilson_ci": [
+            0.0781,
+            0.4882
+          ]
         },
         "1880s": {
-          "population_poems": 722,
+          "population_poems": 726,
           "sample_poems": 15,
           "effective_sample_size": 14.91,
-          "hajek_prevalence": 0.3233
+          "hajek_prevalence": 0.3233,
+          "ci_status": "normal_approximation_valid",
+          "wilson_ci": [
+            0.1447,
+            0.5742
+          ]
         },
         "1890s": {
-          "population_poems": 1352,
+          "population_poems": 1353,
           "sample_poems": 18,
           "effective_sample_size": 18.0,
-          "hajek_prevalence": 0.3887
+          "hajek_prevalence": 0.3887,
+          "ci_status": "normal_approximation_valid",
+          "wilson_ci": [
+            0.2029,
+            0.6136
+          ]
         },
         "1900s": {
           "population_poems": 436,
           "sample_poems": 6,
           "effective_sample_size": 6.0,
-          "hajek_prevalence": 0.0
+          "hajek_prevalence": 0.0,
+          "ci_status": "unavailable_sparse_domain",
+          "wilson_ci": [
+            0.0,
+            0.3903
+          ]
         },
         "1910s": {
           "population_poems": 1795,
           "sample_poems": 28,
           "effective_sample_size": 28.0,
-          "hajek_prevalence": 0.3929
+          "hajek_prevalence": 0.3929,
+          "ci_status": "normal_approximation_valid",
+          "wilson_ci": [
+            0.2357,
+            0.5759
+          ]
         },
         "1920s": {
           "population_poems": 1225,
           "sample_poems": 18,
           "effective_sample_size": 18.0,
-          "hajek_prevalence": 0.2778
+          "hajek_prevalence": 0.2778,
+          "ci_status": "normal_approximation_valid",
+          "wilson_ci": [
+            0.125,
+            0.5087
+          ]
         }
       }
     },
     "suite_6_manifest_and_zip_integrity": {
       "status": "PASSED",
       "manifest_artifacts_count": 42,
-      "release_manifest_files_count": 66,
-      "resolved_local_links": 44,
+      "release_manifest_files_count": 68,
+      "resolved_local_links": 47,
       "zip_verified": true
     }
   }

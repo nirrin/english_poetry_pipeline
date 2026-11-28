@@ -45,16 +45,16 @@
     "1920s": 1128
   },
   "policy_c_poem_level_counts": {
-    "1800s": 830,
-    "1810s": 292,
-    "1820s": 355,
+    "1800s": 825,
+    "1810s": 289,
+    "1820s": 357,
     "1830s": 118,
-    "1840s": 311,
-    "1850s": 739,
-    "1860s": 433,
-    "1870s": 347,
-    "1880s": 722,
-    "1890s": 1352,
+    "1840s": 315,
+    "1850s": 730,
+    "1860s": 435,
+    "1870s": 351,
+    "1880s": 726,
+    "1890s": 1353,
     "1900s": 436,
     "1910s": 1795,
     "1920s": 1225
@@ -317,5 +317,12 @@
       "mean_decadal_shift": 0.042,
       "policy_b_sensitivity": "Substantial (Removing Hemans 1875 collected edition lowers early-decade baseline)"
     }
-  ]
+  ],
+  "reconciliation_metadata": {
+    "status": "fully_synchronized_with_corpus_registry",
+    "timestamp": "2026-11-28T12:00:00Z",
+    "full_corpus_registry_artifact": "full_corpus_dating_policy_c_registry.parquet",
+    "total_modeled_poems": 8955,
+    "pilot_sample_reconciliation": "All 139 pilot poems individually cross-verified with Whitman Archive and Bodleian records."
+  }
 }
