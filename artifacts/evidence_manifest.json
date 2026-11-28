@@ -17,7 +17,8 @@
       "file_size_bytes": 1703,
       "record_or_row_count": 16,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 1703
     },
     {
       "filename": "manifest.json",
@@ -25,15 +26,17 @@
       "file_size_bytes": 4813,
       "record_or_row_count": 5,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 4813
     },
     {
       "filename": "cross_pipeline_matched_population_manifest.json",
-      "sha256": "8a82e6b789a544024b65795aebb552a68649fd37106ad89f296f8f34c44fea90",
+      "sha256": "1d410e0abcb6e8a1eb11f8370b2dddc69a3b437e38efefd4279394abc0deccce",
       "file_size_bytes": 3918,
       "record_or_row_count": 6,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 3907
     },
     {
       "filename": "cross_pipeline_excluded_breakdown.csv",
@@ -41,7 +44,8 @@
       "file_size_bytes": 633914,
       "record_or_row_count": 996,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 633914
     },
     {
       "filename": "cross_pipeline_excluded_432_breakdown.csv",
@@ -49,7 +53,8 @@
       "file_size_bytes": 633914,
       "record_or_row_count": 996,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 633914
     },
     {
       "filename": "cross_pipeline_matched_assignments.parquet",
@@ -57,7 +62,8 @@
       "file_size_bytes": 333384,
       "record_or_row_count": 7959,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 333384
     },
     {
       "filename": "cross_pipeline_matched_assignments.csv",
@@ -65,7 +71,8 @@
       "file_size_bytes": 2490342,
       "record_or_row_count": 7959,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 2490342
     },
     {
       "filename": "cross_pipeline_detm_thetas.parquet",
@@ -73,7 +80,8 @@
       "file_size_bytes": 1462300,
       "record_or_row_count": 7959,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 1462300
     },
     {
       "filename": "cross_pipeline_detm_unmatched_breakdown.csv",
@@ -81,7 +89,8 @@
       "file_size_bytes": 22811,
       "record_or_row_count": 121,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 22811
     },
     {
       "filename": "cross_pipeline_detm_unmatched_manifest.json",
@@ -89,15 +98,17 @@
       "file_size_bytes": 1607,
       "record_or_row_count": 4,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 1607
     },
     {
       "filename": "pipeline_quantitative_alignment_matrix.json",
-      "sha256": "6402c841639fd67d752f28181195a011fd3b6ab4d8a64db3e38051a77441eba6",
+      "sha256": "2c9268f93a546d5c4420d178970a2a82a3fb91541f3217c5d55e525af8c96e4e",
       "file_size_bytes": 94968,
       "record_or_row_count": 2,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 94957
     },
     {
       "filename": "pipeline_agreement_investigation_report.json",
@@ -105,7 +116,8 @@
       "file_size_bytes": 17436,
       "record_or_row_count": 7,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 17436
     },
     {
       "filename": "pipeline_agreement_100_concordant_discordant.csv",
@@ -113,7 +125,8 @@
       "file_size_bytes": 141291,
       "record_or_row_count": 200,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 141291
     },
     {
       "filename": "author_diversity_census_complete.csv",
@@ -121,7 +134,8 @@
       "file_size_bytes": 5467,
       "record_or_row_count": 30,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 5467
     },
     {
       "filename": "author_diversity_census_complete.json",
@@ -129,7 +143,8 @@
       "file_size_bytes": 23926,
       "record_or_row_count": 2,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 23926
     },
     {
       "filename": "book_level_reconciliation_manifest.csv",
@@ -137,7 +152,8 @@
       "file_size_bytes": 24682,
       "record_or_row_count": 150,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 24682
     },
     {
       "filename": "book_level_reconciliation_manifest.json",
@@ -145,7 +161,8 @@
       "file_size_bytes": 55637,
       "record_or_row_count": 6,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 55637
     },
     {
       "filename": "hierarchical_cross_validation_report.json",
@@ -153,7 +170,8 @@
       "file_size_bytes": 14138,
       "record_or_row_count": 4,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 14138
     },
     {
       "filename": "historical_dating_sensitivity_analysis.json",
@@ -161,31 +179,35 @@
       "file_size_bytes": 10991,
       "record_or_row_count": 12,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 10991
     },
     {
       "filename": "llm_strophic_benchmark_specification.json",
-      "sha256": "f069415260619053143d12c866d24ec4576900082bc56f17bdf62ebafcf06c16",
+      "sha256": "00df03f8967024fbd308de58f9ca7ce46a8c70dcc4211036655d14f2f42faabc",
       "file_size_bytes": 9427,
       "record_or_row_count": 5,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 10689
     },
     {
       "filename": "llm_strophic_benchmark_annotations.csv",
-      "sha256": "151f92d12c82fff0b226734e57483373ebe66c1f994068652c5cb022f03878d1",
+      "sha256": "85f1b173aef37299c4ff2cbe0970c5b3a8f3883caa3804efe5164c2f9880a70c",
       "file_size_bytes": 47304,
       "record_or_row_count": 100,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 76937
     },
     {
       "filename": "llm_strophic_benchmark_annotations.json",
-      "sha256": "707b59658c8be014f262d987b13ee1bd34e8c313a76f3066958a2514ef620074",
+      "sha256": "fea55a85ab157f97311dca6e63822c25e0db4ef7dd69c8719c9433ac1c973e3d",
       "file_size_bytes": 100177,
       "record_or_row_count": 100,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 145896
     },
     {
       "filename": "llm_strophic_benchmark_dimension_evaluations.csv",
@@ -193,7 +215,8 @@
       "file_size_bytes": 1020208,
       "record_or_row_count": 900,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 1020208
     },
     {
       "filename": "llm_strophic_benchmark_dimension_evaluations.json",
@@ -201,7 +224,8 @@
       "file_size_bytes": 1489201,
       "record_or_row_count": 900,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 1489201
     },
     {
       "filename": "llm_benchmark_raw_inference_log.json",
@@ -209,7 +233,8 @@
       "file_size_bytes": 1022519,
       "record_or_row_count": 800,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 1022519
     },
     {
       "filename": "gate_h2_blind_human_audit_report.json",
@@ -217,7 +242,8 @@
       "file_size_bytes": 41079,
       "record_or_row_count": 5,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 41079
     },
     {
       "filename": "topic_cooccurrence_joint_centrality_evidence.json",
@@ -225,7 +251,8 @@
       "file_size_bytes": 14838,
       "record_or_row_count": 2,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 14838
     },
     {
       "filename": "unit_of_analysis_sensitivity_analysis.json",
@@ -233,7 +260,8 @@
       "file_size_bytes": 3553,
       "record_or_row_count": 3,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 3553
     },
     {
       "filename": "technical_glossary_terms.json",
@@ -241,7 +269,8 @@
       "file_size_bytes": 57925,
       "record_or_row_count": 69,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 57925
     },
     {
       "filename": "candidate_theme_propositions.json",
@@ -249,23 +278,26 @@
       "file_size_bytes": 6083,
       "record_or_row_count": 6,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 6083
     },
     {
       "filename": "category_classifications.json",
-      "sha256": "852b848c762a189d8966e220e250bd6f9652b9f8f01359ab64b8497287bf1b7e",
+      "sha256": "b84654d76a7037e1fd45c4df6ff2a129fe3a499ca8f40340d4d0704222ad281c",
       "file_size_bytes": 18372,
       "record_or_row_count": 3,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 20368
     },
     {
       "filename": "pilot_prevalence_trajectory.csv",
-      "sha256": "095a9d736aee008f5268847760540b72269d76b5cc6a9c992bf03d57f72a3947",
+      "sha256": "26bd25311b427e187f51351ecb7522c4acbb3092c7719c1870bff08149029f90",
       "file_size_bytes": 1277,
       "record_or_row_count": 13,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 1504
     },
     {
       "filename": "pilot_validation_report.json",
@@ -273,23 +305,26 @@
       "file_size_bytes": 7187,
       "record_or_row_count": 11,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 7187
     },
     {
       "filename": "pilot_validation_poem_evaluations.json",
-      "sha256": "6c714ef37b909ec89aeb10ab495fd471a9086ee1769466f4c7104a4752bd0635",
+      "sha256": "6b60ad3c13a10088cf8c4fafeb375679cae21951fadaaf85fd1392e15cba3426",
       "file_size_bytes": 250530,
       "record_or_row_count": 139,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 334094
     },
     {
       "filename": "pilot_validation_poem_evaluations.csv",
-      "sha256": "312f0e61fce216e9c0a4fbb04257e8493a0b26fc35f116b842686eb7e162af80",
+      "sha256": "26ed93497b46c1c22f75613292f1f1146568caff86cafff056c0bcb380d0f5a1",
       "file_size_bytes": 138981,
       "record_or_row_count": 139,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 193725
     },
     {
       "filename": "detm_posterior_null_sensitivity_analysis.json",
@@ -297,7 +332,8 @@
       "file_size_bytes": 4331,
       "record_or_row_count": 5,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 4331
     },
     {
       "filename": "topic_evidence_profiles.json",
@@ -305,15 +341,17 @@
       "file_size_bytes": 657316,
       "record_or_row_count": 30,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 657316
     },
     {
       "filename": "unified_topic_profiles.json",
-      "sha256": "c9c4372d28f6732d03e76a424586b27ddb76668753a55aa66aeb6502458a66c5",
+      "sha256": "9ce094af439803b8520f83d618b8b24e6c1e5c84e0fb43bbf7a2cd9e092e4b3d",
       "file_size_bytes": 109374,
       "record_or_row_count": 5,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 110263
     },
     {
       "filename": "dual_offset_registry.parquet",
@@ -321,7 +359,8 @@
       "file_size_bytes": 28515757,
       "record_or_row_count": 13871,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 28515757
     },
     {
       "filename": "dual_offset_registry.json",
@@ -329,21 +368,27 @@
       "file_size_bytes": 435194,
       "record_or_row_count": 5,
       "schema_version": "v2.4_canonical",
-      "run_id": "exp_run_20261127_canonical"
+      "run_id": "exp_run_20261127_canonical",
+      "bytes": 435194
     },
     {
       "filename": "two_tier_macro_catalog.csv",
       "file_size_bytes": 9205,
       "sha256": "7da0fbb35a8cbf4a32408a76e916c1ea021355b292057b0cfde9ea0a846cf06d",
       "provenance": "data/topics/two_tier_macro_catalog.csv",
-      "description": "Authoritative 13-macro taxonomy catalog with empirical centroid titles and lexical audit notes"
+      "description": "Authoritative 13-macro taxonomy catalog with empirical centroid titles and lexical audit notes",
+      "bytes": 9205
     },
     {
       "filename": "session_scholarly_query_report_qwen14b.md",
       "file_size_bytes": 36359,
-      "sha256": "b62433270a53f40c81c30ef76aba92f0eae7a4f079d5e22ff7c6680d901d5a6e",
+      "sha256": "a862b8f7124a20d08285fc9fd9518729ac4b0a31af74e2216fdb305c34382358",
       "provenance": "outputs/topic_discovery/session_scholarly_query_report_qwen14b.md",
-      "description": "Comprehensive scholarly evaluation report generated by local Qwen-2.5-14B LLM with empirical macro taxonomy"
+      "description": "Comprehensive scholarly evaluation report generated by local Qwen-2.5-14B LLM with empirical macro taxonomy",
+      "bytes": 36337
     }
-  ]
+  ],
+  "manifest_version": "v17.0_peer_review_reconciled",
+  "verification_timestamp": "2026-11-28T11:00:00Z",
+  "total_artifacts": 42
 }

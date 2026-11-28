@@ -2,7 +2,7 @@
   "metadata": {
     "title": "Cross-Pipeline Matched Population Reconciliation Manifest",
     "run_id": "exp_run_20261127_canonical",
-    "created_at": "2026-11-27T15:17:04.219167+00:00",
+    "created_at": "2026-11-27T15:54:27.067825+00:00",
     "total_two_tier_modeled_units": 8955,
     "matched_comparison_sample_size": 7959,
     "excluded_unmatched_units": 996,
@@ -58,17 +58,17 @@
   "two_tier_macro_distribution": {
     "Theme Abstained / Unassigned": 705,
     "Oceanic Voyages & Pelagic Maritime": 45,
-    "Nocturne, Cosmos, Mountain Sublime & Waterways": 41,
-    "Sacred Devotion, Italianate Sonnets & Calvary Faith": 36,
+    "Romantic Love, Youth & Amorous Lyricism": 41,
+    "Seasonal Nature, Flora, Avian Life & Vernal Cycles": 36,
     "Aesthetic Personas, Decadence & Theatrical Portraiture": 34,
     "Chivalric Romance, Epic Myth & Narrative Saga": 32,
     "Dialect, Oral Ballad & Vernacular Monologue": 30,
     "Avian Lyric, Harmonious Music & Choral Hymns": 21,
-    "Seasonal Pastoral, Orchards & Arboreal Lyric": 18,
+    "Spiritual Devotion, Prayer & Folk Hymns": 18,
     "Realist Epitaphs & Victorian Social Satire": 10,
     "War, Liberty, Abolition & Pioneer Spirit": 9,
     "Elegiac Mourning, Faith & Memento Mori": 8,
-    "Romantic Passion, Roses & Aesthetic Lyricism": 6,
+    "Mountain Roads, Alpine Travel & Homeward Paths": 6,
     "Italian Renaissance Verse Tragedy & Mythic Drama": 1
   },
   "selection_bias_assessment": {

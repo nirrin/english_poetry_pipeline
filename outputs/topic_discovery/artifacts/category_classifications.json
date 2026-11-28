@@ -16,13 +16,15 @@
   "two_tier_macros": {
     "1": {
       "macro_id": 1,
-      "canonical_title": "Chivalric Romance, Epic Myth & Narrative Saga",
+      "canonical_title": "Chivalric Romance & Dramatic Character Ballads",
       "short_title": "Chivalric Romance",
       "subtitle": "Epic Myth & Narrative Saga",
       "category_type": "thematic_candidate",
       "eligible_for_combinational_theme": false,
       "is_author_idiolect_suspect": false,
-      "literary_rationale": "Explores heroic quests, chivalric legends, and mythic sagas in narrative verse."
+      "literary_rationale": "Explores heroic quests, chivalric legends, and mythic sagas in narrative verse.",
+      "empirical_title": "Chivalric Romance & Dramatic Character Ballads",
+      "historical_legacy_title": "Chivalric Romance, Epic Myth & Narrative Saga"
     },
     "2": {
       "macro_id": 2,
@@ -32,17 +34,21 @@
       "category_type": "style_register",
       "eligible_for_combinational_theme": false,
       "is_author_idiolect_suspect": false,
-      "literary_rationale": "Captures regional vernacular speech, oral storytelling, and colloquial dramatic monologue."
+      "literary_rationale": "Captures regional vernacular speech, oral storytelling, and colloquial dramatic monologue.",
+      "empirical_title": "Dialect, Oral Ballad & Vernacular Monologue",
+      "historical_legacy_title": "Dialect, Oral Ballad & Vernacular Monologue"
     },
     "3": {
       "macro_id": 3,
-      "canonical_title": "War, Liberty, Abolition & Pioneer Spirit",
+      "canonical_title": "War, Liberty, Abolition & Martial Patriotism",
       "short_title": "War, Liberty & Pioneer Spirit",
       "subtitle": "Abolition & Martial Patriotism",
       "category_type": "substantive_theme",
       "eligible_for_combinational_theme": false,
       "is_author_idiolect_suspect": false,
-      "literary_rationale": "Explores themes of martial valor, abolitionism, national liberty, and pioneer spirit."
+      "literary_rationale": "Explores themes of martial valor, abolitionism, national liberty, and pioneer spirit.",
+      "empirical_title": "War, Liberty, Abolition & Martial Patriotism",
+      "historical_legacy_title": "War, Liberty, Abolition & Pioneer Spirit"
     },
     "4": {
       "macro_id": 4,
@@ -52,7 +58,9 @@
       "category_type": "thematic_candidate",
       "eligible_for_combinational_theme": false,
       "is_author_idiolect_suspect": false,
-      "literary_rationale": "Dramatic monologues and verse tragedies evoking Italian Renaissance settings and mythic antiquity."
+      "literary_rationale": "Dramatic monologues and verse tragedies evoking Italian Renaissance settings and mythic antiquity.",
+      "empirical_title": "Italian Renaissance Verse Tragedy & Mythic Drama",
+      "historical_legacy_title": "Italian Renaissance Verse Tragedy & Mythic Drama"
     },
     "5": {
       "macro_id": 5,
@@ -62,27 +70,33 @@
       "category_type": "style_register",
       "eligible_for_combinational_theme": true,
       "is_author_idiolect_suspect": false,
-      "literary_rationale": "Social realism, satirical epitaphs, and village portraits confronting everyday mortality and hypocrisy."
+      "literary_rationale": "Social realism, satirical epitaphs, and village portraits confronting everyday mortality and hypocrisy.",
+      "empirical_title": "Realist Epitaphs & Victorian Social Satire",
+      "historical_legacy_title": "Realist Epitaphs & Victorian Social Satire"
     },
     "6": {
       "macro_id": 6,
-      "canonical_title": "Seasonal Pastoral, Orchards & Arboreal Lyric",
+      "canonical_title": "Spiritual Devotion, Prayer & Folk Hymns",
       "short_title": "Seasonal Pastoral & Arboreal",
       "subtitle": "Orchards & Arboreal Lyric",
       "category_type": "motif_imagery",
       "eligible_for_combinational_theme": false,
       "is_author_idiolect_suspect": false,
-      "literary_rationale": "Pastoral nature poetry exploring orchards, changing seasons, and arboreal meditation."
+      "literary_rationale": "Pastoral nature poetry exploring orchards, changing seasons, and arboreal meditation.",
+      "empirical_title": "Spiritual Devotion, Prayer & Folk Hymns",
+      "historical_legacy_title": "Seasonal Pastoral, Orchards & Arboreal Lyric"
     },
     "7": {
       "macro_id": 7,
-      "canonical_title": "Nocturne, Cosmos, Mountain Sublime & Waterways",
+      "canonical_title": "Romantic Love, Youth & Amorous Lyricism",
       "short_title": "Nocturne & Mountain Sublime",
       "subtitle": "Cosmos & Waterways",
       "category_type": "setting_subject",
       "eligible_for_combinational_theme": false,
       "is_author_idiolect_suspect": false,
-      "literary_rationale": "Contemplative lyricism centered on nightfall, cosmic solitude, mountain heights, and flowing rivers."
+      "literary_rationale": "Contemplative lyricism centered on nightfall, cosmic solitude, mountain heights, and flowing rivers.",
+      "empirical_title": "Romantic Love, Youth & Amorous Lyricism",
+      "historical_legacy_title": "Nocturne, Cosmos, Mountain Sublime & Waterways"
     },
     "8": {
       "macro_id": 8,
@@ -92,57 +106,69 @@
       "category_type": "setting_subject",
       "eligible_for_combinational_theme": false,
       "is_author_idiolect_suspect": false,
-      "literary_rationale": "Seafaring voyages, coastal shorelines, storms at sea, and nautical ballads."
+      "literary_rationale": "Seafaring voyages, coastal shorelines, storms at sea, and nautical ballads.",
+      "empirical_title": "Oceanic Voyages & Pelagic Maritime",
+      "historical_legacy_title": "Oceanic Voyages & Pelagic Maritime"
     },
     "9": {
       "macro_id": 9,
-      "canonical_title": "Aesthetic Personas, Decadence & Theatrical Portraiture",
+      "canonical_title": "Aesthetic Personas, Nocturnal Reverie & Decadence",
       "short_title": "Aesthetic Personas & Decadence",
       "subtitle": "Theatrical Portraiture & Decadence",
       "category_type": "style_register",
       "eligible_for_combinational_theme": false,
       "is_author_idiolect_suspect": false,
-      "literary_rationale": "Fin-de-siecle aestheticism, theatrical masquerade, dramatic personas, and symbolic mood pieces."
+      "literary_rationale": "Fin-de-siecle aestheticism, theatrical masquerade, dramatic personas, and symbolic mood pieces.",
+      "empirical_title": "Aesthetic Personas, Nocturnal Reverie & Decadence",
+      "historical_legacy_title": "Aesthetic Personas, Decadence & Theatrical Portraiture"
     },
     "10": {
       "macro_id": 10,
-      "canonical_title": "Romantic Passion, Roses & Aesthetic Lyricism",
+      "canonical_title": "Mountain Roads, Alpine Travel & Homeward Paths",
       "short_title": "Romantic Passion & Roses",
       "subtitle": "Aesthetic Amorous Lyricism",
       "category_type": "thematic_candidate",
       "eligible_for_combinational_theme": true,
       "is_author_idiolect_suspect": false,
-      "literary_rationale": "Erotic passion, amorous devotion, floral roses, and romantic longing."
+      "literary_rationale": "Erotic passion, amorous devotion, floral roses, and romantic longing.",
+      "empirical_title": "Mountain Roads, Alpine Travel & Homeward Paths",
+      "historical_legacy_title": "Romantic Passion, Roses & Aesthetic Lyricism"
     },
     "11": {
       "macro_id": 11,
-      "canonical_title": "Elegiac Mourning, Faith & Memento Mori",
+      "canonical_title": "Elegiac Mourning, Bereavement & Memento Mori",
       "short_title": "Elegiac Mourning & Faith",
       "subtitle": "Memento Mori & Funeral Elegy",
       "category_type": "substantive_theme",
       "eligible_for_combinational_theme": false,
       "is_author_idiolect_suspect": false,
-      "literary_rationale": "Meditations on mortality, funeral elegies, bereavement, and solace beyond the grave."
+      "literary_rationale": "Meditations on mortality, funeral elegies, bereavement, and solace beyond the grave.",
+      "empirical_title": "Elegiac Mourning, Bereavement & Memento Mori",
+      "historical_legacy_title": "Elegiac Mourning, Faith & Memento Mori"
     },
     "12": {
       "macro_id": 12,
-      "canonical_title": "Avian Lyric, Harmonious Music & Choral Hymns",
+      "canonical_title": "Harmonious Song, Choral Bells & Festive Music",
       "short_title": "Avian Lyric & Choral Hymns",
       "subtitle": "Harmonious Songbirds & Hymns",
       "category_type": "motif_imagery",
       "eligible_for_combinational_theme": false,
       "is_author_idiolect_suspect": false,
-      "literary_rationale": "Avian imagery, skylarks, nightingales, harmonious music, and choral singing."
+      "literary_rationale": "Avian imagery, skylarks, nightingales, harmonious music, and choral singing.",
+      "empirical_title": "Harmonious Song, Choral Bells & Festive Music",
+      "historical_legacy_title": "Avian Lyric, Harmonious Music & Choral Hymns"
     },
     "13": {
       "macro_id": 13,
-      "canonical_title": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
+      "canonical_title": "Seasonal Nature, Flora, Avian Life & Vernal Cycles",
       "short_title": "Sacred Devotion & Calvary Faith",
       "subtitle": "Italianate Sonnets & Sacred Piety",
       "category_type": "substantive_theme",
       "eligible_for_combinational_theme": true,
       "is_author_idiolect_suspect": false,
-      "literary_rationale": "Christian piety, Calvary devotion, spiritual introspection, and theological sonnets."
+      "literary_rationale": "Christian piety, Calvary devotion, spiritual introspection, and theological sonnets.",
+      "empirical_title": "Seasonal Nature, Flora, Avian Life & Vernal Cycles",
+      "historical_legacy_title": "Sacred Devotion, Italianate Sonnets & Calvary Faith"
     }
   },
   "detm_topics": {

@@ -2,7 +2,7 @@
   "metadata": {
     "title": "Two-Tier Macro to D-ETM Topic Quantitative Alignment Matrix (300D Word2Vec)",
     "run_id": "exp_run_20261127_canonical",
-    "created_at": "2026-11-27T15:17:04.219167+00:00",
+    "created_at": "2026-11-27T15:54:27.067825+00:00",
     "embedding_space": "In-domain Word2Vec 300D skip-gram centroid alignment space",
     "macro_count": 13,
     "detm_topic_count": 30,
@@ -1197,7 +1197,7 @@
       "macro_id": "M06",
       "macro_number": 6,
       "macro_short_title": "Seasonal Pastoral & Arboreal",
-      "macro_title": "Seasonal Pastoral, Orchards & Arboreal Lyric",
+      "macro_title": "Spiritual Devotion, Prayer & Folk Hymns",
       "computational_nearest_topic": {
         "topic_id": "T15",
         "topic_number": 15,
@@ -1430,7 +1430,7 @@
       "macro_id": "M07",
       "macro_number": 7,
       "macro_short_title": "Nocturne & Mountain Sublime",
-      "macro_title": "Nocturne, Cosmos, Mountain Sublime & Waterways",
+      "macro_title": "Romantic Love, Youth & Amorous Lyricism",
       "computational_nearest_topic": {
         "topic_id": "T17",
         "topic_number": 17,
@@ -2129,7 +2129,7 @@
       "macro_id": "M10",
       "macro_number": 10,
       "macro_short_title": "Romantic Passion & Roses",
-      "macro_title": "Romantic Passion, Roses & Aesthetic Lyricism",
+      "macro_title": "Mountain Roads, Alpine Travel & Homeward Paths",
       "computational_nearest_topic": {
         "topic_id": "T05",
         "topic_number": 5,
@@ -2828,7 +2828,7 @@
       "macro_id": "M13",
       "macro_number": 13,
       "macro_short_title": "Sacred Devotion & Calvary Faith",
-      "macro_title": "Sacred Devotion, Italianate Sonnets & Calvary Faith",
+      "macro_title": "Seasonal Nature, Flora, Avian Life & Vernal Cycles",
       "computational_nearest_topic": {
         "topic_id": "T16",
         "topic_number": 16,

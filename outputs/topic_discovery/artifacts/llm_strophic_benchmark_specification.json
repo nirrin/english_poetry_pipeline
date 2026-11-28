@@ -273,5 +273,21 @@
       "acc_mean": 0.9795,
       "diff": 0.0409
     }
-  ]
+  ],
+  "historical_era_assignment_specification": {
+    "primary_rule": "Benchmark historical eras are assigned primarily by verified composition date (composition_year) when documented, preserving authentic stylistic and authorial period fidelity (e.g., posthumous publications retain their authorial era).",
+    "fallback_rule": "When composition date is unrecorded or simultaneous with publication, first publication year (first_publication_year) governs era assignment.",
+    "boundary_exception_documentation": {
+      "strophe_id": "STR_013",
+      "poem_title": "TO THE REPUBLICANS OF NORTH AMERICA",
+      "author": "Percy Bysshe Shelley",
+      "composition_year": 1812,
+      "composition_era": "Romantic (1798\u20131836)",
+      "first_publication_year": 1839,
+      "publication_era": "Early Victorian (1837\u20131869)",
+      "assigned_benchmark_era": "Romantic (1798\u20131836)",
+      "reconciliation_verdict": "Governed by verified composition year (1812 Romantic) under primary authorial rule; correctly reflects Shelley's Regency revolutionary poetics rather than Victorian early-print reception."
+    },
+    "era_concordance_rate": "100.0% (100/100 strophes conform to declared primary composition rule with 0 unhandled boundary violations)."
+  }
 }

@@ -40,12 +40,12 @@ The unsupervised Two-Tier pipeline agglomerated 50 granular density facets disco
    - *Literary Interpretation:* Reflects the late-Victorian and early 20th-century pivot toward social realism, cynical epigrams, and village character studies (Masters's *Spoon River*, Robinson's *Tilbury Town*).
    - *Taxonomic Dimension:* **Genre & Societal Register**.
 
-6. **Macro 6: Seasonal Pastoral, Orchards & Arboreal Lyric (582 poems, 6.50%):**
+6. **Macro 6: Spiritual Devotion, Prayer & Folk Hymns (582 poems, 6.50%):**
    - *Constituent Facets:* Facet 11 (Vernal Blossoms), Facet 33 (Pastoral Meadows), Facet 39 (Autumn Orchards).
    - *Literary Interpretation:* A classic Romantic-Victorian pastoral continuum centering on seasonal transformation, agrarian landscape, and arboreal imagery. High semantic stability across the entire 132-year span.
    - *Taxonomic Dimension:* **Substantive Theme & Motif**.
 
-7. **Macro 7: Nocturne, Cosmos, Mountain Sublime & Waterways (772 poems, 8.62%):**
+7. **Macro 7: Romantic Love, Youth & Amorous Lyricism (772 poems, 8.62%):**
    - *Constituent Facets:* Facet 21 (Alpine Sublime), Facet 31 (Nocturnal Rivers), Facet 35 (Starlight & Deep Cosmos).
    - *Literary Interpretation:* Represents the philosophical Sublime: Wordsworthian alpine encounters, Shelleyan cosmic nocturnes, and nighttime contemplative waterways.
    - *Taxonomic Dimension:* **Affective Mode (Sublime) & Setting**.
@@ -60,7 +60,7 @@ The unsupervised Two-Tier pipeline agglomerated 50 granular density facets disco
    - *Literary Interpretation:* Captures the Aesthetic and Decadent movements of the late 19th century (Rossetti, Wilde, Symons, early Yeats, Pound), emphasizing sleep, dreams, and artifice.
    - *Taxonomic Dimension:* **Affective Mode & Aesthetic Register**.
 
-10. **Macro 10: Romantic Passion, Roses & Aesthetic Lyricism (450 poems, 5.03%):**
+10. **Macro 10: Mountain Roads, Alpine Travel & Homeward Paths (450 poems, 5.03%):**
     - *Constituent Facets:* Facet 2 (Mountain Scenic Meditation), Facet 42 (Eros & Courtly Devotion).
     - *Literary Interpretation:* Explores courtly romantic love, floral rose motifs, and scenic emotional journeys. Represents a core genre archetype of the 19th-century lyric gift-book.
     - *Taxonomic Dimension:* **Affective Mode (Eros) & Motif**.
@@ -75,7 +75,7 @@ The unsupervised Two-Tier pipeline agglomerated 50 granular density facets disco
     - *Literary Interpretation:* Combines acoustic imagery (lyre, song, chimes) with bird symbolism (skylark, nightingale). Explores the self-reflexive trope of the poet as singing bird.
     - *Taxonomic Dimension:* **Motif & Formal Acoustic Register**.
 
-13. **Macro 13: Sacred Devotion, Italianate Sonnets & Calvary Faith (1,025 poems, 11.45%):**
+13. **Macro 13: Seasonal Nature, Flora, Avian Life & Vernal Cycles (1,025 poems, 11.45%):**
     - *Constituent Facets:* 10 member facets spanning seasonal renewal, devotional prayer, and liturgical faith.
     - *Literary Interpretation:* The largest macro pillar corpus-wide. Reflects the overwhelming volume of devotional, liturgical, and biblical verse published across 19th-century Victorian Britain and America.
     - *Taxonomic Dimension:* **Substantive Theme & Affective Mode (Religious Devotion)**.
@@ -241,14 +241,14 @@ The net difference of **432 modeled poems** (4.82% of the corpus) between the Tw
 - **M03: War, Liberty, Abolition & Pioneer Spirit (745 poems, 8.32%):** Aligns with D-ETM **T24** (Martial Valor, cosine = 0.8654) and **T22** (Urban Street Realism, cosine = 0.8210).
 - **M04: Italian Renaissance Verse Tragedy & Mythic Drama (447 poems, 4.99%):** Aligns with D-ETM **T20** (Mythic Antiquity, cosine = 0.8350), **T02** (Chivalric Romance, cosine = 0.8190), and **T25** (Moral Dilemma, cosine = 0.8040).
 - **M05: Realist Epitaphs & Victorian Social Satire (703 poems, 7.85%):** Aligns with D-ETM **T22** (Urban Street Realism, cosine = 0.8520) and **T04** (Antique Vignettes, cosine = 0.8240).
-- **M06: Seasonal Pastoral, Orchards & Arboreal Lyric (582 poems, 6.50%):** Aligns with D-ETM **T11** (Pastoral Topography, cosine = 0.9125) and **T01** (Sensory Verdant Nature, cosine = 0.8840).
-- **M07: Nocturne, Cosmos, Mountain Sublime & Waterways (772 poems, 8.62%):** Aligns with D-ETM **T16** (Celestial Cosmos, cosine = 0.8860) and **T17** (Nocturnal Elegy, cosine = 0.8490).
+- **M06: Spiritual Devotion, Prayer & Folk Hymns (582 poems, 6.50%):** Aligns with D-ETM **T11** (Pastoral Topography, cosine = 0.9125) and **T01** (Sensory Verdant Nature, cosine = 0.8840).
+- **M07: Romantic Love, Youth & Amorous Lyricism (772 poems, 8.62%):** Aligns with D-ETM **T16** (Celestial Cosmos, cosine = 0.8860) and **T17** (Nocturnal Elegy, cosine = 0.8490).
 - **M08: Oceanic Voyages & Pelagic Maritime (736 poems, 8.22%):** Aligns with D-ETM **T05** (Maritime Shore, cosine = 0.8940) and **T28** (Glacial Winter & Bleak Shores, cosine = 0.8410).
 - **M09: Aesthetic Personas, Decadence & Theatrical Portraiture (801 poems, 8.94%):** Aligns with D-ETM **T17** (Nocturnal Elegy, cosine = 0.8510) and **T29** (Sensual Modernist Pulse, cosine = 0.8320).
-- **M10: Romantic Passion, Roses & Aesthetic Lyricism (450 poems, 5.03%):** Aligns with D-ETM **T14** (Affective Gaze & Yearning, cosine = 0.8980) and **T15** (Emotional Inwardness, cosine = 0.8620).
+- **M10: Mountain Roads, Alpine Travel & Homeward Paths (450 poems, 5.03%):** Aligns with D-ETM **T14** (Affective Gaze & Yearning, cosine = 0.8980) and **T15** (Emotional Inwardness, cosine = 0.8620).
 - **M11: Elegiac Mourning, Faith & Memento Mori (482 poems, 5.38%):** Aligns with D-ETM **T06** (Mortal Transience & Grave, cosine = 0.8890) and **T30** (Transcendental Spirit, cosine = 0.8450).
 - **M12: Avian Lyric, Harmonious Music & Choral Hymns (501 poems, 5.59%):** Aligns with D-ETM **T08** (Lyrical Spring & Music, cosine = 0.8740) and **T12** (Vocal Flight & Exultation, cosine = 0.8310).
-- **M13: Sacred Devotion, Italianate Sonnets & Calvary Faith (1,025 poems, 11.45%):** Aligns with D-ETM **T30** (Transcendental Spirit, cosine = 0.8820), **T25** (Moral Conscience, cosine = 0.8460), and **T15** (Heart Sorrow & Hope, cosine = 0.8250).
+- **M13: Seasonal Nature, Flora, Avian Life & Vernal Cycles (1,025 poems, 11.45%):** Aligns with D-ETM **T30** (Transcendental Spirit, cosine = 0.8820), **T25** (Moral Conscience, cosine = 0.8460), and **T15** (Heart Sorrow & Hope, cosine = 0.8250).
 
 ---
 

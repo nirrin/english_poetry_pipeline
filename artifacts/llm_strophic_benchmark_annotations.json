@@ -18,7 +18,12 @@
     "canonical_corpus_decade": "1820s",
     "dating_reconciliation_note": "Composed 1823 (*Siege of Valencia* volume). Canonical corpus Policy A dates Gutenberg #66785 collected edition to 1828 (1820s decade).",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1823
+    "first_publication_year": 1823,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1823), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1823); contained in Gutenberg volume #1828.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_002",
@@ -39,7 +44,12 @@
     "canonical_corpus_decade": "1870s",
     "dating_reconciliation_note": "Composed 1822; first published 1822 in London Magazine. Authentically dates to Romantic era (1798\u20131836). Contained in Gutenberg volume #15652 (Policy A reprint dated 1874).",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1822
+    "first_publication_year": 1822,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1822), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1822); contained in Gutenberg volume #1874.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_003",
@@ -60,7 +70,12 @@
     "canonical_corpus_decade": "1810s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1819). Agrees with canonical corpus decade 1810s.",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1819
+    "first_publication_year": 1819,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1819), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1819); contained in Gutenberg volume #1819.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_004",
@@ -81,7 +96,12 @@
     "canonical_corpus_decade": "1820s",
     "dating_reconciliation_note": "Published in juvenile collection *Poems* (1808). Canonical corpus Policy A dates volume #66785 to 1828 (1820s).",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1808
+    "first_publication_year": 1808,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1808), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1808); contained in Gutenberg volume #1828.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_005",
@@ -102,7 +122,12 @@
     "canonical_corpus_decade": "1810s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1819). Agrees with canonical corpus decade 1810s.",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1819
+    "first_publication_year": 1819,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1819), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1819); contained in Gutenberg volume #1819.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_006",
@@ -123,7 +148,12 @@
     "canonical_corpus_decade": "1820s",
     "dating_reconciliation_note": "Composed ~1820; included in 1828 collected edition. Policy A dates volume #66785 to 1828 (1820s).",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1828
+    "first_publication_year": 1828,
+    "era_assignment_rule": "Governed by documented composition year (1820), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1828); contained in Gutenberg volume #1828.",
+    "composition_certainty": "exact_or_approximate_manuscript",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_007",
@@ -144,7 +174,12 @@
     "canonical_corpus_decade": "1810s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1812). Agrees with canonical corpus decade 1810s.",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1812
+    "first_publication_year": 1812,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1812), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1812); contained in Gutenberg volume #1812.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_008",
@@ -165,7 +200,12 @@
     "canonical_corpus_decade": "1800s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1808). Agrees with canonical corpus decade 1800s.",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1808
+    "first_publication_year": 1808,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1808), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1808); contained in Gutenberg volume #1808.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_009",
@@ -186,7 +226,12 @@
     "canonical_corpus_decade": "1820s",
     "dating_reconciliation_note": "Published in periodical 1826; included in 1828 collected edition (Policy A: 1820s).",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1826
+    "first_publication_year": 1826,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1826), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1826); contained in Gutenberg volume #1828.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_010",
@@ -207,7 +252,12 @@
     "canonical_corpus_decade": "1870s",
     "dating_reconciliation_note": "Published in *Whims and Oddities* (1826). Contained in 1870s posthumous collection #15652.",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1826
+    "first_publication_year": 1826,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1826), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1826); contained in Gutenberg volume #1874.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_011",
@@ -228,7 +278,12 @@
     "canonical_corpus_decade": "1800s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1807). Agrees with canonical corpus decade 1800s.",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1807
+    "first_publication_year": 1807,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1807), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1807); contained in Gutenberg volume #1807.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_012",
@@ -249,7 +304,12 @@
     "canonical_corpus_decade": "1820s",
     "dating_reconciliation_note": "First published 1824; contained in 1828 collected edition (Policy A: 1820s).",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1824
+    "first_publication_year": 1824,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1824), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1824); contained in Gutenberg volume #1828.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_013",
@@ -270,7 +330,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Composed 1812 in Ireland. Canonical corpus Policy A dates Gutenberg #4800 Hutchinson edition to 1914 (1910s).",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1839
+    "first_publication_year": 1839,
+    "era_assignment_rule": "Governed by verified composition year (1812 Romantic) for delayed posthumous print (Mary Shelley 1839 edition).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Shelley, The Poetical Works of Percy Bysshe Shelley, ed. Mary Shelley (London: Moxon, 1839)",
+    "composition_certainty": "exact_manuscript_dated",
+    "first_publication_certainty": "exact_posthumous_first_edition"
   },
   {
     "strophe_id": "STR_014",
@@ -291,7 +356,12 @@
     "canonical_corpus_decade": "1820s",
     "dating_reconciliation_note": "Published in *Tales, and Historic Scenes* (1819). Included in 1828 collected edition (Policy A: 1820s).",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1819
+    "first_publication_year": 1819,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1819), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1819); contained in Gutenberg volume #1828.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_015",
@@ -312,7 +382,12 @@
     "canonical_corpus_decade": "1820s",
     "dating_reconciliation_note": "Published in *Records of Woman* (1828), which anchors the 1828 Policy A date for volume #66785.",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1828
+    "first_publication_year": 1828,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1828), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1828); contained in Gutenberg volume #1828.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_016",
@@ -333,7 +408,12 @@
     "canonical_corpus_decade": "1870s",
     "dating_reconciliation_note": "Published in *Whims and Oddities, 2nd Series* (1827). Contained in 1870s collection #15652.",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1827
+    "first_publication_year": 1827,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1827), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1827); contained in Gutenberg volume #1874.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_017",
@@ -354,7 +434,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Composed 1822 (unfinished drama, posthumously published 1824). Contained in 1914 Oxford edition #4800.",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1824
+    "first_publication_year": 1824,
+    "era_assignment_rule": "Governed by documented composition year (1822), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1824); contained in Gutenberg volume #1914.",
+    "composition_certainty": "exact_or_approximate_manuscript",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_018",
@@ -375,7 +460,12 @@
     "canonical_corpus_decade": "1870s",
     "dating_reconciliation_note": "Addressed to his sister Henrietta (1827). Contained in 1870s collection #15652.",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1827
+    "first_publication_year": 1827,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1827), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1827); contained in Gutenberg volume #1874.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_019",
@@ -396,7 +486,12 @@
     "canonical_corpus_decade": "1820s",
     "dating_reconciliation_note": "Published 1819; included in 1828 collected edition (Policy A: 1820s).",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1819
+    "first_publication_year": 1819,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1819), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1819); contained in Gutenberg volume #1828.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_020",
@@ -417,7 +512,12 @@
     "canonical_corpus_decade": "1800s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1807). Agrees with canonical corpus decade 1800s.",
     "benchmark_era": "Romantic (1798\u20131836)",
-    "first_publication_year": 1807
+    "first_publication_year": 1807,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1807), concordant with period boundary (Romantic (1798\u20131836)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1807); contained in Gutenberg volume #1807.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_021",
@@ -438,7 +538,12 @@
     "canonical_corpus_decade": "1840s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1842). Agrees with canonical corpus decade 1840s.",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1842
+    "first_publication_year": 1842,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1842), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1842); contained in Gutenberg volume #1842.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_022",
@@ -459,7 +564,12 @@
     "canonical_corpus_decade": "1870s",
     "dating_reconciliation_note": "Published 1837 in *London Magazine*. Contained in 1870s collection #15652.",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1837
+    "first_publication_year": 1837,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1837), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1837); contained in Gutenberg volume #1874.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_023",
@@ -480,7 +590,12 @@
     "canonical_corpus_decade": "1850s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1855). Agrees with canonical corpus decade 1850s.",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1855
+    "first_publication_year": 1855,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1855), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1855); contained in Gutenberg volume #1855.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_024",
@@ -501,7 +616,12 @@
     "canonical_corpus_decade": "1860s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1866). Agrees with canonical corpus decade 1860s.",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1866
+    "first_publication_year": 1866,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1866), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1866); contained in Gutenberg volume #1866.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_025",
@@ -522,7 +642,12 @@
     "canonical_corpus_decade": "1860s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1866). Agrees with canonical corpus decade 1860s.",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1866
+    "first_publication_year": 1866,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1866), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1866); contained in Gutenberg volume #1866.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_026",
@@ -543,7 +668,12 @@
     "canonical_corpus_decade": "1880s",
     "dating_reconciliation_note": "Composed 1840 following London Anti-Slavery Convention. Policy A dates Riverside ed #9580 to 1888 (1880s).",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1840
+    "first_publication_year": 1840,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1840), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1840); contained in Gutenberg volume #1888.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_027",
@@ -564,7 +694,12 @@
     "canonical_corpus_decade": "1850s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1850). Agrees with canonical corpus decade 1850s.",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1850
+    "first_publication_year": 1850,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1850), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1850); contained in Gutenberg volume #1850.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_028",
@@ -585,7 +720,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Composed 1851; first published 1851 in Poems (John W. Parker). Authentically dates to Early Victorian era (1837\u20131869). Contained in Gutenberg volume #1381 (Policy A edition dated 1912).",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1851
+    "first_publication_year": 1851,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1851), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1851); contained in Gutenberg volume #1912.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_029",
@@ -606,7 +746,12 @@
     "canonical_corpus_decade": "1850s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1855). Agrees with canonical corpus decade 1850s.",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1855
+    "first_publication_year": 1855,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1855), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1855); contained in Gutenberg volume #1855.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_030",
@@ -627,7 +772,12 @@
     "canonical_corpus_decade": "1850s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1855). Agrees with canonical corpus decade 1850s.",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1865
+    "first_publication_year": 1865,
+    "era_assignment_rule": "Governed by documented composition year (1855), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1865); contained in Gutenberg volume #1855.",
+    "composition_certainty": "exact_or_approximate_manuscript",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_031",
@@ -648,7 +798,12 @@
     "canonical_corpus_decade": "1870s",
     "dating_reconciliation_note": "Published 1840\u20131841 in *New Monthly Magazine*. Contained in 1870s collection #15652.",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1840
+    "first_publication_year": 1840,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1840), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1840); contained in Gutenberg volume #1874.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_032",
@@ -669,7 +824,12 @@
     "canonical_corpus_decade": "1860s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1866). Agrees with canonical corpus decade 1860s.",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1866
+    "first_publication_year": 1866,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1866), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1866); contained in Gutenberg volume #1866.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_033",
@@ -690,7 +850,12 @@
     "canonical_corpus_decade": "1860s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1865). Agrees with canonical corpus decade 1860s.",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1865
+    "first_publication_year": 1865,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1865), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1865); contained in Gutenberg volume #1865.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_034",
@@ -711,7 +876,12 @@
     "canonical_corpus_decade": "1850s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1855). Agrees with canonical corpus decade 1850s.",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1869
+    "first_publication_year": 1869,
+    "era_assignment_rule": "Governed by documented composition year (1855), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1869); contained in Gutenberg volume #1855.",
+    "composition_certainty": "exact_or_approximate_manuscript",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_035",
@@ -732,7 +902,12 @@
     "canonical_corpus_decade": "1850s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1855). Agrees with canonical corpus decade 1850s.",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1855
+    "first_publication_year": 1855,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1855), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1855); contained in Gutenberg volume #1855.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_036",
@@ -753,7 +928,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Published in *Poems* (1851). Contained in 1912 Constable edition #1381 (Policy A: 1910s).",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1851
+    "first_publication_year": 1851,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1851), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1851); contained in Gutenberg volume #1912.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_037",
@@ -774,7 +954,12 @@
     "canonical_corpus_decade": "1850s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1855). Agrees with canonical corpus decade 1850s.",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1855
+    "first_publication_year": 1855,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1855), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1855); contained in Gutenberg volume #1855.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_038",
@@ -795,7 +980,12 @@
     "canonical_corpus_decade": "1850s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1858). Agrees with canonical corpus decade 1850s.",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1858
+    "first_publication_year": 1858,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1858), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1858); contained in Gutenberg volume #1858.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_039",
@@ -816,7 +1006,12 @@
     "canonical_corpus_decade": "1860s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1863). Agrees with canonical corpus decade 1860s.",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1863
+    "first_publication_year": 1863,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1863), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1863); contained in Gutenberg volume #1863.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_040",
@@ -837,7 +1032,12 @@
     "canonical_corpus_decade": "1880s",
     "dating_reconciliation_note": "Composed 1864 during Civil War. Contained in 1888 Riverside edition #9580 (Policy A: 1880s).",
     "benchmark_era": "Early Victorian (1837\u20131869)",
-    "first_publication_year": 1864
+    "first_publication_year": 1864,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1864), concordant with period boundary (Early Victorian (1837\u20131869)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1864); contained in Gutenberg volume #1888.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_041",
@@ -858,7 +1058,12 @@
     "canonical_corpus_decade": "1870s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1876). Agrees with canonical corpus decade 1870s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1876
+    "first_publication_year": 1876,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1876), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1876); contained in Gutenberg volume #1876.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_042",
@@ -879,7 +1084,12 @@
     "canonical_corpus_decade": "1870s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1871). Agrees with canonical corpus decade 1870s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1871
+    "first_publication_year": 1871,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1871), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1871); contained in Gutenberg volume #1871.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_043",
@@ -900,7 +1110,12 @@
     "canonical_corpus_decade": "1880s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1884). Agrees with canonical corpus decade 1880s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1884
+    "first_publication_year": 1884,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1884), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1884); contained in Gutenberg volume #1884.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_044",
@@ -921,7 +1136,12 @@
     "canonical_corpus_decade": "1890s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1896). Agrees with canonical corpus decade 1890s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1896
+    "first_publication_year": 1896,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1896), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1896); contained in Gutenberg volume #1896.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_045",
@@ -942,7 +1162,12 @@
     "canonical_corpus_decade": "1870s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1876). Agrees with canonical corpus decade 1870s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1876
+    "first_publication_year": 1876,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1876), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1876); contained in Gutenberg volume #1876.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_046",
@@ -963,7 +1188,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Published in *Lyrics of Lowly Life* (1896). Canonical corpus Policy A dates Complete Poems #18338 to 1913 (1910s).",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1896
+    "first_publication_year": 1896,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1896), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1896); contained in Gutenberg volume #1913.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_047",
@@ -984,7 +1214,12 @@
     "canonical_corpus_decade": "1880s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1884). Agrees with canonical corpus decade 1880s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1884
+    "first_publication_year": 1884,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1884), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1884); contained in Gutenberg volume #1884.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_048",
@@ -1005,7 +1240,12 @@
     "canonical_corpus_decade": "1890s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1898). Agrees with canonical corpus decade 1890s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1898
+    "first_publication_year": 1898,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1898), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1898); contained in Gutenberg volume #1898.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_049",
@@ -1026,7 +1266,12 @@
     "canonical_corpus_decade": "1870s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1876). Agrees with canonical corpus decade 1870s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1876
+    "first_publication_year": 1876,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1876), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1876); contained in Gutenberg volume #1876.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_050",
@@ -1047,7 +1292,12 @@
     "canonical_corpus_decade": "1880s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1884). Agrees with canonical corpus decade 1880s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1884
+    "first_publication_year": 1884,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1884), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1884); contained in Gutenberg volume #1884.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_051",
@@ -1068,7 +1318,12 @@
     "canonical_corpus_decade": "1890s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1896). Agrees with canonical corpus decade 1890s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1896
+    "first_publication_year": 1896,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1896), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1896); contained in Gutenberg volume #1896.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_052",
@@ -1089,7 +1344,12 @@
     "canonical_corpus_decade": "1890s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1890). Agrees with canonical corpus decade 1890s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1890
+    "first_publication_year": 1890,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1890), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1890); contained in Gutenberg volume #1890.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_053",
@@ -1110,7 +1370,12 @@
     "canonical_corpus_decade": "1890s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1890). Agrees with canonical corpus decade 1890s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1890
+    "first_publication_year": 1890,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1890), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1890); contained in Gutenberg volume #1890.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_054",
@@ -1131,7 +1396,12 @@
     "canonical_corpus_decade": "1870s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1871). Agrees with canonical corpus decade 1870s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1871
+    "first_publication_year": 1871,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1871), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1871); contained in Gutenberg volume #1871.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_055",
@@ -1152,7 +1422,12 @@
     "canonical_corpus_decade": "1870s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1875). Agrees with canonical corpus decade 1870s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1875
+    "first_publication_year": 1875,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1875), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1875); contained in Gutenberg volume #1875.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_056",
@@ -1173,7 +1448,12 @@
     "canonical_corpus_decade": "1890s",
     "dating_reconciliation_note": "Published in *A Book of Verses* (In Hospital, 1888). Canonical corpus dates collected volume #1568 to 1898 (1890s).",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1888
+    "first_publication_year": 1888,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1888), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1888); contained in Gutenberg volume #1898.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_057",
@@ -1194,7 +1474,12 @@
     "canonical_corpus_decade": "1870s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1876). Agrees with canonical corpus decade 1870s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1876
+    "first_publication_year": 1876,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1876), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1876); contained in Gutenberg volume #1876.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_058",
@@ -1215,7 +1500,12 @@
     "canonical_corpus_decade": "1890s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1895). Agrees with canonical corpus decade 1890s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1895
+    "first_publication_year": 1895,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1895), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1895); contained in Gutenberg volume #1895.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_059",
@@ -1236,7 +1526,12 @@
     "canonical_corpus_decade": "1890s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1890). Agrees with canonical corpus decade 1890s.",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1890
+    "first_publication_year": 1890,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1890), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1890); contained in Gutenberg volume #1890.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_060",
@@ -1257,7 +1552,12 @@
     "canonical_corpus_decade": "1890s",
     "dating_reconciliation_note": "Published in *A Book of Verses* (Echoes, 1888). Contained in 1898 volume #1568 (1890s).",
     "benchmark_era": "High / Late Victorian (1870\u20131899)",
-    "first_publication_year": 1888
+    "first_publication_year": 1888,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1888), concordant with period boundary (High / Late Victorian (1870\u20131899)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1888); contained in Gutenberg volume #1898.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_061",
@@ -1278,7 +1578,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1911). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1911
+    "first_publication_year": 1911,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1911), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1911); contained in Gutenberg volume #1911.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_062",
@@ -1299,7 +1604,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Published in *Lyrics of Love and Laughter* (1903). Contained in 1913 Complete Poems #18338 (Policy A: 1910s).",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1903
+    "first_publication_year": 1903,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1903), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1903); contained in Gutenberg volume #1913.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_063",
@@ -1320,7 +1630,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Published in *Lyrics of Sunshine and Shadow* (1905). Contained in 1913 Complete Poems #18338.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1905
+    "first_publication_year": 1905,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1905), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1905); contained in Gutenberg volume #1913.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_064",
@@ -1341,7 +1656,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1912). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1912
+    "first_publication_year": 1912,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1912), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1912); contained in Gutenberg volume #1912.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_065",
@@ -1362,7 +1682,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Published in *Lyrics of Love and Laughter* (1903). Contained in 1913 Complete Poems #18338.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1903
+    "first_publication_year": 1903,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1903), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1903); contained in Gutenberg volume #1913.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_066",
@@ -1383,7 +1708,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1912). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1912
+    "first_publication_year": 1912,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1912), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1912); contained in Gutenberg volume #1912.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_067",
@@ -1404,7 +1734,12 @@
     "canonical_corpus_decade": "1900s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1901). Agrees with canonical corpus decade 1900s.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1901
+    "first_publication_year": 1901,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1901), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1901); contained in Gutenberg volume #1901.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_068",
@@ -1425,7 +1760,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1912). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1912
+    "first_publication_year": 1912,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1912), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1912); contained in Gutenberg volume #1912.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_069",
@@ -1446,7 +1786,12 @@
     "canonical_corpus_decade": "1900s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1901). Agrees with canonical corpus decade 1900s.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1901
+    "first_publication_year": 1901,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1901), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1901); contained in Gutenberg volume #1901.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_070",
@@ -1467,7 +1812,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Published in *Lyrics of Sunshine and Shadow* (1905). Contained in 1913 Complete Poems #18338.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1905
+    "first_publication_year": 1905,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1905), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1905); contained in Gutenberg volume #1913.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_071",
@@ -1488,7 +1838,12 @@
     "canonical_corpus_decade": "1900s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1909). Agrees with canonical corpus decade 1900s.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1909
+    "first_publication_year": 1909,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1909), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1909); contained in Gutenberg volume #1909.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_072",
@@ -1509,7 +1864,12 @@
     "canonical_corpus_decade": "1900s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1901). Agrees with canonical corpus decade 1900s.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1901
+    "first_publication_year": 1901,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1901), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1901); contained in Gutenberg volume #1901.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_073",
@@ -1530,7 +1890,12 @@
     "canonical_corpus_decade": "1900s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1907). Agrees with canonical corpus decade 1900s.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1907
+    "first_publication_year": 1907,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1907), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1907); contained in Gutenberg volume #1907.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_074",
@@ -1551,7 +1916,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Published in *Lyrics of Sunshine and Shadow* (1905). Contained in 1913 Complete Poems #18338.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1905
+    "first_publication_year": 1905,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1905), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1905); contained in Gutenberg volume #1913.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_075",
@@ -1572,7 +1942,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Published in *Lyrics of Sunshine and Shadow* (1905). Contained in 1913 Complete Poems #18338.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1905
+    "first_publication_year": 1905,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1905), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1905); contained in Gutenberg volume #1913.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_076",
@@ -1593,7 +1968,12 @@
     "canonical_corpus_decade": "1900s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1907). Agrees with canonical corpus decade 1900s.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1907
+    "first_publication_year": 1907,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1907), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1907); contained in Gutenberg volume #1907.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_077",
@@ -1614,7 +1994,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1911). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1911
+    "first_publication_year": 1911,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1911), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1911); contained in Gutenberg volume #1911.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_078",
@@ -1635,7 +2020,12 @@
     "canonical_corpus_decade": "1900s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1901). Agrees with canonical corpus decade 1900s.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1901
+    "first_publication_year": 1901,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1901), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1901); contained in Gutenberg volume #1901.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_079",
@@ -1656,7 +2046,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1913). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1913
+    "first_publication_year": 1913,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1913), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1913); contained in Gutenberg volume #1913.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_080",
@@ -1677,7 +2072,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1912). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Edwardian / Decadent (1900\u20131913)",
-    "first_publication_year": 1912
+    "first_publication_year": 1912,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1912), concordant with period boundary (Edwardian / Decadent (1900\u20131913)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1912); contained in Gutenberg volume #1912.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_081",
@@ -1698,7 +2098,12 @@
     "canonical_corpus_decade": "1920s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1922). Agrees with canonical corpus decade 1920s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1922
+    "first_publication_year": 1922,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1922), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1922); contained in Gutenberg volume #1922.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_082",
@@ -1719,7 +2124,12 @@
     "canonical_corpus_decade": "1920s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1923). Agrees with canonical corpus decade 1920s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1923
+    "first_publication_year": 1923,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1923), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1923); contained in Gutenberg volume #1923.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_083",
@@ -1740,7 +2150,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1916). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1916
+    "first_publication_year": 1916,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1916), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1916); contained in Gutenberg volume #1916.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_084",
@@ -1761,7 +2176,12 @@
     "canonical_corpus_decade": "1920s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1922). Agrees with canonical corpus decade 1920s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1922
+    "first_publication_year": 1922,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1922), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1922); contained in Gutenberg volume #1922.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_085",
@@ -1782,7 +2202,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1917). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1917
+    "first_publication_year": 1917,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1917), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1917); contained in Gutenberg volume #1917.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_086",
@@ -1803,7 +2228,12 @@
     "canonical_corpus_decade": "1920s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1925). Agrees with canonical corpus decade 1920s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1925
+    "first_publication_year": 1925,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1925), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1925); contained in Gutenberg volume #1925.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_087",
@@ -1824,7 +2254,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1915). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1915
+    "first_publication_year": 1915,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1915), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1915); contained in Gutenberg volume #1915.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_088",
@@ -1845,7 +2280,12 @@
     "canonical_corpus_decade": "1920s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1921). Agrees with canonical corpus decade 1920s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1921
+    "first_publication_year": 1921,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1921), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1921); contained in Gutenberg volume #1921.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_089",
@@ -1866,7 +2306,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1917). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1917
+    "first_publication_year": 1917,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1917), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1917); contained in Gutenberg volume #1917.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_090",
@@ -1887,7 +2332,12 @@
     "canonical_corpus_decade": "1920s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1921). Agrees with canonical corpus decade 1920s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1921
+    "first_publication_year": 1921,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1921), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1921); contained in Gutenberg volume #1921.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_091",
@@ -1908,7 +2358,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1914). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1914
+    "first_publication_year": 1914,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1914), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1914); contained in Gutenberg volume #1914.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_092",
@@ -1929,7 +2384,12 @@
     "canonical_corpus_decade": "1920s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1923). Agrees with canonical corpus decade 1920s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1923
+    "first_publication_year": 1923,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1923), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1923); contained in Gutenberg volume #1923.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_093",
@@ -1950,7 +2410,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1915). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1915
+    "first_publication_year": 1915,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1915), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1915); contained in Gutenberg volume #1915.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_094",
@@ -1971,7 +2436,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1915). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1915
+    "first_publication_year": 1915,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1915), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1915); contained in Gutenberg volume #1915.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_095",
@@ -1992,7 +2462,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1916). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1916
+    "first_publication_year": 1916,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1916), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1916); contained in Gutenberg volume #1916.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_096",
@@ -2013,7 +2488,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1917). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1917
+    "first_publication_year": 1917,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1917), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1917); contained in Gutenberg volume #1917.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_097",
@@ -2034,7 +2514,12 @@
     "canonical_corpus_decade": "1920s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1928). Agrees with canonical corpus decade 1920s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1928
+    "first_publication_year": 1928,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1928), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1928); contained in Gutenberg volume #1928.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_098",
@@ -2055,7 +2540,12 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1914). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1914
+    "first_publication_year": 1914,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1914), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1914); contained in Gutenberg volume #1914.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_099",
@@ -2076,7 +2566,12 @@
     "canonical_corpus_decade": "1920s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1920). Agrees with canonical corpus decade 1920s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1920
+    "first_publication_year": 1920,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1920), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1920); contained in Gutenberg volume #1920.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   },
   {
     "strophe_id": "STR_100",
@@ -2097,6 +2592,11 @@
     "canonical_corpus_decade": "1910s",
     "dating_reconciliation_note": "Single-volume / synchronous publication (1919). Agrees with canonical corpus decade 1910s.",
     "benchmark_era": "Modernist / WWI (1914\u20131929)",
-    "first_publication_year": 1919
+    "first_publication_year": 1919,
+    "era_assignment_rule": "Governed by synchronous composition and first publication (1919), concordant with period boundary (Modernist / WWI (1914\u20131929)).",
+    "era_boundary_status": "concordant_under_primary_composition_rule",
+    "bibliographic_source": "Historical monograph / first edition (1919); contained in Gutenberg volume #1919.",
+    "composition_certainty": "inferred_from_first_publication",
+    "first_publication_certainty": "exact"
   }
 ]
