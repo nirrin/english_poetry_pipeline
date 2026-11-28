@@ -3,12 +3,12 @@
     "title": "Master Topic Discovery Evidence Manifest",
     "run_id": "exp_run_20261127_canonical",
     "created_at": "2026-11-27T15:54:27.067825+00:00",
-    "total_artifacts_count": 42,
+    "total_artifacts_count": 44,
     "distribution_package_path": "/var/home/nir/Downloads/topic_discovery_report/artifacts/",
     "reproducibility_statement": "All evidence files listed herein are deterministically generated from the canonical corpus and model checkpoints specified in experiment_manifest.json.",
     "generated_at": "2026-11-28T12:00:00Z",
     "version": "v20.0_peer_review_reconciled",
-    "total_artifacts": 42
+    "total_artifacts": 44
   },
   "artifacts": [
     {
@@ -18,7 +18,9 @@
       "record_or_row_count": 16,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 1703
+      "bytes": 1703,
+      "size_bytes": 1703,
+      "status": "verified"
     },
     {
       "filename": "manifest.json",
@@ -27,7 +29,9 @@
       "record_or_row_count": 5,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 4813
+      "bytes": 4813,
+      "size_bytes": 4813,
+      "status": "verified"
     },
     {
       "filename": "cross_pipeline_matched_population_manifest.json",
@@ -36,7 +40,9 @@
       "record_or_row_count": 6,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 3907
+      "bytes": 3907,
+      "size_bytes": 3907,
+      "status": "verified"
     },
     {
       "filename": "cross_pipeline_excluded_breakdown.csv",
@@ -45,7 +51,9 @@
       "record_or_row_count": 996,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 633914
+      "bytes": 633914,
+      "size_bytes": 633914,
+      "status": "verified"
     },
     {
       "filename": "cross_pipeline_excluded_432_breakdown.csv",
@@ -54,7 +62,9 @@
       "record_or_row_count": 996,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 633914
+      "bytes": 633914,
+      "size_bytes": 633914,
+      "status": "verified"
     },
     {
       "filename": "cross_pipeline_matched_assignments.parquet",
@@ -63,7 +73,9 @@
       "record_or_row_count": 7959,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 333384
+      "bytes": 333384,
+      "size_bytes": 333384,
+      "status": "verified"
     },
     {
       "filename": "cross_pipeline_matched_assignments.csv",
@@ -72,7 +84,9 @@
       "record_or_row_count": 7959,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 2490342
+      "bytes": 2490342,
+      "size_bytes": 2490342,
+      "status": "verified"
     },
     {
       "filename": "cross_pipeline_detm_thetas.parquet",
@@ -81,7 +95,9 @@
       "record_or_row_count": 7959,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 1462300
+      "bytes": 1462300,
+      "size_bytes": 1462300,
+      "status": "verified"
     },
     {
       "filename": "cross_pipeline_detm_unmatched_breakdown.csv",
@@ -90,7 +106,9 @@
       "record_or_row_count": 121,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 22811
+      "bytes": 22811,
+      "size_bytes": 22811,
+      "status": "verified"
     },
     {
       "filename": "cross_pipeline_detm_unmatched_manifest.json",
@@ -99,7 +117,9 @@
       "record_or_row_count": 4,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 1607
+      "bytes": 1607,
+      "size_bytes": 1607,
+      "status": "verified"
     },
     {
       "filename": "pipeline_quantitative_alignment_matrix.json",
@@ -108,7 +128,9 @@
       "record_or_row_count": 2,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 94957
+      "bytes": 94957,
+      "size_bytes": 94957,
+      "status": "verified"
     },
     {
       "filename": "pipeline_agreement_investigation_report.json",
@@ -117,7 +139,9 @@
       "record_or_row_count": 7,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 17436
+      "bytes": 17436,
+      "size_bytes": 17436,
+      "status": "verified"
     },
     {
       "filename": "pipeline_agreement_100_concordant_discordant.csv",
@@ -126,7 +150,9 @@
       "record_or_row_count": 200,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 141291
+      "bytes": 141291,
+      "size_bytes": 141291,
+      "status": "verified"
     },
     {
       "filename": "author_diversity_census_complete.csv",
@@ -135,7 +161,9 @@
       "record_or_row_count": 30,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 5467
+      "bytes": 5467,
+      "size_bytes": 5467,
+      "status": "verified"
     },
     {
       "filename": "author_diversity_census_complete.json",
@@ -144,7 +172,9 @@
       "record_or_row_count": 2,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 23926
+      "bytes": 23926,
+      "size_bytes": 23926,
+      "status": "verified"
     },
     {
       "filename": "book_level_reconciliation_manifest.csv",
@@ -153,7 +183,9 @@
       "record_or_row_count": 150,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 24682
+      "bytes": 24682,
+      "size_bytes": 24682,
+      "status": "verified"
     },
     {
       "filename": "book_level_reconciliation_manifest.json",
@@ -162,7 +194,9 @@
       "record_or_row_count": 6,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 55637
+      "bytes": 55637,
+      "size_bytes": 55637,
+      "status": "verified"
     },
     {
       "filename": "hierarchical_cross_validation_report.json",
@@ -171,16 +205,20 @@
       "record_or_row_count": 4,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 14138
+      "bytes": 14138,
+      "size_bytes": 14138,
+      "status": "verified"
     },
     {
       "filename": "historical_dating_sensitivity_analysis.json",
-      "sha256": "91498889dca5eefe8e63d639a6c1aeb3198282c352ffe5133b02af09dc2c0959",
-      "file_size_bytes": 11371,
+      "sha256": "42bdfb91708516607c6aa7b0c9becdcc2473fc4481c0821f28b564f00f5607f4",
+      "file_size_bytes": 12472,
       "record_or_row_count": 12,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 11371
+      "bytes": 12472,
+      "size_bytes": 12472,
+      "status": "verified"
     },
     {
       "filename": "llm_strophic_benchmark_specification.json",
@@ -189,7 +227,9 @@
       "record_or_row_count": 5,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 10689
+      "bytes": 10689,
+      "size_bytes": 10689,
+      "status": "verified"
     },
     {
       "filename": "llm_strophic_benchmark_annotations.csv",
@@ -198,7 +238,9 @@
       "record_or_row_count": 100,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 76937
+      "bytes": 76937,
+      "size_bytes": 76937,
+      "status": "verified"
     },
     {
       "filename": "llm_strophic_benchmark_annotations.json",
@@ -207,7 +249,9 @@
       "record_or_row_count": 100,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 145896
+      "bytes": 145896,
+      "size_bytes": 145896,
+      "status": "verified"
     },
     {
       "filename": "llm_strophic_benchmark_dimension_evaluations.csv",
@@ -216,7 +260,9 @@
       "record_or_row_count": 900,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 1020208
+      "bytes": 1020208,
+      "size_bytes": 1020208,
+      "status": "verified"
     },
     {
       "filename": "llm_strophic_benchmark_dimension_evaluations.json",
@@ -225,7 +271,9 @@
       "record_or_row_count": 900,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 1489201
+      "bytes": 1489201,
+      "size_bytes": 1489201,
+      "status": "verified"
     },
     {
       "filename": "llm_benchmark_raw_inference_log.json",
@@ -234,7 +282,9 @@
       "record_or_row_count": 800,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 1022519
+      "bytes": 1022519,
+      "size_bytes": 1022519,
+      "status": "verified"
     },
     {
       "filename": "gate_h2_blind_human_audit_report.json",
@@ -243,7 +293,9 @@
       "record_or_row_count": 5,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 41079
+      "bytes": 41079,
+      "size_bytes": 41079,
+      "status": "verified"
     },
     {
       "filename": "topic_cooccurrence_joint_centrality_evidence.json",
@@ -252,7 +304,9 @@
       "record_or_row_count": 2,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 14838
+      "bytes": 14838,
+      "size_bytes": 14838,
+      "status": "verified"
     },
     {
       "filename": "unit_of_analysis_sensitivity_analysis.json",
@@ -261,7 +315,9 @@
       "record_or_row_count": 3,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 3553
+      "bytes": 3553,
+      "size_bytes": 3553,
+      "status": "verified"
     },
     {
       "filename": "technical_glossary_terms.json",
@@ -270,7 +326,9 @@
       "record_or_row_count": 69,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 57925
+      "bytes": 57925,
+      "size_bytes": 57925,
+      "status": "verified"
     },
     {
       "filename": "candidate_theme_propositions.json",
@@ -279,7 +337,9 @@
       "record_or_row_count": 6,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 6083
+      "bytes": 6083,
+      "size_bytes": 6083,
+      "status": "verified"
     },
     {
       "filename": "category_classifications.json",
@@ -288,16 +348,20 @@
       "record_or_row_count": 3,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 20357
+      "bytes": 20357,
+      "size_bytes": 20357,
+      "status": "verified"
     },
     {
       "filename": "pilot_prevalence_trajectory.csv",
-      "sha256": "dc9c634225d849841a9a9bf164c8772172e19aa5bf19fd60bfb462285ece1bcc",
-      "file_size_bytes": 5896,
+      "sha256": "cb9fc1f2c90e5f5b1096bb9a0c85d0cec1ce5eddac78144e58f30e42e5fa309c",
+      "file_size_bytes": 6542,
       "record_or_row_count": 13,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 5896
+      "bytes": 6542,
+      "size_bytes": 6542,
+      "status": "verified"
     },
     {
       "filename": "pilot_validation_report.json",
@@ -306,25 +370,31 @@
       "record_or_row_count": 11,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 7187
+      "bytes": 7187,
+      "size_bytes": 7187,
+      "status": "verified"
     },
     {
       "filename": "pilot_validation_poem_evaluations.json",
-      "sha256": "d6fee56cea3463eaaee775f6682fc798f1cbec19b612a6eea65751d8496d2c67",
-      "file_size_bytes": 357722,
+      "sha256": "62fc5e6cf3c91e1206207ca0424da4981cd5df0d52b041a7039987a5b61c40d3",
+      "file_size_bytes": 339195,
       "record_or_row_count": 139,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 357722
+      "bytes": 339195,
+      "size_bytes": 339195,
+      "status": "verified"
     },
     {
       "filename": "pilot_validation_poem_evaluations.csv",
-      "sha256": "260e6e83010963856ad695d150af0bc0826f332a8d37e86028971401ba1df4dd",
-      "file_size_bytes": 195646,
+      "sha256": "69deaf7a79c8b3f643f1658a2070c98bdd16ae228df900146600aba6e96c33cd",
+      "file_size_bytes": 186252,
       "record_or_row_count": 139,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 195646
+      "bytes": 186252,
+      "size_bytes": 186252,
+      "status": "verified"
     },
     {
       "filename": "detm_posterior_null_sensitivity_analysis.json",
@@ -333,7 +403,9 @@
       "record_or_row_count": 5,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 4331
+      "bytes": 4331,
+      "size_bytes": 4331,
+      "status": "verified"
     },
     {
       "filename": "topic_evidence_profiles.json",
@@ -342,7 +414,9 @@
       "record_or_row_count": 30,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 657316
+      "bytes": 657316,
+      "size_bytes": 657316,
+      "status": "verified"
     },
     {
       "filename": "unified_topic_profiles.json",
@@ -351,7 +425,9 @@
       "record_or_row_count": 5,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 110252
+      "bytes": 110252,
+      "size_bytes": 110252,
+      "status": "verified"
     },
     {
       "filename": "dual_offset_registry.parquet",
@@ -360,7 +436,9 @@
       "record_or_row_count": 13871,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 28515757
+      "bytes": 28515757,
+      "size_bytes": 28515757,
+      "status": "verified"
     },
     {
       "filename": "dual_offset_registry.json",
@@ -369,7 +447,9 @@
       "record_or_row_count": 5,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 435194
+      "bytes": 435194,
+      "size_bytes": 435194,
+      "status": "verified"
     },
     {
       "filename": "two_tier_macro_catalog.csv",
@@ -377,7 +457,9 @@
       "sha256": "ba51a9c2c933087bf9935dbe2a80bd0ee2c74772a674adf70691613e7b1b7ef7",
       "provenance": "data/topics/two_tier_macro_catalog.csv",
       "description": "Authoritative 13-macro taxonomy catalog with empirical centroid titles and lexical audit notes",
-      "bytes": 9194
+      "bytes": 9194,
+      "size_bytes": 9194,
+      "status": "verified"
     },
     {
       "filename": "session_scholarly_query_report_qwen14b.md",
@@ -385,10 +467,36 @@
       "sha256": "a862b8f7124a20d08285fc9fd9518729ac4b0a31af74e2216fdb305c34382358",
       "provenance": "outputs/topic_discovery/session_scholarly_query_report_qwen14b.md",
       "description": "Comprehensive scholarly evaluation report generated by local Qwen-2.5-14B LLM with empirical macro taxonomy",
-      "bytes": 36337
+      "bytes": 36337,
+      "size_bytes": 36337,
+      "status": "verified"
+    },
+    {
+      "filename": "full_corpus_book_date_registry.csv",
+      "artifact_name": "full_corpus_book_date_registry.csv",
+      "description": "Authoritative book-level date registry for all 150 Gutenberg collections, documenting canonical volume edition years, Policy A decades, modeled poem counts, and bibliographic rationales.",
+      "category": "metadata_registry",
+      "sha256": "ecc9e1f93c123f5d56b3f2f3993f6912aafb422e442621ec3cb022ed5e1d7ce0",
+      "size_bytes": 33612,
+      "status": "verified",
+      "bytes": 33612,
+      "file_size_bytes": 33612
+    },
+    {
+      "filename": "full_corpus_book_date_registry.parquet",
+      "artifact_name": "full_corpus_book_date_registry.parquet",
+      "description": "Binary columnar Parquet copy of the 150-collection authoritative book date registry.",
+      "category": "metadata_registry",
+      "sha256": "6a4ada8a867e03c4126c20d30d3386d342e31bc0053866c6c944552fc8753c0b",
+      "size_bytes": 19018,
+      "status": "verified",
+      "bytes": 19018,
+      "file_size_bytes": 19018
     }
   ],
   "manifest_version": "v20.0_peer_review_reconciled",
-  "verification_timestamp": "2026-11-28T12:00:00Z",
-  "total_artifacts": 42
+  "verification_timestamp": "2026-11-28T12:30:00Z",
+  "total_artifacts": 44,
+  "artifact_count": 44,
+  "verification_status": "VERIFIED_ALL_CHECKSUMS_MATCH"
 }

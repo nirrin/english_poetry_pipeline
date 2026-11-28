@@ -1,6 +1,6 @@
 {
-  "report_id": "comprehensive_regression_test_report_v20",
-  "timestamp": "2026-11-28T12:00:00Z",
+  "report_id": "comprehensive_regression_test_report_v21",
+  "timestamp": "2026-11-28T12:30:00Z",
   "overall_verdict": "PASSED_ALL_REGRESSION_SUITES",
   "suites": {
     "suite_1_benchmark_metrics": {
@@ -277,10 +277,20 @@
     },
     "suite_6_manifest_and_zip_integrity": {
       "status": "PASSED",
-      "manifest_artifacts_count": 42,
+      "manifest_artifacts_count": 44,
       "release_manifest_files_count": 68,
-      "resolved_local_links": 47,
+      "resolved_local_links": 49,
       "zip_verified": true
+    },
+    "suite_7_book_registry_and_dating_provenance": {
+      "status": "PASSED",
+      "book_registry_verified": true,
+      "policy_a_reproduced": true,
+      "policy_c_reproduced": true,
+      "pilot_concordance_rate": 1.0,
+      "policy_c_verified_count": 6691,
+      "policy_c_provisional_count": 2264,
+      "neutral_terminology_enforced": true
     }
   }
 }

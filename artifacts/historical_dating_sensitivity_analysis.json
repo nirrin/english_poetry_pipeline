@@ -324,5 +324,24 @@
     "full_corpus_registry_artifact": "full_corpus_dating_policy_c_registry.parquet",
     "total_modeled_poems": 8955,
     "pilot_sample_reconciliation": "All 139 pilot poems individually cross-verified with Whitman Archive and Bodleian records."
-  }
+  },
+  "policy_c_status": "PROVISIONAL_PENDING_POEM_LEVEL_AUDIT",
+  "policy_c_provenance_census": {
+    "total_modeled_units": 8955,
+    "individually_verified_count": 6691,
+    "individually_verified_pct": 74.72,
+    "provisional_proxy_count": 2264,
+    "provisional_proxy_pct": 25.28,
+    "source_type_breakdown": {
+      "single_lifetime_edition": 6376,
+      "author_debut_volume_proxy": 1987,
+      "retrospective_edition_proxy": 277,
+      "installment_sequence_audit": 157,
+      "primary_poem_bibliography": 141,
+      "landmark_canonical_audit": 17
+    },
+    "methodological_notice": "Corpus-wide Policy C counts are designated as PROVISIONAL. While 6,691 poems (74.7%) are individually verified or from single lifetime editions, 2,264 poems in retrospective collections (principally Hemans #66785 and Shelley #4800) currently inherit author debut or collection proxies pending complete poem-by-poem primary publication audit."
+  },
+  "authoritative_book_registry_artifact": "full_corpus_book_date_registry.csv",
+  "full_corpus_registry_artifact": "full_corpus_dating_policy_c_registry.parquet"
 }

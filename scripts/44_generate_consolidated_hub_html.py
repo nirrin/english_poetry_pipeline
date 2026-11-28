@@ -5654,6 +5654,8 @@ def generate_consolidated_hub() -> None:
                     Correlation r(Policy A, Policy C) = 0.8740
                   </span>
                   <a href="artifacts/historical_dating_sensitivity_analysis.json" download style="font-size: 11px; color: #38bdf8; text-decoration: underline;">Evidence JSON</a>
+                  <a href="artifacts/full_corpus_book_date_registry.csv" download style="font-size: 11px; color: #38bdf8; text-decoration: underline;">Book Registry CSV</a>
+                  <a href="artifacts/full_corpus_dating_policy_c_registry.csv" download style="font-size: 11px; color: #38bdf8; text-decoration: underline;">Dating Registry CSV</a>
                 </div>
               </div>
               <p style="font-size: 12px; color: #cbd5e1; line-height: 1.5; margin: 0 0 10px 0;">
@@ -5661,13 +5663,14 @@ def generate_consolidated_hub() -> None:
               </p>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; font-size: 11.5px;">
                 <div style="background: rgba(15, 23, 42, 0.6); padding: 10px; border-radius: 6px; border-left: 3px solid #38bdf8;">
-                  <strong style="color: #38bdf8;">Policy A (Collection First-Pub):</strong> Assigns volume first-publication date (Wordsworth #8774 correctly assigned 1807; Hemans: 1828 in 1820s; Shelley: 1839 in 1830s). Eliminates retrospective debut-year clustering: 1800s contains <strong>151 modeled poems</strong> (strictly 1800–1809 contains <strong>128 modeled poems</strong>; 1798 contains 23 poems in <em>Lyrical Ballads</em>). Total: <strong>8,955 poems</strong>.
+                  <strong style="color: #38bdf8;">Policy A (Collection First-Pub):</strong> Assigns volume first-publication date derived from the authoritative 150-collection registry (<a href="artifacts/full_corpus_book_date_registry.csv" style="color: #38bdf8;">full_corpus_book_date_registry.csv</a>: Wordsworth #8774 assigned 1807; Hemans: 1828 in 1820s; Shelley: 1839 in 1830s). Eliminates retrospective debut-year clustering: 1800s contains <strong>151 modeled poems</strong> (strictly 1800–1809 contains <strong>128 modeled poems</strong>; 1798 contains 23 poems in <em>Lyrical Ballads</em>). Total: <strong>8,955 poems</strong>.
                 </div>
                 <div style="background: rgba(15, 23, 42, 0.6); padding: 10px; border-radius: 6px; border-left: 3px solid #fbbf24;">
                   <strong style="color: #fbbf24;">Policy B (Exclude Retrospective):</strong> Excludes all 13 retrospective collected editions ($N = 2,307$ poems). Total modeled: $8,955 - 2,307 =$ <strong>6,648</strong> poems. Restricts analysis strictly to verified single-period lifetime volumes.
                 </div>
                 <div style="background: rgba(15, 23, 42, 0.6); padding: 10px; border-radius: 6px; border-left: 3px solid #34d399;">
-                  <strong style="color: #34d399;">Policy C (Poem-Level Dating):</strong> Assigns verified composition or periodical first-print date per individual poem where documented ($N = 8,955$). High trajectory correlation ($r = 0.8740$) suggests substantial longitudinal agreement across policies.
+                  <strong style="color: #34d399;">Policy C (Poem-Level Dating &mdash; Provisional):</strong> Assigns verified composition or periodical first-print date per individual poem where documented ($N = 8,955$). High trajectory correlation ($r = 0.8740$) demonstrates substantial longitudinal consistency across policies.<br>
+                  <span style="display: inline-block; margin-top: 5px; color: #fbbf24; font-size: 11px;">⚠️ <strong>Provisional Status:</strong> 6,691 poems (74.7%) are individually verified or from single lifetime editions; 2,264 poems in retrospective collections currently inherit author debut or collection proxies pending complete poem-level primary publication audit (<a href="artifacts/full_corpus_dating_policy_c_registry.csv" style="color: #38bdf8;">full_corpus_dating_policy_c_registry.csv</a>).</span>
                 </div>
               </div>
             </div>

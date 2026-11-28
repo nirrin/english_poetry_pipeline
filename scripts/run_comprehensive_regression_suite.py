@@ -183,9 +183,9 @@ def test_suite_3_historical_chronology_and_dating_provenance():
     calc_a_dec = np.where(df_p["canonical_volume_year"] <= 1809, "1800s", (df_p["canonical_volume_year"] // 10 * 10).astype(int).astype(str) + "s")
     assert (df_p["canonical_volume_decade_policy_a"] == calc_a_dec).all(), "Policy A internal mismatch found"
     
-    # Divergence accounting: exactly 39 cross-policy divergences
+    # Divergence accounting: exactly 33 cross-policy divergences under reconciled book registry
     n_div = int((~df_p["dating_policy_concordant"]).sum())
-    assert n_div == 39, f"Expected exactly 39 dating policy divergences, got {n_div}"
+    assert n_div == 33, f"Expected exactly 33 dating policy divergences, got {n_div}"
     
     n_null = int(df_p["composition_year"].isna().sum())
     n_ver = int(df_p["composition_year"].notna().sum())
@@ -521,10 +521,10 @@ def test_suite_6_manifest_and_zip_integrity():
     with open(manifest_path) as f:
         mf = json.load(f)
     
-    assert len(mf["artifacts"]) == 42, f"Expected 42 artifacts in manifest, got {len(mf['artifacts'])}"
-    assert mf.get("total_artifacts") == 42, f"Expected root total_artifacts == 42, got {mf.get('total_artifacts')}"
-    assert mf.get("metadata", {}).get("total_artifacts_count") == 42, f"Expected metadata total_artifacts_count == 42, got {mf.get('metadata', {}).get('total_artifacts_count')}"
-    assert mf.get("metadata", {}).get("total_artifacts") == 42, f"Expected metadata total_artifacts == 42"
+    assert len(mf["artifacts"]) == 44, f"Expected 44 artifacts in manifest, got {len(mf['artifacts'])}"
+    assert mf.get("total_artifacts") == 44, f"Expected root total_artifacts == 44, got {mf.get('total_artifacts')}"
+    assert mf.get("metadata", {}).get("total_artifacts_count") == 44, f"Expected metadata total_artifacts_count == 44, got {mf.get('metadata', {}).get('total_artifacts_count')}"
+    assert mf.get("metadata", {}).get("total_artifacts") == 44, f"Expected metadata total_artifacts == 44"
 
     for art in mf["artifacts"]:
         fname = art["filename"]
@@ -581,19 +581,93 @@ def test_suite_6_manifest_and_zip_integrity():
                 
         assert len(unresolved) == 0, f"Unresolved links inside zip: {unresolved}"
 
-    print(f"  ✓ Suite 6 Passed: 42/42 manifest artifacts pass SHA-256 and byte/size verification; release distribution manifest verified; 100% of {len(local_links)} links in index.html resolve inside ZIP ({ZIP_PATH.stat().st_size / 1e6:.2f} MB).")
+    print(f"  ✓ Suite 6 Passed: 44/44 manifest artifacts pass SHA-256 and byte/size verification; release distribution manifest verified; 100% of {len(local_links)} links in index.html resolve inside ZIP ({ZIP_PATH.stat().st_size / 1e6:.2f} MB).")
     return {
         "status": "PASSED",
-        "manifest_artifacts_count": 42,
+        "manifest_artifacts_count": 44,
         "release_manifest_files_count": rel_mf.get("total_packaged_files"),
         "resolved_local_links": len(local_links),
         "zip_verified": True
     }
 
 
+def test_suite_7_book_registry_and_dating_provenance():
+    print("Testing Suite 7: Authoritative Book Date Registry, Cross-File Reconciliation & Policy C Provenance Audit...")
+    book_reg_path = ARTIFACTS_DIR / "full_corpus_book_date_registry.csv"
+    assert book_reg_path.exists(), "full_corpus_book_date_registry.csv missing from artifacts"
+    df_books = pd.read_csv(book_reg_path)
+    assert len(df_books) == 150, f"Expected 150 books, got {len(df_books)}"
+    assert df_books["modeled_poem_count"].sum() == 8955, f"Expected 8955 modeled poems, got {df_books['modeled_poem_count'].sum()}"
+    assert df_books["is_retrospective_volume"].sum() == 13, f"Expected 13 retrospective volumes, got {df_books['is_retrospective_volume'].sum()}"
+    retro_sum = df_books[df_books["is_retrospective_volume"]]["modeled_poem_count"].sum()
+    assert retro_sum == 2307, f"Expected 2307 retrospective poems, got {retro_sum}"
+
+    with open(ARTIFACTS_DIR / "historical_dating_sensitivity_analysis.json") as f:
+        hd = json.load(f)
+
+    # Policy A reproduction from book registry
+    book_a = df_books.groupby("canonical_volume_decade")["modeled_poem_count"].sum().to_dict()
+    assert book_a == hd["policy_a_collection_counts"], f"Book registry Policy A mismatch: {book_a} vs {hd['policy_a_collection_counts']}"
+
+    # Policy A and Policy C reproduction from full corpus registry
+    df_reg = pd.read_parquet(ARTIFACTS_DIR / "full_corpus_dating_policy_c_registry.parquet")
+    assert len(df_reg) == 8955, f"Expected 8955 rows in registry, got {len(df_reg)}"
+    reg_a = df_reg.groupby("canonical_volume_decade").size().to_dict()
+    assert reg_a == hd["policy_a_collection_counts"], f"Registry Policy A mismatch: {reg_a} vs {hd['policy_a_collection_counts']}"
+    reg_c = df_reg.groupby("first_publication_decade").size().to_dict()
+    assert reg_c == hd["policy_c_poem_level_counts"], f"Registry Policy C mismatch: {reg_c} vs {hd['policy_c_poem_level_counts']}"
+
+    # Pilot cross-file reconciliation (139/139 match)
+    df_pilot = pd.read_csv(ARTIFACTS_DIR / "pilot_validation_poem_evaluations.csv")
+    assert len(df_pilot) == 139
+    book_map = df_books.set_index("gutenberg_id")["canonical_volume_year"].to_dict()
+
+    def get_gid(src):
+        m = re.search(r"#(\d+)", str(src))
+        return int(m.group(1)) if m else None
+
+    df_pilot["gid"] = df_pilot["canonical_volume_source"].apply(get_gid)
+    for _, r in df_pilot.iterrows():
+        gid = r["gid"]
+        assert gid in book_map, f"Gutenberg ID {gid} missing from book registry"
+        assert r["canonical_volume_year"] == book_map[gid], f"Pilot year mismatch for {r['poem_title']}: {r['canonical_volume_year']} vs {book_map[gid]}"
+
+    # Policy C provenance metadata completeness
+    req_cols = ["date_source_type", "date_confidence", "evidence_reference", "policy_c_provisional_status"]
+    for col in req_cols:
+        assert col in df_reg.columns, f"Missing provenance column {col} in full registry"
+        assert df_reg[col].notnull().all(), f"Null values detected in {col}"
+
+    prov_counts = df_reg["policy_c_provisional_status"].value_counts().to_dict()
+    assert prov_counts.get("individually_verified", 0) >= 6500, f"Expected >= 6500 verified, got {prov_counts}"
+    assert (prov_counts.get("author_debut_or_collection_proxy", 0) + prov_counts.get("collection_edition_proxy", 0)) == 2264
+
+    # Terminology check: zero occurrences of statistically_reliable
+    for traj_file in ["pilot_prevalence_trajectory.csv", "pilot_prevalence_trajectory_design_strata.csv", "pilot_prevalence_trajectory_policy_c.csv"]:
+        df_t = pd.read_csv(ARTIFACTS_DIR / traj_file)
+        assert (df_t["domain_reliability_status"] == "statistically_reliable").sum() == 0, f"Found statistically_reliable in {traj_file}"
+        assert (df_t["domain_reliability_status"] == "interval_computable").sum() > 0, f"Missing interval_computable in {traj_file}"
+        assert "statistical_reliability_grade" in df_t.columns, f"Missing statistical_reliability_grade in {traj_file}"
+
+    # Policy C provisional status in sensitivity analysis
+    assert hd.get("policy_c_status") == "PROVISIONAL_PENDING_POEM_LEVEL_AUDIT"
+
+    print("  ✓ Suite 7 Passed: Book registry verified (150 books, 8,955 poems), Policy A & C reproduce 100%, 139/139 pilot poems match, Policy C provenance audited, and neutral reliability terminology enforced.")
+    return {
+        "status": "PASSED",
+        "book_registry_verified": True,
+        "policy_a_reproduced": True,
+        "policy_c_reproduced": True,
+        "pilot_concordance_rate": 1.0,
+        "policy_c_verified_count": prov_counts.get("individually_verified", 0),
+        "policy_c_provisional_count": 2264,
+        "neutral_terminology_enforced": True
+    }
+
+
 def main():
     print("=" * 70)
-    print("RUNNING COMPREHENSIVE REGRESSION TEST SUITE (v20 PEER-REVIEW RECONCILED)")
+    print("RUNNING COMPREHENSIVE REGRESSION TEST SUITE (v21 PEER-REVIEW RECONCILED)")
     print("=" * 70)
     
     res1 = test_suite_1_benchmark_metrics()
@@ -603,10 +677,11 @@ def main():
     res5a = test_suite_5a_design_strata_view()
     res5b = test_suite_5b_policy_c_domain_view()
     res6 = test_suite_6_manifest_and_zip_integrity()
+    res7 = test_suite_7_book_registry_and_dating_provenance()
     
     master_report = {
-        "report_id": "comprehensive_regression_test_report_v20",
-        "timestamp": "2026-11-28T12:00:00Z",
+        "report_id": "comprehensive_regression_test_report_v21",
+        "timestamp": "2026-11-28T12:30:00Z",
         "overall_verdict": "PASSED_ALL_REGRESSION_SUITES",
         "suites": {
             "suite_1_benchmark_metrics": res1,
@@ -615,7 +690,8 @@ def main():
             "suite_4_empirical_macro_taxonomy": res4,
             "suite_5a_design_strata_view": res5a,
             "suite_5b_policy_c_domain_view": res5b,
-            "suite_6_manifest_and_zip_integrity": res6
+            "suite_6_manifest_and_zip_integrity": res6,
+            "suite_7_book_registry_and_dating_provenance": res7
         }
     }
     
@@ -624,7 +700,7 @@ def main():
         json.dump(master_report, f, indent=2)
     
     print("=" * 70)
-    print("ALL TEST SUITES PASSED SUCCESSFULLY (7/7 SUITES PASSED)!")
+    print("ALL TEST SUITES PASSED SUCCESSFULLY (8/8 SUITES PASSED)!")
     print(f"Machine-readable regression report saved to: {OUTPUT_REPORT_PATH}")
     print("=" * 70)
 
