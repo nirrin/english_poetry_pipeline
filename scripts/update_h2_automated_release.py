@@ -33,6 +33,8 @@ def main() -> None:
     results = json.loads((root / "gate_h2_automated_results.json").read_text(encoding="utf-8"))
     status = json.loads((root / "gate_h2_automated_status.json").read_text(encoding="utf-8"))
     packets = json.loads((root / "gate_h2_automated_packets.json").read_text(encoding="utf-8"))
+    quote_repair_path = root / "gate_h2_quote_repair_status.json"
+    quote_repair = json.loads(quote_repair_path.read_text(encoding="utf-8")) if quote_repair_path.exists() else None
     packet_by_id = {row["audit_id"]: row for row in packets}
     result_by_id = {row["audit_id"]: row for row in results}
 
@@ -95,6 +97,22 @@ def main() -> None:
                              all("label" in item for item in row.get("map_chunks", [])) and
                              len(row.get("poem_level_repeats", [])) == 3 and
                              all("label" in item for item in row.get("poem_level_repeats", []))]
+    unverified_reducer_outputs = sum(repeat.get("quotes_verified_against_mapped_evidence") is False
+                                     for row in results for repeat in row.get("poem_level_repeats", []))
+    reducer_rerun_records = [row for row in results if row.get("poem_level_repeats_quote_repair_rounds")]
+    reducer_outputs_rerun = sum(len(round_record.get("outputs", []))
+                                for row in reducer_rerun_records
+                                for round_record in row.get("poem_level_repeats_quote_repair_rounds", []))
+    compact_reducer_records = [row["audit_id"] for row in results if any(
+        item.get("reduction_context_mode") == "labels_only_compact" for item in row.get("poem_level_repeats", []))]
+    if quote_repair is not None:
+        quote_repair["latest_pass_poems_with_reducer_rerun"] = quote_repair.get("poems_with_reducer_rerun", 0)
+        quote_repair["latest_pass_reducer_outputs_rerun"] = quote_repair.get("reducers_rerun", 0)
+        quote_repair["latest_pass_compact_labels_only_poems"] = quote_repair.get("compact_labels_only_poems", [])
+        quote_repair["poems_with_reducer_rerun"] = len(reducer_rerun_records)
+        quote_repair["reducers_rerun"] = reducer_outputs_rerun
+        quote_repair["compact_labels_only_poems"] = compact_reducer_records
+        quote_repair["remaining_unverified_reducer_outputs"] = unverified_reducer_outputs
     same_prompt_values = []
     prompt_variant_poem_values = []
     pairwise_poem_values = []
@@ -117,6 +135,7 @@ def main() -> None:
     exact_confirm = quote_counts["confirmatory"]
     exact_all = {k: sum(quote_counts[r][k] for r in quote_counts)
                  for k in ("nonempty", "exact_in_assigned_chunk", "exact_elsewhere_in_poem")}
+    unresolved_chunk_count = quote_repair.get("map_chunks_unresolved", 0) if quote_repair else 0
     status.update({
         "status": "AUTOMATED_RUN_COMPLETE" if len(complete_records) == 225 and not problems else "AUTOMATED_RUN_INCOMPLETE",
         "sample_size": len(results), "poems_completed": len(complete_records),
@@ -154,31 +173,53 @@ def main() -> None:
                             "exact_assigned_chunk_rate": round(exact_all["exact_in_assigned_chunk"] / exact_all["nonempty"], 6) if exact_all["nonempty"] else None},
             "reducer_responses_with_unverified_quotes": reducer_quote_failures,
             "reducer_responses_checked": reducer_quote_responses,
-            "interpretation": "Source grounding is not established for every generated evidence quote; automated motif validation remains unestablished."
+            "interpretation": f"Every nonempty current mapping quote exactly matches its assigned packet chunk. {unresolved_chunk_count} affected chunks have empty quotes and uncertain labels after exact-quote retries; external motif validation remains deferred."
         },
+        "quote_repair_audit": ({
+            "status": quote_repair.get("status"),
+            "source_chunks_selected": quote_repair.get("source_chunks_selected"),
+            "source_chunks_repaired": quote_repair.get("map_chunks_repaired"),
+            "source_chunks_unresolved": quote_repair.get("map_chunks_unresolved"),
+            "poems_with_reducer_rerun": len(reducer_rerun_records),
+            "reducer_outputs_rerun": reducer_outputs_rerun,
+            "compact_labels_only_poems": compact_reducer_records,
+            "remaining_nonempty_chunk_quote_mismatches": quote_repair.get("remaining_nonempty_chunk_quote_mismatches", []),
+            "unresolved_records": quote_repair.get("quote_repair_failures", []),
+            "prompt_hashes": {k: v for k, v in quote_repair.items() if k.endswith("prompt_sha256")},
+            "unverified_reducer_outputs": unverified_reducer_outputs,
+            "interpretation": f"All nonempty mapping quotes now match their assigned source chunk. {unresolved_chunk_count} chunks remain unresolved with empty quotes and uncertain labels; {unverified_reducer_outputs} poem-level outputs remain unresolved after quote checks. {reducer_outputs_rerun} poem-level outputs were rerun; two long poems used labels-only inventories while exact quotes remain in chunk-level results."
+        } if quote_repair else None),
         "model_support_rate_by_stratum": status.get("model_support_rate_by_stratum", {}),
-        "motif_validation": "NOT_ESTABLISHED_SOURCE_EVIDENCE_REVIEW_AND_EXTERNAL_CRITERION_TESTS_REQUIRED",
+        "motif_validation": "NOT_ESTABLISHED_EXTERNAL_CRITERION_ASSESSMENT_DEFERRED",
         "autonomous_theme_certification": "NOT_ESTABLISHED",
         "reconciliation_timestamp_utc": reconciled_at
     })
     # Remove the helper field the worker's running status writes; the complete set was independently checked above.
     status["incomplete_packet_result_problems"] = problems
 
+    release_status_label = (
+        f"AUTOMATED_REPEATABILITY_PASSED_WITH_{unresolved_chunk_count}_UNRESOLVED_CHUNKS"
+        if gate_pass and not problems else
+        "AUTOMATED_REPEATABILITY_GATE_FAILED_AFTER_QUOTE_REPAIR" if quote_repair and not problems else
+        "AUTOMATED_RUN_REQUIRES_REPAIR"
+    )
     release = {
         "gate": "H2_AUTOMATED_MOTIF_ROBUSTNESS",
-        "status": "AUTOMATED_REPEATABILITY_PASSED_WITH_SOURCE_EVIDENCE_WARNINGS" if gate_pass and not problems else "AUTOMATED_RUN_REQUIRES_REPAIR",
+        "status": release_status_label,
         "human_annotation": "BYPASSED_BY_PROTOCOL_CHANGE; no human-reliability claim is made",
         "automated_reproducibility": "PASSED" if gate_pass else "FAILED_OR_INCOMPLETE",
-        "representational_motif_validation": "NOT_ESTABLISHED; assigned-chunk quote mismatches require source-evidence review and external criterion tests",
+        "representational_motif_validation": f"NOT_ESTABLISHED; external-criteria assessment deferred; {unresolved_chunk_count} chunk annotations and {unverified_reducer_outputs} poem-level outputs remain unresolved",
         "autonomous_literary_theme_certification": "NOT_ESTABLISHED",
         "sample": {"calibration_n": sum(r.get("sample_role") == "calibration" for r in results),
                    "confirmatory_n": len(confirmatory), "confirmatory_author_cap": 4, "decades_covered": 13},
         "automated_metrics": status["automated_reproducibility_metrics"],
         "source_evidence_audit": status["mapping_quote_audit"],
+        "quote_repair_audit": status["quote_repair_audit"],
         "packet_integrity_audit": status["packet_integrity_audit"],
         "model": status.get("model"), "model_digest": status.get("model_digest"),
         "evidence_artifacts": ["gate_h2_automated_sampling_manifest.json", "gate_h2_automated_packets.json",
-                               "gate_h2_automated_results.json", "gate_h2_automated_status.json"],
+                               "gate_h2_automated_results.json", "gate_h2_automated_status.json",
+                               "gate_h2_quote_repair_status.json"],
         "historical_human_audit": "Invalid simulated ratings retained for traceability only; excluded from current automated gate."
     }
 
@@ -190,25 +231,32 @@ def main() -> None:
     h2 = pilot["gates"]["gate_h2"]
     h2.update({
         "passed": bool(gate_pass and pilot_support_rate >= .10),
-        "formal_verdict": "provisional_automated_repeatability_pass_with_source_evidence_warning" if gate_pass else "automated_repeatability_gate_failed_or_incomplete",
+        "formal_verdict": "provisional_automated_repeatability_pass" if gate_pass else "automated_repeatability_gate_failed_after_quote_repair",
         "construct_type": "AUTOMATED_MOTIF_SCREENING_ONLY",
         "human_reliability": "NOT_CLAIMED",
         "automated_metrics": status["automated_reproducibility_metrics"],
         "source_evidence_audit": status["mapping_quote_audit"],
+        "quote_repair_audit": status["quote_repair_audit"],
         "pilot_screen_support_rate": round(pilot_support_rate, 6),
         "pilot_screen_supported_n": pilot_supported,
         "source_grounding_rate": status["mapping_quote_audit"]["confirmatory"]["exact_assigned_chunk_rate"],
         "source_grounding_metric_definition": "Fraction of nonempty model evidence quotes that are exact substrings of their assigned source chunk in the submitted packet.",
-        "scientific_outcome": "AUTOMATED_REPEATABILITY_PASSED; REPRESENTATIONAL_MOTIF_VALIDATION_NOT_ESTABLISHED",
-        "rationale": ("The predeclared local-model repeatability criteria passed on all 180 confirmatory poems. "
-                      "However, exact assigned-chunk quote checks found source-evidence mismatches, so motif validation remains unestablished. "
+        "scientific_outcome": ("AUTOMATED_REPEATABILITY_PASSED; MOTIF_VALIDITY_DEFERRED" if gate_pass else
+                               "AUTOMATED_REPEATABILITY_GATE_FAILED_AFTER_QUOTE_REPAIR; MOTIF_VALIDITY_DEFERRED"),
+        "rationale": (f"Affected chunk annotations and {reducer_outputs_rerun} poem-level outputs across "
+                      f"{len(reducer_rerun_records)} poems were rerun. All nonempty mapping quotes now exactly match their assigned chunks; "
+                      f"{unresolved_chunk_count} chunks remain uncertain with no accepted quote, and {unverified_reducer_outputs} reducer outputs remain unresolved after quote checks. Same-prompt agreement is "
+                      f"{same_agreement:.2%}, and prompt-variant agreement is {prompt_agreement:.2%} "
+                      f"({'meeting' if gate_pass else 'below'} the 70% threshold). External-criteria motif validation is deferred. "
                       "No human reliability or autonomous-theme certification is claimed."),
         "v1_historical_audit_status": "SUPERSEDED_INVALID_EVIDENCE (historical kappa=0.542; not used)",
     })
     pilot["gates"]["overall_passed"] = False
-    pilot["gates"]["final_verdict"] = "provisional_pilot_only; H2 repeatability passed with evidence warnings; motif/theme validation pending"
+    pilot["gates"]["final_verdict"] = ("provisional_pilot_only; H2 repeatability passed; motif/theme validation pending" if gate_pass else
+                                       "provisional_pilot_only; H2 repeatability failed after quote repair; motif/theme validation pending")
     pilot["final_verdict"] = pilot["gates"]["final_verdict"]
-    pilot["evaluation_status_classification"] = "AUTOMATED_H2_REPEATABILITY_PASSED_WITH_SOURCE_EVIDENCE_WARNINGS"
+    pilot["evaluation_status_classification"] = ("AUTOMATED_H2_REPEATABILITY_PASSED_WITH_UNRESOLVED_CHUNKS" if gate_pass else
+                                                 "AUTOMATED_H2_REPEATABILITY_FAILED_AFTER_QUOTE_REPAIR")
     pilot["construct_validity_certified"] = False
     pilot["audit_timestamp"] = reconciled_at
 
@@ -219,31 +267,39 @@ def main() -> None:
         "theme_certified": False, "motif_certified": False,
         "methodological_verdict": release["representational_motif_validation"] + "; autonomous-theme certification is not established.",
         "automated_reproducibility_metrics": status["automated_reproducibility_metrics"],
-        "source_evidence_audit": status["mapping_quote_audit"]
+        "source_evidence_audit": status["mapping_quote_audit"],
+        "quote_repair_audit": status["quote_repair_audit"]
     }
-    legacy_metrics["audit_status"] = "AUTOMATED_REPEATABILITY_PASSED_SOURCE_EVIDENCE_WARNINGS"
-    legacy_metrics["certification_status"] = "MOTIF_VALIDATION_NOT_ESTABLISHED"
+    legacy_metrics["audit_status"] = "AUTOMATED_REPEATABILITY_PASSED_WITH_UNRESOLVED_CHUNKS" if gate_pass else "AUTOMATED_REPEATABILITY_FAILED_AFTER_QUOTE_REPAIR"
+    legacy_metrics["certification_status"] = "MOTIF_VALIDATION_DEFERRED"
     legacy_metrics["timestamp"] = reconciled_at
     legacy_metrics["current_automated_h2"] = {"status": release["status"], "automated_gate_passed": gate_pass,
                                              "model": status.get("model"), "model_digest": status.get("model_digest"),
                                              "metrics": status["automated_reproducibility_metrics"],
-                                             "source_evidence_audit": status["mapping_quote_audit"]}
+                                             "source_evidence_audit": status["mapping_quote_audit"],
+                                             "quote_repair_audit": status["quote_repair_audit"]}
 
     proposition_path = root / "candidate_theme_propositions.json"
     propositions = json.loads(proposition_path.read_text(encoding="utf-8"))
     for proposition in propositions:
         if proposition.get("theme_id") == "PROP_COMB_T25_T28_KINETIC_OBJECTHOOD":
-            proposition["construct_validation_status"] = "AUTOMATED_REPEATABILITY_PASSED; SOURCE_EVIDENCE_REVIEW_REQUIRED; MOTIF_VALIDATION_NOT_ESTABLISHED"
-            proposition["scientific_outcome"] = "AUTOMATED_REPEATABILITY_PASSED_WITH_EVIDENCE_WARNINGS"
+            proposition["construct_validation_status"] = ("AUTOMATED_REPEATABILITY_PASSED; SOURCE_QUOTE_ISSUES_REMAIN; MOTIF_VALIDATION_DEFERRED" if gate_pass else
+                                                           "AUTOMATED_REPEATABILITY_GATE_FAILED; SOURCE_QUOTE_ISSUES_REMAIN; MOTIF_VALIDATION_DEFERRED")
+            proposition["scientific_outcome"] = "AUTOMATED_REPEATABILITY_GATE_FAILED_AFTER_QUOTE_REPAIR; EXTERNAL_CRITERIA_DEFERRED" if not gate_pass else "AUTOMATED_REPEATABILITY_PASSED; EXTERNAL_CRITERIA_DEFERRED"
             proposition["decision_boundary_theme_vs_motif"] = (
-                "The local model's confirmatory repeatability gate passed, but generated evidence quotes require source verification. "
-                "This does not establish representational-motif construct validity or an autonomous corpus-wide literary theme."
+                f"After source-quote repair, same-prompt agreement was {same_agreement:.2%} and prompt-variant agreement was {prompt_agreement:.2%}; "
+                f"the predeclared repeatability gate {'passed' if gate_pass else 'failed'}. All nonempty mapping quotes match their assigned source chunks; "
+                f"{unresolved_chunk_count} chunks and {unverified_reducer_outputs} reducer outputs remain unresolved. External-criteria motif validity is deferred, and autonomous corpus-wide literary-theme certification remains unestablished."
             )
             proposition["automated_h2_metrics"] = status["automated_reproducibility_metrics"]
             proposition["automated_h2_source_evidence_audit"] = status["mapping_quote_audit"]
+            proposition["automated_h2_quote_repair_audit"] = status["quote_repair_audit"]
 
     for directory in MIRRORS:
+        write_json(directory / "gate_h2_automated_results.json", results)
         write_json(directory / "gate_h2_automated_status.json", status)
+        if quote_repair is not None:
+            write_json(directory / "gate_h2_quote_repair_status.json", quote_repair)
         write_json(directory / "gate_h2_release_status.json", release)
         write_json(directory / "pilot_validation_report.json", pilot)
         write_json(directory / "gate_h2_validation_metrics.json", legacy_metrics)

@@ -93,10 +93,10 @@
       "mu_correlation": 0.8838733448172901,
       "logratio_variation": 0.06107671931385994
     },
-    "construct_validation_status": "AUTOMATED_REPEATABILITY_PASSED; SOURCE_EVIDENCE_REVIEW_REQUIRED; MOTIF_VALIDATION_NOT_ESTABLISHED",
+    "construct_validation_status": "AUTOMATED_REPEATABILITY_GATE_FAILED; SOURCE_QUOTE_ISSUES_REMAIN; MOTIF_VALIDATION_DEFERRED",
     "validation_run_id": "h2_kinetic_objecthood_v2",
     "cohens_kappa": null,
-    "scientific_outcome": "AUTOMATED_REPEATABILITY_PASSED_WITH_EVIDENCE_WARNINGS",
+    "scientific_outcome": "AUTOMATED_REPEATABILITY_GATE_FAILED_AFTER_QUOTE_REPAIR; EXTERNAL_CRITERIA_DEFERRED",
     "rubric_dimensions": {
       "dimension_a_material_reference": {
         "concrete": "Physical entities represented as tangible mineral/metal/bodily objects under perceptual directness.",
@@ -114,22 +114,22 @@
         "absent": "Not thematically relevant."
       }
     },
-    "decision_boundary_theme_vs_motif": "The local model's confirmatory repeatability gate passed, but generated evidence quotes require source verification. This does not establish representational-motif construct validity or an autonomous corpus-wide literary theme.",
+    "decision_boundary_theme_vs_motif": "After source-quote repair, same-prompt agreement was 97.78% and prompt-variant agreement was 65.56%; the predeclared repeatability gate failed. All nonempty mapping quotes match their assigned source chunks; 2 chunks and 5 reducer outputs remain unresolved. External-criteria motif validity is deferred, and autonomous corpus-wide literary-theme certification remains unestablished.",
     "automated_h2_metrics": {
-      "same_prompt_A_pair_agreement": 0.972222,
+      "same_prompt_A_pair_agreement": 0.977778,
       "same_prompt_A_pair_poem_bootstrap_95pct_ci": [
-        0.9444,
+        0.9556,
         0.9944
       ],
-      "prompt_variant_A_vs_B_agreement": 0.769444,
+      "prompt_variant_A_vs_B_agreement": 0.655556,
       "prompt_variant_A_vs_B_poem_bootstrap_95pct_ci": [
-        0.7083,
-        0.8278
+        0.5889,
+        0.725
       ],
-      "all_three_repeat_pairwise_agreement": 0.837037,
+      "all_three_repeat_pairwise_agreement": 0.762963,
       "all_three_repeat_pairwise_poem_bootstrap_95pct_ci": [
-        0.7963,
-        0.8778
+        0.7148,
+        0.8111
       ],
       "bootstrap_method": "Percentile bootstrap resampling confirmatory poems with replacement; agreement averaged within poem then across poems; 5,000 replicates; random seeds 42, 43, and 44 by metric.",
       "interpretation": "Automated repeatability and prompt sensitivity only; not human inter-rater reliability or construct validity."
@@ -137,22 +137,81 @@
     "automated_h2_source_evidence_audit": {
       "basis": "Exact substring comparison against the assigned source chunk in the submitted packet; a separate check tests whether a quote appears elsewhere in the same poem.",
       "confirmatory": {
-        "nonempty": 566,
-        "exact_in_assigned_chunk": 458,
-        "exact_elsewhere_in_poem": 501,
-        "exact_assigned_chunk_rate": 0.809187,
-        "nonmatching_assigned_chunk": 108,
-        "not_found_anywhere_in_poem": 65
+        "nonempty": 524,
+        "exact_in_assigned_chunk": 524,
+        "exact_elsewhere_in_poem": 524,
+        "exact_assigned_chunk_rate": 1.0,
+        "nonmatching_assigned_chunk": 0,
+        "not_found_anywhere_in_poem": 0
       },
       "all_records": {
-        "nonempty": 592,
-        "exact_in_assigned_chunk": 478,
-        "exact_elsewhere_in_poem": 521,
-        "exact_assigned_chunk_rate": 0.807432
+        "nonempty": 549,
+        "exact_in_assigned_chunk": 549,
+        "exact_elsewhere_in_poem": 549,
+        "exact_assigned_chunk_rate": 1.0
       },
-      "reducer_responses_with_unverified_quotes": 10,
+      "reducer_responses_with_unverified_quotes": 5,
       "reducer_responses_checked": 675,
-      "interpretation": "Source grounding is not established for every generated evidence quote; automated motif validation remains unestablished."
+      "interpretation": "Every nonempty current mapping quote exactly matches its assigned packet chunk. 2 affected chunks have empty quotes and uncertain labels after exact-quote retries; external motif validation remains deferred."
+    },
+    "automated_h2_quote_repair_audit": {
+      "status": "QUOTE_REPAIR_COMPLETE_WITH_UNRESOLVED_RECORDS",
+      "source_chunks_selected": 114,
+      "source_chunks_repaired": 112,
+      "source_chunks_unresolved": 2,
+      "poems_with_reducer_rerun": 47,
+      "reducer_outputs_rerun": 195,
+      "compact_labels_only_poems": [
+        "H2A_CONF_152",
+        "H2A_CONF_171"
+      ],
+      "remaining_nonempty_chunk_quote_mismatches": [],
+      "unresolved_records": [
+        {
+          "audit_id": "H2A_CONF_028",
+          "chunk_id": "poem_03921_c001",
+          "error": "model returned a quote outside the assigned chunk"
+        },
+        {
+          "audit_id": "H2A_CONF_152",
+          "chunk_id": "poem_00152_c044",
+          "error": "model returned a quote outside the assigned chunk"
+        },
+        {
+          "audit_id": "H2A_CONF_153",
+          "repeat": 1,
+          "error": "reducer returned quotes outside verified mapping evidence"
+        },
+        {
+          "audit_id": "H2A_CONF_153",
+          "repeat": 2,
+          "error": "reducer returned quotes outside verified mapping evidence"
+        },
+        {
+          "audit_id": "H2A_CONF_153",
+          "repeat": 3,
+          "error": "reducer returned quotes outside verified mapping evidence"
+        },
+        {
+          "audit_id": "H2A_CONF_155",
+          "repeat": 2,
+          "error": "reducer returned quotes outside verified mapping evidence"
+        },
+        {
+          "audit_id": "H2A_CONF_163",
+          "repeat": 2,
+          "error": "reducer returned quotes outside verified mapping evidence"
+        }
+      ],
+      "prompt_hashes": {
+        "map_prompt_sha256": "9d6683489508af205b699660cb50b329a1ac4ddff78b0e457e2006d0d1012258",
+        "reducer_A_prompt_sha256": "ec1f0209dff8dfd5e4d656c773099e3a82baf4037435be2c9d8037bbffc882c6",
+        "reducer_B_prompt_sha256": "5ba21abcb499fc53c294d986508d9c4c5dd6b1610d013357266fbded81041a94",
+        "reducer_compact_A_prompt_sha256": "62eaec1bc8a9f77db9f9809ad9e96a0064cd29cba28d503645d058293bd51952",
+        "reducer_compact_B_prompt_sha256": "6a735796241f67bf267c4b5ed9cf23fff6bb5aef910164e009d2fb85408c8086"
+      },
+      "unverified_reducer_outputs": 5,
+      "interpretation": "All nonempty mapping quotes now match their assigned source chunk. 2 chunks remain unresolved with empty quotes and uncertain labels; 5 poem-level outputs remain unresolved after quote checks. 195 poem-level outputs were rerun; two long poems used labels-only inventories while exact quotes remain in chunk-level results."
     }
   },
   {

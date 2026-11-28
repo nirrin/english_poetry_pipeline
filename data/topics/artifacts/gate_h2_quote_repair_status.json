@@ -1,0 +1,67 @@
+{
+  "status": "QUOTE_REPAIR_COMPLETE_WITH_UNRESOLVED_RECORDS",
+  "model": "qwen2.5:14b",
+  "map_prompt_sha256": "9d6683489508af205b699660cb50b329a1ac4ddff78b0e457e2006d0d1012258",
+  "map_retry_suffix_sha256": "1de58185249a80e4b5a0762a233193d1ac3da5284b2e57eb48312a7688e9ad01",
+  "reducer_A_prompt_sha256": "ec1f0209dff8dfd5e4d656c773099e3a82baf4037435be2c9d8037bbffc882c6",
+  "reducer_B_prompt_sha256": "5ba21abcb499fc53c294d986508d9c4c5dd6b1610d013357266fbded81041a94",
+  "reducer_compact_A_prompt_sha256": "62eaec1bc8a9f77db9f9809ad9e96a0064cd29cba28d503645d058293bd51952",
+  "reducer_compact_B_prompt_sha256": "6a735796241f67bf267c4b5ed9cf23fff6bb5aef910164e009d2fb85408c8086",
+  "source_chunks_selected": 114,
+  "poems_with_reducer_rerun": 47,
+  "compact_labels_only_poems": [
+    "H2A_CONF_152",
+    "H2A_CONF_171"
+  ],
+  "map_chunks_repaired": 112,
+  "map_chunks_unresolved": 2,
+  "reducers_rerun": 195,
+  "quote_repair_failures": [
+    {
+      "audit_id": "H2A_CONF_028",
+      "chunk_id": "poem_03921_c001",
+      "error": "model returned a quote outside the assigned chunk"
+    },
+    {
+      "audit_id": "H2A_CONF_152",
+      "chunk_id": "poem_00152_c044",
+      "error": "model returned a quote outside the assigned chunk"
+    },
+    {
+      "audit_id": "H2A_CONF_153",
+      "repeat": 1,
+      "error": "reducer returned quotes outside verified mapping evidence"
+    },
+    {
+      "audit_id": "H2A_CONF_153",
+      "repeat": 2,
+      "error": "reducer returned quotes outside verified mapping evidence"
+    },
+    {
+      "audit_id": "H2A_CONF_153",
+      "repeat": 3,
+      "error": "reducer returned quotes outside verified mapping evidence"
+    },
+    {
+      "audit_id": "H2A_CONF_155",
+      "repeat": 2,
+      "error": "reducer returned quotes outside verified mapping evidence"
+    },
+    {
+      "audit_id": "H2A_CONF_163",
+      "repeat": 2,
+      "error": "reducer returned quotes outside verified mapping evidence"
+    }
+  ],
+  "claim_scope": "source-evidence correction and automated repeatability only",
+  "last_completed_reducer_poem": "H2A_CONF_172",
+  "remaining_nonempty_chunk_quote_mismatches": [],
+  "remaining_unverified_reducer_outputs": 5,
+  "repaired_results_sha256": "86aecc4b47f419ff5d9109532c57b66c052e259c086cc56fc05462c61337c0ec",
+  "latest_pass_poems_with_reducer_rerun": 47,
+  "latest_pass_reducer_outputs_rerun": 195,
+  "latest_pass_compact_labels_only_poems": [
+    "H2A_CONF_152",
+    "H2A_CONF_171"
+  ]
+}

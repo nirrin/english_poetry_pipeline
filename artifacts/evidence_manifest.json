@@ -3,7 +3,7 @@
     "title": "Master Topic Discovery Evidence Manifest",
     "run_id": "exp_run_20261127_canonical",
     "created_at": "2026-11-27T15:54:27.067825+00:00",
-    "total_artifacts_count": 56,
+    "total_artifacts_count": 57,
     "distribution_package_path": "/var/home/nir/Downloads/topic_discovery_report/artifacts/",
     "reproducibility_statement": "All evidence files listed herein are deterministically generated from the canonical corpus and model checkpoints specified in experiment_manifest.json.",
     "generated_at": "2026-11-28T12:00:00Z",
@@ -12,7 +12,7 @@
     "h2_automated_run": {
       "model": "qwen2.5:14b",
       "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
-      "reconciled_at": "2026-11-28T22:02:29+00:00",
+      "reconciled_at": "2026-11-28T23:10:13+00:00",
       "claim_scope": "automated repeatability only; no human-reliability claim"
     }
   },
@@ -338,13 +338,13 @@
     },
     {
       "filename": "candidate_theme_propositions.json",
-      "sha256": "b84e4f68ee8f4c6bdcba19b19aa88077fc35f4e16481f6615c67092160c801f7",
-      "file_size_bytes": 9444,
+      "sha256": "968d9a231861242972fcec96e6d61632d390652ca8be78623666dc166e107825",
+      "file_size_bytes": 12268,
       "record_or_row_count": 6,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 9444,
-      "size_bytes": 9444,
+      "bytes": 12268,
+      "size_bytes": 12268,
       "status": "verified"
     },
     {
@@ -371,13 +371,13 @@
     },
     {
       "filename": "pilot_validation_report.json",
-      "sha256": "67158f1417d1fa33d9067766665d4714779efedb845b78598ace26ef1ac41771",
-      "file_size_bytes": 8795,
+      "sha256": "9cbc9073ceed3af982b5ea9d7de51ebbd800b1e6bd896452aeb64621b7f4f366",
+      "file_size_bytes": 11706,
       "record_or_row_count": 11,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 8795,
-      "size_bytes": 8795,
+      "bytes": 11706,
+      "size_bytes": 11706,
       "status": "verified"
     },
     {
@@ -565,10 +565,10 @@
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
       "type": "evidence_artifact",
-      "sha256": "0622db0668f61cb4ad2e2176a87dbda11f38db54c1e1ad86ee2ee9f7a3960cb6",
-      "bytes": 7889,
-      "file_size_bytes": 7889,
-      "size_bytes": 7889,
+      "sha256": "5deb12959fa7778a8f598e82257e9e23380be23af010cf63b1929a393147ce69",
+      "bytes": 13143,
+      "file_size_bytes": 13143,
+      "size_bytes": 13143,
       "status": "verified"
     },
     {
@@ -609,44 +609,56 @@
     },
     {
       "filename": "gate_h2_automated_results.json",
-      "sha256": "5a0c2b24789f79bca57f70d4bf5e794f440b77deb87a28862f7cccefe8c1aff8",
-      "file_size_bytes": 1875399,
+      "sha256": "86aecc4b47f419ff5d9109532c57b66c052e259c086cc56fc05462c61337c0ec",
+      "file_size_bytes": 2376408,
       "record_or_row_count": 225,
       "schema_version": "h2_automated_v1",
       "run_id": "h2_qwen25_14b_20261128",
-      "bytes": 1875399,
-      "size_bytes": 1875399,
+      "bytes": 2376408,
+      "size_bytes": 2376408,
       "status": "verified",
       "description": "local-model automated annotations"
     },
     {
       "filename": "gate_h2_automated_status.json",
-      "sha256": "1911640bd8c9b95c97a47575f9b6f05bbd224dda91276f98a1bd8227eb64c55d",
-      "file_size_bytes": 3782,
+      "sha256": "4c1bc4cd9c96c25e1c311c3d6b269b1808710a431a0d100e13a1430fda533256",
+      "file_size_bytes": 6291,
       "record_or_row_count": 1,
       "schema_version": "h2_automated_v1",
       "run_id": "h2_qwen25_14b_20261128",
-      "bytes": 3782,
-      "size_bytes": 3782,
+      "bytes": 6291,
+      "size_bytes": 6291,
       "status": "verified",
       "description": "local-model repeatability and evidence audit status"
     },
     {
       "filename": "gate_h2_release_status.json",
-      "sha256": "a810886044b4c0f09eecd0dd013789c39d3f732ec57862f6aef12fa7cf8138ab",
-      "file_size_bytes": 3053,
+      "sha256": "45c12fc69acd9ed94706c56e1b54af8822d4dfa0b2ee9bad5682c71be37f373c",
+      "file_size_bytes": 5627,
       "record_or_row_count": 1,
       "schema_version": "h2_automated_v1",
       "run_id": "h2_qwen25_14b_20261128",
-      "bytes": 3053,
-      "size_bytes": 3053,
+      "bytes": 5627,
+      "size_bytes": 5627,
       "status": "verified",
       "description": "reconciled H2 release status"
+    },
+    {
+      "filename": "gate_h2_quote_repair_status.json",
+      "sha256": "40fb7deb83819c656202680bb6877bd23e79cf86c6a968d70f0e4365e0a9a7dc",
+      "file_size_bytes": 2452,
+      "record_or_row_count": 1,
+      "schema_version": "h2_automated_v1",
+      "run_id": "h2_qwen25_14b_20261128",
+      "bytes": 2452,
+      "size_bytes": 2452,
+      "status": "verified",
+      "description": "targeted quote repair and affected summary rerun audit"
     }
   ],
   "manifest_version": "v20.0_peer_review_reconciled",
-  "verification_timestamp": "2026-11-28T22:02:29+00:00",
-  "total_artifacts": 56,
-  "artifact_count": 56,
+  "verification_timestamp": "2026-11-28T23:10:13+00:00",
+  "total_artifacts": 57,
+  "artifact_count": 57,
   "verification_status": "PASS"
 }

@@ -2194,6 +2194,26 @@ def generate_consolidated_hub() -> None:
     detm_gallery_count = sum(1 for info in embedded_svgs.values() if info.get('pipeline_key') == 'detm')
     diag_gallery_count = sum(1 for info in embedded_svgs.values() if info.get('pipeline_key') == 'diagnostics')
 
+    h2_status_path = TOPICS_DIR / "artifacts/gate_h2_automated_status.json"
+    h2_status = json.loads(h2_status_path.read_text(encoding="utf-8")) if h2_status_path.exists() else {}
+    h2_metrics = h2_status.get("automated_reproducibility_metrics", {})
+    h2_quote_audit = h2_status.get("mapping_quote_audit", {}).get("confirmatory", {})
+    h2_repair_audit = h2_status.get("quote_repair_audit", {})
+    h2_pass = bool(h2_status.get("automated_gate_passed"))
+    h2_summary = (
+        "The prior human-rater scores were simulated and are invalid for human-reliability claims. "
+        f"The local Qwen2.5 14B run covered 45 calibration and {h2_status.get('completed_confirmatory_poems', 0)} confirmatory poems across all 13 decades. "
+        f"Same-prompt agreement was {100 * h2_metrics.get('same_prompt_A_pair_agreement', 0):.2f}%; "
+        f"prompt-variant agreement was {100 * h2_metrics.get('prompt_variant_A_vs_B_agreement', 0):.2f}% "
+        f"({'meeting' if h2_pass else 'below'} the predeclared 70% prompt-variant threshold). "
+        f"Quote repair re-evaluated {h2_repair_audit.get('source_chunks_repaired', 0)} chunks; "
+        f"{h2_repair_audit.get('source_chunks_unresolved', 0)} remain unresolved. "
+        f"{h2_status.get('mapping_quote_audit', {}).get('reducer_responses_with_unverified_quotes', 0)} poem-level summaries remain unresolved on quote checks. "
+        f"All {h2_quote_audit.get('exact_in_assigned_chunk', 0)} nonempty confirmatory mapping quotes exactly match their assigned chunks. "
+        "This is automated repeatability only, not human reliability. External-criteria motif validation is deferred, "
+        "and autonomous-theme certification remains unestablished."
+    )
+
     # 5. Master HTML Template
     master_html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -5769,7 +5789,7 @@ def generate_consolidated_hub() -> None:
                       <td style="padding: 4px 6px; font-weight: 600;">Automated Motif Robustness Gate (H2)</td>
                       <td style="padding: 4px 6px;">
                         <p style="margin: 0 0 6px 0;"><strong>Reconciled 13-Decade Pilot Prevalence Trajectory:</strong> Stratified sample (N=139 poems across 56 authors, stored inclusion probabilities &pi;<sub>i</sub> = n<sub>h</sub>/N<sub>h</sub>, survey sampling weights): evaluated against compound signature terms (PROP_COMB_T25_T28_KINETIC_OBJECTHOOD), finding 41 supported (29.5%), 37 partial (26.6%), and 61 unsupported (43.9%) poems (mean extent = 0.2788) with 100% visible tokens in passage quotes. Dual decadal views provided: (1) <strong>Design-Stratum View</strong> (<a href="artifacts/pilot_prevalence_trajectory_design_strata.csv" style="color: #38bdf8;">pilot_prevalence_trajectory_design_strata.csv</a>), reconciling directly to the 8,064-poem sampling frame; and (2) <strong>Policy C Historical Domain View</strong> (<a href="artifacts/pilot_prevalence_trajectory_policy_c.csv" style="color: #38bdf8;">pilot_prevalence_trajectory_policy_c.csv</a>), using survey weights, H&aacute;jek ratio estimation, and Kish effective sample sizes (noting sparse domains such as 1800s, 1810s, 1850s, and 1900s have unavailable Wald normal CIs and cannot support strong trend claims). Unified dataset in <a href="artifacts/pilot_prevalence_trajectory.csv" style="color: #38bdf8;">pilot_prevalence_trajectory.csv</a>. Itemized evaluations in <a href="artifacts/pilot_validation_poem_evaluations.json" style="color: #38bdf8;">pilot_validation_poem_evaluations.json</a> &amp; <a href="artifacts/pilot_validation_poem_evaluations.csv" style="color: #38bdf8;">.csv</a>. Full corpus dating registry in <a href="artifacts/full_corpus_dating_policy_c_registry.parquet" style="color: #38bdf8;">full_corpus_dating_policy_c_registry.parquet</a>.</p>
-                        <p style="margin: 0 0 6px 0;"><strong>Automated H2 Motif Robustness Gate:</strong> The prior human-rater scores were simulated and are invalid for human-reliability claims. The local Qwen2.5 14B run completed 45 calibration and 180 author-capped confirmatory poems across all 13 decades. Same-prompt agreement was 97.22%; prompt-variant agreement was 76.94%, passing the predeclared model-repeatability thresholds. This is automated repeatability only, not human reliability or motif validation. Source review found 458 of 566 nonempty confirmatory mapping quotes (80.92%) exactly in their assigned chunk; 65 were absent from the poem packet. Motif validation and autonomous-theme certification remain unestablished pending evidence review and external criterion checks. See <a href="artifacts/gate_h2_release_status.json">release status</a> and <a href="artifacts/gate_h2_automated_status.json">automated gate status</a>.</p>
+                        <p style="margin: 0 0 6px 0;"><strong>Automated H2 Motif Robustness Gate:</strong> {h2_summary} See <a href="artifacts/gate_h2_release_status.json">release status</a>, <a href="artifacts/gate_h2_automated_status.json">automated gate status</a>, and <a href="artifacts/gate_h2_quote_repair_status.json">quote-repair audit</a>.</p>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; font-size: 11px;">
                           <a href="artifacts/gate_h2_blind_human_audit_report_v2.json" download style="color: #38bdf8; text-decoration: underline;">Audit Report v2 (JSON)</a>
                           <a href="artifacts/gate_h2_validation_metrics.json" download style="color: #38bdf8; text-decoration: underline;">Validation Metrics (JSON)</a>
@@ -8095,9 +8115,12 @@ def generate_consolidated_hub() -> None:
 
     downloads_mirror = Path("/var/home/nir/Downloads/english_poetry_index.html")
     if downloads_mirror.parent.exists():
-        logger.info("Mirroring index portal to %s...", downloads_mirror)
-        with open(downloads_mirror, "w", encoding="utf-8") as f:
-            f.write(master_html)
+        try:
+            logger.info("Mirroring index portal to %s...", downloads_mirror)
+            with open(downloads_mirror, "w", encoding="utf-8") as f:
+                f.write(master_html)
+        except OSError as exc:
+            logger.warning("Skipping unavailable Downloads mirror %s: %s", downloads_mirror, exc)
 
     size_mb = INDEX_OUTPUT.stat().st_size / (1024 * 1024)
     logger.info("Master Consolidated Portfolio Hub successfully generated: %.2f MB (Zero dependencies).", size_mb)

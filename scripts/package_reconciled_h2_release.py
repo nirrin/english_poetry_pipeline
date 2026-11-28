@@ -20,6 +20,7 @@ NEW_H2_FILES = [
     ("gate_h2_automated_packets.json", "full contextual annotation packet set", 225),
     ("gate_h2_automated_results.json", "local-model automated annotations", 225),
     ("gate_h2_automated_status.json", "local-model repeatability and evidence audit status", 1),
+    ("gate_h2_quote_repair_status.json", "targeted quote repair and affected summary rerun audit", 1),
     ("gate_h2_release_status.json", "reconciled H2 release status", 1),
 ]
 
