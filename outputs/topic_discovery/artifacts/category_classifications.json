@@ -77,8 +77,8 @@
     "6": {
       "macro_id": 6,
       "canonical_title": "Spiritual Devotion, Prayer & Folk Hymns",
-      "short_title": "Seasonal Pastoral & Arboreal",
-      "subtitle": "Orchards & Arboreal Lyric",
+      "short_title": "Spiritual Devotion & Prayer",
+      "subtitle": "Folk Hymns & Sacred Piety",
       "category_type": "motif_imagery",
       "eligible_for_combinational_theme": false,
       "is_author_idiolect_suspect": false,
@@ -89,8 +89,8 @@
     "7": {
       "macro_id": 7,
       "canonical_title": "Romantic Love, Youth & Amorous Lyricism",
-      "short_title": "Nocturne & Mountain Sublime",
-      "subtitle": "Cosmos & Waterways",
+      "short_title": "Romantic Love & Youth",
+      "subtitle": "Amorous Lyricism & Desire",
       "category_type": "setting_subject",
       "eligible_for_combinational_theme": false,
       "is_author_idiolect_suspect": false,
@@ -125,8 +125,8 @@
     "10": {
       "macro_id": 10,
       "canonical_title": "Mountain Roads, Alpine Travel & Homeward Paths",
-      "short_title": "Romantic Passion & Roses",
-      "subtitle": "Aesthetic Amorous Lyricism",
+      "short_title": "Mountain Roads & Travel",
+      "subtitle": "Alpine Paths & Homeward Journey",
       "category_type": "thematic_candidate",
       "eligible_for_combinational_theme": true,
       "is_author_idiolect_suspect": false,
@@ -161,8 +161,8 @@
     "13": {
       "macro_id": 13,
       "canonical_title": "Seasonal Nature, Flora, Avian Life & Vernal Cycles",
-      "short_title": "Sacred Devotion & Calvary Faith",
-      "subtitle": "Italianate Sonnets & Sacred Piety",
+      "short_title": "Seasonal Nature & Flora",
+      "subtitle": "Avian Life & Vernal Cycles",
       "category_type": "substantive_theme",
       "eligible_for_combinational_theme": true,
       "is_author_idiolect_suspect": false,

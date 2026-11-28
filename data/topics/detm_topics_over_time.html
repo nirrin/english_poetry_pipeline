@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D-ETM Longitudinal Thematic Trajectories (1798–1929)</title>
+  <style>
+    :root {
+      --bg-base: #0A0E1A;
+      --bg-surface: #161b22;
+      --bg-card: #21262d;
+      --border-subtle: #30363d;
+      --border-accent: #388bfd;
+      --text-main: #c9d1d9;
+      --text-bright: #f0f6fc;
+      --text-dim: #8b949e;
+      --accent: #58a6ff;
+      --accent-green: #3fb950;
+      --accent-purple: #bc8cff;
+      --accent-orange: #f0883e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    /* TOP NAVIGATION */
+    .top-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .back-btn:hover {
+      background: var(--border-accent);
+      color: #fff;
+      border-color: var(--border-accent);
+    }
+    .title-group h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-bright);
+      margin: 0;
+    }
+    .title-group p {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin: 0;
+    }
+    .stats-badges {
+      display: flex;
+      gap: 12px;
+    }
+    .stat-pill {
+      background: #1f2937;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: var(--text-bright);
+    }
+    .stat-pill strong {
+      color: var(--accent);
+    }
+
+    /* MAIN APP LAYOUT */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      height: calc(100vh - 65px);
+      overflow: hidden;
+    }
+
+    /* LEFT CHART AREA */
+    .chart-container {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      background: var(--bg-base);
+    }
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .chart-header h2 {
+      font-size: 16px;
+      color: var(--text-bright);
+      font-weight: 600;
+    }
+    .chart-controls {
+      display: flex;
+      gap: 8px;
+    }
+    .chart-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-dim);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chart-btn:hover {
+      color: var(--text-bright);
+      border-color: var(--accent);
+    }
+    .svg-wrapper {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      padding: 12px;
+      min-height: 580px;
+    }
+    svg {
+      width: 100%;
+      height: 580px;
+      display: block;
+      cursor: crosshair;
+    }
+
+    /* RIGHT LEGEND SIDEBAR */
+    .legend-sidebar {
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+    .legend-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: #1c2128;
+    }
+    .legend-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-bright);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .legend-count {
+      font-size: 12px;
+      color: var(--accent);
+      background: #388bfd22;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 7px 12px;
+      color: var(--text-bright);
+      font-size: 12px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px #58a6ff33;
+    }
+    .filter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover {
+      color: #fff;
+      background: #30363d;
+      border-color: var(--text-dim);
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .legend-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .legend-item {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .legend-item:hover {
+      background: #1c2128;
+      border-color: var(--accent);
+      transform: translateX(-2px);
+    }
+    .legend-item.spotlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 8px #58a6ff44;
+      background: #1c2128;
+    }
+    .legend-item.disabled {
+      opacity: 0.35;
+    }
+    .legend-cb {
+      margin-top: 3px;
+      cursor: pointer;
+      accent-color: var(--accent);
+    }
+    .color-chip {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .legend-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .legend-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-bright);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .legend-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .legend-kws {
+      font-size: 10px;
+      color: #79c0ff;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* TOOLTIP */
+    .chart-tooltip {
+      position: absolute;
+      background: rgba(13, 17, 23, 0.95);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: var(--text-bright);
+      font-size: 12px;
+      pointer-events: none;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      display: none;
+      min-width: 200px;
+    }
+    .tooltip-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .tooltip-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .tooltip-kws {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .legend-sidebar {
+        height: 500px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="nav-left">
+      <a href="index.html#pane-detm" class="back-btn">
+        &larr; Back to Consolidated Hub
+      </a>
+      <div class="title-group">
+        <h1>Dynamic Embedded Topic Model (D-ETM): Longitudinal Thematic Trajectories</h1>
+        <p>Continuous-space diachronic modeling (1798–1929) across 89 English Poets &amp; 13 Decadal Slices</p>
+      </div>
+    </div>
+    <div class="stats-badges">
+      <div class="stat-pill"><strong>30</strong> Dynamic Topics</div>
+      <div class="stat-pill"><strong>13</strong> Decades (T)</div>
+      <div class="stat-pill"><strong>89</strong> Balanced Poets</div>
+      <div class="stat-pill"><strong>w<sub>d</sub></strong> Balanced ELBO</div>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT -->
+  <main class="main-layout">
+
+    <!-- CHART AREA -->
+    <section class="chart-container">
+      <div class="chart-header">
+        <h2 id="chartTitle">Author-Macro-Averaged Decadal Topic Prevalence (Cultural Voice Diversity)</h2>
+        <div class="chart-controls">
+          <div class="perspective-toggle-box" style="display:inline-flex; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:6px; padding:2px; margin-right:8px;">
+            <button id="btnPerspAuthor" class="chart-btn active" style="margin:0; border:none; border-radius:4px;" onclick="setPerspective('author')">🏛️ Cultural Voice</button>
+            <button id="btnPerspMarket" class="chart-btn" style="margin:0; border:none; border-radius:4px;" onclick="setPerspective('market')">📜 Market Volume</button>
+          </div>
+          <button class="chart-btn" onclick="resetZoom()">Reset View</button>
+          <button class="chart-btn" onclick="toggleAll(true)">Show All</button>
+          <button class="chart-btn" onclick="toggleAll(false)">Hide All</button>
+        </div>
+      </div>
+      <div class="svg-wrapper" id="svgWrapper">
+        <svg id="topicsSvg" viewBox="0 0 1000 580"></svg>
+        <div id="tooltip" class="chart-tooltip"></div>
+      </div>
+      <div id="methodNote" style="margin-top: 14px; font-size: 12px; color: var(--text-dim); line-height: 1.6;">
+        <strong>Methodological Note (Cultural Voice Diversity):</strong> Decadal topic prevalence is calculated via <em>two-stage author macro-averaging</em>:
+        chunk-level topic posteriors &theta;<sub>c,k</sub> are first re-aggregated to the poem level by token count,
+        then averaged per author within each decade, and finally averaged equally across all active authors in that decade.
+        Option A Hyperbolic Soft-Saturation (N<sub>eff</sub> = C &sdot; tanh(N/C), C = 50) completely eliminates single-poet volume bias while preserving genuine macro literary evolutions.
+      </div>
+    </section>
+
+    <!-- RIGHT SELECTABLE LEGEND -->
+    <aside class="legend-sidebar">
+      <div class="legend-header">
+        <div class="legend-title">
+          <span>Selectable Topics Legend</span>
+          <span class="legend-count" id="activeCount">30/30 Active</span>
+        </div>
+        <div class="search-box">
+          <input type="text" id="legendSearch" class="search-input" placeholder="Search topics, words, eras..." oninput="filterLegend()">
+        </div>
+        <div class="filter-actions">
+          <button class="filter-btn" onclick="toggleAll(true)">All</button>
+          <button class="filter-btn" onclick="toggleAll(false)">None</button>
+          <button class="filter-btn" onclick="filterPreset('top5')">Top 5</button>
+          <button class="filter-btn" onclick="filterPreset('romantic')">Romantic</button>
+          <button class="filter-btn" onclick="filterPreset('victorian')">Victorian</button>
+          <button class="filter-btn" onclick="filterPreset('modernist')">Modernist</button>
+        </div>
+      </div>
+      <div class="legend-list" id="legendList">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- DATA & LOGIC -->
+  <script>
+    const DECADES = ["1800s", "1810s", "1820s", "1830s", "1840s", "1850s", "1860s", "1870s", "1880s", "1890s", "1900s", "1910s", "1920s"];
+    const TOPICS = [{"id": 0, "code": "T00", "name": "T01: Sensory Color & Verdant Nature", "color": "#58a6ff", "values_author": [0.03386, 0.04216, 0.05056, 0.03557, 0.02946, 0.03704, 0.04018, 0.04284, 0.04613, 0.03411, 0.03507, 0.03647, 0.0326], "values_market": [0.04584, 0.03949, 0.04899, 0.03601, 0.02915, 0.03368, 0.04869, 0.06706, 0.0456, 0.03443, 0.03211, 0.03698, 0.03528], "values": [0.03386, 0.04216, 0.05056, 0.03557, 0.02946, 0.03704, 0.04018, 0.04284, 0.04613, 0.03411, 0.03507, 0.03647, 0.0326], "peak_decade_author": "1820s", "peak_val_author": 5.06, "mean_val_author": 3.82, "peak_decade_market": "1870s", "peak_val_market": 6.71, "mean_val_market": 4.1, "peak_decade": "1820s", "peak_val": 5.06, "mean_val": 3.82, "keywords": ["sweet", "fair", "bright", "green", "white"]}, {"id": 1, "code": "T01", "name": "T02: Chivalric Romance & Verse Saga", "color": "#3fb950", "values_author": [0.04585, 0.03619, 0.02244, 0.02981, 0.04259, 0.03521, 0.03467, 0.04534, 0.03727, 0.02778, 0.02697, 0.02765, 0.02446], "values_market": [0.02974, 0.02118, 0.02483, 0.03702, 0.03165, 0.03103, 0.03172, 0.03127, 0.02614, 0.02692, 0.02537, 0.02641, 0.02357], "values": [0.04585, 0.03619, 0.02244, 0.02981, 0.04259, 0.03521, 0.03467, 0.04534, 0.03727, 0.02778, 0.02697, 0.02765, 0.02446], "peak_decade_author": "1800s", "peak_val_author": 4.58, "mean_val_author": 3.36, "peak_decade_market": "1830s", "peak_val_market": 3.7, "mean_val_market": 2.82, "peak_decade": "1800s", "peak_val": 4.58, "mean_val": 3.36, "keywords": ["king", "hand", "son", "sword", "knight"]}, {"id": 2, "code": "T02", "name": "T03: Domestic Affection, Childhood & Maternal Ties", "color": "#d29922", "values_author": [0.03187, 0.03124, 0.02967, 0.03209, 0.02961, 0.02816, 0.02996, 0.02777, 0.03139, 0.02904, 0.02814, 0.0266, 0.02573], "values_market": [0.02902, 0.02624, 0.02882, 0.03376, 0.02797, 0.02823, 0.0307, 0.03108, 0.03286, 0.0295, 0.02686, 0.02697, 0.02605], "values": [0.03187, 0.03124, 0.02967, 0.03209, 0.02961, 0.02816, 0.02996, 0.02777, 0.03139, 0.02904, 0.02814, 0.0266, 0.02573], "peak_decade_author": "1830s", "peak_val_author": 3.21, "mean_val_author": 2.93, "peak_decade_market": "1830s", "peak_val_market": 3.38, "mean_val_market": 2.91, "peak_decade": "1830s", "peak_val": 3.21, "mean_val": 2.93, "keywords": ["child", "mother", "young", "friend", "happy"]}, {"id": 3, "code": "T03", "name": "T04: Vernacular Portraiture & Antique Vignettes", "color": "#f85149", "values_author": [0.02322, 0.0239, 0.02275, 0.02545, 0.02647, 0.02596, 0.02546, 0.02001, 0.02624, 0.02648, 0.0255, 0.02695, 0.02982], "values_market": [0.01701, 0.01787, 0.02354, 0.0238, 0.0222, 0.02774, 0.02391, 0.02007, 0.0262, 0.02642, 0.02368, 0.02722, 0.02851], "values": [0.02322, 0.0239, 0.02275, 0.02545, 0.02647, 0.02596, 0.02546, 0.02001, 0.02624, 0.02648, 0.0255, 0.02695, 0.02982], "peak_decade_author": "1920s", "peak_val_author": 2.98, "mean_val_author": 2.52, "peak_decade_market": "1920s", "peak_val_market": 2.85, "mean_val_market": 2.37, "peak_decade": "1920s", "peak_val": 2.98, "mean_val": 2.52, "keywords": ["old", "new", "small", "quaint", "gay"]}, {"id": 4, "code": "T04", "name": "T05: Maritime Shore & Coastal Solace", "color": "#bc8cff", "values_author": [0.0585, 0.05895, 0.04109, 0.04132, 0.0366, 0.03064, 0.03009, 0.03508, 0.02926, 0.03068, 0.0278, 0.02634, 0.02398], "values_market": [0.07662, 0.06229, 0.04042, 0.04593, 0.04011, 0.03496, 0.02976, 0.03492, 0.02855, 0.03006, 0.02656, 0.02652, 0.02525], "values": [0.0585, 0.05895, 0.04109, 0.04132, 0.0366, 0.03064, 0.03009, 0.03508, 0.02926, 0.03068, 0.0278, 0.02634, 0.02398], "peak_decade_author": "1810s", "peak_val_author": 5.9, "mean_val_author": 3.62, "peak_decade_market": "1800s", "peak_val_market": 7.66, "mean_val_market": 3.86, "peak_decade": "1810s", "peak_val": 5.9, "mean_val": 3.62, "keywords": ["waves", "rest", "shore", "land", "peace"]}, {"id": 5, "code": "T05", "name": "T06: Mortal Transience, Grave & Somber Horizons", "color": "#76e3ea", "values_author": [0.02741, 0.02659, 0.02367, 0.02636, 0.02762, 0.02632, 0.02617, 0.02246, 0.02492, 0.02586, 0.02535, 0.02702, 0.027], "values_market": [0.02484, 0.02391, 0.02365, 0.02613, 0.02687, 0.02659, 0.02487, 0.02277, 0.02474, 0.02578, 0.02443, 0.02705, 0.02635], "values": [0.02741, 0.02659, 0.02367, 0.02636, 0.02762, 0.02632, 0.02617, 0.02246, 0.02492, 0.02586, 0.02535, 0.02702, 0.027], "peak_decade_author": "1840s", "peak_val_author": 2.76, "mean_val_author": 2.59, "peak_decade_market": "1910s", "peak_val_market": 2.7, "mean_val_market": 2.52, "peak_decade": "1840s", "peak_val": 2.76, "mean_val": 2.59, "keywords": ["place", "face", "end", "sight", "grave"]}, {"id": 6, "code": "T06", "name": "T07: Narrative Memory, Song & Pastoral Return", "color": "#ff7b72", "values_author": [0.02588, 0.02232, 0.02221, 0.02382, 0.02317, 0.02502, 0.02576, 0.02269, 0.02469, 0.02574, 0.02588, 0.0274, 0.02718], "values_market": [0.02195, 0.01981, 0.02279, 0.02263, 0.02366, 0.02549, 0.02512, 0.02261, 0.02597, 0.02632, 0.02578, 0.02816, 0.02699], "values": [0.02588, 0.02232, 0.02221, 0.02382, 0.02317, 0.02502, 0.02576, 0.02269, 0.02469, 0.02574, 0.02588, 0.0274, 0.02718], "peak_decade_author": "1910s", "peak_val_author": 2.74, "mean_val_author": 2.48, "peak_decade_market": "1910s", "peak_val_market": 2.82, "mean_val_market": 2.44, "peak_decade": "1910s", "peak_val": 2.74, "mean_val": 2.48, "keywords": ["tell", "find", "hear", "sing", "forget"]}, {"id": 7, "code": "T07", "name": "T08: Lyrical Atmosphere, Spring Breeze & Music", "color": "#2ea043", "values_author": [0.03107, 0.03621, 0.04687, 0.03451, 0.02814, 0.02944, 0.03153, 0.03291, 0.03249, 0.03482, 0.0316, 0.03231, 0.03199], "values_market": [0.03949, 0.04361, 0.04236, 0.03433, 0.03168, 0.0307, 0.03394, 0.03952, 0.03291, 0.03462, 0.02915, 0.03292, 0.03443], "values": [0.03107, 0.03621, 0.04687, 0.03451, 0.02814, 0.02944, 0.03153, 0.03291, 0.03249, 0.03482, 0.0316, 0.03231, 0.03199], "peak_decade_author": "1820s", "peak_val_author": 4.69, "mean_val_author": 3.34, "peak_decade_market": "1810s", "peak_val_market": 4.36, "mean_val_market": 3.54, "peak_decade": "1820s", "peak_val": 4.69, "mean_val": 3.34, "keywords": ["light", "air", "wind", "sound", "music"]}, {"id": 8, "code": "T08", "name": "T09: Dialect, Colloquial Voice & Hearth Vignettes", "color": "#e3b341", "values_author": [0.02798, 0.04222, 0.04046, 0.06701, 0.04049, 0.03887, 0.04371, 0.04087, 0.04507, 0.06392, 0.06654, 0.0441, 0.05892], "values_market": [0.01624, 0.02531, 0.06869, 0.02766, 0.03425, 0.03679, 0.03215, 0.02724, 0.04687, 0.07437, 0.10868, 0.05002, 0.05087], "values": [0.02798, 0.04222, 0.04046, 0.06701, 0.04049, 0.03887, 0.04371, 0.04087, 0.04507, 0.06392, 0.06654, 0.0441, 0.05892], "peak_decade_author": "1830s", "peak_val_author": 6.7, "mean_val_author": 4.77, "peak_decade_market": "1900s", "peak_val_market": 10.87, "mean_val_market": 4.61, "peak_decade": "1830s", "peak_val": 6.7, "mean_val": 4.77, "keywords": ["good", "think", "little", "want", "mean"]}, {"id": 9, "code": "T09", "name": "T10: Dynamic Motion, Cyclical Passage & Ascent", "color": "#a371f7", "values_author": [0.02977, 0.02552, 0.02993, 0.02786, 0.03218, 0.03533, 0.03159, 0.02957, 0.03063, 0.03163, 0.03201, 0.03348, 0.03387], "values_market": [0.0253, 0.02439, 0.03191, 0.02901, 0.03225, 0.03058, 0.0343, 0.03241, 0.03027, 0.03167, 0.0324, 0.03399, 0.03457], "values": [0.02977, 0.02552, 0.02993, 0.02786, 0.03218, 0.03533, 0.03159, 0.02957, 0.03063, 0.03163, 0.03201, 0.03348, 0.03387], "peak_decade_author": "1850s", "peak_val_author": 3.53, "mean_val_author": 3.1, "peak_decade_market": "1920s", "peak_val_market": 3.46, "mean_val_market": 3.1, "peak_decade": "1850s", "peak_val": 3.53, "mean_val": 3.1, "keywords": ["come", "let", "stood", "grew", "rose"]}, {"id": 10, "code": "T10", "name": "T11: Pastoral Topography, Forest, River & Hills", "color": "#388bfd", "values_author": [0.05209, 0.03411, 0.04535, 0.03566, 0.04337, 0.05546, 0.03794, 0.03577, 0.04553, 0.04721, 0.03697, 0.04368, 0.04542], "values_market": [0.03211, 0.03585, 0.04674, 0.05108, 0.03869, 0.05634, 0.03877, 0.04014, 0.04251, 0.04336, 0.03072, 0.04251, 0.04987], "values": [0.05209, 0.03411, 0.04535, 0.03566, 0.04337, 0.05546, 0.03794, 0.03577, 0.04553, 0.04721, 0.03697, 0.04368, 0.04542], "peak_decade_author": "1850s", "peak_val_author": 5.55, "mean_val_author": 4.3, "peak_decade_market": "1850s", "peak_val_market": 5.63, "mean_val_market": 4.22, "peak_decade": "1850s", "peak_val": 5.55, "mean_val": 4.3, "keywords": ["sea", "wind", "wood", "tree", "river"]}, {"id": 11, "code": "T11", "name": "T12: Vocal Release, Flight & Joyful Exultation", "color": "#56d364", "values_author": [0.02356, 0.02149, 0.0223, 0.02184, 0.02371, 0.02459, 0.02626, 0.02373, 0.02628, 0.02654, 0.02651, 0.02759, 0.02592], "values_market": [0.02133, 0.02004, 0.0224, 0.02286, 0.02309, 0.02445, 0.02642, 0.02541, 0.02633, 0.02617, 0.02515, 0.02758, 0.02624], "values": [0.02356, 0.02149, 0.0223, 0.02184, 0.02371, 0.02459, 0.02626, 0.02373, 0.02628, 0.02654, 0.02651, 0.02759, 0.02592], "peak_decade_author": "1910s", "peak_val_author": 2.76, "mean_val_author": 2.46, "peak_decade_market": "1910s", "peak_val_market": 2.76, "mean_val_market": 2.44, "peak_decade": "1910s", "peak_val": 2.76, "mean_val": 2.46, "keywords": ["sing", "set", "filled", "walk", "run"]}, {"id": 12, "code": "T12", "name": "T13: Human Presence, Kinship, Hands & Eyes", "color": "#f0883e", "values_author": [0.02175, 0.02473, 0.02069, 0.02748, 0.02826, 0.02686, 0.02639, 0.02189, 0.02441, 0.02469, 0.02497, 0.02609, 0.0282], "values_market": [0.0172, 0.02183, 0.02121, 0.02767, 0.02698, 0.02696, 0.02393, 0.0208, 0.02397, 0.02455, 0.02387, 0.02604, 0.02683], "values": [0.02175, 0.02473, 0.02069, 0.02748, 0.02826, 0.02686, 0.02639, 0.02189, 0.02441, 0.02469, 0.02497, 0.02609, 0.0282], "peak_decade_author": "1840s", "peak_val_author": 2.83, "mean_val_author": 2.51, "peak_decade_market": "1830s", "peak_val_market": 2.77, "mean_val_market": 2.4, "peak_decade": "1840s", "peak_val": 2.83, "mean_val": 2.51, "keywords": ["man", "eyes", "words", "things", "hand"]}, {"id": 13, "code": "T13", "name": "T14: Affective Gaze, Smiles, Sighs & Yearning", "color": "#ec6547", "values_author": [0.0259, 0.02641, 0.02514, 0.02439, 0.025, 0.02415, 0.0247, 0.02189, 0.02496, 0.02483, 0.02498, 0.02642, 0.02554], "values_market": [0.02473, 0.02426, 0.02489, 0.02433, 0.02504, 0.02307, 0.02481, 0.02445, 0.02552, 0.02494, 0.0241, 0.02667, 0.02541], "values": [0.0259, 0.02641, 0.02514, 0.02439, 0.025, 0.02415, 0.0247, 0.02189, 0.02496, 0.02483, 0.02498, 0.02642, 0.02554], "peak_decade_author": "1910s", "peak_val_author": 2.64, "mean_val_author": 2.49, "peak_decade_market": "1910s", "peak_val_market": 2.67, "mean_val_market": 2.48, "peak_decade": "1910s", "peak_val": 2.64, "mean_val": 2.49, "keywords": ["look", "eyes", "smile", "watch", "sigh"]}, {"id": 14, "code": "T14", "name": "T15: Emotional Inwardness, Heart Sorrow & Hope", "color": "#db61a2", "values_author": [0.03383, 0.03613, 0.03448, 0.03748, 0.02976, 0.02843, 0.03107, 0.03186, 0.03209, 0.03101, 0.02932, 0.02886, 0.0276], "values_market": [0.0455, 0.04412, 0.02825, 0.03902, 0.03956, 0.03107, 0.03096, 0.03315, 0.03658, 0.03207, 0.02961, 0.02874, 0.02867], "values": [0.03383, 0.03613, 0.03448, 0.03748, 0.02976, 0.02843, 0.03107, 0.03186, 0.03209, 0.03101, 0.02932, 0.02886, 0.0276], "peak_decade_author": "1830s", "peak_val_author": 3.75, "mean_val_author": 3.17, "peak_decade_market": "1800s", "peak_val_market": 4.55, "mean_val_market": 3.44, "peak_decade": "1830s", "peak_val": 3.75, "mean_val": 3.17, "keywords": ["heart", "soul", "life", "pain", "joy"]}, {"id": 15, "code": "T15", "name": "T16: Celestial Cosmos, Sun, Stars & Floral Dawn", "color": "#79c0ff", "values_author": [0.02828, 0.03618, 0.04749, 0.03403, 0.02525, 0.02896, 0.02817, 0.03241, 0.03221, 0.03074, 0.03057, 0.03083, 0.02981], "values_market": [0.03627, 0.03808, 0.0448, 0.03465, 0.02732, 0.02942, 0.03173, 0.04277, 0.03259, 0.0309, 0.02779, 0.0313, 0.03267], "values": [0.02828, 0.03618, 0.04749, 0.03403, 0.02525, 0.02896, 0.02817, 0.03241, 0.03221, 0.03074, 0.03057, 0.03083, 0.02981], "peak_decade_author": "1820s", "peak_val_author": 4.75, "mean_val_author": 3.19, "peak_decade_market": "1820s", "peak_val_market": 4.48, "mean_val_market": 3.39, "peak_decade": "1820s", "peak_val": 4.75, "mean_val": 3.19, "keywords": ["sun", "flowers", "stars", "tree", "clouds"]}, {"id": 16, "code": "T16", "name": "T17: Nocturnal Elegy, Love, Night & Mortality", "color": "#56e39f", "values_author": [0.10891, 0.08783, 0.12324, 0.08393, 0.09307, 0.0953, 0.11792, 0.15752, 0.10104, 0.10793, 0.13422, 0.10615, 0.09393], "values_market": [0.1331, 0.12945, 0.11087, 0.08501, 0.11314, 0.09654, 0.13743, 0.13453, 0.11767, 0.10991, 0.13357, 0.10374, 0.10011], "values": [0.10891, 0.08783, 0.12324, 0.08393, 0.09307, 0.0953, 0.11792, 0.15752, 0.10104, 0.10793, 0.13422, 0.10615, 0.09393], "peak_decade_author": "1870s", "peak_val_author": 15.75, "mean_val_author": 10.85, "peak_decade_market": "1860s", "peak_val_market": 13.74, "mean_val_market": 11.58, "peak_decade": "1870s", "peak_val": 15.75, "mean_val": 10.85, "keywords": ["love", "day", "know", "night", "time"]}, {"id": 17, "code": "T17", "name": "T18: Rupture, Resonant Chimes & Open Thresholds", "color": "#e3c28f", "values_author": [0.02248, 0.01976, 0.02111, 0.02125, 0.02723, 0.02637, 0.02693, 0.02198, 0.02557, 0.02661, 0.02578, 0.02963, 0.02877], "values_market": [0.01859, 0.01857, 0.02161, 0.02158, 0.02531, 0.0247, 0.02656, 0.02342, 0.02509, 0.02582, 0.02421, 0.02955, 0.02823], "values": [0.02248, 0.01976, 0.02111, 0.02125, 0.02723, 0.02637, 0.02693, 0.02198, 0.02557, 0.02661, 0.02578, 0.02963, 0.02877], "peak_decade_author": "1910s", "peak_val_author": 2.96, "mean_val_author": 2.49, "peak_decade_market": "1910s", "peak_val_market": 2.96, "mean_val_market": 2.41, "peak_decade": "1910s", "peak_val": 2.96, "mean_val": 2.49, "keywords": ["open", "break", "bells", "hold", "blow"]}, {"id": 18, "code": "T18", "name": "T19: Corporeal Gesture, Stature, Hair & Motion", "color": "#ff9bce", "values_author": [0.02396, 0.02223, 0.02177, 0.02265, 0.03275, 0.03382, 0.02854, 0.02351, 0.0292, 0.02708, 0.02672, 0.03214, 0.03163], "values_market": [0.01734, 0.01887, 0.02427, 0.02409, 0.02749, 0.02769, 0.02828, 0.02413, 0.02637, 0.02531, 0.02503, 0.03137, 0.03023], "values": [0.02396, 0.02223, 0.02177, 0.02265, 0.03275, 0.03382, 0.02854, 0.02351, 0.0292, 0.02708, 0.02672, 0.03214, 0.03163], "peak_decade_author": "1850s", "peak_val_author": 3.38, "mean_val_author": 2.74, "peak_decade_market": "1910s", "peak_val_market": 3.14, "mean_val_market": 2.54, "peak_decade": "1850s", "peak_val": 3.38, "mean_val": 2.74, "keywords": ["head", "feet", "way", "hair", "hand"]}, {"id": 19, "code": "T19", "name": "T20: Mythic Antiquity, Sublime Majesty & Wild Realm", "color": "#8957e5", "values_author": [0.02988, 0.02819, 0.02463, 0.02557, 0.02747, 0.02639, 0.02558, 0.0269, 0.02654, 0.02528, 0.02647, 0.02525, 0.02475], "values_market": [0.02806, 0.02546, 0.02459, 0.02844, 0.02549, 0.02806, 0.0241, 0.02506, 0.02488, 0.02444, 0.02463, 0.02438, 0.02481], "values": [0.02988, 0.02819, 0.02463, 0.02557, 0.02747, 0.02639, 0.02558, 0.0269, 0.02654, 0.02528, 0.02647, 0.02525, 0.02475], "peak_decade_author": "1800s", "peak_val_author": 2.99, "mean_val_author": 2.64, "peak_decade_market": "1830s", "peak_val_market": 2.84, "mean_val_market": 2.56, "peak_decade": "1800s", "peak_val": 2.99, "mean_val": 2.64, "keywords": ["old", "great", "high", "wild", "strange"]}, {"id": 20, "code": "T20", "name": "T21: Quiet Resting, Earthly Slumber & Repose", "color": "#1f6feb", "values_author": [0.02817, 0.0259, 0.02511, 0.02512, 0.02699, 0.02834, 0.02699, 0.02531, 0.02647, 0.02676, 0.02666, 0.02866, 0.02762], "values_market": [0.02593, 0.0245, 0.02538, 0.0262, 0.0278, 0.02665, 0.02718, 0.02614, 0.02631, 0.0266, 0.0261, 0.0287, 0.02775], "values": [0.02817, 0.0259, 0.02511, 0.02512, 0.02699, 0.02834, 0.02699, 0.02531, 0.02647, 0.02676, 0.02666, 0.02866, 0.02762], "peak_decade_author": "1910s", "peak_val_author": 2.87, "mean_val_author": 2.68, "peak_decade_market": "1910s", "peak_val_market": 2.87, "mean_val_market": 2.66, "peak_decade": "1910s", "peak_val": 2.87, "mean_val": 2.68, "keywords": ["lie", "born", "left", "hear", "lay"]}, {"id": 21, "code": "T21", "name": "T22: Modern City, Street Realism & Urban Labor", "color": "#238636", "values_author": [0.02289, 0.0187, 0.02003, 0.024, 0.02667, 0.02763, 0.02671, 0.02448, 0.02465, 0.02991, 0.02774, 0.02964, 0.02836], "values_market": [0.01593, 0.01549, 0.02174, 0.02409, 0.02353, 0.02869, 0.02465, 0.02145, 0.02418, 0.02881, 0.02641, 0.02917, 0.02751], "values": [0.02289, 0.0187, 0.02003, 0.024, 0.02667, 0.02763, 0.02671, 0.02448, 0.02465, 0.02991, 0.02774, 0.02964, 0.02836], "peak_decade_author": "1890s", "peak_val_author": 2.99, "mean_val_author": 2.55, "peak_decade_market": "1910s", "peak_val_market": 2.92, "mean_val_market": 2.4, "peak_decade": "1890s", "peak_val": 2.99, "mean_val": 2.55, "keywords": ["man", "world", "years", "poor", "people"]}, {"id": 22, "code": "T22", "name": "T23: Interpersonal Discourse, Speech & Living Voice", "color": "#9e6a03", "values_author": [0.0244, 0.02821, 0.02469, 0.02891, 0.03132, 0.02896, 0.03259, 0.02879, 0.02991, 0.02516, 0.02782, 0.02701, 0.02586], "values_market": [0.02419, 0.02654, 0.02391, 0.03216, 0.03139, 0.02595, 0.03267, 0.03271, 0.02861, 0.02507, 0.02654, 0.02662, 0.02586], "values": [0.0244, 0.02821, 0.02469, 0.02891, 0.03132, 0.02896, 0.03259, 0.02879, 0.02991, 0.02516, 0.02782, 0.02701, 0.02586], "peak_decade_author": "1860s", "peak_val_author": 3.26, "mean_val_author": 2.8, "peak_decade_market": "1870s", "peak_val_market": 3.27, "mean_val_market": 2.79, "peak_decade": "1860s", "peak_val": 3.26, "mean_val": 2.8, "keywords": ["eyes", "hand", "words", "lips", "answered"]}, {"id": 23, "code": "T23", "name": "T24: Martial Valor, Battlefield Flame & Conflict", "color": "#da3633", "values_author": [0.0369, 0.0537, 0.02806, 0.03748, 0.04591, 0.03642, 0.03556, 0.03526, 0.03699, 0.03143, 0.02982, 0.03268, 0.02885], "values_market": [0.03226, 0.04519, 0.03097, 0.0482, 0.03797, 0.03846, 0.03213, 0.02798, 0.0275, 0.02933, 0.02793, 0.02991, 0.02821], "values": [0.0369, 0.0537, 0.02806, 0.03748, 0.04591, 0.03642, 0.03556, 0.03526, 0.03699, 0.03143, 0.02982, 0.03268, 0.02885], "peak_decade_author": "1810s", "peak_val_author": 5.37, "mean_val_author": 3.61, "peak_decade_market": "1830s", "peak_val_market": 4.82, "mean_val_market": 3.35, "peak_decade": "1810s", "peak_val": 5.37, "mean_val": 3.61, "keywords": ["cry", "blood", "war", "great", "fear"]}, {"id": 24, "code": "T24", "name": "T25: Moral Dilemma, Conscience, Fear & Shame", "color": "#bf4b8a", "values_author": [0.02915, 0.03519, 0.02478, 0.03187, 0.02949, 0.0275, 0.02892, 0.02679, 0.02703, 0.02697, 0.02635, 0.02688, 0.02607], "values_market": [0.02846, 0.03461, 0.0239, 0.03617, 0.03359, 0.02896, 0.02677, 0.02523, 0.02697, 0.02715, 0.02619, 0.02686, 0.02565], "values": [0.02915, 0.03519, 0.02478, 0.03187, 0.02949, 0.0275, 0.02892, 0.02679, 0.02703, 0.02697, 0.02635, 0.02688, 0.02607], "peak_decade_author": "1810s", "peak_val_author": 3.52, "mean_val_author": 2.82, "peak_decade_market": "1830s", "peak_val_market": 3.62, "mean_val_market": 2.85, "peak_decade": "1810s", "peak_val": 3.52, "mean_val": 2.82, "keywords": ["fear", "feel", "speak", "shame", "seek"]}, {"id": 25, "code": "T25", "name": "T26: Imagist Objecthood, Fire, Gold & Texture", "color": "#26a69a", "values_author": [0.02167, 0.02107, 0.02298, 0.02138, 0.02766, 0.02812, 0.02666, 0.0209, 0.03075, 0.02821, 0.02676, 0.03377, 0.03834], "values_market": [0.01648, 0.01902, 0.02419, 0.02152, 0.02332, 0.02626, 0.02645, 0.02255, 0.02971, 0.02677, 0.02438, 0.03404, 0.03631], "values": [0.02167, 0.02107, 0.02298, 0.02138, 0.02766, 0.02812, 0.02666, 0.0209, 0.03075, 0.02821, 0.02676, 0.03377, 0.03834], "peak_decade_author": "1920s", "peak_val_author": 3.83, "mean_val_author": 2.68, "peak_decade_market": "1920s", "peak_val_market": 3.63, "mean_val_market": 2.55, "peak_decade": "1920s", "peak_val": 3.83, "mean_val": 2.68, "keywords": ["little", "round", "like", "fire", "gold"]}, {"id": 26, "code": "T26", "name": "T27: Intellectual Reflection, Work & Human Mind", "color": "#ab47bc", "values_author": [0.03432, 0.03926, 0.02947, 0.05044, 0.0414, 0.04973, 0.03948, 0.02891, 0.03133, 0.03567, 0.03342, 0.03692, 0.04338], "values_market": [0.02608, 0.03735, 0.02878, 0.03738, 0.03874, 0.05735, 0.03175, 0.02356, 0.03534, 0.0367, 0.03313, 0.03746, 0.03935], "values": [0.03432, 0.03926, 0.02947, 0.05044, 0.0414, 0.04973, 0.03948, 0.02891, 0.03133, 0.03567, 0.03342, 0.03692, 0.04338], "peak_decade_author": "1830s", "peak_val_author": 5.04, "mean_val_author": 3.8, "peak_decade_market": "1850s", "peak_val_market": 5.74, "mean_val_market": 3.56, "peak_decade": "1830s", "peak_val": 5.04, "mean_val": 3.8, "keywords": ["man", "life", "world", "things", "work"]}, {"id": 27, "code": "T27", "name": "T28: Glacial Winter, Pale Skies & Bleak Shores", "color": "#42a5f5", "values_author": [0.02731, 0.02484, 0.02995, 0.02433, 0.02456, 0.02468, 0.02485, 0.02551, 0.02741, 0.02664, 0.02945, 0.0278, 0.02927], "values_market": [0.02953, 0.02801, 0.02825, 0.02591, 0.02558, 0.02437, 0.02579, 0.02891, 0.02721, 0.02581, 0.02685, 0.02781, 0.03071], "values": [0.02731, 0.02484, 0.02995, 0.02433, 0.02456, 0.02468, 0.02485, 0.02551, 0.02741, 0.02664, 0.02945, 0.0278, 0.02927], "peak_decade_author": "1820s", "peak_val_author": 2.99, "mean_val_author": 2.67, "peak_decade_market": "1920s", "peak_val_market": 3.07, "mean_val_market": 2.73, "peak_decade": "1820s", "peak_val": 2.99, "mean_val": 2.67, "keywords": ["dark", "cold", "pale", "sky", "white"]}, {"id": 28, "code": "T28", "name": "T29: Sensual Ferocity, Modernist Pulse & Smoke", "color": "#ffa726", "values_author": [0.02028, 0.02182, 0.02208, 0.02314, 0.03176, 0.03147, 0.02856, 0.02137, 0.0327, 0.03064, 0.02769, 0.0378, 0.04312], "values_market": [0.01409, 0.01913, 0.02496, 0.02329, 0.02565, 0.02971, 0.02689, 0.02114, 0.02938, 0.02811, 0.02505, 0.03757, 0.03925], "values": [0.02028, 0.02182, 0.02208, 0.02314, 0.03176, 0.03147, 0.02856, 0.02137, 0.0327, 0.03064, 0.02769, 0.0378, 0.04312], "peak_decade_author": "1920s", "peak_val_author": 4.31, "mean_val_author": 2.86, "peak_decade_market": "1920s", "peak_val_market": 3.93, "mean_val_market": 2.65, "peak_decade": "1920s", "peak_val": 4.31, "mean_val": 2.86, "keywords": ["fire", "drop", "drink", "beat", "blood"]}, {"id": 29, "code": "T29", "name": "T30: Transcendental Spirit, Silence & Shadows", "color": "#8d6e63", "values_author": [0.04886, 0.04893, 0.05701, 0.05525, 0.04204, 0.03481, 0.03707, 0.04569, 0.03685, 0.03667, 0.03294, 0.03385, 0.032], "values_market": [0.08676, 0.06953, 0.04232, 0.05006, 0.06054, 0.03953, 0.03758, 0.04749, 0.04319, 0.03809, 0.03372, 0.03373, 0.03446], "values": [0.04886, 0.04893, 0.05701, 0.05525, 0.04204, 0.03481, 0.03707, 0.04569, 0.03685, 0.03667, 0.03294, 0.03385, 0.032], "peak_decade_author": "1820s", "peak_val_author": 5.7, "mean_val_author": 4.17, "peak_decade_market": "1800s", "peak_val_market": 8.68, "mean_val_market": 4.75, "peak_decade": "1820s", "peak_val": 5.7, "mean_val": 4.17, "keywords": ["soul", "death", "silence", "spirit", "shadow"]}];
+    const Y_MAX_AUTHOR = 0.181;
+    const Y_MAX_MARKET = 0.158;
+
+    // State
+    let currentPerspective = 'author';
+    let currentYMax = Y_MAX_AUTHOR;
+    const activeTopics = new Set(TOPICS.map(t => t.id));
+    let hoveredTopicId = null;
+
+    // SVG Layout Constants
+    const SVG_WIDTH = 1000;
+    const SVG_HEIGHT = 580;
+    const MARGIN = { top: 40, right: 35, bottom: 50, left: 65 };
+    const PLOT_W = SVG_WIDTH - MARGIN.left - MARGIN.right;
+    const PLOT_H = SVG_HEIGHT - MARGIN.top - MARGIN.bottom;
+
+    function setPerspective(mode) {
+      if (mode === currentPerspective) return;
+      currentPerspective = mode;
+      currentYMax = mode === 'author' ? Y_MAX_AUTHOR : Y_MAX_MARKET;
+
+      const btnA = document.getElementById('btnPerspAuthor');
+      const btnM = document.getElementById('btnPerspMarket');
+      const titleEl = document.getElementById('chartTitle');
+      const noteEl = document.getElementById('methodNote');
+
+      if (mode === 'author') {
+        if (btnA) btnA.classList.add('active');
+        if (btnM) btnM.classList.remove('active');
+        if (titleEl) titleEl.textContent = 'Author-Macro-Averaged Decadal Topic Prevalence (Cultural Voice Diversity)';
+        if (noteEl) noteEl.innerHTML = '<strong>Methodological Note (Cultural Voice Diversity):</strong> Decadal topic prevalence is calculated via <em>two-stage author macro-averaging</em>: chunk-level posteriors &theta;<sub>c,k</sub> are re-aggregated to the poem level, averaged per author, and then averaged equally across active authors. Option A Hyperbolic Soft-Saturation (N<sub>eff</sub> = C &sdot; tanh(N/C), C = 50) eliminates single-poet volume bias.';
+      } else {
+        if (btnM) btnM.classList.add('active');
+        if (btnA) btnA.classList.remove('active');
+        if (titleEl) titleEl.textContent = 'Poem-Weighted Decadal Topic Prevalence (Print Market Volume)';
+        if (noteEl) noteEl.innerHTML = '<strong>Methodological Note (Print Market Volume):</strong> Direct unstratified mean of topic proportions across all 8,955 poems / 13,871 chunks in each decade. Reflects the actual commercial volume of poetry circulating in Victorian books and periodicals, capturing market-driven surges and popular anthology dominance.';
+      }
+
+      TOPICS.forEach(topic => {
+        topic.values = mode === 'author' ? topic.values_author : topic.values_market;
+        topic.peak_decade = mode === 'author' ? topic.peak_decade_author : topic.peak_decade_market;
+        topic.peak_val = mode === 'author' ? topic.peak_val_author : topic.peak_val_market;
+        topic.mean_val = mode === 'author' ? topic.mean_val_author : topic.mean_val_market;
+      });
+
+      renderLegend();
+      renderChart();
+    }
+
+    function init() {
+      renderLegend();
+      renderChart();
+    }
+
+    function renderLegend() {
+      const listEl = document.getElementById("legendList");
+      const searchVal = document.getElementById("legendSearch").value.toLowerCase().trim();
+
+      listEl.innerHTML = "";
+      let count = 0;
+
+      TOPICS.forEach(topic => {
+        const searchTarget = (topic.name + " " + topic.keywords.join(" ") + " " + topic.peak_decade).toLowerCase();
+        if (searchVal && !searchTarget.includes(searchVal)) return;
+
+        count++;
+        const isActive = activeTopics.has(topic.id);
+        const isSpotlight = hoveredTopicId === topic.id;
+
+        const item = document.createElement("div");
+        item.className = `legend-item ${isActive ? "" : "disabled"} ${isSpotlight ? "spotlight" : ""}`;
+        item.id = `legend-item-${topic.id}`;
+        item.onclick = (e) => {
+          if (e.target.tagName !== "INPUT") {
+            toggleTopic(topic.id);
+          }
+        };
+        item.onmouseenter = () => spotlightTopic(topic.id);
+        item.onmouseleave = () => spotlightTopic(null);
+
+        item.innerHTML = `
+          <input type="checkbox" class="legend-cb" ${isActive ? "checked" : ""} onclick="event.stopPropagation(); toggleTopic(${topic.id});">
+          <div class="color-chip" style="background:${topic.color};"></div>
+          <div class="legend-info">
+            <div class="legend-name" title="${topic.name}">${topic.name}</div>
+            <div class="legend-sub">
+              <span>Peak: <strong>${topic.peak_decade}</strong> (${topic.peak_val}%)</span>
+              <span>Mean: ${topic.mean_val}%</span>
+            </div>
+            <div class="legend-kws" title="${topic.keywords.join(", ")}">${topic.keywords.slice(0, 4).join(", ")}</div>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+
+      document.getElementById("activeCount").innerText = `${activeTopics.size}/${TOPICS.length} Active`;
+    }
+
+    function filterLegend() {
+      renderLegend();
+    }
+
+    function toggleTopic(id) {
+      if (activeTopics.has(id)) {
+        activeTopics.delete(id);
+      } else {
+        activeTopics.add(id);
+      }
+      renderLegend();
+      renderChart();
+    }
+
+    function toggleAll(show) {
+      if (show) {
+        TOPICS.forEach(t => activeTopics.add(t.id));
+      } else {
+        activeTopics.clear();
+      }
+      renderLegend();
+      renderChart();
+    }
+
+    function filterPreset(preset) {
+      activeTopics.clear();
+      if (preset === 'top5') {
+        const sorted = [...TOPICS].sort((a,b) => b.mean_val - a.mean_val);
+        sorted.slice(0, 5).forEach(t => activeTopics.add(t.id));
+      } else if (preset === 'romantic') {
+        TOPICS.filter(t => ['1800s', '1810s', '1820s', '1830s'].includes(t.peak_decade)).forEach(t => activeTopics.add(t.id));
+      } else if (preset === 'victorian') {
+        TOPICS.filter(t => ['1840s', '1850s', '1860s', '1870s', '1880s'].includes(t.peak_decade)).forEach(t => activeTopics.add(t.id));
+      } else if (preset === 'modernist') {
+        TOPICS.filter(t => ['1890s', '1900s', '1910s', '1920s'].includes(t.peak_decade)).forEach(t => activeTopics.add(t.id));
+      }
+      renderLegend();
+      renderChart();
+    }
+
+    function spotlightTopic(id) {
+      hoveredTopicId = id;
+      // Update line styles
+      TOPICS.forEach(topic => {
+        const pathEl = document.getElementById(`line-${topic.id}`);
+        const itemEl = document.getElementById(`legend-item-${topic.id}`);
+        if (!pathEl) return;
+
+        if (id === null) {
+          pathEl.style.opacity = activeTopics.has(topic.id) ? "0.85" : "0.08";
+          pathEl.style.strokeWidth = "2.5px";
+          if (itemEl) itemEl.classList.remove("spotlight");
+        } else if (topic.id === id) {
+          pathEl.style.opacity = "1.0";
+          pathEl.style.strokeWidth = "4.2px";
+          pathEl.parentNode.appendChild(pathEl); // Bring to front
+          if (itemEl) itemEl.classList.add("spotlight");
+        } else {
+          pathEl.style.opacity = "0.12";
+          pathEl.style.strokeWidth = "1.8px";
+          if (itemEl) itemEl.classList.remove("spotlight");
+        }
+      });
+    }
+
+    function getCoords(xIdx, val) {
+      const x = MARGIN.left + (xIdx / (DECADES.length - 1)) * PLOT_W;
+      const y = MARGIN.top + PLOT_H - (val / currentYMax) * PLOT_H;
+      return { x, y };
+    }
+
+    function renderChart() {
+      const svg = document.getElementById("topicsSvg");
+      svg.innerHTML = "";
+
+      // 1. Gridlines & Decade Labels (X-Axis)
+      DECADES.forEach((dec, i) => {
+        const { x } = getCoords(i, 0);
+        // Vertical grid line
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", x);
+        line.setAttribute("y1", MARGIN.top);
+        line.setAttribute("x2", x);
+        line.setAttribute("y2", MARGIN.top + PLOT_H);
+        line.setAttribute("stroke", "#30363d");
+        line.setAttribute("stroke-dasharray", "3,3");
+        line.setAttribute("stroke-width", "1");
+        svg.appendChild(line);
+
+        // Label
+        const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        txt.setAttribute("x", x);
+        txt.setAttribute("y", MARGIN.top + PLOT_H + 22);
+        txt.setAttribute("fill", "#8b949e");
+        txt.setAttribute("font-size", "11");
+        txt.setAttribute("text-anchor", "middle");
+        txt.textContent = dec;
+        svg.appendChild(txt);
+      });
+
+      // 2. Y-Axis Ticks & Percentages
+      const numYTicks = 6;
+      for (let i = 0; i <= numYTicks; i++) {
+        const val = (i / numYTicks) * currentYMax;
+        const y = MARGIN.top + PLOT_H - (val / currentYMax) * PLOT_H;
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", MARGIN.left);
+        line.setAttribute("y1", y);
+        line.setAttribute("x2", MARGIN.left + PLOT_W);
+        line.setAttribute("y2", y);
+        line.setAttribute("stroke", "#21262d");
+        line.setAttribute("stroke-width", "1");
+        svg.appendChild(line);
+
+        const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        txt.setAttribute("x", MARGIN.left - 10);
+        txt.setAttribute("y", y + 4);
+        txt.setAttribute("fill", "#8b949e");
+        txt.setAttribute("font-size", "11");
+        txt.setAttribute("text-anchor", "end");
+        txt.textContent = `${(val * 100).toFixed(1)}%`;
+        svg.appendChild(txt);
+      }
+
+      // 3. Topic Curves
+      TOPICS.forEach(topic => {
+        const isActive = activeTopics.has(topic.id);
+        const points = topic.values.map((v, i) => {
+          const { x, y } = getCoords(i, v);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(" ");
+
+        const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        polyline.setAttribute("id", `line-${topic.id}`);
+        polyline.setAttribute("fill", "none");
+        polyline.setAttribute("stroke", topic.color);
+        polyline.setAttribute("stroke-width", "2.5");
+        polyline.setAttribute("points", points);
+        polyline.style.opacity = isActive ? "0.85" : "0.08";
+        polyline.style.transition = "stroke-width 0.15s, opacity 0.15s";
+
+        // Interactions
+        polyline.onmouseenter = (e) => {
+          spotlightTopic(topic.id);
+          showTooltip(e, topic);
+        };
+        polyline.onmousemove = (e) => showTooltip(e, topic);
+        polyline.onmouseleave = () => {
+          spotlightTopic(null);
+          hideTooltip();
+        };
+
+        svg.appendChild(polyline);
+      });
+    }
+
+    function showTooltip(e, topic) {
+      const tip = document.getElementById("tooltip");
+      const wrapper = document.getElementById("svgWrapper").getBoundingClientRect();
+      const mouseX = e.clientX - wrapper.left;
+      const mouseY = e.clientY - wrapper.top;
+
+      // Approximate decade from mouseX
+      const relX = mouseX - MARGIN.left;
+      const decIdx = Math.max(0, Math.min(DECADES.length - 1, Math.round((relX / PLOT_W) * (DECADES.length - 1))));
+      const decade = DECADES[decIdx];
+      const val = topic.values[decIdx];
+
+      tip.style.display = "block";
+      tip.style.left = `${Math.min(wrapper.width - 240, mouseX + 15)}px`;
+      tip.style.top = `${Math.max(10, mouseY - 70)}px`;
+      tip.innerHTML = `
+        <div class="tooltip-title" style="color:${topic.color};">${topic.name}</div>
+        <div class="tooltip-val">${decade}: <strong>${(val * 100).toFixed(2)}%</strong> of poetry volume</div>
+        <div class="tooltip-kws">Top words: ${topic.keywords.join(", ")}</div>
+      `;
+    }
+
+    function hideTooltip() {
+      document.getElementById("tooltip").style.display = "none";
+    }
+
+    function resetZoom() {
+      toggleAll(true);
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
