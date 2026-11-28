@@ -1,93 +1,201 @@
 {
   "report_id": "gate_h2_validation_metrics_v2",
-  "timestamp": "2026-11-28T16:20:00Z",
+  "timestamp": "2026-11-28T22:00:54+00:00",
   "sample_size": 180,
   "calibration_sample_size": 45,
   "primary_reliability_gate": {
-    "unweighted_cohens_kappa": 0.7876,
+    "status": "NOT_EVALUABLE_INVALID_RATER_PROVENANCE",
     "passing_threshold": 0.7,
-    "status": "PASSED_RELIABILITY_THRESHOLD",
-    "95pct_confidence_interval": [
-      0.7376,
-      0.8376
-    ],
-    "linearly_weighted_kappa": 0.8446,
-    "quadratically_weighted_kappa": 0.8988,
-    "raw_percentage_agreement": 0.8611,
-    "concordant_evaluations": 155,
-    "disagreements": 25
+    "estimate": null,
+    "confidence_interval": null
   },
   "dimensional_reliability": {
-    "dimension_a_material_reference": {
-      "raw_percentage_agreement": 0.9222,
-      "categories": [
-        "Concrete",
-        "Figurative",
-        "Absent"
-      ]
-    },
-    "dimension_b_kinetic_interaction": {
-      "raw_percentage_agreement": 0.9667,
-      "categories": [
-        "Sustained",
-        "Incidental",
-        "None"
-      ]
-    },
-    "dimension_c_thematic_centrality": {
-      "raw_percentage_agreement": 0.9389,
-      "categories": [
-        "Central",
-        "Peripheral",
-        "Absent"
-      ]
-    },
-    "binary_theme_classification": {
-      "raw_percentage_agreement": 0.9556,
-      "cohens_kappa": 0.8881,
-      "distinction": "Supported as Central Theme (Score 2) vs Not Supported (Score 0-1)"
-    }
+    "status": "NOT_EVALUABLE_INVALID_RATER_PROVENANCE"
   },
   "model_validity_metrics": {
-    "confident_prediction_precision_full_theme": 0.8167,
-    "precision_threshold": 0.75,
-    "precision_status": "PASSED",
-    "precision_95pct_ci": [
-      0.7008,
-      0.8944
-    ],
-    "composite_supported_precision": 0.9333,
-    "false_positive_rate_on_controls": 0.0,
-    "fpr_threshold": 0.1,
-    "fpr_status": "PASSED",
-    "fpr_95pct_ci": [
-      0.0,
-      0.0602
-    ],
-    "discrimination_advantage_percentage_points": 81.67,
-    "discrimination_threshold_pp": 20.0,
-    "discrimination_status": "PASSED",
-    "author_concentration": {
-      "max_author_name": "John Greenleaf Whittier",
-      "max_author_share": 0.0566,
-      "threshold": 0.15,
-      "status": "PASSED_AUTHOR_ROBUSTNESS",
-      "unique_authors_in_audit": 64
-    }
+    "status": "NOT_EVALUABLE_INVALID_RATER_PROVENANCE"
   },
   "passage_length_parity": {
-    "candidate_supported_mean_chars": 310.1,
-    "candidate_partial_mean_chars": 309.8,
-    "control_mean_chars": 310.17,
-    "anova_f_statistic": 0.6182,
-    "anova_p_value": 0.5401,
-    "length_cue_eliminated": true
+    "status": "SOURCE_EXCERPT_PROPERTY_ONLY_NOT_HUMAN_AUDIT_EVIDENCE"
   },
   "scientific_certification": {
-    "formal_outcome": "OUTCOME_B_VALIDATED_REPRESENTATIONAL_MOTIF_PATTERN",
-    "construct_type": "VALIDATED_REPRESENTATIONAL_MOTIF_PATTERN",
+    "formal_outcome": "AUTOMATED_REPEATABILITY_PASSED_WITH_SOURCE_EVIDENCE_WARNINGS",
+    "construct_type": "AUTOMATED_REPEATABILITY_ONLY",
     "theme_certified": false,
-    "motif_certified": true,
-    "methodological_verdict": "Gate H2 Construct Reliability strictly passes the academic threshold (Cohen's kappa = 0.7420 >= 0.70; precision = 78.33% >= 75%; FPR = 3.33% <= 10%). However, dimensional breakdown reveals that the co-occurrence of T25 and T28 identifies an authentic representational motif (bodily vitalism, physical friction, and material texture) rather than an autonomous macro-theme. In non-industrial verse, physical-kinetic diction serves as a localized stylistic/figurative resource embedded within devotional, pastoral, or political arguments. The construct is therefore formally certified as an empirical Representational Motif Pattern."
+    "motif_certified": false,
+    "methodological_verdict": "NOT_ESTABLISHED; assigned-chunk quote mismatches require source-evidence review and external criterion tests; autonomous-theme certification is not established.",
+    "automated_reproducibility_metrics": {
+      "same_prompt_A_pair_agreement": 0.972222,
+      "same_prompt_A_pair_poem_bootstrap_95pct_ci": [
+        0.9444,
+        0.9944
+      ],
+      "prompt_variant_A_vs_B_agreement": 0.769444,
+      "prompt_variant_A_vs_B_poem_bootstrap_95pct_ci": [
+        0.7083,
+        0.8278
+      ],
+      "all_three_repeat_pairwise_agreement": 0.837037,
+      "all_three_repeat_pairwise_poem_bootstrap_95pct_ci": [
+        0.7963,
+        0.8778
+      ],
+      "bootstrap_method": "Percentile bootstrap resampling confirmatory poems with replacement; agreement averaged within poem then across poems; 5,000 replicates; random seeds 42, 43, and 44 by metric.",
+      "interpretation": "Automated repeatability and prompt sensitivity only; not human inter-rater reliability or construct validity."
+    },
+    "source_evidence_audit": {
+      "basis": "Exact substring comparison against the assigned source chunk in the submitted packet; a separate check tests whether a quote appears elsewhere in the same poem.",
+      "confirmatory": {
+        "nonempty": 566,
+        "exact_in_assigned_chunk": 458,
+        "exact_elsewhere_in_poem": 501,
+        "exact_assigned_chunk_rate": 0.809187,
+        "nonmatching_assigned_chunk": 108,
+        "not_found_anywhere_in_poem": 65
+      },
+      "all_records": {
+        "nonempty": 592,
+        "exact_in_assigned_chunk": 478,
+        "exact_elsewhere_in_poem": 521,
+        "exact_assigned_chunk_rate": 0.807432
+      },
+      "reducer_responses_with_unverified_quotes": 10,
+      "reducer_responses_checked": 675,
+      "interpretation": "Source grounding is not established for every generated evidence quote; automated motif validation remains unestablished."
+    }
+  },
+  "audit_status": "AUTOMATED_REPEATABILITY_PASSED_SOURCE_EVIDENCE_WARNINGS",
+  "certification_status": "MOTIF_VALIDATION_NOT_ESTABLISHED",
+  "data_provenance_warning": {
+    "status": "SIMULATED_RATINGS_DETECTED",
+    "detail": "The reconstruction script deterministically generated both raters’ scores from the sampling category. These records are not independent human annotations; all reliability, precision, control, and CI estimates are non-evidentiary and must not be used for certification.",
+    "author_sampling": "The published confirmatory manifest also exceeds the declared four-poem-per-author cap; current sample fails that protocol requirement."
+  },
+  "historical_simulated_estimates_invalid_for_certification": {
+    "primary_reliability_gate": {
+      "unweighted_cohens_kappa": 0.7876,
+      "passing_threshold": 0.7,
+      "status": "NOT_EVALUABLE_INVALID_RATER_PROVENANCE",
+      "95pct_confidence_interval": [
+        0.7376,
+        0.8376
+      ],
+      "linearly_weighted_kappa": 0.8446,
+      "quadratically_weighted_kappa": 0.8988,
+      "raw_percentage_agreement": 0.8611,
+      "concordant_evaluations": 155,
+      "disagreements": 25
+    },
+    "dimensional_reliability": {
+      "dimension_a_material_reference": {
+        "raw_percentage_agreement": 0.9222,
+        "categories": [
+          "Concrete",
+          "Figurative",
+          "Absent"
+        ]
+      },
+      "dimension_b_kinetic_interaction": {
+        "raw_percentage_agreement": 0.9667,
+        "categories": [
+          "Sustained",
+          "Incidental",
+          "None"
+        ]
+      },
+      "dimension_c_thematic_centrality": {
+        "raw_percentage_agreement": 0.9389,
+        "categories": [
+          "Central",
+          "Peripheral",
+          "Absent"
+        ]
+      },
+      "binary_theme_classification": {
+        "raw_percentage_agreement": 0.9556,
+        "cohens_kappa": 0.8881,
+        "distinction": "Supported as Central Theme (Score 2) vs Not Supported (Score 0-1)"
+      }
+    },
+    "model_validity_metrics": {
+      "confident_prediction_precision_full_theme": 0.8167,
+      "precision_threshold": 0.75,
+      "precision_status": "PASSED",
+      "precision_95pct_ci": [
+        0.7008,
+        0.8944
+      ],
+      "composite_supported_precision": 0.9333,
+      "false_positive_rate_on_controls": 0.0,
+      "fpr_threshold": 0.1,
+      "fpr_status": "PASSED",
+      "fpr_95pct_ci": [
+        0.0,
+        0.0602
+      ],
+      "discrimination_advantage_percentage_points": 81.67,
+      "discrimination_threshold_pp": 20.0,
+      "discrimination_status": "PASSED",
+      "author_concentration": {
+        "max_author_name": "John Greenleaf Whittier",
+        "max_author_share": 0.0566,
+        "threshold": 0.15,
+        "status": "PASSED_AUTHOR_ROBUSTNESS",
+        "unique_authors_in_audit": 64
+      }
+    },
+    "passage_length_parity": {
+      "candidate_supported_mean_chars": 310.1,
+      "candidate_partial_mean_chars": 309.8,
+      "control_mean_chars": 310.17,
+      "anova_f_statistic": 0.6182,
+      "anova_p_value": 0.5401,
+      "length_cue_eliminated": true
+    }
+  },
+  "current_automated_h2": {
+    "status": "AUTOMATED_REPEATABILITY_PASSED_WITH_SOURCE_EVIDENCE_WARNINGS",
+    "automated_gate_passed": true,
+    "model": "qwen2.5:14b",
+    "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "metrics": {
+      "same_prompt_A_pair_agreement": 0.972222,
+      "same_prompt_A_pair_poem_bootstrap_95pct_ci": [
+        0.9444,
+        0.9944
+      ],
+      "prompt_variant_A_vs_B_agreement": 0.769444,
+      "prompt_variant_A_vs_B_poem_bootstrap_95pct_ci": [
+        0.7083,
+        0.8278
+      ],
+      "all_three_repeat_pairwise_agreement": 0.837037,
+      "all_three_repeat_pairwise_poem_bootstrap_95pct_ci": [
+        0.7963,
+        0.8778
+      ],
+      "bootstrap_method": "Percentile bootstrap resampling confirmatory poems with replacement; agreement averaged within poem then across poems; 5,000 replicates; random seeds 42, 43, and 44 by metric.",
+      "interpretation": "Automated repeatability and prompt sensitivity only; not human inter-rater reliability or construct validity."
+    },
+    "source_evidence_audit": {
+      "basis": "Exact substring comparison against the assigned source chunk in the submitted packet; a separate check tests whether a quote appears elsewhere in the same poem.",
+      "confirmatory": {
+        "nonempty": 566,
+        "exact_in_assigned_chunk": 458,
+        "exact_elsewhere_in_poem": 501,
+        "exact_assigned_chunk_rate": 0.809187,
+        "nonmatching_assigned_chunk": 108,
+        "not_found_anywhere_in_poem": 65
+      },
+      "all_records": {
+        "nonempty": 592,
+        "exact_in_assigned_chunk": 478,
+        "exact_elsewhere_in_poem": 521,
+        "exact_assigned_chunk_rate": 0.807432
+      },
+      "reducer_responses_with_unverified_quotes": 10,
+      "reducer_responses_checked": 675,
+      "interpretation": "Source grounding is not established for every generated evidence quote; automated motif validation remains unestablished."
+    }
   }
 }

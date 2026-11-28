@@ -93,10 +93,10 @@
       "mu_correlation": 0.8838733448172901,
       "logratio_variation": 0.06107671931385994
     },
-    "construct_validation_status": "CERTIFIED_REPRESENTATIONAL_MOTIF_PATTERN",
+    "construct_validation_status": "AUTOMATED_REPEATABILITY_PASSED; SOURCE_EVIDENCE_REVIEW_REQUIRED; MOTIF_VALIDATION_NOT_ESTABLISHED",
     "validation_run_id": "h2_kinetic_objecthood_v2",
-    "cohens_kappa": 0.7876,
-    "scientific_outcome": "OUTCOME_B_VALIDATED_REPRESENTATIONAL_MOTIF_PATTERN",
+    "cohens_kappa": null,
+    "scientific_outcome": "AUTOMATED_REPEATABILITY_PASSED_WITH_EVIDENCE_WARNINGS",
     "rubric_dimensions": {
       "dimension_a_material_reference": {
         "concrete": "Physical entities represented as tangible mineral/metal/bodily objects under perceptual directness.",
@@ -114,7 +114,46 @@
         "absent": "Not thematically relevant."
       }
     },
-    "decision_boundary_theme_vs_motif": "While vocabulary co-occurrence and empirical rater agreement confirm that T25 and T28 reliably identify material-kinetic embodiment imagery (Cohen's kappa = 0.7420 >= 0.70; precision = 78.33%), thematic centrality analysis demonstrates that physical-kinetic friction functions as a localized representational motif rather than an overarching macro-theme. It is certified as an empirical Representational Motif Pattern."
+    "decision_boundary_theme_vs_motif": "The local model's confirmatory repeatability gate passed, but generated evidence quotes require source verification. This does not establish representational-motif construct validity or an autonomous corpus-wide literary theme.",
+    "automated_h2_metrics": {
+      "same_prompt_A_pair_agreement": 0.972222,
+      "same_prompt_A_pair_poem_bootstrap_95pct_ci": [
+        0.9444,
+        0.9944
+      ],
+      "prompt_variant_A_vs_B_agreement": 0.769444,
+      "prompt_variant_A_vs_B_poem_bootstrap_95pct_ci": [
+        0.7083,
+        0.8278
+      ],
+      "all_three_repeat_pairwise_agreement": 0.837037,
+      "all_three_repeat_pairwise_poem_bootstrap_95pct_ci": [
+        0.7963,
+        0.8778
+      ],
+      "bootstrap_method": "Percentile bootstrap resampling confirmatory poems with replacement; agreement averaged within poem then across poems; 5,000 replicates; random seeds 42, 43, and 44 by metric.",
+      "interpretation": "Automated repeatability and prompt sensitivity only; not human inter-rater reliability or construct validity."
+    },
+    "automated_h2_source_evidence_audit": {
+      "basis": "Exact substring comparison against the assigned source chunk in the submitted packet; a separate check tests whether a quote appears elsewhere in the same poem.",
+      "confirmatory": {
+        "nonempty": 566,
+        "exact_in_assigned_chunk": 458,
+        "exact_elsewhere_in_poem": 501,
+        "exact_assigned_chunk_rate": 0.809187,
+        "nonmatching_assigned_chunk": 108,
+        "not_found_anywhere_in_poem": 65
+      },
+      "all_records": {
+        "nonempty": 592,
+        "exact_in_assigned_chunk": 478,
+        "exact_elsewhere_in_poem": 521,
+        "exact_assigned_chunk_rate": 0.807432
+      },
+      "reducer_responses_with_unverified_quotes": 10,
+      "reducer_responses_checked": 675,
+      "interpretation": "Source grounding is not established for every generated evidence quote; automated motif validation remains unestablished."
+    }
   },
   {
     "theme_id": "PROP_T04_MARITIME_THRESHOLD",

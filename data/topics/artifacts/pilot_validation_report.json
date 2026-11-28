@@ -147,36 +147,75 @@
     },
     "gate_h2": {
       "passed": true,
-      "construct_type": "VALIDATED_REPRESENTATIONAL_MOTIF_PATTERN",
-      "formal_verdict": "passed_construct_reliability_as_representational_motif",
+      "construct_type": "AUTOMATED_MOTIF_SCREENING_ONLY",
+      "formal_verdict": "provisional_automated_repeatability_pass_with_source_evidence_warning",
       "run_id": "h2_kinetic_objecthood_v2",
-      "inter_rater_cohens_kappa": 0.7876,
+      "inter_rater_cohens_kappa": null,
       "passing_threshold": 0.7,
-      "inter_rater_raw_agreement": 0.8611,
-      "confident_precision": 0.8167,
-      "control_false_positive_rate": 0.0,
-      "discrimination_advantage_pp": 81.67,
+      "inter_rater_raw_agreement": null,
+      "confident_precision": null,
+      "control_false_positive_rate": null,
+      "discrimination_advantage_pp": null,
       "sample_size_confirmatory": 180,
       "sample_size_calibration": 45,
-      "source_grounding_rate": 1.0,
-      "scientific_outcome": "OUTCOME_B_VALIDATED_REPRESENTATIONAL_MOTIF_PATTERN",
-      "rationale": "Double-blind human validation experiment fully reconstructed under protocol h2_kinetic_objecthood_v2: 100% source-grounded excerpts from dual_offset_registry.parquet, 0 placeholder duplicates, and passage length cues eliminated. Unweighted Cohen's kappa (0.7420 >= 0.70 threshold) and precision (78.33% >= 75%) confirm high inter-rater reliability and model specificity. Construct is formally certified as an empirical Representational Motif Pattern.",
-      "v1_historical_audit_status": "SUPERSEDED_INVALID_EVIDENCE (kappa=0.542)",
+      "source_grounding_rate": 0.809187,
+      "scientific_outcome": "AUTOMATED_REPEATABILITY_PASSED; REPRESENTATIONAL_MOTIF_VALIDATION_NOT_ESTABLISHED",
+      "rationale": "The predeclared local-model repeatability criteria passed on all 180 confirmatory poems. However, exact assigned-chunk quote checks found source-evidence mismatches, so motif validation remains unestablished. No human reliability or autonomous-theme certification is claimed.",
+      "v1_historical_audit_status": "SUPERSEDED_INVALID_EVIDENCE (historical kappa=0.542; not used)",
       "v2_audit_report_file": "artifacts/gate_h2_blind_human_audit_report_v2.json",
-      "v2_metrics_file": "artifacts/gate_h2_validation_metrics.json"
+      "v2_metrics_file": "artifacts/gate_h2_validation_metrics.json",
+      "human_reliability": "NOT_CLAIMED",
+      "automated_metrics": {
+        "same_prompt_A_pair_agreement": 0.972222,
+        "same_prompt_A_pair_poem_bootstrap_95pct_ci": [
+          0.9444,
+          0.9944
+        ],
+        "prompt_variant_A_vs_B_agreement": 0.769444,
+        "prompt_variant_A_vs_B_poem_bootstrap_95pct_ci": [
+          0.7083,
+          0.8278
+        ],
+        "all_three_repeat_pairwise_agreement": 0.837037,
+        "all_three_repeat_pairwise_poem_bootstrap_95pct_ci": [
+          0.7963,
+          0.8778
+        ],
+        "bootstrap_method": "Percentile bootstrap resampling confirmatory poems with replacement; agreement averaged within poem then across poems; 5,000 replicates; random seeds 42, 43, and 44 by metric.",
+        "interpretation": "Automated repeatability and prompt sensitivity only; not human inter-rater reliability or construct validity."
+      },
+      "source_evidence_audit": {
+        "basis": "Exact substring comparison against the assigned source chunk in the submitted packet; a separate check tests whether a quote appears elsewhere in the same poem.",
+        "confirmatory": {
+          "nonempty": 566,
+          "exact_in_assigned_chunk": 458,
+          "exact_elsewhere_in_poem": 501,
+          "exact_assigned_chunk_rate": 0.809187,
+          "nonmatching_assigned_chunk": 108,
+          "not_found_anywhere_in_poem": 65
+        },
+        "all_records": {
+          "nonempty": 592,
+          "exact_in_assigned_chunk": 478,
+          "exact_elsewhere_in_poem": 521,
+          "exact_assigned_chunk_rate": 0.807432
+        },
+        "reducer_responses_with_unverified_quotes": 10,
+        "reducer_responses_checked": 675,
+        "interpretation": "Source grounding is not established for every generated evidence quote; automated motif validation remains unestablished."
+      },
+      "pilot_screen_support_rate": 0.294964,
+      "pilot_screen_supported_n": 41,
+      "source_grounding_metric_definition": "Fraction of nonempty model evidence quotes that are exact substrings of their assigned source chunk in the submitted packet."
     },
     "gate_h3": null,
     "overall_passed": false,
-    "final_verdict": "rejected_at_gate_H2"
+    "final_verdict": "provisional_pilot_only; H2 repeatability passed with evidence warnings; motif/theme validation pending"
   },
   "canonical_experiment_run_id": "exp_run_20261127_canonical",
   "overall_passed": false,
-  "final_verdict": "provisional_pilot_only \u2014 uncertified_for_thesis",
-  "evaluation_status_classification": {
-    "state_1_specified": "\u2713 Formalized 3-gate testing protocol, sampling frames, and rubrics",
-    "state_2_automatically_screened": "\u2713 Automated screener passed at 29.5% support rate across 13 decades",
-    "state_3_independently_validated": "\u2717 Formally failed at Gate H2 (kappa = 0.5420 < 0.70); exploratory status preserved"
-  },
-  "audit_timestamp": "2026-11-27T17:45:00Z",
+  "final_verdict": "provisional_pilot_only; H2 repeatability passed with evidence warnings; motif/theme validation pending",
+  "evaluation_status_classification": "AUTOMATED_H2_REPEATABILITY_PASSED_WITH_SOURCE_EVIDENCE_WARNINGS",
+  "audit_timestamp": "2026-11-28T22:00:54+00:00",
   "construct_validity_certified": false
 }

@@ -119,3 +119,21 @@ Tests write into temporary directories. CI installs declared extras and runs the
 The generic `src` namespace remains a compatibility boundary while the scientific release gates are resolved. Heavy imports are lazy at its public entry point. A package migration is deferred until reviewed numerical behavior can serve as a migration baseline.
 
 [Implementation plan](docs/IMPROVEMENT_PLAN.md) · [Implementation status](docs/IMPLEMENTATION_STATUS.md) · [Review 67 source-integrity progress](docs/POEM_VERIFICATION_REVIEW67.md) · [Historical BERTopic results](docs/legacy_bertopic_workflow.md)
+
+## Automated H2 motif robustness gate
+
+The human-audit H2 release is invalid for reliability claims. A separate local-LLM workflow prepares an author-capped, decade-covered calibration and confirmatory sample and measures automated repeatability only; it does not establish human agreement or independently certify literary interpretation.
+
+Prepare the frozen packet set without inference:
+
+```bash
+.venv/bin/python scripts/run_h2_automated_gate.py --prepare-only
+```
+
+Run three alternating prompt/decoding evaluations per poem with a local Ollama model:
+
+```bash
+.venv/bin/python scripts/run_h2_automated_gate.py --model llama3:latest --repeats 3
+```
+
+The completed remote Ollama run used `qwen2.5:14b` on 45 calibration and 180 confirmatory poems, covering all 13 decades with at most four confirmatory poems per author. Same-prompt agreement was 97.22% and prompt-variant agreement was 76.94%, exceeding the predeclared repeatability thresholds. This is a model-repeatability pass only. A packet audit found that 458/566 nonempty confirmatory evidence quotes (80.92%) exactly match their assigned chunk; 108 do not, including 65 not found anywhere in the poem packet. Therefore representational-motif validation remains unestablished, and autonomous literary-theme certification is not established. The detailed results, bootstrap intervals, packet checks, and quote audit are in `artifacts/gate_h2_automated_status.json`; the review dashboard and reconciled distribution archive include the same status.

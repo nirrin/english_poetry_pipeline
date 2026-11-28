@@ -1,0 +1,92 @@
+{
+  "gate": "H2_AUTOMATED_MOTIF_ROBUSTNESS",
+  "status": "AUTOMATED_RUN_COMPLETE",
+  "model": "qwen2.5:14b",
+  "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "sample_size": 225,
+  "repeats_per_poem": 3,
+  "context_window": 32768,
+  "map_batch_size": 1,
+  "map_chunks_total": 1834,
+  "map_chunks_completed": 1834,
+  "poems_completed": 225,
+  "prompt_hashes": {
+    "map": "475658957859a5dfabd422fb8f8d5c2734f77b391965d184fe381fbf65904510",
+    "map_retry_suffix": "f053696e6b96c0b471cd112f12323b0dbfdd52441f4060bccc61f394df353a62",
+    "reduce_A": "db031939c78513c619bd82151da4b880ecfa6112e048178600ef70bf81da0852",
+    "reduce_B": "d90ecccdbdb5ddc5907c843acbb4c5612371076828aa4ad38174563200f6ddac"
+  },
+  "claim_scope": "automated stability and screening only; no human reliability or independent construct truth",
+  "automated_gate_passed": true,
+  "automated_reproducibility_status": "PASSED",
+  "completed_confirmatory_poems": 180,
+  "same_prompt_A_pair_agreement": 0.972222,
+  "prompt_variant_A_vs_B_agreement": 0.769444,
+  "model_support_rate_by_stratum": {
+    "ambiguous_boundary": 0.11666666666666667,
+    "hard_negative_motif": 0.5,
+    "random_control": 0.13333333333333333,
+    "strong_candidate": 0.43333333333333335
+  },
+  "motif_validation": "NOT_ESTABLISHED_SOURCE_EVIDENCE_REVIEW_AND_EXTERNAL_CRITERION_TESTS_REQUIRED",
+  "autonomous_theme_certification": "NOT_ESTABLISHED",
+  "same_prompt_A_pair_agreement_numerator": 175,
+  "same_prompt_A_pair_agreement_denominator": 180,
+  "prompt_variant_A_vs_B_agreement_numerator": 277,
+  "prompt_variant_A_vs_B_agreement_denominator": 360,
+  "automated_reproducibility_metrics": {
+    "same_prompt_A_pair_agreement": 0.972222,
+    "same_prompt_A_pair_poem_bootstrap_95pct_ci": [
+      0.9444,
+      0.9944
+    ],
+    "prompt_variant_A_vs_B_agreement": 0.769444,
+    "prompt_variant_A_vs_B_poem_bootstrap_95pct_ci": [
+      0.7083,
+      0.8278
+    ],
+    "all_three_repeat_pairwise_agreement": 0.837037,
+    "all_three_repeat_pairwise_poem_bootstrap_95pct_ci": [
+      0.7963,
+      0.8778
+    ],
+    "bootstrap_method": "Percentile bootstrap resampling confirmatory poems with replacement; agreement averaged within poem then across poems; 5,000 replicates; random seeds 42, 43, and 44 by metric.",
+    "interpretation": "Automated repeatability and prompt sensitivity only; not human inter-rater reliability or construct validity."
+  },
+  "packet_integrity_audit": {
+    "status": "PASSED",
+    "records": 225,
+    "confirmatory_records": 180,
+    "source_chunks_checked": 1834,
+    "problems": [],
+    "single_item_chunk_id_reconciliations": [
+      {
+        "audit_id": "H2A_CONF_148",
+        "packet_chunk_id": "poem_01686_c000",
+        "model_returned_chunk_id": "poem_001686_c000"
+      }
+    ]
+  },
+  "mapping_quote_audit": {
+    "basis": "Exact substring comparison against the assigned source chunk in the submitted packet; a separate check tests whether a quote appears elsewhere in the same poem.",
+    "confirmatory": {
+      "nonempty": 566,
+      "exact_in_assigned_chunk": 458,
+      "exact_elsewhere_in_poem": 501,
+      "exact_assigned_chunk_rate": 0.809187,
+      "nonmatching_assigned_chunk": 108,
+      "not_found_anywhere_in_poem": 65
+    },
+    "all_records": {
+      "nonempty": 592,
+      "exact_in_assigned_chunk": 478,
+      "exact_elsewhere_in_poem": 521,
+      "exact_assigned_chunk_rate": 0.807432
+    },
+    "reducer_responses_with_unverified_quotes": 10,
+    "reducer_responses_checked": 675,
+    "interpretation": "Source grounding is not established for every generated evidence quote; automated motif validation remains unestablished."
+  },
+  "reconciliation_timestamp_utc": "2026-11-28T22:00:54+00:00",
+  "incomplete_packet_result_problems": []
+}

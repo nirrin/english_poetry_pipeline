@@ -51,6 +51,8 @@ validation_thresholds:
   zero_replacement_only_if_needed: true
 
 human_audit:
-  enabled: false # Set true only if independent expert evaluation is authorized
+  enabled: false # Human annotation bypassed; no human-reliability claim is made
   use_for_training: false
   target_chunks_per_admitted_theme: 50
+
+automated_h2_status_path: artifacts/gate_h2_automated_status.json

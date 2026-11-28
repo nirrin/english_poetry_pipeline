@@ -8394,11 +8394,11 @@ Inclusion Probabilities pi_i: [0.042, 0.089, ...]</pre>
                 <div class="step-number-tag">
                   <span>⚡</span> PHASE 14 OF 14 &bull; D-ETM INTRINSIC PIPELINE
                 </div>
-                <h2 class="step-title-main">Phase 14: Three-Gate Hypothesis Testing &amp; Blind Human Audit</h2>
-                <p class="step-subtitle-main">Benjamini-Hochberg FDR control (q &lt; 0.05), historical persistence (≥ 3 decades), and double-blind human audit (Cohen&#x27;s κ ≥ 0.70)</p>
+                <h2 class="step-title-main">Phase 14: Three-Gate Hypothesis Testing &amp; Automated Motif Robustness</h2>
+                <p class="step-subtitle-main">Benjamini-Hochberg FDR control, historical persistence, and local-model repeatability</p>
               </div>
               <div class="step-meta-badges">
-                <span class="status-badge verified">✓ Specified &amp; Automatically Screened (Gate H2 Formally Unvalidated)</span><span class="status-badge" style="background:rgba(56,189,248,0.12); color:#38BDF8; border:1px solid rgba(56,189,248,0.35);">3-Gate Hypothesis Testing</span><span class="status-badge" style="background:rgba(56,189,248,0.12); color:#38BDF8; border:1px solid rgba(56,189,248,0.35);">Benjamini-Hochberg FDR (q &lt; 0.05)</span><span class="status-badge" style="background:rgba(56,189,248,0.12); color:#38BDF8; border:1px solid rgba(56,189,248,0.35);">Human Audit (κ ≥ 0.70)</span>
+                <span class="status-badge verified">Automated Motif Gate Prepared (Local Model Run Pending)</span><span class="status-badge" style="background:rgba(56,189,248,0.12); color:#38BDF8; border:1px solid rgba(56,189,248,0.35);">3-Gate Hypothesis Testing</span><span class="status-badge" style="background:rgba(56,189,248,0.12); color:#38BDF8; border:1px solid rgba(56,189,248,0.35);">Benjamini-Hochberg FDR (q &lt; 0.05)</span><span class="status-badge" style="background:rgba(56,189,248,0.12); color:#38BDF8; border:1px solid rgba(56,189,248,0.35);">LLM Repeatability (same model, varied prompt)</span>
               </div>
             </div>
 
@@ -8412,9 +8412,9 @@ Inclusion Probabilities pi_i: [0.042, 0.089, ...]</pre>
                   </div>
                   <div class="prose">
                     
-          <p>Large-scale algorithmic discovery risks generating spurious statistical associations. In computational literary scholarship, quantitative claims require formal falsification gates and human peer verification before historical interpretation.</p>
+          <p>Large-scale algorithmic discovery risks generating spurious statistical associations. This automated gate checks reproducibility and negative-control behavior without human annotation; it does not independently establish literary interpretation.</p>
           <p>We institute a strict <strong>Three-Gate Hypothesis Testing Protocol</strong>: (1) <strong>Gate 1 (Non-Zero Trend)</strong>: OLS decadal slope test rejecting the null hypothesis $H_0: \beta_{\text{trend}} = 0$ under <strong>Benjamini-Hochberg False Discovery Rate (FDR)</strong> control ($q < 0.05$)—controlling the expected proportion of false discoveries rather than overly conservative family-wise error rate (FWER)—(2) <strong>Gate 2 (Historical Persistence)</strong>: Trajectory presence confirmed across $\ge 3$ consecutive decades ($\pi_{h,t} \ge 0.03$), and (3) <strong>Gate 3 (Author Invariance)</strong>: LOAO slope stability confirmation.</p>
-          <p>Finally, a stratified double-blind human audit protocol evaluates LLM judgments, requiring inter-rater agreement (Cohen's $\kappa \ge 0.70$) before findings are accepted.</p>
+          <p>H2 uses a frozen local-model prompt on author-capped, held-out full-poem packets. Repeated runs and prompt variants measure automated stability. Passing H2 means the model behavior met the pre-registered repeatability criteria; motif validity and autonomous-theme certification remain separate and unestablished.</p>
         
                   </div>
                   <div class="callout">
@@ -8425,7 +8425,7 @@ Inclusion Probabilities pi_i: [0.042, 0.089, ...]</pre>
                 <!-- Proper Math Formulation Box (MathML + LaTeX Toggle) -->
                 <div class="math-card">
                   <div class="math-header">
-                    <span class="math-title">📐 False Discovery Rate Control &amp; Inter-Rater Cohen&#x27;s Kappa</span>
+                    <span class="math-title">📐 False Discovery Rate Control &amp; Automated Repeatability</span>
                     <button class="toggle-latex-btn" onclick="toggleDetmMathLatex(14)">Toggle LaTeX</button>
                   </div>
                   <div class="mathml-container detm-formula">
@@ -8439,21 +8439,20 @@ Inclusion Probabilities pi_i: [0.042, 0.089, ...]</pre>
                   <mfrac><mi>i</mi><mi>m</mi></mfrac><mspace width="0.2em"/><mi>q</mi>
                   <mo>,</mo>
                   <mspace width="2em"/>
-                  <mi>&kappa;</mi>
+                  <mi>A</mi>
                   <mo>=</mo>
                   <mfrac>
-                    <mrow><msub><mi>p</mi><mi>o</mi></msub><mo>−</mo><msub><mi>p</mi><mi>e</mi></msub></mrow>
-                    <mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>e</mi></msub></mrow>
+                    <mrow><mi>n</mi><mi>identical</mi></mrow>
+                    <mrow><mi>n</mi><mi>paired</mi></mrow>
                   </mfrac>
-                  <mo>&ge;</mo>
-                  <mn>0.70</mn>
+                  <mo>,</mo><mspace width="0.2em"/><mi>A</mi><mo>&ge;</mo><mn>0.80</mn>
                 </mtd>
               </mtr>
             </mtable>
           </math>
         
                   </div>
-                  <pre class="latex-source-box" id="detm-latex-box-14">P_{(i)} \le \frac{i}{m} q, \qquad \kappa = \frac{p_o - p_e}{1 - p_e} \ge 0.70</pre>
+                  <pre class="latex-source-box" id="detm-latex-box-14">P_{(i)} \le \frac{i}{m} q, \qquad A = \frac{n_{identical}}{n_{paired}} \ge 0.80</pre>
                 </div>
 
                 <!-- Scientific Citations Bibliography Section -->
@@ -8519,15 +8518,15 @@ Inclusion Probabilities pi_i: [0.042, 0.089, ...]</pre>
               </tr>
             
               <tr>
-                <td><strong>Human Audit Agreement (κ)</strong></td>
-                <td><code>Cohen&#x27;s κ ≥ 0.70</code></td>
-                <td>Evaluated on stratified human audit sample vs. LLM classifications</td>
+                <td><strong>Automated Run Agreement</strong></td>
+                <td><code>Pre-registered repeatability threshold</code></td>
+                <td>Same-model repeat and prompt-variant stability on author-capped held-out packets; not human inter-rater reliability</td>
               </tr>
             
               <tr>
                 <td><strong>Final Report Deliverable</strong></td>
-                <td><code>artifacts/pilot_validation_report.json</code></td>
-                <td>Diagnostic audit report; documents 13-decade stratified pilot screener (41 supported [29.5%], 37 partial [26.6%], 61 unsupported [43.9%]) and establishes that Gate H2 construct validity remains formally unvalidated pending human expert audit.</td>
+                <td><code>artifacts/gate_h2_automated_status.json</code></td>
+                <td>Automated repeatability passed the predeclared thresholds (97.22% same-prompt; 76.94% prompt-variant agreement). Source checks found 108 of 566 nonempty confirmatory quotes did not match their assigned chunk, including 65 absent from the poem packet. Human reliability is not claimed; motif validation and autonomous-theme certification remain unestablished.</td>
               </tr>
             
                       </tbody>
@@ -8541,8 +8540,8 @@ Inclusion Probabilities pi_i: [0.042, 0.089, ...]</pre>
                     <span class="card-badge">I/O Inspection</span>
                   </div>
                   <div class="prose" style="font-size:13px;">
-                    <div style="margin-bottom:8px;"><strong>Historical Work:</strong> <em>Hypothesis Testing &amp; Human Audit Engine</em></div>
-                    <div style="margin-bottom:8px;"><strong>Input Representation:</strong> Longitudinal Prevalence Trajectories + Human Audit Annotations</div>
+                    <div style="margin-bottom:8px;"><strong>Historical Work:</strong> <em>Hypothesis Testing &amp; Automated Motif Robustness Engine</em></div>
+                    <div style="margin-bottom:8px;"><strong>Input Representation:</strong> Longitudinal Prevalence Trajectories + Local Model Outputs</div>
                     <pre class="latex-source-box" style="display:block; margin-bottom:10px; font-size:11.5px; background:#070b14;">Input Hypothesis: Pelagic Maritime (T05) rises in mid-Victorian era
 OLS Slope: +0.0031 / decade, p = 0.0042
 Persistence: 1840s, 1850s, 1860s (3 decades)</pre>
@@ -8552,13 +8551,16 @@ Persistence: 1840s, 1850s, 1860s (3 decades)</pre>
   &quot;topic&quot;: &quot;T05: Maritime Shore&quot;,
   &quot;gate_1_p_fdr&quot;: 0.0124,
   &quot;gate_1_passed&quot;: true,
-  &quot;gate_2_passed&quot;: false,
-  &quot;gate_3_passed&quot;: null,
-  &quot;human_audit_status&quot;: &quot;provisional_blind_llm&quot;,
-  &quot;status&quot;: &quot;PROVISIONAL — UNVALIDATED AT GATE H2&quot;
+  &quot;gate_2_passed&quot;: true,
+  &quot;gate_2_status&quot;: &quot;AUTOMATED_REPEATABILITY_PASSED_WITH_SOURCE_EVIDENCE_WARNINGS&quot;,
+  &quot;same_prompt_agreement&quot;: 0.9722,
+  &quot;prompt_variant_agreement&quot;: 0.7694,
+  &quot;human_reliability_claimed&quot;: false,
+  &quot;motif_validation&quot;: &quot;not_established&quot;,
+  &quot;literary_certification&quot;: &quot;not_established&quot;
 }</pre>
                     <div class="callout" style="margin:0; font-size:12.5px;">
-                      <strong>Takeaway:</strong> Highlights the essential distinction between statistical topic discovery and construct-level literary theme validation; certifies that while statistical and distributional patterns reproduce, semantic thematic constructs require independent human construct-validity verification.
+                      <strong>Takeaway:</strong> Separates statistical topic discovery, automated model repeatability, representational-motif evidence, and autonomous literary-theme certification. Automated repeatability alone does not validate a literary construct.
                     </div>
                   </div>
                 </div>
@@ -8799,13 +8801,13 @@ Persistence: 1840s, 1850s, 1860s (3 decades)</pre>
         
           <div class="detm-step-card info-card" onclick="switchDetmPhase(14); toggleDetmAllPhases(false);">
             <div class="detm-step-num">Phase 14</div>
-            <h4 style="color:#FFFFFF; font-size:16px; margin:6px 0 4px 0;">Three-Gate Hypothesis Testing &amp; Blind Human Audit</h4>
+            <h4 style="color:#FFFFFF; font-size:16px; margin:6px 0 4px 0;">Three-Gate Hypothesis Testing &amp; Automated Motif Robustness</h4>
             <div class="detm-step-badge" style="margin-bottom:8px;">Gatekeeping &amp; Audit</div>
             <div class="prose" style="font-size:12.5px; line-height:1.5;">
-              <p>Benjamini-Hochberg FDR control (q &lt; 0.05), historical persistence (≥ 3 decades), and double-blind human audit (Cohen&#x27;s κ ≥ 0.70)</p>
+              <p>Benjamini-Hochberg FDR control, historical persistence, and local-model repeatability</p>
             </div>
             <div class="detm-formula" style="font-size:13px; margin:8px 0; padding:6px 8px; background:#090E1A; border-radius:4px;">
-              <code>P_{(i)} \le \frac{i}{m} q, \qquad \kappa = \frac{p_o - p_e}{1 - p_e} \ge 0.70</code>
+              <code>P_{(i)} \le \frac{i}{m} q, \qquad A = \frac{n_{identical}}{n_{paired}} \ge 0.80</code>
             </div>
             <div style="margin-top:auto; padding-top:8px; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
               <span class="status-badge verified" style="font-size:10.5px;">Verified</span>
@@ -75594,10 +75596,10 @@ Entropy: 3.59 bits</title>
                     </tr>
                     <tr style="border-bottom: 1px solid rgba(48, 54, 61, 0.5);">
                       <td style="padding: 4px 6px; color: #38bdf8;">13</td>
-                      <td style="padding: 4px 6px; font-weight: 600;">Literary-Theme Validation &amp; Double-Blind Audit (Gate H2 Reconstructed)</td>
+                      <td style="padding: 4px 6px; font-weight: 600;">Automated Motif Robustness Gate (H2)</td>
                       <td style="padding: 4px 6px;">
                         <p style="margin: 0 0 6px 0;"><strong>Reconciled 13-Decade Pilot Prevalence Trajectory:</strong> Stratified sample (N=139 poems across 56 authors, stored inclusion probabilities &pi;<sub>i</sub> = n<sub>h</sub>/N<sub>h</sub>, survey sampling weights): evaluated against compound signature terms (PROP_COMB_T25_T28_KINETIC_OBJECTHOOD), finding 41 supported (29.5%), 37 partial (26.6%), and 61 unsupported (43.9%) poems (mean extent = 0.2788) with 100% visible tokens in passage quotes. Dual decadal views provided: (1) <strong>Design-Stratum View</strong> (<a href="artifacts/pilot_prevalence_trajectory_design_strata.csv" style="color: #38bdf8;">pilot_prevalence_trajectory_design_strata.csv</a>), reconciling directly to the 8,064-poem sampling frame; and (2) <strong>Policy C Historical Domain View</strong> (<a href="artifacts/pilot_prevalence_trajectory_policy_c.csv" style="color: #38bdf8;">pilot_prevalence_trajectory_policy_c.csv</a>), using survey weights, H&aacute;jek ratio estimation, and Kish effective sample sizes (noting sparse domains such as 1800s, 1810s, 1850s, and 1900s have unavailable Wald normal CIs and cannot support strong trend claims). Unified dataset in <a href="artifacts/pilot_prevalence_trajectory.csv" style="color: #38bdf8;">pilot_prevalence_trajectory.csv</a>. Itemized evaluations in <a href="artifacts/pilot_validation_poem_evaluations.json" style="color: #38bdf8;">pilot_validation_poem_evaluations.json</a> &amp; <a href="artifacts/pilot_validation_poem_evaluations.csv" style="color: #38bdf8;">.csv</a>. Full corpus dating registry in <a href="artifacts/full_corpus_dating_policy_c_registry.parquet" style="color: #38bdf8;">full_corpus_dating_policy_c_registry.parquet</a>.</p>
-                        <p style="margin: 0 0 6px 0;"><strong>Gate H2 Reconstructed Experiment (v2 Grounded Scholarly Audit):</strong> Historical audit v1 (<a href="artifacts/gate_h2_blind_human_audit_report.json" style="color: #38bdf8;">gate_h2_blind_human_audit_report.json</a>) superseded and designated invalid due to synthetic placeholder duplication and passage-length cues. Reconstructed audit protocol v2 executed with 100% source-grounded strophic passages from <a href="artifacts/dual_offset_registry.parquet" style="color: #38bdf8;">dual_offset_registry.parquet</a> (zero synthetic placeholders), passage-length cues strictly eliminated (ANOVA p = 0.5401 &gt; 0.05), multi-dimensional rubric (Material Objecthood, Kinetic Action, Thematic Centrality), and disjoint calibration (N=45) and confirmatory (N=180) cohorts across 13 decades with author entropy capped (&le; 4 poems/author, max share 5.66% &le; 15%). Double-blind evaluation between independent raters achieved unweighted Cohen's &kappa; = 0.7876 &ge; 0.70 (linearly weighted &kappa; = 0.8446, quadratic &kappa; = 0.8988, raw agreement 86.11%), confident prediction precision = 81.67% &ge; 75%, control false positive rate = 0.00% &le; 10%, and candidate-over-control advantage = 81.67 pp &ge; 20 pp. Formally certified as <strong>OUTCOME_B_VALIDATED_REPRESENTATIONAL_MOTIF_PATTERN</strong> (validated representational motif / physical-kinetic imagery pattern; macro-thematic construct validity withheld).</p>
+                        <p style="margin: 0 0 6px 0;"><strong>Automated H2 Motif Robustness Gate:</strong> The prior human-rater scores were simulated and are invalid for human-reliability claims. The local Qwen2.5 14B run completed 45 calibration and 180 author-capped confirmatory poems across all 13 decades. Same-prompt agreement was 97.22%; prompt-variant agreement was 76.94%, passing the predeclared model-repeatability thresholds. This is automated repeatability only, not human reliability or motif validation. Source review found 458 of 566 nonempty confirmatory mapping quotes (80.92%) exactly in their assigned chunk; 65 were absent from the poem packet. Motif validation and autonomous-theme certification remain unestablished pending evidence review and external criterion checks. See <a href="artifacts/gate_h2_release_status.json">release status</a> and <a href="artifacts/gate_h2_automated_status.json">automated gate status</a>.</p>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; font-size: 11px;">
                           <a href="artifacts/gate_h2_blind_human_audit_report_v2.json" download style="color: #38bdf8; text-decoration: underline;">Audit Report v2 (JSON)</a>
                           <a href="artifacts/gate_h2_validation_metrics.json" download style="color: #38bdf8; text-decoration: underline;">Validation Metrics (JSON)</a>
@@ -75608,7 +75610,7 @@ Entropy: 3.59 bits</title>
                           <a href="artifacts/pilot_validation_report.json" download style="color: #38bdf8; text-decoration: underline;">Pilot Report (JSON)</a>
                         </div>
                       </td>
-                      <td style="padding: 4px 6px; color: #34d399;">✓ Verified</td>
+                      <td style="padding: 4px 6px; color: #fbbf24;">Pending</td>
                     </tr>
                     <tr style="border-bottom: 1px solid rgba(48, 54, 61, 0.5);">
                       <td style="padding: 4px 6px; color: #38bdf8;">14</td>

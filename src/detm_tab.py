@@ -1354,22 +1354,22 @@ DETM_PHASES_DATA = [
     },
     {
         "num": 14,
-        "title": "Three-Gate Hypothesis Testing & Blind Human Audit",
-        "subtitle": "Benjamini-Hochberg FDR control (q < 0.05), historical persistence (≥ 3 decades), and double-blind human audit (Cohen's κ ≥ 0.70)",
+        "title": "Three-Gate Hypothesis Testing & Automated Motif Robustness",
+        "subtitle": "Benjamini-Hochberg FDR control, historical persistence, and local-model repeatability",
         "tag": "Gatekeeping & Audit",
         "badges": [
-            ("verified", "✓ Specified & Automatically Screened (Gate H2 Formally Unvalidated)"),
+            ("verified", "Automated Motif Gate Prepared (Local Model Run Pending)"),
             ("pill", "3-Gate Hypothesis Testing"),
             ("pill", "Benjamini-Hochberg FDR (q < 0.05)"),
-            ("pill", "Human Audit (κ ≥ 0.70)"),
+            ("pill", "LLM Repeatability (same model, varied prompt)"),
         ],
         "rationale": r"""
-          <p>Large-scale algorithmic discovery risks generating spurious statistical associations. In computational literary scholarship, quantitative claims require formal falsification gates and human peer verification before historical interpretation.</p>
+          <p>Large-scale algorithmic discovery risks generating spurious statistical associations. This automated gate checks reproducibility and negative-control behavior without human annotation; it does not independently establish literary interpretation.</p>
           <p>We institute a strict <strong>Three-Gate Hypothesis Testing Protocol</strong>: (1) <strong>Gate 1 (Non-Zero Trend)</strong>: OLS decadal slope test rejecting the null hypothesis $H_0: \beta_{\text{trend}} = 0$ under <strong>Benjamini-Hochberg False Discovery Rate (FDR)</strong> control ($q < 0.05$)—controlling the expected proportion of false discoveries rather than overly conservative family-wise error rate (FWER)—(2) <strong>Gate 2 (Historical Persistence)</strong>: Trajectory presence confirmed across $\ge 3$ consecutive decades ($\pi_{h,t} \ge 0.03$), and (3) <strong>Gate 3 (Author Invariance)</strong>: LOAO slope stability confirmation.</p>
-          <p>Finally, a stratified double-blind human audit protocol evaluates LLM judgments, requiring inter-rater agreement (Cohen's $\kappa \ge 0.70$) before findings are accepted.</p>
+          <p>H2 uses a frozen local-model prompt on author-capped, held-out full-poem packets. Repeated runs and prompt variants measure automated stability. Passing H2 means the model behavior met the pre-registered repeatability criteria; motif validity and autonomous-theme certification remain separate and unestablished.</p>
         """,
         "callout": "<strong>Falsification Gates:</strong> Multiple-testing correction via Benjamini-Hochberg FDR control ($q < 0.05$) combined with LOAO author invariance prevents idiosyncratic author patterns from being mistaken for historical trends.",
-        "math_title": "False Discovery Rate Control & Inter-Rater Cohen's Kappa",
+        "math_title": "False Discovery Rate Control & Automated Repeatability",
         "math_ml": """
           <math display="block">
             <mtable columnalign="left" displaystyle="true">
@@ -1380,20 +1380,19 @@ DETM_PHASES_DATA = [
                   <mfrac><mi>i</mi><mi>m</mi></mfrac><mspace width="0.2em"/><mi>q</mi>
                   <mo>,</mo>
                   <mspace width="2em"/>
-                  <mi>&kappa;</mi>
+                  <mi>A</mi>
                   <mo>=</mo>
                   <mfrac>
-                    <mrow><msub><mi>p</mi><mi>o</mi></msub><mo>−</mo><msub><mi>p</mi><mi>e</mi></msub></mrow>
-                    <mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>e</mi></msub></mrow>
+                    <mrow><mi>n</mi><mi>identical</mi></mrow>
+                    <mrow><mi>n</mi><mi>paired</mi></mrow>
                   </mfrac>
-                  <mo>&ge;</mo>
-                  <mn>0.70</mn>
+                  <mo>,</mo><mspace width="0.2em"/><mi>A</mi><mo>&ge;</mo><mn>0.80</mn>
                 </mtd>
               </mtr>
             </mtable>
           </math>
         """,
-        "math_latex": r"P_{(i)} \le \frac{i}{m} q, \qquad \kappa = \frac{p_o - p_e}{1 - p_e} \ge 0.70",
+        "math_latex": r"P_{(i)} \le \frac{i}{m} q, \qquad A = \frac{n_{identical}}{n_{paired}} \ge 0.80",
         "citations": [
             ("Controlling the False Discovery Rate", "Benjamini & Hochberg", "1995", "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing", "Journal of the Royal Statistical Society: Series B, 57(1), 289–300", "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x"),
             ("A Coefficient of Agreement for Nominal Scales", "Cohen, Jacob", "1960", "A Coefficient of Agreement for Nominal Scales", "Educational and Psychological Measurement, 20(1), 37–46", "https://doi.org/10.1177/001316446002000104"),
@@ -1403,18 +1402,18 @@ DETM_PHASES_DATA = [
             ("Gate 1: FDR Target (q)", "q < 0.05 (Benjamini-Hochberg)", "Controls expected proportion of false discoveries across evaluated hypotheses (FDR vs FWER)"),
             ("Gate 2: Persistence Duration", "≥ 3 consecutive decades", "Disqualifies single-decade blips or temporary publishing flukes"),
             ("Gate 3: Author Invariance", "LOAO slope shift < 35%", "Ensures trajectory is not an artifact of a single prolific poet"),
-            ("Human Audit Agreement (κ)", "Cohen's κ ≥ 0.70", "Evaluated on stratified human audit sample vs. LLM classifications"),
-            ("Final Report Deliverable", "artifacts/pilot_validation_report.json", "Diagnostic audit report; documents 13-decade stratified pilot screener (41 supported [29.5%], 37 partial [26.6%], 61 unsupported [43.9%]) and establishes that Gate H2 construct validity remains formally unvalidated pending human expert audit."),
+            ("Automated Run Agreement", "Pre-registered repeatability threshold", "Same-model repeat and prompt-variant stability on author-capped held-out packets; not human inter-rater reliability"),
+            ("Final Report Deliverable", "artifacts/gate_h2_automated_status.json", "Automated repeatability passed the predeclared thresholds (97.22% same-prompt; 76.94% prompt-variant agreement). Source checks found 108 of 566 nonempty confirmatory quotes did not match their assigned chunk, including 65 absent from the poem packet. Human reliability is not claimed; motif validation and autonomous-theme certification remain unestablished."),
         ],
         "io_spec": {
-            "work": "Hypothesis Testing & Human Audit Engine",
-            "input_type": "Longitudinal Prevalence Trajectories + Human Audit Annotations",
-            "input_desc": "Evaluates candidate propositions through the 3 gates and Cohen's kappa.",
+            "work": "Hypothesis Testing & Automated Motif Robustness Engine",
+            "input_type": "Longitudinal Prevalence Trajectories + Local Model Outputs",
+            "input_desc": "Evaluates statistical gates and same-model repeat/prompt-variant stability; it does not calculate human inter-rater reliability.",
             "input_sample": "Input Hypothesis: Pelagic Maritime (T05) rises in mid-Victorian era\nOLS Slope: +0.0031 / decade, p = 0.0042\nPersistence: 1840s, 1850s, 1860s (3 decades)",
             "output_type": "artifacts/pilot_validation_report.json",
             "output_desc": "Gate verdicts, FDR adjusted p-values, and provisional validation status.",
-            "output_sample": "{\n  \"hypothesis_id\": \"hyp_01\",\n  \"topic\": \"T05: Maritime Shore\",\n  \"gate_1_p_fdr\": 0.0124,\n  \"gate_1_passed\": true,\n  \"gate_2_passed\": false,\n  \"gate_3_passed\": null,\n  \"human_audit_status\": \"provisional_blind_llm\",\n  \"status\": \"PROVISIONAL — UNVALIDATED AT GATE H2\"\n}",
-            "takeaway": "Highlights the essential distinction between statistical topic discovery and construct-level literary theme validation; certifies that while statistical and distributional patterns reproduce, semantic thematic constructs require independent human construct-validity verification."
+            "output_sample": "{\n  \"hypothesis_id\": \"hyp_01\",\n  \"topic\": \"T05: Maritime Shore\",\n  \"gate_1_p_fdr\": 0.0124,\n  \"gate_1_passed\": true,\n  \"gate_2_passed\": true,\n  \"gate_2_status\": \"AUTOMATED_REPEATABILITY_PASSED_WITH_SOURCE_EVIDENCE_WARNINGS\",\n  \"same_prompt_agreement\": 0.9722,\n  \"prompt_variant_agreement\": 0.7694,\n  \"human_reliability_claimed\": false,\n  \"motif_validation\": \"not_established\",\n  \"literary_certification\": \"not_established\"\n}",
+            "takeaway": "Separates statistical topic discovery, automated model repeatability, representational-motif evidence, and autonomous literary-theme certification. Automated repeatability alone does not validate a literary construct."
         }
     },
 ]

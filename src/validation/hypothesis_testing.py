@@ -40,16 +40,19 @@ class GateH1Result:
 
 @dataclass
 class GateH2Result:
-    """Gate H2: Blind Textual Integration."""
+    """Gate H2: provisional automated textual screening."""
     passed: bool
     is_provisional: bool
     total_evaluated_poems: int
     supported_poems_count: int
     overall_support_rate: float
     mean_thematic_extent: float
-    human_audit_status: str
+    human_audit_status: str  # retained for report compatibility; never inferred from LLM output
     construct_validity_caveat: Optional[str]
     rationale: str
+    validation_mode: str = "automated_screening_pending"
+    automated_reproducibility_status: str = "not_run"
+    motif_validation_status: str = "not_established"
 
 
 @dataclass
@@ -118,8 +121,9 @@ def evaluate_gate_h2(
     poem_evaluations: List[PoemThemeEvaluation],
     human_audit_enabled: bool = False,
     min_support_rate: float = 0.10,
+    automated_gate_status: Optional[Dict[str, Any]] = None,
 ) -> GateH2Result:
-    """Evaluate Gate H2: Blind textual integration and construct validity."""
+    """Evaluate H2 support and, when supplied, the automated reproducibility gate."""
     n_poems = len(poem_evaluations)
     if n_poems == 0:
         return GateH2Result(
@@ -132,6 +136,7 @@ def evaluate_gate_h2(
             human_audit_status="none",
             construct_validity_caveat="No evaluated poems provided.",
             rationale="Evaluation set empty.",
+            validation_mode="automated_screening_pending",
         )
 
     supported_count = sum(1 for pe in poem_evaluations if pe.final_decision == "supported")
@@ -139,15 +144,32 @@ def evaluate_gate_h2(
     rate = supported_count / float(n_poems)
     mean_extent = float(np.mean([pe.thematic_extent for pe in poem_evaluations]))
 
-    passed = rate >= min_support_rate
+    # A support-rate threshold is descriptive only. It cannot open H2 without
+    # the separately executed, versioned automated robustness protocol (or a
+    # valid human audit where that protocol is explicitly required).
+    support_rate_threshold_met = rate >= min_support_rate
+    automated_passed = bool(
+        automated_gate_status
+        and automated_gate_status.get("status") == "AUTOMATED_RUN_COMPLETE"
+        and automated_gate_status.get("automated_gate_passed") is True
+    )
+    passed = support_rate_threshold_met and (human_audit_enabled or automated_passed)
     provisional = not human_audit_enabled
 
     caveat = None
-    if provisional:
+    if provisional and automated_passed:
         caveat = (
-            "Human audit is disabled (human_audit.enabled=false). "
-            "Gate H2 passes provisionally on blinded LLM evaluation. "
-            "Independent construct validity remains limited to LLM verification."
+            "The pre-registered local-model repeatability gate passed. This establishes "
+            "automated reproducibility only; motif construct validity and autonomous "
+            "literary-theme certification remain unestablished pending external criterion checks."
+        )
+    elif provisional:
+        caveat = (
+            "Human annotation was bypassed by protocol choice. This pilot LLM "
+            "screen does not pass Gate H2: model repeatability, prompt sensitivity, "
+            "negative controls, and external criterion checks must be assessed by "
+            "the separate automated motif robustness workflow. No human agreement "
+            "or independent literary-construct validation is claimed."
         )
 
     rationale = (
@@ -162,9 +184,15 @@ def evaluate_gate_h2(
         supported_poems_count=supported_count,
         overall_support_rate=round(rate, 4),
         mean_thematic_extent=round(mean_extent, 4),
-        human_audit_status="completed" if human_audit_enabled else "provisional_blind_llm",
+        human_audit_status="completed" if human_audit_enabled else "bypassed_by_protocol",
         construct_validity_caveat=caveat,
         rationale=rationale,
+        validation_mode="human_audit" if human_audit_enabled else "automated_motif_robustness",
+        automated_reproducibility_status=(
+            "PASSED" if automated_passed else
+            (automated_gate_status or {}).get("automated_reproducibility_status", "not_run")
+        ),
+        motif_validation_status="not_established",
     )
 
 
@@ -226,6 +254,7 @@ def run_gated_hypothesis_testing(
     poem_evaluations: List[PoemThemeEvaluation],
     prevalence_trajectory_df: pd.DataFrame,
     human_audit_enabled: bool = False,
+    automated_gate_status: Optional[Dict[str, Any]] = None,
 ) -> GatedHypothesisReport:
     """Execute full 3-gate sequential test pipeline."""
     # Gate H1
@@ -242,7 +271,11 @@ def run_gated_hypothesis_testing(
         )
 
     # Gate H2
-    h2 = evaluate_gate_h2(poem_evaluations, human_audit_enabled=human_audit_enabled)
+    h2 = evaluate_gate_h2(
+        poem_evaluations,
+        human_audit_enabled=human_audit_enabled,
+        automated_gate_status=automated_gate_status,
+    )
     if not h2.passed:
         return GatedHypothesisReport(
             theme_id=theme_id,

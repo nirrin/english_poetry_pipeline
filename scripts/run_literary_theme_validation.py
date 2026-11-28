@@ -396,6 +396,11 @@ def run_five_topic_pilot(
     prev_traj.to_csv(output_dir / "pilot_prevalence_trajectory.csv", index=False)
 
     logger.info("Evaluating sequential 3-gate hypothesis test on T25-T28...")
+    h2_status_path = Path(cfg.get("automated_h2_status_path", "artifacts/gate_h2_automated_status.json"))
+    automated_h2_status = None
+    if h2_status_path.exists():
+        with open(h2_status_path, "r", encoding="utf-8") as f:
+            automated_h2_status = json.load(f)
     hyp_report = run_gated_hypothesis_testing(
         theme_id=eval_theme_prop.theme_id,
         topic_pair=(25, 28),
@@ -403,6 +408,7 @@ def run_five_topic_pilot(
         poem_evaluations=poem_evaluations,
         prevalence_trajectory_df=prev_traj,
         human_audit_enabled=cfg.get("human_audit", {}).get("enabled", False),
+        automated_gate_status=automated_h2_status,
     )
 
     pilot_report["gates"] = {

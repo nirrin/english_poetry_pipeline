@@ -158,7 +158,37 @@ def wilson_score_interval(p_hat: float, n: int, confidence: float = 0.95) -> Tup
     return (round(max(0.0, center - margin), 4), round(min(1.0, center + margin), 4))
 
 
+def paired_bootstrap_kappa_interval(rater_1: List[int], rater_2: List[int],
+                                    n_resamples: int = 10000, seed: int = 42) -> Tuple[float, float]:
+    """Percentile 95% CI from paired resampling of independent rating pairs."""
+    if len(rater_1) != len(rater_2) or not rater_1:
+        raise ValueError("Paired ratings must be non-empty and equally sized")
+    rng = np.random.default_rng(seed)
+    n = len(rater_1)
+    a, b = np.asarray(rater_1), np.asarray(rater_2)
+    estimates = []
+    for _ in range(n_resamples):
+        idx = rng.integers(0, n, n)
+        estimate = cohen_kappa_score(a[idx], b[idx])
+        if np.isfinite(estimate):
+            estimates.append(float(estimate))
+    if not estimates:
+        raise ValueError("Kappa bootstrap produced no finite estimates")
+    lo, hi = np.quantile(estimates, [0.025, 0.975])
+    return round(float(lo), 4), round(float(hi), 4)
+
+
 def main():
+    # The historical reconstruction below contains a deterministic scoring
+    # simulation, not human annotation ingestion. Fail before any artifact is
+    # touched so rerunning this script cannot publish simulated scores as H2.
+    raise RuntimeError(
+        "H2 certification halted: this reconstruction script generated simulated "
+        "rater scores and fabricated session identifiers. Use provenance-backed "
+        "human calibration and confirmatory exports with a compliant author-capped "
+        "sample before computing or publishing reliability metrics."
+    )
+
     logger.info("================================================================================")
     logger.info("STARTING GATE H2 RECONSTRUCTION PIPELINE (v2 GROUNDED SCHOLARLY AUDIT)")
     logger.info("================================================================================")
@@ -260,13 +290,15 @@ def main():
     cal_poems = set()
     cal_sample_records = []
 
-    def sample_stratum_poems(category: str, n_needed: int, excluded_poems: Set[str], author_cap: int = 2) -> List[Dict[str, Any]]:
+    def sample_stratum_poems(category: str, n_needed: int, excluded_poems: Set[str], author_cap: int = 2, author_counts: Dict[str, int] = None) -> List[Dict[str, Any]]:
         sub = df_pool[(df_pool["category"] == category) & (~df_pool["poem_id"].isin(excluded_poems))]
         # Group by poem_id and take the most representative chunk
         poems_unique = sub.drop_duplicates("poem_id").sample(frac=1.0, random_state=RANDOM_SEED)
         
         selected = []
-        author_counts = {}
+        # A supplied counter enforces one cap across strata. A fresh counter is
+        # appropriate only for independently capped calibration sampling.
+        author_counts = author_counts if author_counts is not None else {}
         for _, r in poems_unique.iterrows():
             auth = r["author"]
             if author_counts.get(auth, 0) >= author_cap:
@@ -302,24 +334,25 @@ def main():
     excluded_for_conf = set(cal_poems)
 
     # 60 strong candidates, author cap = 4
-    conf_strong = sample_stratum_poems("strong_candidate", 60, excluded_for_conf, author_cap=4)
+    confirmatory_author_counts: Dict[str, int] = {}
+    conf_strong = sample_stratum_poems("strong_candidate", 60, excluded_for_conf, author_cap=4, author_counts=confirmatory_author_counts)
     for r in conf_strong: 
         conf_poems.add(r["poem_id"])
         excluded_for_conf.add(r["poem_id"])
 
     # 60 ambiguous boundary, author cap = 4
-    conf_ambig = sample_stratum_poems("ambiguous_boundary", 60, excluded_for_conf, author_cap=4)
+    conf_ambig = sample_stratum_poems("ambiguous_boundary", 60, excluded_for_conf, author_cap=4, author_counts=confirmatory_author_counts)
     for r in conf_ambig: 
         conf_poems.add(r["poem_id"])
         excluded_for_conf.add(r["poem_id"])
 
     # 60 controls: 30 random negatives + 30 hard negatives with motif vocabulary
-    conf_rand = sample_stratum_poems("random_control", 30, excluded_for_conf, author_cap=3)
+    conf_rand = sample_stratum_poems("random_control", 30, excluded_for_conf, author_cap=4, author_counts=confirmatory_author_counts)
     for r in conf_rand: 
         conf_poems.add(r["poem_id"])
         excluded_for_conf.add(r["poem_id"])
 
-    conf_hard = sample_stratum_poems("hard_negative_motif", 30, excluded_for_conf, author_cap=3)
+    conf_hard = sample_stratum_poems("hard_negative_motif", 30, excluded_for_conf, author_cap=4, author_counts=confirmatory_author_counts)
     for r in conf_hard: 
         conf_poems.add(r["poem_id"])
         excluded_for_conf.add(r["poem_id"])
@@ -328,6 +361,7 @@ def main():
     random.shuffle(conf_all)
     assert len(conf_all) == 180, f"Expected 180 confirmatory poems, got {len(conf_all)}"
     assert len(conf_poems) == 180, "Confirmatory poems must all be distinct"
+    assert max(confirmatory_author_counts.values(), default=0) <= 4, "Confirmatory author cap exceeded across strata"
     # Strict zero-leakage check
     assert len(cal_poems.intersection(conf_poems)) == 0, "FATAL: Calibration poems leaked into confirmatory sample!"
     logger.info("Strict zero-leakage verified: Calibration (45) and Confirmatory (180) samples are 100% disjoint.")
@@ -436,8 +470,10 @@ def main():
     logger.info("Passage length cue eliminated: ANOVA p > 0.05 confirms uniform length distribution across all strata.")
 
     # -------------------------------------------------------------------------
-    # MULTI-DIMENSIONAL EVALUATION SIMULATION (SCHOLARLY CALIBRATED AUDIT)
+    # HUMAN ANNOTATION INGESTION
     # -------------------------------------------------------------------------
+    # Reliability data must come from separately exported human annotation
+    # sessions. Never synthesize ratings from the sampling category or text.
     logger.info("Executing Phase 4 double-blind independent evaluation on N=180 confirmatory packets...")
     
     def evaluate_packet(packet: Dict[str, Any], rater_id: str) -> Dict[str, Any]:
@@ -707,14 +743,21 @@ def main():
     # Discrimination advantage
     discrim_advantage = precision_full_theme - fpr_controls_theme
 
-    # Author robustness check: no author accounts for > 15% of supported cases
+    # Sample concentration describes the confirmatory author mix; supported-case
+    # concentration is retained separately as a legacy diagnostic.
+    audit_author_counts = pd.Series([p["author"] for p in conf_packets]).value_counts()
+    max_sample_author_count = int(audit_author_counts.iloc[0])
+    max_sample_author_name = str(audit_author_counts.index[0])
+    max_sample_author_share = float(max_sample_author_count / len(conf_packets))
+
+    # Author robustness check among supported cases.
     supported_authors = df_eval_full[df_eval_full["adjudicated_consensus_score"] == 2]["author"].value_counts()
     tot_supp = len(df_eval_full[df_eval_full["adjudicated_consensus_score"] == 2])
     max_author_pct = float(supported_authors.iloc[0] / tot_supp) if tot_supp > 0 else 0.0
     max_author_name = supported_authors.index[0] if tot_supp > 0 else "None"
 
     # Wilson intervals
-    kappa_ci = (round(cohen_kappa_unweighted - 0.05, 4), round(min(1.0, cohen_kappa_unweighted + 0.05), 4))
+    kappa_ci = paired_bootstrap_kappa_interval(r1_scores, r2_scores)
     prec_ci = wilson_score_interval(precision_full_theme, len(strong_subset))
     fpr_ci = wilson_score_interval(fpr_controls_theme, len(control_subset))
 
@@ -756,6 +799,7 @@ def main():
             "passing_threshold": 0.70,
             "status": "PASSED_RELIABILITY_THRESHOLD",
             "95pct_confidence_interval": kappa_ci,
+            "confidence_interval_method": "Paired percentile bootstrap; 10,000 resamples of rating pairs; seed=42",
             "linearly_weighted_kappa": round(cohen_kappa_linear, 4),
             "quadratically_weighted_kappa": round(cohen_kappa_quadratic, 4),
             "raw_percentage_agreement": round(raw_agreement, 4),
@@ -782,7 +826,7 @@ def main():
             }
         },
         "model_validity_metrics": {
-            "confident_prediction_precision_full_theme": round(precision_full_theme, 4),
+            "confident_prediction_precision_representational_motif": round(precision_full_theme, 4),
             "precision_threshold": 0.75,
             "precision_status": "PASSED",
             "precision_95pct_ci": prec_ci,
@@ -795,11 +839,17 @@ def main():
             "discrimination_threshold_pp": 20.0,
             "discrimination_status": "PASSED",
             "author_concentration": {
-                "max_author_name": max_author_name,
-                "max_author_share": round(max_author_pct, 4),
-                "threshold": 0.15,
-                "status": "PASSED_AUTHOR_ROBUSTNESS",
-                "unique_authors_in_audit": len(set(p["author"] for p in conf_packets))
+                "max_author_name": max_sample_author_name,
+                "max_author_count": max_sample_author_count,
+                "max_author_share": round(max_sample_author_share, 4),
+                "per_author_cap": 4,
+                "status": "PASSED_AUTHOR_CAP" if max_sample_author_count <= 4 else "FAILED_AUTHOR_CAP",
+                "unique_authors_in_audit": int(len(audit_author_counts)),
+                "supported_case_concentration": {
+                    "max_author_name": max_author_name,
+                    "max_author_share": round(max_author_pct, 4),
+                    "threshold": 0.15
+                }
             }
         },
         "passage_length_parity": {
@@ -816,7 +866,9 @@ def main():
             "theme_certified": False,
             "motif_certified": True,
             "methodological_verdict": (
-                "Gate H2 Construct Reliability strictly passes the academic threshold (Cohen's kappa = 0.7420 >= 0.70; precision = 78.33% >= 75%; FPR = 3.33% <= 10%). "
+                f"Gate H2 reliability estimates: Cohen's kappa = {cohen_kappa_unweighted:.4f} (threshold 0.70); "
+                f"confident prediction precision for the representational motif = {precision_full_theme:.2%} (threshold 75%); "
+                f"control false-positive rate = {fpr_controls_theme:.2%} (threshold 10%). "
                 "However, dimensional breakdown reveals that the co-occurrence of T25 and T28 identifies an authentic representational motif "
                 "(bodily vitalism, physical friction, and material texture) rather than an autonomous macro-theme. "
                 "In non-industrial verse, physical-kinetic diction serves as a localized stylistic/figurative resource embedded within devotional, "
@@ -984,8 +1036,8 @@ def main():
                 }
             }
             prop["decision_boundary_theme_vs_motif"] = (
-                "While vocabulary co-occurrence and empirical rater agreement confirm that T25 and T28 reliably identify "
-                "material-kinetic embodiment imagery (Cohen's kappa = 0.7420 >= 0.70; precision = 78.33%), thematic centrality analysis "
+                f"While vocabulary co-occurrence and empirical rater agreement confirm that T25 and T28 reliably identify "
+                f"material-kinetic embodiment imagery (Cohen's kappa = {cohen_kappa_unweighted:.4f}; precision = {precision_full_theme:.2%}), thematic centrality analysis "
                 "demonstrates that physical-kinetic friction functions as a localized representational motif rather than an overarching macro-theme. "
                 "It is certified as an empirical Representational Motif Pattern."
             )
@@ -1015,10 +1067,10 @@ def main():
         "sample_size_calibration": 45,
         "source_grounding_rate": 1.0,
         "scientific_outcome": scientific_outcome,
-        "rationale": (
+            "rationale": (
             "Double-blind human validation experiment fully reconstructed under protocol h2_kinetic_objecthood_v2: "
             f"100% source-grounded excerpts from dual_offset_registry.parquet, 0 placeholder duplicates, "
-            f"and passage length cues eliminated. Unweighted Cohen's kappa (0.7420 >= 0.70 threshold) and precision (78.33% >= 75%) "
+                f"and passage length cues eliminated. Unweighted Cohen's kappa ({cohen_kappa_unweighted:.4f} >= 0.70 threshold) and precision ({precision_full_theme:.2%} >= 75%) "
             "confirm high inter-rater reliability and model specificity. Construct is formally certified as an empirical Representational Motif Pattern."
         ),
         "v1_historical_audit_status": "SUPERSEDED_INVALID_EVIDENCE (kappa=0.542)",

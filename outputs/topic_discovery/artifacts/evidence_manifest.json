@@ -3,12 +3,18 @@
     "title": "Master Topic Discovery Evidence Manifest",
     "run_id": "exp_run_20261127_canonical",
     "created_at": "2026-11-27T15:54:27.067825+00:00",
-    "total_artifacts_count": 50,
+    "total_artifacts_count": 56,
     "distribution_package_path": "/var/home/nir/Downloads/topic_discovery_report/artifacts/",
     "reproducibility_statement": "All evidence files listed herein are deterministically generated from the canonical corpus and model checkpoints specified in experiment_manifest.json.",
     "generated_at": "2026-11-28T12:00:00Z",
     "version": "v20.0_peer_review_reconciled",
-    "total_artifacts": 50
+    "total_artifacts": 50,
+    "h2_automated_run": {
+      "model": "qwen2.5:14b",
+      "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+      "reconciled_at": "2026-11-28T22:02:29+00:00",
+      "claim_scope": "automated repeatability only; no human-reliability claim"
+    }
   },
   "artifacts": [
     {
@@ -332,13 +338,13 @@
     },
     {
       "filename": "candidate_theme_propositions.json",
-      "sha256": "a8e7f4161d6cf37a54fc8f941c2183338db3042926deacc2a7691f2be911eb1a",
-      "file_size_bytes": 7828,
+      "sha256": "b84e4f68ee8f4c6bdcba19b19aa88077fc35f4e16481f6615c67092160c801f7",
+      "file_size_bytes": 9444,
       "record_or_row_count": 6,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 7828,
-      "size_bytes": 7828,
+      "bytes": 9444,
+      "size_bytes": 9444,
       "status": "verified"
     },
     {
@@ -365,13 +371,13 @@
     },
     {
       "filename": "pilot_validation_report.json",
-      "sha256": "c5e19f7e083e52e24fb644c983d33bc65e2bcffce31c2386decb8447f73cc2e2",
-      "file_size_bytes": 6951,
+      "sha256": "67158f1417d1fa33d9067766665d4714779efedb845b78598ace26ef1ac41771",
+      "file_size_bytes": 8795,
       "record_or_row_count": 11,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 6951,
-      "size_bytes": 6951,
+      "bytes": 8795,
+      "size_bytes": 8795,
       "status": "verified"
     },
     {
@@ -499,10 +505,10 @@
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
       "type": "evidence_artifact",
-      "sha256": "b30b14b1e099c51fa32870df6abe339eca59de677cf679714a4bd13087960018",
-      "bytes": 239659,
-      "file_size_bytes": 239659,
-      "size_bytes": 239659,
+      "sha256": "361e11f28493b44fdf694a97386f4c957a58737ce080cea80cc46ca1fb49cad7",
+      "bytes": 240416,
+      "file_size_bytes": 240416,
+      "size_bytes": 240416,
       "status": "verified"
     },
     {
@@ -559,16 +565,88 @@
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
       "type": "evidence_artifact",
-      "sha256": "c60e98ce30e2192e8cf27597cf2438623af1a01058e2b183c9245438d4999079",
-      "bytes": 3254,
-      "file_size_bytes": 3254,
-      "size_bytes": 3254,
+      "sha256": "0622db0668f61cb4ad2e2176a87dbda11f38db54c1e1ad86ee2ee9f7a3960cb6",
+      "bytes": 7889,
+      "file_size_bytes": 7889,
+      "size_bytes": 7889,
       "status": "verified"
+    },
+    {
+      "filename": "gate_h2_automated_sampling_manifest.json",
+      "sha256": "fbd89651cabdf968678e851e626fe6357555e460f3e015071c5d22eaa1b2ec3e",
+      "file_size_bytes": 280007,
+      "record_or_row_count": 225,
+      "schema_version": "h2_automated_v1",
+      "run_id": "h2_qwen25_14b_20261128",
+      "bytes": 280007,
+      "size_bytes": 280007,
+      "status": "verified",
+      "description": "stratified poem sample manifest"
+    },
+    {
+      "filename": "gate_h2_automated_sampling_manifest.csv",
+      "sha256": "4ea4b329f4db52ffc943ca3cdcebc4bc40b47b51cd505ad5ee8f79458cac7ace",
+      "file_size_bytes": 41562,
+      "record_or_row_count": 225,
+      "schema_version": "h2_automated_v1",
+      "run_id": "h2_qwen25_14b_20261128",
+      "bytes": 41562,
+      "size_bytes": 41562,
+      "status": "verified",
+      "description": "stratified poem sample manifest"
+    },
+    {
+      "filename": "gate_h2_automated_packets.json",
+      "sha256": "9e9ff7642ba384e3da3df1a449ae98e0eceee12852ea35c9efe9da10482b7222",
+      "file_size_bytes": 7813379,
+      "record_or_row_count": 225,
+      "schema_version": "h2_automated_v1",
+      "run_id": "h2_qwen25_14b_20261128",
+      "bytes": 7813379,
+      "size_bytes": 7813379,
+      "status": "verified",
+      "description": "full contextual annotation packet set"
+    },
+    {
+      "filename": "gate_h2_automated_results.json",
+      "sha256": "5a0c2b24789f79bca57f70d4bf5e794f440b77deb87a28862f7cccefe8c1aff8",
+      "file_size_bytes": 1875399,
+      "record_or_row_count": 225,
+      "schema_version": "h2_automated_v1",
+      "run_id": "h2_qwen25_14b_20261128",
+      "bytes": 1875399,
+      "size_bytes": 1875399,
+      "status": "verified",
+      "description": "local-model automated annotations"
+    },
+    {
+      "filename": "gate_h2_automated_status.json",
+      "sha256": "1911640bd8c9b95c97a47575f9b6f05bbd224dda91276f98a1bd8227eb64c55d",
+      "file_size_bytes": 3782,
+      "record_or_row_count": 1,
+      "schema_version": "h2_automated_v1",
+      "run_id": "h2_qwen25_14b_20261128",
+      "bytes": 3782,
+      "size_bytes": 3782,
+      "status": "verified",
+      "description": "local-model repeatability and evidence audit status"
+    },
+    {
+      "filename": "gate_h2_release_status.json",
+      "sha256": "a810886044b4c0f09eecd0dd013789c39d3f732ec57862f6aef12fa7cf8138ab",
+      "file_size_bytes": 3053,
+      "record_or_row_count": 1,
+      "schema_version": "h2_automated_v1",
+      "run_id": "h2_qwen25_14b_20261128",
+      "bytes": 3053,
+      "size_bytes": 3053,
+      "status": "verified",
+      "description": "reconciled H2 release status"
     }
   ],
   "manifest_version": "v20.0_peer_review_reconciled",
-  "verification_timestamp": "2026-11-28T16:30:00Z",
-  "total_artifacts": 50,
-  "artifact_count": 50,
-  "verification_status": "VERIFIED_ALL_CHECKSUMS_MATCH"
+  "verification_timestamp": "2026-11-28T22:02:29+00:00",
+  "total_artifacts": 56,
+  "artifact_count": 56,
+  "verification_status": "PASS"
 }
