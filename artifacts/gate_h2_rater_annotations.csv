@@ -1,0 +1,181 @@
+audit_id,poem_id,chunk_id,author,poem_title,decade_label,rater_1_material,rater_1_kinetic,rater_1_centrality,rater_1_score,rater_1_verdict,rater_2_material,rater_2_kinetic,rater_2_centrality,rater_2_score,rater_2_verdict,independent_agreement
+H2CONF_001,poem_00355,poem_00355_c000,"Charlotte, Emily & Anne Brontë",The Penitent,1840s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_002,poem_03398,poem_03398_c001,Percy Bysshe Shelley,"THE RETROSPECT: CWM ELAN, 1812",1810s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_003,poem_08908,poem_08908_c001,John Greenleaf Whittier,Pentucket,1830s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Peripheral,1,partial,False
+H2CONF_004,poem_03793,poem_03793_c000,Sara Teasdale,"SUMMER NIGHT, RIVERSIDE",1910s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_005,poem_04365,poem_04365_c000,Marianne Moore,BLACK EARTH,1920s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_006,poem_07390,poem_07390_c000,Archibald Lampman,Easter Eve,1880s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_007,poem_01791,poem_01791_c000,Emily Dickinson,"If I should die,",1890s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_008,poem_01372,poem_01372_c000,Dante Gabriel Rossetti,Love's Lovers,1880s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_009,poem_00898,poem_00898_c000,Henry Wadsworth Longfellow,The White Man’s Foot,1850s,Concrete,Sustained,Peripheral,1,partial,Concrete,Sustained,Peripheral,1,partial,True
+H2CONF_010,poem_00864,poem_00864_c000,Robert Browning,How It Strikes A Contemporary,1850s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_011,poem_06642,poem_06642_c003,Julia C. R. Dorr,Valdemar,1870s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_012,poem_02915,poem_02915_c000,Paul Laurence Dunbar,THE TURNING OF THE BABIES IN THE BED,1890s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_013,poem_00033,poem_00033_c001,William Wordsworth,The Affliction of Margaret,1800s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_014,poem_06640,poem_06640_c000,Julia C. R. Dorr,Three Roses,1870s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_015,poem_04295,poem_04295_c000,Ezra Pound,The Age Demanded Vide Poem Ii,1920s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Peripheral,1,partial,False
+H2CONF_016,poem_03268,poem_03268_c000,Percy Bysshe Shelley,THE FUGITIVES,1810s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_017,poem_07173,poem_07173_c000,James Weldon Johnson,The Ghost Of Deacon Brown,1910s,Figurative,None,Absent,0,unsupported,Figurative,None,Absent,0,unsupported,True
+H2CONF_018,poem_02147,poem_02147_c000,Thomas Hardy,A Meeting With Despair,1890s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_019,poem_02814,poem_02814_c000,Paul Laurence Dunbar,THE END OF THE CHAPTER,1890s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_020,poem_00574,poem_00574_c000,Walt Whitman,Year of Meteors [1859-60,1850s,Figurative,None,Absent,0,unsupported,Figurative,None,Absent,0,unsupported,True
+H2CONF_021,poem_04749,poem_04749_c000,Robert Frost,Looking For A Sunset Bird In Winter,1920s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_022,poem_01223,poem_01223_c000,Algernon Charles Swinburne,ST. DOROTHY,1860s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_023,poem_06778,poem_06778_c000,John Hay,On The Bluff,1870s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_024,poem_01203,poem_01203_c000,Algernon Charles Swinburne,IN MEMORY OF WALTER SAVAGE LANDOR,1860s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_025,poem_00896,poem_00896_c000,Henry Wadsworth Longfellow,The Ghosts,1850s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_026,poem_08791,poem_08791_c003,John Greenleaf Whittier,The Sentence Of John L. Brown,1840s,Figurative,None,Absent,0,unsupported,Figurative,None,Absent,0,unsupported,True
+H2CONF_027,poem_04010,poem_04010_c000,D. H. Lawrence,ROSES ON THE BREAKFAST TABLE,1910s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_028,poem_06530,poem_06530_c000,Julia C. R. Dorr,My Mocking-Bird,1870s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_029,poem_07465,poem_07465_c000,E. Pauline Johnson,Beyond The Blue,1910s,Figurative,None,Absent,0,unsupported,Figurative,None,Absent,0,unsupported,True
+H2CONF_030,poem_05592,poem_05592_c001,Felicia Hemans,THE CID’S FUNERAL PROCESSION.,1800s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_031,poem_07778,poem_07778_c000,Edwin Arlington Robinson,The Torrent,1890s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_032,poem_06785,poem_06785_c006,John Hay,Guy Of The Temple,1870s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_033,poem_06122,poem_06122_c000,Felicia Hemans,ANTIQUE GREEK LAMENT.,1800s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_034,poem_03627,poem_03627_c001,Amy Lowell,The Book of Hours of Sister Clotilde,1910s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_035,poem_07054,poem_07054_c001,George Meredith,Modern Love,1860s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_036,poem_05415,poem_05415_c000,Edgar Lee Masters,James Garber,1910s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_037,poem_03971,poem_03971_c000,Charlotte Mew,The Changeling,1910s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_038,poem_05773,poem_05773_c000,Felicia Hemans,THE LADY OF PROVENCE.,1800s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_039,poem_07206,poem_07206_c000,Alice Meynell,IN EARLY SPRING,1870s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_040,poem_00939,poem_00939_c005,"Alfred, Lord Tennyson",The Holy Grail,1860s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_041,poem_00900,poem_00900_c041,Elizabeth Barrett Browning,Aurora Leigh,1850s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_042,poem_04198,poem_04198_c000,Gerard Manley Hopkins,Brothers How lovely the elder brother's,1910s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Peripheral,1,partial,False
+H2CONF_043,poem_00395,poem_00395_c000,"Alfred, Lord Tennyson",The Princess,1840s,Concrete,Sustained,Peripheral,1,partial,Concrete,Sustained,Peripheral,1,partial,True
+H2CONF_044,poem_05111,poem_05111_c000,W. B. Yeats,The Stare’s Nest by My Window,1920s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_045,poem_01692,poem_01692_c000,Emily Dickinson,"To learn the transport by the pain,",1890s,Figurative,Sustained,Peripheral,1,partial,Figurative,Incidental,Absent,0,unsupported,False
+H2CONF_046,poem_06667,poem_06667_c000,Julia C. R. Dorr,Periwinkle,1870s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_047,poem_03884,poem_03884_c000,D. H. Lawrence,Reproach,1910s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_048,poem_02365,poem_02365_c000,W. B. Yeats,The Folly Of Being Comforted,1900s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_049,poem_08415,poem_08415_c000,Bliss Carman,Behind the Arras,1890s,Concrete,Incidental,Peripheral,1,partial,Figurative,Incidental,Peripheral,0,unsupported,False
+H2CONF_050,poem_00131,poem_00131_c044,Thomas Moore,Lalla Rookh,1810s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_051,poem_04592,poem_04592_c000,T. S. Eliot,II. A Game of Chess,1920s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_052,poem_02612,poem_02612_c000,Amy Lowell,The Matrix,1910s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Peripheral,1,partial,False
+H2CONF_053,poem_01886,poem_01886_c000,A. E. Housman,1,1890s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_054,poem_03347,poem_03347_c005,Percy Bysshe Shelley,Scenes from Faust,1810s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_055,poem_03548,poem_03548_c000,Thomas Hardy,THE CHEVAL-GLASS,1910s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_056,poem_08425,poem_08425_c000,Bliss Carman,The Lodger,1890s,Concrete,Incidental,Peripheral,1,partial,Figurative,Incidental,Peripheral,0,unsupported,False
+H2CONF_057,poem_08495,poem_08495_c000,Adelaide Crapsey,The Lonely Death,1910s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_058,poem_09100,poem_09100_c000,William Ernest Henley,London Voluntaries,1890s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_059,poem_01863,poem_01863_c000,Frances Ellen Watkins Harper,Truth,1890s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_060,poem_03925,poem_03925_c000,Amy Lowell,"Stravinsky's Three Pieces ""Grotesques"", for String Quartet",1910s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_061,poem_08894,poem_08894_c000,John Greenleaf Whittier,The Eve Of Election,1850s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_062,poem_01864,poem_01864_c000,Frances Ellen Watkins Harper,Death Of The Old Sea King,1890s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_063,poem_08399,poem_08399_c001,Bliss Carman,The Country Of Har,1890s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_064,poem_00941,poem_00941_c003,"Alfred, Lord Tennyson",The Last Tournament,1870s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_065,poem_02577,poem_02577_c009,G. K. Chesterton,The Ballad of the White Horse,1910s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_066,poem_01168,poem_01168_c000,Walt Whitman,"Lo, Victress On The Peaks",1860s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_067,poem_01857,poem_01857_c000,Frances Ellen Watkins Harper,"Home, Sweet Home",1890s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_068,poem_07101,poem_07101_c000,George Meredith,The Orchard And The Heath,1850s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_069,poem_08976,poem_08976_c001,John Greenleaf Whittier,The Witch Of Wenham,1870s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_070,poem_03191,poem_03191_c000,Percy Bysshe Shelley,"AN ODE, WRITTEN OCTOBER, 1819, BEFORE THE SPANIARDS HAD RECOVERED THEIR LIBERTY",1810s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_071,poem_06382,poem_06382_c000,Henry Timrod,"Sonnet 9: I Know Not Why, But All This Weary Day",1860s,Concrete,Incidental,Peripheral,1,partial,Figurative,Incidental,Peripheral,0,unsupported,False
+H2CONF_072,poem_00907,poem_00907_c003,William Morris,Concerning Geffray Teste Noire,1850s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_073,poem_08962,poem_08962_c001,John Greenleaf Whittier,The Dole Of Jarl Thorkell,1860s,Figurative,Incidental,Absent,0,unsupported,Figurative,Incidental,Absent,0,unsupported,True
+H2CONF_074,poem_07442,poem_07442_c000,E. Pauline Johnson,Shadow River Muskoka,1910s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_075,poem_06608,poem_06608_c000,Julia C. R. Dorr,To-Morrow,1870s,Concrete,Sustained,Peripheral,1,partial,Concrete,Sustained,Peripheral,1,partial,True
+H2CONF_076,poem_03382,poem_03382_c000,Percy Bysshe Shelley,FRAGMENT: SUPPOSED TO BE AN EPITHALAMIUM OF FRANCIS RAVAILLAC AND CHARLOTTE CORDAY,1810s,Figurative,None,Absent,0,unsupported,Figurative,None,Absent,0,unsupported,True
+H2CONF_077,poem_08157,poem_08157_c000,Alfred Noyes,THE PHANTOM FLEET,1910s,Concrete,Incidental,Peripheral,1,partial,Figurative,Incidental,Peripheral,0,unsupported,False
+H2CONF_078,poem_07115,poem_07115_c000,George Meredith,Aneurin’s Harp,1850s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_079,poem_00711,poem_00711_c000,Walt Whitman,Of Him I Love Day and Night,1850s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_080,poem_05997,poem_05997_c000,Felicia Hemans,FAIRY SONG.,1800s,Figurative,Sustained,Peripheral,1,partial,Figurative,Sustained,Peripheral,1,partial,True
+H2CONF_081,poem_01059,poem_01059_c000,Christina Rossetti,Sit Down In The Lowest Room,1860s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_082,poem_05139,poem_05139_c000,Countee Cullen,To the Three for Whom the Book,1920s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_083,poem_07698,poem_07698_c000,Stephen Crane,A little ink more or less!,1890s,Concrete,Incidental,Peripheral,1,partial,Figurative,Incidental,Peripheral,0,unsupported,False
+H2CONF_084,poem_04995,poem_04995_c000,Dorothy Parker,Folk Tune,1920s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_085,poem_03649,poem_03649_c000,Vachel Lindsay,I Heard Immanuel Singing,1910s,Concrete,Incidental,Peripheral,1,partial,Figurative,Incidental,Peripheral,0,unsupported,False
+H2CONF_086,poem_04384,poem_04384_c000,Edna St. Vincent Millay,Journey,1920s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_087,poem_06035,poem_06035_c002,Felicia Hemans,THE INDIAN’S REVENGE.,1800s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_088,poem_00325,poem_00325_c000,"Charlotte, Emily & Anne Brontë",Stanzas,1840s,Figurative,None,Absent,0,unsupported,Figurative,Incidental,Absent,0,unsupported,True
+H2CONF_089,poem_03488,poem_03488_c000,Thomas Hardy,A THUNDERSTORM IN TOWN ( A Reminiscence ),1910s,Figurative,None,Absent,0,unsupported,Figurative,None,Absent,0,unsupported,True
+H2CONF_090,poem_04294,poem_04294_c000,Ezra Pound,Envoi (1919),1920s,Concrete,Sustained,Peripheral,1,partial,Concrete,Sustained,Peripheral,1,partial,True
+H2CONF_091,poem_05720,poem_05720_c002,Felicia Hemans,THE INDIAN CITY.,1800s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_092,poem_05435,poem_05435_c005,Mary Robinson,The Lascar: In Two Parts,1800s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_093,poem_06929,poem_06929_c000,Thomas Hood,"THE COMPASS, WITH VARIATIONS",1820s,Figurative,None,Absent,0,unsupported,Figurative,Incidental,Absent,0,unsupported,True
+H2CONF_094,poem_08865,poem_08865_c000,John Greenleaf Whittier,"Election Day, 1841 The Gallows",1840s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_095,poem_03696,poem_03696_c000,Vachel Lindsay,VII. Yet Gentle will the Griffin Be (What Grandpa told the Children),1910s,Figurative,None,Absent,0,unsupported,Figurative,Incidental,Absent,0,unsupported,True
+H2CONF_096,poem_04612,poem_04612_c002,D. H. Lawrence,Hibiscus And Salvia Flowers,1920s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_097,poem_05476,poem_05476_c005,Felicia Hemans,Modern Greece,1800s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_098,poem_04334,poem_04334_c000,Wilfred Owen,Spring Offensive,1920s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_099,poem_08116,poem_08116_c000,Alfred Noyes,BEETHOVEN IN CENTRAL PARK,1910s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_100,poem_03903,poem_03903_c004,Amy Lowell,The Cremona Violin,1910s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_101,poem_04935,poem_04935_c000,Countee Cullen,Judas Iscariot,1920s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_102,poem_06879,poem_06879_c014,Thomas Hood,MISS KILMANSEGG AND HER PRECIOUS LEG,1840s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_103,poem_00163,poem_00163_c000,John Keats,To Autumn,1820s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_104,poem_06873,poem_06873_c000,Thomas Hood,SONNET TO OCEAN,1820s,Figurative,Incidental,Absent,0,unsupported,Figurative,Incidental,Absent,0,unsupported,True
+H2CONF_105,poem_07063,poem_07063_c000,George Meredith,A Roar Through The Tall Twin Elm-Trees,1850s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_106,poem_04050,poem_04050_c001,D. H. Lawrence,CRAVING FOR SPRING,1910s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_107,poem_01178,poem_01178_c000,Algernon Charles Swinburne,LES NOYADES,1860s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_108,poem_04383,poem_04383_c001,Edna St. Vincent Millay,The Blue-Flag in the Bog,1920s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_109,poem_05313,poem_05313_c000,Edgar Lee Masters,W. Lloyd Garrison Standard,1910s,Concrete,Incidental,Peripheral,1,partial,Figurative,Incidental,Peripheral,0,unsupported,False
+H2CONF_110,poem_07454,poem_07454_c000,E. Pauline Johnson,Brier Good Friday,1910s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_111,poem_02361,poem_02361_c000,W. B. Yeats,In The Seven Woods,1900s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_112,poem_02895,poem_02895_c000,Paul Laurence Dunbar,BREAKING THE CHARM,1890s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Peripheral,1,partial,False
+H2CONF_113,poem_05702,poem_05702_c000,Felicia Hemans,THE WAKENING.,1800s,Concrete,Sustained,Peripheral,1,partial,Concrete,Sustained,Peripheral,1,partial,True
+H2CONF_114,poem_05632,poem_05632_c007,Felicia Hemans,"DE CHATILLON; OR, THE CRUSADERS.",1800s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Peripheral,1,partial,False
+H2CONF_115,poem_08942,poem_08942_c000,John Greenleaf Whittier,Telling The Bees,1850s,Figurative,Sustained,Peripheral,1,partial,Figurative,Sustained,Peripheral,1,partial,True
+H2CONF_116,poem_01188,poem_01188_c001,Algernon Charles Swinburne,A LITANY,1860s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_117,poem_03030,poem_03030_c000,Paul Laurence Dunbar,THE FISHER CHILD'S LULLABY,1900s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_118,poem_00905,poem_00905_c001,William Morris,Sir Peter Harpdon's End,1850s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_119,poem_08232,poem_08232_c000,Bliss Carman,Summer Storm,1920s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_120,poem_08966,poem_08966_c001,John Greenleaf Whittier,"Nauhaught, The Deacon",1870s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_121,poem_06188,poem_06188_c000,William Cullen Bryant,SONG.,1820s,Figurative,Sustained,Peripheral,1,partial,Figurative,Sustained,Peripheral,1,partial,True
+H2CONF_122,poem_02794,poem_02794_c000,Paul Laurence Dunbar,WITH THE LARK,1890s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_123,poem_05540,poem_05540_c001,Felicia Hemans,WALLACE’S INVOCATION TO BRUCE.,1800s,Concrete,Incidental,Peripheral,1,partial,Figurative,Incidental,Peripheral,0,unsupported,False
+H2CONF_124,poem_07268,poem_07268_c000,Alice Meynell,The Two Questions,1910s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_125,poem_05184,poem_05184_c001,Countee Cullen,The Black Christ,1920s,Figurative,Sustained,Peripheral,1,partial,Figurative,Sustained,Peripheral,1,partial,True
+H2CONF_126,poem_04105,poem_04105_c000,W. B. Yeats,THE FISHERMAN,1910s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_127,poem_05898,poem_05898_c000,Felicia Hemans,TO A PICTURE OF THE MADONNA.,1800s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_128,poem_06542,poem_06542_c000,Julia C. R. Dorr,Friar Anselmo,1870s,Figurative,Sustained,Peripheral,1,partial,Figurative,Incidental,Absent,0,unsupported,False
+H2CONF_129,poem_07841,poem_07841_c000,Sara Teasdale,Sappho,1910s,Figurative,None,Absent,0,unsupported,Figurative,None,Absent,0,unsupported,True
+H2CONF_130,poem_08031,poem_08031_c000,Sara Teasdale,Low Tide,1920s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_131,poem_03157,poem_03157_c000,Percy Bysshe Shelley,DEATH,1810s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_132,poem_08377,poem_08377_c000,Bliss Carman & Richard Hovey,HEM AND HAW.,1890s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_133,poem_08937,poem_08937_c001,John Greenleaf Whittier,The Garrison Of Cape Ann,1850s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_134,poem_00456,poem_00456_c000,Matthew Arnold,Kaiser Dead,1850s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Peripheral,1,partial,False
+H2CONF_135,poem_05138,poem_05138_c000,W. B. Yeats,All Souls’ Night An Epilogue To ‘A Vision,1920s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_136,poem_06464,poem_06464_c000,Eugene Field,The Delectable Ballad Of The Waller Lot,1880s,Concrete,Incidental,Peripheral,1,partial,Figurative,Incidental,Peripheral,0,unsupported,False
+H2CONF_137,poem_02272,poem_02272_c000,Thomas Hardy,"A WIFE IN LONDON ( December , 1899)",1900s,Figurative,None,Absent,0,unsupported,Figurative,None,Absent,0,unsupported,True
+H2CONF_138,poem_06796,poem_06796_c011,Lewis Carroll,"Phantasmagoria, in Seven Cantos",1860s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_139,poem_03586,poem_03586_c001,Amy Lowell,Sword Blades And Poppy Seed,1910s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_140,poem_02696,poem_02696_c000,Paul Laurence Dunbar,THE CORN-STALK FIDDLE,1890s,Concrete,Sustained,Peripheral,1,partial,Concrete,Sustained,Peripheral,1,partial,True
+H2CONF_141,poem_07771,poem_07771_c000,Edwin Arlington Robinson,The Night Before,1890s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_142,poem_06307,poem_06307_c000,William Cullen Bryant,THE MAIDEN'S SORROW.,1820s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_143,poem_01711,poem_01711_c000,Emily Dickinson,"He put the belt around my life, --",1890s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_144,poem_05004,poem_05004_c000,Dorothy Parker,For an Unknown Lady,1920s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_145,poem_06856,poem_06856_c000,Thomas Hood,HERO AND LEANDER,1820s,Figurative,Sustained,Peripheral,1,partial,Figurative,Incidental,Absent,0,unsupported,False
+H2CONF_146,poem_02717,poem_02717_c000,Paul Laurence Dunbar,II,1890s,Concrete,Incidental,Peripheral,1,partial,Figurative,Incidental,Peripheral,0,unsupported,False
+H2CONF_147,poem_00471,poem_00471_c000,Matthew Arnold,Memorial Verses,1850s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_148,poem_08417,poem_08417_c000,Bliss Carman,The Moondial,1890s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_149,poem_04655,poem_04655_c000,Wallace Stevens,Hibiscus on the Sleeping Shores,1920s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_150,poem_01145,poem_01145_c000,Walt Whitman,"A MARCH IN THE RANKS HARD-PREST, AND THE ROAD UNKNOWN",1860s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_151,poem_04331,poem_04331_c000,Wilfred Owen,The Sentry,1920s,Figurative,Incidental,Absent,0,unsupported,Figurative,Incidental,Absent,0,unsupported,True
+H2CONF_152,poem_00653,poem_00653_c000,Walt Whitman,Delicate Cluster,1850s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_153,poem_03956,poem_03956_c000,Robert Frost,"“OUT, OUT––”",1910s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Peripheral,1,partial,False
+H2CONF_154,poem_00786,poem_00786_c000,Walt Whitman,"With Husky-Haughty Lips, O Sea!",1850s,Concrete,Incidental,Peripheral,1,partial,Figurative,Incidental,Peripheral,0,unsupported,False
+H2CONF_155,poem_07606,poem_07606_c000,Lola Ridge,The Fiddler,1910s,Figurative,None,Absent,0,unsupported,Figurative,None,Absent,0,unsupported,True
+H2CONF_156,poem_08919,poem_08919_c000,John Greenleaf Whittier,Ii. The Bashaba,1830s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_157,poem_04886,poem_04886_c000,Countee Cullen,Two Who Crossed a Line,1920s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_158,poem_08826,poem_08826_c000,John Greenleaf Whittier,To Pennsylvania,1830s,Concrete,Incidental,Peripheral,1,partial,Figurative,Incidental,Peripheral,0,unsupported,False
+H2CONF_159,poem_08616,poem_08616_c000,Ella Wheeler Wilcox,"""THE BEAUTIFUL BLUE DANUBE.""",1880s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_160,poem_05437,poem_05437_c000,Mary Robinson,The Shepherd’s Dog,1800s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_161,poem_08406,poem_08406_c000,Bliss Carman,Ilicet,1890s,Concrete,Sustained,Peripheral,1,partial,Concrete,Sustained,Peripheral,1,partial,True
+H2CONF_162,poem_00660,poem_00660_c002,Walt Whitman,When Lilacs Last in the Dooryard Bloom’d,1850s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_163,poem_02417,poem_02417_c000,H. D. (Hilda Doolittle),The Gift,1910s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_164,poem_02231,poem_02231_c000,Edgar Allan Poe,The Coliseum,1830s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_165,poem_07585,poem_07585_c000,Lola Ridge,Manhattan Lights Manhattan,1910s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_166,poem_00920,poem_00920_c002,William Morris,Golden Wings,1850s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_167,poem_03249,poem_03249_c000,Percy Bysshe Shelley,ORPHEUS,1810s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_168,poem_04425,poem_04425_c000,Edna St. Vincent Millay,Unnamed Sonnet IX,1920s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_169,poem_08345,poem_08345_c000,Bliss Carman & Richard Hovey,A STEIN SONG.,1890s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_170,poem_05764,poem_05764_c000,Felicia Hemans,THE GRAVES OF A HOUSEHOLD.,1800s,Concrete,Incidental,Peripheral,1,partial,Concrete,Incidental,Peripheral,1,partial,True
+H2CONF_171,poem_08969,poem_08969_c000,John Greenleaf Whittier,The Robin,1870s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_172,poem_00501,poem_00501_c000,Walt Whitman,Song of Myself,1850s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_173,poem_01397,poem_01397_c000,Dante Gabriel Rossetti,Venus Victrix,1880s,Concrete,Incidental,Peripheral,1,partial,Figurative,Incidental,Peripheral,0,unsupported,False
+H2CONF_174,poem_03354,poem_03354_c000,Percy Bysshe Shelley,TO THE MOONBEAM,1810s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_175,poem_05545,poem_05545_c000,Felicia Hemans,THE WIFE OF ASDRUBAL.,1800s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_176,poem_03576,poem_03576_c000,Thomas Hardy,IN THE DAYS OF CRINOLINE,1910s,Figurative,None,Absent,0,unsupported,Figurative,None,Absent,0,unsupported,True
+H2CONF_177,poem_05653,poem_05653_c000,Felicia Hemans,THE SULIOTE MOTHER.,1800s,Concrete,Sustained,Central,2,supported,Concrete,Sustained,Central,2,supported,True
+H2CONF_178,poem_07007,poem_07007_c001,George Meredith,South-West Wind In The Woodland,1850s,Absent,None,Absent,0,unsupported,Absent,None,Absent,0,unsupported,True
+H2CONF_179,poem_06870,poem_06870_c000,Thomas Hood,ANTICIPATION,1820s,Concrete,Incidental,Peripheral,1,partial,Figurative,Incidental,Peripheral,0,unsupported,False
+H2CONF_180,poem_03907,poem_03907_c000,Amy Lowell,The Fruit Shop,1910s,Figurative,Incidental,Absent,0,unsupported,Figurative,Incidental,Absent,0,unsupported,True

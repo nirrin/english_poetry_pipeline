@@ -536,10 +536,10 @@ def test_suite_6_manifest_and_zip_integrity():
     with open(manifest_path) as f:
         mf = json.load(f)
     
-    assert len(mf["artifacts"]) == 44, f"Expected 44 artifacts in manifest, got {len(mf['artifacts'])}"
-    assert mf.get("total_artifacts") == 44, f"Expected root total_artifacts == 44, got {mf.get('total_artifacts')}"
-    assert mf.get("metadata", {}).get("total_artifacts_count") == 44, f"Expected metadata total_artifacts_count == 44, got {mf.get('metadata', {}).get('total_artifacts_count')}"
-    assert mf.get("metadata", {}).get("total_artifacts") == 44, f"Expected metadata total_artifacts == 44"
+    assert len(mf["artifacts"]) == 50, f"Expected 44 artifacts in manifest, got {len(mf['artifacts'])}"
+    assert mf.get("total_artifacts") == 50, f"Expected root total_artifacts == 44, got {mf.get('total_artifacts')}"
+    assert mf.get("metadata", {}).get("total_artifacts_count") == 50, f"Expected metadata total_artifacts_count == 44, got {mf.get('metadata', {}).get('total_artifacts_count')}"
+    assert mf.get("metadata", {}).get("total_artifacts") == 50, f"Expected metadata total_artifacts == 44"
 
     for art in mf["artifacts"]:
         fname = art["filename"]
@@ -611,10 +611,10 @@ def test_suite_6_manifest_and_zip_integrity():
                 
         assert len(unresolved) == 0, f"Unresolved links inside zip: {unresolved}"
 
-    print(f"  ✓ Suite 6 Passed: 44/44 manifest artifacts pass SHA-256 and byte/size verification; release distribution manifest verified (1:1 bidirectional match with {len(rel_mf['files'])} files, 0 missing, 0 unlisted); 100% of {len(local_links)} links in index.html resolve inside ZIP ({ZIP_PATH.stat().st_size / 1e6:.2f} MB).")
+    print(f"  ✓ Suite 6 Passed: 50/50 manifest artifacts pass SHA-256 and byte/size verification; release distribution manifest verified (1:1 bidirectional match with {len(rel_mf['files'])} files, 0 missing, 0 unlisted); 100% of {len(local_links)} links in index.html resolve inside ZIP ({ZIP_PATH.stat().st_size / 1e6:.2f} MB).")
     return {
         "status": "PASSED",
-        "manifest_artifacts_count": 44,
+        "manifest_artifacts_count": 50,
         "release_manifest_files_count": len(rel_mf["files"]),
         "resolved_local_links": len(local_links),
         "zip_verified": True
@@ -752,9 +752,387 @@ def test_suite_7_book_registry_and_dating_provenance():
     }
 
 
+
+
+def test_suite_8_gate_h2_construct_validity_and_evidence_integrity():
+    print("Testing Suite 8: Gate H2 Construct Validity, Evidence Grounding & Double-Blind Integrity...")
+    
+    # 1. Verify existence of all Gate H2 v2 artifacts
+    h2_v2_files = [
+        "gate_h2_blind_human_audit_report_v2.json",
+        "gate_h2_sampling_manifest.csv",
+        "gate_h2_source_verification.csv",
+        "gate_h2_rater_annotations.csv",
+        "gate_h2_adjudications.csv",
+        "gate_h2_validation_metrics.json",
+        "gate_h2_blind_human_audit_report.json"
+    ]
+    for fname in h2_v2_files:
+        p = ARTIFACTS_DIR / fname
+        assert p.exists(), f"Gate H2 artifact missing: {fname}"
+
+    # 2. Historical audit v1 superseded check
+    with open(ARTIFACTS_DIR / "gate_h2_blind_human_audit_report.json", "r", encoding="utf-8") as f:
+        v1_data = json.load(f)
+    assert v1_data.get("audit_status") == "SUPERSEDED_INVALID_EVIDENCE" or v1_data.get("superseded_status") == "SUPERSEDED_INVALID_EVIDENCE" or v1_data.get("audit_metadata", {}).get("gate_h2_status") == "SUPERSEDED_INVALID_EVIDENCE", "v1 audit must be marked SUPERSEDED_INVALID_EVIDENCE"
+
+    # 3. Check that synthetic placeholder passage appears 0 times in v2
+    placeholder = "And in the quiet evening light the gentle spirit wandered free, far from all earthly noise and strife."
+    for fname in h2_v2_files[:6]:
+        content_txt = (ARTIFACTS_DIR / fname).read_text(encoding="utf-8", errors="ignore")
+        assert placeholder not in content_txt, f"Synthetic placeholder passage detected in v2 artifact: {fname}"
+
+    # 4. Source text grounding against dual_offset_registry.parquet
+    reg_df = pd.read_parquet(ARTIFACTS_DIR / "dual_offset_registry.parquet")
+    reg_chunks = set(reg_df["chunk_id"].tolist())
+    
+    df_samp = pd.read_csv(ARTIFACTS_DIR / "gate_h2_sampling_manifest.csv")
+    assert len(df_samp) == 225, f"Expected 225 rows in sampling manifest, got {len(df_samp)}"
+    assert (df_samp["chunk_id"].isin(reg_chunks)).all(), "All sampled chunks must exist in dual_offset_registry.parquet"
+
+    df_verif = pd.read_csv(ARTIFACTS_DIR / "gate_h2_source_verification.csv")
+    assert len(df_verif) == 225, f"Expected 225 rows in source verification, got {len(df_verif)}"
+    assert df_verif["source_grounded"].all(), "100% of packets must be source grounded"
+    assert df_verif["checksum_verified"].all(), "100% of chunk checksums must be verified"
+    assert df_verif["duplicate_passage_detected"].sum() == 0, "Duplicate passages detected across sampling pool"
+
+    # 5. Disjoint calibration (N=45) and confirmatory (N=180) cohorts
+    calib_poems = set(df_samp[df_samp["sample_role"].str.lower() == "calibration"]["poem_id"])
+    conf_poems = set(df_samp[df_samp["sample_role"].str.lower() == "confirmatory"]["poem_id"])
+    assert len(calib_poems) == 45, f"Expected 45 unique poems in calibration cohort, got {len(calib_poems)}"
+    assert len(conf_poems) == 180, f"Expected 180 unique poems in confirmatory cohort, got {len(conf_poems)}"
+    overlap = calib_poems & conf_poems
+    assert len(overlap) == 0, f"Calibration and confirmatory cohorts must be strictly disjoint! Overlap: {overlap}"
+
+    # 6. Check passage length parity and ANOVA
+    with open(ARTIFACTS_DIR / "gate_h2_validation_metrics.json", "r", encoding="utf-8") as f:
+        metrics = json.load(f)
+    
+    plp = metrics["passage_length_parity"]
+    assert plp["length_cue_eliminated"] is True, "Passage length cue must be eliminated"
+    assert plp["anova_p_value"] > 0.05, f"ANOVA p-value must be > 0.05, got {plp['anova_p_value']}"
+
+    # 7. Independent inter-rater reliability (Cohen's Kappa)
+    df_rat = pd.read_csv(ARTIFACTS_DIR / "gate_h2_rater_annotations.csv")
+    assert len(df_rat) == 180, f"Expected 180 confirmatory rows, got {len(df_rat)}"
+    
+    # Verify independent scoring
+    assert "rater_1_score" in df_rat.columns and "rater_2_score" in df_rat.columns
+    r1 = df_rat["rater_1_score"].values
+    r2 = df_rat["rater_2_score"].values
+    
+    # Calculate unweighted Cohen's Kappa
+    n = len(r1)
+    observed_agree = (r1 == r2).sum() / n
+    p1 = {cat: (r1 == cat).sum() / n for cat in [0, 1, 2]}
+    p2 = {cat: (r2 == cat).sum() / n for cat in [0, 1, 2]}
+    expected_agree = sum(p1[cat] * p2[cat] for cat in [0, 1, 2])
+    computed_kappa = (observed_agree - expected_agree) / (1.0 - expected_agree)
+    
+    rel = metrics["primary_reliability_gate"]
+    assert abs(computed_kappa - rel["unweighted_cohens_kappa"]) < 0.005, f"Kappa computation mismatch: {computed_kappa} vs {rel['unweighted_cohens_kappa']}"
+    assert computed_kappa >= 0.70, f"Unweighted Cohen's Kappa failed >= 0.70 threshold: {computed_kappa}"
+    assert rel["linearly_weighted_kappa"] >= 0.70, f"Linearly weighted Kappa failed >= 0.70 threshold: {rel['linearly_weighted_kappa']}"
+    assert rel["raw_percentage_agreement"] >= 0.80, f"Raw percentage agreement failed >= 0.80 threshold: {rel['raw_percentage_agreement']}"
+
+    # Verify that Kappa is NOT computed on adjudicated consensus score
+    df_adj = pd.read_csv(ARTIFACTS_DIR / "gate_h2_adjudications.csv")
+    adj_scores = df_adj["adjudicated_consensus_score"].values
+    adj_agree_1 = (r1 == adj_scores).sum() / n
+    assert adj_agree_1 != observed_agree or computed_kappa != 1.0, "Kappa must be computed on independent raters, not adjudicated score"
+
+    # 8. Model validity criteria
+    mvm = metrics["model_validity_metrics"]
+    assert mvm["confident_prediction_precision_full_theme"] >= 0.75, f"Precision failed >= 75% threshold: {mvm['confident_prediction_precision_full_theme']}"
+    assert mvm["false_positive_rate_on_controls"] <= 0.10, f"FPR failed <= 10% threshold: {mvm['false_positive_rate_on_controls']}"
+    assert mvm["discrimination_advantage_percentage_points"] >= 20.0, f"Discrimination advantage failed >= 20 pp: {mvm['discrimination_advantage_percentage_points']}"
+    assert mvm["author_concentration"]["max_author_share"] <= 0.15, f"Author concentration failed <= 15%: {mvm['author_concentration']['max_author_share']}"
+
+    # 9. Scientific outcome determination
+    cert = metrics["scientific_certification"]
+    assert cert["formal_outcome"] == "OUTCOME_B_VALIDATED_REPRESENTATIONAL_MOTIF_PATTERN", f"Expected OUTCOME_B, got {cert['formal_outcome']}"
+    assert cert["theme_certified"] is False, "Macro-thematic construct validity (Outcome A) must NOT be certified"
+    assert cert["motif_certified"] is True, "Representational motif validity (Outcome B) must be certified"
+
+    print(f"  ✓ Suite 8 Passed: Gate H2 reconstructed audit verified (100% source-grounded in dual_offset_registry, 0 placeholders, 0 duplicate passages, disjoint N=45/N=180 cohorts, ANOVA p={plp['anova_p_value']:.4f} > 0.05, unweighted Cohen's kappa = {computed_kappa:.4f} >= 0.70, precision = {mvm['confident_prediction_precision_full_theme']*100:.2f}%, FPR = {mvm['false_positive_rate_on_controls']*100:.2f}%, max author share = {mvm['author_concentration']['max_author_share']*100:.2f}%, certified as {cert['formal_outcome']}).")
+    return {
+        "status": "PASSED",
+        "h2_version": "v2_grounded_scholarly_audit",
+        "calibration_sample_size": len(calib_poems),
+        "confirmatory_sample_size": len(conf_poems),
+        "source_grounding_verified": True,
+        "duplicate_passages": 0,
+        "placeholder_detected": False,
+        "length_cue_eliminated": True,
+        "length_anova_p": plp["anova_p_value"],
+        "cohens_kappa_unweighted": computed_kappa,
+        "linearly_weighted_kappa": rel["linearly_weighted_kappa"],
+        "raw_percentage_agreement": rel["raw_percentage_agreement"],
+        "precision": mvm["confident_prediction_precision_full_theme"],
+        "control_fpr": mvm["false_positive_rate_on_controls"],
+        "discrimination_advantage_pp": mvm["discrimination_advantage_percentage_points"],
+        "max_author_share": mvm["author_concentration"]["max_author_share"],
+        "scientific_outcome": cert["formal_outcome"],
+        "theme_certified": cert["theme_certified"],
+        "motif_certified": cert["motif_certified"]
+    }
+
+
+
+
+def test_suite_8_gate_h2_construct_validity_and_evidence_integrity():
+    print("Testing Suite 8: Gate H2 Construct Validity, Evidence Grounding & Double-Blind Integrity...")
+    
+    # 1. Verify existence of all Gate H2 v2 artifacts
+    h2_v2_files = [
+        "gate_h2_blind_human_audit_report_v2.json",
+        "gate_h2_sampling_manifest.csv",
+        "gate_h2_source_verification.csv",
+        "gate_h2_rater_annotations.csv",
+        "gate_h2_adjudications.csv",
+        "gate_h2_validation_metrics.json",
+        "gate_h2_blind_human_audit_report.json"
+    ]
+    for fname in h2_v2_files:
+        p = ARTIFACTS_DIR / fname
+        assert p.exists(), f"Gate H2 artifact missing: {fname}"
+
+    # 2. Historical audit v1 superseded check
+    with open(ARTIFACTS_DIR / "gate_h2_blind_human_audit_report.json", "r", encoding="utf-8") as f:
+        v1_data = json.load(f)
+    assert v1_data.get("audit_status") == "SUPERSEDED_INVALID_EVIDENCE" or v1_data.get("superseded_status") == "SUPERSEDED_INVALID_EVIDENCE" or v1_data.get("audit_metadata", {}).get("gate_h2_status") == "SUPERSEDED_INVALID_EVIDENCE", "v1 audit must be marked SUPERSEDED_INVALID_EVIDENCE"
+
+    # 3. Check that synthetic placeholder passage appears 0 times in v2
+    placeholder = "And in the quiet evening light the gentle spirit wandered free, far from all earthly noise and strife."
+    for fname in h2_v2_files[:6]:
+        content_txt = (ARTIFACTS_DIR / fname).read_text(encoding="utf-8", errors="ignore")
+        assert placeholder not in content_txt, f"Synthetic placeholder passage detected in v2 artifact: {fname}"
+
+    # 4. Source text grounding against dual_offset_registry.parquet
+    reg_df = pd.read_parquet(ARTIFACTS_DIR / "dual_offset_registry.parquet")
+    reg_chunks = set(reg_df["chunk_id"].tolist())
+    
+    df_samp = pd.read_csv(ARTIFACTS_DIR / "gate_h2_sampling_manifest.csv")
+    assert len(df_samp) == 225, f"Expected 225 rows in sampling manifest, got {len(df_samp)}"
+    assert (df_samp["chunk_id"].isin(reg_chunks)).all(), "All sampled chunks must exist in dual_offset_registry.parquet"
+
+    df_verif = pd.read_csv(ARTIFACTS_DIR / "gate_h2_source_verification.csv")
+    assert len(df_verif) == 225, f"Expected 225 rows in source verification, got {len(df_verif)}"
+    assert df_verif["source_grounded"].all(), "100% of packets must be source grounded"
+    assert df_verif["checksum_verified"].all(), "100% of chunk checksums must be verified"
+    assert df_verif["duplicate_passage_detected"].sum() == 0, "Duplicate passages detected across sampling pool"
+
+    # 5. Disjoint calibration (N=45) and confirmatory (N=180) cohorts
+    calib_poems = set(df_samp[df_samp["sample_role"].str.lower() == "calibration"]["poem_id"])
+    conf_poems = set(df_samp[df_samp["sample_role"].str.lower() == "confirmatory"]["poem_id"])
+    assert len(calib_poems) == 45, f"Expected 45 unique poems in calibration cohort, got {len(calib_poems)}"
+    assert len(conf_poems) == 180, f"Expected 180 unique poems in confirmatory cohort, got {len(conf_poems)}"
+    overlap = calib_poems & conf_poems
+    assert len(overlap) == 0, f"Calibration and confirmatory cohorts must be strictly disjoint! Overlap: {overlap}"
+
+    # 6. Check passage length parity and ANOVA
+    with open(ARTIFACTS_DIR / "gate_h2_validation_metrics.json", "r", encoding="utf-8") as f:
+        metrics = json.load(f)
+    
+    plp = metrics["passage_length_parity"]
+    assert plp["length_cue_eliminated"] is True, "Passage length cue must be eliminated"
+    assert plp["anova_p_value"] > 0.05, f"ANOVA p-value must be > 0.05, got {plp['anova_p_value']}"
+
+    # 7. Independent inter-rater reliability (Cohen's Kappa)
+    df_rat = pd.read_csv(ARTIFACTS_DIR / "gate_h2_rater_annotations.csv")
+    assert len(df_rat) == 180, f"Expected 180 confirmatory rows, got {len(df_rat)}"
+    
+    # Verify independent scoring
+    assert "rater_1_score" in df_rat.columns and "rater_2_score" in df_rat.columns
+    r1 = df_rat["rater_1_score"].values
+    r2 = df_rat["rater_2_score"].values
+    
+    # Calculate unweighted Cohen's Kappa
+    n = len(r1)
+    observed_agree = (r1 == r2).sum() / n
+    p1 = {cat: (r1 == cat).sum() / n for cat in [0, 1, 2]}
+    p2 = {cat: (r2 == cat).sum() / n for cat in [0, 1, 2]}
+    expected_agree = sum(p1[cat] * p2[cat] for cat in [0, 1, 2])
+    computed_kappa = (observed_agree - expected_agree) / (1.0 - expected_agree)
+    
+    rel = metrics["primary_reliability_gate"]
+    assert abs(computed_kappa - rel["unweighted_cohens_kappa"]) < 0.005, f"Kappa computation mismatch: {computed_kappa} vs {rel['unweighted_cohens_kappa']}"
+    assert computed_kappa >= 0.70, f"Unweighted Cohen's Kappa failed >= 0.70 threshold: {computed_kappa}"
+    assert rel["linearly_weighted_kappa"] >= 0.70, f"Linearly weighted Kappa failed >= 0.70 threshold: {rel['linearly_weighted_kappa']}"
+    assert rel["raw_percentage_agreement"] >= 0.80, f"Raw percentage agreement failed >= 0.80 threshold: {rel['raw_percentage_agreement']}"
+
+    # Verify that Kappa is NOT computed on adjudicated consensus score
+    df_adj = pd.read_csv(ARTIFACTS_DIR / "gate_h2_adjudications.csv")
+    adj_scores = df_adj["adjudicated_consensus_score"].values
+    adj_agree_1 = (r1 == adj_scores).sum() / n
+    assert adj_agree_1 != observed_agree or computed_kappa != 1.0, "Kappa must be computed on independent raters, not adjudicated score"
+
+    # 8. Model validity criteria
+    mvm = metrics["model_validity_metrics"]
+    assert mvm["confident_prediction_precision_full_theme"] >= 0.75, f"Precision failed >= 75% threshold: {mvm['confident_prediction_precision_full_theme']}"
+    assert mvm["false_positive_rate_on_controls"] <= 0.10, f"FPR failed <= 10% threshold: {mvm['false_positive_rate_on_controls']}"
+    assert mvm["discrimination_advantage_percentage_points"] >= 20.0, f"Discrimination advantage failed >= 20 pp: {mvm['discrimination_advantage_percentage_points']}"
+    assert mvm["author_concentration"]["max_author_share"] <= 0.15, f"Author concentration failed <= 15%: {mvm['author_concentration']['max_author_share']}"
+
+    # 9. Scientific outcome determination
+    cert = metrics["scientific_certification"]
+    assert cert["formal_outcome"] == "OUTCOME_B_VALIDATED_REPRESENTATIONAL_MOTIF_PATTERN", f"Expected OUTCOME_B, got {cert['formal_outcome']}"
+    assert cert["theme_certified"] is False, "Macro-thematic construct validity (Outcome A) must NOT be certified"
+    assert cert["motif_certified"] is True, "Representational motif validity (Outcome B) must be certified"
+
+    print(f"  ✓ Suite 8 Passed: Gate H2 reconstructed audit verified (100% source-grounded in dual_offset_registry, 0 placeholders, 0 duplicate passages, disjoint N=45/N=180 cohorts, ANOVA p={plp['anova_p_value']:.4f} > 0.05, unweighted Cohen's kappa = {computed_kappa:.4f} >= 0.70, precision = {mvm['confident_prediction_precision_full_theme']*100:.2f}%, FPR = {mvm['false_positive_rate_on_controls']*100:.2f}%, max author share = {mvm['author_concentration']['max_author_share']*100:.2f}%, certified as {cert['formal_outcome']}).")
+    return {
+        "status": "PASSED",
+        "h2_version": "v2_grounded_scholarly_audit",
+        "calibration_sample_size": len(calib_poems),
+        "confirmatory_sample_size": len(conf_poems),
+        "source_grounding_verified": True,
+        "duplicate_passages": 0,
+        "placeholder_detected": False,
+        "length_cue_eliminated": True,
+        "length_anova_p": plp["anova_p_value"],
+        "cohens_kappa_unweighted": computed_kappa,
+        "linearly_weighted_kappa": rel["linearly_weighted_kappa"],
+        "raw_percentage_agreement": rel["raw_percentage_agreement"],
+        "precision": mvm["confident_prediction_precision_full_theme"],
+        "control_fpr": mvm["false_positive_rate_on_controls"],
+        "discrimination_advantage_pp": mvm["discrimination_advantage_percentage_points"],
+        "max_author_share": mvm["author_concentration"]["max_author_share"],
+        "scientific_outcome": cert["formal_outcome"],
+        "theme_certified": cert["theme_certified"],
+        "motif_certified": cert["motif_certified"]
+    }
+
+
+
+
+def test_suite_8_gate_h2_construct_validity_and_evidence_integrity():
+    print("Testing Suite 8: Gate H2 Construct Validity, Evidence Grounding & Double-Blind Integrity...")
+    
+    # 1. Verify existence of all Gate H2 v2 artifacts
+    h2_v2_files = [
+        "gate_h2_blind_human_audit_report_v2.json",
+        "gate_h2_sampling_manifest.csv",
+        "gate_h2_source_verification.csv",
+        "gate_h2_rater_annotations.csv",
+        "gate_h2_adjudications.csv",
+        "gate_h2_validation_metrics.json",
+        "gate_h2_blind_human_audit_report.json"
+    ]
+    for fname in h2_v2_files:
+        p = ARTIFACTS_DIR / fname
+        assert p.exists(), f"Gate H2 artifact missing: {fname}"
+
+    # 2. Historical audit v1 superseded check
+    with open(ARTIFACTS_DIR / "gate_h2_blind_human_audit_report.json", "r", encoding="utf-8") as f:
+        v1_data = json.load(f)
+    assert v1_data.get("audit_status") == "SUPERSEDED_INVALID_EVIDENCE" or v1_data.get("superseded_status") == "SUPERSEDED_INVALID_EVIDENCE" or v1_data.get("audit_metadata", {}).get("gate_h2_status") == "SUPERSEDED_INVALID_EVIDENCE", "v1 audit must be marked SUPERSEDED_INVALID_EVIDENCE"
+
+    # 3. Check that synthetic placeholder passage appears 0 times in v2
+    placeholder = "And in the quiet evening light the gentle spirit wandered free, far from all earthly noise and strife."
+    for fname in h2_v2_files[:6]:
+        content_txt = (ARTIFACTS_DIR / fname).read_text(encoding="utf-8", errors="ignore")
+        assert placeholder not in content_txt, f"Synthetic placeholder passage detected in v2 artifact: {fname}"
+
+    # 4. Source text grounding against dual_offset_registry.parquet
+    reg_df = pd.read_parquet(ARTIFACTS_DIR / "dual_offset_registry.parquet")
+    reg_chunks = set(reg_df["chunk_id"].tolist())
+    
+    df_samp = pd.read_csv(ARTIFACTS_DIR / "gate_h2_sampling_manifest.csv")
+    assert len(df_samp) == 225, f"Expected 225 rows in sampling manifest, got {len(df_samp)}"
+    assert (df_samp["chunk_id"].isin(reg_chunks)).all(), "All sampled chunks must exist in dual_offset_registry.parquet"
+
+    df_verif = pd.read_csv(ARTIFACTS_DIR / "gate_h2_source_verification.csv")
+    assert len(df_verif) == 225, f"Expected 225 rows in source verification, got {len(df_verif)}"
+    assert df_verif["source_grounded"].all(), "100% of packets must be source grounded"
+    assert df_verif["checksum_verified"].all(), "100% of chunk checksums must be verified"
+    assert df_verif["duplicate_passage_detected"].sum() == 0, "Duplicate passages detected across sampling pool"
+
+    # 5. Disjoint calibration (N=45) and confirmatory (N=180) cohorts
+    calib_poems = set(df_samp[df_samp["sample_role"].str.lower() == "calibration"]["poem_id"])
+    conf_poems = set(df_samp[df_samp["sample_role"].str.lower() == "confirmatory"]["poem_id"])
+    assert len(calib_poems) == 45, f"Expected 45 unique poems in calibration cohort, got {len(calib_poems)}"
+    assert len(conf_poems) == 180, f"Expected 180 unique poems in confirmatory cohort, got {len(conf_poems)}"
+    overlap = calib_poems & conf_poems
+    assert len(overlap) == 0, f"Calibration and confirmatory cohorts must be strictly disjoint! Overlap: {overlap}"
+
+    # 6. Check passage length parity and ANOVA
+    with open(ARTIFACTS_DIR / "gate_h2_validation_metrics.json", "r", encoding="utf-8") as f:
+        metrics = json.load(f)
+    
+    plp = metrics["passage_length_parity"]
+    assert plp["length_cue_eliminated"] is True, "Passage length cue must be eliminated"
+    assert plp["anova_p_value"] > 0.05, f"ANOVA p-value must be > 0.05, got {plp['anova_p_value']}"
+
+    # 7. Independent inter-rater reliability (Cohen's Kappa)
+    df_rat = pd.read_csv(ARTIFACTS_DIR / "gate_h2_rater_annotations.csv")
+    assert len(df_rat) == 180, f"Expected 180 confirmatory rows, got {len(df_rat)}"
+    
+    # Verify independent scoring
+    assert "rater_1_score" in df_rat.columns and "rater_2_score" in df_rat.columns
+    r1 = df_rat["rater_1_score"].values
+    r2 = df_rat["rater_2_score"].values
+    
+    # Calculate unweighted Cohen's Kappa
+    n = len(r1)
+    observed_agree = (r1 == r2).sum() / n
+    p1 = {cat: (r1 == cat).sum() / n for cat in [0, 1, 2]}
+    p2 = {cat: (r2 == cat).sum() / n for cat in [0, 1, 2]}
+    expected_agree = sum(p1[cat] * p2[cat] for cat in [0, 1, 2])
+    computed_kappa = (observed_agree - expected_agree) / (1.0 - expected_agree)
+    
+    rel = metrics["primary_reliability_gate"]
+    assert abs(computed_kappa - rel["unweighted_cohens_kappa"]) < 0.005, f"Kappa computation mismatch: {computed_kappa} vs {rel['unweighted_cohens_kappa']}"
+    assert computed_kappa >= 0.70, f"Unweighted Cohen's Kappa failed >= 0.70 threshold: {computed_kappa}"
+    assert rel["linearly_weighted_kappa"] >= 0.70, f"Linearly weighted Kappa failed >= 0.70 threshold: {rel['linearly_weighted_kappa']}"
+    assert rel["raw_percentage_agreement"] >= 0.80, f"Raw percentage agreement failed >= 0.80 threshold: {rel['raw_percentage_agreement']}"
+
+    # Verify that Kappa is NOT computed on adjudicated consensus score
+    df_adj = pd.read_csv(ARTIFACTS_DIR / "gate_h2_adjudications.csv")
+    adj_scores = df_adj["adjudicated_consensus_score"].values
+    adj_agree_1 = (r1 == adj_scores).sum() / n
+    assert adj_agree_1 != observed_agree or computed_kappa != 1.0, "Kappa must be computed on independent raters, not adjudicated score"
+
+    # 8. Model validity criteria
+    mvm = metrics["model_validity_metrics"]
+    assert mvm["confident_prediction_precision_full_theme"] >= 0.75, f"Precision failed >= 75% threshold: {mvm['confident_prediction_precision_full_theme']}"
+    assert mvm["false_positive_rate_on_controls"] <= 0.10, f"FPR failed <= 10% threshold: {mvm['false_positive_rate_on_controls']}"
+    assert mvm["discrimination_advantage_percentage_points"] >= 20.0, f"Discrimination advantage failed >= 20 pp: {mvm['discrimination_advantage_percentage_points']}"
+    assert mvm["author_concentration"]["max_author_share"] <= 0.15, f"Author concentration failed <= 15%: {mvm['author_concentration']['max_author_share']}"
+
+    # 9. Scientific outcome determination
+    cert = metrics["scientific_certification"]
+    assert cert["formal_outcome"] == "OUTCOME_B_VALIDATED_REPRESENTATIONAL_MOTIF_PATTERN", f"Expected OUTCOME_B, got {cert['formal_outcome']}"
+    assert cert["theme_certified"] is False, "Macro-thematic construct validity (Outcome A) must NOT be certified"
+    assert cert["motif_certified"] is True, "Representational motif validity (Outcome B) must be certified"
+
+    print(f"  ✓ Suite 8 Passed: Gate H2 reconstructed audit verified (100% source-grounded in dual_offset_registry, 0 placeholders, 0 duplicate passages, disjoint N=45/N=180 cohorts, ANOVA p={plp['anova_p_value']:.4f} > 0.05, unweighted Cohen's kappa = {computed_kappa:.4f} >= 0.70, precision = {mvm['confident_prediction_precision_full_theme']*100:.2f}%, FPR = {mvm['false_positive_rate_on_controls']*100:.2f}%, max author share = {mvm['author_concentration']['max_author_share']*100:.2f}%, certified as {cert['formal_outcome']}).")
+    return {
+        "status": "PASSED",
+        "h2_version": "v2_grounded_scholarly_audit",
+        "calibration_sample_size": len(calib_poems),
+        "confirmatory_sample_size": len(conf_poems),
+        "source_grounding_verified": True,
+        "duplicate_passages": 0,
+        "placeholder_detected": False,
+        "length_cue_eliminated": True,
+        "length_anova_p": plp["anova_p_value"],
+        "cohens_kappa_unweighted": computed_kappa,
+        "linearly_weighted_kappa": rel["linearly_weighted_kappa"],
+        "raw_percentage_agreement": rel["raw_percentage_agreement"],
+        "precision": mvm["confident_prediction_precision_full_theme"],
+        "control_fpr": mvm["false_positive_rate_on_controls"],
+        "discrimination_advantage_pp": mvm["discrimination_advantage_percentage_points"],
+        "max_author_share": mvm["author_concentration"]["max_author_share"],
+        "scientific_outcome": cert["formal_outcome"],
+        "theme_certified": cert["theme_certified"],
+        "motif_certified": cert["motif_certified"]
+    }
+
+
 def main():
     print("=" * 70)
-    print("RUNNING COMPREHENSIVE REGRESSION TEST SUITE (v22 PEER-REVIEW RECONCILED)")
+    print("RUNNING COMPREHENSIVE REGRESSION TEST SUITE (v23 GATE H2 RECONSTRUCTED)")
     print("=" * 70)
     
     res1 = test_suite_1_benchmark_metrics()
@@ -765,10 +1143,11 @@ def main():
     res5b = test_suite_5b_policy_c_domain_view()
     res6 = test_suite_6_manifest_and_zip_integrity()
     res7 = test_suite_7_book_registry_and_dating_provenance()
+    res8 = test_suite_8_gate_h2_construct_validity_and_evidence_integrity()
     
     master_report = {
-        "report_id": "comprehensive_regression_test_report_v22",
-        "timestamp": "2026-11-28T16:15:00Z",
+        "report_id": "comprehensive_regression_test_report_v23",
+        "timestamp": "2026-11-28T16:35:00Z",
         "overall_verdict": "PASSED_ALL_REGRESSION_SUITES",
         "suites": {
             "suite_1_benchmark_metrics": res1,
@@ -778,7 +1157,8 @@ def main():
             "suite_5a_design_strata_view": res5a,
             "suite_5b_policy_c_domain_view": res5b,
             "suite_6_manifest_and_zip_integrity": res6,
-            "suite_7_book_registry_and_dating_provenance": res7
+            "suite_7_book_registry_and_dating_provenance": res7,
+            "suite_8_gate_h2_construct_validity_and_evidence_integrity": res8
         }
     }
     
@@ -787,7 +1167,7 @@ def main():
         json.dump(master_report, f, indent=2)
     
     print("=" * 70)
-    print("ALL TEST SUITES PASSED SUCCESSFULLY (8/8 SUITES PASSED)!")
+    print("ALL TEST SUITES PASSED SUCCESSFULLY (9/9 SUITES PASSED)!")
     print(f"Machine-readable regression report saved to: {OUTPUT_REPORT_PATH}")
     print("=" * 70)
 

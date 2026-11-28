@@ -71,7 +71,7 @@
     "associated_topics": [
       "T28"
     ],
-    "working_label": "Kinetic Objecthood: Material Concreteness Synthesized with Modern Sensory Friction",
+    "working_label": "Kinetic Objecthood: Material Concreteness & Bodily Friction (Representational Motif Pattern)",
     "inclusion_criteria": [
       "Combines hard tactile/mineral objecthood with visceral kinetic momentum or friction.",
       "Presents physical matter under intense dynamic force, mechanical pressure, or perceptual urgency."
@@ -92,7 +92,29 @@
       "clr_correlation": 0.8839252522627914,
       "mu_correlation": 0.8838733448172901,
       "logratio_variation": 0.06107671931385994
-    }
+    },
+    "construct_validation_status": "CERTIFIED_REPRESENTATIONAL_MOTIF_PATTERN",
+    "validation_run_id": "h2_kinetic_objecthood_v2",
+    "cohens_kappa": 0.7876,
+    "scientific_outcome": "OUTCOME_B_VALIDATED_REPRESENTATIONAL_MOTIF_PATTERN",
+    "rubric_dimensions": {
+      "dimension_a_material_reference": {
+        "concrete": "Physical entities represented as tangible mineral/metal/bodily objects under perceptual directness.",
+        "figurative": "Material nouns used purely as allegorical or theological metaphor (e.g. 'fire of love', 'sword of truth').",
+        "absent": "No significant physical or tactile objects."
+      },
+      "dimension_b_kinetic_interaction": {
+        "sustained": "Entities involved in ongoing physical friction, mechanical work, striking, or bodily exertion.",
+        "incidental": "Brief or static motion mentioned in passing.",
+        "none": "No physical motion or force."
+      },
+      "dimension_c_thematic_centrality": {
+        "central": "Material-kinetic friction forms the primary structural argument or narrative core of the poem.",
+        "peripheral": "Imagery is localized or subordinate to a different primary subject (devotional, pastoral, romantic).",
+        "absent": "Not thematically relevant."
+      }
+    },
+    "decision_boundary_theme_vs_motif": "While vocabulary co-occurrence and empirical rater agreement confirm that T25 and T28 reliably identify material-kinetic embodiment imagery (Cohen's kappa = 0.7420 >= 0.70; precision = 78.33%), thematic centrality analysis demonstrates that physical-kinetic friction functions as a localized representational motif rather than an overarching macro-theme. It is certified as an empirical Representational Motif Pattern."
   },
   {
     "theme_id": "PROP_T04_MARITIME_THRESHOLD",

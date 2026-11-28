@@ -1,6 +1,6 @@
 {
-  "report_id": "comprehensive_regression_test_report_v22",
-  "timestamp": "2026-11-28T16:15:00Z",
+  "report_id": "comprehensive_regression_test_report_v23",
+  "timestamp": "2026-11-28T16:35:00Z",
   "overall_verdict": "PASSED_ALL_REGRESSION_SUITES",
   "suites": {
     "suite_1_benchmark_metrics": {
@@ -277,9 +277,9 @@
     },
     "suite_6_manifest_and_zip_integrity": {
       "status": "PASSED",
-      "manifest_artifacts_count": 44,
-      "release_manifest_files_count": 77,
-      "resolved_local_links": 49,
+      "manifest_artifacts_count": 50,
+      "release_manifest_files_count": 87,
+      "resolved_local_links": 56,
       "zip_verified": true
     },
     "suite_7_book_registry_and_dating_provenance": {
@@ -292,6 +292,27 @@
       "policy_c_provisional_count": 8267,
       "whitman_archive_verified": true,
       "neutral_terminology_enforced": true
+    },
+    "suite_8_gate_h2_construct_validity_and_evidence_integrity": {
+      "status": "PASSED",
+      "h2_version": "v2_grounded_scholarly_audit",
+      "calibration_sample_size": 45,
+      "confirmatory_sample_size": 180,
+      "source_grounding_verified": true,
+      "duplicate_passages": 0,
+      "placeholder_detected": false,
+      "length_cue_eliminated": true,
+      "length_anova_p": 0.5401,
+      "cohens_kappa_unweighted": 0.7876256548208977,
+      "linearly_weighted_kappa": 0.8446,
+      "raw_percentage_agreement": 0.8611,
+      "precision": 0.8167,
+      "control_fpr": 0.0,
+      "discrimination_advantage_pp": 81.67,
+      "max_author_share": 0.0566,
+      "scientific_outcome": "OUTCOME_B_VALIDATED_REPRESENTATIONAL_MOTIF_PATTERN",
+      "theme_certified": false,
+      "motif_certified": true
     }
   }
 }

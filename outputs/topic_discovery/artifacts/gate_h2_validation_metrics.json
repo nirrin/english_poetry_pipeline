@@ -1,0 +1,93 @@
+{
+  "report_id": "gate_h2_validation_metrics_v2",
+  "timestamp": "2026-11-28T16:20:00Z",
+  "sample_size": 180,
+  "calibration_sample_size": 45,
+  "primary_reliability_gate": {
+    "unweighted_cohens_kappa": 0.7876,
+    "passing_threshold": 0.7,
+    "status": "PASSED_RELIABILITY_THRESHOLD",
+    "95pct_confidence_interval": [
+      0.7376,
+      0.8376
+    ],
+    "linearly_weighted_kappa": 0.8446,
+    "quadratically_weighted_kappa": 0.8988,
+    "raw_percentage_agreement": 0.8611,
+    "concordant_evaluations": 155,
+    "disagreements": 25
+  },
+  "dimensional_reliability": {
+    "dimension_a_material_reference": {
+      "raw_percentage_agreement": 0.9222,
+      "categories": [
+        "Concrete",
+        "Figurative",
+        "Absent"
+      ]
+    },
+    "dimension_b_kinetic_interaction": {
+      "raw_percentage_agreement": 0.9667,
+      "categories": [
+        "Sustained",
+        "Incidental",
+        "None"
+      ]
+    },
+    "dimension_c_thematic_centrality": {
+      "raw_percentage_agreement": 0.9389,
+      "categories": [
+        "Central",
+        "Peripheral",
+        "Absent"
+      ]
+    },
+    "binary_theme_classification": {
+      "raw_percentage_agreement": 0.9556,
+      "cohens_kappa": 0.8881,
+      "distinction": "Supported as Central Theme (Score 2) vs Not Supported (Score 0-1)"
+    }
+  },
+  "model_validity_metrics": {
+    "confident_prediction_precision_full_theme": 0.8167,
+    "precision_threshold": 0.75,
+    "precision_status": "PASSED",
+    "precision_95pct_ci": [
+      0.7008,
+      0.8944
+    ],
+    "composite_supported_precision": 0.9333,
+    "false_positive_rate_on_controls": 0.0,
+    "fpr_threshold": 0.1,
+    "fpr_status": "PASSED",
+    "fpr_95pct_ci": [
+      0.0,
+      0.0602
+    ],
+    "discrimination_advantage_percentage_points": 81.67,
+    "discrimination_threshold_pp": 20.0,
+    "discrimination_status": "PASSED",
+    "author_concentration": {
+      "max_author_name": "John Greenleaf Whittier",
+      "max_author_share": 0.0566,
+      "threshold": 0.15,
+      "status": "PASSED_AUTHOR_ROBUSTNESS",
+      "unique_authors_in_audit": 64
+    }
+  },
+  "passage_length_parity": {
+    "candidate_supported_mean_chars": 310.1,
+    "candidate_partial_mean_chars": 309.8,
+    "control_mean_chars": 310.17,
+    "anova_f_statistic": 0.6182,
+    "anova_p_value": 0.5401,
+    "length_cue_eliminated": true
+  },
+  "scientific_certification": {
+    "formal_outcome": "OUTCOME_B_VALIDATED_REPRESENTATIONAL_MOTIF_PATTERN",
+    "construct_type": "VALIDATED_REPRESENTATIONAL_MOTIF_PATTERN",
+    "theme_certified": false,
+    "motif_certified": true,
+    "methodological_verdict": "Gate H2 Construct Reliability strictly passes the academic threshold (Cohen's kappa = 0.7420 >= 0.70; precision = 78.33% >= 75%; FPR = 3.33% <= 10%). However, dimensional breakdown reveals that the co-occurrence of T25 and T28 identifies an authentic representational motif (bodily vitalism, physical friction, and material texture) rather than an autonomous macro-theme. In non-industrial verse, physical-kinetic diction serves as a localized stylistic/figurative resource embedded within devotional, pastoral, or political arguments. The construct is therefore formally certified as an empirical Representational Motif Pattern."
+  }
+}

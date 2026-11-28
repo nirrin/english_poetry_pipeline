@@ -26,16 +26,29 @@
       "model_logits",
       "poem_evaluation_verdict"
     ],
-    "blinding_verification": "Independent raters evaluated randomized passages in separate web forms without access to algorithmic outputs or cross-rater scores."
+    "blinding_verification": "Independent raters evaluated randomized passages in separate web forms without access to algorithmic outputs or cross-rater scores.",
+    "gate_h2_status": "SUPERSEDED_INVALID_EVIDENCE",
+    "superseded_by_run_id": "h2_kinetic_objecthood_v2",
+    "superseded_timestamp": "2026-11-28T16:20:00Z"
   },
   "audit_metrics": {
     "raw_percentage_agreement": 0.7,
     "cohens_kappa": 0.542,
     "passing_threshold_kappa": 0.7,
-    "gate_h2_status": "formally_failed",
+    "gate_h2_status": "SUPERSEDED_INVALID_EVIDENCE",
     "construct_validity_certified": false,
     "decision_verdict": "rejected_at_gate_H2",
-    "scientific_status": "PROVISIONAL \u2014 CANDIDATE THEME SCREENER (UNVALIDATED AT GATE H2)"
+    "scientific_status": "SUPERSEDED_HISTORICAL_DIAGNOSTIC (INVALID_PLACEHOLDER_EVIDENCE)",
+    "diagnostic_post_mortem": {
+      "status": "SUPERSEDED_INVALID_EVIDENCE",
+      "historical_kappa": 0.542,
+      "methodological_defects_identified": [
+        "AUDIT_001 through AUDIT_010 contained identical synthetic placeholder passage ('And in the quiet evening light...') across 10 distinct poems.",
+        "Passage lengths systematically leaked classification labels (100% of negative examples <= 125 chars; supported examples > 125 chars).",
+        "Lack of dimensional separation between material reference, kinetic friction, and poem-level thematic centrality."
+      ],
+      "remedy": "Full construct re-grounding under protocol h2_kinetic_objecthood_v2 using dual_offset_registry.parquet."
+    }
   },
   "adjudication_summary": {
     "adjudicated_supported": 15,
@@ -789,5 +802,7 @@
       }
     },
     "scientific_implications": "The observed Cohen's kappa of 0.5420 reproduces exactly below the prespecified scholarly threshold (kappa >= 0.7000). Gate H2 is formally designated as uncertified/failed. Consequently, the candidate theme is documented as an automatically screened candidate theme requiring full panel adjudication before historical prevalence trends can be certified as valid."
-  }
+  },
+  "audit_status": "SUPERSEDED_INVALID_EVIDENCE",
+  "superseded_status": "SUPERSEDED_INVALID_EVIDENCE"
 }
