@@ -183,9 +183,9 @@ def test_suite_3_historical_chronology_and_dating_provenance():
     calc_a_dec = np.where(df_p["canonical_volume_year"] <= 1809, "1800s", (df_p["canonical_volume_year"] // 10 * 10).astype(int).astype(str) + "s")
     assert (df_p["canonical_volume_decade_policy_a"] == calc_a_dec).all(), "Policy A internal mismatch found"
     
-    # Divergence accounting: exactly 33 cross-policy divergences under reconciled book registry
+    # Divergence accounting: exactly 34 cross-policy divergences under reconciled book registry
     n_div = int((~df_p["dating_policy_concordant"]).sum())
-    assert n_div == 33, f"Expected exactly 33 dating policy divergences, got {n_div}"
+    assert n_div == 34, f"Expected exactly 34 dating policy divergences, got {n_div}"
     
     n_null = int(df_p["composition_year"].isna().sum())
     n_ver = int(df_p["composition_year"].notna().sum())
@@ -230,7 +230,16 @@ def test_suite_3_historical_chronology_and_dating_provenance():
     assert r_dandelion["first_publication_certainty"] == "exact"
     assert r_dandelion["first_publication_year"] == 1888
 
-    print(f"  ✓ Suite 3 Passed: 0 chronology violations, 0 generic descriptions, exactly {n_div} divergences, {n_ver} documented compositions, {n_null} unrecorded compositions, and all Whitman Archive spot-checks verified.")
+    # Spot-check Christina Rossetti In the Round Tower at Jhansi (poem_00946)
+    r_jhansi = df_p[df_p["poem_id"] == "poem_00946"].iloc[0]
+    assert r_jhansi["first_publication_year"] == 1859
+    assert r_jhansi["pilot_decade_policy_c"] == "1850s"
+    assert r_jhansi["canonical_volume_year"] == 1862
+    assert r_jhansi["canonical_volume_decade_policy_a"] == "1860s"
+    assert not r_jhansi["dating_policy_concordant"]
+    assert "Once a Week" in r_jhansi["first_publication_source"]
+
+    print(f"  ✓ Suite 3 Passed: 0 chronology violations, 0 generic descriptions, exactly {n_div} divergences, {n_ver} documented compositions, {n_null} unrecorded compositions, Whitman Archive spot-checks, and Christina Rossetti Jhansi periodical debut verified.")
     return {
         "status": "PASSED",
         "chronology_violations": 0,
@@ -511,6 +520,12 @@ def test_suite_5b_policy_c_domain_view():
     assert dandelion_row["pilot_decade_policy_c"] == "1880s"
     assert dandelion_row["first_publication_year"] == 1888
 
+    # Christina Rossetti's The Round Tower at Jhansi (poem_00946): stratum 1860s -> Policy C 1850s
+    jhansi_row = df_poems[df_poems["poem_id"] == "poem_00946"].iloc[0]
+    assert jhansi_row["sampling_stratum"] == "stratum_1860s"
+    assert jhansi_row["pilot_decade_policy_c"] == "1850s"
+    assert jhansi_row["first_publication_year"] == 1859
+
     print("  ✓ Suite 5b Passed: Policy C population traceable to full-corpus registry (8,955); sparse domain intervals defensible and flagged unavailable.")
     return {"status": "PASSED", "domains_verified": 13, "full_corpus_traceable": True, "domain_checks": domain_checks}
 
@@ -686,6 +701,27 @@ def test_suite_7_book_registry_and_dating_provenance():
     assert whitman_reg.loc["Song of Myself", "first_publication_year"] == 1855
     assert whitman_reg.loc["Song of Myself", "verified_first_publication_year"] == 1855
 
+    # Spot-check Christina Rossetti poems in PG #16950
+    rossetti_expected = {
+        "IN THE ROUND TOWER AT JHANSI June 8, 1857": (1859, "1850s", "Once a Week"),
+        "Maude Clare": (1859, "1850s", "Once a Week"),
+        "Up-Hill": (1861, "1860s", "Macmillan’s Magazine"),
+        "A Birthday": (1861, "1860s", "Macmillan’s Magazine"),
+        "An Apple Gathering": (1861, "1860s", "Macmillan’s Magazine"),
+        "One Day": (1863, "1860s", "Macmillan’s Magazine"),
+        "Sit Down In The Lowest Room": (1864, "1860s", "Macmillan’s Magazine"),
+    }
+    rossetti_reg = df_reg[df_reg["gutenberg_id"] == 16950].set_index("poem_title")
+    for r_title, (exp_year, exp_dec, exp_src) in rossetti_expected.items():
+        assert r_title in rossetti_reg.index, f"Rossetti poem {r_title} missing from registry"
+        row_r = rossetti_reg.loc[r_title]
+        assert row_r["first_publication_year"] == exp_year, f"{r_title}: expected {exp_year}, got {row_r['first_publication_year']}"
+        assert row_r["verified_first_publication_year"] == exp_year
+        assert row_r["first_publication_decade"] == exp_dec
+        assert row_r["date_confidence"] == "high_verified"
+        assert row_r["policy_c_provisional_status"] == "individually_verified"
+        assert exp_src in row_r["evidence_reference"]
+
     # Census accounting
     prov_counts = df_reg["policy_c_provisional_status"].value_counts().to_dict()
     census = hd["policy_c_provenance_census"]
@@ -718,7 +754,7 @@ def test_suite_7_book_registry_and_dating_provenance():
 
 def main():
     print("=" * 70)
-    print("RUNNING COMPREHENSIVE REGRESSION TEST SUITE (v21 PEER-REVIEW RECONCILED)")
+    print("RUNNING COMPREHENSIVE REGRESSION TEST SUITE (v22 PEER-REVIEW RECONCILED)")
     print("=" * 70)
     
     res1 = test_suite_1_benchmark_metrics()
@@ -731,8 +767,8 @@ def main():
     res7 = test_suite_7_book_registry_and_dating_provenance()
     
     master_report = {
-        "report_id": "comprehensive_regression_test_report_v21",
-        "timestamp": "2026-11-28T12:30:00Z",
+        "report_id": "comprehensive_regression_test_report_v22",
+        "timestamp": "2026-11-28T16:15:00Z",
         "overall_verdict": "PASSED_ALL_REGRESSION_SUITES",
         "suites": {
             "suite_1_benchmark_metrics": res1,

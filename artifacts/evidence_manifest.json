@@ -211,13 +211,13 @@
     },
     {
       "filename": "historical_dating_sensitivity_analysis.json",
-      "sha256": "8ce01b65af23c7fa5b9a5303dc2e60b169e2ea676966c4764b27d6983be3a59e",
-      "file_size_bytes": 12820,
+      "sha256": "f8e50c96f4b4bdf4fa64c9344c3de186e3329591fdae3d86ddc9aee08f3e6273",
+      "file_size_bytes": 12861,
       "record_or_row_count": 12,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 12820,
-      "size_bytes": 12820,
+      "bytes": 12861,
+      "size_bytes": 12861,
       "status": "verified"
     },
     {
@@ -354,13 +354,13 @@
     },
     {
       "filename": "pilot_prevalence_trajectory.csv",
-      "sha256": "0f2347b8af7472b5e3b31179def47bc81e1007838c9b159099c890e84fd9aa35",
-      "file_size_bytes": 6542,
+      "sha256": "ce89a56d3e81c267dace8a683bbfe01c34c3e491a0c0ac03eddf1df03c02afdc",
+      "file_size_bytes": 6530,
       "record_or_row_count": 13,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 6542,
-      "size_bytes": 6542,
+      "bytes": 6530,
+      "size_bytes": 6530,
       "status": "verified"
     },
     {
@@ -376,24 +376,24 @@
     },
     {
       "filename": "pilot_validation_poem_evaluations.json",
-      "sha256": "62fc5e6cf3c91e1206207ca0424da4981cd5df0d52b041a7039987a5b61c40d3",
-      "file_size_bytes": 339195,
+      "sha256": "efbca903074e9a1546dbca6c795e74dcd9ae9a509720e4e54d0e42c6e352b52b",
+      "file_size_bytes": 339226,
       "record_or_row_count": 139,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 339195,
-      "size_bytes": 339195,
+      "bytes": 339226,
+      "size_bytes": 339226,
       "status": "verified"
     },
     {
       "filename": "pilot_validation_poem_evaluations.csv",
-      "sha256": "69deaf7a79c8b3f643f1658a2070c98bdd16ae228df900146600aba6e96c33cd",
-      "file_size_bytes": 186252,
+      "sha256": "6b1de1f0ea91f401621a37e1cc75b69eef8cb9795dbe436ac3336895e740cef5",
+      "file_size_bytes": 186283,
       "record_or_row_count": 139,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 186252,
-      "size_bytes": 186252,
+      "bytes": 186283,
+      "size_bytes": 186283,
       "status": "verified"
     },
     {

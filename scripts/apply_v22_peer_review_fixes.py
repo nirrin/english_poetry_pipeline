@@ -42,6 +42,7 @@ import csv
 import hashlib
 import json
 import logging
+import math
 from pathlib import Path
 import re
 import shutil
@@ -244,9 +245,55 @@ def main():
     logger.info("Building multi-column dating schema across all 8,955 modeled poems...")
     pilot_path = ARTIFACTS_DIR / "pilot_validation_poem_evaluations.csv"
     pilot_df = pd.read_csv(pilot_path)
+
+    # Update Christina Rossetti's The Round Tower at Jhansi (poem_00946) to documented 1859 periodical debut
+    idx_jhansi = pilot_df[pilot_df["poem_id"] == "poem_00946"].index[0]
+    pilot_df.loc[idx_jhansi, "first_publication_year"] = 1859
+    pilot_df.loc[idx_jhansi, "pilot_decade_policy_c"] = "1850s"
+    pilot_df.loc[idx_jhansi, "dating_policy_concordant"] = False
+    pilot_df.loc[idx_jhansi, "dating_divergence_note"] = "Collection edition in 1860s (1862) vs verified poem publication in 1850s (1859)"
+    pilot_df.loc[idx_jhansi, "first_publication_source"] = "Christina Rossetti, Once a Week (Vol. 1, No. 7, August 13, 1859, p. 140) / Goblin Market (1862)"
+    for p in MIRRORS:
+        pilot_df.to_csv(p / "pilot_validation_poem_evaluations.csv", index=False)
+        with open(p / "pilot_validation_poem_evaluations.json", "w", encoding="utf-8") as f:
+            json.dump(pilot_df.to_dict(orient="records"), f, indent=2)
+
+    # Update bibliographic_audit_sample.csv and .json with Christina Rossetti Jhansi audit
+    audit_path = ARTIFACTS_DIR / "bibliographic_audit_sample.csv"
+    df_audit = pd.read_csv(audit_path)
+    if "poem_00946" not in df_audit["poem_id"].values:
+        jhansi_audit = {
+            "poem_id": "poem_00946",
+            "poem_title": "IN THE ROUND TOWER AT JHANSI June 8, 1857",
+            "author": "Christina Rossetti",
+            "first_publication_year": 1859,
+            "first_publication_source": "Christina Rossetti, Once a Week (Vol. 1, No. 7, August 13, 1859, p. 140) / Goblin Market (1862)",
+            "first_publication_certainty": "exact",
+            "composition_year": np.nan,
+            "composition_year_source": "None recorded in primary manuscript record (subtitle references historical date of the Siege of Jhansi, June 8, 1857).",
+            "authoritative_repository_reference": "Rossetti Periodical Bibliography / Once a Week Archive (Primary Periodical Record)",
+            "audit_verification_status": "verified_authentic"
+        }
+        df_audit = pd.concat([df_audit, pd.DataFrame([jhansi_audit])], ignore_index=True)
+        for p in MIRRORS:
+            df_audit.to_csv(p / "bibliographic_audit_sample.csv", index=False)
+            with open(p / "bibliographic_audit_sample.json", "w", encoding="utf-8") as f:
+                json.dump(df_audit.to_dict(orient="records"), f, indent=2)
+        logger.info("Updated bibliographic_audit_sample with Christina Rossetti Jhansi entry across mirrors.")
+
     pilot_norm_map = {}
     for _, r in pilot_df.iterrows():
         pilot_norm_map[(norm_str(r["author"]), norm_str(r["poem_title"]))] = r
+
+    rossetti_periodicals = {
+        "intheroundtoweratjhansijune81857": (1859, "Christina Rossetti, Once a Week (Vol. 1, No. 7, August 13, 1859, p. 140) / Goblin Market (1862)"),
+        "maudeclare": (1859, "Christina Rossetti, Once a Week (Vol. 1, No. 19, November 5, 1859, pp. 382–383) / Goblin Market (1862)"),
+        "uphill": (1861, "Christina Rossetti, Macmillan’s Magazine (Vol. 3, No. 16, February 1861, p. 325) / Goblin Market (1862)"),
+        "abirthday": (1861, "Christina Rossetti, Macmillan’s Magazine (Vol. 3, No. 18, April 1861, p. 498) / Goblin Market (1862)"),
+        "anapplegathering": (1861, "Christina Rossetti, Macmillan’s Magazine (Vol. 4, No. 22, August 1861, p. 328) / Goblin Market (1862)"),
+        "oneday": (1863, "Christina Rossetti, Macmillan’s Magazine (Vol. 8, No. 45, July 1863, p. 248) / The Prince’s Progress (1866)"),
+        "sitdowninthelowestroom": (1864, "Christina Rossetti, Macmillan’s Magazine (Vol. 9, No. 53, March 1864, pp. 433–438) / The Prince’s Progress (1866)"),
+    }
 
     landmarks = [
         ("Poe", "The Raven", 1845), ("Poe", "The Bells", 1849), ("Poe", "Annabel Lee", 1849),
@@ -283,8 +330,19 @@ def main():
         ref = ""
         prov = ""
 
-        # Case 1: Pilot validation poems (139 poems with independent primary bibliography)
-        if (auth_n, title_n) in pilot_norm_map:
+        # Case 1: Christina Rossetti confirmed earlier periodical publications
+        if gid == 16950 and title_n in rossetti_periodicals:
+            y_val, ref_val = rossetti_periodicals[title_n]
+            verified_year = y_val
+            proxy_year = c_year
+            prov = "individually_verified"
+            src_t = "primary_periodical_first_pub"
+            conf = "high_verified"
+            ref = ref_val
+            rule = "primary_periodical_first_pub_audit"
+
+        # Case 2: Pilot validation poems (139 poems with independent primary bibliography)
+        elif (auth_n, title_n) in pilot_norm_map:
             p_pilot = pilot_norm_map[(auth_n, title_n)]
             verified_year = int(p_pilot["first_publication_year"])
             proxy_year = c_year
@@ -294,7 +352,7 @@ def main():
             ref = str(p_pilot.get("first_publication_source", "Verified 139-poem pilot audit / primary bibliography"))
             rule = "verified_pilot_poem_first_pub"
 
-        # Case 2: Walt Whitman #1322 (379 poems audited against Whitman Archive variorum)
+        # Case 3: Walt Whitman #1322 (379 poems audited against Whitman Archive variorum)
         elif gid == 1322:
             w_year, w_ref = whitman_date_map[r["poem_title"]]
             verified_year = w_year
@@ -305,7 +363,7 @@ def main():
             ref = w_ref
             rule = "whitman_archive_variorum_audit"
 
-        # Case 3: Canonical landmark poems
+        # Case 4: Canonical landmark poems
         elif any(lm[0].lower() in r["author"].lower() and norm_str(lm[1]) in title_n for lm in landmarks):
             matched_lm = next(lm for lm in landmarks if lm[0].lower() in r["author"].lower() and norm_str(lm[1]) in title_n)
             verified_year = matched_lm[2]
@@ -316,7 +374,7 @@ def main():
             ref = f"Canonical landmark debut audit ({matched_lm[1]}, {matched_lm[2]})"
             rule = "canonical_landmark_poem_debut"
 
-        # Case 4: Installment sequence volumes (e.g. In Memoriam, The Ring and the Book)
+        # Case 5: Installment sequence volumes (e.g. In Memoriam, The Ring and the Book, Goblin Market)
         elif gid in {5131, 21700, 610, 16950}:
             p_year_raw = r["poem_first_publication_year"]
             p_year_val = int(p_year_raw) if str(p_year_raw).isdigit() else c_year
@@ -467,25 +525,131 @@ def main():
     logger.info("Updated historical_dating_sensitivity_analysis.json across mirrors and detm.")
 
     # -------------------------------------------------------------
-    # 6. SYNCHRONIZE PREVALENCE TRAJECTORIES WITH UPDATED POLICY C POPULATION
+    # 6. SYNCHRONIZE PREVALENCE TRAJECTORIES WITH UPDATED POLICY C POPULATION & PILOT MIGRATIONS
     # -------------------------------------------------------------
-    logger.info("Synchronizing prevalence trajectories with updated Policy C populations...")
+    logger.info("Synchronizing prevalence trajectories with updated Policy C populations and pilot migrations...")
     traj_path = ARTIFACTS_DIR / "pilot_prevalence_trajectory.csv"
     df_traj = pd.read_csv(traj_path)
 
-    for idx, r in df_traj.iterrows():
-        if r["analysis_view"] == "policy_c_historical_domain_view":
-            dec = r["decade_label"]
-            df_traj.loc[idx, "population_poems"] = policy_c_counts[dec]
+    decades = [
+        "1800s", "1810s", "1820s", "1830s", "1840s", "1850s",
+        "1860s", "1870s", "1880s", "1890s", "1900s", "1910s", "1920s"
+    ]
+    frame_pop_map = {
+        "stratum_1800s": 827, "stratum_1810s": 231, "stratum_1820s": 352,
+        "stratum_1830s": 117, "stratum_1840s": 314, "stratum_1850s": 672,
+        "stratum_1860s": 420, "stratum_1870s": 393, "stratum_1880s": 834,
+        "stratum_1890s": 1341, "stratum_1900s": 328, "stratum_1910s": 1500,
+        "stratum_1920s": 735
+    }
 
     df_traj_design = df_traj[df_traj["analysis_view"] == "design_stratum_view"].copy()
-    df_traj_policy_c = df_traj[df_traj["analysis_view"] == "policy_c_historical_domain_view"].copy()
+
+    records_policy_c = []
+    for dec in decades:
+        N_d = int(policy_c_counts[dec])
+        sub = pilot_df[pilot_df["pilot_decade_policy_c"] == dec]
+        n_d = len(sub)
+        
+        n_s = int((sub["poem_evaluation_verdict"] == "supported").sum())
+        n_p = int((sub["poem_evaluation_verdict"] == "partial").sum())
+        n_ns = int((sub["poem_evaluation_verdict"] == "not_supported").sum())
+        
+        mean_ordinal_score = (n_s + 0.5 * n_p) / n_d if n_d > 0 else 0.0
+        mean_extent = float(sub["thematic_extent"].mean()) if n_d > 0 else 0.0
+        
+        tot_supp_chunks = int(sub["supported_chunk_count"].sum())
+        tot_eval_chunks = int(sub["evaluated_chunk_count"].sum())
+        chunk_wt_extent = float(tot_supp_chunks / tot_eval_chunks) if tot_eval_chunks > 0 else 0.0
+        
+        tot_supp_tokens = int(sub["supported_token_count"].sum())
+        tot_eval_tokens = int(sub["evaluated_token_count"].sum())
+        token_wt_extent = float(tot_supp_tokens / tot_eval_tokens) if tot_eval_tokens > 0 else 0.0
+        
+        p_hat = n_s / n_d if n_d > 0 else 0.0
+        
+        # Survey-weighted Hajek ratio domain estimator: sum(w_i * y_i) / sum(w_i)
+        weights = sub["sampling_weight"].values
+        y_supp = (sub["poem_evaluation_verdict"] == "supported").astype(float).values
+        sum_w = float(weights.sum())
+        hajek_p = float((weights * y_supp).sum() / sum_w) if sum_w > 0 else 0.0
+        
+        # Kish effective sample size for domain: (sum w_i)^2 / sum(w_i^2)
+        eff_n = float((sum_w**2) / (weights**2).sum()) if len(weights) > 0 else 0.0
+        
+        # Survey-design-aware Wilson score interval using Kish n_eff (Korn & Graubard 1998)
+        z = 1.96
+        eff_denom = max(1.0, eff_n)
+        denom_w = 1.0 + z**2 / eff_denom
+        center_w = (hajek_p + z**2 / (2.0 * eff_denom)) / denom_w
+        margin_w = (z / denom_w) * math.sqrt(hajek_p * (1.0 - hajek_p) / eff_denom + z**2 / (4.0 * eff_denom**2))
+        wilson_low = max(0.0, center_w - margin_w)
+        wilson_high = min(1.0, center_w + margin_w)
+
+        # Defensible survey-design-aware uncertainty rules:
+        is_sparse = bool(n_d < 5 or eff_n < 5.0)
+        is_boundary = bool(n_s == 0 or n_s == n_d)
+        
+        if is_sparse or is_boundary:
+            se_val = None
+            ci_low = None
+            ci_high = None
+            ci_status = "unavailable_sparse_domain"
+            reliability_status = "sparse_sample_caution" if is_sparse else "zero_success_boundary"
+            grade = "sparse_sample_unreliable"
+        else:
+            fpc = math.sqrt(max(0.0, 1.0 - n_d / N_d)) if N_d > n_d else 1.0
+            se_val = fpc * math.sqrt(hajek_p * (1.0 - hajek_p) / eff_denom)
+            ci_low = max(0.0, hajek_p - 1.96 * se_val)
+            ci_high = min(1.0, hajek_p + 1.96 * se_val)
+            ci_status = "normal_approximation_valid"
+            reliability_status = "interval_computable"
+            ci_w = wilson_high - wilson_low
+            grade = "adequate_precision" if eff_n >= 10.0 and ci_w <= 0.40 else "exploratory_wide_interval"
+
+        rec = {
+            "analysis_view": "policy_c_historical_domain_view",
+            "decade_label": dec,
+            "population_poems": N_d,  # True Policy C corpus population from full registry
+            "sampling_frame_population_N": int(frame_pop_map[f"stratum_{dec}"]),
+            "full_corpus_modeled_population_N": N_d,
+            "sample_poems": n_d,
+            "supported_count": n_s,
+            "partial_count": n_p,
+            "not_supported_count": n_ns,
+            "sample_support_ratio": round(p_hat, 4),
+            "mean_ordinal_support_score": round(mean_ordinal_score, 4),
+            "mean_thematic_extent": round(mean_extent, 4),
+            "pooled_supported_chunk_count": tot_supp_chunks,
+            "pooled_evaluated_chunk_count": tot_eval_chunks,
+            "mean_chunk_weighted_thematic_extent": round(chunk_wt_extent, 4),
+            "pooled_supported_chunk_ratio": round(chunk_wt_extent, 4),
+            "pooled_supported_token_count": tot_supp_tokens,
+            "pooled_evaluated_token_count": tot_eval_tokens,
+            "mean_token_weighted_thematic_extent": round(token_wt_extent, 4),
+            "hajek_prevalence_estimate": round(hajek_p, 4),
+            "hajek_std_err": round(se_val, 4) if se_val is not None else np.nan,
+            "hajek_ci_lower_95": round(ci_low, 4) if ci_low is not None else np.nan,
+            "hajek_ci_upper_95": round(ci_high, 4) if ci_high is not None else np.nan,
+            "wilson_ci_lower_95": round(wilson_low, 4),
+            "wilson_ci_upper_95": round(wilson_high, 4),
+            "effective_sample_size": round(eff_n, 2),
+            "design_based_ci_status": ci_status,
+            "domain_reliability_status": reliability_status,
+            "unique_authors_count": len(set(sub["author"].dropna())),
+            "sum_sampling_weights": round(sum_w, 2),
+            "statistical_reliability_grade": grade
+        }
+        records_policy_c.append(rec)
+
+    df_traj_policy_c = pd.DataFrame(records_policy_c)
+    df_traj = pd.concat([df_traj_design, df_traj_policy_c], ignore_index=True)
 
     for p in MIRRORS:
         df_traj.to_csv(p / "pilot_prevalence_trajectory.csv", index=False)
         df_traj_design.to_csv(p / "pilot_prevalence_trajectory_design_strata.csv", index=False)
         df_traj_policy_c.to_csv(p / "pilot_prevalence_trajectory_policy_c.csv", index=False)
-    logger.info("Synchronized prevalence trajectories with updated Policy C populations.")
+    logger.info("Synchronized prevalence trajectories with updated Policy C populations and domain estimations.")
 
     # -------------------------------------------------------------
     # 7. REGENERATE CONSOLIDATED HUB HTML

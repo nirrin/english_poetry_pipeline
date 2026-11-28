@@ -6,7 +6,7 @@
     "first_publication_year": 1825,
     "first_publication_source": "First published in The Forest Sanctuary; with Lays of Many Lands, and Other Poems (London: John Murray, 1825), p. 195; reprinted in The Poems of Felicia Hemans (1828).",
     "first_publication_certainty": "exact",
-    "composition_year": null,
+    "composition_year": NaN,
     "composition_year_source": "Composition date not independently established prior to first publication in 1825.",
     "authoritative_repository_reference": "British Library / Murray Archive (1825 ed.)",
     "audit_verification_status": "verified_authentic"
@@ -18,7 +18,7 @@
     "first_publication_year": 1825,
     "first_publication_source": "First published in The Literary Souvenir; or, Cabinet of Poetry and Romance, ed. Alaric A. Watts (London: Hurst, Robinson, and Co., 1825), p. 112; collected in Poems (1828).",
     "first_publication_certainty": "exact",
-    "composition_year": null,
+    "composition_year": NaN,
     "composition_year_source": "Composition date not independently established prior to first publication in 1825.",
     "authoritative_repository_reference": "Bodleian Library (Literary Souvenir 1825)",
     "audit_verification_status": "verified_authentic"
@@ -30,7 +30,7 @@
     "first_publication_year": 1825,
     "first_publication_source": "First published in The Forest Sanctuary; with Lays of Many Lands, and Other Poems (London: John Murray, 1825), p. 201; reprinted in 1828 collected edition.",
     "first_publication_certainty": "exact",
-    "composition_year": null,
+    "composition_year": NaN,
     "composition_year_source": "Composition date not independently established prior to first publication in 1825.",
     "authoritative_repository_reference": "British Library / Murray Archive",
     "audit_verification_status": "verified_authentic"
@@ -42,7 +42,7 @@
     "first_publication_year": 1823,
     "first_publication_source": "First published in The Monthly Magazine, or British Register (Vol. 56, No. 390, Dec 1823), p. 433; reprinted in The Forest Sanctuary (1825).",
     "first_publication_certainty": "exact",
-    "composition_year": null,
+    "composition_year": NaN,
     "composition_year_source": "Composition date not independently established prior to first publication in 1823.",
     "authoritative_repository_reference": "Monthly Magazine Vol. 56 (1823)",
     "audit_verification_status": "verified_authentic"
@@ -54,7 +54,7 @@
     "first_publication_year": 1827,
     "first_publication_source": "First published as vocal sheet music with melody by John Lodge (London: Willis & Co., 1827); collected in The Poems of Felicia Hemans (1828).",
     "first_publication_certainty": "exact",
-    "composition_year": null,
+    "composition_year": NaN,
     "composition_year_source": "Composition date not independently established prior to first publication in 1827.",
     "authoritative_repository_reference": "British Library Music Collections (h.1414.b.)",
     "audit_verification_status": "verified_authentic"
@@ -66,7 +66,7 @@
     "first_publication_year": 1824,
     "first_publication_source": "First published posthumously in Posthumous Poems of Percy Bysshe Shelley, ed. Mary W. Shelley (London: John and Henry L. Hunt, 1824), p. 217; reprinted in Oxford Complete Poetical Works (1914).",
     "first_publication_certainty": "exact",
-    "composition_year": 1821,
+    "composition_year": 1821.0,
     "composition_year_source": "Composed late 1821 in Pisa; autograph draft preserved in Bodleian Library (MS. Shelley adds. e. 8); transcribed by Mary Shelley.",
     "authoritative_repository_reference": "Bodleian Library Oxford (MS. Shelley adds. e. 8)",
     "audit_verification_status": "verified_authentic"
@@ -78,7 +78,7 @@
     "first_publication_year": 1886,
     "first_publication_source": "First published from manuscript by Edward Dowden in The Life of Percy Bysshe Shelley (London: Kegan Paul, Trench & Co., 1886), Vol. II, pp. 384\u2013385; reprinted in Oxford Poetical Works (1914).",
     "first_publication_certainty": "exact",
-    "composition_year": 1820,
+    "composition_year": 1820.0,
     "composition_year_source": "Composed December 1820 in Pisa following adverse review of Prometheus Unbound; manuscript preserved in Bodleian MSS.",
     "authoritative_repository_reference": "Bodleian Library Oxford (MS. Shelley adds. c. 4 / Dowden MSS)",
     "audit_verification_status": "verified_authentic"
@@ -90,7 +90,7 @@
     "first_publication_year": 1839,
     "first_publication_source": "First published in The Poetical Works of Percy Bysshe Shelley, ed. Mary W. Shelley (London: Edward Moxon, 1839), Vol. IV, p. 15; reprinted in Oxford Complete Poetical Works (1914).",
     "first_publication_certainty": "exact",
-    "composition_year": 1819,
+    "composition_year": 1819.0,
     "composition_year_source": "Composed autumn 1819 in Florence; draft lines preserved in Bodleian Library (MS. Shelley adds. e. 6).",
     "authoritative_repository_reference": "Bodleian Library Oxford (MS. Shelley adds. e. 6)",
     "audit_verification_status": "verified_authentic"
@@ -102,7 +102,7 @@
     "first_publication_year": 1824,
     "first_publication_source": "First published posthumously in Posthumous Poems of Percy Bysshe Shelley, ed. Mary W. Shelley (London: John and Henry L. Hunt, 1824), pp. 53\u201374; reprinted in Oxford Complete Poetical Works (1914).",
     "first_publication_certainty": "exact",
-    "composition_year": 1822,
+    "composition_year": 1822.0,
     "composition_year_source": "Composed May\u2013June 1822 at Casa Magni, San Terenzo; Shelley's final uncompleted major poem; draft manuscript in Bodleian (MS. Shelley adds. c. 4).",
     "authoritative_repository_reference": "Bodleian Library Oxford (MS. Shelley adds. c. 4)",
     "audit_verification_status": "verified_authentic"
@@ -114,7 +114,7 @@
     "first_publication_year": 1837,
     "first_publication_source": "First published in Poems Written during the Progress of the Abolition Question (Boston: Isaac Knapp, 1837), p. 12; reprinted in 1888 Riverside Edition.",
     "first_publication_certainty": "exact",
-    "composition_year": null,
+    "composition_year": NaN,
     "composition_year_source": "Composition date not independently established prior to first publication in 1837.",
     "authoritative_repository_reference": "Boston Public Library Anti-Slavery Collection",
     "audit_verification_status": "verified_authentic"
@@ -126,7 +126,7 @@
     "first_publication_year": 1865,
     "first_publication_source": "First published in Sequel to Drum-Taps: Since the Preceding Came from the Press (Washington, D.C.: Gibson Brothers, 1865\u20131866), p. 19; folded into Leaves of Grass (4th edition, 1867).",
     "first_publication_certainty": "exact",
-    "composition_year": 1865,
+    "composition_year": 1865.0,
     "composition_year_source": "Composed late 1865 during preparation of Sequel to Drum-Taps; manuscript in Library of Congress.",
     "authoritative_repository_reference": "Walt Whitman Archive (whitmanarchive.org ID: ppp.00234)",
     "audit_verification_status": "verified_authentic"
@@ -138,7 +138,7 @@
     "first_publication_year": 1890,
     "first_publication_source": "First published in Munyon's Illustrated World (Philadelphia, Vol. 6, No. 4, April 1890), p. 7; periodical title occasionally cited as Munyon's Magazine or Munsey's; collected in Good-Bye My Fancy (1891), p. 18.",
     "first_publication_certainty": "approximate",
-    "composition_year": 1890,
+    "composition_year": 1890.0,
     "composition_year_source": "Composed spring 1890 based on personal recollections of Osceola from veteran George Catlin; manuscript dated 1890.",
     "authoritative_repository_reference": "Walt Whitman Archive (whitmanarchive.org ID: ppp.00486)",
     "audit_verification_status": "verified_authentic"
@@ -150,7 +150,7 @@
     "first_publication_year": 1874,
     "first_publication_source": "First published in The New York Daily Graphic (Vol. 6, No. 562, December 25, 1874), p. 384; later used as signed introductory inscription/frontispiece for the Centennial Author's Edition of Leaves of Grass (1876), p. 2.",
     "first_publication_certainty": "exact",
-    "composition_year": 1874,
+    "composition_year": 1874.0,
     "composition_year_source": "Composed December 1874 for Christmas publication in The Daily Graphic; later selected as motto for 1876 Centennial Edition.",
     "authoritative_repository_reference": "Walt Whitman Archive (whitmanarchive.org ID: ppp.00241)",
     "audit_verification_status": "verified_authentic"
@@ -162,7 +162,7 @@
     "first_publication_year": 1871,
     "first_publication_source": "First published in Leaves of Grass (5th edition, Washington, D.C.: J.S. Redfield, 1871), 'Inscriptions', p. 7.",
     "first_publication_certainty": "exact",
-    "composition_year": 1870,
+    "composition_year": 1870.0,
     "composition_year_source": "Composed autumn 1870 \u2013 early 1871 as opening inscription poem for the 5th edition.",
     "authoritative_repository_reference": "Walt Whitman Archive (whitmanarchive.org ID: ppp.00240)",
     "audit_verification_status": "verified_authentic"
@@ -174,9 +174,21 @@
     "first_publication_year": 1888,
     "first_publication_source": "First published in The New York Herald (March 12, 1888), p. 4; collected in November Boughs ('Sands at Seventy', Philadelphia: David McKay, 1888), p. 21.",
     "first_publication_certainty": "exact",
-    "composition_year": 1888,
+    "composition_year": 1888.0,
     "composition_year_source": "Composed March 1888 at Mickle Street, Camden; manuscript sent to NY Herald on March 9, 1888.",
     "authoritative_repository_reference": "Walt Whitman Archive (whitmanarchive.org ID: ppp.00484)",
+    "audit_verification_status": "verified_authentic"
+  },
+  {
+    "poem_id": "poem_00946",
+    "poem_title": "IN THE ROUND TOWER AT JHANSI June 8, 1857",
+    "author": "Christina Rossetti",
+    "first_publication_year": 1859,
+    "first_publication_source": "Christina Rossetti, Once a Week (Vol. 1, No. 7, August 13, 1859, p. 140) / Goblin Market (1862)",
+    "first_publication_certainty": "exact",
+    "composition_year": NaN,
+    "composition_year_source": "None recorded in primary manuscript record (subtitle references historical date of the Siege of Jhansi, June 8, 1857).",
+    "authoritative_repository_reference": "Rossetti Periodical Bibliography / Once a Week Archive (Primary Periodical Record)",
     "audit_verification_status": "verified_authentic"
   }
 ]

@@ -50,8 +50,8 @@
     "1820s": 357,
     "1830s": 118,
     "1840s": 315,
-    "1850s": 384,
-    "1860s": 631,
+    "1850s": 386,
+    "1860s": 629,
     "1870s": 393,
     "1880s": 840,
     "1890s": 1347,
@@ -342,9 +342,10 @@
       "author_debut_volume_proxy": 1987,
       "whitman_archive_variorum": 373,
       "retrospective_edition_proxy": 277,
-      "installment_sequence_audit": 157,
-      "primary_poem_bibliography": 141,
-      "landmark_canonical_audit": 17
+      "installment_sequence_audit": 151,
+      "primary_poem_bibliography": 140,
+      "landmark_canonical_audit": 17,
+      "primary_periodical_first_pub": 7
     },
     "methodological_notice": "Corpus-wide Policy C historical population totals are designated as PROVISIONAL PENDING POEM-LEVEL AUDIT. While 688 poems (7.7%) have verified poem-level dates from primary bibliography, the Whitman Archive variorum, landmark debut records, or installment audits, 8267 poems (92.3%) currently inherit collection first-edition or author-debut proxies. Consequently, corpus-level temporal prevalence results under Policy C are exploratory pending complete primary bibliography coverage."
   },
