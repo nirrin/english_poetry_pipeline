@@ -30812,34 +30812,94 @@
         "repeat": 1,
         "prompt_variant": "A",
         "temperature": 0.0,
-        "label": "unresolved",
-        "confidence": 0.0,
-        "rationale": "Poem-level classification left unresolved because evidence quotes did not pass exact verification.",
-        "evidence_quotes": [],
-        "quotes_verified_against_mapped_evidence": false,
-        "quote_repair_error": "reducer returned quotes outside verified mapping evidence"
+        "label": "incidental",
+        "confidence": 0.9,
+        "rationale": "The material-kinetic representational motif appears in several segments but does not dominate the poem's structure or content. It is present in a few instances, such as 'We rode Many a long league back to the North' and 'We followed up the river as we rode,' but these do not form a central or recurring theme throughout the poem.",
+        "evidence_chunk_ids": [
+          "poem_00395_c004",
+          "poem_00395_c008",
+          "poem_00395_c009"
+        ],
+        "evidence_quotes": [
+          "She held it out; and as a parrot turns Up through gilt wires a crafty loving eye, And takes a lady's finger with all care, And bites it for true heart and not for harm, So he with Lilia's. Daintily she shrieked And wrung it.",
+          "We rode Many a long league back to the North.",
+          "We followed up the river as we rode,"
+        ],
+        "evidence_quote_source_chunk_ids": [
+          "poem_00395_c004",
+          "poem_00395_c008",
+          "poem_00395_c009"
+        ],
+        "quotes_verified_against_mapped_evidence": true,
+        "model_meta": {
+          "prompt_eval_count": 3069,
+          "eval_count": 151,
+          "total_duration_ns": 5136256133
+        },
+        "quote_repair_attempt": 1,
+        "reduction_context_mode": "verified_excerpt_chunk_ids"
       },
       {
         "repeat": 2,
         "prompt_variant": "B",
         "temperature": 0.2,
-        "label": "unresolved",
-        "confidence": 0.0,
-        "rationale": "Poem-level classification left unresolved because evidence quotes did not pass exact verification.",
-        "evidence_quotes": [],
-        "quotes_verified_against_mapped_evidence": false,
-        "quote_repair_error": "reducer returned quotes outside verified mapping evidence"
+        "label": "absent",
+        "confidence": 0.95,
+        "rationale": "The inventory shows a majority of segments are labeled as 'not_supported' or 'partial', with only a few instances of 'supported'. The recurring theme of kinetic or material motifs is not consistently present or developed throughout the poem. The evidence provided does not suggest a dominant motif organizing the poem or a subordinate motif that is developed significantly. The supported segments are scattered and do not form a cohesive pattern indicative of a motif.",
+        "evidence_chunk_ids": [
+          "poem_00395_c004",
+          "poem_00395_c008",
+          "poem_00395_c051"
+        ],
+        "evidence_quotes": [
+          "She held it out; and as a parrot turns Up through gilt wires a crafty loving eye, And takes a lady's finger with all care, And bites it for true heart and not for harm, So he with Lilia's. Daintily she shrieked And wrung it.",
+          "We rode Many a long league back to the North.",
+          "She spoke, and with the babe yet in her arms, Descending, burst the great bronze valves, and led A hundred maids in train across the Park. Some cowled, and some bare-headed, on they came, Their feet in flowers, her loveliest: by them went The enamoured air sighing, and on their curls From the high tree the blossom wavering fell, And over them the tremulous isles of light Slided, they moving under shade: but Blanche At distance followed: so they came: anon Through open field into the lists they wound Timorously; and as the leader of the herd That holds a stately fretwork to the Sun, And followed up by a hundred airy does, Steps with a tender foot, light as on air, The lovely, lordly creature floated on To where her wounded brethren lay; there stayed; Knelt on one knee,--the child on one,--and prest Their hands, and called them dear deliverers, And happy warriors, and immortal names, And said 'You shall not lie in the tents but here, And nursed by those for whom you fought, and served With female hands and hospitality.'"
+        ],
+        "evidence_quote_source_chunk_ids": [
+          "poem_00395_c004",
+          "poem_00395_c008",
+          "poem_00395_c051"
+        ],
+        "quotes_verified_against_mapped_evidence": true,
+        "model_meta": {
+          "prompt_eval_count": 3083,
+          "eval_count": 165,
+          "total_duration_ns": 5673624869
+        },
+        "quote_repair_attempt": 1,
+        "reduction_context_mode": "verified_excerpt_chunk_ids"
       },
       {
         "repeat": 3,
         "prompt_variant": "A",
         "temperature": 0.0,
-        "label": "unresolved",
-        "confidence": 0.0,
-        "rationale": "Poem-level classification left unresolved because evidence quotes did not pass exact verification.",
-        "evidence_quotes": [],
-        "quotes_verified_against_mapped_evidence": false,
-        "quote_repair_error": "reducer returned quotes outside verified mapping evidence"
+        "label": "incidental",
+        "confidence": 0.9,
+        "rationale": "The material-kinetic representational motif appears in several segments but does not dominate the poem's structure or content. It is present in a few supported segments, indicating some physical actions or movements, but the majority of the segments are not supported, suggesting that this motif is not central to the poem.",
+        "evidence_chunk_ids": [
+          "poem_00395_c004",
+          "poem_00395_c008",
+          "poem_00395_c009"
+        ],
+        "evidence_quotes": [
+          "She held it out; and as a parrot turns Up through gilt wires a crafty loving eye, And takes a lady's finger with all care, And bites it for true heart and not for harm, So he with Lilia's. Daintily she shrieked And wrung it.",
+          "We rode Many a long league back to the North.",
+          "We followed up the river as we rode,"
+        ],
+        "evidence_quote_source_chunk_ids": [
+          "poem_00395_c004",
+          "poem_00395_c008",
+          "poem_00395_c009"
+        ],
+        "quotes_verified_against_mapped_evidence": true,
+        "model_meta": {
+          "prompt_eval_count": 3069,
+          "eval_count": 141,
+          "total_duration_ns": 3678806513
+        },
+        "quote_repair_attempt": 1,
+        "reduction_context_mode": "verified_excerpt_chunk_ids"
       }
     ],
     "complete": true,
@@ -30976,6 +31036,104 @@
             "evidence_quotes": [],
             "quotes_verified_against_mapped_evidence": false,
             "quote_repair_error": "reducer returned quotes outside verified mapping evidence"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "outputs": [
+          {
+            "repeat": 1,
+            "prompt_variant": "A",
+            "temperature": 0.0,
+            "label": "incidental",
+            "confidence": 0.9,
+            "rationale": "The material-kinetic representational motif appears in several segments but does not dominate the poem's structure or content. It is present in a few instances, such as 'We rode Many a long league back to the North' and 'We followed up the river as we rode,' but these do not form a central or recurring theme throughout the poem.",
+            "evidence_chunk_ids": [
+              "poem_00395_c004",
+              "poem_00395_c008",
+              "poem_00395_c009"
+            ],
+            "evidence_quotes": [
+              "She held it out; and as a parrot turns Up through gilt wires a crafty loving eye, And takes a lady's finger with all care, And bites it for true heart and not for harm, So he with Lilia's. Daintily she shrieked And wrung it.",
+              "We rode Many a long league back to the North.",
+              "We followed up the river as we rode,"
+            ],
+            "evidence_quote_source_chunk_ids": [
+              "poem_00395_c004",
+              "poem_00395_c008",
+              "poem_00395_c009"
+            ],
+            "quotes_verified_against_mapped_evidence": true,
+            "model_meta": {
+              "prompt_eval_count": 3069,
+              "eval_count": 151,
+              "total_duration_ns": 5136256133
+            },
+            "quote_repair_attempt": 1,
+            "reduction_context_mode": "verified_excerpt_chunk_ids"
+          },
+          {
+            "repeat": 2,
+            "prompt_variant": "B",
+            "temperature": 0.2,
+            "label": "absent",
+            "confidence": 0.95,
+            "rationale": "The inventory shows a majority of segments are labeled as 'not_supported' or 'partial', with only a few instances of 'supported'. The recurring theme of kinetic or material motifs is not consistently present or developed throughout the poem. The evidence provided does not suggest a dominant motif organizing the poem or a subordinate motif that is developed significantly. The supported segments are scattered and do not form a cohesive pattern indicative of a motif.",
+            "evidence_chunk_ids": [
+              "poem_00395_c004",
+              "poem_00395_c008",
+              "poem_00395_c051"
+            ],
+            "evidence_quotes": [
+              "She held it out; and as a parrot turns Up through gilt wires a crafty loving eye, And takes a lady's finger with all care, And bites it for true heart and not for harm, So he with Lilia's. Daintily she shrieked And wrung it.",
+              "We rode Many a long league back to the North.",
+              "She spoke, and with the babe yet in her arms, Descending, burst the great bronze valves, and led A hundred maids in train across the Park. Some cowled, and some bare-headed, on they came, Their feet in flowers, her loveliest: by them went The enamoured air sighing, and on their curls From the high tree the blossom wavering fell, And over them the tremulous isles of light Slided, they moving under shade: but Blanche At distance followed: so they came: anon Through open field into the lists they wound Timorously; and as the leader of the herd That holds a stately fretwork to the Sun, And followed up by a hundred airy does, Steps with a tender foot, light as on air, The lovely, lordly creature floated on To where her wounded brethren lay; there stayed; Knelt on one knee,--the child on one,--and prest Their hands, and called them dear deliverers, And happy warriors, and immortal names, And said 'You shall not lie in the tents but here, And nursed by those for whom you fought, and served With female hands and hospitality.'"
+            ],
+            "evidence_quote_source_chunk_ids": [
+              "poem_00395_c004",
+              "poem_00395_c008",
+              "poem_00395_c051"
+            ],
+            "quotes_verified_against_mapped_evidence": true,
+            "model_meta": {
+              "prompt_eval_count": 3083,
+              "eval_count": 165,
+              "total_duration_ns": 5673624869
+            },
+            "quote_repair_attempt": 1,
+            "reduction_context_mode": "verified_excerpt_chunk_ids"
+          },
+          {
+            "repeat": 3,
+            "prompt_variant": "A",
+            "temperature": 0.0,
+            "label": "incidental",
+            "confidence": 0.9,
+            "rationale": "The material-kinetic representational motif appears in several segments but does not dominate the poem's structure or content. It is present in a few supported segments, indicating some physical actions or movements, but the majority of the segments are not supported, suggesting that this motif is not central to the poem.",
+            "evidence_chunk_ids": [
+              "poem_00395_c004",
+              "poem_00395_c008",
+              "poem_00395_c009"
+            ],
+            "evidence_quotes": [
+              "She held it out; and as a parrot turns Up through gilt wires a crafty loving eye, And takes a lady's finger with all care, And bites it for true heart and not for harm, So he with Lilia's. Daintily she shrieked And wrung it.",
+              "We rode Many a long league back to the North.",
+              "We followed up the river as we rode,"
+            ],
+            "evidence_quote_source_chunk_ids": [
+              "poem_00395_c004",
+              "poem_00395_c008",
+              "poem_00395_c009"
+            ],
+            "quotes_verified_against_mapped_evidence": true,
+            "model_meta": {
+              "prompt_eval_count": 3069,
+              "eval_count": 141,
+              "total_duration_ns": 3678806513
+            },
+            "quote_repair_attempt": 1,
+            "reduction_context_mode": "verified_excerpt_chunk_ids"
           }
         ]
       }
@@ -32900,31 +33058,61 @@
         "temperature": 0.0,
         "label": "incidental",
         "confidence": 0.75,
-        "rationale": "The motif of material-kinetic representation appears in the poem but is not central or structurally pervasive. It is present in several instances, such as the description of knights, banners, and armor, but these elements do not dominate the poem's thematic or structural focus.",
+        "rationale": "The motif of material-kinetic representation appears in the poem but is not central or structurally pervasive. It is present in several instances, such as the description of knights' attire and the depiction of battle scenes, but these elements do not dominate the overall narrative or thematic focus of the poem.",
+        "evidence_chunk_ids": [
+          "poem_00167_c000",
+          "poem_00167_c005",
+          "poem_00167_c010"
+        ],
         "evidence_quotes": [
-          "Each Knight is robed in purple, With olive each is crowned;",
-          "With all the banners of the marsh, And banners of the coast.",
-          "Flat lighted that good broadsword Upon proud Tarquin's head."
+          "Each Knight is robed in purple, With olive each is crowned; A gallant war-horse under each Paws haughtily the ground.",
+          "Flat lighted that good broadsword Upon proud Tarquin's head. He dropped the lance: he dropped the reins: He fell as fall the dead.",
+          "Red with gore their armor was, Their steeds were red with gore."
+        ],
+        "evidence_quote_source_chunk_ids": [
+          "poem_00167_c000",
+          "poem_00167_c005",
+          "poem_00167_c010"
         ],
         "quotes_verified_against_mapped_evidence": true,
         "model_meta": {
-          "prompt_eval_count": 756,
-          "eval_count": 138,
-          "total_duration_ns": 3772841038
+          "prompt_eval_count": 760,
+          "eval_count": 141,
+          "total_duration_ns": 3713907565
         },
         "quote_repair_attempt": 1,
-        "reduction_context_mode": "verified_excerpts"
+        "reduction_context_mode": "verified_excerpt_chunk_ids"
       },
       {
         "repeat": 2,
         "prompt_variant": "B",
         "temperature": 0.2,
-        "label": "unresolved",
-        "confidence": 0.0,
-        "rationale": "Poem-level classification left unresolved because evidence quotes did not pass exact verification.",
-        "evidence_quotes": [],
-        "quotes_verified_against_mapped_evidence": false,
-        "quote_repair_error": "reducer returned quotes outside verified mapping evidence"
+        "label": "substantial",
+        "confidence": 0.85,
+        "rationale": "The motif of material-kinetic representation is a developed subordinate motif in the poem. It is evident in the imagery of knights robed in purple and crowned with olive, the description of banners of the marsh and coast, and the vivid depiction of swords clanging and armor stained with gore. These elements are scattered throughout the poem, indicating a consistent but not overarching presence.",
+        "evidence_chunk_ids": [
+          "poem_00167_c000",
+          "poem_00167_c010",
+          "poem_00167_c005"
+        ],
+        "evidence_quotes": [
+          "Each Knight is robed in purple, With olive each is crowned; A gallant war-horse under each Paws haughtily the ground.",
+          "Red with gore their armor was, Their steeds were red with gore.",
+          "Flat lighted that good broadsword Upon proud Tarquin's head. He dropped the lance: he dropped the reins: He fell as fall the dead."
+        ],
+        "evidence_quote_source_chunk_ids": [
+          "poem_00167_c000",
+          "poem_00167_c010",
+          "poem_00167_c005"
+        ],
+        "quotes_verified_against_mapped_evidence": true,
+        "model_meta": {
+          "prompt_eval_count": 774,
+          "eval_count": 157,
+          "total_duration_ns": 3991307547
+        },
+        "quote_repair_attempt": 1,
+        "reduction_context_mode": "verified_excerpt_chunk_ids"
       },
       {
         "repeat": 3,
@@ -32932,20 +33120,30 @@
         "temperature": 0.0,
         "label": "incidental",
         "confidence": 0.75,
-        "rationale": "The motif of material-kinetic representation appears in the poem but is not central or structurally pervasive. It is present in several instances, such as the description of knights, banners, and armor, but these elements do not dominate the poem's thematic or structural focus.",
+        "rationale": "The motif of material-kinetic representation appears in the poem but is not central or structurally pervasive. It is present in several instances, such as the description of knights' attire and the depiction of battle scenes, but these elements do not dominate the overall narrative or thematic focus of the poem.",
+        "evidence_chunk_ids": [
+          "poem_00167_c000",
+          "poem_00167_c005",
+          "poem_00167_c010"
+        ],
         "evidence_quotes": [
-          "Each Knight is robed in purple, With olive each is crowned;",
-          "With all the banners of the marsh, And banners of the coast.",
-          "Flat lighted that good broadsword Upon proud Tarquin's head."
+          "Each Knight is robed in purple, With olive each is crowned; A gallant war-horse under each Paws haughtily the ground.",
+          "Flat lighted that good broadsword Upon proud Tarquin's head. He dropped the lance: he dropped the reins: He fell as fall the dead.",
+          "Red with gore their armor was, Their steeds were red with gore."
+        ],
+        "evidence_quote_source_chunk_ids": [
+          "poem_00167_c000",
+          "poem_00167_c005",
+          "poem_00167_c010"
         ],
         "quotes_verified_against_mapped_evidence": true,
         "model_meta": {
-          "prompt_eval_count": 756,
-          "eval_count": 138,
-          "total_duration_ns": 3255380941
+          "prompt_eval_count": 760,
+          "eval_count": 141,
+          "total_duration_ns": 3288690212
         },
         "quote_repair_attempt": 1,
-        "reduction_context_mode": "verified_excerpts"
+        "reduction_context_mode": "verified_excerpt_chunk_ids"
       }
     ],
     "complete": true,
@@ -33120,6 +33318,104 @@
             },
             "quote_repair_attempt": 1,
             "reduction_context_mode": "verified_excerpts"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "outputs": [
+          {
+            "repeat": 1,
+            "prompt_variant": "A",
+            "temperature": 0.0,
+            "label": "incidental",
+            "confidence": 0.75,
+            "rationale": "The motif of material-kinetic representation appears in the poem but is not central or structurally pervasive. It is present in several instances, such as the description of knights' attire and the depiction of battle scenes, but these elements do not dominate the overall narrative or thematic focus of the poem.",
+            "evidence_chunk_ids": [
+              "poem_00167_c000",
+              "poem_00167_c005",
+              "poem_00167_c010"
+            ],
+            "evidence_quotes": [
+              "Each Knight is robed in purple, With olive each is crowned; A gallant war-horse under each Paws haughtily the ground.",
+              "Flat lighted that good broadsword Upon proud Tarquin's head. He dropped the lance: he dropped the reins: He fell as fall the dead.",
+              "Red with gore their armor was, Their steeds were red with gore."
+            ],
+            "evidence_quote_source_chunk_ids": [
+              "poem_00167_c000",
+              "poem_00167_c005",
+              "poem_00167_c010"
+            ],
+            "quotes_verified_against_mapped_evidence": true,
+            "model_meta": {
+              "prompt_eval_count": 760,
+              "eval_count": 141,
+              "total_duration_ns": 3713907565
+            },
+            "quote_repair_attempt": 1,
+            "reduction_context_mode": "verified_excerpt_chunk_ids"
+          },
+          {
+            "repeat": 2,
+            "prompt_variant": "B",
+            "temperature": 0.2,
+            "label": "substantial",
+            "confidence": 0.85,
+            "rationale": "The motif of material-kinetic representation is a developed subordinate motif in the poem. It is evident in the imagery of knights robed in purple and crowned with olive, the description of banners of the marsh and coast, and the vivid depiction of swords clanging and armor stained with gore. These elements are scattered throughout the poem, indicating a consistent but not overarching presence.",
+            "evidence_chunk_ids": [
+              "poem_00167_c000",
+              "poem_00167_c010",
+              "poem_00167_c005"
+            ],
+            "evidence_quotes": [
+              "Each Knight is robed in purple, With olive each is crowned; A gallant war-horse under each Paws haughtily the ground.",
+              "Red with gore their armor was, Their steeds were red with gore.",
+              "Flat lighted that good broadsword Upon proud Tarquin's head. He dropped the lance: he dropped the reins: He fell as fall the dead."
+            ],
+            "evidence_quote_source_chunk_ids": [
+              "poem_00167_c000",
+              "poem_00167_c010",
+              "poem_00167_c005"
+            ],
+            "quotes_verified_against_mapped_evidence": true,
+            "model_meta": {
+              "prompt_eval_count": 774,
+              "eval_count": 157,
+              "total_duration_ns": 3991307547
+            },
+            "quote_repair_attempt": 1,
+            "reduction_context_mode": "verified_excerpt_chunk_ids"
+          },
+          {
+            "repeat": 3,
+            "prompt_variant": "A",
+            "temperature": 0.0,
+            "label": "incidental",
+            "confidence": 0.75,
+            "rationale": "The motif of material-kinetic representation appears in the poem but is not central or structurally pervasive. It is present in several instances, such as the description of knights' attire and the depiction of battle scenes, but these elements do not dominate the overall narrative or thematic focus of the poem.",
+            "evidence_chunk_ids": [
+              "poem_00167_c000",
+              "poem_00167_c005",
+              "poem_00167_c010"
+            ],
+            "evidence_quotes": [
+              "Each Knight is robed in purple, With olive each is crowned; A gallant war-horse under each Paws haughtily the ground.",
+              "Flat lighted that good broadsword Upon proud Tarquin's head. He dropped the lance: he dropped the reins: He fell as fall the dead.",
+              "Red with gore their armor was, Their steeds were red with gore."
+            ],
+            "evidence_quote_source_chunk_ids": [
+              "poem_00167_c000",
+              "poem_00167_c005",
+              "poem_00167_c010"
+            ],
+            "quotes_verified_against_mapped_evidence": true,
+            "model_meta": {
+              "prompt_eval_count": 760,
+              "eval_count": 141,
+              "total_duration_ns": 3288690212
+            },
+            "quote_repair_attempt": 1,
+            "reduction_context_mode": "verified_excerpt_chunk_ids"
           }
         ]
       }
@@ -34791,32 +35087,62 @@
         "prompt_variant": "A",
         "temperature": 0.0,
         "label": "incidental",
-        "confidence": 0.7,
-        "rationale": "The motif appears in a few segments but does not dominate the poem's structure or thematic content. It is present in segments like 'Scaling, Sir Lancelot from the perilous nest, This ruby neck' and 'Then at the dry harsh roar of the great horn, That sent the', indicating some kinetic and material elements but not consistently or pervasively.",
+        "confidence": 0.75,
+        "rationale": "The motif appears in several segments but does not dominate the structural spread or recurrence of the poem. It is present in a few key instances but lacks the pervasive influence to be classified as central or substantial.",
+        "evidence_chunk_ids": [
+          "poem_00941_c000",
+          "poem_00941_c008",
+          "poem_00941_c010"
+        ],
         "evidence_quotes": [
-          "Scaling, Sir Lancelot from the perilous nest, This ruby neck",
-          "Then at the dry harsh roar of the great horn, That sent the",
-          "Claspt it, and cried, “Thine Order, O my Queen!”"
+          "Scaling, Sir Lancelot from the perilous nest, This ruby necklace thrice around her neck, And all unscarred from beak or talon, brought A maiden babe;",
+          "Then little Dagonet clapt his hands and shrilled",
+          "Then at the dry harsh roar of the great horn, That sent the face of all the marsh aloft An ever upward-rushing storm and cloud Of shriek and plume, the Red Knight heard, and all, Even to tipmost lance and topmost helm, In blood-red armour sallying, howled to the King"
+        ],
+        "evidence_quote_source_chunk_ids": [
+          "poem_00941_c000",
+          "poem_00941_c008",
+          "poem_00941_c010"
         ],
         "quotes_verified_against_mapped_evidence": true,
         "model_meta": {
-          "prompt_eval_count": 980,
-          "eval_count": 173,
-          "total_duration_ns": 4398353889
+          "prompt_eval_count": 984,
+          "eval_count": 122,
+          "total_duration_ns": 3236627100
         },
         "quote_repair_attempt": 1,
-        "reduction_context_mode": "verified_excerpts"
+        "reduction_context_mode": "verified_excerpt_chunk_ids"
       },
       {
         "repeat": 2,
         "prompt_variant": "B",
         "temperature": 0.2,
-        "label": "unresolved",
-        "confidence": 0.0,
-        "rationale": "Poem-level classification left unresolved because evidence quotes did not pass exact verification.",
-        "evidence_quotes": [],
-        "quotes_verified_against_mapped_evidence": false,
-        "quote_repair_error": "reducer returned quotes outside verified mapping evidence"
+        "label": "substantial",
+        "confidence": 0.75,
+        "rationale": "The motif is present in several segments, particularly in descriptions involving physical actions and objects, such as scaling a perilous nest and the use of a horn. However, it is not the sole organizing concern of the poem, nor is it figurative or absent. The motif recurs but is not the central theme, indicating a developed subordinate motif.",
+        "evidence_chunk_ids": [
+          "poem_00941_c000",
+          "poem_00941_c008",
+          "poem_00941_c010"
+        ],
+        "evidence_quotes": [
+          "Scaling, Sir Lancelot from the perilous nest, This ruby necklace thrice around her neck, And all unscarred from beak or talon, brought A maiden babe;",
+          "Then little Dagonet clapt his hands and shrilled",
+          "Then at the dry harsh roar of the great horn, That sent the face of all the marsh aloft An ever upward-rushing storm and cloud Of shriek and plume, the Red Knight heard, and all, Even to tipmost lance and topmost helm, In blood-red armour sallying, howled to the King"
+        ],
+        "evidence_quote_source_chunk_ids": [
+          "poem_00941_c000",
+          "poem_00941_c008",
+          "poem_00941_c010"
+        ],
+        "quotes_verified_against_mapped_evidence": true,
+        "model_meta": {
+          "prompt_eval_count": 998,
+          "eval_count": 151,
+          "total_duration_ns": 3993510926
+        },
+        "quote_repair_attempt": 1,
+        "reduction_context_mode": "verified_excerpt_chunk_ids"
       },
       {
         "repeat": 3,
@@ -34824,20 +35150,30 @@
         "temperature": 0.0,
         "label": "incidental",
         "confidence": 0.75,
-        "rationale": "The motif appears in a few segments but does not dominate the structural spread or recurrence of the poem. The evidence inventory shows partial support in several segments, indicating the motif is present but not central or substantial.",
+        "rationale": "The motif appears in several segments but does not dominate the structural spread or recurrence of the poem. It is present but not central or substantial.",
+        "evidence_chunk_ids": [
+          "poem_00941_c000",
+          "poem_00941_c008",
+          "poem_00941_c010"
+        ],
         "evidence_quotes": [
-          "Scaling, Sir Lancelot from the perilous nest, This ruby neck",
+          "Scaling, Sir Lancelot from the perilous nest, This ruby necklace thrice around her neck, And all unscarred from beak or talon, brought A maiden babe;",
           "Then little Dagonet clapt his hands and shrilled",
-          "Then at the dry harsh roar of the great horn, That sent the"
+          "Then at the dry harsh roar of the great horn, That sent the face of all the marsh aloft An ever upward-rushing storm and cloud Of shriek and plume, the Red Knight heard, and all, Even to tipmost lance and topmost helm, In blood-red armour sallying, howled to the King"
+        ],
+        "evidence_quote_source_chunk_ids": [
+          "poem_00941_c000",
+          "poem_00941_c008",
+          "poem_00941_c010"
         ],
         "quotes_verified_against_mapped_evidence": true,
         "model_meta": {
-          "prompt_eval_count": 1004,
-          "eval_count": 127,
-          "total_duration_ns": 2919577579
+          "prompt_eval_count": 984,
+          "eval_count": 110,
+          "total_duration_ns": 2619606980
         },
-        "quote_repair_attempt": 2,
-        "reduction_context_mode": "verified_excerpts"
+        "quote_repair_attempt": 1,
+        "reduction_context_mode": "verified_excerpt_chunk_ids"
       }
     ],
     "complete": true,
@@ -34994,6 +35330,104 @@
             },
             "quote_repair_attempt": 2,
             "reduction_context_mode": "verified_excerpts"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "outputs": [
+          {
+            "repeat": 1,
+            "prompt_variant": "A",
+            "temperature": 0.0,
+            "label": "incidental",
+            "confidence": 0.75,
+            "rationale": "The motif appears in several segments but does not dominate the structural spread or recurrence of the poem. It is present in a few key instances but lacks the pervasive influence to be classified as central or substantial.",
+            "evidence_chunk_ids": [
+              "poem_00941_c000",
+              "poem_00941_c008",
+              "poem_00941_c010"
+            ],
+            "evidence_quotes": [
+              "Scaling, Sir Lancelot from the perilous nest, This ruby necklace thrice around her neck, And all unscarred from beak or talon, brought A maiden babe;",
+              "Then little Dagonet clapt his hands and shrilled",
+              "Then at the dry harsh roar of the great horn, That sent the face of all the marsh aloft An ever upward-rushing storm and cloud Of shriek and plume, the Red Knight heard, and all, Even to tipmost lance and topmost helm, In blood-red armour sallying, howled to the King"
+            ],
+            "evidence_quote_source_chunk_ids": [
+              "poem_00941_c000",
+              "poem_00941_c008",
+              "poem_00941_c010"
+            ],
+            "quotes_verified_against_mapped_evidence": true,
+            "model_meta": {
+              "prompt_eval_count": 984,
+              "eval_count": 122,
+              "total_duration_ns": 3236627100
+            },
+            "quote_repair_attempt": 1,
+            "reduction_context_mode": "verified_excerpt_chunk_ids"
+          },
+          {
+            "repeat": 2,
+            "prompt_variant": "B",
+            "temperature": 0.2,
+            "label": "substantial",
+            "confidence": 0.75,
+            "rationale": "The motif is present in several segments, particularly in descriptions involving physical actions and objects, such as scaling a perilous nest and the use of a horn. However, it is not the sole organizing concern of the poem, nor is it figurative or absent. The motif recurs but is not the central theme, indicating a developed subordinate motif.",
+            "evidence_chunk_ids": [
+              "poem_00941_c000",
+              "poem_00941_c008",
+              "poem_00941_c010"
+            ],
+            "evidence_quotes": [
+              "Scaling, Sir Lancelot from the perilous nest, This ruby necklace thrice around her neck, And all unscarred from beak or talon, brought A maiden babe;",
+              "Then little Dagonet clapt his hands and shrilled",
+              "Then at the dry harsh roar of the great horn, That sent the face of all the marsh aloft An ever upward-rushing storm and cloud Of shriek and plume, the Red Knight heard, and all, Even to tipmost lance and topmost helm, In blood-red armour sallying, howled to the King"
+            ],
+            "evidence_quote_source_chunk_ids": [
+              "poem_00941_c000",
+              "poem_00941_c008",
+              "poem_00941_c010"
+            ],
+            "quotes_verified_against_mapped_evidence": true,
+            "model_meta": {
+              "prompt_eval_count": 998,
+              "eval_count": 151,
+              "total_duration_ns": 3993510926
+            },
+            "quote_repair_attempt": 1,
+            "reduction_context_mode": "verified_excerpt_chunk_ids"
+          },
+          {
+            "repeat": 3,
+            "prompt_variant": "A",
+            "temperature": 0.0,
+            "label": "incidental",
+            "confidence": 0.75,
+            "rationale": "The motif appears in several segments but does not dominate the structural spread or recurrence of the poem. It is present but not central or substantial.",
+            "evidence_chunk_ids": [
+              "poem_00941_c000",
+              "poem_00941_c008",
+              "poem_00941_c010"
+            ],
+            "evidence_quotes": [
+              "Scaling, Sir Lancelot from the perilous nest, This ruby necklace thrice around her neck, And all unscarred from beak or talon, brought A maiden babe;",
+              "Then little Dagonet clapt his hands and shrilled",
+              "Then at the dry harsh roar of the great horn, That sent the face of all the marsh aloft An ever upward-rushing storm and cloud Of shriek and plume, the Red Knight heard, and all, Even to tipmost lance and topmost helm, In blood-red armour sallying, howled to the King"
+            ],
+            "evidence_quote_source_chunk_ids": [
+              "poem_00941_c000",
+              "poem_00941_c008",
+              "poem_00941_c010"
+            ],
+            "quotes_verified_against_mapped_evidence": true,
+            "model_meta": {
+              "prompt_eval_count": 984,
+              "eval_count": 110,
+              "total_duration_ns": 2619606980
+            },
+            "quote_repair_attempt": 1,
+            "reduction_context_mode": "verified_excerpt_chunk_ids"
           }
         ]
       }

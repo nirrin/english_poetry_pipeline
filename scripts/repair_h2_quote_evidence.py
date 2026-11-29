@@ -13,25 +13,25 @@ MAP_PROMPT = """Re-evaluate this single poem segment using the frozen material-k
 {text}
 </segment>"""
 MAP_RETRY = "\nCorrection: the evidence_quote must match the supplied segment character-for-character. Return an empty quote and label uncertain if no exact substring can be copied."
-REDUCE_A = """Classify the material-kinetic representational motif across this whole poem. You receive an ordered inventory for every source segment with its mapped label, confidence, and a short exact excerpt where available. Choose central, substantial, incidental, absent, or unresolved based on recurrence, structural spread, and the evidence inventory. Do not claim autonomous corpus-wide theme. Return JSON label, confidence, rationale, and up to 3 evidence_quotes copied character-for-character from the verified evidence inventory.
+REDUCE_A = """Classify the material-kinetic representational motif across this whole poem. You receive an ordered inventory for every source segment with its mapped label, confidence, and a short exact excerpt where available. Choose central, substantial, incidental, absent, or unresolved based on recurrence, structural spread, and the evidence inventory. Do not claim autonomous corpus-wide theme. Return JSON label, confidence, rationale, and up to 3 evidence_chunk_ids copied exactly from the inventory. Never write a free-form quote.
 Poem ID: {poem_id} (author/title withheld)
 Verified segment inventory:
 {inventory}"""
 REDUCE_B = REDUCE_A.replace("Choose central, substantial, incidental, absent, or unresolved", "Determine whether the motif is the organizing concern, a developed subordinate motif, passing or figurative, absent, or impossible to resolve")
-REDUCE_COMPACT_A = """Classify the material-kinetic representational motif across this whole poem using the ordered per-segment labels and confidence values. Assess recurrence and structural spread from the full inventory. Do not infer more than the mapped results support, and do not claim autonomous corpus-wide theme. No source text or quotes are included in this compact inventory, so return evidence_quotes as an empty array. Return JSON label, confidence, and concise rationale.
+REDUCE_COMPACT_A = """Classify the material-kinetic representational motif across this whole poem using the ordered per-segment labels and confidence values. Assess recurrence and structural spread from the full inventory. Do not infer more than the mapped results support, and do not claim autonomous corpus-wide theme. No source text or quotes are included in this compact inventory, so return evidence_chunk_ids as an empty array. Return JSON label, confidence, and concise rationale.
 Poem ID: {poem_id} (author/title withheld)
 Complete ordered segment-label inventory:
 {inventory}"""
 REDUCE_COMPACT_B = REDUCE_COMPACT_A.replace("Assess recurrence and structural spread from the full inventory.", "Determine whether labels recur and spread across the poem rather than concentrating in a few segments.")
-REDUCE_RETRY = "\nCorrection: every evidence_quote must exactly equal a supplied verified evidence quote. Remove any quote that is not an exact copy."
+REDUCE_RETRY = "\nCorrection: cite source segments only by copying their exact chunk_id values from the inventory. Do not generate or paraphrase quotations."
 MAP_SCHEMA = {"type": "object", "properties": {"evaluations": {"type": "array", "items": {"type": "object", "properties": {
     "chunk_id": {"type": "string"}, "label": {"type": "string", "enum": ["supported", "partial", "not_supported", "uncertain"]},
     "confidence": {"type": "number", "minimum": 0, "maximum": 1}, "evidence_quote": {"type": "string"}, "rationale": {"type": "string"}},
     "required": ["chunk_id", "label", "confidence", "evidence_quote", "rationale"]}}}, "required": ["evaluations"]}
 REDUCE_SCHEMA = {"type": "object", "properties": {"label": {"type": "string", "enum": ["central", "substantial", "incidental", "absent", "unresolved"]},
     "confidence": {"type": "number", "minimum": 0, "maximum": 1}, "rationale": {"type": "string"},
-    "evidence_quotes": {"type": "array", "items": {"type": "string"}, "maxItems": 3}},
-    "required": ["label", "confidence", "rationale", "evidence_quotes"]}
+    "evidence_chunk_ids": {"type": "array", "items": {"type": "string"}, "maxItems": 3}},
+    "required": ["label", "confidence", "rationale", "evidence_chunk_ids"]}
 
 
 def api(base: str, payload: dict, timeout: int = 1800) -> tuple[dict, dict]:
@@ -112,6 +112,7 @@ def main() -> None:
               "map_retry_suffix_sha256": hashlib.sha256(MAP_RETRY.encode()).hexdigest(),
               "reducer_A_prompt_sha256": hashlib.sha256(REDUCE_A.encode()).hexdigest(),
               "reducer_B_prompt_sha256": hashlib.sha256(REDUCE_B.encode()).hexdigest(),
+              "reducer_retry_suffix_sha256": hashlib.sha256(REDUCE_RETRY.encode()).hexdigest(),
               "reducer_compact_A_prompt_sha256": hashlib.sha256(REDUCE_COMPACT_A.encode()).hexdigest(),
               "reducer_compact_B_prompt_sha256": hashlib.sha256(REDUCE_COMPACT_B.encode()).hexdigest(),
               "source_chunks_selected": len(previous_repaired) + len(previous_map_failures) + len(bad_tasks),
@@ -172,8 +173,7 @@ def main() -> None:
         packet = packet_by_id[record["audit_id"]]
         source_chunks = {chunk["chunk_id"]: chunk["text"] for chunk in packet.get("context_chunks", [])}
         mappings = record.get("map_chunks", [])
-        verified_quotes = [mapping.get("evidence_quote", "") for mapping in mappings
-                           if mapping.get("evidence_quote") and mapping.get("evidence_quote") in source_chunks.get(mapping.get("chunk_id"), "")]
+        mapping_by_id = {mapping["chunk_id"]: mapping for mapping in mappings}
         compact = len(mappings) >= 200
         if compact:
             inventory = "\n".join(json.dumps({"chunk_id": mapping["chunk_id"], "label": mapping.get("label", "uncertain"),
@@ -192,20 +192,30 @@ def main() -> None:
             last_error = None
             for attempt in range(args.retries):
                 try:
-                    retry_instruction = ("\nCorrection: this compact input has no source text. Return evidence_quotes as an empty array; do not invent quotations."
+                    retry_instruction = ("\nCorrection: this compact input has no source text. Return evidence_chunk_ids as an empty array."
                                          if compact else REDUCE_RETRY)
                     output, meta = chat(args.base_url, args.model, prompt + ("" if attempt == 0 else retry_instruction),
                                         REDUCE_SCHEMA, 0.0 if variant == "A" else 0.2, min(args.context, 8192) if compact else args.context)
-                    quotes = output.get("evidence_quotes", [])
-                    invalid = [q for q in quotes if q and not any(q in evidence for evidence in verified_quotes)] if not compact else [q for q in quotes if q]
-                    if invalid:
-                        last_error = "reducer returned quotes outside verified mapping evidence"
+                    cited_ids = output.get("evidence_chunk_ids", [])
+                    invalid_ids = [cid for cid in cited_ids if cid not in mapping_by_id]
+                    if invalid_ids:
+                        last_error = "reducer returned chunk IDs outside the source packet"
                         continue
+                    exact_quotes = []
+                    source_ids = []
+                    for cid in cited_ids:
+                        mapping = mapping_by_id[cid]
+                        quote = mapping.get("evidence_quote", "")
+                        if quote and quote in source_chunks.get(cid, ""):
+                            exact_quotes.append(quote)
+                            source_ids.append(cid)
+                    output["evidence_quotes"] = exact_quotes
+                    output["evidence_quote_source_chunk_ids"] = source_ids
                     accepted = {"repeat": repeat + 1, "prompt_variant": variant,
                                 "temperature": 0.0 if variant == "A" else 0.2, **output,
                                 "quotes_verified_against_mapped_evidence": True, "model_meta": meta,
                                 "quote_repair_attempt": attempt + 1,
-                                "reduction_context_mode": "labels_only_compact" if compact else "verified_excerpts"}
+                                "reduction_context_mode": "labels_only_compact" if compact else "verified_excerpt_chunk_ids"}
                     break
                 except Exception as exc:
                     last_error = f"{type(exc).__name__}: {exc}"
@@ -213,8 +223,8 @@ def main() -> None:
                 accepted = {"repeat": repeat + 1, "prompt_variant": variant,
                             "temperature": 0.0 if variant == "A" else 0.2,
                             "label": "unresolved", "confidence": 0.0,
-                            "rationale": "Poem-level classification left unresolved because evidence quotes did not pass exact verification.",
-                            "evidence_quotes": [], "quotes_verified_against_mapped_evidence": False,
+                            "rationale": "Poem-level classification left unresolved because evidence chunk IDs could not be validated against the source packet.",
+                            "evidence_chunk_ids": [], "evidence_quotes": [], "quotes_verified_against_mapped_evidence": False,
                             "quote_repair_error": last_error}
                 status["quote_repair_failures"].append({"audit_id": record["audit_id"], "repeat": repeat + 1, "error": last_error})
             new_repeats.append(accepted)

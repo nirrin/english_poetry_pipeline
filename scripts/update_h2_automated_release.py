@@ -136,6 +136,9 @@ def main() -> None:
     exact_all = {k: sum(quote_counts[r][k] for r in quote_counts)
                  for k in ("nonempty", "exact_in_assigned_chunk", "exact_elsewhere_in_poem")}
     unresolved_chunk_count = quote_repair.get("map_chunks_unresolved", 0) if quote_repair else 0
+    reducer_resolution_text = ("Reducer citations now use verified chunk IDs resolved to exact stored quotes."
+                               if unverified_reducer_outputs == 0 else
+                               f"{unverified_reducer_outputs} poem-level outputs remain unresolved on quote checks.")
     status.update({
         "status": "AUTOMATED_RUN_COMPLETE" if len(complete_records) == 225 and not problems else "AUTOMATED_RUN_INCOMPLETE",
         "sample_size": len(results), "poems_completed": len(complete_records),
@@ -208,7 +211,7 @@ def main() -> None:
         "status": release_status_label,
         "human_annotation": "BYPASSED_BY_PROTOCOL_CHANGE; no human-reliability claim is made",
         "automated_reproducibility": "PASSED" if gate_pass else "FAILED_OR_INCOMPLETE",
-        "representational_motif_validation": f"NOT_ESTABLISHED; external-criteria assessment deferred; {unresolved_chunk_count} chunk annotations and {unverified_reducer_outputs} poem-level outputs remain unresolved",
+        "representational_motif_validation": f"NOT_ESTABLISHED; external-criteria assessment deferred; {unresolved_chunk_count} chunk annotations remain unresolved. {reducer_resolution_text}",
         "autonomous_literary_theme_certification": "NOT_ESTABLISHED",
         "sample": {"calibration_n": sum(r.get("sample_role") == "calibration" for r in results),
                    "confirmatory_n": len(confirmatory), "confirmatory_author_cap": 4, "decades_covered": 13},
@@ -245,7 +248,7 @@ def main() -> None:
                                "AUTOMATED_REPEATABILITY_GATE_FAILED_AFTER_QUOTE_REPAIR; MOTIF_VALIDITY_DEFERRED"),
         "rationale": (f"Affected chunk annotations and {reducer_outputs_rerun} poem-level outputs across "
                       f"{len(reducer_rerun_records)} poems were rerun. All nonempty mapping quotes now exactly match their assigned chunks; "
-                      f"{unresolved_chunk_count} chunks remain uncertain with no accepted quote, and {unverified_reducer_outputs} reducer outputs remain unresolved after quote checks. Same-prompt agreement is "
+                      f"{unresolved_chunk_count} chunks remain uncertain with no accepted quote. {reducer_resolution_text} Same-prompt agreement is "
                       f"{same_agreement:.2%}, and prompt-variant agreement is {prompt_agreement:.2%} "
                       f"({'meeting' if gate_pass else 'below'} the 70% threshold). External-criteria motif validation is deferred. "
                       "No human reliability or autonomous-theme certification is claimed."),
@@ -289,7 +292,7 @@ def main() -> None:
             proposition["decision_boundary_theme_vs_motif"] = (
                 f"After source-quote repair, same-prompt agreement was {same_agreement:.2%} and prompt-variant agreement was {prompt_agreement:.2%}; "
                 f"the predeclared repeatability gate {'passed' if gate_pass else 'failed'}. All nonempty mapping quotes match their assigned source chunks; "
-                f"{unresolved_chunk_count} chunks and {unverified_reducer_outputs} reducer outputs remain unresolved. External-criteria motif validity is deferred, and autonomous corpus-wide literary-theme certification remains unestablished."
+                f"{unresolved_chunk_count} chunks remain unresolved. {reducer_resolution_text} External-criteria motif validity is deferred, and autonomous corpus-wide literary-theme certification remains unestablished."
             )
             proposition["automated_h2_metrics"] = status["automated_reproducibility_metrics"]
             proposition["automated_h2_source_evidence_audit"] = status["mapping_quote_audit"]

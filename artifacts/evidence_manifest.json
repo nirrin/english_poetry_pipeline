@@ -12,7 +12,7 @@
     "h2_automated_run": {
       "model": "qwen2.5:14b",
       "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
-      "reconciled_at": "2026-11-28T23:10:13+00:00",
+      "reconciled_at": "2026-11-29T05:45:10+00:00",
       "claim_scope": "automated repeatability only; no human-reliability claim"
     }
   },
@@ -338,13 +338,13 @@
     },
     {
       "filename": "candidate_theme_propositions.json",
-      "sha256": "968d9a231861242972fcec96e6d61632d390652ca8be78623666dc166e107825",
-      "file_size_bytes": 12268,
+      "sha256": "1b5aa5bcde6898caae2a15fa7bbe530ef0ad4b37bc0ff11b1096742cf82662b0",
+      "file_size_bytes": 11516,
       "record_or_row_count": 6,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 12268,
-      "size_bytes": 12268,
+      "bytes": 11516,
+      "size_bytes": 11516,
       "status": "verified"
     },
     {
@@ -371,13 +371,13 @@
     },
     {
       "filename": "pilot_validation_report.json",
-      "sha256": "9cbc9073ceed3af982b5ea9d7de51ebbd800b1e6bd896452aeb64621b7f4f366",
-      "file_size_bytes": 11706,
+      "sha256": "d9e313f50c45e3f7c00a1bcdd3cbe0ee2a36980cf725f4680ce417cae46e9025",
+      "file_size_bytes": 10866,
       "record_or_row_count": 11,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 11706,
-      "size_bytes": 11706,
+      "bytes": 10866,
+      "size_bytes": 10866,
       "status": "verified"
     },
     {
@@ -565,10 +565,10 @@
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
       "type": "evidence_artifact",
-      "sha256": "5deb12959fa7778a8f598e82257e9e23380be23af010cf63b1929a393147ce69",
-      "bytes": 13143,
-      "file_size_bytes": 13143,
-      "size_bytes": 13143,
+      "sha256": "a67c69dee6cd3e137720369ab504bc3ca15b247c4a23faff37e5f9b8441d858b",
+      "bytes": 11581,
+      "file_size_bytes": 11581,
+      "size_bytes": 11581,
       "status": "verified"
     },
     {
@@ -609,55 +609,55 @@
     },
     {
       "filename": "gate_h2_automated_results.json",
-      "sha256": "86aecc4b47f419ff5d9109532c57b66c052e259c086cc56fc05462c61337c0ec",
-      "file_size_bytes": 2376408,
+      "sha256": "f083a275f8079be8c24a293f6c5bcfe0caa72439733a4e9265cb71389ebbe890",
+      "file_size_bytes": 2400549,
       "record_or_row_count": 225,
       "schema_version": "h2_automated_v1",
       "run_id": "h2_qwen25_14b_20261128",
-      "bytes": 2376408,
-      "size_bytes": 2376408,
+      "bytes": 2400549,
+      "size_bytes": 2400549,
       "status": "verified",
       "description": "local-model automated annotations"
     },
     {
       "filename": "gate_h2_automated_status.json",
-      "sha256": "4c1bc4cd9c96c25e1c311c3d6b269b1808710a431a0d100e13a1430fda533256",
-      "file_size_bytes": 6291,
+      "sha256": "9092753035b89e6bddc5db78890012c4ab9eb28a99369f379ec448837f0e3ed1",
+      "file_size_bytes": 5529,
       "record_or_row_count": 1,
       "schema_version": "h2_automated_v1",
       "run_id": "h2_qwen25_14b_20261128",
-      "bytes": 6291,
-      "size_bytes": 6291,
+      "bytes": 5529,
+      "size_bytes": 5529,
       "status": "verified",
       "description": "local-model repeatability and evidence audit status"
     },
     {
       "filename": "gate_h2_release_status.json",
-      "sha256": "45c12fc69acd9ed94706c56e1b54af8822d4dfa0b2ee9bad5682c71be37f373c",
-      "file_size_bytes": 5627,
+      "sha256": "16649f6db5ff45ce889d559903d98efef5ab1b9b328bf506d79ca560b2d4b8b2",
+      "file_size_bytes": 4923,
       "record_or_row_count": 1,
       "schema_version": "h2_automated_v1",
       "run_id": "h2_qwen25_14b_20261128",
-      "bytes": 5627,
-      "size_bytes": 5627,
+      "bytes": 4923,
+      "size_bytes": 4923,
       "status": "verified",
       "description": "reconciled H2 release status"
     },
     {
       "filename": "gate_h2_quote_repair_status.json",
-      "sha256": "40fb7deb83819c656202680bb6877bd23e79cf86c6a968d70f0e4365e0a9a7dc",
-      "file_size_bytes": 2452,
+      "sha256": "f43f084461c6dcf775681ebc55641a4f84b20c9b93f9016cd3413cfb488f955c",
+      "file_size_bytes": 1848,
       "record_or_row_count": 1,
       "schema_version": "h2_automated_v1",
       "run_id": "h2_qwen25_14b_20261128",
-      "bytes": 2452,
-      "size_bytes": 2452,
+      "bytes": 1848,
+      "size_bytes": 1848,
       "status": "verified",
       "description": "targeted quote repair and affected summary rerun audit"
     }
   ],
   "manifest_version": "v20.0_peer_review_reconciled",
-  "verification_timestamp": "2026-11-28T23:10:13+00:00",
+  "verification_timestamp": "2026-11-29T05:45:10+00:00",
   "total_artifacts": 57,
   "artifact_count": 57,
   "verification_status": "PASS"

@@ -2200,6 +2200,11 @@ def generate_consolidated_hub() -> None:
     h2_quote_audit = h2_status.get("mapping_quote_audit", {}).get("confirmatory", {})
     h2_repair_audit = h2_status.get("quote_repair_audit", {})
     h2_pass = bool(h2_status.get("automated_gate_passed"))
+    h2_reducer_quote_status = (
+        f"{h2_status.get('mapping_quote_audit', {}).get('reducer_responses_with_unverified_quotes', 0)} poem-level summaries remain unresolved on quote checks."
+        if h2_status.get("mapping_quote_audit", {}).get("reducer_responses_with_unverified_quotes", 0)
+        else "Reducer citations use verified chunk IDs resolved to exact stored quotes."
+    )
     h2_summary = (
         "The prior human-rater scores were simulated and are invalid for human-reliability claims. "
         f"The local Qwen2.5 14B run covered 45 calibration and {h2_status.get('completed_confirmatory_poems', 0)} confirmatory poems across all 13 decades. "
@@ -2208,7 +2213,7 @@ def generate_consolidated_hub() -> None:
         f"({'meeting' if h2_pass else 'below'} the predeclared 70% prompt-variant threshold). "
         f"Quote repair re-evaluated {h2_repair_audit.get('source_chunks_repaired', 0)} chunks; "
         f"{h2_repair_audit.get('source_chunks_unresolved', 0)} remain unresolved. "
-        f"{h2_status.get('mapping_quote_audit', {}).get('reducer_responses_with_unverified_quotes', 0)} poem-level summaries remain unresolved on quote checks. "
+        f"{h2_reducer_quote_status} "
         f"All {h2_quote_audit.get('exact_in_assigned_chunk', 0)} nonempty confirmatory mapping quotes exactly match their assigned chunks. "
         "This is automated repeatability only, not human reliability. External-criteria motif validation is deferred, "
         "and autonomous-theme certification remains unestablished."
