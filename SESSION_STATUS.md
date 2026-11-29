@@ -1,5 +1,39 @@
 # Session Status — 2026-11-25/26 (Updated)
 
+
+## Current Status — 2026-11-29 (H2)
+
+This section is the current authoritative status for the H2 work. The older 2026-11-25/26 notes below describe the broader topic-discovery project and are historical context.
+
+### Completed and committed
+
+- Re-evaluated affected map evidence and reran affected poem-level summaries using deterministic chunk-ID citations. Reducer citation IDs resolve to verified chunk IDs and exact stored source quotes.
+- Two map chunks remain unresolved and are explicitly labeled uncertain, with no accepted quote. No unsupported labels were forced.
+- All 524 nonempty confirmatory mapping quotes exactly match their assigned source chunks.
+- Refreshed H2 reports, all three artifact mirrors, and the generated `index.html`; rebuilt the reconciled release archive with 94 unique paths.
+- Current stored metrics: same-prompt agreement 97.78%; aggregate prompt-variant agreement 65.00%. A protocol audit found 38/180 confirmatory poems were rerun with changed prompt templates and varied evidence context; A used temperature 0.0 and B used 0.2. Thus 65.00% is descriptive, not a clean prompt-sensitivity estimate. H2 repeatability is **not evaluable** from this mixed-protocol run. This is not human inter-rater reliability.
+- External-criteria validation of the representational motif is deferred. Autonomous literary-theme certification remains **not established**.
+- Changes were pushed to GitHub `main` in commit `8cfbf93` (`fix(h2): reconcile evidence and regenerate release`). Working tree was clean after the push.
+- The follow-up prompt-confound audit and regenerated files described below are local changes and have not yet been committed.
+
+### Next steps
+
+1. Review the two unresolved map chunks (`H2A_CONF_028 / poem_03921_c001` and `H2A_CONF_152 / poem_00152_c044`). Keep them uncertain unless better source context supports an exact quote and label.
+2. Prompt-disagreement investigation is complete and documented in `artifacts/gate_h2_prompt_sensitivity_diagnostic.json`. The central finding is protocol confounding (prompt version, temperature, and input context changed together for affected outputs). The 142 unrevised confirmatory records alone show 78.17% A/B agreement, but are selected by quote-repair eligibility and cannot replace the full-sample estimate. Run a fresh confirmatory sample after freezing prompt wording, evidence context, model, and sampling protocol; balance temperature across prompt variants and randomize variant order.
+3. Complete external-criteria validation for the representational motif and report it separately from annotation repeatability and poem-level centrality.
+4. Continue to withhold autonomous-theme certification unless independent evidence supports that stronger claim.
+
+### Key files
+
+- `artifacts/gate_h2_automated_status.json`
+- `artifacts/gate_h2_quote_repair_status.json`
+- `artifacts/gate_h2_prompt_sensitivity_diagnostic.json`
+- `artifacts/gate_h2_validation_metrics.json`
+- `artifacts/pilot_validation_report.json`
+- `outputs/topic_discovery/index.html`
+- Reconciled release archive generated at `/tmp/topic_discovery_review_files.zip` (95 unique entries; SHA-256 `b88c8aa142acd8092c7620b3759f278b56d29f696005369d3943852643e76c31`).
+
+
 ## Current Objective
 
 Execute, validate, document, and present the **Dual-Engine Topic Discovery Architecture** across the historical English poetry corpus (`data/corpus/parsed_poems.parquet`, 8,955 poems, 89 authors, 1798–1929):

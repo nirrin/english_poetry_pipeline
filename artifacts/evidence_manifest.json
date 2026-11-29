@@ -3,7 +3,7 @@
     "title": "Master Topic Discovery Evidence Manifest",
     "run_id": "exp_run_20261127_canonical",
     "created_at": "2026-11-27T15:54:27.067825+00:00",
-    "total_artifacts_count": 57,
+    "total_artifacts_count": 58,
     "distribution_package_path": "/var/home/nir/Downloads/topic_discovery_report/artifacts/",
     "reproducibility_statement": "All evidence files listed herein are deterministically generated from the canonical corpus and model checkpoints specified in experiment_manifest.json.",
     "generated_at": "2026-11-28T12:00:00Z",
@@ -12,7 +12,7 @@
     "h2_automated_run": {
       "model": "qwen2.5:14b",
       "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
-      "reconciled_at": "2026-11-29T05:45:10+00:00",
+      "reconciled_at": "2026-11-29T06:02:41+00:00",
       "claim_scope": "automated repeatability only; no human-reliability claim"
     }
   },
@@ -338,13 +338,13 @@
     },
     {
       "filename": "candidate_theme_propositions.json",
-      "sha256": "1b5aa5bcde6898caae2a15fa7bbe530ef0ad4b37bc0ff11b1096742cf82662b0",
-      "file_size_bytes": 11516,
+      "sha256": "bae1f2179ec77d6d09f7279cb3083a342b05cbbc6689fe4002df5769b7710290",
+      "file_size_bytes": 18063,
       "record_or_row_count": 6,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 11516,
-      "size_bytes": 11516,
+      "bytes": 18063,
+      "size_bytes": 18063,
       "status": "verified"
     },
     {
@@ -371,13 +371,13 @@
     },
     {
       "filename": "pilot_validation_report.json",
-      "sha256": "d9e313f50c45e3f7c00a1bcdd3cbe0ee2a36980cf725f4680ce417cae46e9025",
-      "file_size_bytes": 10866,
+      "sha256": "accaf6d46f00bd59c18d96cd25c6419eb571ad4892486780a838843ee0fe39c8",
+      "file_size_bytes": 17867,
       "record_or_row_count": 11,
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
-      "bytes": 10866,
-      "size_bytes": 10866,
+      "bytes": 17867,
+      "size_bytes": 17867,
       "status": "verified"
     },
     {
@@ -565,10 +565,10 @@
       "schema_version": "v2.4_canonical",
       "run_id": "exp_run_20261127_canonical",
       "type": "evidence_artifact",
-      "sha256": "a67c69dee6cd3e137720369ab504bc3ca15b247c4a23faff37e5f9b8441d858b",
-      "bytes": 11581,
-      "file_size_bytes": 11581,
-      "size_bytes": 11581,
+      "sha256": "04e7462951dd25c8232e24a07e05711b7fe1d202d0163e870380d9f40e8714c7",
+      "bytes": 24471,
+      "file_size_bytes": 24471,
+      "size_bytes": 24471,
       "status": "verified"
     },
     {
@@ -621,25 +621,25 @@
     },
     {
       "filename": "gate_h2_automated_status.json",
-      "sha256": "9092753035b89e6bddc5db78890012c4ab9eb28a99369f379ec448837f0e3ed1",
-      "file_size_bytes": 5529,
+      "sha256": "7841a1e83e9827f7f03e8b315c73d8767873bf1b431e12263e256fa72b0ae472",
+      "file_size_bytes": 11774,
       "record_or_row_count": 1,
       "schema_version": "h2_automated_v1",
       "run_id": "h2_qwen25_14b_20261128",
-      "bytes": 5529,
-      "size_bytes": 5529,
+      "bytes": 11774,
+      "size_bytes": 11774,
       "status": "verified",
       "description": "local-model repeatability and evidence audit status"
     },
     {
       "filename": "gate_h2_release_status.json",
-      "sha256": "16649f6db5ff45ce889d559903d98efef5ab1b9b328bf506d79ca560b2d4b8b2",
-      "file_size_bytes": 4923,
+      "sha256": "6965db5fc0d00f3f5f20324d7cb041ac202d2c07046190bc4118271fbfecceae",
+      "file_size_bytes": 11170,
       "record_or_row_count": 1,
       "schema_version": "h2_automated_v1",
       "run_id": "h2_qwen25_14b_20261128",
-      "bytes": 4923,
-      "size_bytes": 4923,
+      "bytes": 11170,
+      "size_bytes": 11170,
       "status": "verified",
       "description": "reconciled H2 release status"
     },
@@ -654,11 +654,23 @@
       "size_bytes": 1848,
       "status": "verified",
       "description": "targeted quote repair and affected summary rerun audit"
+    },
+    {
+      "filename": "gate_h2_prompt_sensitivity_diagnostic.json",
+      "sha256": "2e98259637fe4c9185b4e463ff265599416f9d9751526b0f53cf77714b780d29",
+      "file_size_bytes": 5551,
+      "record_or_row_count": 1,
+      "schema_version": "h2_automated_v1",
+      "run_id": "h2_qwen25_14b_20261128",
+      "bytes": 5551,
+      "size_bytes": 5551,
+      "status": "verified",
+      "description": "exploratory audit of prompt, temperature, and context confounds"
     }
   ],
   "manifest_version": "v20.0_peer_review_reconciled",
-  "verification_timestamp": "2026-11-29T05:45:10+00:00",
-  "total_artifacts": 57,
-  "artifact_count": 57,
+  "verification_timestamp": "2026-11-29T06:02:41+00:00",
+  "total_artifacts": 58,
+  "artifact_count": 58,
   "verification_status": "PASS"
 }

@@ -93,10 +93,10 @@
       "mu_correlation": 0.8838733448172901,
       "logratio_variation": 0.06107671931385994
     },
-    "construct_validation_status": "AUTOMATED_REPEATABILITY_GATE_FAILED; SOURCE_QUOTE_ISSUES_REMAIN; MOTIF_VALIDATION_DEFERRED",
+    "construct_validation_status": "AUTOMATED_REPEATABILITY_NOT_EVALUABLE_PROTOCOL_DEVIATION; MOTIF_VALIDATION_DEFERRED",
     "validation_run_id": "h2_kinetic_objecthood_v2",
     "cohens_kappa": null,
-    "scientific_outcome": "AUTOMATED_REPEATABILITY_GATE_FAILED_AFTER_QUOTE_REPAIR; EXTERNAL_CRITERIA_DEFERRED",
+    "scientific_outcome": "AUTOMATED_REPEATABILITY_NOT_EVALUABLE_PROTOCOL_DEVIATION; EXTERNAL_CRITERIA_DEFERRED",
     "rubric_dimensions": {
       "dimension_a_material_reference": {
         "concrete": "Physical entities represented as tangible mineral/metal/bodily objects under perceptual directness.",
@@ -114,7 +114,7 @@
         "absent": "Not thematically relevant."
       }
     },
-    "decision_boundary_theme_vs_motif": "After source-quote repair, same-prompt agreement was 97.78% and prompt-variant agreement was 65.00%; the predeclared repeatability gate failed. All nonempty mapping quotes match their assigned source chunks; 2 chunks remain unresolved. Reducer citations now use verified chunk IDs resolved to exact stored quotes. External-criteria motif validity is deferred, and autonomous corpus-wide literary-theme certification remains unestablished.",
+    "decision_boundary_theme_vs_motif": "After source-quote repair, same-prompt agreement was 97.78%; stored prompt-variant agreement was 65.00%, but is descriptive only because prompt hashes, temperatures, and evidence-context modes differ across rerun records. The current run is not evaluable for a formal prompt-sensitivity gate. All nonempty mapping quotes match their assigned source chunks; 2 chunks remain unresolved. Reducer citations now use verified chunk IDs resolved to exact stored quotes. External-criteria motif validity is deferred, and autonomous corpus-wide literary-theme certification remains unestablished.",
     "automated_h2_metrics": {
       "same_prompt_A_pair_agreement": 0.977778,
       "same_prompt_A_pair_poem_bootstrap_95pct_ci": [
@@ -132,7 +132,7 @@
         0.8074
       ],
       "bootstrap_method": "Percentile bootstrap resampling confirmatory poems with replacement; agreement averaged within poem then across poems; 5,000 replicates; random seeds 42, 43, and 44 by metric.",
-      "interpretation": "Automated repeatability and prompt sensitivity only; not human inter-rater reliability or construct validity."
+      "interpretation": "Exploratory automated repeatability only; aggregate prompt-variant agreement is descriptive because prompt wording, temperature, and reducer context mode are confounded by quote-repair reruns. It is not a clean confirmatory prompt-sensitivity estimate, human inter-rater reliability, or construct validity."
     },
     "automated_h2_source_evidence_audit": {
       "basis": "Exact substring comparison against the assigned source chunk in the submitted packet; a separate check tests whether a quote appears elsewhere in the same poem.",
@@ -187,6 +187,158 @@
       },
       "unverified_reducer_outputs": 0,
       "interpretation": "All nonempty mapping quotes now match their assigned source chunk. 2 chunks remain unresolved with empty quotes and uncertain labels; 0 poem-level outputs remain unresolved after quote checks. 204 poem-level outputs were rerun; two long poems used labels-only inventories while exact quotes remain in chunk-level results."
+    },
+    "automated_h2_prompt_sensitivity_diagnostic": {
+      "schema_version": "h2_prompt_sensitivity_diagnostic_v1",
+      "created_utc": "2026-11-29T06:01:51+00:00",
+      "scope": "exploratory protocol audit of stored confirmatory outputs; no labels changed and no re-annotation performed",
+      "confirmatory_n": 180,
+      "reported_prompt_variant_agreement": 0.65,
+      "recalculation": {
+        "A_repeat_1_vs_B": {
+          "matches": 117,
+          "n": 180,
+          "rate": 0.65
+        },
+        "A_repeat_3_vs_B": {
+          "matches": 117,
+          "n": 180,
+          "rate": 0.65
+        },
+        "combined_pairwise": {
+          "matches": 234,
+          "n": 360,
+          "rate": 0.65
+        },
+        "same_prompt_A_repeat_1_vs_3": {
+          "matches": 176,
+          "n": 180,
+          "rate": 0.977778
+        }
+      },
+      "A_repeat_1_vs_B_label_crosstab": {
+        "central": {
+          "central": 0,
+          "substantial": 5,
+          "incidental": 0,
+          "absent": 1,
+          "unresolved": 0
+        },
+        "substantial": {
+          "central": 0,
+          "substantial": 20,
+          "incidental": 0,
+          "absent": 0,
+          "unresolved": 0
+        },
+        "incidental": {
+          "central": 0,
+          "substantial": 36,
+          "incidental": 0,
+          "absent": 19,
+          "unresolved": 1
+        },
+        "absent": {
+          "central": 0,
+          "substantial": 0,
+          "incidental": 0,
+          "absent": 96,
+          "unresolved": 0
+        },
+        "unresolved": {
+          "central": 0,
+          "substantial": 0,
+          "incidental": 0,
+          "absent": 1,
+          "unresolved": 1
+        }
+      },
+      "A_B_A_label_sequence_counts": {
+        "absent -> absent -> absent": 96,
+        "central -> absent -> central": 1,
+        "central -> substantial -> central": 4,
+        "central -> substantial -> substantial": 1,
+        "incidental -> absent -> incidental": 19,
+        "incidental -> substantial -> incidental": 36,
+        "incidental -> unresolved -> incidental": 1,
+        "substantial -> substantial -> central": 1,
+        "substantial -> substantial -> incidental": 1,
+        "substantial -> substantial -> substantial": 18,
+        "unresolved -> absent -> absent": 1,
+        "unresolved -> unresolved -> unresolved": 1
+      },
+      "protocol_groups": {
+        "original_run:original_full": {
+          "confirmatory_poems": 142,
+          "A1_vs_B_matches": 111,
+          "A1_vs_B_rate": 0.78169,
+          "A3_vs_B_matches": 111,
+          "A3_vs_B_rate": 0.78169,
+          "mean_A_vs_B_rate": 0.78169,
+          "A1_vs_A3_matches": 138,
+          "A1_vs_A3_rate": 0.971831
+        },
+        "quote_repair_rerun:labels_only_compact": {
+          "confirmatory_poems": 2,
+          "A1_vs_B_matches": 1,
+          "A1_vs_B_rate": 0.5,
+          "A3_vs_B_matches": 1,
+          "A3_vs_B_rate": 0.5,
+          "mean_A_vs_B_rate": 0.5,
+          "A1_vs_A3_matches": 2,
+          "A1_vs_A3_rate": 1.0
+        },
+        "quote_repair_rerun:original_full": {
+          "confirmatory_poems": 21,
+          "A1_vs_B_matches": 3,
+          "A1_vs_B_rate": 0.142857,
+          "A3_vs_B_matches": 3,
+          "A3_vs_B_rate": 0.142857,
+          "mean_A_vs_B_rate": 0.142857,
+          "A1_vs_A3_matches": 21,
+          "A1_vs_A3_rate": 1.0
+        },
+        "quote_repair_rerun:verified_excerpt_chunk_ids": {
+          "confirmatory_poems": 3,
+          "A1_vs_B_matches": 0,
+          "A1_vs_B_rate": 0.0,
+          "A3_vs_B_matches": 0,
+          "A3_vs_B_rate": 0.0,
+          "mean_A_vs_B_rate": 0.0,
+          "A1_vs_A3_matches": 3,
+          "A1_vs_A3_rate": 1.0
+        },
+        "quote_repair_rerun:verified_excerpts": {
+          "confirmatory_poems": 12,
+          "A1_vs_B_matches": 2,
+          "A1_vs_B_rate": 0.166667,
+          "A3_vs_B_matches": 2,
+          "A3_vs_B_rate": 0.166667,
+          "mean_A_vs_B_rate": 0.166667,
+          "A1_vs_A3_matches": 12,
+          "A1_vs_A3_rate": 1.0
+        }
+      },
+      "prompt_hashes": {
+        "original_A": "db031939c78513c619bd82151da4b880ecfa6112e048178600ef70bf81da0852",
+        "original_B": "d90ecccdbdb5ddc5907c843acbb4c5612371076828aa4ad38174563200f6ddac",
+        "quote_repair_A": "432f6779dd053798fcba48faec7a9f560380682da11f2900c4a19f0dceb8a288",
+        "quote_repair_B": "7821bc8bb418665e0e89054c3e7251c2a17911f4bf92b93d80df9239ea3ea9b5"
+      },
+      "protocol_findings": [
+        "38 of 180 confirmatory poems had reducer outputs rerun with quote-repair prompt templates; these prompt hashes differ from the original A/B templates.",
+        "Prompt variant and temperature are confounded in this run: A used temperature 0.0 and B used 0.2.",
+        "Quote-repair reruns also used heterogeneous evidence context modes (full inventory, verified excerpts, verified excerpt chunk IDs, and labels-only compact inventory).",
+        "The 65.00% aggregate is reproduced from stored labels, but it is not an isolated estimate of prompt-wording sensitivity and must not be treated as a clean confirmatory gate estimate.",
+        "The 78.17% A/B rate among untouched records is a selected subset (records were rerun because of quote-evidence problems), so it is descriptive only and cannot replace the planned full-sample metric."
+      ],
+      "decision": "Current run is not eligible for a formal prompt-sensitivity pass/fail interpretation. Preserve its raw outputs and status as a protocol-deviation diagnostic; use a fresh confirmatory sample after freezing one rubric and balancing prompt and temperature conditions.",
+      "recommended_next_protocol": [
+        "Use an explicit shared label rubric in every prompt, with identical definitions and decision rules.",
+        "Run both prompt phrasings at the same temperature; randomize order. If temperature sensitivity is studied, cross temperature as a separate factor.",
+        "Freeze model digest, exact prompt hashes, input context mode, sampling frame, and exclusions before confirmatory inference.",
+        "Do not reuse the 180 poems from this run as confirmatory observations for the revised protocol."
+      ]
     }
   },
   {

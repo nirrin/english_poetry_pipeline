@@ -35,6 +35,8 @@ def main() -> None:
     packets = json.loads((root / "gate_h2_automated_packets.json").read_text(encoding="utf-8"))
     quote_repair_path = root / "gate_h2_quote_repair_status.json"
     quote_repair = json.loads(quote_repair_path.read_text(encoding="utf-8")) if quote_repair_path.exists() else None
+    prompt_diagnostic_path = root / "gate_h2_prompt_sensitivity_diagnostic.json"
+    prompt_diagnostic = json.loads(prompt_diagnostic_path.read_text(encoding="utf-8")) if prompt_diagnostic_path.exists() else None
     packet_by_id = {row["audit_id"]: row for row in packets}
     result_by_id = {row["audit_id"]: row for row in results}
 
@@ -129,8 +131,10 @@ def main() -> None:
                         all("label" in item for item in row.get("map_chunks", [])) and
                         len(row.get("poem_level_repeats", [])) == 3 and
                         all("label" in item for item in row.get("poem_level_repeats", []))]
-    gate_pass = (len(complete_confirmatory) == 180 and same_agreement is not None and same_agreement >= .80
-                 and prompt_agreement is not None and prompt_agreement >= .70)
+    numeric_thresholds_met = (len(complete_confirmatory) == 180 and same_agreement is not None and same_agreement >= .80
+                              and prompt_agreement is not None and prompt_agreement >= .70)
+    protocol_deviation = bool(prompt_diagnostic)
+    gate_pass = numeric_thresholds_met and not protocol_deviation
 
     exact_confirm = quote_counts["confirmatory"]
     exact_all = {k: sum(quote_counts[r][k] for r in quote_counts)
@@ -159,10 +163,13 @@ def main() -> None:
             "all_three_repeat_pairwise_agreement": round(pair_agreement, 6) if pair_agreement is not None else None,
             "all_three_repeat_pairwise_poem_bootstrap_95pct_ci": bootstrap_ci(pairwise_poem_values, seed=44),
             "bootstrap_method": "Percentile bootstrap resampling confirmatory poems with replacement; agreement averaged within poem then across poems; 5,000 replicates; random seeds 42, 43, and 44 by metric.",
-            "interpretation": "Automated repeatability and prompt sensitivity only; not human inter-rater reliability or construct validity."
+            "interpretation": ("Exploratory automated repeatability only; aggregate prompt-variant agreement is descriptive because prompt wording, temperature, and reducer context mode are confounded by quote-repair reruns. It is not a clean confirmatory prompt-sensitivity estimate, human inter-rater reliability, or construct validity." if protocol_deviation else "Automated repeatability and prompt sensitivity only; not human inter-rater reliability or construct validity.")
         },
         "automated_gate_passed": gate_pass,
-        "automated_reproducibility_status": "PASSED" if gate_pass else "FAILED_OR_INCOMPLETE",
+        "automated_gate_numeric_thresholds_met": numeric_thresholds_met,
+        "prompt_sensitivity_protocol_status": "NOT_EVALUABLE_MIXED_PROMPTS_TEMPERATURES_AND_CONTEXTS" if protocol_deviation else "NOT_AUDITED",
+        "prompt_sensitivity_diagnostic": prompt_diagnostic,
+        "automated_reproducibility_status": "PASSED" if gate_pass else ("NOT_EVALUABLE_PROTOCOL_DEVIATION" if protocol_deviation else "FAILED_OR_INCOMPLETE"),
         "packet_integrity_audit": {"status": "PASSED" if not problems else "FAILED", "records": len(results),
                                    "confirmatory_records": len(complete_confirmatory), "source_chunks_checked": total_chunks,
                                    "problems": problems, "single_item_chunk_id_reconciliations": reconciled_chunk_ids},
@@ -203,6 +210,7 @@ def main() -> None:
     release_status_label = (
         f"AUTOMATED_REPEATABILITY_PASSED_WITH_{unresolved_chunk_count}_UNRESOLVED_CHUNKS"
         if gate_pass and not problems else
+        "AUTOMATED_REPEATABILITY_NOT_EVALUABLE_PROTOCOL_DEVIATION" if protocol_deviation and not problems else
         "AUTOMATED_REPEATABILITY_GATE_FAILED_AFTER_QUOTE_REPAIR" if quote_repair and not problems else
         "AUTOMATED_RUN_REQUIRES_REPAIR"
     )
@@ -210,7 +218,9 @@ def main() -> None:
         "gate": "H2_AUTOMATED_MOTIF_ROBUSTNESS",
         "status": release_status_label,
         "human_annotation": "BYPASSED_BY_PROTOCOL_CHANGE; no human-reliability claim is made",
-        "automated_reproducibility": "PASSED" if gate_pass else "FAILED_OR_INCOMPLETE",
+        "automated_reproducibility": "PASSED" if gate_pass else ("NOT_EVALUABLE_PROTOCOL_DEVIATION" if protocol_deviation else "FAILED_OR_INCOMPLETE"),
+        "prompt_sensitivity_protocol_status": status["prompt_sensitivity_protocol_status"],
+        "prompt_sensitivity_diagnostic": prompt_diagnostic,
         "representational_motif_validation": f"NOT_ESTABLISHED; external-criteria assessment deferred; {unresolved_chunk_count} chunk annotations remain unresolved. {reducer_resolution_text}",
         "autonomous_literary_theme_certification": "NOT_ESTABLISHED",
         "sample": {"calibration_n": sum(r.get("sample_role") == "calibration" for r in results),
@@ -222,7 +232,7 @@ def main() -> None:
         "model": status.get("model"), "model_digest": status.get("model_digest"),
         "evidence_artifacts": ["gate_h2_automated_sampling_manifest.json", "gate_h2_automated_packets.json",
                                "gate_h2_automated_results.json", "gate_h2_automated_status.json",
-                               "gate_h2_quote_repair_status.json"],
+                               "gate_h2_quote_repair_status.json", "gate_h2_prompt_sensitivity_diagnostic.json"],
         "historical_human_audit": "Invalid simulated ratings retained for traceability only; excluded from current automated gate."
     }
 
@@ -234,31 +244,36 @@ def main() -> None:
     h2 = pilot["gates"]["gate_h2"]
     h2.update({
         "passed": bool(gate_pass and pilot_support_rate >= .10),
-        "formal_verdict": "provisional_automated_repeatability_pass" if gate_pass else "automated_repeatability_gate_failed_after_quote_repair",
+        "formal_verdict": "provisional_automated_repeatability_pass" if gate_pass else ("automated_repeatability_not_evaluable_protocol_deviation" if protocol_deviation else "automated_repeatability_gate_failed_after_quote_repair"),
         "construct_type": "AUTOMATED_MOTIF_SCREENING_ONLY",
         "human_reliability": "NOT_CLAIMED",
         "automated_metrics": status["automated_reproducibility_metrics"],
         "source_evidence_audit": status["mapping_quote_audit"],
         "quote_repair_audit": status["quote_repair_audit"],
+        "prompt_sensitivity_protocol_status": status["prompt_sensitivity_protocol_status"],
+        "prompt_sensitivity_diagnostic": prompt_diagnostic,
         "pilot_screen_support_rate": round(pilot_support_rate, 6),
         "pilot_screen_supported_n": pilot_supported,
         "source_grounding_rate": status["mapping_quote_audit"]["confirmatory"]["exact_assigned_chunk_rate"],
         "source_grounding_metric_definition": "Fraction of nonempty model evidence quotes that are exact substrings of their assigned source chunk in the submitted packet.",
         "scientific_outcome": ("AUTOMATED_REPEATABILITY_PASSED; MOTIF_VALIDITY_DEFERRED" if gate_pass else
+                               "AUTOMATED_REPEATABILITY_NOT_EVALUABLE_DUE_PROTOCOL_DEVIATION; MOTIF_VALIDITY_DEFERRED" if protocol_deviation else
                                "AUTOMATED_REPEATABILITY_GATE_FAILED_AFTER_QUOTE_REPAIR; MOTIF_VALIDITY_DEFERRED"),
         "rationale": (f"Affected chunk annotations and {reducer_outputs_rerun} poem-level outputs across "
                       f"{len(reducer_rerun_records)} poems were rerun. All nonempty mapping quotes now exactly match their assigned chunks; "
                       f"{unresolved_chunk_count} chunks remain uncertain with no accepted quote. {reducer_resolution_text} Same-prompt agreement is "
-                      f"{same_agreement:.2%}, and prompt-variant agreement is {prompt_agreement:.2%} "
-                      f"({'meeting' if gate_pass else 'below'} the 70% threshold). External-criteria motif validation is deferred. "
+                      f"{same_agreement:.2%}, and stored prompt-variant agreement is {prompt_agreement:.2%}. "
+                      f"The prompt-variant figure is descriptive only because prompt hashes, temperatures, and evidence-context modes differ across rerun records; a fresh controlled confirmatory run is required. External-criteria motif validation is deferred. "
                       "No human reliability or autonomous-theme certification is claimed."),
         "v1_historical_audit_status": "SUPERSEDED_INVALID_EVIDENCE (historical kappa=0.542; not used)",
     })
     pilot["gates"]["overall_passed"] = False
     pilot["gates"]["final_verdict"] = ("provisional_pilot_only; H2 repeatability passed; motif/theme validation pending" if gate_pass else
+                                       "provisional_pilot_only; H2 repeatability not evaluable due protocol deviation; motif/theme validation pending" if protocol_deviation else
                                        "provisional_pilot_only; H2 repeatability failed after quote repair; motif/theme validation pending")
     pilot["final_verdict"] = pilot["gates"]["final_verdict"]
     pilot["evaluation_status_classification"] = ("AUTOMATED_H2_REPEATABILITY_PASSED_WITH_UNRESOLVED_CHUNKS" if gate_pass else
+                                                 "AUTOMATED_H2_REPEATABILITY_NOT_EVALUABLE_PROTOCOL_DEVIATION" if protocol_deviation else
                                                  "AUTOMATED_H2_REPEATABILITY_FAILED_AFTER_QUOTE_REPAIR")
     pilot["construct_validity_certified"] = False
     pilot["audit_timestamp"] = reconciled_at
@@ -271,9 +286,10 @@ def main() -> None:
         "methodological_verdict": release["representational_motif_validation"] + "; autonomous-theme certification is not established.",
         "automated_reproducibility_metrics": status["automated_reproducibility_metrics"],
         "source_evidence_audit": status["mapping_quote_audit"],
-        "quote_repair_audit": status["quote_repair_audit"]
+        "quote_repair_audit": status["quote_repair_audit"],
+        "prompt_sensitivity_diagnostic": prompt_diagnostic
     }
-    legacy_metrics["audit_status"] = "AUTOMATED_REPEATABILITY_PASSED_WITH_UNRESOLVED_CHUNKS" if gate_pass else "AUTOMATED_REPEATABILITY_FAILED_AFTER_QUOTE_REPAIR"
+    legacy_metrics["audit_status"] = "AUTOMATED_REPEATABILITY_PASSED_WITH_UNRESOLVED_CHUNKS" if gate_pass else ("AUTOMATED_REPEATABILITY_NOT_EVALUABLE_PROTOCOL_DEVIATION" if protocol_deviation else "AUTOMATED_REPEATABILITY_FAILED_AFTER_QUOTE_REPAIR")
     legacy_metrics["certification_status"] = "MOTIF_VALIDATION_DEFERRED"
     legacy_metrics["timestamp"] = reconciled_at
     legacy_metrics["current_automated_h2"] = {"status": release["status"], "automated_gate_passed": gate_pass,
@@ -281,22 +297,28 @@ def main() -> None:
                                              "metrics": status["automated_reproducibility_metrics"],
                                              "source_evidence_audit": status["mapping_quote_audit"],
                                              "quote_repair_audit": status["quote_repair_audit"]}
+    legacy_metrics["current_automated_h2"]["prompt_sensitivity_protocol_status"] = status["prompt_sensitivity_protocol_status"]
+    legacy_metrics["current_automated_h2"]["prompt_sensitivity_diagnostic"] = prompt_diagnostic
 
     proposition_path = root / "candidate_theme_propositions.json"
     propositions = json.loads(proposition_path.read_text(encoding="utf-8"))
     for proposition in propositions:
         if proposition.get("theme_id") == "PROP_COMB_T25_T28_KINETIC_OBJECTHOOD":
             proposition["construct_validation_status"] = ("AUTOMATED_REPEATABILITY_PASSED; SOURCE_QUOTE_ISSUES_REMAIN; MOTIF_VALIDATION_DEFERRED" if gate_pass else
+                                                           "AUTOMATED_REPEATABILITY_NOT_EVALUABLE_PROTOCOL_DEVIATION; MOTIF_VALIDATION_DEFERRED" if protocol_deviation else
                                                            "AUTOMATED_REPEATABILITY_GATE_FAILED; SOURCE_QUOTE_ISSUES_REMAIN; MOTIF_VALIDATION_DEFERRED")
-            proposition["scientific_outcome"] = "AUTOMATED_REPEATABILITY_GATE_FAILED_AFTER_QUOTE_REPAIR; EXTERNAL_CRITERIA_DEFERRED" if not gate_pass else "AUTOMATED_REPEATABILITY_PASSED; EXTERNAL_CRITERIA_DEFERRED"
+            proposition["scientific_outcome"] = ("AUTOMATED_REPEATABILITY_PASSED; EXTERNAL_CRITERIA_DEFERRED" if gate_pass else
+                                                  "AUTOMATED_REPEATABILITY_NOT_EVALUABLE_PROTOCOL_DEVIATION; EXTERNAL_CRITERIA_DEFERRED" if protocol_deviation else
+                                                  "AUTOMATED_REPEATABILITY_GATE_FAILED_AFTER_QUOTE_REPAIR; EXTERNAL_CRITERIA_DEFERRED")
             proposition["decision_boundary_theme_vs_motif"] = (
-                f"After source-quote repair, same-prompt agreement was {same_agreement:.2%} and prompt-variant agreement was {prompt_agreement:.2%}; "
-                f"the predeclared repeatability gate {'passed' if gate_pass else 'failed'}. All nonempty mapping quotes match their assigned source chunks; "
+                f"After source-quote repair, same-prompt agreement was {same_agreement:.2%}; stored prompt-variant agreement was {prompt_agreement:.2%}, but is descriptive only because prompt hashes, temperatures, and evidence-context modes differ across rerun records. "
+                f"The current run is {'eligible for threshold evaluation' if not protocol_deviation else 'not evaluable for a formal prompt-sensitivity gate'}. All nonempty mapping quotes match their assigned source chunks; "
                 f"{unresolved_chunk_count} chunks remain unresolved. {reducer_resolution_text} External-criteria motif validity is deferred, and autonomous corpus-wide literary-theme certification remains unestablished."
             )
             proposition["automated_h2_metrics"] = status["automated_reproducibility_metrics"]
             proposition["automated_h2_source_evidence_audit"] = status["mapping_quote_audit"]
             proposition["automated_h2_quote_repair_audit"] = status["quote_repair_audit"]
+            proposition["automated_h2_prompt_sensitivity_diagnostic"] = prompt_diagnostic
 
     for directory in MIRRORS:
         write_json(directory / "gate_h2_automated_results.json", results)

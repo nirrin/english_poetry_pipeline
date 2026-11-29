@@ -2200,6 +2200,7 @@ def generate_consolidated_hub() -> None:
     h2_quote_audit = h2_status.get("mapping_quote_audit", {}).get("confirmatory", {})
     h2_repair_audit = h2_status.get("quote_repair_audit", {})
     h2_pass = bool(h2_status.get("automated_gate_passed"))
+    h2_protocol_status = h2_status.get("prompt_sensitivity_protocol_status")
     h2_reducer_quote_status = (
         f"{h2_status.get('mapping_quote_audit', {}).get('reducer_responses_with_unverified_quotes', 0)} poem-level summaries remain unresolved on quote checks."
         if h2_status.get("mapping_quote_audit", {}).get("reducer_responses_with_unverified_quotes", 0)
@@ -2211,6 +2212,7 @@ def generate_consolidated_hub() -> None:
         f"Same-prompt agreement was {100 * h2_metrics.get('same_prompt_A_pair_agreement', 0):.2f}%; "
         f"prompt-variant agreement was {100 * h2_metrics.get('prompt_variant_A_vs_B_agreement', 0):.2f}% "
         f"({'meeting' if h2_pass else 'below'} the predeclared 70% prompt-variant threshold). "
+        f"Prompt-sensitivity interpretation: {h2_protocol_status or 'not separately audited'}; quote-repair reruns changed prompt hashes, temperatures differ between A and B, and evidence-context modes vary. "
         f"Quote repair re-evaluated {h2_repair_audit.get('source_chunks_repaired', 0)} chunks; "
         f"{h2_repair_audit.get('source_chunks_unresolved', 0)} remain unresolved. "
         f"{h2_reducer_quote_status} "
