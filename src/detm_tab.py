@@ -1432,6 +1432,11 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
     cv_stats = cv_report.get("cross_validation", {}).get("summary_statistics", {})
     cv_stability = cv_report.get("multi_seed_stability", {})
     era_diagnostics = payload.get("outlier_diagnostics", {}).get("eras", {})
+    outlier_diagnostics = payload.get("outlier_diagnostics", {})
+    raw_hdbscan_outliers = int(outlier_diagnostics.get("raw_hdbscan_outliers", 0))
+    raw_hdbscan_outlier_pct = float(outlier_diagnostics.get("raw_hdbscan_outlier_pct", 0.0))
+    remaining_outliers = int(outlier_diagnostics.get("remaining_outliers_after_reassignment", 0))
+    remaining_outlier_pct = float(outlier_diagnostics.get("remaining_outlier_pct_after_reassignment", 0.0))
     era_palette = {
         "Romantic (1790s–1830s)": "#38bdf8",
         "Early Victorian (1840s–1860s)": "#34d399",
@@ -1446,7 +1451,7 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
         era_summary_cards.append(f'''<div class="detm-cv-card info-card" style="border-top:3px solid {color};">
           <div class="cv-card-val" style="color:{color};">{era['abstain_pct']:.2f}%</div>
           <div class="cv-card-lbl">{html.escape(era_name)}</div>
-          <div class="cv-card-sub">N = {era['n_poems']:,} poems &bull; Outliers: {era['outlier_pct']:.2f}% &bull; Entropy: {era['mean_entropy']:.3f}</div>
+          <div class="cv-card-sub">N = {era['n_poems']:,} poems &bull; Remaining noise after reassignment: {era['outlier_pct']:.2f}% &bull; Entropy: {era['mean_entropy']:.3f}</div>
         </div>''')
     era_summary_cards_html = "\n".join(era_summary_cards)
 
@@ -2724,7 +2729,7 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
                 <h2 style="font-size:24px; color:#fff; margin:4px 0;">Outlier &amp; Abstention Diagnostics across 4 Canonical Literary Eras</h2>
               </div>
               <p class="subtitle" style="font-size:13px; max-width:1100px;">
-                Era percentages aggregate current poem assignments. Per-author badges use separate thresholds: at least 45% theme abstention or at least 20% HDBSCAN outliers.
+                Raw HDBSCAN noise: {raw_hdbscan_outliers:,} poems ({raw_hdbscan_outlier_pct:.2f}%). Embedding-based reassignment left {remaining_outliers:,} ({remaining_outlier_pct:.2f}%) unassigned. The poet-level outlier column below reports only this post-reassignment remainder; theme abstention is a separate measure.
               </p>
             </div>
 

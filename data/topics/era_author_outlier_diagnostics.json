@@ -1109,6 +1109,10 @@
       "badge_cls": "badge-clean"
     }
   ],
+  "raw_hdbscan_outliers": 6245,
+  "raw_hdbscan_outlier_pct": 55.22,
+  "remaining_outliers_after_reassignment": 0,
+  "remaining_outlier_pct_after_reassignment": 0.0,
   "source": "data/topics/two_tier_assignments_all.parquet",
-  "method": "Recomputed from current poem assignments: is_outlier, is_theme_abstained, and macro_entropy."
+  "method": "Per-author/era outliers are final noise after BERTopic reduce_outliers; raw HDBSCAN noise totals come from two_tier_metrics.json. Abstentions and HDBSCAN noise are separate measures."
 }
