@@ -41,13 +41,15 @@ for author,g in df.groupby('author',sort=False):
     authors.append(item)
 raw_outliers=int(tier2_metrics.get('raw_outliers',0))
 final_outliers=int(tier2_metrics.get('final_outliers',0))
+reassignment_threshold=tier2_metrics.get('outlier_reassignment_threshold')
 out={'eras':eras,'total_poems':len(df),'total_authors':int(df['author'].nunique()),'authors':authors,
      'raw_hdbscan_outliers':raw_outliers,
      'raw_hdbscan_outlier_pct':round(raw_outliers/len(df)*100,2) if len(df) else 0.0,
      'remaining_outliers_after_reassignment':final_outliers,
      'remaining_outlier_pct_after_reassignment':round(final_outliers/len(df)*100,2) if len(df) else 0.0,
+     'outlier_reassignment_threshold':reassignment_threshold,
      'source':'data/topics/two_tier_assignments_all.parquet',
-     'method':'Per-author/era outliers are final noise after BERTopic reduce_outliers; raw HDBSCAN noise totals come from two_tier_metrics.json. Abstentions and HDBSCAN noise are separate measures.'}
+     'method':f'Per-author/era outliers are final noise after BERTopic embedding-based reduce_outliers (threshold={reassignment_threshold}). Raw HDBSCAN noise totals come from two_tier_metrics.json. Abstentions and HDBSCAN noise are separate measures.'}
 for path in [root/'data/topics/era_author_outlier_diagnostics.json',root/'outputs/topic_discovery/era_author_outlier_diagnostics.json']:
     path.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 row=next(x for x in authors if x['author']=='Emily Dickinson')

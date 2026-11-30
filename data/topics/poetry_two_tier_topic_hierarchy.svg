@@ -280,689 +280,809 @@
   </g>
 </g>
 <g id="inter_macro_bridges">
-  <path d="M 2260,1280 Q 1939.6485447348546,792.4295485681033 1680,270" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
-  <g transform="translate(1932.8, 773.7)">
+  <path d="M 1680,640 Q 1675.3209441184495,864.728962165666 1740,1080" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
+  <g transform="translate(1670.7, 852.4)">
     <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
-    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.95</text>
-  </g>
-  <path d="M 2260,1280 Q 1713.6268758936192,1214.4148701744562 1180,1080" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
-  <g transform="translate(1694.8, 1187.2)">
-    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
-    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.94</text>
-  </g>
-  <path d="M 2220,830 Q 2274.862542424244,1051.9011073400673 2260,1280" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
-  <g transform="translate(2235.4, 1043.5)">
-    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
-    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.94</text>
-  </g>
-  <path d="M 2220,830 Q 1938.3832825943173,768.0159336793087 1680,640" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
-  <g transform="translate(1922.2, 741.5)">
-    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
-    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.94</text>
-  </g>
-  <path d="M 2260,1280 Q 1995.9345433002593,936.49682013414 1680,640" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
-  <g transform="translate(1961.0, 938.2)">
-    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
-    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.94</text>
-  </g>
-  <path d="M 2220,830 Q 1975.194550339724,525.7052550295518 1680,270" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
-  <g transform="translate(1940.6, 527.9)">
-    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
-    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.94</text>
-  </g>
-  <path d="M 640,830 Q 486.83651855475864,1067.467782976077 280,1260" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
-  <g transform="translate(451.4, 1046.2)">
-    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
-    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.94</text>
-  </g>
-  <path d="M 2180,360 Q 1923.7996450589658,349.44641633907935 1680,270" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
-  <g transform="translate(1904.9, 322.2)">
-    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
-    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.94</text>
-  </g>
-  <path d="M 2220,830 Q 1691.8195713658297,920.9694168818511 1180,1080" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
-  <g transform="translate(1673.9, 928.0)">
-    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
-    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.94</text>
-  </g>
-  <path d="M 2180,360 Q 2234.8739302522094,592.0320059359822 2220,830" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
-  <g transform="translate(2195.4, 583.5)">
-    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
-    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.94</text>
-  </g>
-  <path d="M 280,1260 Q 959.7920532916795,736.4231056650013 1680,270" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
-  <g transform="translate(947.9, 740.7)">
-    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
-    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.93</text>
-  </g>
-  <path d="M 640,830 Q 1153.7098787103287,700.5698624144308 1680,640" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
-  <g transform="translate(1134.9, 707.8)">
-    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
-    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.93</text>
+    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.92</text>
   </g>
   <path d="M 1680,640 Q 1453.121976321221,886.2749730922965 1180,1080" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
   <g transform="translate(1419.6, 863.1)">
     <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
-    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.93</text>
+    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.91</text>
   </g>
-  <path d="M 1120,270 Q 1652.9610442383314,280.1254789707637 2180,360" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
-  <g transform="translate(1629.5, 287.6)">
+  <path d="M 1680,270 Q 1715.0,455.0 1680,640" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
+  <g transform="translate(1675.5, 445.0)">
     <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
-    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.93</text>
+    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.90</text>
+  </g>
+  <path d="M 2220,830 Q 2274.862542424244,1051.9011073400673 2260,1280" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
+  <g transform="translate(2235.4, 1043.5)">
+    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
+    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.90</text>
+  </g>
+  <path d="M 380,360 Q 754.2256191826827,349.7439799465022 1120,270" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
+  <g transform="translate(730.1, 322.4)">
+    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
+    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.88</text>
+  </g>
+  <path d="M 2180,360 Q 2185.131579413151,823.0320365727695 2260,1280" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
+  <g transform="translate(2180.6, 811.5)">
+    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
+    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.88</text>
+  </g>
+  <path d="M 200,770 Q 700.5558931981878,891.629756986374 1180,1080" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
+  <g transform="translate(673.3, 898.3)">
+    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
+    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.88</text>
+  </g>
+  <path d="M 380,360 Q 756.5862343932142,746.0152951186508 1180,1080" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
+  <g transform="translate(746.3, 723.0)">
+    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
+    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.88</text>
+  </g>
+  <path d="M 1680,270 Q 1400.2172361449586,656.6155778672584 1180,1080" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
+  <g transform="translate(1393.1, 655.8)">
+    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
+    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.87</text>
+  </g>
+  <path d="M 2180,360 Q 1912.8988820873856,469.4622894417598 1680,640" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
+  <g transform="translate(1899.4, 474.7)">
+    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
+    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.87</text>
+  </g>
+  <path d="M 200,770 Q 943.0625325622334,739.8657553238885 1680,640" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
+  <g transform="translate(919.5, 712.4)">
+    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
+    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.87</text>
+  </g>
+  <path d="M 200,770 Q 643.2870337853049,489.2481421649609 1120,270" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
+  <g transform="translate(629.6, 494.6)">
+    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
+    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.87</text>
+  </g>
+  <path d="M 380,360 Q 1037.3694626580782,465.784637658923 1680,640" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
+  <g transform="translate(1011.7, 472.9)">
+    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
+    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.86</text>
+  </g>
+  <path d="M 2260,1280 Q 1995.9345433002593,936.49682013414 1680,640" fill="none" stroke="url(#bridge_grad)" stroke-width="1.8" stroke-dasharray="5,5" stroke-opacity="0.45"/>
+  <g transform="translate(1961.0, 938.2)">
+    <rect width="44" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
+    <text x="22" y="14" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">s=0.86</text>
   </g>
 </g>
 <g id="hierarchical_links">
-  <line class="tree-edge" data-macro-id="1" data-facet-id="68" x1="640" y1="830" x2="538.2" y2="842.3" stroke="#E11D48" stroke-width="4.50" stroke-opacity="0.85" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="2" data-facet-id="42" x1="280" y1="1260" x2="330.3" y2="1161.3" stroke="#B45309" stroke-width="3.69" stroke-opacity="0.60" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="2" data-facet-id="66" x1="280" y1="1260" x2="330.3" y2="1358.7" stroke="#B45309" stroke-width="3.66" stroke-opacity="0.60" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="3" data-facet-id="17" x1="380" y1="360" x2="479.7" y2="287.6" stroke="#F97316" stroke-width="3.18" stroke-opacity="0.51" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="3" data-facet-id="24" x1="380" y1="360" x2="392.9" y2="482.5" stroke="#F97316" stroke-width="3.30" stroke-opacity="0.53" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="3" data-facet-id="59" x1="380" y1="360" x2="267.5" y2="309.9" stroke="#F97316" stroke-width="3.18" stroke-opacity="0.51" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="4" data-facet-id="28" x1="200" y1="770" x2="95.4" y2="771.9" stroke="#9333EA" stroke-width="4.50" stroke-opacity="0.85" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="5" data-facet-id="61" x1="1120" y1="270" x2="1083.9" y2="173.9" stroke="#84CC16" stroke-width="4.50" stroke-opacity="0.85" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="6" data-facet-id="12" x1="2180" y1="360" x2="2277.5" y2="289.2" stroke="#10B981" stroke-width="3.33" stroke-opacity="0.54" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="6" data-facet-id="30" x1="2180" y1="360" x2="2192.6" y2="479.8" stroke="#10B981" stroke-width="3.10" stroke-opacity="0.50" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="6" data-facet-id="58" x1="2180" y1="360" x2="2069.9" y2="311.0" stroke="#10B981" stroke-width="3.22" stroke-opacity="0.52" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="7" data-facet-id="19" x1="2220" y1="830" x2="2320.3" y2="757.1" stroke="#0284C7" stroke-width="3.36" stroke-opacity="0.54" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="7" data-facet-id="41" x1="2220" y1="830" x2="2233.0" y2="953.3" stroke="#0284C7" stroke-width="3.16" stroke-opacity="0.51" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="7" data-facet-id="48" x1="2220" y1="830" x2="2106.8" y2="779.6" stroke="#0284C7" stroke-width="3.13" stroke-opacity="0.50" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="8" data-facet-id="3" x1="2260" y1="1280" x2="2410.8" y2="1170.4" stroke="#0D9488" stroke-width="2.54" stroke-opacity="0.42" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="8" data-facet-id="31" x1="2260" y1="1280" x2="2439.7" y2="1329.6" stroke="#0D9488" stroke-width="2.61" stroke-opacity="0.43" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="8" data-facet-id="43" x1="2260" y1="1280" x2="2333.3" y2="1451.4" stroke="#0D9488" stroke-width="2.42" stroke-opacity="0.41" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="8" data-facet-id="45" x1="2260" y1="1280" x2="2171.7" y2="1444.1" stroke="#0D9488" stroke-width="2.50" stroke-opacity="0.42" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="8" data-facet-id="54" x1="2260" y1="1280" x2="2076.6" y2="1313.3" stroke="#0D9488" stroke-width="2.56" stroke-opacity="0.43" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="8" data-facet-id="62" x1="2260" y1="1280" x2="2119.6" y2="1157.4" stroke="#0D9488" stroke-width="2.47" stroke-opacity="0.42" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="8" data-facet-id="65" x1="2260" y1="1280" x2="2268.4" y2="1093.8" stroke="#0D9488" stroke-width="2.55" stroke-opacity="0.42" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="9" data-facet-id="2" x1="1680" y1="270" x2="1829.7" y2="161.2" stroke="#D946EF" stroke-width="2.90" stroke-opacity="0.47" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="9" data-facet-id="20" x1="1680" y1="270" x2="1858.4" y2="319.2" stroke="#D946EF" stroke-width="2.58" stroke-opacity="0.43" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="9" data-facet-id="32" x1="1680" y1="270" x2="1752.7" y2="440.2" stroke="#D946EF" stroke-width="2.46" stroke-opacity="0.41" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="9" data-facet-id="38" x1="1680" y1="270" x2="1592.3" y2="433.0" stroke="#D946EF" stroke-width="2.48" stroke-opacity="0.42" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="9" data-facet-id="52" x1="1680" y1="270" x2="1497.9" y2="303.0" stroke="#D946EF" stroke-width="2.32" stroke-opacity="0.40" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="9" data-facet-id="63" x1="1680" y1="270" x2="1540.6" y2="148.2" stroke="#D946EF" stroke-width="2.46" stroke-opacity="0.41" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="9" data-facet-id="64" x1="1680" y1="270" x2="1688.3" y2="85.1" stroke="#D946EF" stroke-width="2.40" stroke-opacity="0.41" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="10" data-facet-id="51" x1="1680" y1="640" x2="1776.9" y2="569.6" stroke="#EC4899" stroke-width="3.15" stroke-opacity="0.51" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="10" data-facet-id="56" x1="1680" y1="640" x2="1692.5" y2="759.2" stroke="#EC4899" stroke-width="3.25" stroke-opacity="0.52" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="10" data-facet-id="69" x1="1680" y1="640" x2="1570.5" y2="591.3" stroke="#EC4899" stroke-width="3.26" stroke-opacity="0.52" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="11" data-facet-id="0" x1="1180" y1="1080" x2="1316.2" y2="981.1" stroke="#8B5CF6" stroke-width="2.87" stroke-opacity="0.46" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="11" data-facet-id="5" x1="1180" y1="1080" x2="1333.8" y2="1148.5" stroke="#8B5CF6" stroke-width="2.54" stroke-opacity="0.42" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="11" data-facet-id="8" x1="1180" y1="1080" x2="1197.6" y2="1247.4" stroke="#8B5CF6" stroke-width="2.59" stroke-opacity="0.43" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="11" data-facet-id="16" x1="1180" y1="1080" x2="1043.8" y2="1178.9" stroke="#8B5CF6" stroke-width="2.67" stroke-opacity="0.44" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="11" data-facet-id="44" x1="1180" y1="1080" x2="1026.2" y2="1011.5" stroke="#8B5CF6" stroke-width="2.57" stroke-opacity="0.43" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="11" data-facet-id="70" x1="1180" y1="1080" x2="1162.4" y2="912.6" stroke="#8B5CF6" stroke-width="2.50" stroke-opacity="0.42" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="12" data-facet-id="4" x1="1740" y1="1080" x2="1841.0" y2="1006.6" stroke="#F59E0B" stroke-width="3.34" stroke-opacity="0.54" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="12" data-facet-id="7" x1="1740" y1="1080" x2="1753.0" y2="1204.1" stroke="#F59E0B" stroke-width="3.24" stroke-opacity="0.52" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="12" data-facet-id="53" x1="1740" y1="1080" x2="1626.0" y2="1029.2" stroke="#F59E0B" stroke-width="3.08" stroke-opacity="0.49" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="13" data-facet-id="9" x1="1150" y1="640" x2="1253.0" y2="565.1" stroke="#4F46E5" stroke-width="3.00" stroke-opacity="0.48" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="13" data-facet-id="23" x1="1150" y1="640" x2="1224.9" y2="743.0" stroke="#4F46E5" stroke-width="3.03" stroke-opacity="0.49" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="13" data-facet-id="34" x1="1150" y1="640" x2="1047.0" y2="714.9" stroke="#4F46E5" stroke-width="2.92" stroke-opacity="0.47" stroke-linecap="round"/>
-  <line class="tree-edge" data-macro-id="13" data-facet-id="50" x1="1150" y1="640" x2="1075.1" y2="537.0" stroke="#4F46E5" stroke-width="2.86" stroke-opacity="0.46" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="1" data-facet-id="2" x1="640" y1="830" x2="552.3" y2="917.7" stroke="#E11D48" stroke-width="3.89" stroke-opacity="0.65" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="1" data-facet-id="13" x1="640" y1="830" x2="552.3" y2="742.3" stroke="#E11D48" stroke-width="3.44" stroke-opacity="0.55" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="2" data-facet-id="12" x1="280" y1="1260" x2="420.1" y2="1158.2" stroke="#B45309" stroke-width="2.61" stroke-opacity="0.43" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="2" data-facet-id="14" x1="280" y1="1260" x2="438.2" y2="1330.5" stroke="#B45309" stroke-width="2.79" stroke-opacity="0.45" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="2" data-facet-id="34" x1="280" y1="1260" x2="298.1" y2="1432.3" stroke="#B45309" stroke-width="2.45" stroke-opacity="0.41" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="2" data-facet-id="43" x1="280" y1="1260" x2="139.9" y2="1361.8" stroke="#B45309" stroke-width="2.57" stroke-opacity="0.43" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="2" data-facet-id="54" x1="280" y1="1260" x2="121.8" y2="1189.5" stroke="#B45309" stroke-width="2.64" stroke-opacity="0.43" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="2" data-facet-id="55" x1="280" y1="1260" x2="261.9" y2="1087.7" stroke="#B45309" stroke-width="2.69" stroke-opacity="0.44" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="3" data-facet-id="33" x1="380" y1="360" x2="504.8" y2="269.3" stroke="#F97316" stroke-width="2.65" stroke-opacity="0.44" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="3" data-facet-id="36" x1="380" y1="360" x2="504.8" y2="450.7" stroke="#F97316" stroke-width="2.87" stroke-opacity="0.46" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="3" data-facet-id="40" x1="380" y1="360" x2="332.3" y2="506.8" stroke="#F97316" stroke-width="2.72" stroke-opacity="0.44" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="3" data-facet-id="45" x1="380" y1="360" x2="225.7" y2="360.0" stroke="#F97316" stroke-width="2.80" stroke-opacity="0.45" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="3" data-facet-id="52" x1="380" y1="360" x2="332.3" y2="213.2" stroke="#F97316" stroke-width="2.78" stroke-opacity="0.45" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="4" data-facet-id="8" x1="200" y1="770" x2="357.3" y2="655.7" stroke="#9333EA" stroke-width="2.57" stroke-opacity="0.43" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="4" data-facet-id="18" x1="200" y1="770" x2="387.4" y2="821.7" stroke="#9333EA" stroke-width="2.48" stroke-opacity="0.42" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="4" data-facet-id="20" x1="200" y1="770" x2="276.4" y2="948.8" stroke="#9333EA" stroke-width="2.41" stroke-opacity="0.41" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="4" data-facet-id="29" x1="200" y1="770" x2="107.9" y2="941.2" stroke="#9333EA" stroke-width="2.57" stroke-opacity="0.43" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="4" data-facet-id="30" x1="200" y1="770" x2="8.7" y2="804.7" stroke="#9333EA" stroke-width="2.61" stroke-opacity="0.43" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="4" data-facet-id="31" x1="200" y1="770" x2="53.6" y2="642.1" stroke="#9333EA" stroke-width="2.34" stroke-opacity="0.40" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="4" data-facet-id="37" x1="200" y1="770" x2="208.7" y2="575.8" stroke="#9333EA" stroke-width="2.66" stroke-opacity="0.44" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="5" data-facet-id="4" x1="1120" y1="270" x2="1225.5" y2="193.3" stroke="#84CC16" stroke-width="3.14" stroke-opacity="0.50" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="5" data-facet-id="22" x1="1120" y1="270" x2="1133.6" y2="399.7" stroke="#84CC16" stroke-width="3.15" stroke-opacity="0.50" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="5" data-facet-id="41" x1="1120" y1="270" x2="1000.9" y2="217.0" stroke="#84CC16" stroke-width="3.36" stroke-opacity="0.54" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="6" data-facet-id="6" x1="2180" y1="360" x2="2319.9" y2="258.3" stroke="#10B981" stroke-width="2.92" stroke-opacity="0.47" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="6" data-facet-id="9" x1="2180" y1="360" x2="2338.0" y2="430.4" stroke="#10B981" stroke-width="2.64" stroke-opacity="0.43" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="6" data-facet-id="16" x1="2180" y1="360" x2="2198.1" y2="532.0" stroke="#10B981" stroke-width="2.56" stroke-opacity="0.43" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="6" data-facet-id="24" x1="2180" y1="360" x2="2040.1" y2="461.7" stroke="#10B981" stroke-width="2.43" stroke-opacity="0.41" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="6" data-facet-id="46" x1="2180" y1="360" x2="2022.0" y2="289.6" stroke="#10B981" stroke-width="2.58" stroke-opacity="0.43" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="6" data-facet-id="49" x1="2180" y1="360" x2="2161.9" y2="188.0" stroke="#10B981" stroke-width="2.60" stroke-opacity="0.43" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="7" data-facet-id="19" x1="2220" y1="830" x2="2136.4" y2="913.6" stroke="#0284C7" stroke-width="3.65" stroke-opacity="0.59" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="7" data-facet-id="28" x1="2220" y1="830" x2="2136.4" y2="746.4" stroke="#0284C7" stroke-width="3.70" stroke-opacity="0.61" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="8" data-facet-id="1" x1="2260" y1="1280" x2="2400.7" y2="1177.8" stroke="#0D9488" stroke-width="2.75" stroke-opacity="0.45" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="8" data-facet-id="10" x1="2260" y1="1280" x2="2418.8" y2="1350.7" stroke="#0D9488" stroke-width="2.71" stroke-opacity="0.44" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="8" data-facet-id="11" x1="2260" y1="1280" x2="2278.2" y2="1452.9" stroke="#0D9488" stroke-width="2.66" stroke-opacity="0.44" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="8" data-facet-id="17" x1="2260" y1="1280" x2="2119.3" y2="1382.2" stroke="#0D9488" stroke-width="2.48" stroke-opacity="0.42" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="8" data-facet-id="25" x1="2260" y1="1280" x2="2101.2" y2="1209.3" stroke="#0D9488" stroke-width="2.62" stroke-opacity="0.43" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="8" data-facet-id="42" x1="2260" y1="1280" x2="2241.8" y2="1107.1" stroke="#0D9488" stroke-width="2.53" stroke-opacity="0.42" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="9" data-facet-id="5" x1="1680" y1="270" x2="1835.4" y2="157.1" stroke="#D946EF" stroke-width="2.64" stroke-opacity="0.43" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="9" data-facet-id="7" x1="1680" y1="270" x2="1865.2" y2="321.1" stroke="#D946EF" stroke-width="2.75" stroke-opacity="0.45" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="9" data-facet-id="27" x1="1680" y1="270" x2="1755.5" y2="446.6" stroke="#D946EF" stroke-width="2.46" stroke-opacity="0.41" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="9" data-facet-id="39" x1="1680" y1="270" x2="1589.0" y2="439.1" stroke="#D946EF" stroke-width="2.57" stroke-opacity="0.43" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="9" data-facet-id="44" x1="1680" y1="270" x2="1491.0" y2="304.3" stroke="#D946EF" stroke-width="2.41" stroke-opacity="0.41" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="9" data-facet-id="47" x1="1680" y1="270" x2="1535.3" y2="143.6" stroke="#D946EF" stroke-width="2.46" stroke-opacity="0.41" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="9" data-facet-id="48" x1="1680" y1="270" x2="1688.6" y2="78.1" stroke="#D946EF" stroke-width="2.33" stroke-opacity="0.40" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="10" data-facet-id="3" x1="1680" y1="640" x2="1864.5" y2="506.0" stroke="#EC4899" stroke-width="2.43" stroke-opacity="0.41" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="10" data-facet-id="21" x1="1680" y1="640" x2="1907.5" y2="655.9" stroke="#EC4899" stroke-width="2.38" stroke-opacity="0.41" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="10" data-facet-id="23" x1="1680" y1="640" x2="1844.0" y2="798.4" stroke="#EC4899" stroke-width="2.57" stroke-opacity="0.43" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="10" data-facet-id="26" x1="1680" y1="640" x2="1703.8" y2="866.8" stroke="#EC4899" stroke-width="2.38" stroke-opacity="0.41" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="10" data-facet-id="32" x1="1680" y1="640" x2="1552.5" y2="829.1" stroke="#EC4899" stroke-width="2.36" stroke-opacity="0.41" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="10" data-facet-id="35" x1="1680" y1="640" x2="1460.8" y2="702.9" stroke="#EC4899" stroke-width="2.30" stroke-opacity="0.40" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="10" data-facet-id="38" x1="1680" y1="640" x2="1471.7" y2="547.2" stroke="#EC4899" stroke-width="2.29" stroke-opacity="0.40" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="10" data-facet-id="51" x1="1680" y1="640" x2="1580.0" y2="435.0" stroke="#EC4899" stroke-width="2.29" stroke-opacity="0.40" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="10" data-facet-id="53" x1="1680" y1="640" x2="1735.2" y2="418.7" stroke="#EC4899" stroke-width="2.27" stroke-opacity="0.40" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="11" data-facet-id="15" x1="1180" y1="1080" x2="1142.4" y2="1183.4" stroke="#8B5CF6" stroke-width="4.50" stroke-opacity="0.85" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="12" data-facet-id="50" x1="1740" y1="1080" x2="1826.7" y2="1145.0" stroke="#F59E0B" stroke-width="4.50" stroke-opacity="0.85" stroke-linecap="round"/>
+  <line class="tree-edge" data-macro-id="13" data-facet-id="0" x1="1150" y1="640" x2="1052.9" y2="568.8" stroke="#4F46E5" stroke-width="4.50" stroke-opacity="0.85" stroke-linecap="round"/>
 </g>
 <g id="facet_nodes">
-  <!-- Facet 68 -->
-  <g class="facet-node" data-macro-id="1" data-facet-id="68" transform="translate(538.2, 842.3)">
-    <title>Facet 68: Sohrab / Lalla / Rookh&#10;Parent Macro 1: Dialect, Oral Ballad &amp; Vernacular Monologue&#10;Corpus Prior Pr: 1.03% (59 poems)&#10;Conditional in Macro: 100.0%&#10;Keywords: sohrab, lalla, rookh, lalla rookh, persian, haram, peri, cashmere, allah, alla</title>
-    <circle cx="0" cy="0" r="15.5" fill="none" stroke="#E11D48" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="13.0" fill="url(#grad_facet_1)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F68</text>
-    <text x="-20.8" y="5.5" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Sohrab / Lalla / Rookh</text>
-    <text x="-20.8" y="17.5" font-size="9" font-weight="500" fill="#FDA4AF" text-anchor="end">1.03% <tspan fill="#94A3B8">(100% M1)</tspan></text>
+  <!-- Facet 2 -->
+  <g class="facet-node" data-macro-id="1" data-facet-id="2" transform="translate(552.3, 917.7)">
+    <title>Facet 2: Limericks &amp; Comic Nonsense&#10;Parent Macro 1: Victorian Nonsense, Limericks &amp; Comic Verse&#10;Corpus Prior Pr: 3.04% (188 poems)&#10;Conditional in Macro: 59.0%&#10;Keywords: person, young lady, purchased, young person, nose, conduct, lady, lady thats, thats known, mice</title>
+    <circle cx="0" cy="0" r="24.5" fill="none" stroke="#E11D48" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="22.0" fill="url(#grad_facet_1)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">F2</text>
+    <text x="-21.2" y="24.2" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Limericks &amp; Comic Nonsense</text>
+    <text x="-21.2" y="36.2" font-size="9" font-weight="500" fill="#FDA4AF" text-anchor="end">3.04% <tspan fill="#94A3B8">(59% M1)</tspan></text>
   </g>
-  <!-- Facet 42 -->
-  <g class="facet-node" data-macro-id="2" data-facet-id="42" transform="translate(330.3, 1161.3)">
-    <title>Facet 42: Memory, Dawn &amp; Wonder&#10;Parent Macro 2: War, Liberty, Abolition &amp; Pioneer Spirit&#10;Corpus Prior Pr: 1.29% (101 poems)&#10;Conditional in Macro: 50.7%&#10;Keywords: romney, spirit, human, leigh, marian, power, blood, heaven, aurora, hope</title>
-    <circle cx="0" cy="0" r="16.9" fill="none" stroke="#B45309" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="14.4" fill="url(#grad_facet_2)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F42</text>
-    <text x="10.1" y="-16.9" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Memory, Dawn &amp; Wonder</text>
-    <text x="10.1" y="-4.9" font-size="9" font-weight="500" fill="#FDE68A" text-anchor="start">1.29% <tspan fill="#94A3B8">(51% M2)</tspan></text>
-  </g>
-  <!-- Facet 66 -->
-  <g class="facet-node" data-macro-id="2" data-facet-id="66" transform="translate(330.3, 1358.7)">
-    <title>Facet 66: Sigurd / King / Arthur&#10;Parent Macro 2: War, Liberty, Abolition &amp; Pioneer Spirit&#10;Corpus Prior Pr: 1.26% (61 poems)&#10;Conditional in Macro: 49.3%&#10;Keywords: sigurd, king, arthur, hall, lancelot, folk, knight, queen, kings, brynhild</title>
-    <circle cx="0" cy="0" r="16.7" fill="none" stroke="#B45309" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="14.2" fill="url(#grad_facet_2)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F66</text>
-    <text x="10.1" y="22.8" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Sigurd / King / Arthur</text>
-    <text x="10.1" y="34.8" font-size="9" font-weight="500" fill="#FDE68A" text-anchor="start">1.26% <tspan fill="#94A3B8">(49% M2)</tspan></text>
-  </g>
-  <!-- Facet 17 -->
-  <g class="facet-node" data-macro-id="3" data-facet-id="17" transform="translate(479.7, 287.6)">
-    <title>Facet 17: Italianate Sonnets &amp; Dante&#10;Parent Macro 3: Italian Renaissance Verse Tragedy &amp; Mythic Drama&#10;Corpus Prior Pr: 1.48% (188 poems)&#10;Conditional in Macro: 32.0%&#10;Keywords: cyclops, ulysses, silenus, greek, gods, cyprian, daemon, helot, apollo, jove</title>
-    <circle cx="0" cy="0" r="17.9" fill="none" stroke="#F97316" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="15.4" fill="url(#grad_facet_3)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F17</text>
-    <text x="18.9" y="-10.7" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Italianate Sonnets &amp; Dante</text>
-    <text x="18.9" y="1.3" font-size="9" font-weight="500" fill="#FDBA74" text-anchor="start">1.48% <tspan fill="#94A3B8">(32% M3)</tspan></text>
-  </g>
-  <!-- Facet 24 -->
-  <g class="facet-node" data-macro-id="3" data-facet-id="24" transform="translate(392.9, 482.5)">
-    <title>Facet 24: Eternity &amp; Immortality&#10;Parent Macro 3: Italian Renaissance Verse Tragedy &amp; Mythic Drama&#10;Corpus Prior Pr: 1.66% (137 poems)&#10;Conditional in Macro: 35.9%&#10;Keywords: beatrice, rome, lucretia, giacomo, roman, bernardo, constance, tiber, pope, scene</title>
-    <circle cx="0" cy="0" r="18.8" fill="none" stroke="#F97316" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="16.3" fill="url(#grad_facet_3)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F24</text>
-    <text x="2.5" y="27.2" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Eternity &amp; Immortality</text>
-    <text x="2.5" y="39.2" font-size="9" font-weight="500" fill="#FDBA74" text-anchor="start">1.66% <tspan fill="#94A3B8">(36% M3)</tspan></text>
-  </g>
-  <!-- Facet 59 -->
-  <g class="facet-node" data-macro-id="3" data-facet-id="59" transform="translate(267.5, 309.9)">
-    <title>Facet 59: Faustine / Lippo / Rafael&#10;Parent Macro 3: Italian Renaissance Verse Tragedy &amp; Mythic Drama&#10;Corpus Prior Pr: 1.48% (122 poems)&#10;Conditional in Macro: 32.0%&#10;Keywords: faustine, lippo, rafael, lodi, florence, ser, paint, madonna, fra, monk</title>
-    <circle cx="0" cy="0" r="17.9" fill="none" stroke="#F97316" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="15.4" fill="url(#grad_facet_3)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F59</text>
-    <text x="-21.4" y="-6.5" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Faustine / Lippo / Rafael</text>
-    <text x="-21.4" y="5.5" font-size="9" font-weight="500" fill="#FDBA74" text-anchor="end">1.48% <tspan fill="#94A3B8">(32% M3)</tspan></text>
-  </g>
-  <!-- Facet 28 -->
-  <g class="facet-node" data-macro-id="4" data-facet-id="28" transform="translate(95.4, 771.9)">
-    <title>Facet 28: Sacred Choirs &amp; Jubilate&#10;Parent Macro 4: Realist Epitaphs &amp; Victorian Social Satire&#10;Corpus Prior Pr: 1.20% (155 poems)&#10;Conditional in Macro: 100.0%&#10;Keywords: baby, child, boy, mither, anither, hae, babyland, mother, children, children street</title>
-    <circle cx="0" cy="0" r="16.3" fill="none" stroke="#9333EA" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="13.8" fill="url(#grad_facet_4)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F28</text>
-    <text x="-21.8" y="3.4" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Sacred Choirs &amp; Jubilate</text>
-    <text x="-21.8" y="15.4" font-size="9" font-weight="500" fill="#E9D5FF" text-anchor="end">1.20% <tspan fill="#94A3B8">(100% M4)</tspan></text>
-  </g>
-  <!-- Facet 61 -->
-  <g class="facet-node" data-macro-id="5" data-facet-id="61" transform="translate(1083.9, 173.9)">
-    <title>Facet 61: Christmas / Christus / Joseph&#10;Parent Macro 5: Seasonal Pastoral, Orchards &amp; Arboreal Lyric&#10;Corpus Prior Pr: 0.99% (44 poems)&#10;Conditional in Macro: 100.0%&#10;Keywords: christmas, christus, joseph, mary, king john, brandan, peace, jubilate, christ, rubber ball</title>
-    <circle cx="0" cy="0" r="15.5" fill="none" stroke="#84CC16" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="13.0" fill="url(#grad_facet_5)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F61</text>
-    <text x="-7.4" y="-16.7" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Christmas / Christus / Joseph</text>
-    <text x="-7.4" y="-4.7" font-size="9" font-weight="500" fill="#BEF264" text-anchor="end">0.99% <tspan fill="#94A3B8">(100% M5)</tspan></text>
+  <!-- Facet 13 -->
+  <g class="facet-node" data-macro-id="1" data-facet-id="13" transform="translate(552.3, 742.3)">
+    <title>Facet 13: Limericks &amp; Comic Nonsense&#10;Parent Macro 1: Victorian Nonsense, Limericks &amp; Comic Verse&#10;Corpus Prior Pr: 2.11% (76 poems)&#10;Conditional in Macro: 41.0%&#10;Keywords: papa, teddy, papas, leonard, ernest, fat, nice, tail, kite, handsome</title>
+    <circle cx="0" cy="0" r="20.9" fill="none" stroke="#E11D48" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="18.4" fill="url(#grad_facet_1)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">F13</text>
+    <text x="-18.6" y="-15.6" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Limericks &amp; Comic Nonsense</text>
+    <text x="-18.6" y="-3.6" font-size="9" font-weight="500" fill="#FDA4AF" text-anchor="end">2.11% <tspan fill="#94A3B8">(41% M1)</tspan></text>
   </g>
   <!-- Facet 12 -->
-  <g class="facet-node" data-macro-id="6" data-facet-id="12" transform="translate(2277.5, 289.2)">
-    <title>Facet 12: Elegiac Grief &amp; Mourning&#10;Parent Macro 6: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&#10;Corpus Prior Pr: 1.30% (278 poems)&#10;Conditional in Macro: 37.1%&#10;Keywords: music, song, bells, songs, singing, organ, sing, harp, lyre, melody</title>
-    <circle cx="0" cy="0" r="16.9" fill="none" stroke="#10B981" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="14.4" fill="url(#grad_facet_6)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+  <g class="facet-node" data-macro-id="2" data-facet-id="12" transform="translate(420.1, 1158.2)">
+    <title>Facet 12: Dialect &amp; Vernacular Speech&#10;Parent Macro 2: Dialect, Oral Ballad &amp; Vernacular Speech&#10;Corpus Prior Pr: 1.59% (120 poems)&#10;Conditional in Macro: 16.1%&#10;Keywords: ave, sae, bloomin, frae, ome, beind, hae, ford, kabul, loot</title>
+    <circle cx="0" cy="0" r="18.4" fill="none" stroke="#B45309" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="15.9" fill="url(#grad_facet_2)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
     <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F12</text>
-    <text x="18.1" y="-10.2" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Elegiac Grief &amp; Mourning</text>
-    <text x="18.1" y="1.8" font-size="9" font-weight="500" fill="#6EE7B7" text-anchor="start">1.30% <tspan fill="#94A3B8">(37% M6)</tspan></text>
+    <text x="19.4" y="-11.1" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Dialect &amp; Vernacular Speech</text>
+    <text x="19.4" y="0.9" font-size="9" font-weight="500" fill="#FDE68A" text-anchor="start">1.59% <tspan fill="#94A3B8">(16% M2)</tspan></text>
   </g>
-  <!-- Facet 30 -->
-  <g class="facet-node" data-macro-id="6" data-facet-id="30" transform="translate(2192.6, 479.8)">
-    <title>Facet 30: Caged Birds &amp; Robin Song&#10;Parent Macro 6: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&#10;Corpus Prior Pr: 1.03% (85 poems)&#10;Conditional in Macro: 29.5%&#10;Keywords: sonnet, poet, amor, meanings, galahad, lyre, treasure years, free fond, petrarca, age thirteen</title>
-    <circle cx="0" cy="0" r="15.5" fill="none" stroke="#10B981" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="13.0" fill="url(#grad_facet_6)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F30</text>
-    <text x="2.2" y="23.9" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Caged Birds &amp; Robin Song</text>
-    <text x="2.2" y="35.9" font-size="9" font-weight="500" fill="#6EE7B7" text-anchor="start">1.03% <tspan fill="#94A3B8">(30% M6)</tspan></text>
-  </g>
-  <!-- Facet 58 -->
-  <g class="facet-node" data-macro-id="6" data-facet-id="58" transform="translate(2069.9, 311.0)">
-    <title>Facet 58: Bless God / Spirit / Divine&#10;Parent Macro 6: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&#10;Corpus Prior Pr: 1.17% (164 poems)&#10;Conditional in Macro: 33.4%&#10;Keywords: bless god, spirit, spirits, divine, body, heaven, comforter, passage, heavenly, paradise</title>
-    <circle cx="0" cy="0" r="16.2" fill="none" stroke="#10B981" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="13.7" fill="url(#grad_facet_6)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F58</text>
-    <text x="-19.8" y="-5.8" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Bless God / Spirit / Divine</text>
-    <text x="-19.8" y="6.2" font-size="9" font-weight="500" fill="#6EE7B7" text-anchor="end">1.17% <tspan fill="#94A3B8">(33% M6)</tspan></text>
-  </g>
-  <!-- Facet 19 -->
-  <g class="facet-node" data-macro-id="7" data-facet-id="19" transform="translate(2320.3, 757.1)">
-    <title>Facet 19: Calvary, Christ &amp; Prayer&#10;Parent Macro 7: Oceanic Voyages &amp; Pelagic Maritime&#10;Corpus Prior Pr: 1.76% (232 poems)&#10;Conditional in Macro: 38.2%&#10;Keywords: grave, death, dead, buried, tomb, coffin, graves, dong, ding dong, cemetery</title>
-    <circle cx="0" cy="0" r="19.3" fill="none" stroke="#0284C7" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="16.8" fill="url(#grad_facet_7)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F19</text>
-    <text x="20.0" y="-11.6" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Calvary, Christ &amp; Prayer</text>
-    <text x="20.0" y="0.4" font-size="9" font-weight="500" fill="#7DD3FC" text-anchor="start">1.76% <tspan fill="#94A3B8">(38% M7)</tspan></text>
-  </g>
-  <!-- Facet 41 -->
-  <g class="facet-node" data-macro-id="7" data-facet-id="41" transform="translate(2233.0, 953.3)">
-    <title>Facet 41: Mountain Heights &amp; Trails&#10;Parent Macro 7: Oceanic Voyages &amp; Pelagic Maritime&#10;Corpus Prior Pr: 1.45% (216 poems)&#10;Conditional in Macro: 31.5%&#10;Keywords: grief, sorrow, tears, weep, end desire, tor, memory, cornel, sad, grave</title>
-    <circle cx="0" cy="0" r="17.7" fill="none" stroke="#0284C7" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="15.2" fill="url(#grad_facet_7)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F41</text>
-    <text x="2.4" y="26.1" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Mountain Heights &amp; Trails</text>
-    <text x="2.4" y="38.1" font-size="9" font-weight="500" fill="#7DD3FC" text-anchor="start">1.45% <tspan fill="#94A3B8">(31% M7)</tspan></text>
-  </g>
-  <!-- Facet 48 -->
-  <g class="facet-node" data-macro-id="7" data-facet-id="48" transform="translate(2106.8, 779.6)">
-    <title>Facet 48: Pain / Scream / Tea Garden&#10;Parent Macro 7: Oceanic Voyages &amp; Pelagic Maritime&#10;Corpus Prior Pr: 1.40% (126 poems)&#10;Conditional in Macro: 30.3%&#10;Keywords: pain, scream, tea garden, sickness, tortoise, lady gentleman, bumps, aches, felix, consciousness</title>
-    <circle cx="0" cy="0" r="17.5" fill="none" stroke="#0284C7" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="15.0" fill="url(#grad_facet_7)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F48</text>
-    <text x="-21.0" y="-6.3" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Pain / Scream / Tea Garden</text>
-    <text x="-21.0" y="5.7" font-size="9" font-weight="500" fill="#7DD3FC" text-anchor="end">1.40% <tspan fill="#94A3B8">(30% M7)</tspan></text>
-  </g>
-  <!-- Facet 3 -->
-  <g class="facet-node" data-macro-id="8" data-facet-id="3" transform="translate(2410.8, 1170.4)">
-    <title>Facet 3: Seasonal Cycle: Spring &amp; Autumn&#10;Parent Macro 8: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&#10;Corpus Prior Pr: 1.61% (451 poems)&#10;Conditional in Macro: 14.7%&#10;Keywords: beggar, riches, hunger, byway, vanity vanities, gain, poverty, patience, mahadeo, beggar cried</title>
-    <circle cx="0" cy="0" r="18.5" fill="none" stroke="#0D9488" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="16.0" fill="url(#grad_facet_8)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F3</text>
-    <text x="19.4" y="-11.1" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Seasonal Cycle: Spring &amp; Autumn</text>
-    <text x="19.4" y="0.9" font-size="9" font-weight="500" fill="#5EEAD4" text-anchor="start">1.61% <tspan fill="#94A3B8">(15% M8)</tspan></text>
-  </g>
-  <!-- Facet 31 -->
-  <g class="facet-node" data-macro-id="8" data-facet-id="31" transform="translate(2439.7, 1329.6)">
-    <title>Facet 31: Eternity &amp; Cosmic Solitude&#10;Parent Macro 8: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&#10;Corpus Prior Pr: 1.76% (144 poems)&#10;Conditional in Macro: 16.1%&#10;Keywords: immortality, deity, provided, eternity, doubt, having studied, body, belief, superior, identity</title>
-    <circle cx="0" cy="0" r="19.3" fill="none" stroke="#0D9488" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="16.8" fill="url(#grad_facet_8)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F31</text>
-    <text x="23.9" y="9.6" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Eternity &amp; Cosmic Solitude</text>
-    <text x="23.9" y="21.6" font-size="9" font-weight="500" fill="#5EEAD4" text-anchor="start">1.76% <tspan fill="#94A3B8">(16% M8)</tspan></text>
-  </g>
-  <!-- Facet 43 -->
-  <g class="facet-node" data-macro-id="8" data-facet-id="43" transform="translate(2333.3, 1451.4)">
-    <title>Facet 43: Aesthetic Pierrot &amp; Youth&#10;Parent Macro 8: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&#10;Corpus Prior Pr: 1.34% (201 poems)&#10;Conditional in Macro: 12.2%&#10;Keywords: truth, ille, hic, mind, knowledge, unknown, god, vision, sin, trodden</title>
-    <circle cx="0" cy="0" r="17.1" fill="none" stroke="#0D9488" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="14.6" fill="url(#grad_facet_8)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F43</text>
-    <text x="8.9" y="23.8" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Aesthetic Pierrot &amp; Youth</text>
-    <text x="8.9" y="35.8" font-size="9" font-weight="500" fill="#5EEAD4" text-anchor="start">1.34% <tspan fill="#94A3B8">(12% M8)</tspan></text>
-  </g>
-  <!-- Facet 45 -->
-  <g class="facet-node" data-macro-id="8" data-facet-id="45" transform="translate(2171.7, 1444.1)">
-    <title>Facet 45: Choral Ballads &amp; Song&#10;Parent Macro 8: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&#10;Corpus Prior Pr: 1.50% (76 poems)&#10;Conditional in Macro: 13.7%&#10;Keywords: prayer, pray, knowest, prah, lawd sen, bend knee, pray saint, lawd, turkey, hermit</title>
-    <circle cx="0" cy="0" r="18.0" fill="none" stroke="#0D9488" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="15.5" fill="url(#grad_facet_8)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F45</text>
-    <text x="-11.1" y="23.7" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Choral Ballads &amp; Song</text>
-    <text x="-11.1" y="35.7" font-size="9" font-weight="500" fill="#5EEAD4" text-anchor="end">1.50% <tspan fill="#94A3B8">(14% M8)</tspan></text>
-  </g>
-  <!-- Facet 54 -->
-  <g class="facet-node" data-macro-id="8" data-facet-id="54" transform="translate(2076.6, 1313.3)">
-    <title>Facet 54: Christ / Jesus / Cock Crew&#10;Parent Macro 8: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&#10;Corpus Prior Pr: 1.66% (124 poems)&#10;Conditional in Macro: 15.2%&#10;Keywords: christ, jesus, cock crew, cock, calvary, judas, mary, peter, crew, peter lord</title>
-    <circle cx="0" cy="0" r="18.8" fill="none" stroke="#0D9488" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="16.3" fill="url(#grad_facet_8)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F54</text>
-    <text x="-23.9" y="7.3" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Christ / Jesus / Cock Crew</text>
-    <text x="-23.9" y="19.3" font-size="9" font-weight="500" fill="#5EEAD4" text-anchor="end">1.66% <tspan fill="#94A3B8">(15% M8)</tspan></text>
-  </g>
-  <!-- Facet 62 -->
-  <g class="facet-node" data-macro-id="8" data-facet-id="62" transform="translate(2119.6, 1157.4)">
-    <title>Facet 62: Rabbi / Satan / Zion&#10;Parent Macro 8: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&#10;Corpus Prior Pr: 1.44% (104 poems)&#10;Conditional in Macro: 13.1%&#10;Keywords: rabbi, satan, zion, dives, forging sword, baal, forging, lord, tubal, moses</title>
-    <circle cx="0" cy="0" r="17.7" fill="none" stroke="#0D9488" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="15.2" fill="url(#grad_facet_8)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F62</text>
-    <text x="-17.4" y="-12.2" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Rabbi / Satan / Zion</text>
-    <text x="-17.4" y="-0.2" font-size="9" font-weight="500" fill="#5EEAD4" text-anchor="end">1.44% <tspan fill="#94A3B8">(13% M8)</tspan></text>
-  </g>
-  <!-- Facet 65 -->
-  <g class="facet-node" data-macro-id="8" data-facet-id="65" transform="translate(2268.4, 1093.8)">
-    <title>Facet 65: God / Preacher / Sin&#10;Parent Macro 8: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&#10;Corpus Prior Pr: 1.63% (181 poems)&#10;Conditional in Macro: 14.9%&#10;Keywords: god, preacher, sin, lord, afflicted, gods, lord people, people lord, faith, tauler</title>
-    <circle cx="0" cy="0" r="18.6" fill="none" stroke="#0D9488" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="16.1" fill="url(#grad_facet_8)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F65</text>
-    <text x="1.1" y="-21.1" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">God / Preacher / Sin</text>
-    <text x="1.1" y="-9.1" font-size="9" font-weight="500" fill="#5EEAD4" text-anchor="start">1.63% <tspan fill="#94A3B8">(15% M8)</tspan></text>
-  </g>
-  <!-- Facet 2 -->
-  <g class="facet-node" data-macro-id="9" data-facet-id="2" transform="translate(1829.7, 161.2)">
-    <title>Facet 2: Marmion &amp; Summer Meadows&#10;Parent Macro 9: Romantic Passion, Roses &amp; Aesthetic Lyricism&#10;Corpus Prior Pr: 2.54% (452 poems)&#10;Conditional in Macro: 23.5%&#10;Keywords: love, kiss, lover, lips, true love, loved, kisses, loves, lovers, love speak</title>
-    <circle cx="0" cy="0" r="22.6" fill="none" stroke="#D946EF" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="20.1" fill="url(#grad_facet_9)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">F2</text>
-    <text x="22.8" y="-13.5" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Marmion &amp; Summer Meadows</text>
-    <text x="22.8" y="-1.5" font-size="9" font-weight="500" fill="#F5D0FE" text-anchor="start">2.54% <tspan fill="#94A3B8">(23% M9)</tspan></text>
-  </g>
-  <!-- Facet 20 -->
-  <g class="facet-node" data-macro-id="9" data-facet-id="20" transform="translate(1858.4, 319.2)">
-    <title>Facet 20: Songs of Enduring Love&#10;Parent Macro 9: Romantic Passion, Roses &amp; Aesthetic Lyricism&#10;Corpus Prior Pr: 1.69% (271 poems)&#10;Conditional in Macro: 15.6%&#10;Keywords: bird sings, bride, mea, wife, woman, paul, browne, rose white, lady, rose ready</title>
-    <circle cx="0" cy="0" r="18.9" fill="none" stroke="#D946EF" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="16.4" fill="url(#grad_facet_9)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F20</text>
-    <text x="23.6" y="9.5" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Songs of Enduring Love</text>
-    <text x="23.6" y="21.5" font-size="9" font-weight="500" fill="#F5D0FE" text-anchor="start">1.69% <tspan fill="#94A3B8">(16% M9)</tspan></text>
-  </g>
-  <!-- Facet 32 -->
-  <g class="facet-node" data-macro-id="9" data-facet-id="32" transform="translate(1752.7, 440.2)">
-    <title>Facet 32: Whitmanesque Comradeship&#10;Parent Macro 9: Romantic Passion, Roses &amp; Aesthetic Lyricism&#10;Corpus Prior Pr: 1.39% (251 poems)&#10;Conditional in Macro: 12.9%&#10;Keywords: friends, bye, forget, friend, parting, leave, loved, eugene, lost, goodbye</title>
-    <circle cx="0" cy="0" r="17.4" fill="none" stroke="#D946EF" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="14.9" fill="url(#grad_facet_9)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F32</text>
-    <text x="9.0" y="24.1" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Whitmanesque Comradeship</text>
-    <text x="9.0" y="36.1" font-size="9" font-weight="500" fill="#F5D0FE" text-anchor="start">1.39% <tspan fill="#94A3B8">(13% M9)</tspan></text>
-  </g>
-  <!-- Facet 38 -->
-  <g class="facet-node" data-macro-id="9" data-facet-id="38" transform="translate(1592.3, 433.0)">
-    <title>Facet 38: Autumn Fruit &amp; Hesperides&#10;Parent Macro 9: Romantic Passion, Roses &amp; Aesthetic Lyricism&#10;Corpus Prior Pr: 1.44% (172 poems)&#10;Conditional in Macro: 13.3%&#10;Keywords: liza, mother, annie, mary, sister, martha, lazarus, willy, sisters, babe</title>
-    <circle cx="0" cy="0" r="17.7" fill="none" stroke="#D946EF" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="15.2" fill="url(#grad_facet_9)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F38</text>
-    <text x="-11.0" y="23.4" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Autumn Fruit &amp; Hesperides</text>
-    <text x="-11.0" y="35.4" font-size="9" font-weight="500" fill="#F5D0FE" text-anchor="end">1.44% <tspan fill="#94A3B8">(13% M9)</tspan></text>
-  </g>
-  <!-- Facet 52 -->
-  <g class="facet-node" data-macro-id="9" data-facet-id="52" transform="translate(1497.9, 303.0)">
-    <title>Facet 52: Faces / Grin / Smilin&#10;Parent Macro 9: Romantic Passion, Roses &amp; Aesthetic Lyricism&#10;Corpus Prior Pr: 1.11% (106 poems)&#10;Conditional in Macro: 10.2%&#10;Keywords: faces, pale faces, grin, face, smilin, mask, caryatids, strephon, huh, colin</title>
-    <circle cx="0" cy="0" r="15.8" fill="none" stroke="#D946EF" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="13.3" fill="url(#grad_facet_9)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F52</text>
-    <text x="-21.0" y="6.8" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Faces / Grin / Smilin</text>
-    <text x="-21.0" y="18.8" font-size="9" font-weight="500" fill="#F5D0FE" text-anchor="end">1.11% <tspan fill="#94A3B8">(10% M9)</tspan></text>
-  </g>
-  <!-- Facet 63 -->
-  <g class="facet-node" data-macro-id="9" data-facet-id="63" transform="translate(1540.6, 148.2)">
-    <title>Facet 63: Marguerite / Lady / Elle Est&#10;Parent Macro 9: Romantic Passion, Roses &amp; Aesthetic Lyricism&#10;Corpus Prior Pr: 1.40% (145 poems)&#10;Conditional in Macro: 12.9%&#10;Keywords: marguerite, lady, elle est, dame, herbert, elle, mary, est, canon, witch</title>
-    <circle cx="0" cy="0" r="17.5" fill="none" stroke="#D946EF" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="15.0" fill="url(#grad_facet_9)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F63</text>
-    <text x="-17.3" y="-12.1" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Marguerite / Lady / Elle Est</text>
-    <text x="-17.3" y="-0.1" font-size="9" font-weight="500" fill="#F5D0FE" text-anchor="end">1.40% <tspan fill="#94A3B8">(13% M9)</tspan></text>
-  </g>
-  <!-- Facet 64 -->
-  <g class="facet-node" data-macro-id="9" data-facet-id="64" transform="translate(1688.3, 85.1)">
-    <title>Facet 64: Beauty / Aedh / Eulalie&#10;Parent Macro 9: Romantic Passion, Roses &amp; Aesthetic Lyricism&#10;Corpus Prior Pr: 1.27% (72 poems)&#10;Conditional in Macro: 11.7%&#10;Keywords: beauty, aedh, eulalie, fonder, eva, euclid, hair, cloths, grace, cherished race</title>
-    <circle cx="0" cy="0" r="16.7" fill="none" stroke="#D946EF" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="14.2" fill="url(#grad_facet_9)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F64</text>
-    <text x="1.0" y="-19.2" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Beauty / Aedh / Eulalie</text>
-    <text x="1.0" y="-7.2" font-size="9" font-weight="500" fill="#F5D0FE" text-anchor="start">1.27% <tspan fill="#94A3B8">(12% M9)</tspan></text>
-  </g>
-  <!-- Facet 51 -->
-  <g class="facet-node" data-macro-id="10" data-facet-id="51" transform="translate(1776.9, 569.6)">
-    <title>Facet 51: Yesterday / Phyllis / Morrow&#10;Parent Macro 10: Elegiac Mourning, Faith &amp; Memento Mori&#10;Corpus Prior Pr: 0.98% (64 poems)&#10;Conditional in Macro: 31.1%&#10;Keywords: yesterday, phyllis, morrow, today, happiest, tomorrow, pride power, miles sea, morrow born, today happy</title>
-    <circle cx="0" cy="0" r="15.5" fill="none" stroke="#EC4899" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="13.0" fill="url(#grad_facet_10)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F51</text>
-    <text x="17.0" y="-9.3" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Yesterday / Phyllis / Morrow</text>
-    <text x="17.0" y="2.7" font-size="9" font-weight="500" fill="#FBCFE8" text-anchor="start">0.98% <tspan fill="#94A3B8">(31% M10)</tspan></text>
-  </g>
-  <!-- Facet 56 -->
-  <g class="facet-node" data-macro-id="10" data-facet-id="56" transform="translate(1692.5, 759.2)">
-    <title>Facet 56: Youth / Age / Hello&#10;Parent Macro 10: Elegiac Mourning, Faith &amp; Memento Mori&#10;Corpus Prior Pr: 1.08% (81 poems)&#10;Conditional in Macro: 34.4%&#10;Keywords: youth, age, youth age, hello, tunes, young boy, young, boy young, pertains, elimination</title>
-    <circle cx="0" cy="0" r="15.6" fill="none" stroke="#EC4899" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="13.1" fill="url(#grad_facet_10)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F56</text>
-    <text x="2.2" y="24.0" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Youth / Age / Hello</text>
-    <text x="2.2" y="36.0" font-size="9" font-weight="500" fill="#FBCFE8" text-anchor="start">1.08% <tspan fill="#94A3B8">(34% M10)</tspan></text>
-  </g>
-  <!-- Facet 69 -->
-  <g class="facet-node" data-macro-id="10" data-facet-id="69" transform="translate(1570.5, 591.3)">
-    <title>Facet 69: Past / Years / Outgrows&#10;Parent Macro 10: Elegiac Mourning, Faith &amp; Memento Mori&#10;Corpus Prior Pr: 1.09% (122 poems)&#10;Conditional in Macro: 34.5%&#10;Keywords: past, years, outgrows, memento mori, mori, memento, year, known memory, dead past, present</title>
-    <circle cx="0" cy="0" r="15.7" fill="none" stroke="#EC4899" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="13.2" fill="url(#grad_facet_10)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F69</text>
-    <text x="-19.4" y="-5.6" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Past / Years / Outgrows</text>
-    <text x="-19.4" y="6.4" font-size="9" font-weight="500" fill="#FBCFE8" text-anchor="end">1.09% <tspan fill="#94A3B8">(34% M10)</tspan></text>
-  </g>
-  <!-- Facet 0 -->
-  <g class="facet-node" data-macro-id="11" data-facet-id="0" transform="translate(1316.2, 981.1)">
-    <title>Facet 0: Person / Young Lady / Purchased&#10;Parent Macro 11: Avian Lyric, Harmonious Music &amp; Choral Hymns&#10;Corpus Prior Pr: 2.27% (225 poems)&#10;Conditional in Macro: 22.7%&#10;Keywords: person, young lady, purchased, young person, barnard, snuff box, nose, snuff, conduct, grandson</title>
-    <circle cx="0" cy="0" r="21.5" fill="none" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="19.0" fill="url(#grad_facet_11)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">F0</text>
-    <text x="21.9" y="-12.9" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Person / Young Lady / Purchased</text>
-    <text x="21.9" y="-0.9" font-size="9" font-weight="500" fill="#C4B5FD" text-anchor="start">2.27% <tspan fill="#94A3B8">(23% M11)</tspan></text>
-  </g>
-  <!-- Facet 5 -->
-  <g class="facet-node" data-macro-id="11" data-facet-id="5" transform="translate(1333.8, 1148.5)">
-    <title>Facet 5: African-American Dialect&#10;Parent Macro 11: Avian Lyric, Harmonious Music &amp; Choral Hymns&#10;Corpus Prior Pr: 1.46% (262 poems)&#10;Conditional in Macro: 14.6%&#10;Keywords: ain, hit, hyeah, jes, yer, wid, git, lak, kin, dis</title>
-    <circle cx="0" cy="0" r="17.8" fill="none" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="15.3" fill="url(#grad_facet_11)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F5</text>
-    <text x="21.3" y="12.5" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">African-American Dialect</text>
-    <text x="21.3" y="24.5" font-size="9" font-weight="500" fill="#C4B5FD" text-anchor="start">1.46% <tspan fill="#94A3B8">(15% M11)</tspan></text>
-  </g>
-  <!-- Facet 8 -->
-  <g class="facet-node" data-macro-id="11" data-facet-id="8" transform="translate(1197.6, 1247.4)">
-    <title>Facet 8: Lear Nonsense &amp; Society Manners&#10;Parent Macro 11: Avian Lyric, Harmonious Music &amp; Choral Hymns&#10;Corpus Prior Pr: 1.59% (296 poems)&#10;Conditional in Macro: 15.9%&#10;Keywords: spoon river, spoon, files, prison, washing, pierrot, money, river, court house, judge</title>
-    <circle cx="0" cy="0" r="18.4" fill="none" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="15.9" fill="url(#grad_facet_11)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F8</text>
-    <text x="2.5" y="26.8" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Lear Nonsense &amp; Society Manners</text>
-    <text x="2.5" y="38.8" font-size="9" font-weight="500" fill="#C4B5FD" text-anchor="start">1.59% <tspan fill="#94A3B8">(16% M11)</tspan></text>
-  </g>
-  <!-- Facet 16 -->
-  <g class="facet-node" data-macro-id="11" data-facet-id="16" transform="translate(1043.8, 1178.9)">
-    <title>Facet 16: National Banners &amp; Marching Song&#10;Parent Macro 11: Avian Lyric, Harmonious Music &amp; Choral Hymns&#10;Corpus Prior Pr: 1.78% (151 poems)&#10;Conditional in Macro: 17.8%&#10;Keywords: rats, piper, papa, mayor, brer, kangaroo, rabbit, mew, mouse, beetle</title>
-    <circle cx="0" cy="0" r="19.4" fill="none" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="16.9" fill="url(#grad_facet_11)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F16</text>
-    <text x="-20.1" y="17.6" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">National Banners &amp; Marching Song</text>
-    <text x="-20.1" y="29.6" font-size="9" font-weight="500" fill="#C4B5FD" text-anchor="end">1.78% <tspan fill="#94A3B8">(18% M11)</tspan></text>
-  </g>
-  <!-- Facet 44 -->
-  <g class="facet-node" data-macro-id="11" data-facet-id="44" transform="translate(1026.2, 1011.5)">
-    <title>Facet 44: Wilderness &amp; Wonderland&#10;Parent Macro 11: Avian Lyric, Harmonious Music &amp; Choral Hymns&#10;Corpus Prior Pr: 1.54% (115 poems)&#10;Conditional in Macro: 15.4%&#10;Keywords: huh, pooh, gal, boy blue, baby, lucy, wee, jes, pony, mammy</title>
-    <circle cx="0" cy="0" r="18.2" fill="none" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="15.7" fill="url(#grad_facet_11)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F44</text>
-    <text x="-21.6" y="-6.6" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Wilderness &amp; Wonderland</text>
-    <text x="-21.6" y="5.4" font-size="9" font-weight="500" fill="#C4B5FD" text-anchor="end">1.54% <tspan fill="#94A3B8">(15% M11)</tspan></text>
-  </g>
-  <!-- Facet 70 -->
-  <g class="facet-node" data-macro-id="11" data-facet-id="70" transform="translate(1162.4, 912.6)">
-    <title>Facet 70: Shepherd / Tom / Monday&#10;Parent Macro 11: Avian Lyric, Harmonious Music &amp; Choral Hymns&#10;Corpus Prior Pr: 1.38% (129 poems)&#10;Conditional in Macro: 13.7%&#10;Keywords: shepherd, tom, monday, grundy, cow, natur, sunday, macy, cobbler, sheep</title>
-    <circle cx="0" cy="0" r="17.3" fill="none" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="14.8" fill="url(#grad_facet_11)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F70</text>
-    <text x="-2.4" y="-19.7" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Shepherd / Tom / Monday</text>
-    <text x="-2.4" y="-7.7" font-size="9" font-weight="500" fill="#C4B5FD" text-anchor="end">1.38% <tspan fill="#94A3B8">(14% M11)</tspan></text>
-  </g>
-  <!-- Facet 4 -->
-  <g class="facet-node" data-macro-id="12" data-facet-id="4" transform="translate(1841.0, 1006.6)">
-    <title>Facet 4: Ocean Voyages &amp; Sails&#10;Parent Macro 12: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&#10;Corpus Prior Pr: 2.03% (337 poems)&#10;Conditional in Macro: 37.3%&#10;Keywords: soldiers, battle, war, soldier, march, england, fight, guns, brave, boots</title>
-    <circle cx="0" cy="0" r="20.5" fill="none" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="18.0" fill="url(#grad_facet_12)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F4</text>
-    <text x="21.0" y="-12.3" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Ocean Voyages &amp; Sails</text>
-    <text x="21.0" y="-0.3" font-size="9" font-weight="500" fill="#FCD34D" text-anchor="start">2.03% <tspan fill="#94A3B8">(37% M12)</tspan></text>
-  </g>
-  <!-- Facet 7 -->
-  <g class="facet-node" data-macro-id="12" data-facet-id="7" transform="translate(1753.0, 1204.1)">
-    <title>Facet 7: Spoon River Cemetery Epitaphs&#10;Parent Macro 12: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&#10;Corpus Prior Pr: 1.84% (240 poems)&#10;Conditional in Macro: 33.8%&#10;Keywords: freedom, states, slavery, america, liberty, slave, flag, carolina, hampshire, union</title>
-    <circle cx="0" cy="0" r="19.6" fill="none" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="17.1" fill="url(#grad_facet_12)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F7</text>
-    <text x="2.6" y="28.0" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Spoon River Cemetery Epitaphs</text>
-    <text x="2.6" y="40.0" font-size="9" font-weight="500" fill="#FCD34D" text-anchor="start">1.84% <tspan fill="#94A3B8">(34% M12)</tspan></text>
-  </g>
-  <!-- Facet 53 -->
-  <g class="facet-node" data-macro-id="12" data-facet-id="53" transform="translate(1626.0, 1029.2)">
-    <title>Facet 53: Sergeant / Soldier / Guns&#10;Parent Macro 12: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&#10;Corpus Prior Pr: 1.57% (62 poems)&#10;Conditional in Macro: 28.9%&#10;Keywords: sergeant, soldier, guns, bloomin, kopje, ubique, tommy, ave, section, belts</title>
-    <circle cx="0" cy="0" r="18.3" fill="none" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="15.8" fill="url(#grad_facet_12)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F53</text>
-    <text x="-21.8" y="-6.7" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Sergeant / Soldier / Guns</text>
-    <text x="-21.8" y="5.3" font-size="9" font-weight="500" fill="#FCD34D" text-anchor="end">1.57% <tspan fill="#94A3B8">(29% M12)</tspan></text>
-  </g>
-  <!-- Facet 9 -->
-  <g class="facet-node" data-macro-id="13" data-facet-id="9" transform="translate(1253.0, 565.1)">
-    <title>Facet 9: Norse Saga &amp; Chivalric Sword&#10;Parent Macro 13: Macro Pillar 13: Road / Pioneers / Alps&#10;Corpus Prior Pr: 1.22% (324 poems)&#10;Conditional in Macro: 26.3%&#10;Keywords: road, hills, hill, roads, dearie, lane, valley, avignon, horn, wanderer</title>
-    <circle cx="0" cy="0" r="16.5" fill="none" stroke="#4F46E5" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="14.0" fill="url(#grad_facet_13)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F9</text>
-    <text x="17.8" y="-9.9" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Norse Saga &amp; Chivalric Sword</text>
-    <text x="17.8" y="2.1" font-size="9" font-weight="500" fill="#C7D2FE" text-anchor="start">1.22% <tspan fill="#94A3B8">(26% M13)</tspan></text>
-  </g>
-  <!-- Facet 23 -->
-  <g class="facet-node" data-macro-id="13" data-facet-id="23" transform="translate(1224.9, 743.0)">
-    <title>Facet 23: Endymion &amp; Forest Epics&#10;Parent Macro 13: Macro Pillar 13: Road / Pioneers / Alps&#10;Corpus Prior Pr: 1.26% (152 poems)&#10;Conditional in Macro: 27.2%&#10;Keywords: pioneers, wolf, indian, jungle, hunting, prairie, hunter, lascar, pack, forest</title>
-    <circle cx="0" cy="0" r="16.7" fill="none" stroke="#4F46E5" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="14.2" fill="url(#grad_facet_13)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
-    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F23</text>
-    <text x="13.0" y="21.0" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Endymion &amp; Forest Epics</text>
-    <text x="13.0" y="33.0" font-size="9" font-weight="500" fill="#C7D2FE" text-anchor="start">1.26% <tspan fill="#94A3B8">(27% M13)</tspan></text>
+  <!-- Facet 14 -->
+  <g class="facet-node" data-macro-id="2" data-facet-id="14" transform="translate(438.2, 1330.5)">
+    <title>Facet 14: Dialect &amp; Vernacular Speech&#10;Parent Macro 2: Dialect, Oral Ballad &amp; Vernacular Speech&#10;Corpus Prior Pr: 2.03% (102 poems)&#10;Conditional in Macro: 20.5%&#10;Keywords: huh, jes, wen, aint, hyeah, lak, dis, wid, fom, roun</title>
+    <circle cx="0" cy="0" r="20.5" fill="none" stroke="#B45309" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="18.0" fill="url(#grad_facet_2)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F14</text>
+    <text x="23.8" y="13.6" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Dialect &amp; Vernacular Speech</text>
+    <text x="23.8" y="25.6" font-size="9" font-weight="500" fill="#FDE68A" text-anchor="start">2.03% <tspan fill="#94A3B8">(21% M2)</tspan></text>
   </g>
   <!-- Facet 34 -->
-  <g class="facet-node" data-macro-id="13" data-facet-id="34" transform="translate(1047.0, 714.9)">
-    <title>Facet 34: Ideal Light &amp; Sublime Spirit&#10;Parent Macro 13: Macro Pillar 13: Road / Pioneers / Alps&#10;Corpus Prior Pr: 1.12% (120 poems)&#10;Conditional in Macro: 24.0%&#10;Keywords: alps, mountain, alpine, torrent, appelle, peaks, white alps, rocks, rock, snows</title>
-    <circle cx="0" cy="0" r="15.9" fill="none" stroke="#4F46E5" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="13.4" fill="url(#grad_facet_13)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+  <g class="facet-node" data-macro-id="2" data-facet-id="34" transform="translate(298.1, 1432.3)">
+    <title>Facet 34: christmas / hah / belle&#10;Parent Macro 2: Dialect, Oral Ballad &amp; Vernacular Speech&#10;Corpus Prior Pr: 1.27% (127 poems)&#10;Conditional in Macro: 12.8%&#10;Keywords: christmas, hah, belle, lullaby, cat, alack welladay, mew, dye, est belle, quelle est</title>
+    <circle cx="0" cy="0" r="16.7" fill="none" stroke="#B45309" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="14.2" fill="url(#grad_facet_2)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
     <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F34</text>
-    <text x="-17.3" y="15.6" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Ideal Light &amp; Sublime Spirit</text>
-    <text x="-17.3" y="27.6" font-size="9" font-weight="500" fill="#C7D2FE" text-anchor="end">1.12% <tspan fill="#94A3B8">(24% M13)</tspan></text>
+    <text x="2.3" y="25.1" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">christmas / hah / belle</text>
+    <text x="2.3" y="37.1" font-size="9" font-weight="500" fill="#FDE68A" text-anchor="start">1.27% <tspan fill="#94A3B8">(13% M2)</tspan></text>
+  </g>
+  <!-- Facet 43 -->
+  <g class="facet-node" data-macro-id="2" data-facet-id="43" transform="translate(139.9, 1361.8)">
+    <title>Facet 43: juans / theres / slight&#10;Parent Macro 2: Dialect, Oral Ballad &amp; Vernacular Speech&#10;Corpus Prior Pr: 1.51% (125 poems)&#10;Conditional in Macro: 15.3%&#10;Keywords: juans, theres, slight, julia, seemd, present, doubt, turnd, dont, ive</title>
+    <circle cx="0" cy="0" r="18.0" fill="none" stroke="#B45309" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="15.5" fill="url(#grad_facet_2)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F43</text>
+    <text x="-19.0" y="16.8" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">juans / theres / slight</text>
+    <text x="-19.0" y="28.8" font-size="9" font-weight="500" fill="#FDE68A" text-anchor="end">1.51% <tspan fill="#94A3B8">(15% M2)</tspan></text>
+  </g>
+  <!-- Facet 54 -->
+  <g class="facet-node" data-macro-id="2" data-facet-id="54" transform="translate(121.8, 1189.5)">
+    <title>Facet 54: Dialect &amp; Vernacular Speech&#10;Parent Macro 2: Dialect, Oral Ballad &amp; Vernacular Speech&#10;Corpus Prior Pr: 1.67% (48 poems)&#10;Conditional in Macro: 17.0%&#10;Keywords: wen, wid, hyeah, possum, des, fom, hit, hits, deys, thoo</title>
+    <circle cx="0" cy="0" r="18.8" fill="none" stroke="#B45309" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="16.3" fill="url(#grad_facet_2)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F54</text>
+    <text x="-22.2" y="-6.9" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Dialect &amp; Vernacular Speech</text>
+    <text x="-22.2" y="5.1" font-size="9" font-weight="500" fill="#FDE68A" text-anchor="end">1.67% <tspan fill="#94A3B8">(17% M2)</tspan></text>
+  </g>
+  <!-- Facet 55 -->
+  <g class="facet-node" data-macro-id="2" data-facet-id="55" transform="translate(261.9, 1087.7)">
+    <title>Facet 55: Dialect &amp; Vernacular Speech&#10;Parent Macro 2: Dialect, Oral Ballad &amp; Vernacular Speech&#10;Corpus Prior Pr: 1.80% (81 poems)&#10;Conditional in Macro: 18.2%&#10;Keywords: pooh, dont, wus, brer, brian, bopeep, herd, hes, thats, boy blue</title>
+    <circle cx="0" cy="0" r="19.5" fill="none" stroke="#B45309" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="17.0" fill="url(#grad_facet_2)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F55</text>
+    <text x="-2.6" y="-21.8" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Dialect &amp; Vernacular Speech</text>
+    <text x="-2.6" y="-9.8" font-size="9" font-weight="500" fill="#FDE68A" text-anchor="end">1.80% <tspan fill="#94A3B8">(18% M2)</tspan></text>
+  </g>
+  <!-- Facet 33 -->
+  <g class="facet-node" data-macro-id="3" data-facet-id="33" transform="translate(504.8, 269.3)">
+    <title>Facet 33: pro / vit / ans&#10;Parent Macro 3: Classical Myth &amp; Legendary Drama&#10;Corpus Prior Pr: 1.34% (88 poems)&#10;Conditional in Macro: 17.3%&#10;Keywords: pro, vit, ans, mon, constance, een, exit, anselmo, italy, sicilians</title>
+    <circle cx="0" cy="0" r="17.1" fill="none" stroke="#F97316" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="14.6" fill="url(#grad_facet_3)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F33</text>
+    <text x="18.3" y="-10.3" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">pro / vit / ans</text>
+    <text x="18.3" y="1.7" font-size="9" font-weight="500" fill="#FDBA74" text-anchor="start">1.34% <tspan fill="#94A3B8">(17% M3)</tspan></text>
+  </g>
+  <!-- Facet 36 -->
+  <g class="facet-node" data-macro-id="3" data-facet-id="36" transform="translate(504.8, 450.7)">
+    <title>Facet 36: Classical Myth &amp; Legendary Drama&#10;Parent Macro 3: Classical Myth &amp; Legendary Drama&#10;Corpus Prior Pr: 1.76% (58 poems)&#10;Conditional in Macro: 22.7%&#10;Keywords: beatrice, lucretia, rome, giacomo, bernardo, enter, judge, claudius, roman, exit</title>
+    <circle cx="0" cy="0" r="19.3" fill="none" stroke="#F97316" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="16.8" fill="url(#grad_facet_3)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F36</text>
+    <text x="20.0" y="17.6" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Classical Myth &amp; Legendary Drama</text>
+    <text x="20.0" y="29.6" font-size="9" font-weight="500" fill="#FDBA74" text-anchor="start">1.76% <tspan fill="#94A3B8">(23% M3)</tspan></text>
+  </g>
+  <!-- Facet 40 -->
+  <g class="facet-node" data-macro-id="3" data-facet-id="40" transform="translate(332.3, 506.8)">
+    <title>Facet 40: Classical Myth &amp; Legendary Drama&#10;Parent Macro 3: Classical Myth &amp; Legendary Drama&#10;Corpus Prior Pr: 1.46% (110 poems)&#10;Conditional in Macro: 18.8%&#10;Keywords: cyclops, ulysses, attila, silenus, panthea, prometheus, cyprian, asia, chorus, daemon</title>
+    <circle cx="0" cy="0" r="17.8" fill="none" stroke="#F97316" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="15.3" fill="url(#grad_facet_3)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F40</text>
+    <text x="-7.2" y="25.1" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Classical Myth &amp; Legendary Drama</text>
+    <text x="-7.2" y="37.1" font-size="9" font-weight="500" fill="#FDBA74" text-anchor="end">1.46% <tspan fill="#94A3B8">(19% M3)</tspan></text>
+  </g>
+  <!-- Facet 45 -->
+  <g class="facet-node" data-macro-id="3" data-facet-id="45" transform="translate(225.7, 360.0)">
+    <title>Facet 45: Classical Myth &amp; Legendary Drama&#10;Parent Macro 3: Classical Myth &amp; Legendary Drama&#10;Corpus Prior Pr: 1.62% (165 poems)&#10;Conditional in Macro: 20.8%&#10;Keywords: sigurd, brynhild, kings, gudrun, hall, king, sword, nought, deeds, folk</title>
+    <circle cx="0" cy="0" r="18.6" fill="none" stroke="#F97316" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="16.1" fill="url(#grad_facet_3)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F45</text>
+    <text x="-24.1" y="3.0" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Classical Myth &amp; Legendary Drama</text>
+    <text x="-24.1" y="15.0" font-size="9" font-weight="500" fill="#FDBA74" text-anchor="end">1.62% <tspan fill="#94A3B8">(21% M3)</tspan></text>
+  </g>
+  <!-- Facet 52 -->
+  <g class="facet-node" data-macro-id="3" data-facet-id="52" transform="translate(332.3, 213.2)">
+    <title>Facet 52: Classical Myth &amp; Legendary Drama&#10;Parent Macro 3: Classical Myth &amp; Legendary Drama&#10;Corpus Prior Pr: 1.59% (74 poems)&#10;Conditional in Macro: 20.4%&#10;Keywords: lancelot, arthur, king, knight, knights, arthurs, queen, tristram, horse, merlin</title>
+    <circle cx="0" cy="0" r="18.4" fill="none" stroke="#F97316" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="15.9" fill="url(#grad_facet_3)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F52</text>
+    <text x="-7.4" y="-19.8" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Classical Myth &amp; Legendary Drama</text>
+    <text x="-7.4" y="-7.8" font-size="9" font-weight="500" fill="#FDBA74" text-anchor="end">1.59% <tspan fill="#94A3B8">(20% M3)</tspan></text>
+  </g>
+  <!-- Facet 8 -->
+  <g class="facet-node" data-macro-id="4" data-facet-id="8" transform="translate(357.3, 655.7)">
+    <title>Facet 8: poverty / riches / wealth&#10;Parent Macro 4: Faith, Mortality &amp; Spiritual Reflection&#10;Corpus Prior Pr: 2.22% (176 poems)&#10;Conditional in Macro: 15.2%&#10;Keywords: poverty, riches, wealth, price, heir, sum, gain, diamonds, valentines, advance</title>
+    <circle cx="0" cy="0" r="21.3" fill="none" stroke="#9333EA" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="18.8" fill="url(#grad_facet_4)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">F8</text>
+    <text x="21.7" y="-12.8" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">poverty / riches / wealth</text>
+    <text x="21.7" y="-0.8" font-size="9" font-weight="500" fill="#E9D5FF" text-anchor="start">2.22% <tspan fill="#94A3B8">(15% M4)</tspan></text>
+  </g>
+  <!-- Facet 18 -->
+  <g class="facet-node" data-macro-id="4" data-facet-id="18" transform="translate(387.4, 821.7)">
+    <title>Facet 18: moses / laud / lord&#10;Parent Macro 4: Faith, Mortality &amp; Spiritual Reflection&#10;Corpus Prior Pr: 1.95% (216 poems)&#10;Conditional in Macro: 13.4%&#10;Keywords: moses, laud, lord, hell, work, curse, hebrew, god, citizen, labour</title>
+    <circle cx="0" cy="0" r="20.2" fill="none" stroke="#9333EA" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="17.7" fill="url(#grad_facet_4)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F18</text>
+    <text x="24.7" y="9.8" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">moses / laud / lord</text>
+    <text x="24.7" y="21.8" font-size="9" font-weight="500" fill="#E9D5FF" text-anchor="start">1.95% <tspan fill="#94A3B8">(13% M4)</tspan></text>
+  </g>
+  <!-- Facet 20 -->
+  <g class="facet-node" data-macro-id="4" data-facet-id="20" transform="translate(276.4, 948.8)">
+    <title>Facet 20: Faith, Grief &amp; Mortality&#10;Parent Macro 4: Faith, Mortality &amp; Spiritual Reflection&#10;Corpus Prior Pr: 1.74% (119 poems)&#10;Conditional in Macro: 12.0%&#10;Keywords: grave, tomb, heaven, known memory, dead, lapis, numb, living, living dying, buried</title>
+    <circle cx="0" cy="0" r="19.2" fill="none" stroke="#9333EA" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="16.7" fill="url(#grad_facet_4)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F20</text>
+    <text x="9.7" y="25.7" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Faith, Grief &amp; Mortality</text>
+    <text x="9.7" y="37.7" font-size="9" font-weight="500" fill="#E9D5FF" text-anchor="start">1.74% <tspan fill="#94A3B8">(12% M4)</tspan></text>
+  </g>
+  <!-- Facet 29 -->
+  <g class="facet-node" data-macro-id="4" data-facet-id="29" transform="translate(107.9, 941.2)">
+    <title>Facet 29: Faith, Grief &amp; Mortality&#10;Parent Macro 4: Faith, Mortality &amp; Spiritual Reflection&#10;Corpus Prior Pr: 2.22% (319 poems)&#10;Conditional in Macro: 15.3%&#10;Keywords: faith, christ, fear, god, tears, sate, human, hast, truth, lips</title>
+    <circle cx="0" cy="0" r="21.3" fill="none" stroke="#9333EA" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="18.8" fill="url(#grad_facet_4)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">F29</text>
+    <text x="-12.7" y="26.6" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Faith, Grief &amp; Mortality</text>
+    <text x="-12.7" y="38.6" font-size="9" font-weight="500" fill="#E9D5FF" text-anchor="end">2.22% <tspan fill="#94A3B8">(15% M4)</tspan></text>
+  </g>
+  <!-- Facet 30 -->
+  <g class="facet-node" data-macro-id="4" data-facet-id="30" transform="translate(8.7, 804.7)">
+    <title>Facet 30: announce / strength / hunger&#10;Parent Macro 4: Faith, Mortality &amp; Spiritual Reflection&#10;Corpus Prior Pr: 2.36% (169 poems)&#10;Conditional in Macro: 16.2%&#10;Keywords: announce, strength, hunger, afflicted, law, laws, rob, roy, camerado, rob roy</title>
+    <circle cx="0" cy="0" r="21.9" fill="none" stroke="#9333EA" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="19.4" fill="url(#grad_facet_4)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">F30</text>
+    <text x="-27.0" y="7.9" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">announce / strength / hunger</text>
+    <text x="-27.0" y="19.9" font-size="9" font-weight="500" fill="#E9D5FF" text-anchor="end">2.36% <tspan fill="#94A3B8">(16% M4)</tspan></text>
+  </g>
+  <!-- Facet 31 -->
+  <g class="facet-node" data-macro-id="4" data-facet-id="31" transform="translate(53.6, 642.1)">
+    <title>Facet 31: road / endor / journeyers&#10;Parent Macro 4: Faith, Mortality &amp; Spiritual Reflection&#10;Corpus Prior Pr: 1.54% (185 poems)&#10;Conditional in Macro: 10.6%&#10;Keywords: road, endor, journeyers, provided, cities, past, law, eternal, limitless, future</title>
+    <circle cx="0" cy="0" r="18.2" fill="none" stroke="#9333EA" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="15.7" fill="url(#grad_facet_4)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F31</text>
+    <text x="-17.8" y="-12.6" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">road / endor / journeyers</text>
+    <text x="-17.8" y="-0.6" font-size="9" font-weight="500" fill="#E9D5FF" text-anchor="end">1.54% <tspan fill="#94A3B8">(11% M4)</tspan></text>
+  </g>
+  <!-- Facet 37 -->
+  <g class="facet-node" data-macro-id="4" data-facet-id="37" transform="translate(208.7, 575.8)">
+    <title>Facet 37: immortality / prudence / surely die&#10;Parent Macro 4: Faith, Mortality &amp; Spiritual Reflection&#10;Corpus Prior Pr: 2.52% (75 poems)&#10;Conditional in Macro: 17.3%&#10;Keywords: immortality, prudence, surely die, deity, vitality, immortal, indirect, death, satisfies, die</title>
+    <circle cx="0" cy="0" r="22.6" fill="none" stroke="#9333EA" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="20.1" fill="url(#grad_facet_4)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">F37</text>
+    <text x="1.3" y="-25.0" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">immortality / prudence / surely die</text>
+    <text x="1.3" y="-13.0" font-size="9" font-weight="500" fill="#E9D5FF" text-anchor="start">2.52% <tspan fill="#94A3B8">(17% M4)</tspan></text>
+  </g>
+  <!-- Facet 4 -->
+  <g class="facet-node" data-macro-id="5" data-facet-id="4" transform="translate(1225.5, 193.3)">
+    <title>Facet 4: War &amp; National Liberty&#10;Parent Macro 5: War, Abolition &amp; American Liberty&#10;Corpus Prior Pr: 1.84% (298 poems)&#10;Conditional in Macro: 30.8%&#10;Keywords: elm, gon, soldiers, pioneers, soldier, battle, war, brave, march, flag</title>
+    <circle cx="0" cy="0" r="19.6" fill="none" stroke="#84CC16" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="17.1" fill="url(#grad_facet_5)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F4</text>
+    <text x="20.3" y="-11.8" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">War &amp; National Liberty</text>
+    <text x="20.3" y="0.2" font-size="9" font-weight="500" fill="#BEF264" text-anchor="start">1.84% <tspan fill="#94A3B8">(31% M5)</tspan></text>
+  </g>
+  <!-- Facet 22 -->
+  <g class="facet-node" data-macro-id="5" data-facet-id="22" transform="translate(1133.6, 399.7)">
+    <title>Facet 22: War &amp; National Liberty&#10;Parent Macro 5: War, Abolition &amp; American Liberty&#10;Corpus Prior Pr: 1.85% (100 poems)&#10;Conditional in Macro: 31.0%&#10;Keywords: freedoms, freedom, slavery, carolina, hamilton, states, burr, slave, massachusetts, pennsylvania</title>
+    <circle cx="0" cy="0" r="19.7" fill="none" stroke="#84CC16" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="17.2" fill="url(#grad_facet_5)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F22</text>
+    <text x="2.6" y="28.1" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">War &amp; National Liberty</text>
+    <text x="2.6" y="40.1" font-size="9" font-weight="500" fill="#BEF264" text-anchor="start">1.85% <tspan fill="#94A3B8">(31% M5)</tspan></text>
+  </g>
+  <!-- Facet 41 -->
+  <g class="facet-node" data-macro-id="5" data-facet-id="41" transform="translate(1000.9, 217.0)">
+    <title>Facet 41: spoon river / saloons / judge&#10;Parent Macro 5: War, Abolition &amp; American Liberty&#10;Corpus Prior Pr: 2.28% (55 poems)&#10;Conditional in Macro: 38.2%&#10;Keywords: spoon river, spoon, river, saloons, judge, rev, kinsey, sentence, courthouse, elected</title>
+    <circle cx="0" cy="0" r="21.6" fill="none" stroke="#84CC16" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="19.1" fill="url(#grad_facet_5)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">F41</text>
+    <text x="-24.7" y="-8.0" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">spoon river / saloons / judge</text>
+    <text x="-24.7" y="4.0" font-size="9" font-weight="500" fill="#BEF264" text-anchor="end">2.28% <tspan fill="#94A3B8">(38% M5)</tspan></text>
+  </g>
+  <!-- Facet 6 -->
+  <g class="facet-node" data-macro-id="6" data-facet-id="6" transform="translate(2319.9, 258.3)">
+    <title>Facet 6: Night, Stars &amp; Dreams&#10;Parent Macro 6: Romantic Love &amp; Domestic Relations&#10;Corpus Prior Pr: 2.38% (220 poems)&#10;Conditional in Macro: 24.0%&#10;Keywords: osseo, twilight, evening, sunset, sun, star, elfin, stars, sky, dawn</title>
+    <circle cx="0" cy="0" r="22.0" fill="none" stroke="#10B981" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="19.5" fill="url(#grad_facet_6)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">F6</text>
+    <text x="22.2" y="-13.2" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Night, Stars &amp; Dreams</text>
+    <text x="22.2" y="-1.2" font-size="9" font-weight="500" fill="#6EE7B7" text-anchor="start">2.38% <tspan fill="#94A3B8">(24% M6)</tspan></text>
+  </g>
+  <!-- Facet 9 -->
+  <g class="facet-node" data-macro-id="6" data-facet-id="9" transform="translate(2338.0, 430.4)">
+    <title>Facet 9: Night, Stars &amp; Dreams&#10;Parent Macro 6: Romantic Love &amp; Domestic Relations&#10;Corpus Prior Pr: 1.67% (260 poems)&#10;Conditional in Macro: 16.8%&#10;Keywords: sleep, dream, dreams, vigil, sleep comes, night, dreamed, dong, wake, comes soothe</title>
+    <circle cx="0" cy="0" r="18.8" fill="none" stroke="#10B981" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="16.3" fill="url(#grad_facet_6)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F9</text>
+    <text x="22.2" y="12.9" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Night, Stars &amp; Dreams</text>
+    <text x="22.2" y="24.9" font-size="9" font-weight="500" fill="#6EE7B7" text-anchor="start">1.67% <tspan fill="#94A3B8">(17% M6)</tspan></text>
+  </g>
+  <!-- Facet 16 -->
+  <g class="facet-node" data-macro-id="6" data-facet-id="16" transform="translate(2198.1, 532.0)">
+    <title>Facet 16: moon / robartes / laughing water&#10;Parent Macro 6: Romantic Love &amp; Domestic Relations&#10;Corpus Prior Pr: 1.49% (141 poems)&#10;Conditional in Macro: 15.0%&#10;Keywords: moon, robartes, moons, laughing water, moonlight, street lamp, dacotahs, minnehaha, geraniums, lamp</title>
+    <circle cx="0" cy="0" r="17.9" fill="none" stroke="#10B981" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="15.4" fill="url(#grad_facet_6)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F16</text>
+    <text x="2.4" y="26.3" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">moon / robartes / laughing water</text>
+    <text x="2.4" y="38.3" font-size="9" font-weight="500" fill="#6EE7B7" text-anchor="start">1.49% <tspan fill="#94A3B8">(15% M6)</tspan></text>
+  </g>
+  <!-- Facet 24 -->
+  <g class="facet-node" data-macro-id="6" data-facet-id="24" transform="translate(2040.1, 461.7)">
+    <title>Facet 24: files / door / red heat&#10;Parent Macro 6: Romantic Love &amp; Domestic Relations&#10;Corpus Prior Pr: 1.23% (284 poems)&#10;Conditional in Macro: 12.4%&#10;Keywords: files, door, red heat, white heat, room, house, human, heat, shadow, ghosts</title>
+    <circle cx="0" cy="0" r="16.5" fill="none" stroke="#10B981" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="14.0" fill="url(#grad_facet_6)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F24</text>
+    <text x="-17.8" y="15.9" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">files / door / red heat</text>
+    <text x="-17.8" y="27.9" font-size="9" font-weight="500" fill="#6EE7B7" text-anchor="end">1.23% <tspan fill="#94A3B8">(12% M6)</tspan></text>
+  </g>
+  <!-- Facet 46 -->
+  <g class="facet-node" data-macro-id="6" data-facet-id="46" transform="translate(2022.0, 289.6)">
+    <title>Facet 46: chimney / smell / rain&#10;Parent Macro 6: Romantic Love &amp; Domestic Relations&#10;Corpus Prior Pr: 1.54% (114 poems)&#10;Conditional in Macro: 15.6%&#10;Keywords: chimney, smell, rain, wattle, urban, raindrops, vacant lots, kaw, sky, snow</title>
+    <circle cx="0" cy="0" r="18.2" fill="none" stroke="#10B981" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="15.7" fill="url(#grad_facet_6)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F46</text>
+    <text x="-21.6" y="-6.6" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">chimney / smell / rain</text>
+    <text x="-21.6" y="5.4" font-size="9" font-weight="500" fill="#6EE7B7" text-anchor="end">1.54% <tspan fill="#94A3B8">(16% M6)</tspan></text>
+  </g>
+  <!-- Facet 49 -->
+  <g class="facet-node" data-macro-id="6" data-facet-id="49" transform="translate(2161.9, 188.0)">
+    <title>Facet 49: Night, Stars &amp; Dreams&#10;Parent Macro 6: Romantic Love &amp; Domestic Relations&#10;Corpus Prior Pr: 1.60% (74 poems)&#10;Conditional in Macro: 16.1%&#10;Keywords: star, stars, melchior, lens, avowed, starfire, candle, orion, beams, sun</title>
+    <circle cx="0" cy="0" r="18.5" fill="none" stroke="#10B981" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="16.0" fill="url(#grad_facet_6)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F49</text>
+    <text x="-2.5" y="-20.9" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Night, Stars &amp; Dreams</text>
+    <text x="-2.5" y="-8.9" font-size="9" font-weight="500" fill="#6EE7B7" text-anchor="end">1.60% <tspan fill="#94A3B8">(16% M6)</tspan></text>
+  </g>
+  <!-- Facet 19 -->
+  <g class="facet-node" data-macro-id="7" data-facet-id="19" transform="translate(2136.4, 913.6)">
+    <title>Facet 19: Birds &amp; Avian Song&#10;Parent Macro 7: Song, Music &amp; Lament&#10;Corpus Prior Pr: 1.55% (120 poems)&#10;Conditional in Macro: 48.9%&#10;Keywords: bird, birds, nest, robin, mockingbird, blackbird, ducks, sparrows, robins, caged</title>
+    <circle cx="0" cy="0" r="18.2" fill="none" stroke="#0284C7" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="15.7" fill="url(#grad_facet_7)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F19</text>
+    <text x="-16.8" y="19.8" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Birds &amp; Avian Song</text>
+    <text x="-16.8" y="31.8" font-size="9" font-weight="500" fill="#7DD3FC" text-anchor="end">1.55% <tspan fill="#94A3B8">(49% M7)</tspan></text>
+  </g>
+  <!-- Facet 28 -->
+  <g class="facet-node" data-macro-id="7" data-facet-id="28" transform="translate(2136.4, 746.4)">
+    <title>Facet 28: Flowers &amp; Garden Imagery&#10;Parent Macro 7: Song, Music &amp; Lament&#10;Corpus Prior Pr: 1.63% (70 poems)&#10;Conditional in Macro: 51.1%&#10;Keywords: bee, bees, butterfly, butterflies, clover, wasp, honey, sharpe, caterpillar, fuzz</title>
+    <circle cx="0" cy="0" r="18.6" fill="none" stroke="#0284C7" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="16.1" fill="url(#grad_facet_7)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F28</text>
+    <text x="-17.1" y="-14.1" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Flowers &amp; Garden Imagery</text>
+    <text x="-17.1" y="-2.1" font-size="9" font-weight="500" fill="#7DD3FC" text-anchor="end">1.63% <tspan fill="#94A3B8">(51% M7)</tspan></text>
+  </g>
+  <!-- Facet 1 -->
+  <g class="facet-node" data-macro-id="8" data-facet-id="1" transform="translate(2400.7, 1177.8)">
+    <title>Facet 1: Seasons &amp; Landscape&#10;Parent Macro 8: Sonnets &amp; Poetic Art&#10;Corpus Prior Pr: 2.20% (288 poems)&#10;Conditional in Macro: 19.7%&#10;Keywords: spring, winter, summer, april, autumn, year, snow, june, seasons, birds</title>
+    <circle cx="0" cy="0" r="21.2" fill="none" stroke="#0D9488" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="18.7" fill="url(#grad_facet_8)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">F1</text>
+    <text x="21.6" y="-12.7" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Seasons &amp; Landscape</text>
+    <text x="21.6" y="-0.7" font-size="9" font-weight="500" fill="#5EEAD4" text-anchor="start">2.20% <tspan fill="#94A3B8">(20% M8)</tspan></text>
+  </g>
+  <!-- Facet 10 -->
+  <g class="facet-node" data-macro-id="8" data-facet-id="10" transform="translate(2418.8, 1350.7)">
+    <title>Facet 10: marmion / green / endymion&#10;Parent Macro 8: Sonnets &amp; Poetic Art&#10;Corpus Prior Pr: 2.08% (320 poems)&#10;Conditional in Macro: 18.6%&#10;Keywords: marmion, green, endymion, leaves, summer, hills, forest, blue, clare, kelpie</title>
+    <circle cx="0" cy="0" r="20.7" fill="none" stroke="#0D9488" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="18.2" fill="url(#grad_facet_8)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">F10</text>
+    <text x="24.0" y="13.7" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">marmion / green / endymion</text>
+    <text x="24.0" y="25.7" font-size="9" font-weight="500" fill="#5EEAD4" text-anchor="start">2.08% <tspan fill="#94A3B8">(19% M8)</tspan></text>
+  </g>
+  <!-- Facet 11 -->
+  <g class="facet-node" data-macro-id="8" data-facet-id="11" transform="translate(2278.2, 1452.9)">
+    <title>Facet 11: laura / lizzie / fruit&#10;Parent Macro 8: Sonnets &amp; Poetic Art&#10;Corpus Prior Pr: 1.95% (134 poems)&#10;Conditional in Macro: 17.4%&#10;Keywords: laura, lizzie, fruit, apples, grapes, kings daughter, peach, goblin, figs, garden</title>
+    <circle cx="0" cy="0" r="20.2" fill="none" stroke="#0D9488" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="17.7" fill="url(#grad_facet_8)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F11</text>
+    <text x="2.7" y="28.5" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">laura / lizzie / fruit</text>
+    <text x="2.7" y="40.5" font-size="9" font-weight="500" fill="#5EEAD4" text-anchor="start">1.95% <tspan fill="#94A3B8">(17% M8)</tspan></text>
+  </g>
+  <!-- Facet 17 -->
+  <g class="facet-node" data-macro-id="8" data-facet-id="17" transform="translate(2119.3, 1382.2)">
+    <title>Facet 17: tap / evangeline / tree&#10;Parent Macro 8: Sonnets &amp; Poetic Art&#10;Corpus Prior Pr: 1.49% (124 poems)&#10;Conditional in Macro: 13.3%&#10;Keywords: tap, evangeline, tree, wolf, trees, basil, gabriel, acadian, oak, village</title>
+    <circle cx="0" cy="0" r="17.9" fill="none" stroke="#0D9488" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="15.4" fill="url(#grad_facet_8)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F17</text>
+    <text x="-19.0" y="16.8" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">tap / evangeline / tree</text>
+    <text x="-19.0" y="28.8" font-size="9" font-weight="500" fill="#5EEAD4" text-anchor="end">1.49% <tspan fill="#94A3B8">(13% M8)</tspan></text>
+  </g>
+  <!-- Facet 25 -->
+  <g class="facet-node" data-macro-id="8" data-facet-id="25" transform="translate(2101.2, 1209.3)">
+    <title>Facet 25: Seasons &amp; Landscape&#10;Parent Macro 8: Sonnets &amp; Poetic Art&#10;Corpus Prior Pr: 1.85% (168 poems)&#10;Conditional in Macro: 16.5%&#10;Keywords: wind, rain, kind wind, thunder, lightning, winds, wind sad, wanderest, swing, andrew</title>
+    <circle cx="0" cy="0" r="19.7" fill="none" stroke="#0D9488" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="17.2" fill="url(#grad_facet_8)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F25</text>
+    <text x="-23.0" y="-7.2" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Seasons &amp; Landscape</text>
+    <text x="-23.0" y="4.8" font-size="9" font-weight="500" fill="#5EEAD4" text-anchor="end">1.85% <tspan fill="#94A3B8">(16% M8)</tspan></text>
+  </g>
+  <!-- Facet 42 -->
+  <g class="facet-node" data-macro-id="8" data-facet-id="42" transform="translate(2241.8, 1107.1)">
+    <title>Facet 42: paupukkeewis / hiawatha / duke&#10;Parent Macro 8: Sonnets &amp; Poetic Art&#10;Corpus Prior Pr: 1.61% (97 poems)&#10;Conditional in Macro: 14.4%&#10;Keywords: paupukkeewis, hiawatha, duke, hunting, jacynth, jungle, chibiabos, mondamin, wigwam, elephants</title>
+    <circle cx="0" cy="0" r="18.5" fill="none" stroke="#0D9488" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="16.0" fill="url(#grad_facet_8)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F42</text>
+    <text x="-2.5" y="-20.9" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">paupukkeewis / hiawatha / duke</text>
+    <text x="-2.5" y="-8.9" font-size="9" font-weight="500" fill="#5EEAD4" text-anchor="end">1.61% <tspan fill="#94A3B8">(14% M8)</tspan></text>
+  </g>
+  <!-- Facet 5 -->
+  <g class="facet-node" data-macro-id="9" data-facet-id="5" transform="translate(1835.4, 157.1)">
+    <title>Facet 5: Flowers &amp; Garden Imagery&#10;Parent Macro 9: Flowers, Gardens &amp; Natural Imagery&#10;Corpus Prior Pr: 2.02% (240 poems)&#10;Conditional in Macro: 16.9%&#10;Keywords: roses, rose, sings roses, rose thats, garden, bird sings, red rose, flower, rose white, lily</title>
+    <circle cx="0" cy="0" r="20.5" fill="none" stroke="#D946EF" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="18.0" fill="url(#grad_facet_9)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F5</text>
+    <text x="21.0" y="-12.3" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Flowers &amp; Garden Imagery</text>
+    <text x="21.0" y="-0.3" font-size="9" font-weight="500" fill="#F5D0FE" text-anchor="start">2.02% <tspan fill="#94A3B8">(17% M9)</tspan></text>
+  </g>
+  <!-- Facet 7 -->
+  <g class="facet-node" data-macro-id="9" data-facet-id="7" transform="translate(1865.2, 321.1)">
+    <title>Facet 7: Love &amp; Family Relations&#10;Parent Macro 9: Flowers, Gardens &amp; Natural Imagery&#10;Corpus Prior Pr: 2.35% (306 poems)&#10;Conditional in Macro: 19.6%&#10;Keywords: loves, love, kiss, love speak, lips, love loves, lover, lovers, kisses, beloved</title>
+    <circle cx="0" cy="0" r="21.9" fill="none" stroke="#D946EF" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="19.4" fill="url(#grad_facet_9)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">F7</text>
+    <text x="26.4" y="10.3" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Love &amp; Family Relations</text>
+    <text x="26.4" y="22.3" font-size="9" font-weight="500" fill="#F5D0FE" text-anchor="start">2.35% <tspan fill="#94A3B8">(20% M9)</tspan></text>
+  </g>
+  <!-- Facet 27 -->
+  <g class="facet-node" data-macro-id="9" data-facet-id="27" transform="translate(1755.5, 446.6)">
+    <title>Facet 27: celia / geraint / enid&#10;Parent Macro 9: Flowers, Gardens &amp; Natural Imagery&#10;Corpus Prior Pr: 1.56% (243 poems)&#10;Conditional in Macro: 13.0%&#10;Keywords: celia, geraint, enid, mary, deaf, lazarus, lady, dame, martha, woman</title>
+    <circle cx="0" cy="0" r="18.3" fill="none" stroke="#D946EF" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="15.8" fill="url(#grad_facet_9)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F27</text>
+    <text x="9.3" y="24.9" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">celia / geraint / enid</text>
+    <text x="9.3" y="36.9" font-size="9" font-weight="500" fill="#F5D0FE" text-anchor="start">1.56% <tspan fill="#94A3B8">(13% M9)</tspan></text>
+  </g>
+  <!-- Facet 39 -->
+  <g class="facet-node" data-macro-id="9" data-facet-id="39" transform="translate(1589.0, 439.1)">
+    <title>Facet 39: africa / akbar / hastens&#10;Parent Macro 9: Flowers, Gardens &amp; Natural Imagery&#10;Corpus Prior Pr: 1.83% (89 poems)&#10;Conditional in Macro: 15.3%&#10;Keywords: africa, akbar, hastens, reptile, love south, drags, reach land, south, mistress, persistence</title>
+    <circle cx="0" cy="0" r="19.6" fill="none" stroke="#D946EF" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="17.1" fill="url(#grad_facet_9)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F39</text>
+    <text x="-11.9" y="25.1" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">africa / akbar / hastens</text>
+    <text x="-11.9" y="37.1" font-size="9" font-weight="500" fill="#F5D0FE" text-anchor="end">1.83% <tspan fill="#94A3B8">(15% M9)</tspan></text>
+  </g>
+  <!-- Facet 44 -->
+  <g class="facet-node" data-macro-id="9" data-facet-id="44" transform="translate(1491.0, 304.3)">
+    <title>Facet 44: Love &amp; Family Relations&#10;Parent Macro 9: Flowers, Gardens &amp; Natural Imagery&#10;Corpus Prior Pr: 1.43% (143 poems)&#10;Conditional in Macro: 11.9%&#10;Keywords: mother, child, baby, babe, mothers, father, judas, son, jessie, boy</title>
+    <circle cx="0" cy="0" r="17.6" fill="none" stroke="#D946EF" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="15.1" fill="url(#grad_facet_9)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F44</text>
+    <text x="-22.7" y="7.1" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Love &amp; Family Relations</text>
+    <text x="-22.7" y="19.1" font-size="9" font-weight="500" fill="#F5D0FE" text-anchor="end">1.43% <tspan fill="#94A3B8">(12% M9)</tspan></text>
+  </g>
+  <!-- Facet 47 -->
+  <g class="facet-node" data-macro-id="9" data-facet-id="47" transform="translate(1535.3, 143.6)">
+    <title>Facet 47: lady pain / mea / beauty&#10;Parent Macro 9: Flowers, Gardens &amp; Natural Imagery&#10;Corpus Prior Pr: 1.56% (148 poems)&#10;Conditional in Macro: 13.0%&#10;Keywords: lady pain, mea, beauty, unfolded, virtue, hair, lady, human, dolores, lips</title>
+    <circle cx="0" cy="0" r="18.3" fill="none" stroke="#D946EF" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="15.8" fill="url(#grad_facet_9)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F47</text>
+    <text x="-17.9" y="-12.7" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">lady pain / mea / beauty</text>
+    <text x="-17.9" y="-0.7" font-size="9" font-weight="500" fill="#F5D0FE" text-anchor="end">1.56% <tspan fill="#94A3B8">(13% M9)</tspan></text>
+  </g>
+  <!-- Facet 48 -->
+  <g class="facet-node" data-macro-id="9" data-facet-id="48" transform="translate(1688.6, 78.1)">
+    <title>Facet 48: baby / pierrot / motherhood&#10;Parent Macro 9: Flowers, Gardens &amp; Natural Imagery&#10;Corpus Prior Pr: 1.25% (70 poems)&#10;Conditional in Macro: 10.4%&#10;Keywords: baby, pierrot, motherhood, melampus, motherless, god children, salt, ripple, duet, lisette</title>
+    <circle cx="0" cy="0" r="16.6" fill="none" stroke="#D946EF" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="14.1" fill="url(#grad_facet_9)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F48</text>
+    <text x="1.0" y="-19.1" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">baby / pierrot / motherhood</text>
+    <text x="1.0" y="-7.1" font-size="9" font-weight="500" fill="#F5D0FE" text-anchor="start">1.25% <tspan fill="#94A3B8">(10% M9)</tspan></text>
+  </g>
+  <!-- Facet 3 -->
+  <g class="facet-node" data-macro-id="10" data-facet-id="3" transform="translate(1864.5, 506.0)">
+    <title>Facet 3: Song &amp; Musical Expression&#10;Parent Macro 10: Night, Stars &amp; Dream&#10;Corpus Prior Pr: 1.90% (552 poems)&#10;Conditional in Macro: 12.3%&#10;Keywords: song, music, roderick, sing, douglas, songs, strain, voice, oer, vain</title>
+    <circle cx="0" cy="0" r="19.9" fill="none" stroke="#EC4899" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="17.4" fill="url(#grad_facet_10)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F3</text>
+    <text x="20.6" y="-11.9" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Song &amp; Musical Expression</text>
+    <text x="20.6" y="0.1" font-size="9" font-weight="500" fill="#FBCFE8" text-anchor="start">1.90% <tspan fill="#94A3B8">(12% M10)</tspan></text>
+  </g>
+  <!-- Facet 21 -->
+  <g class="facet-node" data-macro-id="10" data-facet-id="21" transform="translate(1907.5, 655.9)">
+    <title>Facet 21: Faith, Grief &amp; Mortality&#10;Parent Macro 10: Night, Stars &amp; Dream&#10;Corpus Prior Pr: 1.77% (257 poems)&#10;Conditional in Macro: 11.4%&#10;Keywords: sorrow, pain, grief, tears, weep, sad, end mans, friends, mans desire, sorrows</title>
+    <circle cx="0" cy="0" r="19.3" fill="none" stroke="#EC4899" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="16.8" fill="url(#grad_facet_10)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F21</text>
+    <text x="24.8" y="4.7" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Faith, Grief &amp; Mortality</text>
+    <text x="24.8" y="16.7" font-size="9" font-weight="500" fill="#FBCFE8" text-anchor="start">1.77% <tspan fill="#94A3B8">(11% M10)</tspan></text>
+  </g>
+  <!-- Facet 23 -->
+  <g class="facet-node" data-macro-id="10" data-facet-id="23" transform="translate(1844.0, 798.4)">
+    <title>Facet 23: Song &amp; Musical Expression&#10;Parent Macro 10: Night, Stars &amp; Dream&#10;Corpus Prior Pr: 2.39% (132 poems)&#10;Conditional in Macro: 15.4%&#10;Keywords: song, love, loved, song love, songs, love calling, noons, rio verde, penny, poppy</title>
+    <circle cx="0" cy="0" r="22.0" fill="none" stroke="#EC4899" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="19.5" fill="url(#grad_facet_10)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">F23</text>
+    <text x="19.8" y="22.1" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Song &amp; Musical Expression</text>
+    <text x="19.8" y="34.1" font-size="9" font-weight="500" fill="#FBCFE8" text-anchor="start">2.39% <tspan fill="#94A3B8">(15% M10)</tspan></text>
+  </g>
+  <!-- Facet 26 -->
+  <g class="facet-node" data-macro-id="10" data-facet-id="26" transform="translate(1703.8, 866.8)">
+    <title>Facet 26: Birds &amp; Avian Song&#10;Parent Macro 10: Night, Stars &amp; Dream&#10;Corpus Prior Pr: 1.76% (199 poems)&#10;Conditional in Macro: 11.4%&#10;Keywords: bird, nightingale, song, coo, skylark, lark, sing, dove, wings, birds</title>
+    <circle cx="0" cy="0" r="19.3" fill="none" stroke="#EC4899" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="16.8" fill="url(#grad_facet_10)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F26</text>
+    <text x="2.6" y="27.6" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Birds &amp; Avian Song</text>
+    <text x="2.6" y="39.6" font-size="9" font-weight="500" fill="#FBCFE8" text-anchor="start">1.76% <tspan fill="#94A3B8">(11% M10)</tspan></text>
+  </g>
+  <!-- Facet 32 -->
+  <g class="facet-node" data-macro-id="10" data-facet-id="32" transform="translate(1552.5, 829.1)">
+    <title>Facet 32: faustine / mephistopheles / spirit&#10;Parent Macro 10: Night, Stars &amp; Dream&#10;Corpus Prior Pr: 1.71% (324 poems)&#10;Conditional in Macro: 11.0%&#10;Keywords: faustine, mephistopheles, spirit, heaven, darkness, faust, god, spirits, saturn, calm</title>
+    <circle cx="0" cy="0" r="19.0" fill="none" stroke="#EC4899" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="16.5" fill="url(#grad_facet_10)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F32</text>
+    <text x="-13.7" y="23.3" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">faustine / mephistopheles / spirit</text>
+    <text x="-13.7" y="35.3" font-size="9" font-weight="500" fill="#FBCFE8" text-anchor="end">1.71% <tspan fill="#94A3B8">(11% M10)</tspan></text>
+  </g>
+  <!-- Facet 35 -->
+  <g class="facet-node" data-macro-id="10" data-facet-id="35" transform="translate(1460.8, 702.9)">
+    <title>Facet 35: Song &amp; Musical Expression&#10;Parent Macro 10: Night, Stars &amp; Dream&#10;Corpus Prior Pr: 1.52% (217 poems)&#10;Conditional in Macro: 9.8%&#10;Keywords: beelzebub, voice, second voice, spirit, sound, music, sea, voices, loki, lone</title>
+    <circle cx="0" cy="0" r="18.1" fill="none" stroke="#EC4899" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="15.6" fill="url(#grad_facet_10)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F35</text>
+    <text x="-22.7" y="9.5" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Song &amp; Musical Expression</text>
+    <text x="-22.7" y="21.5" font-size="9" font-weight="500" fill="#FBCFE8" text-anchor="end">1.52% <tspan fill="#94A3B8">(10% M10)</tspan></text>
+  </g>
+  <!-- Facet 38 -->
+  <g class="facet-node" data-macro-id="10" data-facet-id="38" transform="translate(1471.7, 547.2)">
+    <title>Facet 38: mountain / hills / river&#10;Parent Macro 10: Night, Stars &amp; Dream&#10;Corpus Prior Pr: 1.50% (218 poems)&#10;Conditional in Macro: 9.7%&#10;Keywords: mountain, hills, river, mountains, wanderer, waters, indian, lascar, land, oer</title>
+    <circle cx="0" cy="0" r="18.0" fill="none" stroke="#EC4899" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="15.5" fill="url(#grad_facet_10)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F38</text>
+    <text x="-21.5" y="-6.6" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">mountain / hills / river</text>
+    <text x="-21.5" y="5.4" font-size="9" font-weight="500" fill="#FBCFE8" text-anchor="end">1.50% <tspan fill="#94A3B8">(10% M10)</tspan></text>
+  </g>
+  <!-- Facet 51 -->
+  <g class="facet-node" data-macro-id="10" data-facet-id="51" transform="translate(1580.0, 435.0)">
+    <title>Facet 51: liza / ringlet / bye&#10;Parent Macro 10: Night, Stars &amp; Dream&#10;Corpus Prior Pr: 1.50% (114 poems)&#10;Conditional in Macro: 9.7%&#10;Keywords: liza, ringlet, bye, dancer, riceswamp, balow, moon, comin moon, lullaby, shuteye</title>
+    <circle cx="0" cy="0" r="18.0" fill="none" stroke="#EC4899" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="15.5" fill="url(#grad_facet_10)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F51</text>
+    <text x="-10.3" y="-18.1" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">liza / ringlet / bye</text>
+    <text x="-10.3" y="-6.1" font-size="9" font-weight="500" fill="#FBCFE8" text-anchor="end">1.50% <tspan fill="#94A3B8">(10% M10)</tspan></text>
+  </g>
+  <!-- Facet 53 -->
+  <g class="facet-node" data-macro-id="10" data-facet-id="53" transform="translate(1735.2, 418.7)">
+    <title>Facet 53: Seasons &amp; Landscape&#10;Parent Macro 10: Night, Stars &amp; Dream&#10;Corpus Prior Pr: 1.43% (200 poems)&#10;Conditional in Macro: 9.3%&#10;Keywords: april, spring, john keats, year thats, june, rain, roses, low lie, summer, sorrow</title>
+    <circle cx="0" cy="0" r="17.6" fill="none" stroke="#EC4899" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="15.1" fill="url(#grad_facet_10)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F53</text>
+    <text x="5.6" y="-19.4" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">Seasons &amp; Landscape</text>
+    <text x="5.6" y="-7.4" font-size="9" font-weight="500" fill="#FBCFE8" text-anchor="start">1.43% <tspan fill="#94A3B8">(9% M10)</tspan></text>
+  </g>
+  <!-- Facet 15 -->
+  <g class="facet-node" data-macro-id="11" data-facet-id="15" transform="translate(1142.4, 1183.4)">
+    <title>Facet 15: Sonnets &amp; Poetic Art&#10;Parent Macro 11: Seasons, Weather &amp; Landscape&#10;Corpus Prior Pr: 1.23% (85 poems)&#10;Conditional in Macro: 100.0%&#10;Keywords: sonnet, dante, poets, meanings, que, amor, sonnets, guido, written age, lyre</title>
+    <circle cx="0" cy="0" r="16.5" fill="none" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="14.0" fill="url(#grad_facet_11)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F15</text>
+    <text x="-7.5" y="23.7" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Sonnets &amp; Poetic Art</text>
+    <text x="-7.5" y="35.7" font-size="9" font-weight="500" fill="#C4B5FD" text-anchor="end">1.23% <tspan fill="#94A3B8">(100% M11)</tspan></text>
   </g>
   <!-- Facet 50 -->
-  <g class="facet-node" data-macro-id="13" data-facet-id="50" transform="translate(1075.1, 537.0)">
-    <title>Facet 50: Wigwam / Pau / Wampum&#10;Parent Macro 13: Macro Pillar 13: Road / Pioneers / Alps&#10;Corpus Prior Pr: 1.04% (40 poems)&#10;Conditional in Macro: 22.5%&#10;Keywords: wigwam, pau, wampum, water, lodge, swat, canoe, doorway, birch, deer</title>
-    <circle cx="0" cy="0" r="15.5" fill="none" stroke="#4F46E5" stroke-width="1" stroke-opacity="0.3"/>
-    <circle cx="0" cy="0" r="13.0" fill="url(#grad_facet_13)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+  <g class="facet-node" data-macro-id="12" data-facet-id="50" transform="translate(1826.7, 1145.0)">
+    <title>Facet 50: bells / peter / clotilde&#10;Parent Macro 12: Birds, Nests &amp; Avian Life&#10;Corpus Prior Pr: 1.09% (49 poems)&#10;Conditional in Macro: 100.0%&#10;Keywords: bells, peter, clotilde, bell, dingdong, ding, chimes, peter bell, devil, dong</title>
+    <circle cx="0" cy="0" r="15.7" fill="none" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="13.2" fill="url(#grad_facet_12)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
     <text x="0" y="4" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">F50</text>
-    <text x="-12.3" y="-14.0" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Wigwam / Pau / Wampum</text>
-    <text x="-12.3" y="-2.0" font-size="9" font-weight="500" fill="#C7D2FE" text-anchor="end">1.04% <tspan fill="#94A3B8">(22% M13)</tspan></text>
+    <text x="17.0" y="15.7" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">bells / peter / clotilde</text>
+    <text x="17.0" y="27.7" font-size="9" font-weight="500" fill="#FCD34D" text-anchor="start">1.09% <tspan fill="#94A3B8">(100% M12)</tspan></text>
+  </g>
+  <!-- Facet 0 -->
+  <g class="facet-node" data-macro-id="13" data-facet-id="0" transform="translate(1052.9, 568.8)">
+    <title>Facet 0: Sea Voyages &amp; Maritime Life&#10;Parent Macro 13: Sea Voyages &amp; Maritime Life&#10;Corpus Prior Pr: 2.62% (493 poems)&#10;Conditional in Macro: 100.0%&#10;Keywords: sea, ship, sail, enoch, ships, shore, tide, annie, boat, lalla</title>
+    <circle cx="0" cy="0" r="23.0" fill="none" stroke="#4F46E5" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="0" cy="0" r="20.5" fill="url(#grad_facet_13)" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9" filter="url(#shadow)"/>
+    <text x="0" y="4" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">F0</text>
+    <text x="-22.9" y="-13.8" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">Sea Voyages &amp; Maritime Life</text>
+    <text x="-22.9" y="-1.8" font-size="9" font-weight="500" fill="#C7D2FE" text-anchor="end">2.62% <tspan fill="#94A3B8">(100% M13)</tspan></text>
   </g>
 </g>
 <g id="macro_nodes">
   <!-- Macro Pillar 1 -->
   <g class="macro-node" data-macro-id="1" transform="translate(640, 830)">
-    <title>Macro Pillar 1: Dialect, Oral Ballad &amp; Vernacular Monologue&#10;Corpus Prior Probability: 3.78% (253 poems)&#10;Facets: 1&#10;Intra-Pillar Cohesion: 1.0000&#10;Nearest Competing Dist: 0.0843&#10;Keywords: sohrab, lalla, rookh, lalla rookh, persian, haram, peri, cashmere, allah, alla</title>
-    <circle cx="0" cy="0" r="31.6" fill="none" stroke="#E11D48" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
-    <circle cx="0" cy="0" r="24.6" fill="url(#grad_macro_1)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
+    <title>Macro Pillar 1: Victorian Nonsense, Limericks &amp; Comic Verse&#10;Corpus Prior Probability: 9.51% (725 poems)&#10;Facets: 2&#10;Intra-Pillar Cohesion: 0.8294&#10;Nearest Competing Dist: 0.2025&#10;Keywords: person, papa, young lady, teddy, purchased, papas, young person, leonard, nose, ernest, conduct, fat, lady, nice, lady thats, tail, thats known, kite, mice, handsome</title>
+    <circle cx="0" cy="0" r="46.0" fill="none" stroke="#E11D48" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+    <circle cx="0" cy="0" r="39.0" fill="url(#grad_macro_1)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
     <text x="0" y="-3" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">M1</text>
-    <text x="0" y="12" font-size="10" font-weight="700" fill="#FDA4AF" text-anchor="middle">3.8%</text>
-    <g transform="translate(0, -68.6)">
-      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Dialect, Oral Ballad &amp; Vernacular Monologue</text>
-      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">1 Facet • 253 Poems (3.8%)</text>
-      <text x="0" y="27" font-size="9" font-style="italic" fill="#FDA4AF" text-anchor="middle">[Sohrab / Lalla / Rookh]</text>
+    <text x="0" y="12" font-size="10" font-weight="700" fill="#FDA4AF" text-anchor="middle">9.5%</text>
+    <g transform="translate(0, -83.0)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Victorian Nonsense, Limericks &amp; Comic Verse</text>
+      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">2 Facets • 725 Poems (9.5%)</text>
+      <text x="0" y="27" font-size="9" font-style="italic" fill="#FDA4AF" text-anchor="middle">[Person / Papa / Young Lady]</text>
     </g>
   </g>
   <!-- Macro Pillar 2 -->
   <g class="macro-node" data-macro-id="2" transform="translate(280, 1260)">
-    <title>Macro Pillar 2: War, Liberty, Abolition &amp; Pioneer Spirit&#10;Corpus Prior Probability: 4.15% (313 poems)&#10;Facets: 2&#10;Intra-Pillar Cohesion: 0.9482&#10;Nearest Competing Dist: 0.0757&#10;Keywords: romney, sigurd, spirit, king, human, arthur, leigh, hall, marian, lancelot, power, folk, blood, knight, heaven, queen, aurora, kings, hope, brynhild</title>
-    <circle cx="0" cy="0" r="32.7" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
-    <circle cx="0" cy="0" r="25.7" fill="url(#grad_macro_2)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
+    <title>Macro Pillar 2: Dialect, Oral Ballad &amp; Vernacular Speech&#10;Corpus Prior Probability: 7.76% (669 poems)&#10;Facets: 6&#10;Intra-Pillar Cohesion: 0.8094&#10;Nearest Competing Dist: 0.1768&#10;Keywords: wen, ave, huh, christmas, juans, pooh, wid, dont, hyeah, sae, jes, hah, theres, bloomin, belle, slight, wus, fom, frae, aint, lullaby, julia, possum, brer, ome</title>
+    <circle cx="0" cy="0" r="42.2" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+    <circle cx="0" cy="0" r="35.2" fill="url(#grad_macro_2)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
     <text x="0" y="-3" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">M2</text>
-    <text x="0" y="12" font-size="10" font-weight="700" fill="#FDE68A" text-anchor="middle">4.2%</text>
-    <g transform="translate(0, -69.7)">
-      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">War, Liberty, Abolition &amp; Pioneer Spirit</text>
-      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">2 Facets • 313 Poems (4.2%)</text>
-      <text x="0" y="27" font-size="9" font-style="italic" fill="#FDE68A" text-anchor="middle">[Romney / Sigurd / Spirit]</text>
+    <text x="0" y="12" font-size="10" font-weight="700" fill="#FDE68A" text-anchor="middle">7.8%</text>
+    <g transform="translate(0, -79.2)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Dialect, Oral Ballad &amp; Vernacular Speech</text>
+      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">6 Facets • 669 Poems (7.8%)</text>
+      <text x="0" y="27" font-size="9" font-style="italic" fill="#FDE68A" text-anchor="middle">[Wen / Ave / Huh]</text>
     </g>
   </g>
   <!-- Macro Pillar 3 -->
   <g class="macro-node" data-macro-id="3" transform="translate(380, 360)">
-    <title>Macro Pillar 3: Italian Renaissance Verse Tragedy &amp; Mythic Drama&#10;Corpus Prior Probability: 4.97% (625 poems)&#10;Facets: 3&#10;Intra-Pillar Cohesion: 0.9291&#10;Nearest Competing Dist: 0.0608&#10;Keywords: cyclops, beatrice, faustine, ulysses, rome, lippo, silenus, lucretia, rafael, greek, giacomo, lodi, gods, roman, florence, cyprian, bernardo, ser, daemon, constance, paint, helot, tiber, madonna, apollo</title>
-    <circle cx="0" cy="0" r="35.2" fill="none" stroke="#F97316" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
-    <circle cx="0" cy="0" r="28.2" fill="url(#grad_macro_3)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
+    <title>Macro Pillar 3: Classical Myth &amp; Legendary Drama&#10;Corpus Prior Probability: 7.37% (753 poems)&#10;Facets: 5&#10;Intra-Pillar Cohesion: 0.8468&#10;Nearest Competing Dist: 0.1344&#10;Keywords: pro, beatrice, cyclops, sigurd, lancelot, vit, lucretia, ulysses, brynhild, king, arthur, ans, rome, attila, kings, mon, giacomo, silenus, gudrun, knight, exit, constance, bernardo, panthea, hall</title>
+    <circle cx="0" cy="0" r="41.3" fill="none" stroke="#F97316" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+    <circle cx="0" cy="0" r="34.3" fill="url(#grad_macro_3)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
     <text x="0" y="-3" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">M3</text>
-    <text x="0" y="12" font-size="10" font-weight="700" fill="#FDBA74" text-anchor="middle">5.0%</text>
-    <g transform="translate(0, 42.2)">
-      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Italian Renaissance Verse Tragedy &amp; Mythic Drama</text>
-      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">3 Facets • 625 Poems (5.0%)</text>
-      <text x="0" y="27" font-size="9" font-style="italic" fill="#FDBA74" text-anchor="middle">[Cyclops / Beatrice / Faustine]</text>
+    <text x="0" y="12" font-size="10" font-weight="700" fill="#FDBA74" text-anchor="middle">7.4%</text>
+    <g transform="translate(0, 48.3)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Classical Myth &amp; Legendary Drama</text>
+      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">5 Facets • 753 Poems (7.4%)</text>
+      <text x="0" y="27" font-size="9" font-style="italic" fill="#FDBA74" text-anchor="middle">[Pro / Beatrice / Cyclops]</text>
     </g>
   </g>
   <!-- Macro Pillar 4 -->
   <g class="macro-node" data-macro-id="4" transform="translate(200, 770)">
-    <title>Macro Pillar 4: Realist Epitaphs &amp; Victorian Social Satire&#10;Corpus Prior Probability: 4.16% (368 poems)&#10;Facets: 1&#10;Intra-Pillar Cohesion: 1.0000&#10;Nearest Competing Dist: 0.0692&#10;Keywords: baby, child, boy, mither, anither, hae, babyland, mother, children, children street</title>
-    <circle cx="0" cy="0" r="32.8" fill="none" stroke="#9333EA" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
-    <circle cx="0" cy="0" r="25.8" fill="url(#grad_macro_4)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
+    <title>Macro Pillar 4: Faith, Mortality &amp; Spiritual Reflection&#10;Corpus Prior Probability: 9.24% (1,210 poems)&#10;Facets: 7&#10;Intra-Pillar Cohesion: 0.8388&#10;Nearest Competing Dist: 0.1212&#10;Keywords: poverty, moses, grave, faith, announce, road, immortality, riches, laud, tomb, christ, strength, endor, prudence, god, law, wealth, lord, heaven, fear, hunger, journeyers, surely die, price, hell</title>
+    <circle cx="0" cy="0" r="45.4" fill="none" stroke="#9333EA" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+    <circle cx="0" cy="0" r="38.4" fill="url(#grad_macro_4)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
     <text x="0" y="-3" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">M4</text>
-    <text x="0" y="12" font-size="10" font-weight="700" fill="#E9D5FF" text-anchor="middle">4.2%</text>
-    <g transform="translate(0, 39.8)">
-      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Realist Epitaphs &amp; Victorian Social Satire</text>
-      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">1 Facet • 368 Poems (4.2%)</text>
-      <text x="0" y="27" font-size="9" font-style="italic" fill="#E9D5FF" text-anchor="middle">[Baby / Child / Boy]</text>
+    <text x="0" y="12" font-size="10" font-weight="700" fill="#E9D5FF" text-anchor="middle">9.2%</text>
+    <g transform="translate(0, 52.4)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Faith, Mortality &amp; Spiritual Reflection</text>
+      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">7 Facets • 1,210 Poems (9.2%)</text>
+      <text x="0" y="27" font-size="9" font-style="italic" fill="#E9D5FF" text-anchor="middle">[Poverty / Moses / Grave]</text>
     </g>
   </g>
   <!-- Macro Pillar 5 -->
   <g class="macro-node" data-macro-id="5" transform="translate(1120, 270)">
-    <title>Macro Pillar 5: Seasonal Pastoral, Orchards &amp; Arboreal Lyric&#10;Corpus Prior Probability: 3.81% (239 poems)&#10;Facets: 1&#10;Intra-Pillar Cohesion: 1.0000&#10;Nearest Competing Dist: 0.0895&#10;Keywords: christmas, christus, joseph, mary, king john, brandan, peace, jubilate, christ, rubber ball</title>
-    <circle cx="0" cy="0" r="31.7" fill="none" stroke="#84CC16" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
-    <circle cx="0" cy="0" r="24.7" fill="url(#grad_macro_5)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
+    <title>Macro Pillar 5: War, Abolition &amp; American Liberty&#10;Corpus Prior Probability: 7.85% (685 poems)&#10;Facets: 3&#10;Intra-Pillar Cohesion: 0.8059&#10;Nearest Competing Dist: 0.1251&#10;Keywords: elm, freedoms, spoon river, gon, freedom, spoon, soldiers, slavery, river, pioneers, carolina, saloons, soldier, hamilton, judge, battle, states, rev, war, burr, kinsey, brave, slave, sentence, march</title>
+    <circle cx="0" cy="0" r="42.4" fill="none" stroke="#84CC16" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+    <circle cx="0" cy="0" r="35.4" fill="url(#grad_macro_5)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
     <text x="0" y="-3" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">M5</text>
-    <text x="0" y="12" font-size="10" font-weight="700" fill="#BEF264" text-anchor="middle">3.8%</text>
-    <g transform="translate(0, 38.7)">
-      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Seasonal Pastoral, Orchards &amp; Arboreal Lyric</text>
-      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">1 Facet • 239 Poems (3.8%)</text>
-      <text x="0" y="27" font-size="9" font-style="italic" fill="#BEF264" text-anchor="middle">[Christmas / Christus / Joseph]</text>
+    <text x="0" y="12" font-size="10" font-weight="700" fill="#BEF264" text-anchor="middle">7.8%</text>
+    <g transform="translate(0, 49.4)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">War, Abolition &amp; American Liberty</text>
+      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">3 Facets • 685 Poems (7.8%)</text>
+      <text x="0" y="27" font-size="9" font-style="italic" fill="#BEF264" text-anchor="middle">[Elm / Freedoms / Spoon River]</text>
     </g>
   </g>
   <!-- Macro Pillar 6 -->
   <g class="macro-node" data-macro-id="6" transform="translate(2180, 360)">
-    <title>Macro Pillar 6: Nocturne, Cosmos, Mountain Sublime &amp; Waterways&#10;Corpus Prior Probability: 4.07% (363 poems)&#10;Facets: 3&#10;Intra-Pillar Cohesion: 0.9207&#10;Nearest Competing Dist: 0.0457&#10;Keywords: music, sonnet, bless god, song, poet, spirit, bells, amor, spirits, lyre, songs, meanings, divine, singing, galahad, body, organ, heaven, sing, treasure years, comforter, harp, free fond, passage, petrarca</title>
-    <circle cx="0" cy="0" r="32.5" fill="none" stroke="#10B981" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
-    <circle cx="0" cy="0" r="25.5" fill="url(#grad_macro_6)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
+    <title>Macro Pillar 6: Romantic Love &amp; Domestic Relations&#10;Corpus Prior Probability: 7.66% (840 poems)&#10;Facets: 6&#10;Intra-Pillar Cohesion: 0.8403&#10;Nearest Competing Dist: 0.0957&#10;Keywords: star, osseo, sleep, moon, files, chimney, stars, twilight, dream, robartes, door, smell, evening, dreams, moons, red heat, rain, melchior, sun, sunset, vigil, laughing water, white heat, wattle, lens</title>
+    <circle cx="0" cy="0" r="42.0" fill="none" stroke="#10B981" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+    <circle cx="0" cy="0" r="35.0" fill="url(#grad_macro_6)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
     <text x="0" y="-3" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">M6</text>
-    <text x="0" y="12" font-size="10" font-weight="700" fill="#6EE7B7" text-anchor="middle">4.1%</text>
-    <g transform="translate(0, 39.5)">
-      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Nocturne, Cosmos, Mountain Sublime &amp; Waterways</text>
-      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">3 Facets • 363 Poems (4.1%)</text>
-      <text x="0" y="27" font-size="9" font-style="italic" fill="#6EE7B7" text-anchor="middle">[Music / Sonnet / Bless God]</text>
+    <text x="0" y="12" font-size="10" font-weight="700" fill="#6EE7B7" text-anchor="middle">7.7%</text>
+    <g transform="translate(0, 49.0)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Romantic Love &amp; Domestic Relations</text>
+      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">6 Facets • 840 Poems (7.7%)</text>
+      <text x="0" y="27" font-size="9" font-style="italic" fill="#6EE7B7" text-anchor="middle">[Star / Osseo / Sleep]</text>
     </g>
   </g>
   <!-- Macro Pillar 7 -->
   <g class="macro-node" data-macro-id="7" transform="translate(2220, 830)">
-    <title>Macro Pillar 7: Oceanic Voyages &amp; Pelagic Maritime&#10;Corpus Prior Probability: 5.25% (697 poems)&#10;Facets: 3&#10;Intra-Pillar Cohesion: 0.9437&#10;Nearest Competing Dist: 0.0457&#10;Keywords: grave, grief, pain, death, sorrow, scream, dead, tears, tea garden, buried, weep, sickness, tomb, end desire, tortoise, coffin, tor, lady gentleman, graves, memory, bumps, dong, cornel, aches, ding dong</title>
-    <circle cx="0" cy="0" r="36.0" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
-    <circle cx="0" cy="0" r="29.0" fill="url(#grad_macro_7)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
+    <title>Macro Pillar 7: Song, Music &amp; Lament&#10;Corpus Prior Probability: 6.89% (478 poems)&#10;Facets: 2&#10;Intra-Pillar Cohesion: 0.7991&#10;Nearest Competing Dist: 0.1253&#10;Keywords: bird, bee, birds, bees, nest, butterfly, robin, butterflies, mockingbird, clover, blackbird, wasp, ducks, honey, sparrows, sharpe, robins, caterpillar, caged, fuzz</title>
+    <circle cx="0" cy="0" r="40.2" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+    <circle cx="0" cy="0" r="33.2" fill="url(#grad_macro_7)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
     <text x="0" y="-3" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">M7</text>
-    <text x="0" y="12" font-size="10" font-weight="700" fill="#7DD3FC" text-anchor="middle">5.2%</text>
-    <g transform="translate(0, 43.0)">
-      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Oceanic Voyages &amp; Pelagic Maritime</text>
-      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">3 Facets • 697 Poems (5.2%)</text>
-      <text x="0" y="27" font-size="9" font-style="italic" fill="#7DD3FC" text-anchor="middle">[Grave / Grief / Pain]</text>
+    <text x="0" y="12" font-size="10" font-weight="700" fill="#7DD3FC" text-anchor="middle">6.9%</text>
+    <g transform="translate(0, 47.2)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Song, Music &amp; Lament</text>
+      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">2 Facets • 478 Poems (6.9%)</text>
+      <text x="0" y="27" font-size="9" font-style="italic" fill="#7DD3FC" text-anchor="middle">[Bird / Bee / Nest]</text>
     </g>
   </g>
   <!-- Macro Pillar 8 -->
   <g class="macro-node" data-macro-id="8" transform="translate(2260, 1280)">
-    <title>Macro Pillar 8: Aesthetic Personas, Decadence &amp; Theatrical Portraiture&#10;Corpus Prior Probability: 5.78% (951 poems)&#10;Facets: 7&#10;Intra-Pillar Cohesion: 0.9340&#10;Nearest Competing Dist: 0.0457&#10;Keywords: god, beggar, immortality, truth, prayer, christ, rabbi, riches, deity, ille, pray, jesus, satan, preacher, sin, lord, hunger, provided, hic, knowest, cock crew, zion, byway, eternity, mind</title>
-    <circle cx="0" cy="0" r="37.4" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
-    <circle cx="0" cy="0" r="30.4" fill="url(#grad_macro_8)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
+    <title>Macro Pillar 8: Sonnets &amp; Poetic Art&#10;Corpus Prior Probability: 8.05% (947 poems)&#10;Facets: 6&#10;Intra-Pillar Cohesion: 0.8240&#10;Nearest Competing Dist: 0.1012&#10;Keywords: spring, marmion, laura, tap, wind, paupukkeewis, summer, winter, green, lizzie, evangeline, rain, hiawatha, endymion, fruit, tree, kind wind, duke, april, leaves, apples, wolf, thunder, hunting, autumn</title>
+    <circle cx="0" cy="0" r="42.9" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+    <circle cx="0" cy="0" r="35.9" fill="url(#grad_macro_8)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
     <text x="0" y="-3" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">M8</text>
-    <text x="0" y="12" font-size="10" font-weight="700" fill="#5EEAD4" text-anchor="middle">5.8%</text>
-    <g transform="translate(0, -74.4)">
-      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Aesthetic Personas, Decadence &amp; Theatrical Portraiture</text>
-      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">7 Facets • 951 Poems (5.8%)</text>
-      <text x="0" y="27" font-size="9" font-style="italic" fill="#5EEAD4" text-anchor="middle">[God / Beggar / Immortality]</text>
+    <text x="0" y="12" font-size="10" font-weight="700" fill="#5EEAD4" text-anchor="middle">8.1%</text>
+    <g transform="translate(0, -79.9)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Sonnets &amp; Poetic Art</text>
+      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">6 Facets • 947 Poems (8.1%)</text>
+      <text x="0" y="27" font-size="9" font-style="italic" fill="#5EEAD4" text-anchor="middle">[Spring / Marmion / Laura]</text>
     </g>
   </g>
   <!-- Macro Pillar 9 -->
   <g class="macro-node" data-macro-id="9" transform="translate(1680, 270)">
-    <title>Macro Pillar 9: Romantic Passion, Roses &amp; Aesthetic Lyricism&#10;Corpus Prior Probability: 5.29% (820 poems)&#10;Facets: 7&#10;Intra-Pillar Cohesion: 0.9257&#10;Nearest Competing Dist: 0.0457&#10;Keywords: love, bird sings, friends, liza, faces, marguerite, beauty, lady, kiss, bride, bye, mother, pale faces, aedh, mary, lover, mea, forget, annie, grin, elle est, eulalie, loved, lips, wife</title>
-    <circle cx="0" cy="0" r="36.1" fill="none" stroke="#D946EF" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
-    <circle cx="0" cy="0" r="29.1" fill="url(#grad_macro_9)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
+    <title>Macro Pillar 9: Flowers, Gardens &amp; Natural Imagery&#10;Corpus Prior Probability: 8.15% (1,053 poems)&#10;Facets: 7&#10;Intra-Pillar Cohesion: 0.8336&#10;Nearest Competing Dist: 0.0932&#10;Keywords: baby, roses, loves, celia, africa, mother, lady pain, rose, love, geraint, akbar, child, mea, pierrot, sings roses, kiss, enid, hastens, beauty, motherhood, lips, lady, rose thats, love speak, mary</title>
+    <circle cx="0" cy="0" r="43.1" fill="none" stroke="#D946EF" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+    <circle cx="0" cy="0" r="36.1" fill="url(#grad_macro_9)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
     <text x="0" y="-3" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">M9</text>
-    <text x="0" y="12" font-size="10" font-weight="700" fill="#F5D0FE" text-anchor="middle">5.3%</text>
-    <g transform="translate(0, 43.1)">
-      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Romantic Passion, Roses &amp; Aesthetic Lyricism</text>
-      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">7 Facets • 820 Poems (5.3%)</text>
-      <text x="0" y="27" font-size="9" font-style="italic" fill="#F5D0FE" text-anchor="middle">[Love / Bird Sings / Friends]</text>
+    <text x="0" y="12" font-size="10" font-weight="700" fill="#F5D0FE" text-anchor="middle">8.2%</text>
+    <g transform="translate(0, 50.1)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Flowers, Gardens &amp; Natural Imagery</text>
+      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">7 Facets • 1,053 Poems (8.2%)</text>
+      <text x="0" y="27" font-size="9" font-style="italic" fill="#F5D0FE" text-anchor="middle">[Baby / Roses / Loves]</text>
     </g>
   </g>
   <!-- Macro Pillar 10 -->
   <g class="macro-node" data-macro-id="10" transform="translate(1680, 640)">
-    <title>Macro Pillar 10: Elegiac Mourning, Faith &amp; Memento Mori&#10;Corpus Prior Probability: 3.86% (334 poems)&#10;Facets: 3&#10;Intra-Pillar Cohesion: 0.9267&#10;Nearest Competing Dist: 0.0501&#10;Keywords: yesterday, youth, past, phyllis, age, years, morrow, youth age, outgrows, today, hello, memento mori, happiest, tunes, mori, tomorrow, young boy, memento, pride power, young, year, miles sea, boy young, known memory, morrow born</title>
-    <circle cx="0" cy="0" r="31.8" fill="none" stroke="#EC4899" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
-    <circle cx="0" cy="0" r="24.8" fill="url(#grad_macro_10)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
+    <title>Macro Pillar 10: Night, Stars &amp; Dream&#10;Corpus Prior Probability: 8.13% (1,025 poems)&#10;Facets: 9&#10;Intra-Pillar Cohesion: 0.8631&#10;Nearest Competing Dist: 0.0932&#10;Keywords: song, sorrow, bird, faustine, beelzebub, mountain, liza, april, music, voice, spirit, pain, love, nightingale, mephistopheles, hills, ringlet, spring, sing, songs, roderick, grief, loved, second voice, river</title>
+    <circle cx="0" cy="0" r="43.0" fill="none" stroke="#EC4899" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+    <circle cx="0" cy="0" r="36.0" fill="url(#grad_macro_10)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
     <text x="0" y="-3" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">M10</text>
-    <text x="0" y="12" font-size="10" font-weight="700" fill="#FBCFE8" text-anchor="middle">3.9%</text>
-    <g transform="translate(0, 38.8)">
-      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Elegiac Mourning, Faith &amp; Memento Mori</text>
-      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">3 Facets • 334 Poems (3.9%)</text>
-      <text x="0" y="27" font-size="9" font-style="italic" fill="#FBCFE8" text-anchor="middle">[Yesterday / Youth / Past]</text>
+    <text x="0" y="12" font-size="10" font-weight="700" fill="#FBCFE8" text-anchor="middle">8.1%</text>
+    <g transform="translate(0, 50.0)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Night, Stars &amp; Dream</text>
+      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">9 Facets • 1,025 Poems (8.1%)</text>
+      <text x="0" y="27" font-size="9" font-style="italic" fill="#FBCFE8" text-anchor="middle">[Song / Sorrow / Bird]</text>
     </g>
   </g>
   <!-- Macro Pillar 11 -->
   <g class="macro-node" data-macro-id="11" transform="translate(1180, 1080)">
-    <title>Macro Pillar 11: Avian Lyric, Harmonious Music &amp; Choral Hymns&#10;Corpus Prior Probability: 5.76% (997 poems)&#10;Facets: 6&#10;Intra-Pillar Cohesion: 0.9164&#10;Nearest Competing Dist: 0.0619&#10;Keywords: person, ain, spoon river, rats, huh, shepherd, young lady, hit, spoon, piper, pooh, tom, jes, purchased, hyeah, files, papa, gal, monday, young person, prison, mayor, boy blue, grundy, barnard</title>
-    <circle cx="0" cy="0" r="37.3" fill="none" stroke="#8B5CF6" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
-    <circle cx="0" cy="0" r="30.3" fill="url(#grad_macro_11)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
+    <title>Macro Pillar 11: Seasons, Weather &amp; Landscape&#10;Corpus Prior Probability: 6.02% (219 poems)&#10;Facets: 1&#10;Intra-Pillar Cohesion: 1.0000&#10;Nearest Competing Dist: 0.1517&#10;Keywords: sonnet, dante, poets, meanings, que, amor, sonnets, guido, written age, lyre</title>
+    <circle cx="0" cy="0" r="38.0" fill="none" stroke="#8B5CF6" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+    <circle cx="0" cy="0" r="31.0" fill="url(#grad_macro_11)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
     <text x="0" y="-3" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">M11</text>
-    <text x="0" y="12" font-size="10" font-weight="700" fill="#C4B5FD" text-anchor="middle">5.8%</text>
-    <g transform="translate(0, -74.3)">
-      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Avian Lyric, Harmonious Music &amp; Choral Hymns</text>
-      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">6 Facets • 997 Poems (5.8%)</text>
-      <text x="0" y="27" font-size="9" font-style="italic" fill="#C4B5FD" text-anchor="middle">[Person / Ain / Spoon River]</text>
+    <text x="0" y="12" font-size="10" font-weight="700" fill="#C4B5FD" text-anchor="middle">6.0%</text>
+    <g transform="translate(0, -75.0)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Seasons, Weather &amp; Landscape</text>
+      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">1 Facet • 219 Poems (6.0%)</text>
+      <text x="0" y="27" font-size="9" font-style="italic" fill="#C4B5FD" text-anchor="middle">[Sonnet / Dante / Poets]</text>
     </g>
   </g>
   <!-- Macro Pillar 12 -->
   <g class="macro-node" data-macro-id="12" transform="translate(1740, 1080)">
-    <title>Macro Pillar 12: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith&#10;Corpus Prior Probability: 5.57% (766 poems)&#10;Facets: 3&#10;Intra-Pillar Cohesion: 0.9319&#10;Nearest Competing Dist: 0.0554&#10;Keywords: soldiers, freedom, sergeant, soldier, battle, states, guns, war, slavery, america, bloomin, march, liberty, kopje, england, slave, ubique, fight, flag, tommy, carolina, ave, brave, hampshire, section</title>
-    <circle cx="0" cy="0" r="36.8" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
-    <circle cx="0" cy="0" r="29.8" fill="url(#grad_macro_12)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
+    <title>Macro Pillar 12: Birds, Nests &amp; Avian Life&#10;Corpus Prior Probability: 5.70% (266 poems)&#10;Facets: 1&#10;Intra-Pillar Cohesion: 1.0000&#10;Nearest Competing Dist: 0.1534&#10;Keywords: bells, peter, clotilde, bell, dingdong, ding, chimes, peter bell, devil, dong</title>
+    <circle cx="0" cy="0" r="37.2" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+    <circle cx="0" cy="0" r="30.2" fill="url(#grad_macro_12)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
     <text x="0" y="-3" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">M12</text>
-    <text x="0" y="12" font-size="10" font-weight="700" fill="#FCD34D" text-anchor="middle">5.6%</text>
-    <g transform="translate(0, -73.8)">
-      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Sacred Devotion, Italianate Sonnets &amp; Calvary Faith</text>
-      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">3 Facets • 766 Poems (5.6%)</text>
-      <text x="0" y="27" font-size="9" font-style="italic" fill="#FCD34D" text-anchor="middle">[Soldiers / Freedom / Sergeant]</text>
+    <text x="0" y="12" font-size="10" font-weight="700" fill="#FCD34D" text-anchor="middle">5.7%</text>
+    <g transform="translate(0, -74.2)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Birds, Nests &amp; Avian Life</text>
+      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">1 Facet • 266 Poems (5.7%)</text>
+      <text x="0" y="27" font-size="9" font-style="italic" fill="#FCD34D" text-anchor="middle">[Bells / Peter / Clotilde]</text>
     </g>
   </g>
   <!-- Macro Pillar 13 -->
   <g class="macro-node" data-macro-id="13" transform="translate(1150, 640)">
-    <title>Macro Pillar 13: Macro Pillar 13: Road / Pioneers / Alps&#10;Corpus Prior Probability: 4.03% (391 poems)&#10;Facets: 4&#10;Intra-Pillar Cohesion: 0.9142&#10;Nearest Competing Dist: 0.0554&#10;Keywords: road, pioneers, alps, wigwam, hills, wolf, mountain, pau, hill, indian, alpine, wampum, roads, jungle, torrent, water, dearie, hunting, appelle, lodge, lane, prairie, peaks, swat, valley</title>
-    <circle cx="0" cy="0" r="32.4" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
-    <circle cx="0" cy="0" r="25.4" fill="url(#grad_macro_13)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
+    <title>Macro Pillar 13: Sea Voyages &amp; Maritime Life&#10;Corpus Prior Probability: 7.67% (697 poems)&#10;Facets: 1&#10;Intra-Pillar Cohesion: 1.0000&#10;Nearest Competing Dist: 0.1866&#10;Keywords: sea, ship, sail, enoch, ships, shore, tide, annie, boat, lalla</title>
+    <circle cx="0" cy="0" r="42.0" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-dasharray="4,4" stroke-opacity="0.5"/>
+    <circle cx="0" cy="0" r="35.0" fill="url(#grad_macro_13)" stroke="#FFFFFF" stroke-width="2.6" filter="url(#shadow)"/>
     <text x="0" y="-3" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">M13</text>
-    <text x="0" y="12" font-size="10" font-weight="700" fill="#C7D2FE" text-anchor="middle">4.0%</text>
-    <g transform="translate(0, 39.4)">
-      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Macro Pillar 13: Road / Pioneers / Alps</text>
-      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">4 Facets • 391 Poems (4.0%)</text>
-      <text x="0" y="27" font-size="9" font-style="italic" fill="#C7D2FE" text-anchor="middle">[Road / Pioneers / Alps]</text>
+    <text x="0" y="12" font-size="10" font-weight="700" fill="#C7D2FE" text-anchor="middle">7.7%</text>
+    <g transform="translate(0, 49.0)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)">Sea Voyages &amp; Maritime Life</text>
+      <text x="0" y="14" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="middle">1 Facet • 697 Poems (7.7%)</text>
+      <text x="0" y="27" font-size="9" font-style="italic" fill="#C7D2FE" text-anchor="middle">[Sea / Ship / Sail]</text>
     </g>
   </g>
 </g>

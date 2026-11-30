@@ -26,6 +26,7 @@ Output:
 import json
 import logging
 import os
+import html
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -45,6 +46,7 @@ CATALOG_SUBMACRO = DATA_DIR / "two_tier_submacro_catalog.csv"
 CATALOG_FACET = DATA_DIR / "two_tier_detailed_catalog.csv"
 TITLES_CSV = DATA_DIR / "synthesized_scholarly_titles.csv"
 DECADAL_CSV = DATA_DIR / "two_tier_decadal_trends.csv"
+CALIBRATION_JSON = OUTPUT_DIR / "outlier_threshold_calibration/calibration_report.json"
 
 OUTPUT_HTML = OUTPUT_DIR / "poetry_topic_discovery_process.html"
 MIRROR_HTML = DATA_DIR / "poetry_topic_discovery_process.html"
@@ -57,6 +59,7 @@ def load_live_context() -> Dict[str, Any]:
     if METRICS_JSON.exists():
         with open(METRICS_JSON, "r", encoding="utf-8") as f:
             metrics = json.load(f)
+    calibration = json.loads(CALIBRATION_JSON.read_text(encoding="utf-8")) if CALIBRATION_JSON.exists() else {}
 
     macro_df = pd.read_csv(CATALOG_MACRO) if CATALOG_MACRO.exists() else pd.DataFrame()
     submacro_df = pd.read_csv(CATALOG_SUBMACRO) if CATALOG_SUBMACRO.exists() else pd.DataFrame()
@@ -132,20 +135,25 @@ def load_live_context() -> Dict[str, Any]:
             })
 
     return {
-        "corpus_size": metrics.get("corpus_size", 8955),
+        "corpus_size": metrics.get("corpus_size", 11310),
         "unique_authors": metrics.get("unique_authors", 89),
         "embedding_model": metrics.get("embedding_model", "all-MiniLM-L6-v2"),
-        "tier2_cv": round(float(metrics.get("coherence", {}).get("tier2_granular_facets_cv", 0.4569)), 4),
-        "tier1_cv": round(float(metrics.get("coherence", {}).get("tier1_macro_pillars_cv", 0.4209)), 4),
-        "active_facets": metrics.get("tier2_detailed", {}).get("active_facets", len(facet_df) or 45),
-        "active_submacros": len(submacro_df) or 30,
+        "tier2_cv": round(float(metrics.get("coherence", {}).get("tier2_granular_facets_cv", 0.4107)), 4),
+        "tier1_cv": round(float(metrics.get("coherence", {}).get("tier1_macro_pillars_cv", 0.4346)), 4),
+        "active_facets": metrics.get("tier2_detailed", {}).get("active_facets", len(facet_df) or 56),
+        "active_submacros": len(submacro_df) or 35,
         "active_macros": metrics.get("tier1_macro", {}).get("active_pillars", len(macro_df) or 13),
-        "outlier_pct": round(float(metrics.get("tier2_detailed", {}).get("outlier_pct", 5.84)), 2),
+        "outlier_pct": round(float(metrics.get("tier2_detailed", {}).get("outlier_pct", 15.41)), 2),
+        "raw_outliers": int(metrics.get("tier2_detailed", {}).get("raw_outliers", 0)),
+        "final_outliers": int(metrics.get("tier2_detailed", {}).get("final_outliers", 0)),
+        "outlier_threshold": float(metrics.get("tier2_detailed", {}).get("outlier_reassignment_threshold", 0.55)),
+        "outlier_calibration": calibration,
+        "embedding_dimensions": 384 if "minilm" in str(metrics.get("embedding_model", "")).lower() else 1024,
         "abstained_pct": round(float(metrics.get("scoring_distribution", {}).get("abstained_pct", 22.22)), 2),
         "mean_cohesion": round(float(metrics.get("tier1_macro", {}).get("mean_cohesion", 0.883)), 4),
         "mean_competing_distance": round(float(metrics.get("tier1_macro", {}).get("mean_competing_distance", 0.1191)), 4),
-        "distance_cut": 0.61,
-        "silhouette_peak": 0.185,
+        "distance_cut": None,
+        "silhouette_peak": None,
         "macros_summary": macros_summary,
         "facets_summary": facets_summary,
         "author_audit_summary": author_audit_summary,
@@ -160,6 +168,55 @@ def load_live_context() -> Dict[str, Any]:
     }
 
 
+def render_outlier_calibration_section(ctx: Dict[str, Any]) -> str:
+    """Render current calibration evidence and distinguish it from historic prose."""
+    report = ctx.get("outlier_calibration", {})
+    selected = report.get("selected_threshold")
+    sample_size = int(report.get("sample_size", 0))
+    raw_count = int(report.get("raw_hdbscan_outliers", ctx.get("raw_outliers", 0)))
+    primary = html.escape(str(report.get("primary_judge", "Qwen2.5 14B")))
+    agreement = report.get("secondary_model_agreement") or {}
+    agreement_text = (
+        f"{html.escape(str(agreement.get('second_model', 'Independent LLM')))} reviewed "
+        f"{int(agreement.get('n_double_judged', 0))} cases; verdict agreement "
+        f"{float(agreement.get('verdict_agreement', 0)):.1%}, and both models agreed on a strong top-facet fit in "
+        f"{float(agreement.get('strong_top1_agreement', 0)):.1%}."
+        if agreement else "The independent second-model check is not yet available."
+    )
+    current_threshold = ctx["outlier_threshold"]
+    current_final = ctx["final_outliers"]
+    current_pct = ctx["outlier_pct"]
+    if selected is not None:
+        selected_row = report.get("selected_threshold_metrics", {})
+        precision = selected_row.get("estimated_precision")
+        low = selected_row.get("precision_ci95_low")
+        high = selected_row.get("precision_ci95_high")
+        threshold_line = (
+            f"Selected cutoff: <strong>{float(selected):.2f}</strong>. Estimated strong-match precision "
+            f"{float(precision or 0):.1%} (95% bootstrap interval {float(low or 0):.1%}–{float(high or 0):.1%}); "
+            f"estimated coverage {float(selected_row.get('estimated_coverage', 0)):.1%}."
+        )
+    else:
+        threshold_line = (
+            f"No cutoff met the predeclared {float(report.get('precision_floor', .90)):.0%} precision rule with "
+            f"the required sample support. The production cutoff remains {current_threshold:.2f} provisionally; "
+            "the sweep does not validate it."
+        )
+    return f"""
+    <section class="flowchart-card" id="outlierCalibrationMethod" style="border:1px solid rgba(251,191,36,.38);">
+      <div class="flowchart-header"><div class="flowchart-title"><span>Live Production Architecture &amp; Outlier Calibration</span></div>
+        <div class="flowchart-hint">Current run settings, assignment flow, and LLM threshold audit.</div></div>
+      <div style="padding:18px 22px;color:#cbd5e1;line-height:1.65">
+        <p><strong>Current run:</strong> {ctx['corpus_size']:,} parsed poems by {ctx['unique_authors']} authors use {html.escape(ctx['embedding_model'])} ({ctx['embedding_dimensions']} dimensions). UMAP and HDBSCAN leaf clustering identify {ctx['active_facets']} density-supported facets; BERTopic cosine similarity reassigns HDBSCAN noise only when the best facet score reaches {current_threshold:.2f}. The pipeline then organizes facets into {ctx['active_submacros']} facet-derived submacros and {ctx['active_macros']} macro pillars using centered average linkage to fixed K. {raw_count:,} poems were raw HDBSCAN noise; {current_final:,} ({current_pct:.2f}%) remain unassigned after reassignment.</p>
+        <p><strong>Assignment meaning:</strong> the cutoff is a minimum cosine similarity to a facet topic embedding. A poem below it keeps outlier status; it is not forced into a thematic cluster. The macro and submacro layers summarize assigned facets and do not absorb outliers.</p>
+        <p><strong>Judgment protocol:</strong> A stratified sample of {sample_size:,} noise poems is shown, without similarity scores, to {primary}. Each case includes its three nearest facet profiles. A second model check: {agreement_text}</p>
+        <p><strong>Decision rule:</strong> Only a strong literary fit to the top-cosine facet counts as correct; partial, ambiguous, no-match, or a better second/third candidate count against precision. Cutoffs are swept on the frozen raw assignments. The selected cutoff is the lowest one with a bootstrap 95% lower precision bound meeting the predeclared {float(report.get('precision_floor', .90)):.0%} floor and at least {int(report.get('min_accepted_sample', 30))} judged accepted cases.</p>
+        <p><strong>Calibration result:</strong> {threshold_line}</p>
+        <p style="font-size:12px;color:#fbbf24"><strong>Interpretation:</strong> This run did not validate a production cutoff. Agreement on strong top-facet matches is low, so these LLM judgments are not reliable enough to set the threshold. The existing {current_threshold:.2f} cutoff is retained provisionally; a blinded human audit and rubric review are required before calibration can support a change.</p>
+      </div>
+    </section>"""
+
+
 DUAL_TRACK_HTML_SNIPPET = r"""<!-- Dual-Track Preprocessing Architecture & Lexical Curation Engine -->
     <section class="flowchart-card dual-track-card" id="dualTrackArchitectureSection">
       <div class="dual-track-header">
@@ -168,14 +225,14 @@ DUAL_TRACK_HTML_SNIPPET = r"""<!-- Dual-Track Preprocessing Architecture & Lexic
             <span>⚡ Dual-Track Preprocessing &amp; Lexical Curation Architecture</span>
           </div>
           <div class="dual-track-badges">
-            <span class="dt-badge dt-badge-sky">📐 Stanza-Aligned Chunking</span>
+            <span class="dt-badge dt-badge-sky">📐 Corpus Inputs and Embeddings</span>
             <span class="dt-badge dt-badge-emerald">🧬 Track A: Dense Vectors (Jina-v3)</span>
             <span class="dt-badge dt-badge-amber">📜 Track B: Curated c-TF-IDF</span>
             <span class="dt-badge dt-badge-purple">🛡️ max_df = 0.95 Guardrail</span>
           </div>
         </div>
         <div class="dual-track-subtitle">
-          Decoupling Transformer Self-Attention (Track A) from Bag-of-Words Term Specificity (Track B): Why dense neural embeddings retain 100% natural syntax, personal pronouns, and closed-class words, while term-frequency representations require aggressive archaic pruning, POS restriction, and lyrical frequency protection across 8,955 historical poems.
+          The current pipeline embeds parsed poems, identifies density-supported facets with HDBSCAN, then uses BERTopic cosine similarity for provisional noise reassignment. The LLM calibration result is shown below; it did not validate a production cutoff.
         </div>
       </div>
 
@@ -849,17 +906,18 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 "<p>Single-tier topic models encounter a trade-off in granularity: "
                 "setting coarse resolution can merge distinct sub-genres, whereas setting fine resolution risks fragmenting broader traditions.</p>"
                 f"<p>Our two-tier discovery architecture resolves this trade-off by decoupling inductive facet clustering from macro agglomeration. <strong>Tier 2</strong> is purely inductive and high-resolution: "
-                "it projects the 1,024-dimensional centered embeddings using "
+                f"it projects the {ctx['embedding_dimensions']}-dimensional centered embeddings from {ctx['embedding_model']} using "
                 "<a href=\"https://arxiv.org/abs/1802.03426\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"McInnes, L., Healy, J., & Melville, J. (2018). UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction.\">UMAP [McInnes et al., 2018] ↗</a>, "
                 "then discovers fine-grained density clusters using "
                 "<a href=\"https://doi.org/10.1007/978-3-642-37456-2_14\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Campello, R. J., Moulavi, D., & Zimek, A. (2013). Density-Based Clustering Based on Hierarchical Density Estimates. PAKDD 2013.\">HDBSCAN [Campello et al., 2013] ↗</a> "
                 "with the <a href=\"https://doi.org/10.1109/ICDMW.2017.12\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"McInnes, L., & Healy, J. (2017). Accelerated Hierarchical Density Based Clustering. IEEE ICDMW 2017.\">'leaf' cluster selection method [McInnes & Healy, 2017] ↗</a>.</p>"
             ),
             "callout": (
-                "<strong>Cluster Selection Strategy:</strong> The default 'eom' (Excess of Mass) method tends to merge neighboring sub-clusters into large aggregate clusters. "
-                "The 'leaf' method extracts clusters from the deepest persistent leaves of the cluster tree, preserving fine sub-motifs "
-                "(e.g., separating Whitman's <em>Sea-Drift</em> pelagic verse from Byron's naval romance). "
-                "Coherence is evaluated using the <a href=\"https://doi.org/10.1145/2684822.2685324\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Röder, M., Both, A., & Hinneburg, A. (2015). Exploring the Space of Topic Coherence Measures. WSDM 2015.\">Gensim C_v metric [Röder et al., 2015] ↗</a>."
+                f"<strong>Cluster Selection Strategy:</strong> HDBSCAN uses leaf selection with min_cluster_size=30 and min_samples=2. "
+                f"It found {ctx['active_facets']} facets and initially marked {ctx['raw_outliers']:,} poems ({ctx['raw_outliers'] / max(1, ctx['corpus_size']) * 100:.2f}%) as density noise. "
+                f"BERTopic checks cosine similarity to topic embeddings at cutoff {ctx['outlier_threshold']:.2f}; poems below it remain outliers. "
+                "The cutoff is calibrated independently from cluster formation. Facet coherence is reported using the "
+                "<a href=\"https://doi.org/10.1145/2684822.2685324\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Röder, M., Both, A., & Hinneburg, A. (2015). Exploring the Space of Topic Coherence Measures. WSDM 2015.\">Gensim C_v metric [Röder et al., 2015] ↗</a>."
             ),
             "mathTitle": "UMAP Fuzzy Cross-Entropy & HDBSCAN Leaf Objective",
             "mathML": """
@@ -885,15 +943,15 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                       <mspace width="1.5em"/>
                       <mo>⟹</mo>
                       <mspace width="1.5em"/>
-                      <msub><mi>C</mi><mi>v</mi></msub><mo>=</mo><mn>0.4167</mn>
+                      <msub><mi>C</mi><mi>v</mi></msub><mo>=</mo><mn>0.4107</mn>
                       <mspace width="1em"/>
-                      <mo>(</mo><mi>K</mi><mo>=</mo><mn>50</mn><mtext> Granular Facets</mtext><mo>)</mo>
+                      <mo>(</mo><mi>K</mi><mo>=</mo><mn>56</mn><mtext> Granular Facets</mtext><mo>)</mo>
                     </mtd>
                   </mtr>
                 </mtable>
               </math>
             """,
-            "mathLatex": r"\mathcal{L}_{\text{UMAP}} = \sum_{i \ne j} \left[ w_{ij} \log\left(\frac{w_{ij}}{q_{ij}}\right) + (1 - w_{ij}) \log\left(\frac{1 - w_{ij}}{1 - q_{ij}}\right) \right], \quad \text{Selection} = \text{`leaf'} \implies C_v = 0.4167 \; (K=50)",
+            "mathLatex": f"\\mathcal{{L}}_{{\\text{{UMAP}}}} = \\sum_{{i \\ne j}} [w_{{ij}} \\log(w_{{ij}}/q_{{ij}}) + (1-w_{{ij}}) \\log((1-w_{{ij}})/(1-q_{{ij}}))], \\quad \\text{{leaf selection}} \\implies C_v={ctx['tier2_cv']} \\;(K={ctx['active_facets']})",
             "citations": [
                 {
                     "term": "UMAP Dimension Reduction",
@@ -929,10 +987,11 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 }
             ],
             "params": [
-                {"name": "UMAP n_neighbors", "val": "15", "desc": "Balances local structure & global topology"},
+                {"name": "UMAP n_neighbors", "val": "25", "desc": "Balances local structure & global topology"},
                 {"name": "UMAP n_components", "val": "5", "desc": "Sufficient dimensionality for density clusters"},
-                {"name": "HDBSCAN min_cluster_size", "val": "15", "desc": "Minimum poem count to form a distinct facet"},
-                {"name": "HDBSCAN min_samples", "val": "5", "desc": "Conservative density threshold"}
+                {"name": "HDBSCAN min_cluster_size", "val": "30", "desc": "Minimum poem count to form a distinct facet"},
+                {"name": "HDBSCAN min_samples", "val": "2", "desc": "Density-noise sensitivity"},
+                {"name": "Outlier reassignment", "val": f"cosine >= {ctx['outlier_threshold']:.2f}", "desc": "Lower-similarity poems stay outliers"}
             ],
             "previewTitle": "Tier 2 Discovery Outcomes",
             "previewType": "key_values",
@@ -940,11 +999,11 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                 {"title": "Discovered Granular Facets", "sub": "Active fine-grained poetic sub-motifs", "badge": f"{ctx['active_facets']} Facets"},
                 {"title": "Gensim Cv Coherence", "sub": "Semantic coherence across top keywords", "badge": str(ctx['tier2_cv'])},
                 {"title": "Corpus Thematic Coverage", "sub": "Poems admitted into confident facets", "badge": f"{100 - ctx['outlier_pct']:.1f}%"},
-                {"title": "HDBSCAN Outlier Reassignment", "sub": "Distance-weighted kNN fallback", "badge": f"{ctx['outlier_pct']}% Outliers"}
+                {"title": "HDBSCAN Outlier Reassignment", "sub": "Cosine cutoff; uncertain poems retained as noise", "badge": f"{ctx['outlier_pct']}% Outliers"}
             ],
             "io_spec": {
                 "work": "Emily Dickinson — Poems: Third Series (1896, #24 \'Because I could not stop for Death\')",
-                "input_type": "Centered 1,024D Semantic Vector on S^1023",
+                "input_type": f"Centered {ctx['embedding_dimensions']}D Semantic Vector",
                 "input_desc": "Dense vector situated in the local semantic neighborhood of 19th-century mortality, carriage allegories, and eternity.",
                 "input_sample": "e_dickinson = [-0.0184, 0.0412, -0.0631, 0.0278, ..., 0.0519]\nVerse: \'Because I could not stop for Death – / He kindly stopped for me – /\nThe Carriage held but just Ourselves – / And Immortality...\'",
                 "output_type": "HDBSCAN Leaf Cluster Assignment & Exemplar Metric",
@@ -1071,30 +1130,26 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
         },
         {
             "num": 6,
-            "title": "Centered Average Linkage & Distance Cut (d_cut = 0.61)",
-            "subtitle": f"Agglomerating {ctx['active_facets']} facets into {ctx['active_macros']} natural macro pillars at peak silhouette ({ctx['silhouette_peak']:.3f}) in 1,024D space",
+            "title": "Centered Average Linkage to a Fixed Macro Count",
+            "subtitle": f"Agglomerating {ctx['active_facets']} facets into a fixed target of {ctx['active_macros']} macro pillars in {ctx['embedding_dimensions']}D space",
             "tag": "Tier 1 Agglomeration",
             "script": "scripts/38_generate_hierarchical_dendrogram.py",
             "rationale": (
-                f"<p>To construct <strong>Tier 1 (Macro Thematic Pillars)</strong>, we agglomerate the {ctx['active_facets']} granular facet centroids. "
-                "Ward's minimum variance criterion "
-                "<a href=\"https://doi.org/10.1080/01621459.1963.10500845\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Ward, J. H. (1963). Hierarchical Grouping to Optimize an Objective Function. JASA.\">[Ward, 1963] ↗</a> "
-                "was evaluated but not adopted, as its objective function penalizes cluster variance and tends to produce clusters of roughly equal scale.</p>"
-                "<p>In 19th-century British and American poetry, narrative romance represents an asymmetric share of published volume (approximately 19.1% of poems and 68.2% of words in the corpus). "
-                "Applying Ward's criterion divided this continuous genre into smaller units while grouping unrelated lyrical forms together.</p>"
-                "<p><strong>High-Dimensional Metric Re-evaluation:</strong> With the architectural upgrade from 384D MiniLM to 1,024D Jina-v3 embeddings, the geometric phenomenon of "
-                "<a href=\"https://en.wikipedia.org/wiki/Concentration_of_measure\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Measure concentration in high-dimensional Euclidean and spherical geometry\">measure concentration ↗</a> "
-                "causes pairwise cosine distances between cluster centroids to expand by approximately 1.13×. Re-evaluating the silhouette sweep across merge heights reveals that the natural distance cut "
-                "cleanly shifts from 0.54 to <strong>d<sub>cut</sub> = 0.61</strong> (midpoint 0.612 of the [0.608, 0.616) merge plateau), yielding the identical canonical 13 macro pillars with 100% label stability and silhouette s = 0.185.</p>"
+                f"<p>For the current run, the {ctx['active_facets']} HDBSCAN facets are represented by normalized centroids from "
+                f"{ctx['embedding_model']} document embeddings. Centered average cosine linkage builds a dendrogram; "
+                f"<code>fcluster(..., criterion='maxclust')</code> then cuts it to the configured target of {ctx['active_macros']} macro pillars. "
+                "This run uses an explicit cluster count rather than the historical distance threshold d=0.61.</p>"
+                "<p>The hierarchical macro view organizes discovered facets; it does not decide whether an individual poem belongs in a facet. "
+                "HDBSCAN noise remains outside the hierarchy unless it passes the separately calibrated embedding-based reassignment rule.</p>"
             ),
             "callout": (
-                "<strong>Centered Average Linkage + Calibrated Distance Cut:</strong> We subtract the global corpus center from facet centroids, normalize them, and compute "
+                "<strong>Centered Average Linkage + Fixed K:</strong> We subtract the global corpus center from facet centroids, normalize them, and compute "
                 "<a href=\"https://en.wikipedia.org/wiki/UPGMA\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Sokal, R. R., & Michener, C. D. (1958). A statistical method for evaluating systematic relationships. Univ. Kans. Sci. Bull.\">Average Linkage (UPGMA) [Sokal & Michener, 1958] ↗</a>. "
-                "Sweeping the distance cut threshold across the 1,024D parameter space confirms that <strong>d<sub>cut</sub> = 0.61</strong> matches the global plateau of the "
-                "<a href=\"https://doi.org/10.1016/0377-0427(87)90125-7\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cite-link\" title=\"Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. JCAM.\">Silhouette Coefficient [Rousseeuw, 1987] ↗</a> (<strong>0.185</strong>), "
-                "yielding <strong>13 Macro Thematic Pillars</strong> with mean cohesion 0.8379."
+                f"<code>fcluster</code> applies the configured fixed target K={ctx['active_macros']} to that linkage tree, yielding "
+                f"<strong>{ctx['active_macros']} macro pillars</strong> from the {ctx['active_facets']} discovered facets. "
+                "Outlier acceptance is tuned independently through blinded LLM judgments and a precision-versus-coverage sweep."
             ),
-            "mathTitle": "Centered Average Linkage & 1,024D Calibrated Silhouette Maximization",
+            "mathTitle": f"Centered Average Linkage & Fixed K={ctx['active_macros']} Cut",
             "mathML": """
               <math display="block">
                 <mtable columnalign="left" displaystyle="true">
@@ -1109,25 +1164,14 @@ def build_steps_data(ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                   </mtr>
                   <mtr>
                     <mtd>
-                      <msubsup><mi>d</mi><mtext>cut</mtext><mo>*</mo></msubsup>
-                      <mo>=</mo>
-                      <munder><mrow><mi>arg</mi><mspace width="0.2em"/><mi>max</mi></mrow><mrow><mi>d</mi><mo>∈</mo><mo>[</mo><mn>0.4</mn><mo>,</mo><mn>0.8</mn><mo>]</mo></mrow></munder>
-                      <mspace width="0.4em"/>
-                      <mi>s</mi><mo>(</mo><mi>d</mi><mo>)</mo>
-                      <mo>=</mo>
-                      <mn>0.61</mn>
-                      <mspace width="1.5em"/>
-                      <mo>⟹</mo>
-                      <mspace width="1.5em"/>
-                      <mi>s</mi><mo>(</mo><mn>0.61</mn><mo>)</mo><mo>=</mo><mn>0.185</mn>
-                      <mspace width="0.8em"/>
-                      <mo>(</mo><mi>K</mi><mo>=</mo><mn>13</mn><mtext> Pillars</mtext><mo>)</mo>
+                      <mtext>Configured macro count: </mtext>
+                      <mi>K</mi><mo>=</mo><mn>__MACRO_COUNT__</mn>
                     </mtd>
                   </mtr>
                 </mtable>
               </math>
             """,
-            "mathLatex": r"d(A, B) = \frac{1}{|A| \cdot |B|} \sum_{\mathbf{c}_i \in A, \mathbf{c}_j \in B} (1 - \langle \mathbf{c}_i, \mathbf{c}_j \rangle), \quad d_{\text{cut}}^* = \underset{d}{\arg\max} \; s(d) = 0.61 \implies s(0.61) = 0.185 \; (K=13)",
+            "mathLatex": f"d(A, B) = \\frac{{1}}{{|A| \\cdot |B|}} \\sum_{{\\mathbf{{c}}_i \\in A, \\mathbf{{c}}_j \\in B}} (1 - \\langle \\mathbf{{c}}_i, \\mathbf{{c}}_j \\rangle), \\quad K={ctx['active_macros']}",
             "citations": [
                 {
                     "term": "Ward's Minimum Variance Criterion (Evaluated Alternative)",
@@ -4018,17 +4062,16 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         <h1>Two-Tier Algorithmic Engine & Three-Tier Literary Taxonomy: Technical Guide</h1>
       </div>
       <div class="subtitle">
-        A comprehensive interactive walkthrough of the data-driven discovery pipeline across 8,955 historical English poems (1798–1929),
-        establishing 50 granular facets, 30 sub-macro branches, and 13 emergent macro pillars at the calibrated distance cut (d = 0.61, silhouette = 0.185).
+        __LIVE_RUN_SUMMARY__
       </div>
       <div class="metrics-bar">
-        <span class="stat-pill highlight"><strong id="hdrCorpus">8,955</strong> Historical Poems</span>
-        <span class="stat-pill"><strong id="hdrAuthors">89</strong> Canon Poets</span>
-        <span class="stat-pill"><strong id="hdrMacros">13</strong> Macro Pillars (Cv = <span id="hdrMacroCv">0.4441</span>)</span>
-        <span class="stat-pill"><strong id="hdrSubmacros">30</strong> Sub-Macro Branches</span>
-        <span class="stat-pill"><strong id="hdrFacets">50</strong> Granular Facets (Cv = <span id="hdrFacetCv">0.4167</span>)</span>
-        <span class="stat-pill"><strong>d_cut = 0.61</strong> Silhouette Peak = 0.185</span>
-        <span class="stat-pill"><strong>0</strong> Author-Captured Pillars</span>
+        <span class="stat-pill highlight"><strong id="hdrCorpus">__CORPUS_SIZE__</strong> Poems</span>
+        <span class="stat-pill"><strong id="hdrAuthors">__AUTHOR_COUNT__</strong> Authors</span>
+        <span class="stat-pill"><strong id="hdrMacros">__MACRO_COUNT__</strong> Macro Pillars (Cv = <span id="hdrMacroCv">0.4346</span>)</span>
+        <span class="stat-pill"><strong id="hdrSubmacros">__SUBMACRO_COUNT__</strong> Sub-Macro Branches</span>
+        <span class="stat-pill"><strong id="hdrFacets">__FACET_COUNT__</strong> Granular Facets (Cv = <span id="hdrFacetCv">0.4107</span>)</span>
+        <span class="stat-pill"><strong>Outlier cutoff = __OUTLIER_THRESHOLD__</strong></span>
+        <span class="stat-pill"><strong>__OUTLIER_PERCENT__%</strong> residual noise</span>
       </div>
     </div>
   </header>
@@ -4177,6 +4220,8 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         </svg>
       </div>
     </section>
+
+    __OUTLIER_CALIBRATION_SECTION__
 
 
     <!-- Step Detailed Viewer -->
@@ -5309,6 +5354,40 @@ def main():
         .replace("__CONTEXT_JSON__", ctx_json)
         .replace("__STEPS_JSON__", steps_json)
         .replace("__GLOSSARY_JSON__", glossary_json)
+        .replace("__LIVE_RUN_SUMMARY__", (
+            f"Live topic run: {ctx['corpus_size']:,} poems by {ctx['unique_authors']} authors; "
+            f"{ctx['active_facets']} HDBSCAN facets, {ctx['active_submacros']} current-facet submacros, "
+            f"and {ctx['active_macros']} macro pillars using {html.escape(ctx['embedding_model'])}. "
+            "Macro pillars use a fixed K selected for this run, not the historical d=0.61 cut."
+        ))
+        .replace("__CORPUS_SIZE__", f"{ctx['corpus_size']:,}")
+        .replace("__AUTHOR_COUNT__", str(ctx["unique_authors"]))
+        .replace("__MACRO_COUNT__", str(ctx["active_macros"]))
+        .replace("__SUBMACRO_COUNT__", str(ctx["active_submacros"]))
+        .replace("__FACET_COUNT__", str(ctx["active_facets"]))
+        .replace("__OUTLIER_THRESHOLD__", f"{ctx['outlier_threshold']:.2f}")
+        .replace("__OUTLIER_PERCENT__", f"{ctx['outlier_pct']:.2f}")
+        .replace("__OUTLIER_CALIBRATION_SECTION__", render_outlier_calibration_section(ctx))
+        .replace("8,955 Canon Poems · 89 Canonical English Poets · Gutenberg Historical Texts",
+                 f"{ctx['corpus_size']:,} Parsed Poems · {ctx['unique_authors']} Authors · Four Added Collections")
+        .replace("8,955 Poems", f"{ctx['corpus_size']:,} Poems")
+        .replace("Jina vs TF-IDF", f"{html.escape(ctx['embedding_model'])} + TF-IDF")
+        .replace("Track A: Jina", f"Track A: {html.escape(ctx['embedding_model'])}")
+        .replace("1,024D Dense", f"{ctx['embedding_dimensions']}D Dense")
+        .replace("50 Facets", f"{ctx['active_facets']} Facets")
+        .replace("d_cut = 0.61", f"fixed K = {ctx['active_macros']}")
+        .replace("30 Movements", f"{ctx['active_submacros']} Movements")
+        .replace("Centered Linkage (d = 0.61) yields 13 Macro Pillars &amp; 30 Sub-Macros",
+                 f"Centered Average Linkage to fixed K = {ctx['active_macros']} yields {ctx['active_macros']} Macro Pillars &amp; {ctx['active_submacros']} Sub-Macros")
+        .replace("Track A: Dense Vectors (Jina-v3)", f"Track A: Dense Vectors ({html.escape(ctx['embedding_model'])})")
+        .replace("Track A: Dense Neural Vectors (Jina-v3)", f"Track A: Dense Neural Vectors ({html.escape(ctx['embedding_model'])})")
+        .replace("TRACK A: Dense Semantic Embeddings (Jina-v3)", f"TRACK A: Dense Semantic Embeddings ({html.escape(ctx['embedding_model'])})")
+        .replace("A2. Jina-v3 8,192-Token Multi-Head Self-Attention",
+                 f"A2. {html.escape(ctx['embedding_model'])} {ctx['embedding_dimensions']}D Encoder (512-token input)")
+        .replace("HDBSCAN Leaf Clustering (50 facets) &amp; Centered Average Linkage (13 macros)",
+                 f"HDBSCAN Leaf Clustering ({ctx['active_facets']} facets) &amp; Centered Average Linkage ({ctx['active_macros']} macros)")
+        .replace("Outputs 50 Granular Aesthetic Facets", f"Outputs {ctx['active_facets']} Granular Facets")
+        .replace("8,955 historical poems", f"{ctx['corpus_size']:,} poems")
     )
 
     logger.info("Writing explainer HTML to %s (%d bytes)...", OUTPUT_HTML, len(html_content))

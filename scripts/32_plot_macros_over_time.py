@@ -58,6 +58,14 @@ COLOR_PALETTE = {
     12: {"base": "#F59E0B", "light": "#FDE68A", "name": "Avian Lyric & Melody"},
     13: {"base": "#4F46E5", "light": "#C7D2FE", "name": "Seasonal Nature & Vernal Cycles"},
 }
+_fallback_colors = ["#0EA5E9", "#F97316", "#22C55E", "#A855F7", "#E11D48", "#EAB308", "#14B8A6"]
+for _, row in df_macro.iterrows():
+    pid = int(row["macro_id"])
+    COLOR_PALETTE.setdefault(pid, {
+        "base": _fallback_colors[pid % len(_fallback_colors)],
+        "light": _fallback_colors[pid % len(_fallback_colors)],
+        "name": str(row["macro_title"]),
+    })
 
 # Compute Thematic Composition Matrix P(Macro | Decade)
 non_abstained = df_assign[~df_assign["is_theme_abstained"] & (df_assign["decade"] != "Unknown")]

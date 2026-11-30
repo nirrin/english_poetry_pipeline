@@ -7,6 +7,7 @@ Node circle area is mathematically proportional to Corpus Prior Probability Pr(T
 
 import math
 import html
+import json
 import numpy as np
 import pandas as pd
 from pathlib import Path
@@ -17,8 +18,13 @@ ROOT = Path(__file__).resolve().parent.parent
 MACRO_CSV = ROOT / "data/topics/two_tier_macro_catalog.csv"
 FACET_CSV = ROOT / "data/topics/two_tier_detailed_catalog.csv"
 ASSIGN_PARQUET = ROOT / "data/topics/two_tier_assignments_all.parquet"
-EMB_NPY_JINA = ROOT / "data/cache/parsed_poems_embeddings_jina_v3.npy"
-EMB_NPY = EMB_NPY_JINA if EMB_NPY_JINA.exists() else ROOT / "data/cache/parsed_poems_embeddings.npy"
+METRICS_JSON = ROOT / "outputs/topic_discovery/two_tier_metrics.json"
+_embedding_model = json.loads(METRICS_JSON.read_text()).get("embedding_model", "") if METRICS_JSON.exists() else ""
+if "minilm" in _embedding_model.lower():
+    EMB_NPY = ROOT / "data/cache/parsed_poems_embeddings_minilm.npy"
+else:
+    EMB_NPY_JINA = ROOT / "data/cache/parsed_poems_embeddings_jina_v3.npy"
+    EMB_NPY = EMB_NPY_JINA if EMB_NPY_JINA.exists() else ROOT / "data/cache/parsed_poems_embeddings.npy"
 OUTPUT_SVG = ROOT / "outputs/topic_discovery/poetry_two_tier_topic_hierarchy.svg"
 OUTPUT_SVG.parent.mkdir(parents=True, exist_ok=True)
 
@@ -27,6 +33,12 @@ macro_df = pd.read_csv(MACRO_CSV)
 facet_df = pd.read_csv(FACET_CSV)
 assign_df = pd.read_parquet(ASSIGN_PARQUET)
 embeddings = np.load(EMB_NPY)
+# The drawing uses legacy one-based display coordinates; discovery catalogs
+# use zero-based IDs. Shift only this script's in-memory display IDs.
+macro_df["macro_id"] = macro_df["macro_id"] + 1
+facet_df["parent_macro_id"] = facet_df["parent_macro_id"] + 1
+assign_df["primary_macro_id"] = assign_df["primary_macro_id"] + 1
+facet_df["short_title"] = facet_df["facet_label"]
 
 # Compute macro centroids & pairwise cosine similarities
 macro_ids = sorted(macro_df["macro_id"].unique().tolist())

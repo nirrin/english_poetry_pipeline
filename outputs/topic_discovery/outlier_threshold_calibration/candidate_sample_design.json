@@ -1,0 +1,10 @@
+{
+  "corpus_size": 11310,
+  "raw_hdbscan_outliers": 7344,
+  "sample_size": 800,
+  "seed": 42,
+  "stratification": "max-similarity quantile x literary era",
+  "similarity_method": "cosine_similarity(outlier document embeddings, BERTopic topic_embeddings_)",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "topic_count": 56
+}

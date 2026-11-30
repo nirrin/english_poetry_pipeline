@@ -18,117 +18,117 @@
 <g id="donut_panel" transform="translate(60, 110)">
   <rect width="1280" height="1210" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" filter="url(#shadow)"/>
 <g id="donut_chart">
-  <path d="M 640.00 155.00 A 450 450 0 0 1 936.53 266.52 L 814.62 405.67 A 265 265 0 0 0 640.00 340.00 Z" fill="#4F46E5" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="13"><title>Macro 13: Seasonal Nature, Flora, Avian Life &amp; Vernal Cycles
-Keywords: Wind / Spring / Bird
-Primary Poems: 1,025 (11.4%)
-Corpus Prior Pr: 0.1145
-Intra-Pillar Cohesion: 0.7982
-Nearest Competing Distance: 0.0998
-Member Granular Facets: 10</title></path>
-  <path d="M 950.21 258.23 A 450 450 0 0 1 1090.99 490.56 L 911.21 534.20 A 265 265 0 0 0 828.31 397.38 Z" fill="#E11D48" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="1"><title>Macro 1: Chivalric Romance &amp; Dramatic Character Ballads
-Keywords: Lady / James / Ford
-Primary Poems: 874 (9.8%)
-Corpus Prior Pr: 0.0976
-Intra-Pillar Cohesion: 0.8679
-Nearest Competing Distance: 0.1437
-Member Granular Facets: 3</title></path>
-  <path d="M 1077.30 498.85 A 450 450 0 0 1 1062.82 759.03 L 888.99 695.70 A 265 265 0 0 0 897.52 542.49 Z" fill="#B45309" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="2"><title>Macro 2: Dialect, Oral Ballad &amp; Vernacular Monologue
-Keywords: Spoon / Letter / Poet
-Primary Poems: 837 (9.3%)
-Corpus Prior Pr: 0.0935
-Intra-Pillar Cohesion: 0.8273
-Nearest Competing Distance: 0.1245
-Member Granular Facets: 2</title></path>
-  <path d="M 1062.82 759.03 A 450 450 0 0 1 915.81 960.57 L 802.42 814.39 A 265 265 0 0 0 888.99 695.70 Z" fill="#D946EF" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="9"><title>Macro 9: Aesthetic Personas, Nocturnal Reverie &amp; Decadence
-Keywords: Moon / Night / Osseo
-Primary Poems: 801 (8.9%)
-Corpus Prior Pr: 0.0894
-Intra-Pillar Cohesion: 0.8133
-Nearest Competing Distance: 0.1039
-Member Granular Facets: 5</title></path>
-  <path d="M 915.81 960.57 A 450 450 0 0 1 693.03 1051.86 L 671.23 868.15 A 265 265 0 0 0 802.42 814.39 Z" fill="#0284C7" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="7"><title>Macro 7: Romantic Love, Youth &amp; Amorous Lyricism
-Keywords: Love / Youth / Year
-Primary Poems: 772 (8.6%)
-Corpus Prior Pr: 0.0862
-Intra-Pillar Cohesion: 0.8296
-Nearest Competing Distance: 0.0914
-Member Granular Facets: 5</title></path>
-  <path d="M 693.03 1051.86 A 450 450 0 0 1 462.84 1018.66 L 535.67 848.60 A 265 265 0 0 0 671.23 868.15 Z" fill="#F97316" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="3"><title>Macro 3: War, Liberty, Abolition &amp; Martial Patriotism
-Keywords: Soldier / Freedom / States
-Primary Poems: 745 (8.3%)
-Corpus Prior Pr: 0.0832
-Intra-Pillar Cohesion: 0.8217
-Nearest Competing Distance: 0.1237
-Member Granular Facets: 3</title></path>
-  <path d="M 462.84 1018.66 A 450 450 0 0 1 281.68 877.22 L 428.99 765.31 A 265 265 0 0 0 535.67 848.60 Z" fill="#0D9488" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="8"><title>Macro 8: Oceanic Voyages &amp; Pelagic Maritime
-Keywords: Sea / Ship / Waves
-Primary Poems: 736 (8.2%)
-Corpus Prior Pr: 0.0822
-Intra-Pillar Cohesion: 0.9110
-Nearest Competing Distance: 0.1676
-Member Granular Facets: 2</title></path>
-  <path d="M 281.68 877.22 A 450 450 0 0 1 195.50 675.12 L 378.24 646.29 A 265 265 0 0 0 428.99 765.31 Z" fill="#84CC16" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="5"><title>Macro 5: Realist Epitaphs &amp; Victorian Social Satire
-Keywords: Person / Dont / Wolf
-Primary Poems: 703 (7.8%)
-Corpus Prior Pr: 0.0785
-Intra-Pillar Cohesion: 0.8121
-Nearest Competing Distance: 0.1240
-Member Granular Facets: 4</title></path>
-  <path d="M 195.50 675.12 A 450 450 0 0 1 204.21 492.82 L 383.37 538.94 A 265 265 0 0 0 378.24 646.29 Z" fill="#10B981" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="6"><title>Macro 6: Spiritual Devotion, Prayer &amp; Folk Hymns
-Keywords: God / Prayer / Fiddler
-Primary Poems: 582 (6.5%)
-Corpus Prior Pr: 0.0650
-Intra-Pillar Cohesion: 0.8358
-Nearest Competing Distance: 0.0914
+  <path d="M 640.00 155.00 A 450 450 0 0 1 920.25 252.92 L 805.04 397.67 A 265 265 0 0 0 640.00 340.00 Z" fill="#F97316" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="3"><title>Macro 3: Faith, Mortality &amp; Spiritual Reflection
+Keywords: Poverty / Moses / Grave
+Primary Poems: 1,210 (10.7%)
+Corpus Prior Pr: 0.0924
+Intra-Pillar Cohesion: 0.8388
+Nearest Competing Distance: 0.1212
+Member Granular Facets: 7</title></path>
+  <path d="M 920.25 252.92 A 450 450 0 0 1 1068.06 466.21 L 892.08 523.27 A 265 265 0 0 0 805.04 397.67 Z" fill="#0D9488" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="8"><title>Macro 8: Flowers, Gardens &amp; Natural Imagery
+Keywords: Baby / Roses / Loves
+Primary Poems: 1,053 (9.3%)
+Corpus Prior Pr: 0.0815
+Intra-Pillar Cohesion: 0.8336
+Nearest Competing Distance: 0.0932
+Member Granular Facets: 7</title></path>
+  <path d="M 1068.06 466.21 A 450 450 0 0 1 1075.37 718.83 L 896.38 672.03 A 265 265 0 0 0 892.08 523.27 Z" fill="#D946EF" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="9"><title>Macro 9: Night, Stars &amp; Dream
+Keywords: Song / Sorrow / Bird
+Primary Poems: 1,025 (9.1%)
+Corpus Prior Pr: 0.0813
+Intra-Pillar Cohesion: 0.8631
+Nearest Competing Distance: 0.0932
+Member Granular Facets: 9</title></path>
+  <path d="M 1075.37 718.83 A 450 450 0 0 1 959.40 922.00 L 828.09 791.68 A 265 265 0 0 0 896.38 672.03 Z" fill="#0284C7" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="7"><title>Macro 7: Sonnets &amp; Poetic Art
+Keywords: Spring / Marmion / Laura
+Primary Poems: 947 (8.4%)
+Corpus Prior Pr: 0.0805
+Intra-Pillar Cohesion: 0.8240
+Nearest Competing Distance: 0.1012
 Member Granular Facets: 6</title></path>
-  <path d="M 204.21 492.82 A 450 450 0 0 1 269.41 349.73 L 421.76 454.67 A 265 265 0 0 0 383.37 538.94 Z" fill="#F59E0B" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="12"><title>Macro 12: Harmonious Song, Choral Bells &amp; Festive Music
-Keywords: Music / Christmas / Song
-Primary Poems: 501 (5.6%)
-Corpus Prior Pr: 0.0559
-Intra-Pillar Cohesion: 0.8337
-Nearest Competing Distance: 0.1225
+  <path d="M 959.40 922.00 A 450 450 0 0 1 782.55 1031.83 L 723.95 856.35 A 265 265 0 0 0 828.09 791.68 Z" fill="#84CC16" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="5"><title>Macro 5: Romantic Love &amp; Domestic Relations
+Keywords: Star / Osseo / Sleep
+Primary Poems: 840 (7.4%)
+Corpus Prior Pr: 0.0766
+Intra-Pillar Cohesion: 0.8403
+Nearest Competing Distance: 0.0957
+Member Granular Facets: 6</title></path>
+  <path d="M 782.55 1031.83 A 450 450 0 0 1 596.81 1052.92 L 614.56 868.78 A 265 265 0 0 0 723.95 856.35 Z" fill="#B45309" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="2"><title>Macro 2: Classical Myth &amp; Legendary Drama
+Keywords: Pro / Beatrice / Cyclops
+Primary Poems: 753 (6.7%)
+Corpus Prior Pr: 0.0737
+Intra-Pillar Cohesion: 0.8468
+Nearest Competing Distance: 0.1344
+Member Granular Facets: 5</title></path>
+  <path d="M 596.81 1052.92 A 450 450 0 0 1 424.70 1000.15 L 513.21 837.70 A 265 265 0 0 0 614.56 868.78 Z" fill="#0EA5E9" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="0"><title>Macro 0: Victorian Nonsense, Limericks &amp; Comic Verse
+Keywords: Person / Papa / Young Lady
+Primary Poems: 725 (6.4%)
+Corpus Prior Pr: 0.0951
+Intra-Pillar Cohesion: 0.8294
+Nearest Competing Distance: 0.2025
 Member Granular Facets: 2</title></path>
-  <path d="M 269.41 349.73 A 450 450 0 0 1 375.04 241.28 L 483.97 390.81 A 265 265 0 0 0 421.76 454.67 Z" fill="#8B5CF6" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="11"><title>Macro 11: Elegiac Mourning, Bereavement &amp; Memento Mori
-Keywords: House / Dead / Return
-Primary Poems: 482 (5.4%)
-Corpus Prior Pr: 0.0538
-Intra-Pillar Cohesion: 0.8281
-Nearest Competing Distance: 0.1035
+  <path d="M 424.70 1000.15 A 450 450 0 0 1 291.47 889.66 L 434.76 772.63 A 265 265 0 0 0 513.21 837.70 Z" fill="#F59E0B" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="12"><title>Macro 12: Sea Voyages &amp; Maritime Life
+Keywords: Sea / Ship / Sail
+Primary Poems: 697 (6.2%)
+Corpus Prior Pr: 0.0767
+Intra-Pillar Cohesion: 1.0000
+Nearest Competing Distance: 0.1866
+Member Granular Facets: 1</title></path>
+  <path d="M 291.47 889.66 A 450 450 0 0 1 210.65 739.75 L 387.16 684.35 A 265 265 0 0 0 434.76 772.63 Z" fill="#9333EA" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="4"><title>Macro 4: War, Abolition &amp; American Liberty
+Keywords: Elm / Freedoms / Spoon River
+Primary Poems: 685 (6.1%)
+Corpus Prior Pr: 0.0785
+Intra-Pillar Cohesion: 0.8059
+Nearest Competing Distance: 0.1251
 Member Granular Facets: 3</title></path>
-  <path d="M 375.04 241.28 A 450 450 0 0 1 501.21 176.94 L 558.27 352.92 A 265 265 0 0 0 483.97 390.81 Z" fill="#EC4899" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="10"><title>Macro 10: Mountain Roads, Alpine Travel &amp; Homeward Paths
-Keywords: Hills / Home / Road
-Primary Poems: 450 (5.0%)
-Corpus Prior Pr: 0.0503
-Intra-Pillar Cohesion: 0.8635
-Nearest Competing Distance: 0.0998
+  <path d="M 194.76 741.63 A 450 450 0 0 1 175.15 576.37 L 359.72 588.92 A 265 265 0 0 0 371.27 686.24 Z" fill="#E11D48" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="1"><title>Macro 1: Dialect, Oral Ballad &amp; Vernacular Speech
+Keywords: Wen / Ave / Huh
+Primary Poems: 669 (5.9%)
+Corpus Prior Pr: 0.0776
+Intra-Pillar Cohesion: 0.8094
+Nearest Competing Distance: 0.1768
+Member Granular Facets: 6</title></path>
+  <path d="M 191.04 574.49 A 450 450 0 0 1 214.81 457.63 L 389.61 518.22 A 265 265 0 0 0 375.61 587.03 Z" fill="#10B981" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="6"><title>Macro 6: Song, Music &amp; Lament
+Keywords: Bird / Bee / Nest
+Primary Poems: 478 (4.2%)
+Corpus Prior Pr: 0.0689
+Intra-Pillar Cohesion: 0.7991
+Nearest Competing Distance: 0.1253
 Member Granular Facets: 2</title></path>
-  <path d="M 501.21 176.94 A 450 450 0 0 1 640.00 155.00 L 640.00 340.00 A 265 265 0 0 0 558.27 352.92 Z" fill="#9333EA" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="4"><title>Macro 4: Italian Renaissance Verse Tragedy &amp; Mythic Drama
-Keywords: Human / King / Beatrice
-Primary Poems: 447 (5.0%)
-Corpus Prior Pr: 0.0499
-Intra-Pillar Cohesion: 0.8503
-Nearest Competing Distance: 0.1240
-Member Granular Facets: 3</title></path>
-  <text x="765.8" y="266.4" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="13">M13</text>
-  <text x="765.8" y="282.4" font-size="12" font-weight="700" fill="#C7D2FE" text-anchor="middle" class="donut-label" data-macro-id="13">11.4%</text>
-  <text x="959.4" y="407.5" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="1">M1</text>
-  <text x="959.4" y="423.5" font-size="12" font-weight="700" fill="#FECDD3" text-anchor="middle" class="donut-label" data-macro-id="1">9.8%</text>
-  <text x="996.9" y="620.9" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="2">M2</text>
-  <text x="996.9" y="636.9" font-size="12" font-weight="700" fill="#FDE68A" text-anchor="middle" class="donut-label" data-macro-id="2">9.3%</text>
-  <text x="928.8" y="811.7" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="9">M9</text>
-  <text x="928.8" y="827.7" font-size="12" font-weight="700" fill="#F5D0FE" text-anchor="middle" class="donut-label" data-macro-id="9">8.9%</text>
-  <text x="775.6" y="931.8" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="7">M7</text>
-  <text x="775.6" y="947.8" font-size="12" font-weight="700" fill="#BAE6FD" text-anchor="middle" class="donut-label" data-macro-id="7">8.6%</text>
-  <text x="589.0" y="954.8" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="3">M3</text>
-  <text x="589.0" y="970.8" font-size="12" font-weight="700" fill="#FED7AA" text-anchor="middle" class="donut-label" data-macro-id="3">8.3%</text>
-  <text x="420.0" y="882.8" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="8">M8</text>
-  <text x="420.0" y="898.8" font-size="12" font-weight="700" fill="#99F6E4" text-anchor="middle" class="donut-label" data-macro-id="8">8.2%</text>
-  <text x="311.1" y="741.2" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="5">M5</text>
-  <text x="311.1" y="757.2" font-size="12" font-weight="700" fill="#D9F99D" text-anchor="middle" class="donut-label" data-macro-id="5">7.8%</text>
-  <text x="282.9" y="583.9" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="6">M6</text>
-  <text x="282.9" y="599.9" font-size="12" font-weight="700" fill="#A7F3D0" text-anchor="middle" class="donut-label" data-macro-id="6">6.5%</text>
-  <text x="314.7" y="452.8" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="12">M12</text>
-  <text x="314.7" y="468.8" font-size="12" font-weight="700" fill="#FDE68A" text-anchor="middle" class="donut-label" data-macro-id="12">5.6%</text>
+  <path d="M 214.81 457.63 A 450 450 0 0 1 241.12 396.68 L 405.10 482.32 A 265 265 0 0 0 389.61 518.22 Z" fill="#8B5CF6" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="11"><title>Macro 11: Birds, Nests &amp; Avian Life
+Keywords: Bells / Peter / Clotilde
+Primary Poems: 266 (2.4%)
+Corpus Prior Pr: 0.0570
+Intra-Pillar Cohesion: 1.0000
+Nearest Competing Distance: 0.1534
+Member Granular Facets: 1</title></path>
+  <path d="M 241.12 396.68 A 450 450 0 0 1 269.41 349.73 L 421.76 454.67 A 265 265 0 0 0 405.10 482.32 Z" fill="#EC4899" stroke="#0A0E1A" stroke-width="2.5" class="donut-slice" data-macro-id="10"><title>Macro 10: Seasons, Weather &amp; Landscape
+Keywords: Sonnet / Dante / Poets
+Primary Poems: 219 (1.9%)
+Corpus Prior Pr: 0.0602
+Intra-Pillar Cohesion: 1.0000
+Nearest Competing Distance: 0.1517
+Member Granular Facets: 1</title></path>
+  <text x="757.9" y="263.5" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="3">M3</text>
+  <text x="757.9" y="279.5" font-size="12" font-weight="700" fill="#FED7AA" text-anchor="middle" class="donut-label" data-macro-id="3">10.7%</text>
+  <text x="933.8" y="397.4" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="8">M8</text>
+  <text x="933.8" y="413.4" font-size="12" font-weight="700" fill="#99F6E4" text-anchor="middle" class="donut-label" data-macro-id="8">9.3%</text>
+  <text x="997.4" y="590.7" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="9">M9</text>
+  <text x="997.4" y="606.7" font-size="12" font-weight="700" fill="#F5D0FE" text-anchor="middle" class="donut-label" data-macro-id="9">9.1%</text>
+  <text x="950.5" y="778.2" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="7">M7</text>
+  <text x="950.5" y="794.2" font-size="12" font-weight="700" fill="#BAE6FD" text-anchor="middle" class="donut-label" data-macro-id="7">8.4%</text>
+  <text x="828.6" y="904.7" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="5">M5</text>
+  <text x="828.6" y="920.7" font-size="12" font-weight="700" fill="#D9F99D" text-anchor="middle" class="donut-label" data-macro-id="5">7.4%</text>
+  <text x="680.3" y="956.2" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="2">M2</text>
+  <text x="680.3" y="972.2" font-size="12" font-weight="700" fill="#FDE68A" text-anchor="middle" class="donut-label" data-macro-id="2">6.7%</text>
+  <text x="535.2" y="942.8" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="0">M0</text>
+  <text x="535.2" y="958.8" font-size="12" font-weight="700" fill="#0EA5E9" text-anchor="middle" class="donut-label" data-macro-id="0">6.4%</text>
+  <text x="411.8" y="876.2" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="12">M12</text>
+  <text x="411.8" y="892.2" font-size="12" font-weight="700" fill="#FDE68A" text-anchor="middle" class="donut-label" data-macro-id="12">6.2%</text>
+  <text x="325.3" y="770.7" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="4">M4</text>
+  <text x="325.3" y="786.7" font-size="12" font-weight="700" fill="#E9D5FF" text-anchor="middle" class="donut-label" data-macro-id="4">6.1%</text>
+  <text x="269.1" y="645.0" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" class="donut-label" data-macro-id="1">M1</text>
+  <text x="269.1" y="661.0" font-size="12" font-weight="700" fill="#FECDD3" text-anchor="middle" class="donut-label" data-macro-id="1">5.9%</text>
   <circle cx="640.0" cy="605.0" r="261" fill="#0A0E1A" stroke="#1E293B" stroke-width="2.5"/>
   <text x="640.0" y="579.0" font-size="42" font-weight="800" fill="#F8FAFC" text-anchor="middle">8,955</text>
   <text x="640.0" y="611.0" font-size="13" font-weight="700" fill="#94A3B8" text-anchor="middle" letter-spacing="1.5">HISTORICAL POEMS</text>
@@ -145,121 +145,121 @@ Member Granular Facets: 3</title></path>
   <text x="580" y="118" font-size="11.5" font-weight="700" fill="#94A3B8" text-anchor="end">Poems</text>
   <text x="730" y="118" font-size="11.5" font-weight="700" fill="#94A3B8" text-anchor="end">Share %</text>
   <text x="900" y="118" font-size="11.5" font-weight="700" fill="#94A3B8" text-anchor="end">Prior Pr(M)</text>
-  <g class="table-row-group" data-macro-id="13">
-    <circle cx="45" cy="166" r="7" fill="#4F46E5"/>
-    <text x="65" y="170" font-size="13" font-weight="700" fill="#F8FAFC">M13: Seasonal Nature, Flora, Avian Life...</text>
-    <text x="65" y="190" font-size="11" font-weight="500" fill="#C7D2FE">[Wind / Spring / Bird]</text>
-    <text x="580" y="174" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">1,025</text>
-    <text x="730" y="174" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">11.4%</text>
-    <text x="900" y="174" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.1145</text>
+  <g class="table-row-group" data-macro-id="3">
+    <circle cx="45" cy="166" r="7" fill="#F97316"/>
+    <text x="65" y="170" font-size="13" font-weight="700" fill="#F8FAFC">M3: Faith, Mortality &amp; Spiritual Refle...</text>
+    <text x="65" y="190" font-size="11" font-weight="500" fill="#FED7AA">[Poverty / Moses / Grave]</text>
+    <text x="580" y="174" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">1,210</text>
+    <text x="730" y="174" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">10.7%</text>
+    <text x="900" y="174" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0924</text>
     <line x1="25" y1="204" x2="935" y2="204" stroke="#1E293B" stroke-width="0.8"/>
   </g>
-  <g class="table-row-group" data-macro-id="1">
-    <circle cx="45" cy="242" r="7" fill="#E11D48"/>
-    <text x="65" y="246" font-size="13" font-weight="700" fill="#F8FAFC">M1: Chivalric Romance &amp; Dramatic Chara...</text>
-    <text x="65" y="266" font-size="11" font-weight="500" fill="#FECDD3">[Lady / James / Ford]</text>
-    <text x="580" y="250" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">874</text>
-    <text x="730" y="250" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">9.8%</text>
-    <text x="900" y="250" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0976</text>
+  <g class="table-row-group" data-macro-id="8">
+    <circle cx="45" cy="242" r="7" fill="#0D9488"/>
+    <text x="65" y="246" font-size="13" font-weight="700" fill="#F8FAFC">M8: Flowers, Gardens &amp; Natural Imagery</text>
+    <text x="65" y="266" font-size="11" font-weight="500" fill="#99F6E4">[Baby / Roses / Loves]</text>
+    <text x="580" y="250" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">1,053</text>
+    <text x="730" y="250" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">9.3%</text>
+    <text x="900" y="250" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0815</text>
     <line x1="25" y1="280" x2="935" y2="280" stroke="#1E293B" stroke-width="0.8"/>
   </g>
-  <g class="table-row-group" data-macro-id="2">
-    <circle cx="45" cy="318" r="7" fill="#B45309"/>
-    <text x="65" y="322" font-size="13" font-weight="700" fill="#F8FAFC">M2: Dialect, Oral Ballad &amp; Vernacular ...</text>
-    <text x="65" y="342" font-size="11" font-weight="500" fill="#FDE68A">[Spoon / Letter / Poet]</text>
-    <text x="580" y="326" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">837</text>
-    <text x="730" y="326" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">9.3%</text>
-    <text x="900" y="326" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0935</text>
+  <g class="table-row-group" data-macro-id="9">
+    <circle cx="45" cy="318" r="7" fill="#D946EF"/>
+    <text x="65" y="322" font-size="13" font-weight="700" fill="#F8FAFC">M9: Night, Stars &amp; Dream</text>
+    <text x="65" y="342" font-size="11" font-weight="500" fill="#F5D0FE">[Song / Sorrow / Bird]</text>
+    <text x="580" y="326" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">1,025</text>
+    <text x="730" y="326" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">9.1%</text>
+    <text x="900" y="326" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0813</text>
     <line x1="25" y1="356" x2="935" y2="356" stroke="#1E293B" stroke-width="0.8"/>
   </g>
-  <g class="table-row-group" data-macro-id="9">
-    <circle cx="45" cy="394" r="7" fill="#D946EF"/>
-    <text x="65" y="398" font-size="13" font-weight="700" fill="#F8FAFC">M9: Aesthetic Personas, Nocturnal Reve...</text>
-    <text x="65" y="418" font-size="11" font-weight="500" fill="#F5D0FE">[Moon / Night / Osseo]</text>
-    <text x="580" y="402" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">801</text>
-    <text x="730" y="402" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">8.9%</text>
-    <text x="900" y="402" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0894</text>
+  <g class="table-row-group" data-macro-id="7">
+    <circle cx="45" cy="394" r="7" fill="#0284C7"/>
+    <text x="65" y="398" font-size="13" font-weight="700" fill="#F8FAFC">M7: Sonnets &amp; Poetic Art</text>
+    <text x="65" y="418" font-size="11" font-weight="500" fill="#BAE6FD">[Spring / Marmion / Laura]</text>
+    <text x="580" y="402" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">947</text>
+    <text x="730" y="402" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">8.4%</text>
+    <text x="900" y="402" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0805</text>
     <line x1="25" y1="432" x2="935" y2="432" stroke="#1E293B" stroke-width="0.8"/>
   </g>
-  <g class="table-row-group" data-macro-id="7">
-    <circle cx="45" cy="470" r="7" fill="#0284C7"/>
-    <text x="65" y="474" font-size="13" font-weight="700" fill="#F8FAFC">M7: Romantic Love, Youth &amp; Amorous Lyr...</text>
-    <text x="65" y="494" font-size="11" font-weight="500" fill="#BAE6FD">[Love / Youth / Year]</text>
-    <text x="580" y="478" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">772</text>
-    <text x="730" y="478" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">8.6%</text>
-    <text x="900" y="478" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0862</text>
+  <g class="table-row-group" data-macro-id="5">
+    <circle cx="45" cy="470" r="7" fill="#84CC16"/>
+    <text x="65" y="474" font-size="13" font-weight="700" fill="#F8FAFC">M5: Romantic Love &amp; Domestic Relations</text>
+    <text x="65" y="494" font-size="11" font-weight="500" fill="#D9F99D">[Star / Osseo / Sleep]</text>
+    <text x="580" y="478" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">840</text>
+    <text x="730" y="478" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">7.4%</text>
+    <text x="900" y="478" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0766</text>
     <line x1="25" y1="508" x2="935" y2="508" stroke="#1E293B" stroke-width="0.8"/>
   </g>
-  <g class="table-row-group" data-macro-id="3">
-    <circle cx="45" cy="546" r="7" fill="#F97316"/>
-    <text x="65" y="550" font-size="13" font-weight="700" fill="#F8FAFC">M3: War, Liberty, Abolition &amp; Martial ...</text>
-    <text x="65" y="570" font-size="11" font-weight="500" fill="#FED7AA">[Soldier / Freedom / States]</text>
-    <text x="580" y="554" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">745</text>
-    <text x="730" y="554" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">8.3%</text>
-    <text x="900" y="554" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0832</text>
+  <g class="table-row-group" data-macro-id="2">
+    <circle cx="45" cy="546" r="7" fill="#B45309"/>
+    <text x="65" y="550" font-size="13" font-weight="700" fill="#F8FAFC">M2: Classical Myth &amp; Legendary Drama</text>
+    <text x="65" y="570" font-size="11" font-weight="500" fill="#FDE68A">[Pro / Beatrice / Cyclops]</text>
+    <text x="580" y="554" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">753</text>
+    <text x="730" y="554" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">6.7%</text>
+    <text x="900" y="554" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0737</text>
     <line x1="25" y1="584" x2="935" y2="584" stroke="#1E293B" stroke-width="0.8"/>
   </g>
-  <g class="table-row-group" data-macro-id="8">
-    <circle cx="45" cy="622" r="7" fill="#0D9488"/>
-    <text x="65" y="626" font-size="13" font-weight="700" fill="#F8FAFC">M8: Oceanic Voyages &amp; Pelagic Maritime</text>
-    <text x="65" y="646" font-size="11" font-weight="500" fill="#99F6E4">[Sea / Ship / Waves]</text>
-    <text x="580" y="630" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">736</text>
-    <text x="730" y="630" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">8.2%</text>
-    <text x="900" y="630" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0822</text>
+  <g class="table-row-group" data-macro-id="0">
+    <circle cx="45" cy="622" r="7" fill="#0EA5E9"/>
+    <text x="65" y="626" font-size="13" font-weight="700" fill="#F8FAFC">M0: Victorian Nonsense, Limericks &amp; Co...</text>
+    <text x="65" y="646" font-size="11" font-weight="500" fill="#0EA5E9">[Person / Papa / Young Lady]</text>
+    <text x="580" y="630" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">725</text>
+    <text x="730" y="630" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">6.4%</text>
+    <text x="900" y="630" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0951</text>
     <line x1="25" y1="660" x2="935" y2="660" stroke="#1E293B" stroke-width="0.8"/>
   </g>
-  <g class="table-row-group" data-macro-id="5">
-    <circle cx="45" cy="698" r="7" fill="#84CC16"/>
-    <text x="65" y="702" font-size="13" font-weight="700" fill="#F8FAFC">M5: Realist Epitaphs &amp; Victorian Socia...</text>
-    <text x="65" y="722" font-size="11" font-weight="500" fill="#D9F99D">[Person / Dont / Wolf]</text>
-    <text x="580" y="706" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">703</text>
-    <text x="730" y="706" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">7.8%</text>
-    <text x="900" y="706" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0785</text>
+  <g class="table-row-group" data-macro-id="12">
+    <circle cx="45" cy="698" r="7" fill="#F59E0B"/>
+    <text x="65" y="702" font-size="13" font-weight="700" fill="#F8FAFC">M12: Sea Voyages &amp; Maritime Life</text>
+    <text x="65" y="722" font-size="11" font-weight="500" fill="#FDE68A">[Sea / Ship / Sail]</text>
+    <text x="580" y="706" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">697</text>
+    <text x="730" y="706" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">6.2%</text>
+    <text x="900" y="706" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0767</text>
     <line x1="25" y1="736" x2="935" y2="736" stroke="#1E293B" stroke-width="0.8"/>
   </g>
-  <g class="table-row-group" data-macro-id="6">
-    <circle cx="45" cy="774" r="7" fill="#10B981"/>
-    <text x="65" y="778" font-size="13" font-weight="700" fill="#F8FAFC">M6: Spiritual Devotion, Prayer &amp; Folk ...</text>
-    <text x="65" y="798" font-size="11" font-weight="500" fill="#A7F3D0">[God / Prayer / Fiddler]</text>
-    <text x="580" y="782" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">582</text>
-    <text x="730" y="782" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">6.5%</text>
-    <text x="900" y="782" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0650</text>
+  <g class="table-row-group" data-macro-id="4">
+    <circle cx="45" cy="774" r="7" fill="#9333EA"/>
+    <text x="65" y="778" font-size="13" font-weight="700" fill="#F8FAFC">M4: War, Abolition &amp; American Liberty</text>
+    <text x="65" y="798" font-size="11" font-weight="500" fill="#E9D5FF">[Elm / Freedoms / Spoon River]</text>
+    <text x="580" y="782" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">685</text>
+    <text x="730" y="782" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">6.1%</text>
+    <text x="900" y="782" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0785</text>
     <line x1="25" y1="812" x2="935" y2="812" stroke="#1E293B" stroke-width="0.8"/>
   </g>
-  <g class="table-row-group" data-macro-id="12">
-    <circle cx="45" cy="850" r="7" fill="#F59E0B"/>
-    <text x="65" y="854" font-size="13" font-weight="700" fill="#F8FAFC">M12: Harmonious Song, Choral Bells &amp; Fe...</text>
-    <text x="65" y="874" font-size="11" font-weight="500" fill="#FDE68A">[Music / Christmas / Song]</text>
-    <text x="580" y="858" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">501</text>
-    <text x="730" y="858" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">5.6%</text>
-    <text x="900" y="858" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0559</text>
+  <g class="table-row-group" data-macro-id="1">
+    <circle cx="45" cy="850" r="7" fill="#E11D48"/>
+    <text x="65" y="854" font-size="13" font-weight="700" fill="#F8FAFC">M1: Dialect, Oral Ballad &amp; Vernacular ...</text>
+    <text x="65" y="874" font-size="11" font-weight="500" fill="#FECDD3">[Wen / Ave / Huh]</text>
+    <text x="580" y="858" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">669</text>
+    <text x="730" y="858" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">5.9%</text>
+    <text x="900" y="858" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0776</text>
     <line x1="25" y1="888" x2="935" y2="888" stroke="#1E293B" stroke-width="0.8"/>
   </g>
-  <g class="table-row-group" data-macro-id="11">
-    <circle cx="45" cy="926" r="7" fill="#8B5CF6"/>
-    <text x="65" y="930" font-size="13" font-weight="700" fill="#F8FAFC">M11: Elegiac Mourning, Bereavement &amp; Me...</text>
-    <text x="65" y="950" font-size="11" font-weight="500" fill="#DDD6FE">[House / Dead / Return]</text>
-    <text x="580" y="934" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">482</text>
-    <text x="730" y="934" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">5.4%</text>
-    <text x="900" y="934" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0538</text>
+  <g class="table-row-group" data-macro-id="6">
+    <circle cx="45" cy="926" r="7" fill="#10B981"/>
+    <text x="65" y="930" font-size="13" font-weight="700" fill="#F8FAFC">M6: Song, Music &amp; Lament</text>
+    <text x="65" y="950" font-size="11" font-weight="500" fill="#A7F3D0">[Bird / Bee / Nest]</text>
+    <text x="580" y="934" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">478</text>
+    <text x="730" y="934" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">4.2%</text>
+    <text x="900" y="934" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0689</text>
     <line x1="25" y1="964" x2="935" y2="964" stroke="#1E293B" stroke-width="0.8"/>
   </g>
-  <g class="table-row-group" data-macro-id="10">
-    <circle cx="45" cy="1002" r="7" fill="#EC4899"/>
-    <text x="65" y="1006" font-size="13" font-weight="700" fill="#F8FAFC">M10: Mountain Roads, Alpine Travel &amp; Ho...</text>
-    <text x="65" y="1026" font-size="11" font-weight="500" fill="#FBCFE8">[Hills / Home / Road]</text>
-    <text x="580" y="1010" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">450</text>
-    <text x="730" y="1010" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">5.0%</text>
-    <text x="900" y="1010" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0503</text>
+  <g class="table-row-group" data-macro-id="11">
+    <circle cx="45" cy="1002" r="7" fill="#8B5CF6"/>
+    <text x="65" y="1006" font-size="13" font-weight="700" fill="#F8FAFC">M11: Birds, Nests &amp; Avian Life</text>
+    <text x="65" y="1026" font-size="11" font-weight="500" fill="#DDD6FE">[Bells / Peter / Clotilde]</text>
+    <text x="580" y="1010" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">266</text>
+    <text x="730" y="1010" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">2.4%</text>
+    <text x="900" y="1010" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0570</text>
     <line x1="25" y1="1040" x2="935" y2="1040" stroke="#1E293B" stroke-width="0.8"/>
   </g>
-  <g class="table-row-group" data-macro-id="4">
-    <circle cx="45" cy="1078" r="7" fill="#9333EA"/>
-    <text x="65" y="1082" font-size="13" font-weight="700" fill="#F8FAFC">M4: Italian Renaissance Verse Tragedy ...</text>
-    <text x="65" y="1102" font-size="11" font-weight="500" fill="#E9D5FF">[Human / King / Beatrice]</text>
-    <text x="580" y="1086" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">447</text>
-    <text x="730" y="1086" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">5.0%</text>
-    <text x="900" y="1086" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0499</text>
+  <g class="table-row-group" data-macro-id="10">
+    <circle cx="45" cy="1078" r="7" fill="#EC4899"/>
+    <text x="65" y="1082" font-size="13" font-weight="700" fill="#F8FAFC">M10: Seasons, Weather &amp; Landscape</text>
+    <text x="65" y="1102" font-size="11" font-weight="500" fill="#FBCFE8">[Sonnet / Dante / Poets]</text>
+    <text x="580" y="1086" font-size="13" font-weight="600" fill="#CBD5E1" text-anchor="end">219</text>
+    <text x="730" y="1086" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="end">1.9%</text>
+    <text x="900" y="1086" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="end">0.0602</text>
   </g>
 </g>
 </svg>

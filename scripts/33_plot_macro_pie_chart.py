@@ -43,6 +43,14 @@ COLOR_PALETTE = {
     12: {"base": "#F59E0B", "light": "#FDE68A", "name": "Avian Lyric & Melody"},
     13: {"base": "#4F46E5", "light": "#C7D2FE", "name": "Seasonal Nature & Vernal Cycles"},
 }
+_fallback_colors = ["#0EA5E9", "#F97316", "#22C55E", "#A855F7", "#E11D48", "#EAB308", "#14B8A6"]
+for _, row in df_macro.iterrows():
+    pid = int(row["macro_id"])
+    COLOR_PALETTE.setdefault(pid, {
+        "base": _fallback_colors[pid % len(_fallback_colors)],
+        "light": _fallback_colors[pid % len(_fallback_colors)],
+        "name": str(row["macro_title"]),
+    })
 
 TOTAL_POEMS = df_macro["poem_count"].sum()
 
@@ -88,11 +96,11 @@ for at in autotexts:
     at.set_color("#FFFFFF")
 
 # Center circle badge
-ax1.text(0, 0.12, "8,955", fontsize=30, fontweight="800", color="#F8FAFC", ha="center", va="center")
+ax1.text(0, 0.12, f"{int(TOTAL_POEMS):,}", fontsize=30, fontweight="800", color="#F8FAFC", ha="center", va="center")
 ax1.text(0, -0.06, "HISTORICAL POEMS", fontsize=10, fontweight="700", color="#94A3B8", ha="center", va="center")
-ax1.text(0, -0.22, "12 Macro Pillars\nMean Cohesion = 0.892", fontsize=9.5, fontweight="500", color="#64748B", ha="center", va="center")
+ax1.text(0, -0.22, f"{len(df_macro)} Macro Pillars", fontsize=9.5, fontweight="500", color="#64748B", ha="center", va="center")
 
-ax1.set_title("Corpus Distribution across 12 Macro Pillars (1798–1929)\nPrimary Assignment Share (N = 8,955 poems)",
+ax1.set_title(f"Corpus Distribution across {len(df_macro)} Macro Pillars (1798–1929)\nPrimary Assignment Share (N = {int(TOTAL_POEMS):,} poems)",
               fontsize=15, fontweight="bold", pad=16, color="#F8FAFC", loc="center")
 
 # Right Panel: Structured Breakdown Table & Prior Comparison

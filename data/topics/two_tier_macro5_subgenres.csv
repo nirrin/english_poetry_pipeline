@@ -1,3 +1,5 @@
 subgenre_id,parent_macro_id,parent_macro_title,subgenre_title,facet_ids,facet_labels,poem_count,submacro_share_in_macro,corpus_prior_probability,key_exemplars
-M1.A,1,"Dialect, Oral Ballad & Vernacular Monologue",Chivalric Romance & Feminine Praise,9,Road / Hills / Dearie,324,0.2632,0.0122,"Aesthetic praise, chivalric balladry, medieval romance (Swinburne, Rossetti)"
-M1.B,1,"Dialect, Oral Ballad & Vernacular Monologue",Narrative Tragedy & Village Realism,"44, 49",Huh / Pooh / Gal | Skylark / Graham / Lark,173,0.4608,0.0261,"Village tragedy, dramatic ballads, rural realism (Hardy, Wordsworth, Masters)"
+M2.A,1,"Dialect, Oral Ballad & Vernacular Speech",Dialect & Vernacular Speech,"14, 54",Dialect & Vernacular Speech | Dialect & Vernacular Speech,150,0.375,0.037,"Themes: wen, hyeah, wid, fom, huh, jes, aint, lak"
+M2.B,1,"Dialect, Oral Ballad & Vernacular Speech",Dialect & Vernacular Speech,"12, 43",Dialect & Vernacular Speech | juans / theres / slight,245,0.3147,0.031,"Themes: ave, sae, bloomin, frae, ome, beind, hae, ford"
+M2.C,1,"Dialect, Oral Ballad & Vernacular Speech",christmas / hah / belle,34,christmas / hah / belle,127,0.1285,0.0127,"Themes: christmas, hah, belle, lullaby, cat, alack welladay, mew, dye"
+M2.D,1,"Dialect, Oral Ballad & Vernacular Speech",Dialect & Vernacular Speech,55,Dialect & Vernacular Speech,81,0.1819,0.018,"Themes: pooh, dont, wus, brer, brian, bopeep, herd, hes"

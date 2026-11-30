@@ -1,73 +1,57 @@
 facet_id,facet_label,parent_macro_id,parent_macro_title,parent_macro_keywords,facet_poem_count,facet_corpus_probability,conditional_probability_in_macro,parent_macro_probability,parent_cohesion,parent_comp_distance
-0,Person / Young Lady / Purchased,11,"Avian Lyric, Harmonious Music & Choral Hymns",Person / Ain / Spoon River,225,0.0227,0.2265,0.0576,0.9164,0.0619
-1,Nightingale / Dawn / Night,18,Macro Pillar 18: Sleep / Nightingale / Dream,Sleep / Nightingale / Dream,335,0.0166,0.394,0.0473,0.9367,0.0509
-2,Love / Kiss / Lips,9,"Romantic Passion, Roses & Aesthetic Lyricism",Love / Bird Sings / Friends,452,0.0254,0.2347,0.0529,0.9257,0.0457
-3,Beggar / Riches / Hunger,8,"Aesthetic Personas, Decadence & Theatrical Portraiture",God / Beggar / Immortality,451,0.0161,0.147,0.0578,0.934,0.0457
-4,Soldiers / Battle / War,12,"Sacred Devotion, Italianate Sonnets & Calvary Faith",Soldiers / Freedom / Sergeant,337,0.0203,0.3728,0.0557,0.9319,0.0554
-5,Ain / Hit / Hyeah,11,"Avian Lyric, Harmonious Music & Choral Hymns",Person / Ain / Spoon River,262,0.0146,0.146,0.0576,0.9164,0.0619
-6,Spring / April / Sap,17,Macro Pillar 17: Winter / Spring / Wind,Winter / Spring / Wind,173,0.0168,0.2439,0.0495,0.9151,0.0407
-7,Freedom / States / Slavery,12,"Sacred Devotion, Italianate Sonnets & Calvary Faith",Soldiers / Freedom / Sergeant,240,0.0184,0.3382,0.0557,0.9319,0.0554
-8,Spoon River / Files / Prison,11,"Avian Lyric, Harmonious Music & Choral Hymns",Person / Ain / Spoon River,296,0.0159,0.1586,0.0576,0.9164,0.0619
-9,Road / Hills / Dearie,13,Macro Pillar 13: Road / Pioneers / Alps,Road / Pioneers / Alps,324,0.0122,0.2632,0.0403,0.9142,0.0554
-10,Wind / Rain / Storm,17,Macro Pillar 17: Winter / Spring / Wind,Winter / Spring / Wind,199,0.0131,0.1903,0.0495,0.9151,0.0407
-11,Ship / Sail / Port,14,Macro Pillar 14: Sea / Ship / River,Sea / Ship / River,262,0.0204,0.3993,0.0535,0.9387,0.0641
-12,Music / Song / Bells,6,"Nocturne, Cosmos, Mountain Sublime & Waterways",Music / Sonnet / Bless God,278,0.013,0.371,0.0407,0.9207,0.0457
-13,Summer / June / Winter,17,Macro Pillar 17: Winter / Spring / Wind,Winter / Spring / Wind,157,0.013,0.1877,0.0495,0.9151,0.0407
-14,Winter / Snow / Whoo,17,Macro Pillar 17: Winter / Spring / Wind,Winter / Spring / Wind,149,0.0141,0.2045,0.0495,0.9151,0.0407
-15,Roses / Guendolen / Vogue,15,Macro Pillar 15: Tree / Roses / Garden,Tree / Roses / Garden,145,0.0165,0.2505,0.0473,0.9215,0.0407
-16,Rats / Piper / Papa,11,"Avian Lyric, Harmonious Music & Choral Hymns",Person / Ain / Spoon River,151,0.0178,0.1775,0.0576,0.9164,0.0619
-17,Cyclops / Ulysses / Silenus,3,Italian Renaissance Verse Tragedy & Mythic Drama,Cyclops / Beatrice / Faustine,188,0.0148,0.3204,0.0497,0.9291,0.0608
-18,House / Dustman / Home,20,Macro Pillar 20: House / Street / Dustman,House / Street / Dustman,238,0.0115,0.5046,0.0389,0.9254,0.0562
-19,Grave / Death / Dead,7,Oceanic Voyages & Pelagic Maritime,Grave / Grief / Pain,232,0.0176,0.3822,0.0525,0.9437,0.0457
-20,Bird Sings / Bride / Mea,9,"Romantic Passion, Roses & Aesthetic Lyricism",Love / Bird Sings / Friends,271,0.0169,0.1557,0.0529,0.9257,0.0457
-21,Butterfly / Bee / Butterflies,16,Macro Pillar 16: Butterfly / Bird / Skylark,Butterfly / Bird / Skylark,124,0.0121,0.3465,0.0434,0.9355,0.0479
-22,Tree / Maple / Wood,15,Macro Pillar 15: Tree / Roses / Garden,Tree / Roses / Garden,146,0.0124,0.1878,0.0473,0.9215,0.0407
-23,Pioneers / Wolf / Indian,13,Macro Pillar 13: Road / Pioneers / Alps,Road / Pioneers / Alps,152,0.0126,0.272,0.0403,0.9142,0.0554
-24,Beatrice / Rome / Lucretia,3,Italian Renaissance Verse Tragedy & Mythic Drama,Cyclops / Beatrice / Faustine,137,0.0166,0.3594,0.0497,0.9291,0.0608
-25,Garden / Hoop / Stella,15,Macro Pillar 15: Tree / Roses / Garden,Tree / Roses / Garden,180,0.0124,0.189,0.0473,0.9215,0.0407
-26,Moon / Robartes / Comin,19,Macro Pillar 19: Moon / Star / Lyonnesse,Moon / Star / Lyonnesse,97,0.0113,0.2475,0.0425,0.9287,0.0509
-27,King / Knight / Queen,0,"Chivalric Romance, Epic Myth & Narrative Saga",King / Ringlet / Knight,157,0.0133,0.566,0.0381,0.9145,0.0565
-28,Baby / Child / Boy,4,Realist Epitaphs & Victorian Social Satire,Baby / Child / Boy,155,0.012,1.0,0.0416,1.0,0.0692
-29,Autumn / October / November,17,Macro Pillar 17: Winter / Spring / Wind,Winter / Spring / Wind,86,0.012,0.1737,0.0495,0.9151,0.0407
-30,Sonnet / Poet / Amor,6,"Nocturne, Cosmos, Mountain Sublime & Waterways",Music / Sonnet / Bless God,85,0.0103,0.295,0.0407,0.9207,0.0457
-31,Immortality / Deity / Provided,8,"Aesthetic Personas, Decadence & Theatrical Portraiture",God / Beggar / Immortality,144,0.0176,0.1613,0.0578,0.934,0.0457
-32,Friends / Bye / Forget,9,"Romantic Passion, Roses & Aesthetic Lyricism",Love / Bird Sings / Friends,251,0.0139,0.1286,0.0529,0.9257,0.0457
-33,Sleep / Comes Soothe / Wake,18,Macro Pillar 18: Sleep / Nightingale / Dream,Sleep / Nightingale / Dream,96,0.0128,0.3031,0.0473,0.9367,0.0509
-34,Alps / Mountain / Alpine,13,Macro Pillar 13: Road / Pioneers / Alps,Road / Pioneers / Alps,120,0.0112,0.2401,0.0403,0.9142,0.0554
-35,Star / Telescope / Pleiades,19,Macro Pillar 19: Moon / Star / Lyonnesse,Moon / Star / Lyonnesse,97,0.0111,0.2417,0.0425,0.9287,0.0509
-36,Bird / Coo / Nest,16,Macro Pillar 16: Butterfly / Bird / Skylark,Butterfly / Bird / Skylark,140,0.0121,0.3467,0.0434,0.9355,0.0479
-37,Dream / Mandy Lou / Whaih,18,Macro Pillar 18: Sleep / Nightingale / Dream,Sleep / Nightingale / Dream,85,0.0128,0.3029,0.0473,0.9367,0.0509
-38,Liza / Mother / Annie,9,"Romantic Passion, Roses & Aesthetic Lyricism",Love / Bird Sings / Friends,172,0.0144,0.1329,0.0529,0.9257,0.0457
-39,River / Brook / Pool,14,Macro Pillar 14: Sea / Ship / River,Sea / Ship / River,132,0.0117,0.2287,0.0535,0.9387,0.0641
-40,Sea / Sand / Ocean,14,Macro Pillar 14: Sea / Ship / River,Sea / Ship / River,198,0.019,0.372,0.0535,0.9387,0.0641
-41,Grief / Sorrow / Tears,7,Oceanic Voyages & Pelagic Maritime,Grave / Grief / Pain,216,0.0145,0.3147,0.0525,0.9437,0.0457
-42,Romney / Spirit / Human,2,"War, Liberty, Abolition & Pioneer Spirit",Romney / Sigurd / Spirit,101,0.0129,0.5067,0.0415,0.9482,0.0757
-43,Truth / Ille / Hic,8,"Aesthetic Personas, Decadence & Theatrical Portraiture",God / Beggar / Immortality,201,0.0134,0.1225,0.0578,0.934,0.0457
-44,Huh / Pooh / Gal,11,"Avian Lyric, Harmonious Music & Choral Hymns",Person / Ain / Spoon River,115,0.0154,0.1539,0.0576,0.9164,0.0619
-45,Prayer / Pray / Knowest,8,"Aesthetic Personas, Decadence & Theatrical Portraiture",God / Beggar / Immortality,76,0.015,0.1369,0.0578,0.934,0.0457
-46,Street / Boom / Broadway,20,Macro Pillar 20: House / Street / Dustman,House / Street / Dustman,114,0.0113,0.4954,0.0389,0.9254,0.0562
-47,Lyonnesse / Sun / Lens,19,Macro Pillar 19: Moon / Star / Lyonnesse,Moon / Star / Lyonnesse,93,0.0115,0.2502,0.0425,0.9287,0.0509
-48,Pain / Scream / Tea Garden,7,Oceanic Voyages & Pelagic Maritime,Grave / Grief / Pain,126,0.014,0.3031,0.0525,0.9437,0.0457
-49,Skylark / Graham / Lark,16,Macro Pillar 16: Butterfly / Bird / Skylark,Butterfly / Bird / Skylark,58,0.0107,0.3069,0.0434,0.9355,0.0479
-50,Wigwam / Pau / Wampum,13,Macro Pillar 13: Road / Pioneers / Alps,Road / Pioneers / Alps,40,0.0104,0.2247,0.0403,0.9142,0.0554
-51,Yesterday / Phyllis / Morrow,10,"Elegiac Mourning, Faith & Memento Mori",Yesterday / Youth / Past,64,0.0098,0.3107,0.0386,0.9267,0.0501
-52,Faces / Grin / Smilin,9,"Romantic Passion, Roses & Aesthetic Lyricism",Love / Bird Sings / Friends,106,0.0111,0.1022,0.0529,0.9257,0.0457
-53,Sergeant / Soldier / Guns,12,"Sacred Devotion, Italianate Sonnets & Calvary Faith",Soldiers / Freedom / Sergeant,62,0.0157,0.289,0.0557,0.9319,0.0554
-54,Christ / Jesus / Cock Crew,8,"Aesthetic Personas, Decadence & Theatrical Portraiture",God / Beggar / Immortality,124,0.0166,0.1515,0.0578,0.934,0.0457
-55,Sunset / Illustrious / Sun,19,Macro Pillar 19: Moon / Star / Lyonnesse,Moon / Star / Lyonnesse,68,0.0119,0.2605,0.0425,0.9287,0.0509
-56,Youth / Age / Hello,10,"Elegiac Mourning, Faith & Memento Mori",Yesterday / Youth / Past,81,0.0108,0.3443,0.0386,0.9267,0.0501
-57,White Heat / Clang / Firemen,21,Macro Pillar 21: White Heat / Clang / Firemen,White Heat / Clang / Firemen,83,0.0096,1.0,0.0347,1.0,0.0735
-58,Bless God / Spirit / Divine,6,"Nocturne, Cosmos, Mountain Sublime & Waterways",Music / Sonnet / Bless God,164,0.0117,0.3341,0.0407,0.9207,0.0457
-59,Faustine / Lippo / Rafael,3,Italian Renaissance Verse Tragedy & Mythic Drama,Cyclops / Beatrice / Faustine,122,0.0148,0.3202,0.0497,0.9291,0.0608
-60,Apple / Cherry / Tree,15,Macro Pillar 15: Tree / Roses / Garden,Tree / Roses / Garden,56,0.0105,0.1598,0.0473,0.9215,0.0407
-61,Christmas / Christus / Joseph,5,"Seasonal Pastoral, Orchards & Arboreal Lyric",Christmas / Christus / Joseph,44,0.0099,1.0,0.0381,1.0,0.0895
-62,Rabbi / Satan / Zion,8,"Aesthetic Personas, Decadence & Theatrical Portraiture",God / Beggar / Immortality,104,0.0144,0.1314,0.0578,0.934,0.0457
-63,Marguerite / Lady / Elle Est,9,"Romantic Passion, Roses & Aesthetic Lyricism",Love / Bird Sings / Friends,145,0.014,0.1289,0.0529,0.9257,0.0457
-64,Beauty / Aedh / Eulalie,9,"Romantic Passion, Roses & Aesthetic Lyricism",Love / Bird Sings / Friends,72,0.0127,0.117,0.0529,0.9257,0.0457
-65,God / Preacher / Sin,8,"Aesthetic Personas, Decadence & Theatrical Portraiture",God / Beggar / Immortality,181,0.0163,0.1494,0.0578,0.934,0.0457
-66,Sigurd / King / Arthur,2,"War, Liberty, Abolition & Pioneer Spirit",Romney / Sigurd / Spirit,61,0.0126,0.4933,0.0415,0.9482,0.0757
-67,Hibiscus / Salvia / Flowers,15,Macro Pillar 15: Tree / Roses / Garden,Tree / Roses / Garden,123,0.014,0.2129,0.0473,0.9215,0.0407
-68,Sohrab / Lalla / Rookh,1,"Dialect, Oral Ballad & Vernacular Monologue",Sohrab / Lalla / Rookh,59,0.0103,1.0,0.0378,1.0,0.0843
-69,Past / Years / Outgrows,10,"Elegiac Mourning, Faith & Memento Mori",Yesterday / Youth / Past,122,0.0109,0.345,0.0386,0.9267,0.0501
-70,Shepherd / Tom / Monday,11,"Avian Lyric, Harmonious Music & Choral Hymns",Person / Ain / Spoon River,129,0.0138,0.1374,0.0576,0.9164,0.0619
-71,Ringlet / Gold / Lottery,0,"Chivalric Romance, Epic Myth & Narrative Saga",King / Ringlet / Knight,81,0.0102,0.434,0.0381,0.9145,0.0565
+0,Sea Voyages & Maritime Life,12,Sea Voyages & Maritime Life,Sea / Ship / Sail,493,0.0262,1.0,0.0767,1.0,0.1866
+1,Seasons & Landscape,7,Sonnets & Poetic Art,Spring / Marmion / Laura,288,0.022,0.1968,0.0805,0.824,0.1012
+2,Limericks & Comic Nonsense,0,"Victorian Nonsense, Limericks & Comic Verse",Person / Papa / Young Lady,188,0.0304,0.5902,0.0951,0.8294,0.2025
+3,Song & Musical Expression,9,"Night, Stars & Dream",Song / Sorrow / Bird,552,0.019,0.1226,0.0813,0.8631,0.0932
+4,War & National Liberty,4,"War, Abolition & American Liberty",Elm / Freedoms / Spoon River,298,0.0184,0.3081,0.0785,0.8059,0.1251
+5,Flowers & Garden Imagery,8,"Flowers, Gardens & Natural Imagery",Baby / Roses / Loves,240,0.0202,0.1687,0.0815,0.8336,0.0932
+6,"Night, Stars & Dreams",5,Romantic Love & Domestic Relations,Star / Osseo / Sleep,220,0.0238,0.2404,0.0766,0.8403,0.0957
+7,Love & Family Relations,8,"Flowers, Gardens & Natural Imagery",Baby / Roses / Loves,306,0.0235,0.1957,0.0815,0.8336,0.0932
+8,poverty / riches / wealth,3,"Faith, Mortality & Spiritual Reflection",Poverty / Moses / Grave,176,0.0222,0.1522,0.0924,0.8388,0.1212
+9,"Night, Stars & Dreams",5,Romantic Love & Domestic Relations,Star / Osseo / Sleep,260,0.0167,0.1684,0.0766,0.8403,0.0957
+10,marmion / green / endymion,7,Sonnets & Poetic Art,Spring / Marmion / Laura,320,0.0208,0.1863,0.0805,0.824,0.1012
+11,laura / lizzie / fruit,7,Sonnets & Poetic Art,Spring / Marmion / Laura,134,0.0195,0.1745,0.0805,0.824,0.1012
+12,Dialect & Vernacular Speech,1,"Dialect, Oral Ballad & Vernacular Speech",Wen / Ave / Huh,120,0.0159,0.1614,0.0776,0.8094,0.1768
+13,Limericks & Comic Nonsense,0,"Victorian Nonsense, Limericks & Comic Verse",Person / Papa / Young Lady,76,0.0211,0.4098,0.0951,0.8294,0.2025
+14,Dialect & Vernacular Speech,1,"Dialect, Oral Ballad & Vernacular Speech",Wen / Ave / Huh,102,0.0203,0.2055,0.0776,0.8094,0.1768
+15,Sonnets & Poetic Art,10,"Seasons, Weather & Landscape",Sonnet / Dante / Poets,85,0.0123,1.0,0.0602,1.0,0.1517
+16,moon / robartes / laughing water,5,Romantic Love & Domestic Relations,Star / Osseo / Sleep,141,0.0149,0.1505,0.0766,0.8403,0.0957
+17,tap / evangeline / tree,7,Sonnets & Poetic Art,Spring / Marmion / Laura,124,0.0149,0.1333,0.0805,0.824,0.1012
+18,moses / laud / lord,3,"Faith, Mortality & Spiritual Reflection",Poverty / Moses / Grave,216,0.0195,0.1343,0.0924,0.8388,0.1212
+19,Birds & Avian Song,6,"Song, Music & Lament",Bird / Bee / Nest,120,0.0155,0.4886,0.0689,0.7991,0.1253
+20,"Faith, Grief & Mortality",3,"Faith, Mortality & Spiritual Reflection",Poverty / Moses / Grave,119,0.0174,0.1199,0.0924,0.8388,0.1212
+21,"Faith, Grief & Mortality",9,"Night, Stars & Dream",Song / Sorrow / Bird,257,0.0177,0.1142,0.0813,0.8631,0.0932
+22,War & National Liberty,4,"War, Abolition & American Liberty",Elm / Freedoms / Spoon River,100,0.0185,0.3099,0.0785,0.8059,0.1251
+23,Song & Musical Expression,9,"Night, Stars & Dream",Song / Sorrow / Bird,132,0.0239,0.1543,0.0813,0.8631,0.0932
+24,files / door / red heat,5,Romantic Love & Domestic Relations,Star / Osseo / Sleep,284,0.0123,0.1243,0.0766,0.8403,0.0957
+25,Seasons & Landscape,7,Sonnets & Poetic Art,Spring / Marmion / Laura,168,0.0185,0.165,0.0805,0.824,0.1012
+26,Birds & Avian Song,9,"Night, Stars & Dream",Song / Sorrow / Bird,199,0.0176,0.114,0.0813,0.8631,0.0932
+27,celia / geraint / enid,8,"Flowers, Gardens & Natural Imagery",Baby / Roses / Loves,243,0.0156,0.1296,0.0815,0.8336,0.0932
+28,Flowers & Garden Imagery,6,"Song, Music & Lament",Bird / Bee / Nest,70,0.0163,0.5114,0.0689,0.7991,0.1253
+29,"Faith, Grief & Mortality",3,"Faith, Mortality & Spiritual Reflection",Poverty / Moses / Grave,319,0.0222,0.1529,0.0924,0.8388,0.1212
+30,announce / strength / hunger,3,"Faith, Mortality & Spiritual Reflection",Poverty / Moses / Grave,169,0.0236,0.162,0.0924,0.8388,0.1212
+31,road / endor / journeyers,3,"Faith, Mortality & Spiritual Reflection",Poverty / Moses / Grave,185,0.0154,0.1056,0.0924,0.8388,0.1212
+32,faustine / mephistopheles / spirit,9,"Night, Stars & Dream",Song / Sorrow / Bird,324,0.0171,0.1103,0.0813,0.8631,0.0932
+33,pro / vit / ans,2,Classical Myth & Legendary Drama,Pro / Beatrice / Cyclops,88,0.0134,0.1727,0.0737,0.8468,0.1344
+34,christmas / hah / belle,1,"Dialect, Oral Ballad & Vernacular Speech",Wen / Ave / Huh,127,0.0127,0.1285,0.0776,0.8094,0.1768
+35,Song & Musical Expression,9,"Night, Stars & Dream",Song / Sorrow / Bird,217,0.0152,0.0982,0.0813,0.8631,0.0932
+36,Classical Myth & Legendary Drama,2,Classical Myth & Legendary Drama,Pro / Beatrice / Cyclops,58,0.0176,0.2267,0.0737,0.8468,0.1344
+37,immortality / prudence / surely die,3,"Faith, Mortality & Spiritual Reflection",Poverty / Moses / Grave,75,0.0252,0.1731,0.0924,0.8388,0.1212
+38,mountain / hills / river,9,"Night, Stars & Dream",Song / Sorrow / Bird,218,0.015,0.0967,0.0813,0.8631,0.0932
+39,africa / akbar / hastens,8,"Flowers, Gardens & Natural Imagery",Baby / Roses / Loves,89,0.0183,0.1527,0.0815,0.8336,0.0932
+40,Classical Myth & Legendary Drama,2,Classical Myth & Legendary Drama,Pro / Beatrice / Cyclops,110,0.0146,0.1879,0.0737,0.8468,0.1344
+41,spoon river / saloons / judge,4,"War, Abolition & American Liberty",Elm / Freedoms / Spoon River,55,0.0228,0.3819,0.0785,0.8059,0.1251
+42,paupukkeewis / hiawatha / duke,7,Sonnets & Poetic Art,Spring / Marmion / Laura,97,0.0161,0.1441,0.0805,0.824,0.1012
+43,juans / theres / slight,1,"Dialect, Oral Ballad & Vernacular Speech",Wen / Ave / Huh,125,0.0151,0.1533,0.0776,0.8094,0.1768
+44,Love & Family Relations,8,"Flowers, Gardens & Natural Imagery",Baby / Roses / Loves,143,0.0143,0.1192,0.0815,0.8336,0.0932
+45,Classical Myth & Legendary Drama,2,Classical Myth & Legendary Drama,Pro / Beatrice / Cyclops,165,0.0162,0.2084,0.0737,0.8468,0.1344
+46,chimney / smell / rain,5,Romantic Love & Domestic Relations,Star / Osseo / Sleep,114,0.0154,0.1555,0.0766,0.8403,0.0957
+47,lady pain / mea / beauty,8,"Flowers, Gardens & Natural Imagery",Baby / Roses / Loves,148,0.0156,0.1297,0.0815,0.8336,0.0932
+48,baby / pierrot / motherhood,8,"Flowers, Gardens & Natural Imagery",Baby / Roses / Loves,70,0.0125,0.1044,0.0815,0.8336,0.0932
+49,"Night, Stars & Dreams",5,Romantic Love & Domestic Relations,Star / Osseo / Sleep,74,0.016,0.1609,0.0766,0.8403,0.0957
+50,bells / peter / clotilde,11,"Birds, Nests & Avian Life",Bells / Peter / Clotilde,49,0.0109,1.0,0.057,1.0,0.1534
+51,liza / ringlet / bye,9,"Night, Stars & Dream",Song / Sorrow / Bird,114,0.015,0.0971,0.0813,0.8631,0.0932
+52,Classical Myth & Legendary Drama,2,Classical Myth & Legendary Drama,Pro / Beatrice / Cyclops,74,0.0159,0.2043,0.0737,0.8468,0.1344
+53,Seasons & Landscape,9,"Night, Stars & Dream",Song / Sorrow / Bird,200,0.0143,0.0926,0.0813,0.8631,0.0932
+54,Dialect & Vernacular Speech,1,"Dialect, Oral Ballad & Vernacular Speech",Wen / Ave / Huh,48,0.0167,0.1695,0.0776,0.8094,0.1768
+55,Dialect & Vernacular Speech,1,"Dialect, Oral Ballad & Vernacular Speech",Wen / Ave / Huh,81,0.018,0.1819,0.0776,0.8094,0.1768
