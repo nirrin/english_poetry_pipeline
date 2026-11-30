@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-24T22:58:23.866498</dc:date>
+    <dc:date>2026-11-30T20:58:48.755190</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -43,7 +43,7 @@ L 799.473462 538.55
 L 799.473462 67.31 
 L 220.011923 67.31 
 z
-" clip-path="url(#pb98edd86f8)" style="fill: #f43f5e; opacity: 0.04; stroke: #f43f5e; stroke-linejoin: miter"/>
+" clip-path="url(#pc204fa848a)" style="fill: #f43f5e; opacity: 0.04; stroke: #f43f5e; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 60.66 438.864615 
@@ -51,23 +51,23 @@ L 813.96 438.864615
 L 813.96 76.372308 
 L 60.66 76.372308 
 z
-" clip-path="url(#pb98edd86f8)" style="fill: #f43f5e; opacity: 0.04; stroke: #f43f5e; stroke-linejoin: miter"/>
+" clip-path="url(#pc204fa848a)" style="fill: #f43f5e; opacity: 0.04; stroke: #f43f5e; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1">
       <path d="M 75.146538 538.55 
 L 75.146538 67.31 
-" clip-path="url(#pb98edd86f8)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
+" clip-path="url(#pc204fa848a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
      </g>
      <g id="line2d_2">
       <defs>
-       <path id="m0cc157899b" d="M 0 0 
+       <path id="md59a34667c" d="M 0 0 
 L 0 3.5 
 " style="stroke: #ffffff; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#m0cc157899b" x="75.146538" y="538.55" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
+       <use xlink:href="#md59a34667c" x="75.146538" y="538.55" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_1">
@@ -113,11 +113,11 @@ z
      <g id="line2d_3">
       <path d="M 220.011923 538.55 
 L 220.011923 67.31 
-" clip-path="url(#pb98edd86f8)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
+" clip-path="url(#pc204fa848a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
      </g>
      <g id="line2d_4">
       <g>
-       <use xlink:href="#m0cc157899b" x="220.011923" y="538.55" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
+       <use xlink:href="#md59a34667c" x="220.011923" y="538.55" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_2">
@@ -157,11 +157,11 @@ z
      <g id="line2d_5">
       <path d="M 364.877308 538.55 
 L 364.877308 67.31 
-" clip-path="url(#pb98edd86f8)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
+" clip-path="url(#pc204fa848a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
      </g>
      <g id="line2d_6">
       <g>
-       <use xlink:href="#m0cc157899b" x="364.877308" y="538.55" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
+       <use xlink:href="#md59a34667c" x="364.877308" y="538.55" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_3">
@@ -198,11 +198,11 @@ z
      <g id="line2d_7">
       <path d="M 509.742692 538.55 
 L 509.742692 67.31 
-" clip-path="url(#pb98edd86f8)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
+" clip-path="url(#pc204fa848a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
      </g>
      <g id="line2d_8">
       <g>
-       <use xlink:href="#m0cc157899b" x="509.742692" y="538.55" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
+       <use xlink:href="#md59a34667c" x="509.742692" y="538.55" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_4">
@@ -250,11 +250,11 @@ z
      <g id="line2d_9">
       <path d="M 654.608077 538.55 
 L 654.608077 67.31 
-" clip-path="url(#pb98edd86f8)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
+" clip-path="url(#pc204fa848a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
      </g>
      <g id="line2d_10">
       <g>
-       <use xlink:href="#m0cc157899b" x="654.608077" y="538.55" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
+       <use xlink:href="#md59a34667c" x="654.608077" y="538.55" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_5">
@@ -311,11 +311,11 @@ z
      <g id="line2d_11">
       <path d="M 799.473462 538.55 
 L 799.473462 67.31 
-" clip-path="url(#pb98edd86f8)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
+" clip-path="url(#pc204fa848a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
      </g>
      <g id="line2d_12">
       <g>
-       <use xlink:href="#m0cc157899b" x="799.473462" y="538.55" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
+       <use xlink:href="#md59a34667c" x="799.473462" y="538.55" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_6">
@@ -858,16 +858,16 @@ z
      <g id="line2d_13">
       <path d="M 60.66 529.487692 
 L 813.96 529.487692 
-" clip-path="url(#pb98edd86f8)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
+" clip-path="url(#pc204fa848a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
      </g>
      <g id="line2d_14">
       <defs>
-       <path id="m81f983be1c" d="M 0 0 
+       <path id="m27e1d47f7a" d="M 0 0 
 L -3.5 0 
 " style="stroke: #ffffff; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#m81f983be1c" x="60.66" y="529.487692" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
+       <use xlink:href="#m27e1d47f7a" x="60.66" y="529.487692" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_8">
@@ -883,11 +883,11 @@ L -3.5 0
      <g id="line2d_15">
       <path d="M 60.66 438.864615 
 L 813.96 438.864615 
-" clip-path="url(#pb98edd86f8)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
+" clip-path="url(#pc204fa848a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
      </g>
      <g id="line2d_16">
       <g>
-       <use xlink:href="#m81f983be1c" x="60.66" y="438.864615" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
+       <use xlink:href="#m27e1d47f7a" x="60.66" y="438.864615" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_9">
@@ -903,11 +903,11 @@ L 813.96 438.864615
      <g id="line2d_17">
       <path d="M 60.66 348.241538 
 L 813.96 348.241538 
-" clip-path="url(#pb98edd86f8)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
+" clip-path="url(#pc204fa848a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
      </g>
      <g id="line2d_18">
       <g>
-       <use xlink:href="#m81f983be1c" x="60.66" y="348.241538" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
+       <use xlink:href="#m27e1d47f7a" x="60.66" y="348.241538" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_10">
@@ -923,11 +923,11 @@ L 813.96 348.241538
      <g id="line2d_19">
       <path d="M 60.66 257.618462 
 L 813.96 257.618462 
-" clip-path="url(#pb98edd86f8)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
+" clip-path="url(#pc204fa848a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
      </g>
      <g id="line2d_20">
       <g>
-       <use xlink:href="#m81f983be1c" x="60.66" y="257.618462" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
+       <use xlink:href="#m27e1d47f7a" x="60.66" y="257.618462" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_11">
@@ -943,11 +943,11 @@ L 813.96 257.618462
      <g id="line2d_21">
       <path d="M 60.66 166.995385 
 L 813.96 166.995385 
-" clip-path="url(#pb98edd86f8)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
+" clip-path="url(#pc204fa848a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
      </g>
      <g id="line2d_22">
       <g>
-       <use xlink:href="#m81f983be1c" x="60.66" y="166.995385" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
+       <use xlink:href="#m27e1d47f7a" x="60.66" y="166.995385" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_12">
@@ -963,11 +963,11 @@ L 813.96 166.995385
      <g id="line2d_23">
       <path d="M 60.66 76.372308 
 L 813.96 76.372308 
-" clip-path="url(#pb98edd86f8)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
+" clip-path="url(#pc204fa848a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #1e293b; stroke-opacity: 0.6; stroke-width: 0.7"/>
      </g>
      <g id="line2d_24">
       <g>
-       <use xlink:href="#m81f983be1c" x="60.66" y="76.372308" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
+       <use xlink:href="#m27e1d47f7a" x="60.66" y="76.372308" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_13">
@@ -1139,17 +1139,17 @@ z
    <g id="line2d_25">
     <path d="M 75.146538 529.487692 
 L 799.473462 76.372308 
-" clip-path="url(#pb98edd86f8)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #475569; stroke-width: 1.5"/>
+" clip-path="url(#pc204fa848a)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #475569; stroke-width: 1.5"/>
    </g>
    <g id="line2d_26">
     <path d="M 220.011923 538.55 
 L 220.011923 67.31 
-" clip-path="url(#pb98edd86f8)" style="fill: none; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: #f43f5e; stroke-opacity: 0.7; stroke-width: 1.2"/>
+" clip-path="url(#pc204fa848a)" style="fill: none; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: #f43f5e; stroke-opacity: 0.7; stroke-width: 1.2"/>
    </g>
    <g id="line2d_27">
     <path d="M 60.66 438.864615 
 L 813.96 438.864615 
-" clip-path="url(#pb98edd86f8)" style="fill: none; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: #f43f5e; stroke-opacity: 0.7; stroke-width: 1.2"/>
+" clip-path="url(#pc204fa848a)" style="fill: none; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: #f43f5e; stroke-opacity: 0.7; stroke-width: 1.2"/>
    </g>
    <g id="patch_5">
     <path d="M 60.66 538.55 
@@ -1629,7 +1629,7 @@ z
    </g>
    <g id="lyric-dot-felicia-hemans-1800s">
     <defs>
-     <path id="md44ef47a68" d="M 0 10 
+     <path id="m56f094f781" d="M 0 10 
 C 2.652031 10 5.195799 8.946337 7.071068 7.071068 
 C 8.946337 5.195799 10 2.652031 10 0 
 C 10 -2.652031 8.946337 -5.195799 7.071068 -7.071068 
@@ -1641,13 +1641,13 @@ C -5.195799 8.946337 -2.652031 10 0 10
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md44ef47a68" x="628.31501" y="178.821696" style="fill: #0d0887; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m56f094f781" x="628.31501" y="178.821696" style="fill: #0d0887; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-william-wordsworth-1800s">
     <defs>
-     <path id="mf6e953af6e" d="M 0 5.133225 
+     <path id="m6ba9d167e8" d="M 0 5.133225 
 C 1.361347 5.133225 2.66712 4.592356 3.629738 3.629738 
 C 4.592356 2.66712 5.133225 1.361347 5.133225 0 
 C 5.133225 -1.361347 4.592356 -2.66712 3.629738 -3.629738 
@@ -1659,13 +1659,13 @@ C -2.66712 4.592356 -1.361347 5.133225 0 5.133225
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mf6e953af6e" x="116.795337" y="493.918135" style="fill: #0d0887; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m6ba9d167e8" x="116.795337" y="493.918135" style="fill: #0d0887; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-walter-scott-1800s">
     <defs>
-     <path id="ma6173421ff" d="M 0 4.768385 
+     <path id="mec09bf6d5b" d="M 0 4.768385 
 C 1.264591 4.768385 2.477557 4.265958 3.371758 3.371758 
 C 4.265958 2.477557 4.768385 1.264591 4.768385 0 
 C 4.768385 -1.264591 4.265958 -2.477557 3.371758 -3.371758 
@@ -1677,13 +1677,13 @@ C -2.477557 4.265958 -1.264591 4.768385 0 4.768385
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#ma6173421ff" x="136.497029" y="498.766469" style="fill: #0d0887; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mec09bf6d5b" x="136.497029" y="498.766469" style="fill: #0d0887; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-mary-robinson-1800s">
     <defs>
-     <path id="m6dd96757e2" d="M 0 3.744997 
+     <path id="m9646ba1ac9" d="M 0 3.744997 
 C 0.993185 3.744997 1.945825 3.3504 2.648113 2.648113 
 C 3.3504 1.945825 3.744997 0.993185 3.744997 0 
 C 3.744997 -0.993185 3.3504 -1.945825 2.648113 -2.648113 
@@ -1695,13 +1695,13 @@ C -1.945825 3.3504 -0.993185 3.744997 0 3.744997
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m6dd96757e2" x="110.638558" y="510.547469" style="fill: #0d0887; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m9646ba1ac9" x="110.638558" y="510.547469" style="fill: #0d0887; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-william-wordsworth-samuel-taylor-coleridge-1800s">
     <defs>
-     <path id="mb27d7d7f65" d="M 0 3.570714 
+     <path id="m47e9020338" d="M 0 3.570714 
 C 0.946964 3.570714 1.855271 3.194481 2.524876 2.524876 
 C 3.194481 1.855271 3.570714 0.946964 3.570714 0 
 C 3.570714 -0.946964 3.194481 -1.855271 2.524876 -2.524876 
@@ -1713,13 +1713,13 @@ C -1.855271 3.194481 -0.946964 3.570714 0 3.570714
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mb27d7d7f65" x="107.813683" y="512.269308" style="fill: #0d0887; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m47e9020338" x="107.813683" y="512.269308" style="fill: #0d0887; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-percy-bysshe-shelley-1810s">
     <defs>
-     <path id="mb9366b238a" d="M 0 10 
+     <path id="m6de4f57e64" d="M 0 10 
 C 2.652031 10 5.195799 8.946337 7.071068 7.071068 
 C 8.946337 5.195799 10 2.652031 10 0 
 C 10 -2.652031 8.946337 -5.195799 7.071068 -7.071068 
@@ -1731,13 +1731,13 @@ C -5.195799 8.946337 -2.652031 10 0 10
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mb9366b238a" x="403.339067" y="300.301931" style="fill: #3a049a; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m6de4f57e64" x="403.339067" y="300.301931" style="fill: #3a049a; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-lord-byron-1810s">
     <defs>
-     <path id="m39458700b8" d="M 0 9.658545 
+     <path id="m1013bc38a3" d="M 0 9.658545 
 C 2.561476 9.658545 5.018386 8.64086 6.829623 6.829623 
 C 8.64086 5.018386 9.658545 2.561476 9.658545 0 
 C 9.658545 -2.561476 8.64086 -5.018386 6.829623 -6.829623 
@@ -1749,13 +1749,13 @@ C -5.018386 8.64086 -2.561476 9.658545 0 9.658545
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m39458700b8" x="283.028365" y="413.308908" style="fill: #3a049a; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m1013bc38a3" x="283.028365" y="413.308908" style="fill: #3a049a; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-thomas-moore-1810s">
     <defs>
-     <path id="m1dc7a97390" d="M 0 6.42067 
+     <path id="m3394d2287a" d="M 0 6.42067 
 C 1.702782 6.42067 3.336051 5.744147 4.540099 4.540099 
 C 5.744147 3.336051 6.42067 1.702782 6.42067 0 
 C 6.42067 -1.702782 5.744147 -3.336051 4.540099 -4.540099 
@@ -1767,13 +1767,13 @@ C -3.336051 5.744147 -1.702782 6.42067 0 6.42067
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m1dc7a97390" x="165.759837" y="478.149719" style="fill: #3a049a; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m3394d2287a" x="165.759837" y="478.149719" style="fill: #3a049a; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-john-keats-1810s">
     <defs>
-     <path id="mf218e54e4d" d="M 0 5.09166 
+     <path id="m63ec128f4e" d="M 0 5.09166 
 C 1.350324 5.09166 2.645524 4.55517 3.600347 3.600347 
 C 4.55517 2.645524 5.09166 1.350324 5.09166 0 
 C 5.09166 -1.350324 4.55517 -2.645524 3.600347 -3.600347 
@@ -1785,13 +1785,13 @@ C -2.645524 4.55517 -1.350324 5.09166 0 5.09166
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mf218e54e4d" x="131.933769" y="497.180565" style="fill: #3a049a; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m63ec128f4e" x="131.933769" y="497.180565" style="fill: #3a049a; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-walter-scott-1810s">
     <defs>
-     <path id="mc7a8a04361" d="M 0 4.397442 
+     <path id="m859a96298e" d="M 0 4.397442 
 C 1.166215 4.397442 2.284823 3.9341 3.109461 3.109461 
 C 3.9341 2.284823 4.397442 1.166215 4.397442 0 
 C 4.397442 -1.166215 3.9341 -2.284823 3.109461 -3.109461 
@@ -1803,13 +1803,13 @@ C -2.284823 3.9341 -1.166215 4.397442 0 4.397442
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mc7a8a04361" x="115.998577" y="505.381954" style="fill: #3a049a; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m859a96298e" x="115.998577" y="505.381954" style="fill: #3a049a; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-thomas-hood-1820s">
     <defs>
-     <path id="m67a4820617" d="M 0 9.929753 
+     <path id="mfb7f101add" d="M 0 9.929753 
 C 2.633401 9.929753 5.1593 8.883492 7.021396 7.021396 
 C 8.883492 5.1593 9.929753 2.633401 9.929753 0 
 C 9.929753 -2.633401 8.883492 -5.1593 7.021396 -7.021396 
@@ -1821,13 +1821,13 @@ C -5.1593 8.883492 -2.633401 9.929753 0 9.929753
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m67a4820617" x="534.369808" y="252.498258" style="fill: #5c01a6; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mfb7f101add" x="534.369808" y="252.498258" style="fill: #5c01a6; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-william-cullen-bryant-1820s">
     <defs>
-     <path id="mb5601602d0" d="M 0 6.028059 
+     <path id="m15f0f9c496" d="M 0 6.028059 
 C 1.59866 6.028059 3.132058 5.392905 4.262482 4.262482 
 C 5.392905 3.132058 6.028059 1.59866 6.028059 0 
 C 6.028059 -1.59866 5.392905 -3.132058 4.262482 -4.262482 
@@ -1839,13 +1839,13 @@ C -3.132058 5.392905 -1.59866 6.028059 0 6.028059
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mb5601602d0" x="222.112471" y="427.400796" style="fill: #5c01a6; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m15f0f9c496" x="222.112471" y="427.400796" style="fill: #5c01a6; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-edgar-allan-poe-1820s">
     <defs>
-     <path id="m3c01f1f697" d="M 0 3.629738 
+     <path id="m31bbd6fca0" d="M 0 3.629738 
 C 0.962618 3.629738 1.885939 3.247286 2.566613 2.566613 
 C 3.247286 1.885939 3.629738 0.962618 3.629738 0 
 C 3.629738 -0.962618 3.247286 -1.885939 2.566613 -2.566613 
@@ -1857,18 +1857,18 @@ C -1.885939 3.247286 -0.962618 3.629738 0 3.629738
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m3c01f1f697" x="122.01049" y="492.468165" style="fill: #5c01a6; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m31bbd6fca0" x="122.01049" y="492.468165" style="fill: #5c01a6; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-john-keats-1820s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m3c01f1f697" x="146.420308" y="492.468165" style="fill: #5c01a6; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m31bbd6fca0" x="146.420308" y="492.468165" style="fill: #5c01a6; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-john-greenleaf-whittier-1830s">
     <defs>
-     <path id="ma805c8f93e" d="M 0 9.636519 
+     <path id="m1157dd7db9" d="M 0 9.636519 
 C 2.555635 9.636519 5.006941 8.621155 6.814048 6.814048 
 C 8.621155 5.006941 9.636519 2.555635 9.636519 0 
 C 9.636519 -2.555635 8.621155 -5.006941 6.814048 -6.814048 
@@ -1880,13 +1880,13 @@ C -5.006941 8.621155 -2.555635 9.636519 0 9.636519
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#ma805c8f93e" x="745.221375" y="113.482458" style="fill: #7e03a8; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m1157dd7db9" x="745.221375" y="113.482458" style="fill: #7e03a8; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-joseph-rodman-drake-1830s">
     <defs>
-     <path id="m07de895eb9" d="M 0 3.162278 
+     <path id="mad3e117afd" d="M 0 3.162278 
 C 0.838646 3.162278 1.643056 2.82908 2.236068 2.236068 
 C 2.82908 1.643056 3.162278 0.838646 3.162278 0 
 C 3.162278 -0.838646 2.82908 -1.643056 2.236068 -2.236068 
@@ -1898,13 +1898,13 @@ C -1.643056 2.82908 -0.838646 3.162278 0 3.162278
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m07de895eb9" x="129.398625" y="492.377542" style="fill: #7e03a8; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mad3e117afd" x="129.398625" y="492.377542" style="fill: #7e03a8; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-robert-browning-1840s">
     <defs>
-     <path id="m02be01c92f" d="M 0 5.09166 
+     <path id="m0a60cf064b" d="M 0 5.09166 
 C 1.350324 5.09166 2.645524 4.55517 3.600347 3.600347 
 C 4.55517 2.645524 5.09166 1.350324 5.09166 0 
 C 5.09166 -1.350324 4.55517 -2.645524 3.600347 -3.600347 
@@ -1916,31 +1916,13 @@ C -2.645524 4.55517 -1.350324 5.09166 0 5.09166
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m02be01c92f" x="310.914952" y="415.755731" style="fill: #9c179e; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-edward-lear-1840s">
-    <defs>
-     <path id="m73f49495cb" d="M 0 4.900255 
-C 1.299563 4.900255 2.546074 4.383933 3.465004 3.465004 
-C 4.383933 2.546074 4.900255 1.299563 4.900255 0 
-C 4.900255 -1.299563 4.383933 -2.546074 3.465004 -3.465004 
-C 2.546074 -4.383933 1.299563 -4.900255 0 -4.900255 
-C -1.299563 -4.900255 -2.546074 -4.383933 -3.465004 -3.465004 
-C -4.383933 -2.546074 -4.900255 -1.299563 -4.900255 0 
-C -4.900255 1.299563 -4.383933 2.546074 -3.465004 3.465004 
-C -2.546074 4.383933 -1.299563 4.900255 0 4.900255 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m73f49495cb" x="94.341202" y="424.138365" style="fill: #9c179e; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m0a60cf064b" x="317.289029" y="381.27365" style="fill: #9c179e; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-charlotte-emily-anne-bront-1840s">
     <defs>
-     <path id="m6303262542" d="M 0 4.83477 
+     <path id="mf2875abe97" d="M 0 4.83477 
 C 1.282196 4.83477 2.512049 4.325348 3.418699 3.418699 
 C 4.325348 2.512049 4.83477 1.282196 4.83477 0 
 C 4.83477 -1.282196 4.325348 -2.512049 3.418699 -3.418699 
@@ -1952,13 +1934,13 @@ C -2.512049 4.325348 -1.282196 4.83477 0 4.83477
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m6303262542" x="239.56875" y="426.947681" style="fill: #9c179e; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mf2875abe97" x="244.059577" y="395.863965" style="fill: #9c179e; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-alfred-lord-tennyson-1840s">
     <defs>
-     <path id="mb06768daee" d="M 0 3.801316 
+     <path id="m65c2bed72d" d="M 0 3.801316 
 C 1.008121 3.801316 1.975087 3.400785 2.687936 2.687936 
 C 3.400785 1.975087 3.801316 1.008121 3.801316 0 
 C 3.801316 -1.008121 3.400785 -1.975087 2.687936 -2.687936 
@@ -1970,13 +1952,13 @@ C -1.975087 3.400785 -1.008121 3.801316 0 3.801316
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mb06768daee" x="223.343827" y="466.09685" style="fill: #9c179e; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m65c2bed72d" x="227.400058" y="446.884758" style="fill: #9c179e; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-henry-wadsworth-longfellow-1840s">
     <defs>
-     <path id="mb89c1f0dac" d="M 0 3.162278 
+     <path id="mce85e780c7" d="M 0 3.162278 
 C 0.838646 3.162278 1.643056 2.82908 2.236068 2.236068 
 C 2.82908 1.643056 3.162278 0.838646 3.162278 0 
 C 3.162278 -0.838646 2.82908 -1.643056 2.236068 -2.236068 
@@ -1988,18 +1970,18 @@ C -1.643056 2.82908 -0.838646 3.162278 0 3.162278
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mb89c1f0dac" x="162.500365" y="493.147838" style="fill: #9c179e; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mce85e780c7" x="164.890644" y="482.091823" style="fill: #9c179e; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-thomas-babington-macaulay-1840s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mb89c1f0dac" x="144.537058" y="497.769615" style="fill: #9c179e; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mce85e780c7" x="146.420308" y="488.163569" style="fill: #9c179e; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-walt-whitman-1850s">
     <defs>
-     <path id="m85e6c603b0" d="M 0 10 
+     <path id="m37dee0277e" d="M 0 10 
 C 2.652031 10 5.195799 8.946337 7.071068 7.071068 
 C 8.946337 5.195799 10 2.652031 10 0 
 C 10 -2.652031 8.946337 -5.195799 7.071068 -7.071068 
@@ -2011,13 +1993,13 @@ C -5.195799 8.946337 -2.652031 10 0 10
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m85e6c603b0" x="238.264962" y="389.610973" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m37dee0277e" x="235.150356" y="400.576365" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-alfred-lord-tennyson-1850s">
     <defs>
-     <path id="m9c522cc49b" d="M 0 8.284775 
+     <path id="md3bd1034a6" d="M 0 8.284775 
 C 2.197148 8.284775 4.304602 7.411839 5.858221 5.858221 
 C 7.411839 4.304602 8.284775 2.197148 8.284775 0 
 C 8.284775 -2.197148 7.411839 -4.304602 5.858221 -5.858221 
@@ -2029,13 +2011,13 @@ C -4.304602 7.411839 -2.197148 8.284775 0 8.284775
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m9c522cc49b" x="234.426029" y="448.244104" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#md3bd1034a6" x="231.383856" y="454.587719" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-george-meredith-1850s">
     <defs>
-     <path id="m054f41d2e0" d="M 0 7.98436 
+     <path id="mecbb57d8e2" d="M 0 7.98436 
 C 2.117477 7.98436 4.148513 7.143077 5.645795 5.645795 
 C 7.143077 4.148513 7.98436 2.117477 7.98436 0 
 C 7.98436 -2.117477 7.143077 -4.148513 5.645795 -5.645795 
@@ -2047,13 +2029,13 @@ C -4.148513 7.143077 -2.117477 7.98436 0 7.98436
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m054f41d2e0" x="188.503702" y="453.998669" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mecbb57d8e2" x="186.330721" y="459.934481" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-elizabeth-barrett-browning-1850s">
     <defs>
-     <path id="m32bc490958" d="M 0 7.418726 
+     <path id="m1a5161067b" d="M 0 7.418726 
 C 1.967469 7.418726 3.854621 6.637043 5.245832 5.245832 
 C 6.637043 3.854621 7.418726 1.967469 7.418726 0 
 C 7.418726 -1.967469 6.637043 -3.854621 5.245832 -5.245832 
@@ -2065,13 +2047,31 @@ C -3.854621 6.637043 -1.967469 7.418726 0 7.418726
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m32bc490958" x="198.282115" y="464.3297" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m1a5161067b" x="195.964269" y="469.449904" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-emily-dickinson-1850s">
+    <defs>
+     <path id="mc2e9f5e6ae" d="M 0 5.701973 
+C 1.512181 5.701973 2.962631 5.101177 4.031904 4.031904 
+C 5.101177 2.962631 5.701973 1.512181 5.701973 0 
+C 5.701973 -1.512181 5.101177 -2.962631 4.031904 -4.031904 
+C 2.962631 -5.101177 1.512181 -5.701973 0 -5.701973 
+C -1.512181 -5.701973 -2.962631 -5.101177 -4.031904 -4.031904 
+C -5.101177 -2.962631 -5.701973 -1.512181 -5.701973 0 
+C -5.701973 1.512181 -5.101177 2.962631 -4.031904 4.031904 
+C -2.962631 5.101177 -1.512181 5.701973 0 5.701973 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mc2e9f5e6ae" x="88.981183" y="494.008758" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-henry-wadsworth-longfellow-1850s">
     <defs>
-     <path id="mf4766c9895" d="M 0 4.397442 
+     <path id="mdb498e6129" d="M 0 4.397442 
 C 1.166215 4.397442 2.284823 3.9341 3.109461 3.109461 
 C 3.9341 2.284823 4.397442 1.166215 4.397442 0 
 C 4.397442 -1.166215 3.9341 -2.284823 3.109461 -3.109461 
@@ -2083,18 +2083,18 @@ C -2.284823 3.9341 -1.166215 4.397442 0 4.397442
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mf4766c9895" x="116.940202" y="506.605365" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mdb498e6129" x="116.143442" y="508.372515" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-william-morris-1850s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mf4766c9895" x="115.563981" y="506.605365" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mdb498e6129" x="114.767221" y="508.372515" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-matthew-arnold-1850s">
     <defs>
-     <path id="m29d0271832" d="M 0 4.373214 
+     <path id="mb462c346d8" d="M 0 4.373214 
 C 1.15979 4.373214 2.272234 3.912425 3.092329 3.092329 
 C 3.912425 2.272234 4.373214 1.15979 4.373214 0 
 C 4.373214 -1.15979 3.912425 -2.272234 3.092329 -3.092329 
@@ -2106,13 +2106,13 @@ C -2.272234 3.912425 -1.15979 4.373214 0 4.373214
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m29d0271832" x="113.608298" y="506.831923" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mb462c346d8" x="112.883971" y="508.599073" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-robert-browning-1850s">
     <defs>
-     <path id="mfcff0cbace" d="M 0 4.224926 
+     <path id="md7e73e6031" d="M 0 4.224926 
 C 1.120463 4.224926 2.195187 3.779761 2.987474 2.987474 
 C 3.779761 2.195187 4.224926 1.120463 4.224926 0 
 C 4.224926 -1.120463 3.779761 -2.195187 2.987474 -2.987474 
@@ -2124,13 +2124,31 @@ C -2.195187 3.779761 -1.120463 4.224926 0 4.224926
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mfcff0cbace" x="117.012635" y="508.372515" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#md7e73e6031" x="116.215875" y="510.003731" style="fill: #b52f8c; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-emily-dickinson-1860s">
+    <defs>
+     <path id="mbae94ae556" d="M 0 10 
+C 2.652031 10 5.195799 8.946337 7.071068 7.071068 
+C 8.946337 5.195799 10 2.652031 10 0 
+C 10 -2.652031 8.946337 -5.195799 7.071068 -7.071068 
+C 5.195799 -8.946337 2.652031 -10 0 -10 
+C -2.652031 -10 -5.195799 -8.946337 -7.071068 -7.071068 
+C -8.946337 -5.195799 -10 -2.652031 -10 0 
+C -10 2.652031 -8.946337 5.195799 -7.071068 7.071068 
+C -5.195799 8.946337 -2.652031 10 0 10 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mbae94ae556" x="271.584" y="248.646777" style="fill: #cc4778; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-christina-rossetti-1860s">
     <defs>
-     <path id="m737f0acf56" d="M 0 6.387488 
+     <path id="mc7288327a4" d="M 0 6.387488 
 C 1.693982 6.387488 3.31881 5.714462 4.516636 4.516636 
 C 5.714462 3.31881 6.387488 1.693982 6.387488 0 
 C 6.387488 -1.693982 5.714462 -3.31881 4.516636 -4.516636 
@@ -2142,13 +2160,13 @@ C -3.31881 5.714462 -1.693982 6.387488 0 6.387488
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m737f0acf56" x="242.973087" y="403.023188" style="fill: #cc4778; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mc7288327a4" x="197.412923" y="481.457462" style="fill: #cc4778; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-algernon-charles-swinburne-1860s">
     <defs>
-     <path id="md904077c13" d="M 0 5.812702 
+     <path id="mc9a42b2ba2" d="M 0 5.812702 
 C 1.541546 5.812702 3.020163 5.200239 4.110201 4.110201 
 C 5.200239 3.020163 5.812702 1.541546 5.812702 0 
 C 5.812702 -1.541546 5.200239 -3.020163 4.110201 -4.110201 
@@ -2160,13 +2178,13 @@ C -3.020163 5.200239 -1.541546 5.812702 0 5.812702
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md904077c13" x="276.509423" y="424.772727" style="fill: #cc4778; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mc9a42b2ba2" x="221.82274" y="489.749473" style="fill: #cc4778; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-henry-timrod-1860s">
     <defs>
-     <path id="m1ca74d8c59" d="M 0 4.878524 
+     <path id="mf1c9d1bb9f" d="M 0 4.878524 
 C 1.2938 4.878524 2.534783 4.364492 3.449638 3.449638 
 C 4.364492 2.534783 4.878524 1.2938 4.878524 0 
 C 4.878524 -1.2938 4.364492 -2.534783 3.449638 -3.449638 
@@ -2178,13 +2196,13 @@ C -2.534783 4.364492 -1.2938 4.878524 0 4.878524
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m1ca74d8c59" x="181.767462" y="455.720508" style="fill: #cc4778; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mf1c9d1bb9f" x="152.866817" y="501.485162" style="fill: #cc4778; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-alfred-lord-tennyson-1860s">
     <defs>
-     <path id="m6898026e07" d="M 0 3.829164 
+     <path id="m7928077b17" d="M 0 3.829164 
 C 1.015506 3.829164 1.989557 3.425699 2.707628 2.707628 
 C 3.425699 1.989557 3.829164 1.015506 3.829164 0 
 C 3.829164 -1.015506 3.425699 -1.989557 2.707628 -2.707628 
@@ -2196,13 +2214,13 @@ C -1.989557 3.425699 -1.015506 3.829164 0 3.829164
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m6898026e07" x="158.154404" y="484.040219" style="fill: #cc4778; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m7928077b17" x="135.627837" y="512.223996" style="fill: #cc4778; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-henry-wadsworth-longfellow-1860s">
     <defs>
-     <path id="m9fd2971067" d="M 0 3.716517 
+     <path id="m405bda2b10" d="M 0 3.716517 
 C 0.985632 3.716517 1.931028 3.324921 2.627975 2.627975 
 C 3.324921 1.931028 3.716517 0.985632 3.716517 0 
 C 3.716517 -0.985632 3.324921 -1.931028 2.627975 -2.627975 
@@ -2214,13 +2232,13 @@ C -1.931028 3.324921 -0.985632 3.716517 0 3.716517
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m9fd2971067" x="154.387904" y="486.668288" style="fill: #cc4778; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m405bda2b10" x="132.875394" y="513.22085" style="fill: #cc4778; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-walt-whitman-1860s">
     <defs>
-     <path id="m6773f094fd" d="M 0 3.324154 
+     <path id="m29c6860fd9" d="M 0 3.324154 
 C 0.881576 3.324154 1.727164 2.9739 2.350532 2.350532 
 C 2.9739 1.727164 3.324154 0.881576 3.324154 0 
 C 3.324154 -0.881576 2.9739 -1.727164 2.350532 -2.350532 
@@ -2232,13 +2250,13 @@ C -1.727164 2.9739 -0.881576 3.324154 0 3.324154
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m6773f094fd" x="115.129385" y="495.232169" style="fill: #cc4778; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m29c6860fd9" x="104.264481" y="516.483281" style="fill: #cc4778; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-lewis-carroll-1860s">
     <defs>
-     <path id="m953a2d7381" d="M 0 3.162278 
+     <path id="mea6b8a96fb" d="M 0 3.162278 
 C 0.838646 3.162278 1.643056 2.82908 2.236068 2.236068 
 C 2.82908 1.643056 3.162278 0.838646 3.162278 0 
 C 3.162278 -0.838646 2.82908 -1.643056 2.236068 -2.236068 
@@ -2250,13 +2268,13 @@ C -1.643056 2.82908 -0.838646 3.162278 0 3.162278
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m953a2d7381" x="121.503462" y="503.79605" style="fill: #cc4778; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mea6b8a96fb" x="108.900173" y="519.745712" style="fill: #cc4778; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-william-morris-1870s">
     <defs>
-     <path id="md2111acf87" d="M 0 8.537418 
+     <path id="m5390006dfb" d="M 0 8.537418 
 C 2.26415 8.537418 4.43587 7.637861 6.036866 6.036866 
 C 7.637861 4.43587 8.537418 2.26415 8.537418 0 
 C 8.537418 -2.26415 7.637861 -4.43587 6.036866 -6.036866 
@@ -2268,13 +2286,31 @@ C -4.43587 7.637861 -2.26415 8.537418 0 8.537418
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md2111acf87" x="460.923058" y="352.682069" style="fill: #de5f65; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m5390006dfb" x="438.251625" y="401.165415" style="fill: #de5f65; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-emily-dickinson-1870s">
+    <defs>
+     <path id="mad26f0a797" d="M 0 8.374067 
+C 2.220829 8.374067 4.350997 7.491723 5.92136 5.92136 
+C 7.491723 4.350997 8.374067 2.220829 8.374067 0 
+C 8.374067 -2.220829 7.491723 -4.350997 5.92136 -5.92136 
+C 4.350997 -7.491723 2.220829 -8.374067 0 -8.374067 
+C -2.220829 -8.374067 -4.350997 -7.491723 -5.92136 -5.92136 
+C -7.491723 -4.350997 -8.374067 -2.220829 -8.374067 0 
+C -8.374067 2.220829 -7.491723 4.350997 -5.92136 5.92136 
+C -4.350997 7.491723 -2.220829 8.374067 0 8.374067 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mad26f0a797" x="116.505606" y="406.01375" style="fill: #de5f65; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-julia-c-r-dorr-1870s">
     <defs>
-     <path id="m8fd9f265d5" d="M 0 7.518311 
+     <path id="mf3cc8ec548" d="M 0 7.518311 
 C 1.993879 7.518311 3.906363 6.726134 5.316249 5.316249 
 C 6.726134 3.906363 7.518311 1.993879 7.518311 0 
 C 7.518311 -1.993879 6.726134 -3.906363 5.316249 -5.316249 
@@ -2286,13 +2322,13 @@ C -3.906363 6.726134 -1.993879 7.518311 0 7.518311
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m8fd9f265d5" x="287.012163" y="392.374977" style="fill: #de5f65; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mf3cc8ec548" x="274.55374" y="429.938242" style="fill: #de5f65; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-christina-rossetti-1870s">
     <defs>
-     <path id="m067fa39d91" d="M 0 5.174456 
+     <path id="m0a6b374dcb" d="M 0 5.174456 
 C 1.372282 5.174456 2.688543 4.629243 3.658893 3.658893 
 C 4.629243 2.688543 5.174456 1.372282 5.174456 0 
 C 5.174456 -1.372282 4.629243 -2.688543 3.658893 -3.658893 
@@ -2304,13 +2340,13 @@ C -2.688543 4.629243 -1.372282 5.174456 0 5.174456
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m067fa39d91" x="91.516327" y="464.556258" style="fill: #de5f65; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m0a6b374dcb" x="90.574702" y="482.363692" style="fill: #de5f65; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-john-hay-1870s">
     <defs>
-     <path id="md814442bab" d="M 0 4.32435 
+     <path id="m24f4a39b5f" d="M 0 4.32435 
 C 1.146831 4.32435 2.246845 3.868709 3.057777 3.057777 
 C 3.868709 2.246845 4.32435 1.146831 4.32435 0 
 C 4.32435 -1.146831 3.868709 -2.246845 3.057777 -3.057777 
@@ -2322,13 +2358,13 @@ C -2.246845 3.868709 -1.146831 4.32435 0 4.32435
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md814442bab" x="140.84299" y="484.130842" style="fill: #de5f65; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m24f4a39b5f" x="137.004058" y="496.546204" style="fill: #de5f65; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-alice-meynell-1870s">
     <defs>
-     <path id="m83de589fa3" d="M 0 3.162278 
+     <path id="m5e7befe6b5" d="M 0 3.162278 
 C 0.838646 3.162278 1.643056 2.82908 2.236068 2.236068 
 C 2.82908 1.643056 3.162278 0.838646 3.162278 0 
 C 3.162278 -0.838646 2.82908 -1.643056 2.236068 -2.236068 
@@ -2340,18 +2376,54 @@ C -1.643056 2.82908 -0.838646 3.162278 0 3.162278
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m83de589fa3" x="105.568269" y="506.786612" style="fill: #de5f65; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m5e7befe6b5" x="103.829885" y="513.039604" style="fill: #de5f65; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-lewis-carroll-1870s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m83de589fa3" x="89.343346" y="523.280012" style="fill: #de5f65; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m5e7befe6b5" x="88.474154" y="525.00185" style="fill: #de5f65; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-edward-lear-1880s">
+    <defs>
+     <path id="mc42d1e0aa8" d="M 0 8.537418 
+C 2.26415 8.537418 4.43587 7.637861 6.036866 6.036866 
+C 7.637861 4.43587 8.537418 2.26415 8.537418 0 
+C 8.537418 -2.26415 7.637861 -4.43587 6.036866 -6.036866 
+C 4.43587 -7.637861 2.26415 -8.537418 0 -8.537418 
+C -2.26415 -8.537418 -4.43587 -7.637861 -6.036866 -6.036866 
+C -7.637861 -4.43587 -8.537418 -2.26415 -8.537418 0 
+C -8.537418 2.26415 -7.637861 4.43587 -6.036866 6.036866 
+C -4.43587 7.637861 -2.26415 8.537418 0 8.537418 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mc42d1e0aa8" x="127.515375" y="425.089908" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-emily-dickinson-1880s">
+    <defs>
+     <path id="mfbaf27a170" d="M 0 5.992704 
+C 1.589284 5.992704 3.113688 5.361275 4.237482 4.237482 
+C 5.361275 3.113688 5.992704 1.589284 5.992704 0 
+C 5.992704 -1.589284 5.361275 -3.113688 4.237482 -4.237482 
+C 3.113688 -5.361275 1.589284 -5.992704 0 -5.992704 
+C -1.589284 -5.992704 -3.113688 -5.361275 -4.237482 -4.237482 
+C -5.361275 -3.113688 -5.992704 -1.589284 -5.992704 0 
+C -5.992704 1.589284 -5.361275 3.113688 -4.237482 4.237482 
+C -3.113688 5.361275 -1.589284 5.992704 0 5.992704 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mfbaf27a170" x="94.413635" y="478.059096" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-ella-wheeler-wilcox-1880s">
     <defs>
-     <path id="ma6d7eff0ac" d="M 0 5.867282 
+     <path id="m2c62e2a0bc" d="M 0 5.867282 
 C 1.556021 5.867282 3.048522 5.249068 4.148795 4.148795 
 C 5.249068 3.048522 5.867282 1.556021 5.867282 0 
 C 5.867282 -1.556021 5.249068 -3.048522 4.148795 -4.148795 
@@ -2363,13 +2435,13 @@ C -3.048522 5.249068 -1.556021 5.867282 0 5.867282
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#ma6d7eff0ac" x="189.010731" y="449.60345" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m2c62e2a0bc" x="172.133913" y="480.188738" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-william-ernest-henley-1880s">
     <defs>
-     <path id="m8c93197616" d="M 0 5.512486 
+     <path id="mce94c1d365" d="M 0 5.512486 
 C 1.461928 5.512486 2.864177 4.931656 3.897916 3.897916 
 C 4.931656 2.864177 5.512486 1.461928 5.512486 0 
 C 5.512486 -1.461928 4.931656 -2.864177 3.897916 -3.897916 
@@ -2381,13 +2453,13 @@ C -2.864177 4.931656 -1.461928 5.512486 0 5.512486
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m8c93197616" x="160.037654" y="458.982938" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mce94c1d365" x="147.434365" y="485.988615" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-oscar-wilde-1880s">
     <defs>
-     <path id="m40e591998e" d="M 0 5.473801 
+     <path id="m34147f05da" d="M 0 5.473801 
 C 1.451669 5.473801 2.844077 4.897047 3.870562 3.870562 
 C 4.897047 2.844077 5.473801 1.451669 5.473801 0 
 C 5.473801 -1.451669 4.897047 -2.844077 3.870562 -3.870562 
@@ -2399,13 +2471,31 @@ C -2.844077 4.897047 -1.451669 5.473801 0 5.473801
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m40e591998e" x="211.682163" y="459.979792" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m34147f05da" x="191.40101" y="486.577665" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-robert-louis-stevenson-1880s">
+    <defs>
+     <path id="m5c4b49313a" d="M 0 5.09166 
+C 1.350324 5.09166 2.645524 4.55517 3.600347 3.600347 
+C 4.55517 2.645524 5.09166 1.350324 5.09166 0 
+C 5.09166 -1.350324 4.55517 -2.645524 3.600347 -3.600347 
+C 2.645524 -4.55517 1.350324 -5.09166 0 -5.09166 
+C -1.350324 -5.09166 -2.645524 -4.55517 -3.600347 -3.600347 
+C -4.55517 -2.645524 -5.09166 -1.350324 -5.09166 0 
+C -5.09166 1.350324 -4.55517 2.645524 -3.600347 3.600347 
+C -2.645524 4.55517 -1.350324 5.09166 0 5.09166 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m5c4b49313a" x="134.758644" y="492.377542" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-isabella-valancy-crawford-1880s">
     <defs>
-     <path id="mf75baa8834" d="M 0 4.92189 
+     <path id="me9f828a5b6" d="M 0 4.92189 
 C 1.3053 4.92189 2.557315 4.403289 3.480302 3.480302 
 C 4.403289 2.557315 4.92189 1.3053 4.92189 0 
 C 4.92189 -1.3053 4.403289 -2.557315 3.480302 -3.480302 
@@ -2417,13 +2507,13 @@ C -2.557315 4.403289 -1.3053 4.92189 0 4.92189
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mf75baa8834" x="223.70599" y="473.301385" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#me9f828a5b6" x="201.614019" y="494.779054" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-archibald-lampman-1880s">
     <defs>
-     <path id="m3781a129cf" d="M 0 4.609772 
+     <path id="mc60236a221" d="M 0 4.609772 
 C 1.222526 4.609772 2.395145 4.124058 3.259601 3.259601 
 C 4.124058 2.395145 4.609772 1.222526 4.609772 0 
 C 4.609772 -1.222526 4.124058 -2.395145 3.259601 -3.259601 
@@ -2435,13 +2525,13 @@ C -2.395145 4.124058 -1.222526 4.609772 0 4.609772
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m3781a129cf" x="161.776038" y="480.188738" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mc60236a221" x="148.883019" y="499.038338" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-eugene-field-1880s">
     <defs>
-     <path id="m7d750269bc" d="M 0 4.563442 
+     <path id="mb0018966f0" d="M 0 4.563442 
 C 1.210239 4.563442 2.371072 4.082609 3.226841 3.226841 
 C 4.082609 2.371072 4.563442 1.210239 4.563442 0 
 C 4.563442 -1.210239 4.082609 -2.371072 3.226841 -3.226841 
@@ -2453,13 +2543,13 @@ C -2.371072 4.082609 -1.210239 4.563442 0 4.563442
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m7d750269bc" x="155.981423" y="481.185592" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mb0018966f0" x="144.030029" y="499.6727" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-dante-gabriel-rossetti-1880s">
     <defs>
-     <path id="mc09dd9eec5" d="M 0 4.516636 
+     <path id="m4e22cb1827" d="M 0 4.516636 
 C 1.197826 4.516636 2.346753 4.040735 3.193744 3.193744 
 C 4.040735 2.346753 4.516636 1.197826 4.516636 0 
 C 4.516636 -1.197826 4.040735 -2.346753 3.193744 -3.193744 
@@ -2471,31 +2561,13 @@ C -2.346753 4.040735 -1.197826 4.516636 0 4.516636
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mc09dd9eec5" x="119.04075" y="482.137135" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-robert-louis-stevenson-1880s">
-    <defs>
-     <path id="m825ce0e6d0" d="M 0 3.716517 
-C 0.985632 3.716517 1.931028 3.324921 2.627975 2.627975 
-C 3.324921 1.931028 3.716517 0.985632 3.716517 0 
-C 3.716517 -0.985632 3.324921 -1.931028 2.627975 -2.627975 
-C 1.931028 -3.324921 0.985632 -3.716517 0 -3.716517 
-C -0.985632 -3.716517 -1.931028 -3.324921 -2.627975 -2.627975 
-C -3.324921 -1.931028 -3.716517 -0.985632 -3.716517 0 
-C -3.716517 0.985632 -3.324921 1.931028 -2.627975 2.627975 
-C -1.931028 3.324921 -0.985632 3.716517 0 3.716517 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m825ce0e6d0" x="104.192048" y="497.452435" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m4e22cb1827" x="112.521808" y="500.26175" style="fill: #ed7953; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-paul-laurence-dunbar-1890s">
     <defs>
-     <path id="m12d56695fd" d="M 0 9.80051 
+     <path id="ma103ca466d" d="M 0 9.80051 
 C 2.599126 9.80051 5.092148 8.767867 6.930007 6.930007 
 C 8.767867 5.092148 9.80051 2.599126 9.80051 0 
 C 9.80051 -2.599126 8.767867 -5.092148 6.930007 -6.930007 
@@ -2507,31 +2579,31 @@ C -5.092148 8.767867 -2.599126 9.80051 0 9.80051
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m12d56695fd" x="288.967846" y="411.858938" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#ma103ca466d" x="267.962365" y="392.601535" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
-   <g id="lyric-dot-emily-dickinson-1890s">
+   <g id="lyric-dot-rudyard-kipling-1890s">
     <defs>
-     <path id="m8d8778d2df" d="M 0 9.767932 
-C 2.590486 9.767932 5.075221 8.738721 6.906971 6.906971 
-C 8.738721 5.075221 9.767932 2.590486 9.767932 0 
-C 9.767932 -2.590486 8.738721 -5.075221 6.906971 -6.906971 
-C 5.075221 -8.738721 2.590486 -9.767932 0 -9.767932 
-C -2.590486 -9.767932 -5.075221 -8.738721 -6.906971 -6.906971 
-C -8.738721 -5.075221 -9.767932 -2.590486 -9.767932 0 
-C -9.767932 2.590486 -8.738721 5.075221 -6.906971 6.906971 
-C -5.075221 8.738721 -2.590486 9.767932 0 9.767932 
+     <path id="m5813eb0a83" d="M 0 5.92136 
+C 1.570363 5.92136 3.076619 5.297448 4.187034 4.187034 
+C 5.297448 3.076619 5.92136 1.570363 5.92136 0 
+C 5.92136 -1.570363 5.297448 -3.076619 4.187034 -4.187034 
+C 3.076619 -5.297448 1.570363 -5.92136 0 -5.92136 
+C -1.570363 -5.92136 -3.076619 -5.297448 -4.187034 -4.187034 
+C -5.297448 -3.076619 -5.92136 -1.570363 -5.92136 0 
+C -5.92136 1.570363 -5.297448 3.076619 -4.187034 4.187034 
+C -3.076619 5.297448 -1.570363 5.92136 0 5.92136 
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m8d8778d2df" x="148.520856" y="412.629235" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m5813eb0a83" x="200.599962" y="479.509065" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-bliss-carman-1890s">
     <defs>
-     <path id="m2a5e048153" d="M 0 5.028668 
+     <path id="me1790f3eb9" d="M 0 5.028668 
 C 1.333618 5.028668 2.612795 4.498816 3.555805 3.555805 
 C 4.498816 2.612795 5.028668 1.333618 5.028668 0 
 C 5.028668 -1.333618 4.498816 -2.612795 3.555805 -3.555805 
@@ -2543,13 +2615,13 @@ C -2.612795 4.498816 -1.333618 5.028668 0 5.028668
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m2a5e048153" x="164.745779" y="498.4946" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#me1790f3eb9" x="155.90899" y="493.465019" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-lionel-johnson-1890s">
     <defs>
-     <path id="mbd4490501d" d="M 0 4.678408 
+     <path id="ma0d290164a" d="M 0 4.678408 
 C 1.240728 4.678408 2.430807 4.185461 3.308134 3.308134 
 C 4.185461 2.430807 4.678408 1.240728 4.678408 0 
 C 4.678408 -1.240728 4.185461 -2.430807 3.308134 -3.308134 
@@ -2561,13 +2633,13 @@ C -2.430807 4.185461 -1.240728 4.678408 0 4.678408
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mbd4490501d" x="132.151067" y="502.663262" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#ma0d290164a" x="126.57375" y="498.268042" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-bliss-carman-richard-hovey-1890s">
     <defs>
-     <path id="me291199a81" d="M 0 4.586665 
+     <path id="mbfcd3511a9" d="M 0 4.586665 
 C 1.216398 4.586665 2.383139 4.103385 3.243262 3.243262 
 C 4.103385 2.383139 4.586665 1.216398 4.586665 0 
 C 4.586665 -1.216398 4.103385 -2.383139 3.243262 -3.243262 
@@ -2579,13 +2651,13 @@ C -2.383139 4.103385 -1.216398 4.586665 0 4.586665
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#me291199a81" x="128.022404" y="503.705427" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mbfcd3511a9" x="122.80725" y="499.491454" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-stephen-crane-1890s">
     <defs>
-     <path id="m7384e23541" d="M 0 4.563442 
+     <path id="macbfda94eb" d="M 0 4.563442 
 C 1.210239 4.563442 2.371072 4.082609 3.226841 3.226841 
 C 4.082609 2.371072 4.563442 1.210239 4.563442 0 
 C 4.563442 -1.210239 4.082609 -2.371072 3.226841 -3.226841 
@@ -2597,579 +2669,13 @@ C -2.371072 4.082609 -1.210239 4.563442 0 4.563442
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m7384e23541" x="94.123904" y="503.977296" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#macbfda94eb" x="92.313087" y="499.808635" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
-   <g id="lyric-dot-edwin-arlington-robinson-1890s">
+   <g id="lyric-dot-robert-louis-stevenson-1890s">
     <defs>
-     <path id="m29389cb5b7" d="M 0 3.773261 
-C 1.000681 3.773261 1.960511 3.375687 2.668099 2.668099 
-C 3.375687 1.960511 3.773261 1.000681 3.773261 0 
-C 3.773261 -1.000681 3.375687 -1.960511 2.668099 -2.668099 
-C 1.960511 -3.375687 1.000681 -3.773261 0 -3.773261 
-C -1.000681 -3.773261 -1.960511 -3.375687 -2.668099 -2.668099 
-C -3.375687 -1.960511 -3.773261 -1.000681 -3.773261 0 
-C -3.773261 1.000681 -3.375687 1.960511 -2.668099 2.668099 
-C -1.960511 3.375687 -1.000681 3.773261 0 3.773261 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m29389cb5b7" x="107.668817" y="512.04275" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-thomas-hardy-1890s">
-    <defs>
-     <path id="mc66d6d8b66" d="M 0 3.744997 
-C 0.993185 3.744997 1.945825 3.3504 2.648113 2.648113 
-C 3.3504 1.945825 3.744997 0.993185 3.744997 0 
-C 3.744997 -0.993185 3.3504 -1.945825 2.648113 -2.648113 
-C 1.945825 -3.3504 0.993185 -3.744997 0 -3.744997 
-C -0.993185 -3.744997 -1.945825 -3.3504 -2.648113 -2.648113 
-C -3.3504 -1.945825 -3.744997 -0.993185 -3.744997 0 
-C -3.744997 0.993185 -3.3504 1.945825 -2.648113 2.648113 
-C -1.945825 3.3504 -0.993185 3.744997 0 3.744997 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mc66d6d8b66" x="112.449375" y="512.314619" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-a-e-housman-1890s">
-    <defs>
-     <path id="m18dbd1e24c" d="M 0 3.687818 
-C 0.978021 3.687818 1.916116 3.299246 2.607681 2.607681 
-C 3.299246 1.916116 3.687818 0.978021 3.687818 0 
-C 3.687818 -0.978021 3.299246 -1.916116 2.607681 -2.607681 
-C 1.916116 -3.299246 0.978021 -3.687818 0 -3.687818 
-C -0.978021 -3.687818 -1.916116 -3.299246 -2.607681 -2.607681 
-C -3.299246 -1.916116 -3.687818 -0.978021 -3.687818 0 
-C -3.687818 0.978021 -3.299246 1.916116 -2.607681 2.607681 
-C -1.916116 3.299246 -0.978021 3.687818 0 3.687818 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m18dbd1e24c" x="96.803913" y="512.813046" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-henry-david-thoreau-1890s">
-    <defs>
-     <path id="m133dba60df" d="M 0 3.292036 
-C 0.873058 3.292036 1.710476 2.945166 2.327821 2.327821 
-C 2.945166 1.710476 3.292036 0.873058 3.292036 0 
-C 3.292036 -0.873058 2.945166 -1.710476 2.327821 -2.327821 
-C 1.710476 -2.945166 0.873058 -3.292036 0 -3.292036 
-C -0.873058 -3.292036 -1.710476 -2.945166 -2.327821 -2.327821 
-C -2.945166 -1.710476 -3.292036 -0.873058 -3.292036 0 
-C -3.292036 0.873058 -2.945166 1.710476 -2.327821 2.327821 
-C -1.710476 2.945166 -0.873058 3.292036 0 3.292036 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m133dba60df" x="96.586615" y="516.211412" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-duncan-campbell-scott-1890s">
-    <defs>
-     <path id="mb9004fffb6" d="M 0 3.162278 
-C 0.838646 3.162278 1.643056 2.82908 2.236068 2.236068 
-C 2.82908 1.643056 3.162278 0.838646 3.162278 0 
-C 3.162278 -0.838646 2.82908 -1.643056 2.236068 -2.236068 
-C 1.643056 -2.82908 0.838646 -3.162278 0 -3.162278 
-C -0.838646 -3.162278 -1.643056 -2.82908 -2.236068 -2.236068 
-C -2.82908 -1.643056 -3.162278 -0.838646 -3.162278 0 
-C -3.162278 0.838646 -2.82908 1.643056 -2.236068 2.236068 
-C -1.643056 2.82908 -0.838646 3.162278 0 3.162278 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mb9004fffb6" x="100.353115" y="517.253577" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-rudyard-kipling-1890s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mb9004fffb6" x="115.27425" y="517.525446" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-frances-ellen-watkins-harper-1890s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mb9004fffb6" x="105.06124" y="518.023873" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-w-b-yeats-1890s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mb9004fffb6" x="85.576846" y="520.108204" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-thomas-hardy-1900s">
-    <defs>
-     <path id="me7f2bd0aa8" d="M 0 4.632764 
-C 1.228623 4.632764 2.407091 4.144627 3.275859 3.275859 
-C 4.144627 2.407091 4.632764 1.228623 4.632764 0 
-C 4.632764 -1.228623 4.144627 -2.407091 3.275859 -3.275859 
-C 2.407091 -4.144627 1.228623 -4.632764 0 -4.632764 
-C -1.228623 -4.632764 -2.407091 -4.144627 -3.275859 -3.275859 
-C -4.144627 -2.407091 -4.632764 -1.228623 -4.632764 0 
-C -4.632764 1.228623 -4.144627 2.407091 -3.275859 3.275859 
-C -2.407091 4.144627 -1.228623 4.632764 0 4.632764 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#me7f2bd0aa8" x="325.980952" y="356.125746" style="fill: #fdb42f; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-ezra-pound-1900s">
-    <defs>
-     <path id="m67432ed650" d="M 0 3.744997 
-C 0.993185 3.744997 1.945825 3.3504 2.648113 2.648113 
-C 3.3504 1.945825 3.744997 0.993185 3.744997 0 
-C 3.744997 -0.993185 3.3504 -1.945825 2.648113 -2.648113 
-C 1.945825 -3.3504 0.993185 -3.744997 0 -3.744997 
-C -0.993185 -3.744997 -1.945825 -3.3504 -2.648113 -2.648113 
-C -3.3504 -1.945825 -3.744997 -0.993185 -3.744997 0 
-C -3.744997 0.993185 -3.3504 1.945825 -2.648113 2.648113 
-C -1.945825 3.3504 -0.993185 3.744997 0 3.744997 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m67432ed650" x="261.660721" y="416.208846" style="fill: #fdb42f; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-robert-w-service-1900s">
-    <defs>
-     <path id="m2aa795ac11" d="M 0 3.162278 
-C 0.838646 3.162278 1.643056 2.82908 2.236068 2.236068 
-C 2.82908 1.643056 3.162278 0.838646 3.162278 0 
-C 3.162278 -0.838646 2.82908 -1.643056 2.236068 -2.236068 
-C 1.643056 -2.82908 0.838646 -3.162278 0 -3.162278 
-C -0.838646 -3.162278 -1.643056 -2.82908 -2.236068 -2.236068 
-C -2.82908 -1.643056 -3.162278 -0.838646 -3.162278 0 
-C -3.162278 0.838646 -2.82908 1.643056 -2.236068 2.236068 
-C -1.643056 2.82908 -0.838646 3.162278 0 3.162278 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m2aa795ac11" x="260.501798" y="455.675196" style="fill: #fdb42f; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-james-joyce-1900s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m2aa795ac11" x="110.493692" y="467.682754" style="fill: #fdb42f; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-w-b-yeats-1900s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m2aa795ac11" x="141.422452" y="498.585223" style="fill: #fdb42f; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-amy-lowell-1910s">
-    <defs>
-     <path id="mfe14e1a2ba" d="M 0 7.795832 
-C 2.067479 7.795832 4.050557 6.974414 5.512486 5.512486 
-C 6.974414 4.050557 7.795832 2.067479 7.795832 0 
-C 7.795832 -2.067479 6.974414 -4.050557 5.512486 -5.512486 
-C 4.050557 -6.974414 2.067479 -7.795832 0 -7.795832 
-C -2.067479 -7.795832 -4.050557 -6.974414 -5.512486 -5.512486 
-C -6.974414 -4.050557 -7.795832 -2.067479 -7.795832 0 
-C -7.795832 2.067479 -6.974414 4.050557 -5.512486 5.512486 
-C -4.050557 6.974414 -2.067479 7.795832 0 7.795832 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mfe14e1a2ba" x="202.121048" y="470.990496" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-sara-teasdale-1910s">
-    <defs>
-     <path id="ma473c4b3b2" d="M 0 7.475794 
-C 1.982604 7.475794 3.884272 6.688097 5.286185 5.286185 
-C 6.688097 3.884272 7.475794 1.982604 7.475794 0 
-C 7.475794 -1.982604 6.688097 -3.884272 5.286185 -5.286185 
-C 3.884272 -6.688097 1.982604 -7.475794 0 -7.475794 
-C -1.982604 -7.475794 -3.884272 -6.688097 -5.286185 -5.286185 
-C -6.688097 -3.884272 -7.475794 -1.982604 -7.475794 0 
-C -7.475794 1.982604 -6.688097 3.884272 -5.286185 5.286185 
-C -3.884272 6.688097 -1.982604 7.475794 0 7.475794 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#ma473c4b3b2" x="123.821308" y="475.702896" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-edgar-lee-masters-1910s">
-    <defs>
-     <path id="m4f6e069fad" d="M 0 7.404391 
-C 1.963667 7.404391 3.847172 6.624217 5.235695 5.235695 
-C 6.624217 3.847172 7.404391 1.963667 7.404391 0 
-C 7.404391 -1.963667 6.624217 -3.847172 5.235695 -5.235695 
-C 3.847172 -6.624217 1.963667 -7.404391 0 -7.404391 
-C -1.963667 -7.404391 -3.847172 -6.624217 -5.235695 -5.235695 
-C -6.624217 -3.847172 -7.404391 -1.963667 -7.404391 0 
-C -7.404391 1.963667 -6.624217 3.847172 -5.235695 5.235695 
-C -3.847172 6.624217 -1.963667 7.404391 0 7.404391 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m4f6e069fad" x="138.67001" y="476.745062" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-d-h-lawrence-1910s">
-    <defs>
-     <path id="md1baea1830" d="M 0 5.336197 
-C 1.415176 5.336197 2.772581 4.773942 3.773261 3.773261 
-C 4.773942 2.772581 5.336197 1.415176 5.336197 0 
-C 5.336197 -1.415176 4.773942 -2.772581 3.773261 -3.773261 
-C 2.772581 -4.773942 1.415176 -5.336197 0 -5.336197 
-C -1.415176 -5.336197 -2.772581 -4.773942 -3.773261 -3.773261 
-C -4.773942 -2.772581 -5.336197 -1.415176 -5.336197 0 
-C -5.336197 1.415176 -4.773942 2.772581 -3.773261 3.773261 
-C -2.772581 4.773942 -1.415176 5.336197 0 5.336197 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md1baea1830" x="120.199673" y="502.074212" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-robert-frost-1910s">
-    <defs>
-     <path id="m516c45fb54" d="M 0 5.194949 
-C 1.377717 5.194949 2.699191 4.647577 3.673384 3.673384 
-C 4.647577 2.699191 5.194949 1.377717 5.194949 0 
-C 5.194949 -1.377717 4.647577 -2.699191 3.673384 -3.673384 
-C 2.699191 -4.647577 1.377717 -5.194949 0 -5.194949 
-C -1.377717 -5.194949 -2.699191 -4.647577 -3.673384 -3.673384 
-C -4.647577 -2.699191 -5.194949 -1.377717 -5.194949 0 
-C -5.194949 1.377717 -4.647577 2.699191 -3.673384 3.673384 
-C -2.699191 4.647577 -1.377717 5.194949 0 5.194949 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m516c45fb54" x="131.064577" y="503.524181" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-thomas-hardy-1910s">
-    <defs>
-     <path id="m3f098e5044" d="M 0 5.028668 
-C 1.333618 5.028668 2.612795 4.498816 3.555805 3.555805 
-C 4.498816 2.612795 5.028668 1.333618 5.028668 0 
-C 5.028668 -1.333618 4.498816 -2.612795 3.555805 -3.555805 
-C 2.612795 -4.498816 1.333618 -5.028668 0 -5.028668 
-C -1.333618 -5.028668 -2.612795 -4.498816 -3.555805 -3.555805 
-C -4.498816 -2.612795 -5.028668 -1.333618 -5.028668 0 
-C -5.028668 1.333618 -4.498816 2.612795 -3.555805 3.555805 
-C -2.612795 4.498816 -1.333618 5.028668 0 5.028668 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m3f098e5044" x="114.332625" y="505.155396" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-w-b-yeats-1910s">
-    <defs>
-     <path id="m61c41eab21" d="M 0 4.701064 
-C 1.246737 4.701064 2.442578 4.20573 3.324154 3.324154 
-C 4.20573 2.442578 4.701064 1.246737 4.701064 0 
-C 4.701064 -1.246737 4.20573 -2.442578 3.324154 -3.324154 
-C 2.442578 -4.20573 1.246737 -4.701064 0 -4.701064 
-C -1.246737 -4.701064 -2.442578 -4.20573 -3.324154 -3.324154 
-C -4.20573 -2.442578 -4.701064 -1.246737 -4.701064 0 
-C -4.701064 1.246737 -4.20573 2.442578 -3.324154 3.324154 
-C -2.442578 4.20573 -1.246737 4.701064 0 4.701064 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m61c41eab21" x="103.395288" y="508.236581" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-e-pauline-johnson-1910s">
-    <defs>
-     <path id="me4eeb2296c" d="M 0 4.540099 
-C 1.204048 4.540099 2.358944 4.061726 3.210335 3.210335 
-C 4.061726 2.358944 4.540099 1.204048 4.540099 0 
-C 4.540099 -1.204048 4.061726 -2.358944 3.210335 -3.210335 
-C 2.358944 -4.061726 1.204048 -4.540099 0 -4.540099 
-C -1.204048 -4.540099 -2.358944 -4.061726 -3.210335 -3.210335 
-C -4.061726 -2.358944 -4.540099 -1.204048 -4.540099 0 
-C -4.540099 1.204048 -4.061726 2.358944 -3.210335 3.210335 
-C -2.358944 4.061726 -1.204048 4.540099 0 4.540099 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#me4eeb2296c" x="109.407202" y="509.641238" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-vachel-lindsay-1910s">
-    <defs>
-     <path id="m88dfaf0c1b" d="M 0 4.32435 
-C 1.146831 4.32435 2.246845 3.868709 3.057777 3.057777 
-C 3.868709 2.246845 4.32435 1.146831 4.32435 0 
-C 4.32435 -1.146831 3.868709 -2.246845 3.057777 -3.057777 
-C 2.246845 -3.868709 1.146831 -4.32435 0 -4.32435 
-C -1.146831 -4.32435 -2.246845 -3.868709 -3.057777 -3.057777 
-C -3.868709 -2.246845 -4.32435 -1.146831 -4.32435 0 
-C -4.32435 1.146831 -3.868709 2.246845 -3.057777 3.057777 
-C -2.246845 3.868709 -1.146831 4.32435 0 4.32435 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m88dfaf0c1b" x="100.860144" y="511.499012" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-gerard-manley-hopkins-1910s">
-    <defs>
-     <path id="mc2797cfa30" d="M 0 4.148795 
-C 1.100273 4.148795 2.15563 3.711652 2.933641 2.933641 
-C 3.711652 2.15563 4.148795 1.100273 4.148795 0 
-C 4.148795 -1.100273 3.711652 -2.15563 2.933641 -2.933641 
-C 2.15563 -3.711652 1.100273 -4.148795 0 -4.148795 
-C -1.100273 -4.148795 -2.15563 -3.711652 -2.933641 -2.933641 
-C -3.711652 -2.15563 -4.148795 -1.100273 -4.148795 0 
-C -4.148795 1.100273 -3.711652 2.15563 -2.933641 2.933641 
-C -2.15563 3.711652 -1.100273 4.148795 0 4.148795 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mc2797cfa30" x="100.280683" y="512.903669" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-alfred-noyes-1910s">
-    <defs>
-     <path id="m0e63c326f4" d="M 0 3.911521 
-C 1.037348 3.911521 2.032348 3.499379 2.765863 2.765863 
-C 3.499379 2.032348 3.911521 1.037348 3.911521 0 
-C 3.911521 -1.037348 3.499379 -2.032348 2.765863 -2.765863 
-C 2.032348 -3.499379 1.037348 -3.911521 0 -3.911521 
-C -1.037348 -3.911521 -2.032348 -3.499379 -2.765863 -2.765863 
-C -3.499379 -2.032348 -3.911521 -1.037348 -3.911521 0 
-C -3.911521 1.037348 -3.499379 2.032348 -2.765863 2.765863 
-C -2.032348 3.499379 -1.037348 3.911521 0 3.911521 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m0e63c326f4" x="105.930433" y="514.761442" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-adelaide-crapsey-1910s">
-    <defs>
-     <path id="m95a8087a0a" d="M 0 3.856812 
-C 1.022839 3.856812 2.003922 3.450434 2.727178 2.727178 
-C 3.450434 2.003922 3.856812 1.022839 3.856812 0 
-C 3.856812 -1.022839 3.450434 -2.003922 2.727178 -2.727178 
-C 2.003922 -3.450434 1.022839 -3.856812 0 -3.856812 
-C -1.022839 -3.856812 -2.003922 -3.450434 -2.727178 -2.727178 
-C -3.450434 -2.003922 -3.856812 -1.022839 -3.856812 0 
-C -3.856812 1.022839 -3.450434 2.003922 -2.727178 2.727178 
-C -2.003922 3.450434 -1.022839 3.856812 0 3.856812 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m95a8087a0a" x="83.766029" y="515.169246" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-james-weldon-johnson-1910s">
-    <defs>
-     <path id="mee8e4ffc2b" d="M 0 3.829164 
-C 1.015506 3.829164 1.989557 3.425699 2.707628 2.707628 
-C 3.425699 1.989557 3.829164 1.015506 3.829164 0 
-C 3.829164 -1.015506 3.425699 -1.989557 2.707628 -2.707628 
-C 1.989557 -3.425699 1.015506 -3.829164 0 -3.829164 
-C -1.015506 -3.829164 -1.989557 -3.425699 -2.707628 -2.707628 
-C -3.425699 -1.989557 -3.829164 -1.015506 -3.829164 0 
-C -3.829164 1.015506 -3.425699 1.989557 -2.707628 2.707628 
-C -1.989557 3.425699 -1.015506 3.829164 0 3.829164 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mee8e4ffc2b" x="95.35526" y="515.395804" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-lola-ridge-1910s">
-    <defs>
-     <path id="mc25bdb8323" d="M 0 3.324154 
-C 0.881576 3.324154 1.727164 2.9739 2.350532 2.350532 
-C 2.9739 1.727164 3.324154 0.881576 3.324154 0 
-C 3.324154 -0.881576 2.9739 -1.727164 2.350532 -2.350532 
-C 1.727164 -2.9739 0.881576 -3.324154 0 -3.324154 
-C -0.881576 -3.324154 -1.727164 -2.9739 -2.350532 -2.350532 
-C -2.9739 -1.727164 -3.324154 -0.881576 -3.324154 0 
-C -3.324154 0.881576 -2.9739 1.727164 -2.350532 2.350532 
-C -1.727164 2.9739 -0.881576 3.324154 0 3.324154 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mc25bdb8323" x="91.58876" y="518.839481" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-edwin-arlington-robinson-1910s">
-    <defs>
-     <path id="m4431959875" d="M 0 3.259601 
-C 0.864456 3.259601 1.693623 2.916149 2.304886 2.304886 
-C 2.916149 1.693623 3.259601 0.864456 3.259601 0 
-C 3.259601 -0.864456 2.916149 -1.693623 2.304886 -2.304886 
-C 1.693623 -2.916149 0.864456 -3.259601 0 -3.259601 
-C -0.864456 -3.259601 -1.693623 -2.916149 -2.304886 -2.304886 
-C -2.916149 -1.693623 -3.259601 -0.864456 -3.259601 0 
-C -3.259601 0.864456 -2.916149 1.693623 -2.304886 2.304886 
-C -1.693623 2.916149 -0.864456 3.259601 0 3.259601 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m4431959875" x="100.063385" y="519.247285" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-g-k-chesterton-1910s">
-    <defs>
-     <path id="md67a7515ad" d="M 0 3.162278 
-C 0.838646 3.162278 1.643056 2.82908 2.236068 2.236068 
-C 2.82908 1.643056 3.162278 0.838646 3.162278 0 
-C 3.162278 -0.838646 2.82908 -1.643056 2.236068 -2.236068 
-C 1.643056 -2.82908 0.838646 -3.162278 0 -3.162278 
-C -0.838646 -3.162278 -1.643056 -2.82908 -2.236068 -2.236068 
-C -2.82908 -1.643056 -3.162278 -0.838646 -3.162278 0 
-C -3.162278 0.838646 -2.82908 1.643056 -2.236068 2.236068 
-C -1.643056 2.82908 -0.838646 3.162278 0 3.162278 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md67a7515ad" x="103.17799" y="520.470696" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-siegfried-sassoon-1910s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md67a7515ad" x="86.011442" y="520.697254" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-charlotte-mew-1910s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md67a7515ad" x="92.023356" y="521.105058" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-rupert-brooke-1910s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md67a7515ad" x="85.576846" y="522.328469" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-edna-st-vincent-millay-1910s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md67a7515ad" x="85.93901" y="522.555027" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-john-mccrae-1910s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md67a7515ad" x="81.593048" y="523.551881" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-josephine-preston-peabody-1910s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md67a7515ad" x="88.836317" y="523.778438" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-alice-meynell-1910s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md67a7515ad" x="81.810346" y="523.778438" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-h-d-hilda-doolittle-1910s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md67a7515ad" x="83.476298" y="523.959685" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-witter-bynner-1910s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md67a7515ad" x="87.460096" y="525.409654" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-t-s-eliot-1910s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md67a7515ad" x="81.448183" y="525.998704" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-sara-teasdale-1920s">
-    <defs>
-     <path id="mdeaffc3734" d="M 0 5.664583 
-C 1.502265 5.664583 2.943203 5.067727 4.005465 4.005465 
-C 5.067727 2.943203 5.664583 1.502265 5.664583 0 
-C 5.664583 -1.502265 5.067727 -2.943203 4.005465 -4.005465 
-C 2.943203 -5.067727 1.502265 -5.664583 0 -5.664583 
-C -1.502265 -5.664583 -2.943203 -5.067727 -4.005465 -4.005465 
-C -5.067727 -2.943203 -5.664583 -1.502265 -5.664583 0 
-C -5.664583 1.502265 -5.067727 2.943203 -4.005465 4.005465 
-C -2.943203 5.067727 -1.502265 5.664583 0 5.664583 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mdeaffc3734" x="110.493692" y="481.457462" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-edna-st-vincent-millay-1920s">
-    <defs>
-     <path id="m95e387ae51" d="M 0 5.512486 
-C 1.461928 5.512486 2.864177 4.931656 3.897916 3.897916 
-C 4.931656 2.864177 5.512486 1.461928 5.512486 0 
-C 5.512486 -1.461928 4.931656 -2.864177 3.897916 -3.897916 
-C 2.864177 -4.931656 1.461928 -5.512486 0 -5.512486 
-C -1.461928 -5.512486 -2.864177 -4.931656 -3.897916 -3.897916 
-C -4.931656 -2.864177 -5.512486 -1.461928 -5.512486 0 
-C -5.512486 1.461928 -4.931656 2.864177 -3.897916 3.897916 
-C -2.864177 4.931656 -1.461928 5.512486 0 5.512486 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m95e387ae51" x="130.34025" y="483.994908" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-countee-cullen-1920s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m95e387ae51" x="134.251615" y="483.994908" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-bliss-carman-1920s">
-    <defs>
-     <path id="md8e1fbd091" d="M 0 5.133225 
-C 1.361347 5.133225 2.66712 4.592356 3.629738 3.629738 
-C 4.592356 2.66712 5.133225 1.361347 5.133225 0 
-C 5.133225 -1.361347 4.592356 -2.66712 3.629738 -3.629738 
-C 2.66712 -4.592356 1.361347 -5.133225 0 -5.133225 
-C -1.361347 -5.133225 -2.66712 -4.592356 -3.629738 -3.629738 
-C -4.592356 -2.66712 -5.133225 -1.361347 -5.133225 0 
-C -5.133225 1.361347 -4.592356 2.66712 -3.629738 3.629738 
-C -2.66712 4.592356 -1.361347 5.133225 0 5.133225 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#md8e1fbd091" x="146.710038" y="490.021342" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-wallace-stevens-1920s">
-    <defs>
-     <path id="m0fca4cffa3" d="M 0 4.25 
+     <path id="m3b54be347c" d="M 0 4.25 
 C 1.127113 4.25 2.208214 3.802193 3.005204 3.005204 
 C 3.802193 2.208214 4.25 1.127113 4.25 0 
 C 4.25 -1.127113 3.802193 -2.208214 3.005204 -3.005204 
@@ -3181,180 +2687,85 @@ C -2.208214 3.802193 -1.127113 4.25 0 4.25
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m0fca4cffa3" x="114.549923" y="502.436704" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m3b54be347c" x="123.241846" y="503.750738" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
-   <g id="lyric-dot-a-a-milne-1920s">
+   <g id="lyric-dot-edwin-arlington-robinson-1890s">
     <defs>
-     <path id="m83dabbbe30" d="M 0 4.199702 
-C 1.113774 4.199702 2.182081 3.757195 2.969638 2.969638 
-C 3.757195 2.182081 4.199702 1.113774 4.199702 0 
-C 4.199702 -1.113774 3.757195 -2.182081 2.969638 -2.969638 
-C 2.182081 -3.757195 1.113774 -4.199702 0 -4.199702 
-C -1.113774 -4.199702 -2.182081 -3.757195 -2.969638 -2.969638 
-C -3.757195 -2.182081 -4.199702 -1.113774 -4.199702 0 
-C -4.199702 1.113774 -3.757195 2.182081 -2.969638 2.969638 
-C -2.182081 3.757195 -1.113774 4.199702 0 4.199702 
+     <path id="m35caae43f7" d="M 0 3.773261 
+C 1.000681 3.773261 1.960511 3.375687 2.668099 2.668099 
+C 3.375687 1.960511 3.773261 1.000681 3.773261 0 
+C 3.773261 -1.000681 3.375687 -1.960511 2.668099 -2.668099 
+C 1.960511 -3.375687 1.000681 -3.773261 0 -3.773261 
+C -1.000681 -3.773261 -1.960511 -3.375687 -2.668099 -2.668099 
+C -3.375687 -1.960511 -3.773261 -1.000681 -3.773261 0 
+C -3.773261 1.000681 -3.375687 1.960511 -2.668099 2.668099 
+C -1.960511 3.375687 -1.000681 3.773261 0 3.773261 
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m83dabbbe30" x="116.36074" y="503.071065" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m35caae43f7" x="104.409346" y="509.188123" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
-   <g id="lyric-dot-d-h-lawrence-1920s">
+   <g id="lyric-dot-thomas-hardy-1890s">
     <defs>
-     <path id="m1048b3c6d6" d="M 0 4.045059 
-C 1.072762 4.045059 2.101731 3.618846 2.860288 2.860288 
-C 3.618846 2.101731 4.045059 1.072762 4.045059 0 
-C 4.045059 -1.072762 3.618846 -2.101731 2.860288 -2.860288 
-C 2.101731 -3.618846 1.072762 -4.045059 0 -4.045059 
-C -1.072762 -4.045059 -2.101731 -3.618846 -2.860288 -2.860288 
-C -3.618846 -2.101731 -4.045059 -1.072762 -4.045059 0 
-C -4.045059 1.072762 -3.618846 2.101731 -2.860288 2.860288 
-C -2.101731 3.618846 -1.072762 4.045059 0 4.045059 
+     <path id="m7e396d71f1" d="M 0 3.744997 
+C 0.993185 3.744997 1.945825 3.3504 2.648113 2.648113 
+C 3.3504 1.945825 3.744997 0.993185 3.744997 0 
+C 3.744997 -0.993185 3.3504 -1.945825 2.648113 -2.648113 
+C 1.945825 -3.3504 0.993185 -3.744997 0 -3.744997 
+C -0.993185 -3.744997 -1.945825 -3.3504 -2.648113 -2.648113 
+C -3.3504 -1.945825 -3.744997 -0.993185 -3.744997 0 
+C -3.744997 0.993185 -3.3504 1.945825 -2.648113 2.648113 
+C -1.945825 3.3504 -0.993185 3.744997 0 3.744997 
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m1048b3c6d6" x="146.854904" y="504.97415" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m7e396d71f1" x="108.755308" y="509.505304" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
-   <g id="lyric-dot-claude-mckay-1920s">
+   <g id="lyric-dot-a-e-housman-1890s">
     <defs>
-     <path id="m32499762c7" d="M 0 3.965476 
-C 1.051657 3.965476 2.060382 3.547648 2.804015 2.804015 
-C 3.547648 2.060382 3.965476 1.051657 3.965476 0 
-C 3.965476 -1.051657 3.547648 -2.060382 2.804015 -2.804015 
-C 2.060382 -3.547648 1.051657 -3.965476 0 -3.965476 
-C -1.051657 -3.965476 -2.060382 -3.547648 -2.804015 -2.804015 
-C -3.547648 -2.060382 -3.965476 -1.051657 -3.965476 0 
-C -3.965476 1.051657 -3.547648 2.060382 -2.804015 2.804015 
-C -2.060382 3.547648 -1.051657 3.965476 0 3.965476 
+     <path id="ma6e4b33047" d="M 0 3.687818 
+C 0.978021 3.687818 1.916116 3.299246 2.607681 2.607681 
+C 3.299246 1.916116 3.687818 0.978021 3.687818 0 
+C 3.687818 -0.978021 3.299246 -1.916116 2.607681 -2.607681 
+C 1.916116 -3.299246 0.978021 -3.687818 0 -3.687818 
+C -0.978021 -3.687818 -1.916116 -3.299246 -2.607681 -2.607681 
+C -3.299246 -1.916116 -3.687818 -0.978021 -3.687818 0 
+C -3.687818 0.978021 -3.299246 1.916116 -2.607681 2.607681 
+C -1.916116 3.299246 -0.978021 3.687818 0 3.687818 
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m32499762c7" x="102.236365" y="505.925692" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#ma6e4b33047" x="94.703365" y="510.094354" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
-   <g id="lyric-dot-robert-frost-1920s">
+   <g id="lyric-dot-henry-david-thoreau-1890s">
     <defs>
-     <path id="m1c42bd55e7" d="M 0 3.938591 
-C 1.044527 3.938591 2.046413 3.523596 2.785004 2.785004 
-C 3.523596 2.046413 3.938591 1.044527 3.938591 0 
-C 3.938591 -1.044527 3.523596 -2.046413 2.785004 -2.785004 
-C 2.046413 -3.523596 1.044527 -3.938591 0 -3.938591 
-C -1.044527 -3.938591 -2.046413 -3.523596 -2.785004 -2.785004 
-C -3.523596 -2.046413 -3.938591 -1.044527 -3.938591 0 
-C -3.938591 1.044527 -3.523596 2.046413 -2.785004 2.785004 
-C -2.046413 3.523596 -1.044527 3.938591 0 3.938591 
+     <path id="me8d18b5490" d="M 0 3.292036 
+C 0.873058 3.292036 1.710476 2.945166 2.327821 2.327821 
+C 2.945166 1.710476 3.292036 0.873058 3.292036 0 
+C 3.292036 -0.873058 2.945166 -1.710476 2.327821 -2.327821 
+C 1.710476 -2.945166 0.873058 -3.292036 0 -3.292036 
+C -0.873058 -3.292036 -1.710476 -2.945166 -2.327821 -2.327821 
+C -2.945166 -1.710476 -3.292036 -0.873058 -3.292036 0 
+C -3.292036 0.873058 -2.945166 1.710476 -2.327821 2.327821 
+C -1.710476 2.945166 -0.873058 3.292036 0 3.292036 
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m1c42bd55e7" x="131.861337" y="506.242873" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#me8d18b5490" x="94.486067" y="514.036458" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
-   <g id="lyric-dot-isaac-rosenberg-1920s">
+   <g id="lyric-dot-duncan-campbell-scott-1890s">
     <defs>
-     <path id="me299bd5d03" d="M 0 3.911521 
-C 1.037348 3.911521 2.032348 3.499379 2.765863 2.765863 
-C 3.499379 2.032348 3.911521 1.037348 3.911521 0 
-C 3.911521 -1.037348 3.499379 -2.032348 2.765863 -2.765863 
-C 2.032348 -3.499379 1.037348 -3.911521 0 -3.911521 
-C -1.037348 -3.911521 -2.032348 -3.499379 -2.765863 -2.765863 
-C -3.499379 -2.032348 -3.911521 -1.037348 -3.911521 0 
-C -3.911521 1.037348 -3.499379 2.032348 -2.765863 2.765863 
-C -2.032348 3.499379 -1.037348 3.911521 0 3.911521 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#me299bd5d03" x="111.435317" y="506.560054" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-edwin-arlington-robinson-1920s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#me299bd5d03" x="139.7565" y="506.560054" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-langston-hughes-1920s">
-    <defs>
-     <path id="me3cbf8913b" d="M 0 3.658893 
-C 0.97035 3.658893 1.901087 3.273369 2.587228 2.587228 
-C 3.273369 1.901087 3.658893 0.97035 3.658893 0 
-C 3.658893 -0.97035 3.273369 -1.901087 2.587228 -2.587228 
-C 1.901087 -3.273369 0.97035 -3.658893 0 -3.658893 
-C -0.97035 -3.658893 -1.901087 -3.273369 -2.587228 -2.587228 
-C -3.273369 -1.901087 -3.658893 -0.97035 -3.658893 0 
-C -3.658893 0.97035 -3.273369 1.901087 -2.587228 2.587228 
-C -1.901087 3.273369 -0.97035 3.658893 0 3.658893 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#me3cbf8913b" x="87.82226" y="509.459992" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-w-b-yeats-1920s">
-    <defs>
-     <path id="mb16f6814f4" d="M 0 3.600347 
-C 0.954823 3.600347 1.870668 3.220992 2.54583 2.54583 
-C 3.220992 1.870668 3.600347 0.954823 3.600347 0 
-C 3.600347 -0.954823 3.220992 -1.870668 2.54583 -2.54583 
-C 1.870668 -3.220992 0.954823 -3.600347 0 -3.600347 
-C -0.954823 -3.600347 -1.870668 -3.220992 -2.54583 -2.54583 
-C -3.220992 -1.870668 -3.600347 -0.954823 -3.600347 0 
-C -3.600347 0.954823 -3.220992 1.870668 -2.54583 2.54583 
-C -1.870668 3.220992 -0.954823 3.600347 0 3.600347 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#mb16f6814f4" x="111.145587" y="510.094354" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-dorothy-parker-1920s">
-    <defs>
-     <path id="m0b9ad78327" d="M 0 3.570714 
-C 0.946964 3.570714 1.855271 3.194481 2.524876 2.524876 
-C 3.194481 1.855271 3.570714 0.946964 3.570714 0 
-C 3.570714 -0.946964 3.194481 -1.855271 2.524876 -2.524876 
-C 1.855271 -3.194481 0.946964 -3.570714 0 -3.570714 
-C -0.946964 -3.570714 -1.855271 -3.194481 -2.524876 -2.524876 
-C -3.194481 -1.855271 -3.570714 -0.946964 -3.570714 0 
-C -3.570714 0.946964 -3.194481 1.855271 -2.524876 2.524876 
-C -1.855271 3.194481 -0.946964 3.570714 0 3.570714 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m0b9ad78327" x="94.051471" y="510.411535" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-ezra-pound-1920s">
-    <defs>
-     <path id="m1605f7beb7" d="M 0 3.418699 
-C 0.906649 3.418699 1.776287 3.058483 2.417385 2.417385 
-C 3.058483 1.776287 3.418699 0.906649 3.418699 0 
-C 3.418699 -0.906649 3.058483 -1.776287 2.417385 -2.417385 
-C 1.776287 -3.058483 0.906649 -3.418699 0 -3.418699 
-C -0.906649 -3.418699 -1.776287 -3.058483 -2.417385 -2.417385 
-C -3.058483 -1.776287 -3.418699 -0.906649 -3.418699 0 
-C -3.418699 0.906649 -3.058483 1.776287 -2.417385 2.417385 
-C -1.776287 3.058483 -0.906649 3.418699 0 3.418699 
-z
-" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m1605f7beb7" x="116.940202" y="511.997438" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
-    </g>
-   </g>
-   <g id="lyric-dot-t-s-eliot-1920s">
-    <defs>
-     <path id="m53d146476a" d="M 0 3.162278 
+     <path id="mcb08f9831b" d="M 0 3.162278 
 C 0.838646 3.162278 1.643056 2.82908 2.236068 2.236068 
 C 2.82908 1.643056 3.162278 0.838646 3.162278 0 
 C 3.162278 -0.838646 2.82908 -1.643056 2.236068 -2.236068 
@@ -3366,18 +2777,751 @@ C -1.643056 2.82908 -0.838646 3.162278 0 3.162278
 z
 " style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </defs>
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m53d146476a" x="103.17799" y="516.75515" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mcb08f9831b" x="97.817971" y="515.259869" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-frances-ellen-watkins-harper-1890s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mcb08f9831b" x="102.0915" y="516.1661" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-w-b-yeats-1890s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mcb08f9831b" x="84.562788" y="518.567612" style="fill: #f89540; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-thomas-hardy-1900s">
+    <defs>
+     <path id="mf016b96159" d="M 0 4.632764 
+C 1.228623 4.632764 2.407091 4.144627 3.275859 3.275859 
+C 4.144627 2.407091 4.632764 1.228623 4.632764 0 
+C 4.632764 -1.228623 4.144627 -2.407091 3.275859 -3.275859 
+C 2.407091 -4.144627 1.228623 -4.632764 0 -4.632764 
+C -1.228623 -4.632764 -2.407091 -4.144627 -3.275859 -3.275859 
+C -4.144627 -2.407091 -4.632764 -1.228623 -4.632764 0 
+C -4.632764 1.228623 -4.144627 2.407091 -3.275859 3.275859 
+C -2.407091 4.144627 -1.228623 4.632764 0 4.632764 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mf016b96159" x="244.711471" y="395.274915" style="fill: #fdb42f; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-rudyard-kipling-1900s">
+    <defs>
+     <path id="mc99580de1f" d="M 0 4.045059 
+C 1.072762 4.045059 2.101731 3.618846 2.860288 2.860288 
+C 3.618846 2.101731 4.045059 1.072762 4.045059 0 
+C 4.045059 -1.072762 3.618846 -2.101731 2.860288 -2.860288 
+C 2.101731 -3.618846 1.072762 -4.045059 0 -4.045059 
+C -1.072762 -4.045059 -2.101731 -3.618846 -2.860288 -2.860288 
+C -3.618846 -2.101731 -4.045059 -1.072762 -4.045059 0 
+C -4.045059 1.072762 -3.618846 2.101731 -2.860288 2.860288 
+C -2.101731 3.618846 -1.072762 4.045059 0 4.045059 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mc99580de1f" x="309.828462" y="427.174238" style="fill: #fdb42f; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-ezra-pound-1900s">
+    <defs>
+     <path id="m7f2c76944d" d="M 0 3.744997 
+C 0.993185 3.744997 1.945825 3.3504 2.648113 2.648113 
+C 3.3504 1.945825 3.744997 0.993185 3.744997 0 
+C 3.744997 -0.993185 3.3504 -1.945825 2.648113 -2.648113 
+C 1.945825 -3.3504 0.993185 -3.744997 0 -3.744997 
+C -0.993185 -3.744997 -1.945825 -3.3504 -2.648113 -2.648113 
+C -3.3504 -1.945825 -3.744997 -0.993185 -3.744997 0 
+C -3.744997 0.993185 -3.3504 1.945825 -2.648113 2.648113 
+C -1.945825 3.3504 -0.993185 3.744997 0 3.744997 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m7f2c76944d" x="201.179423" y="441.809865" style="fill: #fdb42f; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-robert-w-service-1900s">
+    <defs>
+     <path id="mec9cdf3849" d="M 0 3.162278 
+C 0.838646 3.162278 1.643056 2.82908 2.236068 2.236068 
+C 2.82908 1.643056 3.162278 0.838646 3.162278 0 
+C 3.162278 -0.838646 2.82908 -1.643056 2.236068 -2.236068 
+C 1.643056 -2.82908 0.838646 -3.162278 0 -3.162278 
+C -0.838646 -3.162278 -1.643056 -2.82908 -2.236068 -2.236068 
+C -2.82908 -1.643056 -3.162278 -0.838646 -3.162278 0 
+C -3.162278 0.838646 -2.82908 1.643056 -2.236068 2.236068 
+C -1.643056 2.82908 -0.838646 3.162278 0 3.162278 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mec9cdf3849" x="200.455096" y="472.349842" style="fill: #fdb42f; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-james-joyce-1900s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mec9cdf3849" x="99.049327" y="481.638708" style="fill: #fdb42f; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-w-b-yeats-1900s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mec9cdf3849" x="119.982375" y="505.5632" style="fill: #fdb42f; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-amy-lowell-1910s">
+    <defs>
+     <path id="m865fead7bc" d="M 0 7.795832 
+C 2.067479 7.795832 4.050557 6.974414 5.512486 5.512486 
+C 6.974414 4.050557 7.795832 2.067479 7.795832 0 
+C 7.795832 -2.067479 6.974414 -4.050557 5.512486 -5.512486 
+C 4.050557 -6.974414 2.067479 -7.795832 0 -7.795832 
+C -2.067479 -7.795832 -4.050557 -6.974414 -5.512486 -5.512486 
+C -6.974414 -4.050557 -7.795832 -2.067479 -7.795832 0 
+C -7.795832 2.067479 -6.974414 4.050557 -5.512486 5.512486 
+C -4.050557 6.974414 -2.067479 7.795832 0 7.795832 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m865fead7bc" x="186.765317" y="479.780935" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-sara-teasdale-1910s">
+    <defs>
+     <path id="md30dc1606f" d="M 0 7.475794 
+C 1.982604 7.475794 3.884272 6.688097 5.286185 5.286185 
+C 6.688097 3.884272 7.475794 1.982604 7.475794 0 
+C 7.475794 -1.982604 6.688097 -3.884272 5.286185 -5.286185 
+C 3.884272 -6.688097 1.982604 -7.475794 0 -7.475794 
+C -1.982604 -7.475794 -3.884272 -6.688097 -5.286185 -5.286185 
+C -6.688097 -3.884272 -7.475794 -1.982604 -7.475794 0 
+C -7.475794 1.982604 -6.688097 3.884272 -5.286185 5.286185 
+C -3.884272 6.688097 -1.982604 7.475794 0 7.475794 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#md30dc1606f" x="117.881827" y="483.813662" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-edgar-lee-masters-1910s">
+    <defs>
+     <path id="mcb58254854" d="M 0 7.404391 
+C 1.963667 7.404391 3.847172 6.624217 5.235695 5.235695 
+C 6.624217 3.847172 7.404391 1.963667 7.404391 0 
+C 7.404391 -1.963667 6.624217 -3.847172 5.235695 -5.235695 
+C 3.847172 -6.624217 1.963667 -7.404391 0 -7.404391 
+C -1.963667 -7.404391 -3.847172 -6.624217 -5.235695 -5.235695 
+C -6.624217 -3.847172 -7.404391 -1.963667 -7.404391 0 
+C -7.404391 1.963667 -6.624217 3.847172 -5.235695 5.235695 
+C -3.847172 6.624217 -1.963667 7.404391 0 7.404391 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mcb58254854" x="130.992144" y="484.674581" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-rudyard-kipling-1910s">
+    <defs>
+     <path id="m8183bb3794" d="M 0 7.259477 
+C 1.925236 7.259477 3.771878 6.494572 5.133225 5.133225 
+C 6.494572 3.771878 7.259477 1.925236 7.259477 0 
+C 7.259477 -1.925236 6.494572 -3.771878 5.133225 -5.133225 
+C 3.771878 -6.494572 1.925236 -7.259477 0 -7.259477 
+C -1.925236 -7.259477 -3.771878 -6.494572 -5.133225 -5.133225 
+C -6.494572 -3.771878 -7.259477 -1.925236 -7.259477 0 
+C -7.259477 1.925236 -6.494572 3.771878 -5.133225 5.133225 
+C -3.771878 6.494572 -1.925236 7.259477 0 7.259477 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m8183bb3794" x="134.758644" y="486.396419" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-robert-louis-stevenson-1910s">
+    <defs>
+     <path id="mf95e6a96dc" d="M 0 5.531727 
+C 1.467031 5.531727 2.874174 4.948869 3.911521 3.911521 
+C 4.948869 2.874174 5.531727 1.467031 5.531727 0 
+C 5.531727 -1.467031 4.948869 -2.874174 3.911521 -3.911521 
+C 2.874174 -4.948869 1.467031 -5.531727 0 -5.531727 
+C -1.467031 -5.531727 -2.874174 -4.948869 -3.911521 -3.911521 
+C -4.948869 -2.874174 -5.531727 -1.467031 -5.531727 0 
+C -5.531727 1.467031 -4.948869 2.874174 -3.911521 3.911521 
+C -2.874174 4.948869 -1.467031 5.531727 0 5.531727 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mf95e6a96dc" x="103.105558" y="504.475723" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-d-h-lawrence-1910s">
+    <defs>
+     <path id="mbe0332e13f" d="M 0 5.336197 
+C 1.415176 5.336197 2.772581 4.773942 3.773261 3.773261 
+C 4.773942 2.772581 5.336197 1.415176 5.336197 0 
+C 5.336197 -1.415176 4.773942 -2.772581 3.773261 -3.773261 
+C 2.772581 -4.773942 1.415176 -5.336197 0 -5.336197 
+C -1.415176 -5.336197 -2.772581 -4.773942 -3.773261 -3.773261 
+C -4.773942 -2.772581 -5.336197 -1.415176 -5.336197 0 
+C -5.336197 1.415176 -4.773942 2.772581 -3.773261 3.773261 
+C -2.772581 4.773942 -1.415176 5.336197 0 5.336197 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mbe0332e13f" x="114.694788" y="506.197562" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-robert-frost-1910s">
+    <defs>
+     <path id="m1c87e84bae" d="M 0 5.194949 
+C 1.377717 5.194949 2.699191 4.647577 3.673384 3.673384 
+C 4.647577 2.699191 5.194949 1.377717 5.194949 0 
+C 5.194949 -1.377717 4.647577 -2.699191 3.673384 -3.673384 
+C 2.699191 -4.647577 1.377717 -5.194949 0 -5.194949 
+C -1.377717 -5.194949 -2.699191 -4.647577 -3.673384 -3.673384 
+C -4.647577 -2.699191 -5.194949 -1.377717 -5.194949 0 
+C -5.194949 1.377717 -4.647577 2.699191 -3.673384 3.673384 
+C -2.699191 4.647577 -1.377717 5.194949 0 5.194949 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m1c87e84bae" x="124.255904" y="507.420973" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-thomas-hardy-1910s">
+    <defs>
+     <path id="mbe286e63f5" d="M 0 5.028668 
+C 1.333618 5.028668 2.612795 4.498816 3.555805 3.555805 
+C 4.498816 2.612795 5.028668 1.333618 5.028668 0 
+C 5.028668 -1.333618 4.498816 -2.612795 3.555805 -3.555805 
+C 2.612795 -4.498816 1.333618 -5.028668 0 -5.028668 
+C -1.333618 -5.028668 -2.612795 -4.498816 -3.555805 -3.555805 
+C -4.498816 -2.612795 -5.028668 -1.333618 -5.028668 0 
+C -5.028668 1.333618 -4.498816 2.612795 -3.555805 3.555805 
+C -2.612795 4.498816 -1.333618 5.028668 0 5.028668 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mbe286e63f5" x="109.552067" y="508.825631" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-w-b-yeats-1910s">
+    <defs>
+     <path id="m931573a4f0" d="M 0 4.701064 
+C 1.246737 4.701064 2.442578 4.20573 3.324154 3.324154 
+C 4.20573 2.442578 4.701064 1.246737 4.701064 0 
+C 4.701064 -1.246737 4.20573 -2.442578 3.324154 -3.324154 
+C 2.442578 -4.20573 1.246737 -4.701064 0 -4.701064 
+C -1.246737 -4.701064 -2.442578 -4.20573 -3.324154 -3.324154 
+C -4.20573 -2.442578 -4.701064 -1.246737 -4.701064 0 
+C -4.701064 1.246737 -4.20573 2.442578 -3.324154 3.324154 
+C -2.442578 4.20573 -1.246737 4.701064 0 4.701064 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m931573a4f0" x="99.990952" y="511.408388" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-e-pauline-johnson-1910s">
+    <defs>
+     <path id="m87b840f7f9" d="M 0 4.540099 
+C 1.204048 4.540099 2.358944 4.061726 3.210335 3.210335 
+C 4.061726 2.358944 4.540099 1.204048 4.540099 0 
+C 4.540099 -1.204048 4.061726 -2.358944 3.210335 -3.210335 
+C 2.358944 -4.061726 1.204048 -4.540099 0 -4.540099 
+C -1.204048 -4.540099 -2.358944 -4.061726 -3.210335 -3.210335 
+C -4.061726 -2.358944 -4.540099 -1.204048 -4.540099 0 
+C -4.540099 1.204048 -4.061726 2.358944 -3.210335 3.210335 
+C -2.358944 4.061726 -1.204048 4.540099 0 4.540099 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m87b840f7f9" x="105.278538" y="512.6318" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-vachel-lindsay-1910s">
+    <defs>
+     <path id="mc446ebb310" d="M 0 4.32435 
+C 1.146831 4.32435 2.246845 3.868709 3.057777 3.057777 
+C 3.868709 2.246845 4.32435 1.146831 4.32435 0 
+C 4.32435 -1.146831 3.868709 -2.246845 3.057777 -3.057777 
+C 2.246845 -3.868709 1.146831 -4.32435 0 -4.32435 
+C -1.146831 -4.32435 -2.246845 -3.868709 -3.057777 -3.057777 
+C -3.868709 -2.246845 -4.32435 -1.146831 -4.32435 0 
+C -4.32435 1.146831 -3.868709 2.246845 -3.057777 3.057777 
+C -2.246845 3.868709 -1.146831 4.32435 0 4.32435 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mc446ebb310" x="97.745538" y="514.217704" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-gerard-manley-hopkins-1910s">
+    <defs>
+     <path id="mfa10ea2659" d="M 0 4.148795 
+C 1.100273 4.148795 2.15563 3.711652 2.933641 2.933641 
+C 3.711652 2.15563 4.148795 1.100273 4.148795 0 
+C 4.148795 -1.100273 3.711652 -2.15563 2.933641 -2.933641 
+C 2.15563 -3.711652 1.100273 -4.148795 0 -4.148795 
+C -1.100273 -4.148795 -2.15563 -3.711652 -2.933641 -2.933641 
+C -3.711652 -2.15563 -4.148795 -1.100273 -4.148795 0 
+C -4.148795 1.100273 -3.711652 2.15563 -2.933641 2.933641 
+C -2.15563 3.711652 -1.100273 4.148795 0 4.148795 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mfa10ea2659" x="97.23851" y="515.395804" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-alfred-noyes-1910s">
+    <defs>
+     <path id="m4b933977ad" d="M 0 3.911521 
+C 1.037348 3.911521 2.032348 3.499379 2.765863 2.765863 
+C 3.499379 2.032348 3.911521 1.037348 3.911521 0 
+C 3.911521 -1.037348 3.499379 -2.032348 2.765863 -2.765863 
+C 2.032348 -3.499379 1.037348 -3.911521 0 -3.911521 
+C -1.037348 -3.911521 -2.032348 -3.499379 -2.765863 -2.765863 
+C -3.499379 -2.032348 -3.911521 -1.037348 -3.911521 0 
+C -3.911521 1.037348 -3.499379 2.032348 -2.765863 2.765863 
+C -2.032348 3.499379 -1.037348 3.911521 0 3.911521 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m4b933977ad" x="102.163933" y="516.981708" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-adelaide-crapsey-1910s">
+    <defs>
+     <path id="m7b6c980d9a" d="M 0 3.856812 
+C 1.022839 3.856812 2.003922 3.450434 2.727178 2.727178 
+C 3.450434 2.003922 3.856812 1.022839 3.856812 0 
+C 3.856812 -1.022839 3.450434 -2.003922 2.727178 -2.727178 
+C 2.003922 -3.450434 1.022839 -3.856812 0 -3.856812 
+C -1.022839 -3.856812 -2.003922 -3.450434 -2.727178 -2.727178 
+C -3.450434 -2.003922 -3.856812 -1.022839 -3.856812 0 
+C -3.856812 1.022839 -3.450434 2.003922 -2.727178 2.727178 
+C -2.003922 3.450434 -1.022839 3.856812 0 3.856812 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m7b6c980d9a" x="82.751971" y="517.3442" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-james-weldon-johnson-1910s">
+    <defs>
+     <path id="mfd10be1467" d="M 0 3.829164 
+C 1.015506 3.829164 1.989557 3.425699 2.707628 2.707628 
+C 3.425699 1.989557 3.829164 1.015506 3.829164 0 
+C 3.829164 -1.015506 3.425699 -1.989557 2.707628 -2.707628 
+C 1.989557 -3.425699 1.015506 -3.829164 0 -3.829164 
+C -1.015506 -3.829164 -1.989557 -3.425699 -2.707628 -2.707628 
+C -3.425699 -1.989557 -3.829164 -1.015506 -3.829164 0 
+C -3.829164 1.015506 -3.425699 1.989557 -2.707628 2.707628 
+C -1.989557 3.425699 -1.015506 3.829164 0 3.829164 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mfd10be1467" x="92.892548" y="517.480135" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-lola-ridge-1910s">
+    <defs>
+     <path id="m333efa8c7c" d="M 0 3.324154 
+C 0.881576 3.324154 1.727164 2.9739 2.350532 2.350532 
+C 2.9739 1.727164 3.324154 0.881576 3.324154 0 
+C 3.324154 -0.881576 2.9739 -1.727164 2.350532 -2.350532 
+C 1.727164 -2.9739 0.881576 -3.324154 0 -3.324154 
+C -0.881576 -3.324154 -1.727164 -2.9739 -2.350532 -2.350532 
+C -2.9739 -1.727164 -3.324154 -0.881576 -3.324154 0 
+C -3.324154 0.881576 -2.9739 1.727164 -2.350532 2.350532 
+C -1.727164 2.9739 -0.881576 3.324154 0 3.324154 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m333efa8c7c" x="89.560644" y="520.470696" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-edwin-arlington-robinson-1910s">
+    <defs>
+     <path id="m95c47d685c" d="M 0 3.259601 
+C 0.864456 3.259601 1.693623 2.916149 2.304886 2.304886 
+C 2.916149 1.693623 3.259601 0.864456 3.259601 0 
+C 3.259601 -0.864456 2.916149 -1.693623 2.304886 -2.304886 
+C 1.693623 -2.916149 0.864456 -3.259601 0 -3.259601 
+C -0.864456 -3.259601 -1.693623 -2.916149 -2.304886 -2.304886 
+C -2.916149 -1.693623 -3.259601 -0.864456 -3.259601 0 
+C -3.259601 0.864456 -2.916149 1.693623 -2.304886 2.304886 
+C -1.693623 2.916149 -0.864456 3.259601 0 3.259601 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m95c47d685c" x="97.021212" y="520.787877" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-g-k-chesterton-1910s">
+    <defs>
+     <path id="m752ed1e654" d="M 0 3.162278 
+C 0.838646 3.162278 1.643056 2.82908 2.236068 2.236068 
+C 2.82908 1.643056 3.162278 0.838646 3.162278 0 
+C 3.162278 -0.838646 2.82908 -1.643056 2.236068 -2.236068 
+C 1.643056 -2.82908 0.838646 -3.162278 0 -3.162278 
+C -0.838646 -3.162278 -1.643056 -2.82908 -2.236068 -2.236068 
+C -2.82908 -1.643056 -3.162278 -0.838646 -3.162278 0 
+C -3.162278 0.838646 -2.82908 1.643056 -2.236068 2.236068 
+C -1.643056 2.82908 -0.838646 3.162278 0 3.162278 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m752ed1e654" x="99.773654" y="521.830042" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-siegfried-sassoon-1910s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m752ed1e654" x="84.707654" y="522.011288" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-charlotte-mew-1910s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m752ed1e654" x="89.922808" y="522.373781" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-rupert-brooke-1910s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m752ed1e654" x="84.34549" y="523.415946" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-edna-st-vincent-millay-1910s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m752ed1e654" x="84.635221" y="523.597192" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-john-mccrae-1910s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m752ed1e654" x="80.796288" y="524.458112" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-alice-meynell-1910s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m752ed1e654" x="80.941154" y="524.639358" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-josephine-preston-peabody-1910s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m752ed1e654" x="87.170365" y="524.639358" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-h-d-hilda-doolittle-1910s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m752ed1e654" x="82.46224" y="524.775292" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-witter-bynner-1910s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m752ed1e654" x="86.011442" y="525.998704" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-t-s-eliot-1910s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m752ed1e654" x="80.723856" y="526.542442" style="fill: #fbd524; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-sara-teasdale-1920s">
+    <defs>
+     <path id="mbc9fb10452" d="M 0 5.664583 
+C 1.502265 5.664583 2.943203 5.067727 4.005465 4.005465 
+C 5.067727 2.943203 5.664583 1.502265 5.664583 0 
+C 5.664583 -1.502265 5.067727 -2.943203 4.005465 -4.005465 
+C 2.943203 -5.067727 1.502265 -5.664583 0 -5.664583 
+C -1.502265 -5.664583 -2.943203 -5.067727 -4.005465 -4.005465 
+C -5.067727 -2.943203 -5.664583 -1.502265 -5.664583 0 
+C -5.664583 1.502265 -5.067727 2.943203 -4.005465 4.005465 
+C -2.943203 5.067727 -1.502265 5.664583 0 5.664583 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mbc9fb10452" x="109.986663" y="482.363692" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-countee-cullen-1920s">
+    <defs>
+     <path id="mc977af37c9" d="M 0 5.512486 
+C 1.461928 5.512486 2.864177 4.931656 3.897916 3.897916 
+C 4.931656 2.864177 5.512486 1.461928 5.512486 0 
+C 5.512486 -1.461928 4.931656 -2.864177 3.897916 -3.897916 
+C 2.864177 -4.931656 1.461928 -5.512486 0 -5.512486 
+C -1.461928 -5.512486 -2.864177 -4.931656 -3.897916 -3.897916 
+C -4.931656 -2.864177 -5.512486 -1.461928 -5.512486 0 
+C -5.512486 1.461928 -4.931656 2.864177 -3.897916 3.897916 
+C -2.864177 4.931656 -1.461928 5.512486 0 5.512486 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mc977af37c9" x="133.382423" y="484.855827" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-edna-st-vincent-millay-1920s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mc977af37c9" x="129.54349" y="484.855827" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-bliss-carman-1920s">
+    <defs>
+     <path id="me0607b4435" d="M 0 5.133225 
+C 1.361347 5.133225 2.66712 4.592356 3.629738 3.629738 
+C 4.592356 2.66712 5.133225 1.361347 5.133225 0 
+C 5.133225 -1.361347 4.592356 -2.66712 3.629738 -3.629738 
+C 2.66712 -4.592356 1.361347 -5.133225 0 -5.133225 
+C -1.361347 -5.133225 -2.66712 -4.592356 -3.629738 -3.629738 
+C -4.592356 -2.66712 -5.133225 -1.361347 -5.133225 0 
+C -5.133225 1.361347 -4.592356 2.66712 -3.629738 3.629738 
+C -2.66712 4.592356 -1.361347 5.133225 0 5.133225 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#me0607b4435" x="145.695981" y="490.791638" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-wallace-stevens-1920s">
+    <defs>
+     <path id="m270e90da17" d="M 0 4.25 
+C 1.127113 4.25 2.208214 3.802193 3.005204 3.005204 
+C 3.802193 2.208214 4.25 1.127113 4.25 0 
+C 4.25 -1.127113 3.802193 -2.208214 3.005204 -3.005204 
+C 2.208214 -3.802193 1.127113 -4.25 0 -4.25 
+C -1.127113 -4.25 -2.208214 -3.802193 -3.005204 -3.005204 
+C -3.802193 -2.208214 -4.25 -1.127113 -4.25 0 
+C -4.25 1.127113 -3.802193 2.208214 -3.005204 3.005204 
+C -2.208214 3.802193 -1.127113 4.25 0 4.25 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m270e90da17" x="113.970462" y="502.980442" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-a-a-milne-1920s">
+    <defs>
+     <path id="m5ce3b7ef67" d="M 0 4.199702 
+C 1.113774 4.199702 2.182081 3.757195 2.969638 2.969638 
+C 3.757195 2.182081 4.199702 1.113774 4.199702 0 
+C 4.199702 -1.113774 3.757195 -2.182081 2.969638 -2.969638 
+C 2.182081 -3.757195 1.113774 -4.199702 0 -4.199702 
+C -1.113774 -4.199702 -2.182081 -3.757195 -2.969638 -2.969638 
+C -3.757195 -2.182081 -4.199702 -1.113774 -4.199702 0 
+C -4.199702 1.113774 -3.757195 2.182081 -2.969638 2.969638 
+C -2.182081 3.757195 -1.113774 4.199702 0 4.199702 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m5ce3b7ef67" x="115.781279" y="503.569492" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-d-h-lawrence-1920s">
+    <defs>
+     <path id="m307b29ce17" d="M 0 4.045059 
+C 1.072762 4.045059 2.101731 3.618846 2.860288 2.860288 
+C 3.618846 2.101731 4.045059 1.072762 4.045059 0 
+C 4.045059 -1.072762 3.618846 -2.101731 2.860288 -2.860288 
+C 2.101731 -3.618846 1.072762 -4.045059 0 -4.045059 
+C -1.072762 -4.045059 -2.101731 -3.618846 -2.860288 -2.860288 
+C -3.618846 -2.101731 -4.045059 -1.072762 -4.045059 0 
+C -4.045059 1.072762 -3.618846 2.101731 -2.860288 2.860288 
+C -2.101731 3.618846 -1.072762 4.045059 0 4.045059 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m307b29ce17" x="145.840846" y="505.472577" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-claude-mckay-1920s">
+    <defs>
+     <path id="mac42445ae7" d="M 0 3.965476 
+C 1.051657 3.965476 2.060382 3.547648 2.804015 2.804015 
+C 3.547648 2.060382 3.965476 1.051657 3.965476 0 
+C 3.965476 -1.051657 3.547648 -2.060382 2.804015 -2.804015 
+C 2.060382 -3.547648 1.051657 -3.965476 0 -3.965476 
+C -1.051657 -3.965476 -2.060382 -3.547648 -2.804015 -2.804015 
+C -3.547648 -2.060382 -3.965476 -1.051657 -3.965476 0 
+C -3.965476 1.051657 -3.547648 2.060382 -2.804015 2.804015 
+C -2.060382 3.547648 -1.051657 3.965476 0 3.965476 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#mac42445ae7" x="101.874202" y="506.378808" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-robert-frost-1920s">
+    <defs>
+     <path id="m3db52d5e50" d="M 0 3.938591 
+C 1.044527 3.938591 2.046413 3.523596 2.785004 2.785004 
+C 3.523596 2.046413 3.938591 1.044527 3.938591 0 
+C 3.938591 -1.044527 3.523596 -2.046413 2.785004 -2.785004 
+C 2.046413 -3.523596 1.044527 -3.938591 0 -3.938591 
+C -1.044527 -3.938591 -2.046413 -3.523596 -2.785004 -2.785004 
+C -3.523596 -2.046413 -3.938591 -1.044527 -3.938591 0 
+C -3.938591 1.044527 -3.523596 2.046413 -2.785004 2.785004 
+C -2.046413 3.523596 -1.044527 3.938591 0 3.938591 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m3db52d5e50" x="131.064577" y="506.695988" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-edwin-arlington-robinson-1920s">
+    <defs>
+     <path id="m1c05b64e5f" d="M 0 3.911521 
+C 1.037348 3.911521 2.032348 3.499379 2.765863 2.765863 
+C 3.499379 2.032348 3.911521 1.037348 3.911521 0 
+C 3.911521 -1.037348 3.499379 -2.032348 2.765863 -2.765863 
+C 2.032348 -3.499379 1.037348 -3.911521 0 -3.911521 
+C -1.037348 -3.911521 -2.032348 -3.499379 -2.765863 -2.765863 
+C -3.499379 -2.032348 -3.911521 -1.037348 -3.911521 0 
+C -3.911521 1.037348 -3.499379 2.032348 -2.765863 2.765863 
+C -2.032348 3.499379 -1.037348 3.911521 0 3.911521 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m1c05b64e5f" x="138.814875" y="507.013169" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-isaac-rosenberg-1920s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m1c05b64e5f" x="110.928288" y="507.013169" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-langston-hughes-1920s">
+    <defs>
+     <path id="m946687dca4" d="M 0 3.658893 
+C 0.97035 3.658893 1.901087 3.273369 2.587228 2.587228 
+C 3.273369 1.901087 3.658893 0.97035 3.658893 0 
+C 3.658893 -0.97035 3.273369 -1.901087 2.587228 -2.587228 
+C 1.901087 -3.273369 0.97035 -3.658893 0 -3.658893 
+C -0.97035 -3.658893 -1.901087 -3.273369 -2.587228 -2.587228 
+C -3.273369 -1.901087 -3.658893 -0.97035 -3.658893 0 
+C -3.658893 0.97035 -3.273369 1.901087 -2.587228 2.587228 
+C -1.901087 3.273369 -0.97035 3.658893 0 3.658893 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m946687dca4" x="87.604962" y="509.822485" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-w-b-yeats-1920s">
+    <defs>
+     <path id="medc8f2faf0" d="M 0 3.600347 
+C 0.954823 3.600347 1.870668 3.220992 2.54583 2.54583 
+C 3.220992 1.870668 3.600347 0.954823 3.600347 0 
+C 3.600347 -0.954823 3.220992 -1.870668 2.54583 -2.54583 
+C 1.870668 -3.220992 0.954823 -3.600347 0 -3.600347 
+C -0.954823 -3.600347 -1.870668 -3.220992 -2.54583 -2.54583 
+C -3.220992 -1.870668 -3.600347 -0.954823 -3.600347 0 
+C -3.600347 0.954823 -3.220992 1.870668 -2.54583 2.54583 
+C -1.870668 3.220992 -0.954823 3.600347 0 3.600347 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#medc8f2faf0" x="110.638558" y="510.456846" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-dorothy-parker-1920s">
+    <defs>
+     <path id="m4f36811f0b" d="M 0 3.570714 
+C 0.946964 3.570714 1.855271 3.194481 2.524876 2.524876 
+C 3.194481 1.855271 3.570714 0.946964 3.570714 0 
+C 3.570714 -0.946964 3.194481 -1.855271 2.524876 -2.524876 
+C 1.855271 -3.194481 0.946964 -3.570714 0 -3.570714 
+C -0.946964 -3.570714 -1.855271 -3.194481 -2.524876 -2.524876 
+C -3.194481 -1.855271 -3.570714 -0.946964 -3.570714 0 
+C -3.570714 0.946964 -3.194481 1.855271 -2.524876 2.524876 
+C -1.855271 3.194481 -0.946964 3.570714 0 3.570714 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m4f36811f0b" x="93.76174" y="510.774027" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-ezra-pound-1920s">
+    <defs>
+     <path id="m3daec2b017" d="M 0 3.418699 
+C 0.906649 3.418699 1.776287 3.058483 2.417385 2.417385 
+C 3.058483 1.776287 3.418699 0.906649 3.418699 0 
+C 3.418699 -0.906649 3.058483 -1.776287 2.417385 -2.417385 
+C 1.776287 -3.058483 0.906649 -3.418699 0 -3.418699 
+C -0.906649 -3.418699 -1.776287 -3.058483 -2.417385 -2.417385 
+C -3.058483 -1.776287 -3.418699 -0.906649 -3.418699 0 
+C -3.418699 0.906649 -3.058483 1.776287 -2.417385 2.417385 
+C -1.776287 3.058483 -0.906649 3.418699 0 3.418699 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m3daec2b017" x="116.36074" y="512.314619" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-t-s-eliot-1920s">
+    <defs>
+     <path id="m44573fd17c" d="M 0 3.162278 
+C 0.838646 3.162278 1.643056 2.82908 2.236068 2.236068 
+C 2.82908 1.643056 3.162278 0.838646 3.162278 0 
+C 3.162278 -0.838646 2.82908 -1.643056 2.236068 -2.236068 
+C 1.643056 -2.82908 0.838646 -3.162278 0 -3.162278 
+C -0.838646 -3.162278 -1.643056 -2.82908 -2.236068 -2.236068 
+C -2.82908 -1.643056 -3.162278 -0.838646 -3.162278 0 
+C -3.162278 0.838646 -2.82908 1.643056 -2.236068 2.236068 
+C -1.643056 2.82908 -0.838646 3.162278 0 3.162278 
+z
+" style="stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </defs>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m44573fd17c" x="102.815827" y="517.027019" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    </g>
+   </g>
+   <g id="lyric-dot-robert-louis-stevenson-1920s">
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m44573fd17c" x="85.504413" y="520.742565" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-wilfred-owen-1920s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m53d146476a" x="92.168221" y="521.830042" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m44573fd17c" x="91.87849" y="522.011288" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="lyric-dot-marianne-moore-1920s">
-    <g clip-path="url(#pb98edd86f8)">
-     <use xlink:href="#m53d146476a" x="86.735769" y="521.830042" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
+    <g clip-path="url(#pc204fa848a)">
+     <use xlink:href="#m44573fd17c" x="86.590904" y="522.011288" style="fill: #f0f921; fill-opacity: 0.88; stroke: #f8fafc; stroke-opacity: 0.88; stroke-width: 0.75"/>
     </g>
    </g>
    <g id="patch_7">
@@ -4657,7 +4801,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pb98edd86f8">
+  <clipPath id="pc204fa848a">
    <rect x="60.66" y="67.31" width="753.3" height="471.24"/>
   </clipPath>
  </defs>

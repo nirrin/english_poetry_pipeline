@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 MACRO_CSV = ROOT / "data/topics/two_tier_macro_catalog.csv"
 FACET_CSV = ROOT / "data/topics/two_tier_detailed_catalog.csv"
 ASSIGN_PARQUET = ROOT / "data/topics/two_tier_assignments_all.parquet"
-EMB_NPY = ROOT / "data/cache/parsed_poems_embeddings.npy"
+EMB_NPY_JINA = ROOT / "data/cache/parsed_poems_embeddings_jina_v3.npy"
+EMB_NPY = EMB_NPY_JINA if EMB_NPY_JINA.exists() else ROOT / "data/cache/parsed_poems_embeddings.npy"
 OUTPUT_SVG = ROOT / "outputs/topic_discovery/poetry_two_tier_topic_hierarchy.svg"
 OUTPUT_SVG.parent.mkdir(parents=True, exist_ok=True)
 

@@ -1,0 +1,19 @@
+{
+  "sources": [
+    "emily-dickinson-poems.json",
+    "edward-lear-poems.json",
+    "rudyard-kipling-poems.json",
+    "robert-louis-stevenson-poems.json"
+  ],
+  "date_mapping": "The supplied writing_year field is used as first_publication_year and poem_first_publication_year, as directed by the user.",
+  "imported_poem_count": 2846,
+  "book_count": 14,
+  "author_counts": {
+    "Emily Dickinson": 1775,
+    "Edward Lear": 338,
+    "Rudyard Kipling": 400,
+    "Robert Louis Stevenson": 333
+  },
+  "synthetic_book_id_range": [900001, 900014],
+  "note": "Synthetic numeric book IDs identify parsed JSON collections and are not Project Gutenberg IDs."
+}

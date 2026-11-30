@@ -320,6 +320,17 @@ def render_stability_cv_card(stability_data: Dict[str, Any], pillar_df: Any) -> 
 def generate_consolidated_hub() -> None:
     logger.info("Compiling Consolidated Research Hub (Option B)...")
 
+    # Load current corpus totals before constructing labels and gallery metadata.
+    corpus_poem_count = 0
+    corpus_author_count = 0
+    live_author_counts = {}
+    live_corpus_path = ROOT / "data/corpus/parsed_poems.parquet"
+    if live_corpus_path.exists():
+        live_corpus = pd.read_parquet(live_corpus_path, columns=["author"])
+        corpus_poem_count = len(live_corpus)
+        corpus_author_count = int(live_corpus["author"].nunique())
+        live_author_counts = live_corpus["author"].value_counts().to_dict()
+
     # 1. Read Interactive HTML documents
     html_files = {
         "process": TOPICS_DIR / "poetry_topic_discovery_process.html",
@@ -398,7 +409,7 @@ def generate_consolidated_hub() -> None:
             "pipeline": "Historical Corpus Diagnostics",
             "pipeline_key": "diagnostics",
             "pipeline_badge": "📊 Corpus Diagnostics",
-            "derivation": "Corpus Boundary Diagnostics & HDBSCAN Density Margins across 8,955 Poems and 89 Poets",
+            "derivation": f"Corpus Boundary Diagnostics & HDBSCAN Density Margins across {corpus_poem_count:,} Poems and {corpus_author_count:,} Poets",
             "pipeline_link": "detm",
         },
         "network": {
@@ -537,6 +548,22 @@ def generate_consolidated_hub() -> None:
     if report_path and report_path.exists():
         with open(report_path, "r", encoding="utf-8") as f:
             llm_report_md = f.read()
+        # Keep the previous-corpus LLM report archived, but don't present its
+        # author counts or evaluation metrics as if they describe the live corpus.
+        if "8,955" in llm_report_md or "449" in llm_report_md:
+            dickinson_count = int(live_author_counts.get("Emily Dickinson", 0))
+            llm_report_cards = (
+                "<div class='eval-card'><div class='eval-card-header'>"
+                "<span class='eval-badge'>Archived Evaluation</span>"
+                "<h3>Prior-Corpus LLM Assessment</h3></div><div class='eval-card-body'>"
+                f"<p>This assessment uses an earlier corpus snapshot and is omitted from the current results. "
+                f"The live parsed corpus contains {corpus_poem_count:,} poems; Emily Dickinson has "
+                f"{dickinson_count:,} poems in the supplied parsed collection. "
+                "The original report remains available as an archived file: "
+                "<a href='session_scholarly_query_report_qwen14b.md'>view archived report</a>.</p>"
+                "</div></div>"
+            )
+        else:
             llm_report_cards = markdown_to_html_cards(llm_report_md)
 
     # 4. Read Quantitative Metrics & Stability CV Metrics
@@ -588,9 +615,13 @@ def generate_consolidated_hub() -> None:
     modeled_path = ROOT / "data/topics/two_tier_assignments_all.parquet"
     se_path = ROOT / "data/corpus/source_editions.csv"
     books_data = []
+    corpus_poem_count = 0
+    corpus_author_count = 0
     if corpus_path.exists():
         try:
             corpus_df = pd.read_parquet(corpus_path)
+            corpus_poem_count = len(corpus_df)
+            corpus_author_count = int(corpus_df["author"].nunique())
             corpus_df["gutenberg_id"] = corpus_df["gutenberg_id"].astype(int)
 
             modeled_counts = {}
@@ -716,7 +747,9 @@ def generate_consolidated_hub() -> None:
                     "attribution_note": note,
                     "is_collab": is_collab,
                     "is_retro": is_retro,
-                    "url": f"https://www.gutenberg.org/ebooks/{gid}"
+                    # Imported parsed-JSON editions use stable local synthetic IDs,
+                    # not Project Gutenberg records.
+                    "url": f"https://www.gutenberg.org/ebooks/{gid}" if gid < 900000 else ""
                 })
 
             books_data.sort(key=lambda b: (int(b["first_pub_year"]) if b["first_pub_year"].isdigit() else 9999, b["author"], b["title"]))
@@ -1130,6 +1163,8 @@ def generate_consolidated_hub() -> None:
     flagged_decades = entropy_audit.get("n_flagged_decades", 11)
     total_decades = entropy_audit.get("n_decades", 13)
     balanced_decades = entropy_audit.get("n_balanced_decades", 2)
+    dickinson_poem_count = int(live_author_counts.get("Emily Dickinson", 0))
+    dickinson_book_count = sum(1 for b in books_data if b["author"] == "Emily Dickinson")
     posthumous_count = entropy_audit.get("n_posthumous_collections", 10)
     posthumous_authors = entropy_audit.get("n_posthumous_authors", 8)
 
@@ -1204,7 +1239,7 @@ def generate_consolidated_hub() -> None:
             <div style="background: rgba(2, 132, 199, 0.12); border: 1px solid #0284C7; border-radius: 8px; padding: 10px 12px;">
               <div style="font-size: 10px; font-weight: 700; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.5px;">Posthumous Collections ({posthumous_count})</div>
               <div style="font-size: 12px; font-weight: 700; color: #F8FAFC; margin-top: 2px;">{posthumous_authors} Authors &bull; All Print Dates Verified</div>
-              <div style="font-size: 10px; color: #94A3B8; margin-top: 2px;">Dickinson (449p, +4–10y), Hopkins (+29y), Thoreau (+33y), Drake (+15y)</div>
+              <div style="font-size: 10px; color: #94A3B8; margin-top: 2px;">Dickinson ({dickinson_poem_count:,} poems in the live corpus); other lags reflect the historical audit</div>
               <div style="font-size: 10px; color: #38BDF8; margin-top: 3px; font-weight: 600;">Full Bibliographic Record in Posthumous Tab &rarr;</div>
             </div>
           </div>
@@ -1225,8 +1260,8 @@ def generate_consolidated_hub() -> None:
             </div>
             <div style="background: rgba(2, 132, 199, 0.12); border: 1px solid #0284C7; border-radius: 8px; padding: 10px 12px;">
               <div style="font-size: 10px; font-weight: 700; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.5px;">Emily Dickinson Corpus Impact</div>
-              <div style="font-size: 15px; font-weight: 800; color: #F8FAFC; margin-top: 2px;">449 Poems across 3 Volumes</div>
-              <div style="font-size: 11px; color: #94A3B8; margin-top: 2px;">28,466 words &bull; Composed c. 1858–1865 (Civil War) &bull; Published 1890, 1891, 1896</div>
+              <div style="font-size: 15px; font-weight: 800; color: #F8FAFC; margin-top: 2px;">{dickinson_poem_count:,} Poems across {dickinson_book_count:,} Parsed Collection{'s' if dickinson_book_count != 1 else ''}</div>
+              <div style="font-size: 11px; color: #94A3B8; margin-top: 2px;">Collection: The Complete Poems of Emily Dickinson &bull; poem years follow the supplied JSON</div>
             </div>
             <div style="background: rgba(168, 85, 247, 0.12); border: 1px solid #A855F7; border-radius: 8px; padding: 10px 12px;">
               <div style="font-size: 10px; font-weight: 700; color: #C084FC; text-transform: uppercase; letter-spacing: 0.5px;">WWI Western Front Verse</div>
@@ -1291,7 +1326,7 @@ def generate_consolidated_hub() -> None:
     for p in entropy_audit.get("posthumous_collections", []):
         auth = p['author']
         auth_badge = (
-            f'<span style="font-weight: 800; color: #38BDF8;">{auth}</span> <span style="background: rgba(2, 132, 199, 0.2); color: #38BDF8; font-size: 10px; padding: 1px 6px; border-radius: 3px; font-weight: 700;">449 poems (3 vols)</span>'
+            f'<span style="font-weight: 800; color: #38BDF8;">{auth}</span> <span style="background: rgba(2, 132, 199, 0.2); color: #38BDF8; font-size: 10px; padding: 1px 6px; border-radius: 3px; font-weight: 700;">{dickinson_poem_count:,} poems ({dickinson_book_count} parsed collection)</span>'
             if auth == "Emily Dickinson"
             else f'<span style="font-weight: 700; color: #F8FAFC;">{auth}</span>'
         )
@@ -1354,7 +1389,7 @@ def generate_consolidated_hub() -> None:
                 <div>
                   <h4 class="archetypes-title">Posthumous Collections Bibliographic Audit: Verified First Edition Dates vs. Composition Eras</h4>
                   <p class="archetypes-sub">
-                    Census of all 10 posthumous collections across 8 historical poets. Every print publication date has been bibliographically verified against historical first edition printing records. Highlights Emily Dickinson's 449 poems composed during the 1860s Civil War era but published in the 1890s, as well as Gerard Manley Hopkins (+29y) and Henry David Thoreau (+33y).
+                    Census of posthumous collections in the historical bibliography audit. Emily Dickinson's live corpus entry contains {dickinson_poem_count:,} poems in {dickinson_book_count} parsed collection; poem years follow the supplied JSON fields.
                   </p>
                 </div>
               </div>
@@ -2141,7 +2176,7 @@ def generate_consolidated_hub() -> None:
             "html_file": "poetry_topics_over_time.html",
         },
         "sunburst": {
-            "title": "Radial Sunburst & Squarified Treemap (8,955 Poems)",
+            "title": f"Radial Sunburst & Squarified Treemap ({corpus_poem_count:,} Poems)",
             "desc": "Interactive hierarchical sunburst and squarified treemap drill-down partitioner across 13 Macros, 35 Sub-Macros, and 50 Micro Facets.",
             "pipeline_key": "twotier",
             "pipeline_badge": "⚙️ Two-Tier Engine",
@@ -2150,8 +2185,8 @@ def generate_consolidated_hub() -> None:
             "html_file": "poetry_sunburst_hierarchy.html",
         },
         "landscape": {
-            "title": "2D Continuous Semantic Landscape (8,955 Poems)",
-            "desc": "Interactive 2D UMAP projection of the complete 8,955-poem corpus with interactive zoom, author filtering, and polythematic cluster boundary inspection.",
+            "title": f"2D Continuous Semantic Landscape ({corpus_poem_count:,} Poems)",
+            "desc": f"Interactive 2D UMAP projection of the complete {corpus_poem_count:,}-poem corpus with interactive zoom, author filtering, and polythematic cluster boundary inspection.",
             "pipeline_key": "twotier",
             "pipeline_badge": "⚙️ Two-Tier Engine",
             "derivation": "Phase 3: Dense UMAP Dimensionality Reduction on 768D Document Embeddings",
@@ -5360,12 +5395,15 @@ def generate_consolidated_hub() -> None:
 
   <!-- MASTER STICKY HEADER -->
   <header class="master-header">
+    <div role="status" style="padding: 8px 16px; background: rgba(245, 158, 11, 0.12); border-bottom: 1px solid rgba(245, 158, 11, 0.35); color: #fbbf24; font-size: 12px;">
+      Live corpus: <strong>{corpus_poem_count:,} poems across {len(books_data):,} volumes</strong>. Some embedded historical audit narratives and evaluation summaries retain figures from the earlier 8,955-poem Gutenberg-only snapshot; those figures do not describe the live catalog.
+    </div>
     <div class="header-top">
       <div class="header-title-group">
         <h1>
           English Poetry Topic Discovery <span class="tag">Unified Research Suite</span>
         </h1>
-        <p>Two-Tier Discovery Architecture → Three-Tier Literary Taxonomy ({metrics['active_macros']} Macro Pillars, {metrics['active_submacros']} Sub-Macros &amp; {metrics['active_facets']} Granular Facets) across 8,955 Historical Poems (1798–1929)</p>
+        <p>Two-Tier Discovery Architecture → Three-Tier Literary Taxonomy ({metrics['active_macros']} Macro Pillars, {metrics['active_submacros']} Sub-Macros &amp; {metrics['active_facets']} Granular Facets) across {corpus_poem_count:,} poems</p>
       </div>
 
       <!-- METRICS STRIP -->
@@ -5397,7 +5435,7 @@ def generate_consolidated_hub() -> None:
         </div>
         <div class="metric-chip clickable" onclick="openGlobalGlossary('Corpus Prior')" title="Click to view Corpus Prior definition in Glossary (Shortcut: Press 'G')">
           <span class="label">Corpus</span>
-          <span class="val">8,955 Poems</span>
+          <span class="val">{corpus_poem_count:,} Poems</span>
         </div>
         <div class="metric-chip clickable" onclick="switchMainTab('gallery', document.querySelectorAll('.tab-btn')[5]); const p = document.querySelector('.gallery-pill[data-key=lengths]'); if(p) switchGalleryTab('lengths', p);" title="Inspect Poem-Length Distribution Histogram &amp; Summary Statistics">
           <span class="label">Median Length</span>
@@ -5442,7 +5480,7 @@ def generate_consolidated_hub() -> None:
           <span>🤖</span> LLM-Assisted Scholarly Interpretation &amp; Validation <span class="badge">Qwen2.5-14B</span>
         </button>
         <button class="tab-btn" onclick="switchMainTab('books', this)">
-          <span>📚</span> Poetry Books Catalog <span class="badge">150 Volumes</span>
+          <span>📚</span> Poetry Books Catalog <span class="badge">{len(books_data)} Volumes</span>
         </button>
       </nav>
       <button class="tab-nav-arrow tab-arrow-right" id="tabArrowRight" onclick="scrollTabs('right')" title="Scroll tabs right (or use Mouse Wheel)">▶</button>
@@ -5576,20 +5614,20 @@ def generate_consolidated_hub() -> None:
           <div class="books-hero">
             <div>
               <h2>Historical Poetry Books &amp; Volumes Catalog</h2>
-              <p>Complete census of all <strong>150 historical volumes</strong> (8,955 modeled poems across 86 poets + 3 collaborative partnerships, 1798–1929) ingested and normalized from <strong>Project Gutenberg</strong>. Filter by author, title, publication year, volume typology, or geographic location.</p>
+              <p>Complete census of all <strong>{len(books_data):,} volumes</strong> containing <strong>{corpus_poem_count:,} poems by {corpus_author_count:,} authors</strong>, ingested from Project Gutenberg and the parsed poetry collections. Filter by author, title, publication year, volume typology, or geographic location.</p>
             </div>
             <div class="books-hero-stats">
               <div class="stat-mini">
-                <div class="num" id="stat-books-count">150</div>
+                <div class="num" id="stat-books-count">{len(books_data):,}</div>
                 <div class="lbl">Volumes</div>
               </div>
               <div class="stat-mini">
-                <div class="num" id="stat-poems-count">8,955</div>
-                <div class="lbl">Modeled (8,955) / Raw (9,128)</div>
+                <div class="num" id="stat-poems-count">{corpus_poem_count:,}</div>
+                <div class="lbl">Current corpus poems</div>
               </div>
               <div class="stat-mini">
-                <div class="num" id="stat-authors-count">89</div>
-                <div class="lbl">Catalog Authors (86 Poets + 3 Collabs)</div>
+                <div class="num" id="stat-authors-count">{corpus_author_count:,}</div>
+                <div class="lbl">Catalog authors</div>
               </div>
               <div class="stat-mini">
                 <div class="num">1798–1929</div>
@@ -5600,6 +5638,7 @@ def generate_consolidated_hub() -> None:
 
           <!-- CORPUS CONSTRUCTION, CHRONOLOGY & COUNT RECONCILIATION -->
           <div class="corpus-reconciliation-card" style="margin-bottom: 24px; padding: 20px; background: rgba(13, 17, 23, 0.85); border: 1px solid rgba(88, 166, 255, 0.25); border-radius: 12px;">
+            <p style="color: #fbbf24; font-size: 12px; margin: 0 0 12px 0;"><strong>Historical audit snapshot:</strong> The reconciliation details below describe the earlier 150-volume, 8,955-poem Gutenberg corpus. The live catalog above contains {corpus_poem_count:,} poems across {len(books_data):,} volumes; the four parsed collections have not been retroactively included in those historical audit figures.</p>
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
               <div>
                 <h3 style="margin: 0 0 6px 0; color: #58a6ff; font-size: 17px; display: flex; align-items: center; gap: 8px;">
@@ -5610,8 +5649,8 @@ def generate_consolidated_hub() -> None:
                 </div>
               </div>
               <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 11px; padding: 3px 8px; border-radius: 6px;">150 Gutenberg Volumes</span>
-                <span class="badge" style="background: rgba(52, 211, 153, 0.15); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3); font-size: 11px; padding: 3px 8px; border-radius: 6px;">8,955 Modeled Poems</span>
+                <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 11px; padding: 3px 8px; border-radius: 6px;">150 Gutenberg Volumes (historical snapshot)</span>
+                <span class="badge" style="background: rgba(52, 211, 153, 0.15); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3); font-size: 11px; padding: 3px 8px; border-radius: 6px;">8,955 Poems (historical snapshot)</span>
                 <span class="badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 11px; padding: 3px 8px; border-radius: 6px;">173 Filtered/Clustered Net</span>
                 <span class="badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); font-size: 11px; padding: 3px 8px; border-radius: 6px;">86 Individual Poets + 3 Partnerships</span>
               </div>
@@ -5842,6 +5881,9 @@ def generate_consolidated_hub() -> None:
           </div>
 
           <div class="books-toolbar">
+            <div style="font-size: 12px; margin: 0 0 8px; color: var(--text-muted);">
+              Corpus catalogs: <a href="works_list.json" download>works list</a> · <a href="poems_list.json" download>poems list</a>
+            </div>
             <div class="books-search-box">
               <span class="search-icon">🔍</span>
               <input type="text" id="booksSearchInput" class="books-search-input" placeholder="Search by book title, author, Gutenberg ID, year, or typology (collaborative, retrospective)..." oninput="handleBooksFilter()">
@@ -5878,7 +5920,7 @@ def generate_consolidated_hub() -> None:
             </table>
           </div>
           <div class="books-table-footer" id="booksTableFooter">
-            <span id="books-footer-showing">Showing 150 of 150 volumes</span>
+            <span id="books-footer-showing">Showing {len(books_data)} of {len(books_data)} volumes</span>
             <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);">data/corpus/source_editions.csv &amp; parsed_poems.parquet</span>
           </div>
         </div>

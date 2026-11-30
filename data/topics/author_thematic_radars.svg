@@ -13,8 +13,8 @@
   </style>
 </defs>
 <rect width="1100" height="980" fill="#0B0F19"/>
-<text x="50" y="52" class="title">13-Axis Author Thematic Radar Profiles (1798–1929)</text>
-<text x="50" y="78" class="subtitle">Continuous Kolmogorov Posteriors Pr(M | Poet) across 13 Scholarly Traditions • 4 Overlaid Canonical Archetypes</text>
+<text x="50" y="52" class="title">22-Axis Author Thematic Radar Profiles (1798–1929)</text>
+<text x="50" y="78" class="subtitle">Continuous Kolmogorov Posteriors Pr(M | Poet) across 22 Scholarly Traditions • 4 Overlaid Canonical Archetypes</text>
 <circle cx="550" cy="520" r="95.0" class="grid-circle"/>
 <text x="556" y="437.0" fill="#64748B" font-size="10" font-weight="600">10%</text>
 <circle cx="550" cy="520" r="190.0" class="grid-circle"/>
@@ -23,52 +23,70 @@
 <text x="556" y="247.00000000000006" fill="#64748B" font-size="10" font-weight="600">30%</text>
 <circle cx="550" cy="520" r="380.0" class="grid-circle"/>
 <text x="556" y="152.0" fill="#64748B" font-size="10" font-weight="600">40%</text>
-<line x1="550" y1="520" x2="550.0" y2="140.0" class="spoke" data-macro-id="1"/>
-<text x="550.0" y="102.0" class="axis-label" data-macro-id="1">M1: Chivalric Romance</text>
-<line x1="550" y1="520" x2="726.6" y2="183.5" class="spoke" data-macro-id="2"/>
-<text x="744.3" y="149.9" class="axis-label" data-macro-id="2">M2: Dialect</text>
-<line x1="550" y1="520" x2="862.7" y2="304.1" class="spoke" data-macro-id="3"/>
-<text x="894.0" y="282.5" class="axis-label" data-macro-id="3">M3: War</text>
-<line x1="550" y1="520" x2="927.2" y2="474.2" class="spoke" data-macro-id="4"/>
-<text x="965.0" y="469.6" class="axis-label" data-macro-id="4">M4: Italian Renaissance Verse Tragedy</text>
-<line x1="550" y1="520" x2="905.3" y2="654.7" class="spoke" data-macro-id="5"/>
-<text x="940.8" y="668.2" class="axis-label" data-macro-id="5">M5: Realist Epitaphs</text>
-<line x1="550" y1="520" x2="802.0" y2="804.4" class="spoke" data-macro-id="6"/>
-<text x="827.2" y="832.9" class="axis-label" data-macro-id="6">M6: Seasonal Pastoral</text>
-<line x1="550" y1="520" x2="640.9" y2="889.0" class="spoke" data-macro-id="7"/>
-<text x="650.0" y="925.9" class="axis-label" data-macro-id="7">M7: Nocturne</text>
-<line x1="550" y1="520" x2="459.1" y2="889.0" class="spoke" data-macro-id="8"/>
-<text x="450.0" y="925.9" class="axis-label" data-macro-id="8">M8: Oceanic Voyages</text>
-<line x1="550" y1="520" x2="298.0" y2="804.4" class="spoke" data-macro-id="9"/>
-<text x="272.8" y="832.9" class="axis-label" data-macro-id="9">M9: Aesthetic Personas</text>
-<line x1="550" y1="520" x2="194.7" y2="654.7" class="spoke" data-macro-id="10"/>
-<text x="159.2" y="668.2" class="axis-label" data-macro-id="10">M10: Romantic Passion</text>
-<line x1="550" y1="520" x2="172.8" y2="474.2" class="spoke" data-macro-id="11"/>
-<text x="135.0" y="469.6" class="axis-label" data-macro-id="11">M11: Elegiac Mourning</text>
-<line x1="550" y1="520" x2="237.3" y2="304.1" class="spoke" data-macro-id="12"/>
-<text x="206.0" y="282.5" class="axis-label" data-macro-id="12">M12: Avian Lyric</text>
-<line x1="550" y1="520" x2="373.4" y2="183.5" class="spoke" data-macro-id="13"/>
-<text x="355.7" y="149.9" class="axis-label" data-macro-id="13">M13: Sacred Devotion</text>
+<line x1="550" y1="520" x2="550.0" y2="140.0" class="spoke" data-macro-id="0"/>
+<text x="550.0" y="102.0" class="axis-label" data-macro-id="0">M0: Chivalric Romance</text>
+<line x1="550" y1="520" x2="657.1" y2="155.4" class="spoke" data-macro-id="1"/>
+<text x="667.8" y="118.9" class="axis-label" data-macro-id="1">M1: Dialect</text>
+<line x1="550" y1="520" x2="755.4" y2="200.3" class="spoke" data-macro-id="2"/>
+<text x="776.0" y="168.4" class="axis-label" data-macro-id="2">M2: War</text>
+<line x1="550" y1="520" x2="837.2" y2="271.2" class="spoke" data-macro-id="3"/>
+<text x="865.9" y="246.3" class="axis-label" data-macro-id="3">M3: Italian Renaissance Verse Tragedy</text>
+<line x1="550" y1="520" x2="895.7" y2="362.1" class="spoke" data-macro-id="4"/>
+<text x="930.2" y="346.4" class="axis-label" data-macro-id="4">M4: Realist Epitaphs</text>
+<line x1="550" y1="520" x2="926.1" y2="465.9" class="spoke" data-macro-id="5"/>
+<text x="963.7" y="460.5" class="axis-label" data-macro-id="5">M5: Seasonal Pastoral</text>
+<line x1="550" y1="520" x2="926.1" y2="574.1" class="spoke" data-macro-id="6"/>
+<text x="963.7" y="579.5" class="axis-label" data-macro-id="6">M6: Nocturne</text>
+<line x1="550" y1="520" x2="895.7" y2="677.9" class="spoke" data-macro-id="7"/>
+<text x="930.2" y="693.6" class="axis-label" data-macro-id="7">M7: Oceanic Voyages</text>
+<line x1="550" y1="520" x2="837.2" y2="768.8" class="spoke" data-macro-id="8"/>
+<text x="865.9" y="793.7" class="axis-label" data-macro-id="8">M8: Aesthetic Personas</text>
+<line x1="550" y1="520" x2="755.4" y2="839.7" class="spoke" data-macro-id="9"/>
+<text x="776.0" y="871.6" class="axis-label" data-macro-id="9">M9: Romantic Passion</text>
+<line x1="550" y1="520" x2="657.1" y2="884.6" class="spoke" data-macro-id="10"/>
+<text x="667.8" y="921.1" class="axis-label" data-macro-id="10">M10: Elegiac Mourning</text>
+<line x1="550" y1="520" x2="550.0" y2="900.0" class="spoke" data-macro-id="11"/>
+<text x="550.0" y="938.0" class="axis-label" data-macro-id="11">M11: Avian Lyric</text>
+<line x1="550" y1="520" x2="442.9" y2="884.6" class="spoke" data-macro-id="12"/>
+<text x="432.2" y="921.1" class="axis-label" data-macro-id="12">M12: Sacred Devotion</text>
+<line x1="550" y1="520" x2="344.6" y2="839.7" class="spoke" data-macro-id="13"/>
+<text x="324.0" y="871.6" class="axis-label" data-macro-id="13">M13: Macro Pillar 13: Road / Pioneers / Alps</text>
+<line x1="550" y1="520" x2="262.8" y2="768.8" class="spoke" data-macro-id="14"/>
+<text x="234.1" y="793.7" class="axis-label" data-macro-id="14">M14: Macro Pillar 14: Sea / Ship / River</text>
+<line x1="550" y1="520" x2="204.3" y2="677.9" class="spoke" data-macro-id="15"/>
+<text x="169.8" y="693.6" class="axis-label" data-macro-id="15">M15: Macro Pillar 15: Tree / Roses / Garden</text>
+<line x1="550" y1="520" x2="173.9" y2="574.1" class="spoke" data-macro-id="16"/>
+<text x="136.3" y="579.5" class="axis-label" data-macro-id="16">M16: Macro Pillar 16: Butterfly / Bird / Skylark</text>
+<line x1="550" y1="520" x2="173.9" y2="465.9" class="spoke" data-macro-id="17"/>
+<text x="136.3" y="460.5" class="axis-label" data-macro-id="17">M17: Macro Pillar 17: Winter / Spring / Wind</text>
+<line x1="550" y1="520" x2="204.3" y2="362.1" class="spoke" data-macro-id="18"/>
+<text x="169.8" y="346.4" class="axis-label" data-macro-id="18">M18: Macro Pillar 18: Sleep / Nightingale / Dream</text>
+<line x1="550" y1="520" x2="262.8" y2="271.2" class="spoke" data-macro-id="19"/>
+<text x="234.1" y="246.3" class="axis-label" data-macro-id="19">M19: Macro Pillar 19: Moon / Star / Lyonnesse</text>
+<line x1="550" y1="520" x2="344.6" y2="200.3" class="spoke" data-macro-id="20"/>
+<text x="324.0" y="168.4" class="axis-label" data-macro-id="20">M20: Macro Pillar 20: House / Street / Dustman</text>
+<line x1="550" y1="520" x2="442.9" y2="155.4" class="spoke" data-macro-id="21"/>
+<text x="432.2" y="118.9" class="axis-label" data-macro-id="21">M21: Macro Pillar 21: White Heat / Clang / Firemen</text>
 <g id="radar-polygons-group">
-<polygon id="radar-poly-walt_whitman" points="550.0,490.7 600.4,424.0 700.3,416.2 582.9,516.0 591.0,535.6 611.4,589.3 563.1,573.0 525.6,619.2 510.5,564.6 486.5,544.1 491.1,512.8 495.3,482.3 526.7,475.7" fill="#10B981" stroke="#10B981" class="radar-polygon radar-archetype">
+<polygon id="radar-poly-walt_whitman" points="550.0,500.9 558.8,490.2 562.7,500.3 574.1,499.1 574.5,508.8 580.7,515.6 600.0,527.2 589.8,538.2 600.0,563.3 565.9,544.7 566.4,575.7 550.0,547.7 510.9,653.1 520.9,565.3 492.3,570.0 523.6,532.1 525.3,523.6 513.6,514.8 517.9,505.3 517.8,492.1 529.3,487.7 540.2,486.5" fill="#10B981" stroke="#10B981" class="radar-polygon radar-archetype">
   <title>Walt Whitman (Universalist)
-Peak: War, Liberty, Abolition &amp; Pioneer Spirit (19.2%)
-Entropy: 3.52 bits</title>
+Peak: Sacred Devotion, Italianate Sonnets &amp; Calvary Faith (14.6%)
+Entropy: 4.27 bits</title>
 </polygon>
-<polygon id="radar-poly-sara_teasdale" points="550.0,465.1 567.4,486.9 565.5,509.3 572.4,517.3 572.6,528.6 586.7,561.4 589.9,682.1 525.9,617.7 448.0,635.1 505.9,536.7 483.0,511.9 494.6,481.8 487.8,401.5" fill="#38BDF8" stroke="#38BDF8" class="radar-polygon radar-archetype">
+<polygon id="radar-poly-sara_teasdale" points="550.0,493.3 555.1,502.6 557.5,508.3 572.3,500.7 579.5,506.5 573.4,516.6 604.5,527.8 586.2,536.5 571.3,538.5 596.7,592.7 561.9,560.5 550.0,533.7 546.6,531.6 538.4,538.0 497.4,565.6 497.6,543.9 503.5,526.7 449.9,505.6 472.9,484.8 496.4,473.5 526.2,482.9 541.0,489.3" fill="#38BDF8" stroke="#38BDF8" class="radar-polygon radar-archetype">
   <title>Sara Teasdale (Pure Lyricist)
-Peak: Nocturne, Cosmos, Mountain Sublime &amp; Waterways (17.6%)
-Entropy: 3.40 bits</title>
+Peak: Macro Pillar 17: Winter / Spring / Wind (10.7%)
+Entropy: 4.22 bits</title>
 </polygon>
-<polygon id="radar-poly-paul_laurence_dunbar" points="550.0,431.3 592.0,440.0 597.2,487.4 577.6,516.6 616.4,545.2 585.9,560.5 575.2,622.1 531.7,594.2 486.1,592.2 498.2,539.6 506.8,514.8 479.2,471.1 504.6,433.5" fill="#F59E0B" stroke="#F59E0B" class="radar-polygon radar-archetype">
+<polygon id="radar-poly-paul_laurence_dunbar" points="550.0,488.3 558.1,492.5 562.5,500.6 564.2,507.7 586.8,503.2 590.7,514.1 590.8,525.9 585.3,536.1 577.8,544.1 593.3,587.4 560.4,555.5 550.0,616.4 537.1,563.9 530.6,550.1 511.0,553.8 510.5,538.0 506.3,526.3 492.5,511.7 485.6,490.6 524.7,498.1 534.3,495.5 543.3,497.3" fill="#F59E0B" stroke="#F59E0B" class="radar-polygon radar-archetype">
   <title>Paul Laurence Dunbar (Dialect)
-Peak: Nocturne, Cosmos, Mountain Sublime &amp; Waterways (11.1%)
-Entropy: 3.62 bits</title>
+Peak: Avian Lyric, Harmonious Music &amp; Choral Hymns (10.2%)
+Entropy: 4.34 bits</title>
 </polygon>
-<polygon id="radar-poly-emily_dickinson" points="550.0,453.4 607.0,411.3 601.6,484.4 576.0,516.8 607.6,541.8 623.3,602.7 564.2,577.5 531.2,596.1 499.9,576.5 503.7,537.6 470.7,510.4 516.1,496.6 496.0,417.1" fill="#EC4899" stroke="#EC4899" class="radar-polygon radar-archetype">
+<polygon id="radar-poly-emily_dickinson" points="550.0,471.7 562.5,477.4 560.8,503.2 572.5,500.5 571.5,510.2 578.0,516.0 578.5,524.1 614.6,549.5 636.2,594.7 572.4,554.8 561.1,557.6 550.0,561.6 541.8,547.9 536.3,541.3 519.6,546.3 502.1,541.9 487.7,529.0 505.3,513.6 519.8,506.2 506.3,482.2 529.3,487.7 540.2,486.7" fill="#EC4899" stroke="#EC4899" class="radar-polygon radar-archetype">
   <title>Emily Dickinson (Pithy Persona)
-Peak: Dialect, Oral Ballad &amp; Vernacular Monologue (12.9%)
-Entropy: 3.59 bits</title>
+Peak: Aesthetic Personas, Decadence &amp; Theatrical Portraiture (12.0%)
+Entropy: 4.33 bits</title>
 </polygon>
 <polygon id="radar-poly-dynamic" points="" fill="#38BDF8" stroke="#38BDF8" stroke-width="3.5" class="radar-polygon" style="display: none; fill-opacity: 0.35; filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.8));">
   <title id="radar-poly-dynamic-title">Selected Author</title>

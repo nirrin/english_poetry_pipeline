@@ -172,6 +172,12 @@ def main():
         default="all-MiniLM-L6-v2",
         help="Embedding model identifier for metadata and computing missing embeddings",
     )
+    parser.add_argument(
+        "--embedding-batch-size",
+        type=int,
+        default=64,
+        help="Number of poem texts per embedding batch",
+    )
     args = parser.parse_args()
 
     args.cache_dir.mkdir(parents=True, exist_ok=True)
@@ -205,12 +211,35 @@ def main():
         embedding_model.max_seq_length = 8192
         logger.info("Encoding %d poems using %s...", len(docs), args.device)
         t0 = time.time()
-        embeddings = embedding_model.encode(
-            docs,
-            batch_size=64,
-            show_progress_bar=True,
-            normalize_embeddings=True,
-        )
+        # Bucket by estimated token length and reduce batch size for long poems.
+        # A fixed batch of long 8k-token texts can exceed consumer GPU memory.
+        estimated_tokens = [
+            min(8192, max(16, int(max(len(text.split()) * 1.35, len(text) / 4) + 16)))
+            for text in docs
+        ]
+        order = sorted(range(len(docs)), key=estimated_tokens.__getitem__)
+        embeddings = None
+        position = 0
+        encoded_count = 0
+        attention_budget = 6_000_000
+        while position < len(order):
+            token_length = estimated_tokens[order[position]]
+            safe_batch = max(1, attention_budget // (token_length * token_length))
+            batch_size = min(args.embedding_batch_size, safe_batch, len(order) - position)
+            indices = order[position : position + batch_size]
+            batch_embeddings = embedding_model.encode(
+                [docs[i] for i in indices],
+                batch_size=batch_size,
+                show_progress_bar=False,
+                normalize_embeddings=True,
+            )
+            if embeddings is None:
+                embeddings = np.empty((len(docs), batch_embeddings.shape[1]), dtype=batch_embeddings.dtype)
+            embeddings[indices] = batch_embeddings
+            position += batch_size
+            encoded_count += batch_size
+            if encoded_count == len(docs) or encoded_count // 500 > (encoded_count - batch_size) // 500:
+                logger.info("Encoded %d / %d poems", encoded_count, len(docs))
         np.save(embeddings_path, embeddings)
         logger.info("Computed and cached embeddings in %.2f seconds.", time.time() - t0)
 

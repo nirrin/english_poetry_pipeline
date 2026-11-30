@@ -1,87 +1,87 @@
 {
-  "n_poems": 9128,
-  "total_words": 3714947,
-  "mean": 406.98,
-  "std": 2519.46,
-  "median": 137.0,
-  "q25": 90.0,
-  "q75": 289.0,
-  "iqr": 199.0,
-  "p90": 627.3,
-  "p95": 1107.6,
-  "p99": 3972.3,
-  "min": 8,
+  "n_poems": 11310,
+  "total_words": 3962049,
+  "mean": 350.31,
+  "std": 2268.86,
+  "median": 121.0,
+  "q25": 68.0,
+  "q75": 255.0,
+  "iqr": 187.0,
+  "p90": 545.0,
+  "p95": 938.0,
+  "p99": 3310.9,
+  "min": 7,
   "max": 125056,
-  "skewness": 35.22,
-  "kurtosis": 1531.56,
+  "skewness": 39.0,
+  "kurtosis": 1884.11,
   "short_intact_poems": {
     "threshold": 500,
-    "count": 7942,
-    "pct_poems": 87.01,
-    "words": 1251731,
-    "pct_words": 33.69
+    "count": 10054,
+    "pct_poems": 88.89,
+    "words": 1431774,
+    "pct_words": 36.14
   },
   "long_chunked_poems": {
     "threshold": 500,
-    "count": 1186,
-    "pct_poems": 12.99,
-    "words": 2463216,
-    "pct_words": 66.31
+    "count": 1256,
+    "pct_poems": 11.11,
+    "words": 2530275,
+    "pct_words": 63.86
   },
   "cohorts": [
     {
       "cohort": "Ultra-Short Vignettes",
       "range": "1 \u2013 49 words",
-      "poem_count": 931,
-      "poem_pct": 10.2,
-      "total_words": 32953,
-      "words_pct": 0.89,
-      "mean_words": 35.4
+      "poem_count": 1996,
+      "poem_pct": 17.65,
+      "total_words": 66786,
+      "words_pct": 1.69,
+      "mean_words": 33.5
     },
     {
       "cohort": "Short Lyric & Sonnets",
       "range": "50 \u2013 150 words",
-      "poem_count": 3975,
-      "poem_pct": 43.55,
-      "total_words": 402907,
-      "words_pct": 10.85,
-      "mean_words": 101.4
+      "poem_count": 4698,
+      "poem_pct": 41.54,
+      "total_words": 465131,
+      "words_pct": 11.74,
+      "mean_words": 99.0
     },
     {
       "cohort": "Extended Lyric & Odes",
       "range": "151 \u2013 300 words",
-      "poem_count": 2052,
-      "poem_pct": 22.48,
-      "total_words": 438380,
-      "words_pct": 11.8,
-      "mean_words": 213.6
+      "poem_count": 2282,
+      "poem_pct": 20.18,
+      "total_words": 486599,
+      "words_pct": 12.28,
+      "mean_words": 213.2
     },
     {
       "cohort": "Meditative Verse & Ballads",
       "range": "301 \u2013 500 words",
-      "poem_count": 984,
-      "poem_pct": 10.78,
-      "total_words": 377491,
-      "words_pct": 10.16,
-      "mean_words": 383.6
+      "poem_count": 1078,
+      "poem_pct": 9.53,
+      "total_words": 413258,
+      "words_pct": 10.43,
+      "mean_words": 383.4
     },
     {
       "cohort": "Long Verse Narratives",
       "range": "501 \u2013 2,000 words",
-      "poem_count": 969,
-      "poem_pct": 10.62,
-      "total_words": 872469,
-      "words_pct": 23.49,
-      "mean_words": 900.4
+      "poem_count": 1033,
+      "poem_pct": 9.13,
+      "total_words": 919806,
+      "words_pct": 23.22,
+      "mean_words": 890.4
     },
     {
       "cohort": "Book-Length Epics & Cycles",
       "range": "> 2,000 words",
-      "poem_count": 217,
-      "poem_pct": 2.38,
-      "total_words": 1590747,
-      "words_pct": 42.82,
-      "mean_words": 7330.6
+      "poem_count": 223,
+      "poem_pct": 1.97,
+      "total_words": 1610469,
+      "words_pct": 40.65,
+      "mean_words": 7221.8
     }
   ]
 }

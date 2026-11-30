@@ -1431,6 +1431,24 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
 
     cv_stats = cv_report.get("cross_validation", {}).get("summary_statistics", {})
     cv_stability = cv_report.get("multi_seed_stability", {})
+    era_diagnostics = payload.get("outlier_diagnostics", {}).get("eras", {})
+    era_palette = {
+        "Romantic (1790s–1830s)": "#38bdf8",
+        "Early Victorian (1840s–1860s)": "#34d399",
+        "Late Victorian / Decadence (1870s–1890s)": "#fbbf24",
+        "Modernist (1900s–1920s)": "#f87171",
+    }
+    era_summary_cards = []
+    for era_name, color in era_palette.items():
+        era = era_diagnostics.get(era_name)
+        if not era:
+            continue
+        era_summary_cards.append(f'''<div class="detm-cv-card info-card" style="border-top:3px solid {color};">
+          <div class="cv-card-val" style="color:{color};">{era['abstain_pct']:.2f}%</div>
+          <div class="cv-card-lbl">{html.escape(era_name)}</div>
+          <div class="cv-card-sub">N = {era['n_poems']:,} poems &bull; Outliers: {era['outlier_pct']:.2f}% &bull; Entropy: {era['mean_entropy']:.3f}</div>
+        </div>''')
+    era_summary_cards_html = "\n".join(era_summary_cards)
 
     def _get_str(w: Any) -> str:
         return w.get("surface", str(w)) if isinstance(w, dict) else str(w)
@@ -2701,54 +2719,18 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
           <div class="detm-wrapper">
             <!-- HERO HEADER -->
             <div class="hero-header detm-hero" style="padding:22px 28px;">
-              <div class="pretitle">EMPIRICAL CORPUS BOUNDARIES &bull; 8,955 POEMS &bull; 89 CANON AUTHORS</div>
+              <div class="pretitle">CURRENT CORPUS BOUNDARIES &bull; {payload['outlier_diagnostics'].get('total_poems', 0):,} POEMS &bull; {payload['outlier_diagnostics'].get('total_authors', 0):,} AUTHORS</div>
               <div class="title-row">
                 <h2 style="font-size:24px; color:#fff; margin:4px 0;">Outlier &amp; Abstention Diagnostics across 4 Canonical Literary Eras</h2>
               </div>
               <p class="subtitle" style="font-size:13px; max-width:1100px;">
-                Evaluating density-based cluster margins (HDBSCAN noise t = -1) and soft-abstention rates (&tau;<sub>abstain</sub> &lt; 0.45).
-                Documents the quantitative collapse of shared genre conventions from Romantic unity (17.5% abstentions) to Modernist idiosyncrasy (40.9% abstentions).
+                Era percentages aggregate current poem assignments. Per-author badges use separate thresholds: at least 45% theme abstention or at least 20% HDBSCAN outliers.
               </p>
             </div>
 
             <!-- 4 ERA SUMMARY CARDS -->
             <div class="detm-cv-summary-grid" style="grid-template-columns: repeat(4, 1fr); gap:16px;">
-              <!-- Romantic -->
-              <div class="detm-cv-card info-card" style="border-top:3px solid #38bdf8;">
-                <div class="cv-card-val" style="color:#38bdf8;">17.50%</div>
-                <div class="cv-card-lbl">Romantic Era (1790s–1830s)</div>
-                <div class="cv-card-sub">N = 1,017 poems &bull; Outliers: 0.29% &bull; Entropy: 2.696</div>
-                <div style="margin-top:8px; font-size:11.5px; color:#94a3b8; line-height:1.4;">
-                  High generic conformity; unified nature &amp; pastoral vocabulary tightly bound to shared conventions.
-                </div>
-              </div>
-              <!-- Early Victorian -->
-              <div class="detm-cv-card info-card" style="border-top:3px solid #34d399;">
-                <div class="cv-card-val" style="color:#34d399;">36.11%</div>
-                <div class="cv-card-lbl">Early Victorian (1840s–1860s)</div>
-                <div class="cv-card-sub">N = 1,033 poems &bull; Outliers: 4.45% &bull; Entropy: 2.545</div>
-                <div style="margin-top:8px; font-size:11.5px; color:#94a3b8; line-height:1.4;">
-                  Formal diversification; emergence of dramatic monologue and industrial themes alongside medievalism.
-                </div>
-              </div>
-              <!-- Late Victorian / Decadence -->
-              <div class="detm-cv-card info-card" style="border-top:3px solid #fbbf24;">
-                <div class="cv-card-val" style="color:#fbbf24;">35.92%</div>
-                <div class="cv-card-lbl">Late Victorian (1870s–1890s)</div>
-                <div class="cv-card-sub">N = 2,489 poems &bull; Outliers: 3.50% &bull; Entropy: 2.658</div>
-                <div style="margin-top:8px; font-size:11.5px; color:#94a3b8; line-height:1.4;">
-                  Aestheticism and Decadent experimentation; steady mid-range abstention across urban/symbolic registers.
-                </div>
-              </div>
-              <!-- Modernist -->
-              <div class="detm-cv-card info-card" style="border-top:3px solid #f87171;">
-                <div class="cv-card-val" style="color:#f87171;">40.85%</div>
-                <div class="cv-card-lbl">Modernist (1900s–1920s)</div>
-                <div class="cv-card-sub">N = 4,416 poems &bull; Outliers: 5.07% &bull; Entropy: 2.692</div>
-                <div style="margin-top:8px; font-size:11.5px; color:#94a3b8; line-height:1.4;">
-                  Genre collapse &amp; idiosyncratic poetics; more than 4 in 10 poems reject single dominant thematic classification.
-                </div>
-              </div>
+              {era_summary_cards_html}
             </div>
 
             <!-- TYPOLOGY HIGHLIGHT CARDS -->
