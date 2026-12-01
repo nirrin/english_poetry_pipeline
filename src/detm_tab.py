@@ -70,7 +70,6 @@ def compute_detm_payload() -> Dict[str, Any]:
         "multi_arcs": {},
         "cross_validation": {},
         "outlier_diagnostics": {},
-        "outlier_poems": [],
         "svgs": {},
     }
 
@@ -105,6 +104,7 @@ def compute_detm_payload() -> Dict[str, Any]:
                 top_topic_ids = np.argsort(poem_theta)[::-1][:5]
                 record = chunk_rows.iloc[0]
                 poem_profiles.append({
+                    "poem_id": str(record.get("poem_id", "")),
                     "author": str(record.get("author", "")),
                     "title": str(record.get("poem_title", "Untitled")),
                     "book": str(record.get("title", "")),
@@ -185,28 +185,18 @@ def compute_detm_payload() -> Dict[str, Any]:
         except Exception as e:
             logger.warning("Could not load Outlier Diagnostics: %s", e)
 
-    # Include poem-level boundary assignments so the diagnostics can be explored by poet.
+    # Attach boundary assignments to the modeled poem profiles for filtering in that view.
     assignments_path = ROOT / "data/topics/two_tier_assignments_all.parquet"
     if assignments_path.exists():
         try:
             assignments = pd.read_parquet(assignments_path)
             assignments["is_outlier"] = assignments["is_outlier"].fillna(False).astype(bool)
             assignments["is_theme_abstained"] = assignments["is_theme_abstained"].fillna(False).astype(bool)
-            flagged = assignments[assignments["is_outlier"] | assignments["is_theme_abstained"]]
-            payload["outlier_poems"] = [
-                {
-                    "author": str(row.get("author", "")),
-                    "title": str(row.get("poem_title", "Untitled")),
-                    "book": str(row.get("title", "")),
-                    "year": str(row.get("poem_first_publication_year", "") or ""),
-                    "decade": str(row.get("decade", "") or ""),
-                    "macro": str(row.get("primary_macro_title", "") or ""),
-                    "facet": str(row.get("primary_facet_label", "") or ""),
-                    "outlier": bool(row.get("is_outlier", False)),
-                    "abstained": bool(row.get("is_theme_abstained", False)),
-                }
-                for row in flagged.to_dict(orient="records")
-            ]
+            status_by_poem = assignments.set_index("poem_id")[["is_outlier", "is_theme_abstained"]].to_dict(orient="index")
+            for poem in payload["poem_profiles"]:
+                status = status_by_poem.get(poem.get("poem_id"), {})
+                poem["outlier"] = bool(status.get("is_outlier", False))
+                poem["abstained"] = bool(status.get("is_theme_abstained", False))
         except Exception as e:
             logger.warning("Could not load poem-level Outlier Diagnostics: %s", e)
 
@@ -2820,27 +2810,6 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
               {era_summary_cards_html}
             </div>
 
-            <div class="info-card" style="margin-top:14px;">
-              <div class="card-title">
-                <span>Poem-Level Outliers &amp; High Abstentions</span>
-                <span class="card-badge">Filter by poet and status</span>
-              </div>
-              <p class="prose" style="font-size:12px; margin:8px 0 12px;">HDBSCAN outlier marks a poem left as noise after reassignment. High theme abstention means the primary theme was withheld because its probability fell below the 0.45 threshold. A poem can match either or both statuses.</p>
-              <div class="detm-poem-profile-toolbar">
-                <select id="outlierPoemAuthor" class="detm-poem-picker" onchange="filterOutlierPoems(true)"><option value="">All poets</option></select>
-                <select id="outlierPoemStatus" class="detm-poem-picker" onchange="filterOutlierPoems(true)">
-                  <option value="either">Residual HDBSCAN outliers or high abstentions</option>
-                  <option value="outlier">Residual HDBSCAN outliers</option>
-                  <option value="abstained">High theme abstentions</option>
-                  <option value="both">Both statuses</option>
-                </select>
-                <input type="search" id="outlierPoemSearch" class="detm-search-input" placeholder="Search poem or book..." oninput="filterOutlierPoems(true)">
-                <span id="outlierPoemCount" class="detm-cards-count">Loading poems...</span>
-              </div>
-              <div id="outlierPoemResults" class="detm-poem-profile-grid" aria-live="polite"></div>
-              <button type="button" id="outlierPoemMore" class="nav-btn" onclick="showMoreOutlierPoems()" style="display:none; margin:16px auto 0;">Show more poems</button>
-            </div>
-
             <!-- TYPOLOGY HIGHLIGHT CARDS -->
             <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:16px; margin-top:8px;">
               <div class="info-card" style="border-left:3px solid #34d399;">
@@ -2917,7 +2886,7 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
               <div class="title-row"><h2 style="font-size:24px; color:#fff; margin:4px 0;">Top Five Topic Probabilities per Poem</h2></div>
               <p class="subtitle" style="font-size:13px; max-width:1100px;">
                 D-ETM assigns a probability distribution over 30 topics to each modeled chunk, so a poem can express several themes. For multi-chunk poems, chunk distributions are combined using chunk word-count weights. The values below are each topic's probability in the full 30-topic mixture; the five displayed values are not renormalized.
-                This view includes poems retained by D-ETM preprocessing ({len(poem_profiles):,} poems), and lets you filter them by author.
+                This view includes poems retained by D-ETM preprocessing ({len(poem_profiles):,} poems), and lets you filter by author, residual HDBSCAN outlier status, and high theme abstention (primary-theme probability below 0.45).
               </p>
             </div>
             <div class="detm-panel-box info-card" style="margin-top:14px;">
@@ -2926,6 +2895,12 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
                 <select id="detmPoemProfileAuthor" class="detm-poem-picker" onchange="filterDetmPoemProfiles(true)">
                   <option value="">All authors ({len(poem_profile_authors)})</option>
                   {poem_profile_author_options}
+                </select>
+                <select id="detmPoemProfileStatus" class="detm-poem-picker" onchange="filterDetmPoemProfiles(true)" aria-label="Filter poems by classification status">
+                  <option value="all">All classification statuses</option>
+                  <option value="outlier">Residual HDBSCAN outliers</option>
+                  <option value="abstained">High theme abstentions</option>
+                  <option value="both">Both statuses</option>
                 </select>
                 <input type="search" id="detmPoemProfileSearch" class="detm-search-input" placeholder="Search poem title or book..." oninput="filterDetmPoemProfiles(true)">
                 <span id="detmPoemProfileCount" class="detm-cards-count">Loading poem profiles...</span>
@@ -2947,9 +2922,6 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
     </script>
     <script id="detm-outlier-diagnostics-json" type="application/json">
       {json.dumps(outlier_diag)}
-    </script>
-    <script id="detm-outlier-poems-json" type="application/json">
-      {json.dumps(payload.get("outlier_poems", []), ensure_ascii=False).replace("<", "\\u003c")}
     </script>
     <script id="detm-poem-profiles-json" type="application/json">
       {json.dumps(poem_profiles, ensure_ascii=False).replace("<", "\\u003c")}
@@ -4817,7 +4789,6 @@ def get_detm_tab_js() -> str:
         if (typeof initMultiPoemExplorer === 'function') initMultiPoemExplorer();
       } else if (viewKey === 'outliers') {
         if (typeof filterOutlierAuthorsTable === 'function') filterOutlierAuthorsTable();
-        if (typeof filterOutlierPoems === 'function') filterOutlierPoems(true);
       } else if (viewKey === 'poem-profiles') {
         filterDetmPoemProfiles(true);
       }
@@ -4849,9 +4820,13 @@ def get_detm_tab_js() -> str:
       if (!results || !count) return;
 
       const author = document.getElementById('detmPoemProfileAuthor')?.value || '';
+      const status = document.getElementById('detmPoemProfileStatus')?.value || 'all';
       const query = (document.getElementById('detmPoemProfileSearch')?.value || '').trim().toLocaleLowerCase();
       const filtered = getDetmPoemProfiles().filter(poem => {
         if (author && poem.author !== author) return false;
+        if (status === 'outlier' && !poem.outlier) return false;
+        if (status === 'abstained' && !poem.abstained) return false;
+        if (status === 'both' && !(poem.outlier && poem.abstained)) return false;
         if (!query) return true;
         return `${poem.title || ''} ${poem.book || ''}`.toLocaleLowerCase().includes(query);
       });
@@ -4871,6 +4846,18 @@ def get_detm_tab_js() -> str:
         metadata.textContent = [poem.author, poem.book, poem.year].filter(Boolean).join(' · ');
         heading.append(title, metadata);
         card.appendChild(heading);
+
+        const poemStatuses = [
+          poem.outlier ? 'Residual HDBSCAN outlier' : '',
+          poem.abstained ? 'High theme abstention' : '',
+        ].filter(Boolean);
+        if (poemStatuses.length) {
+          const statusLine = document.createElement('div');
+          statusLine.className = 'detm-poem-profile-meta';
+          statusLine.textContent = poemStatuses.join(' · ');
+          statusLine.style.color = '#fbbf24';
+          card.appendChild(statusLine);
+        }
 
         (poem.topics || []).forEach(topic => {
           const row = document.createElement('div');
@@ -4901,89 +4888,6 @@ def get_detm_tab_js() -> str:
     function showMoreDetmPoemProfiles() {
       detmPoemProfilesVisible += DETM_POEM_PROFILES_PAGE_SIZE;
       filterDetmPoemProfiles(false);
-    }
-
-    let outlierPoemsCache = null;
-    let outlierPoemsVisible = 60;
-    const OUTLIER_POEMS_PAGE_SIZE = 60;
-
-    function getOutlierPoems() {
-      if (outlierPoemsCache) return outlierPoemsCache;
-      const source = document.getElementById('detm-outlier-poems-json');
-      if (!source) return [];
-      try {
-        outlierPoemsCache = JSON.parse(source.textContent || '[]');
-      } catch (error) {
-        console.error('Could not read poem-level outlier diagnostics:', error);
-        outlierPoemsCache = [];
-      }
-      const authorSelect = document.getElementById('outlierPoemAuthor');
-      if (authorSelect && authorSelect.options.length <= 1) {
-        [...new Set(outlierPoemsCache.map(poem => poem.author).filter(Boolean))]
-          .sort((a, b) => a.localeCompare(b))
-          .forEach(author => {
-            const option = document.createElement('option');
-            option.value = author;
-            option.textContent = author;
-            authorSelect.appendChild(option);
-          });
-        authorSelect.options[0].textContent = `All poets (${[...new Set(outlierPoemsCache.map(poem => poem.author))].length})`;
-      }
-      return outlierPoemsCache;
-    }
-
-    function filterOutlierPoems(resetPage) {
-      if (resetPage !== false) outlierPoemsVisible = OUTLIER_POEMS_PAGE_SIZE;
-      const results = document.getElementById('outlierPoemResults');
-      const count = document.getElementById('outlierPoemCount');
-      const more = document.getElementById('outlierPoemMore');
-      if (!results || !count) return;
-      const poems = getOutlierPoems();
-      const author = document.getElementById('outlierPoemAuthor')?.value || '';
-      const status = document.getElementById('outlierPoemStatus')?.value || 'either';
-      const query = (document.getElementById('outlierPoemSearch')?.value || '').trim().toLocaleLowerCase();
-      const filtered = poems.filter(poem => {
-        if (author && poem.author !== author) return false;
-        if (status === 'outlier' && !poem.outlier) return false;
-        if (status === 'abstained' && !poem.abstained) return false;
-        if (status === 'both' && !(poem.outlier && poem.abstained)) return false;
-        return !query || `${poem.title || ''} ${poem.book || ''}`.toLocaleLowerCase().includes(query);
-      });
-      const visible = filtered.slice(0, outlierPoemsVisible);
-      results.replaceChildren();
-      visible.forEach(poem => {
-        const card = document.createElement('article');
-        card.className = 'detm-poem-profile-card';
-        const heading = document.createElement('div');
-        heading.className = 'detm-poem-profile-heading';
-        const title = document.createElement('strong');
-        title.textContent = poem.title || 'Untitled';
-        const metadata = document.createElement('div');
-        metadata.className = 'detm-poem-profile-meta';
-        metadata.textContent = [poem.author, poem.book, poem.year || poem.decade].filter(Boolean).join(' · ');
-        heading.append(title, metadata);
-        card.appendChild(heading);
-        const statuses = document.createElement('div');
-        statuses.className = 'detm-poem-profile-meta';
-        statuses.textContent = [poem.outlier ? 'Residual HDBSCAN outlier' : '', poem.abstained ? 'High theme abstention' : ''].filter(Boolean).join(' · ');
-        statuses.style.color = '#fbbf24';
-        card.appendChild(statuses);
-        const assignment = [poem.macro, poem.facet].filter(Boolean).join(' · ');
-        if (assignment) {
-          const detail = document.createElement('div');
-          detail.className = 'detm-poem-profile-meta';
-          detail.textContent = `Primary assignment: ${assignment}`;
-          card.appendChild(detail);
-        }
-        results.appendChild(card);
-      });
-      count.textContent = `Showing ${visible.length.toLocaleString()} of ${filtered.length.toLocaleString()} poems`;
-      if (more) more.style.display = visible.length < filtered.length ? 'block' : 'none';
-    }
-
-    function showMoreOutlierPoems() {
-      outlierPoemsVisible += OUTLIER_POEMS_PAGE_SIZE;
-      filterOutlierPoems(false);
     }
 
     function switchDetmSubTab(tabKey, btn) {
