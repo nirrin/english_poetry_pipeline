@@ -18,6 +18,7 @@ Presents:
    - Operational parameters table and I/O specifications
    - Comparative 6-card matrix grid view toggle
 3. Interactive Results Exploration Center with live sub-tabs:
+   - Per-Poem Topic Profiles: word-count-weighted top-five posterior probabilities with author filtering
    - Sub-Tab A: Author-Macro-Averaged Decadal Topic Prevalence (with direct link to dedicated full-page interactive graph)
    - Sub-Tab B: Grounded Topic Inspection Cards Gallery (all 30 canonical topics; dropping the word "Motif")
    - Sub-Tab C: Intra-Topic Lexical Drift Heatmaps (beta_{k,t}(w) register transitions)
@@ -34,6 +35,7 @@ import logging
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+import numpy as np
 import pandas as pd
 
 from src.detm.visualization import DETM_TOPIC_NAMES
@@ -62,6 +64,7 @@ def compute_detm_payload() -> Dict[str, Any]:
             "num_authors": 89,
         },
         "cards": [],
+        "poem_profiles": [],
         "author_audit": [],
         "author_census": {},
         "multi_arcs": {},
@@ -79,6 +82,45 @@ def compute_detm_payload() -> Dict[str, Any]:
                 payload["metrics"].update(loaded_metrics)
         except Exception as e:
             logger.warning("Could not load D-ETM metrics: %s", e)
+
+    # Re-aggregate chunk-level posterior topic proportions into one mixture per poem.
+    theta_path = DEFAULT_RUN_DIR / "theta_chunks.npy"
+    metadata_path = DETM_DATA_DIR / "detm_chunk_metadata.parquet"
+    if theta_path.exists() and metadata_path.exists():
+        try:
+            theta = np.load(theta_path, mmap_mode="r")
+            metadata = pd.read_parquet(metadata_path).reset_index(drop=True)
+            if len(metadata) != theta.shape[0]:
+                raise ValueError(
+                    f"Chunk metadata rows ({len(metadata)}) do not match theta rows ({theta.shape[0]})"
+                )
+            poem_profiles = []
+            for poem_id, positions in metadata.groupby("poem_id", sort=False).indices.items():
+                chunk_rows = metadata.iloc[positions]
+                weights = pd.to_numeric(chunk_rows["word_count"], errors="coerce").fillna(0).to_numpy(dtype=float)
+                if weights.sum() <= 0:
+                    weights = np.ones(len(positions), dtype=float)
+                poem_theta = np.average(np.asarray(theta[positions]), axis=0, weights=weights)
+                top_topic_ids = np.argsort(poem_theta)[::-1][:5]
+                record = chunk_rows.iloc[0]
+                poem_profiles.append({
+                    "author": str(record.get("author", "")),
+                    "title": str(record.get("poem_title", "Untitled")),
+                    "book": str(record.get("title", "")),
+                    "year": str(record.get("poem_first_publication_year", "")),
+                    "topics": [
+                        {
+                            "name": DETM_TOPIC_NAMES.get(int(topic_id), f"Topic {int(topic_id) + 1:02d}"),
+                            "probability": round(float(poem_theta[topic_id]), 5),
+                        }
+                        for topic_id in top_topic_ids
+                    ],
+                })
+            poem_profiles.sort(key=lambda item: (item["author"].casefold(), item["title"].casefold()))
+            payload["poem_profiles"] = poem_profiles
+            logger.info("Loaded D-ETM top-five topic mixtures for %d poems.", len(poem_profiles))
+        except Exception as e:
+            logger.warning("Could not load D-ETM poem-level topic mixtures: %s", e)
 
     # 2. Load Topic Inspection Cards
     cards_path = DETM_OUTPUT_DIR / "topic_inspection_cards.json"
@@ -1426,8 +1468,14 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
     author_audit = payload.get("author_audit", [])
     author_census = payload.get("author_census", {})
     multi_arcs = payload.get("multi_arcs", {})
+    poem_profiles = payload.get("poem_profiles", [])
     cv_report = payload.get("cross_validation", {})
     svgs = payload.get("svgs", {})
+    poem_profile_authors = sorted({item.get("author", "") for item in poem_profiles if item.get("author")})
+    poem_profile_author_options = "".join(
+        f'<option value="{html.escape(author, quote=True)}">{html.escape(author)}</option>'
+        for author in poem_profile_authors
+    )
 
     cv_stats = cv_report.get("cross_validation", {}).get("summary_statistics", {})
     cv_stability = cv_report.get("multi_seed_stability", {})
@@ -2428,6 +2476,9 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
           <button class="tab-btn detm-view-btn" id="detm-btn-outliers" onclick="switchDetmSubView('outliers', this)">
             <span>📊</span> Outlier &amp; Abstention Diagnostics <span class="badge" style="font-size:10.5px; background:rgba(255,255,255,0.08); padding:1px 6px; border-radius:8px;">4 Eras &bull; 89 Authors</span>
           </button>
+          <button class="tab-btn detm-view-btn" id="detm-btn-poem-profiles" onclick="switchDetmSubView('poem-profiles', this)">
+            <span>🎼</span> Poem Topic Profiles <span class="badge" style="font-size:10.5px; background:rgba(255,255,255,0.08); padding:1px 6px; border-radius:8px;">Top 5</span>
+          </button>
         </div>
         <div style="font-size:11.5px; color:var(--text-dim);">
           Intrinsic Diachronic Engine: Continuous Gaussian Random Walk &bull; Dynamic Variational Inference
@@ -2809,6 +2860,35 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
           </div>
         </div>
       </div>
+
+      <!-- VIEW 5: MULTI-TOPIC POEM PROFILES -->
+      <div id="detm-view-poem-profiles" class="detm-view" style="display:none;">
+        <div class="detm-container">
+          <div class="detm-wrapper">
+            <div class="hero-header detm-hero" style="padding:22px 28px;">
+              <div class="pretitle">D-ETM POSTERIOR MIXTURES &bull; {len(poem_profiles):,} MODELED POEMS &bull; {len(poem_profile_authors):,} AUTHORS</div>
+              <div class="title-row"><h2 style="font-size:24px; color:#fff; margin:4px 0;">Top Five Topic Probabilities per Poem</h2></div>
+              <p class="subtitle" style="font-size:13px; max-width:1100px;">
+                D-ETM assigns a probability distribution over 30 topics to each modeled chunk, so a poem can express several themes. For multi-chunk poems, chunk distributions are combined using chunk word-count weights. The values below are each topic's probability in the full 30-topic mixture; the five displayed values are not renormalized.
+                This view includes poems retained by D-ETM preprocessing ({len(poem_profiles):,} poems), and lets you filter them by author.
+              </p>
+            </div>
+            <div class="detm-panel-box info-card" style="margin-top:14px;">
+              <div class="detm-poem-profile-toolbar">
+                <label for="detmPoemProfileAuthor"><strong>Filter by author</strong></label>
+                <select id="detmPoemProfileAuthor" class="detm-poem-picker" onchange="filterDetmPoemProfiles(true)">
+                  <option value="">All authors ({len(poem_profile_authors)})</option>
+                  {poem_profile_author_options}
+                </select>
+                <input type="search" id="detmPoemProfileSearch" class="detm-search-input" placeholder="Search poem title or book..." oninput="filterDetmPoemProfiles(true)">
+                <span id="detmPoemProfileCount" class="detm-cards-count">Loading poem profiles...</span>
+              </div>
+              <div id="detmPoemProfileResults" class="detm-poem-profile-grid" aria-live="polite"></div>
+              <button type="button" id="detmPoemProfileMore" class="nav-btn" onclick="showMoreDetmPoemProfiles()" style="display:none; margin:16px auto 0;">Show more poems</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- EMBEDDED JSON DATA FOR CLIENT-SIDE INTERACTIVITY -->
@@ -2820,6 +2900,9 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
     </script>
     <script id="detm-outlier-diagnostics-json" type="application/json">
       {json.dumps(outlier_diag)}
+    </script>
+    <script id="detm-poem-profiles-json" type="application/json">
+      {json.dumps(poem_profiles, ensure_ascii=False).replace("<", "\\u003c")}
     </script>
     """
 
@@ -3739,6 +3822,73 @@ def get_detm_tab_css() -> str:
       display: block;
     }
 
+    .detm-poem-profile-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .detm-poem-profile-toolbar select { min-width: 250px; }
+    .detm-poem-profile-toolbar input { flex: 1 1 240px; }
+    .detm-poem-profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr));
+      gap: 12px;
+    }
+    .detm-poem-profile-card {
+      min-width: 0;
+      padding: 13px 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: rgba(8, 13, 25, 0.72);
+    }
+    .detm-poem-profile-heading { margin-bottom: 10px; }
+    .detm-poem-profile-heading strong {
+      display: block;
+      color: #f8fafc;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .detm-poem-profile-meta {
+      margin-top: 3px;
+      color: var(--text-dim);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .detm-poem-topic-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 74px 48px;
+      gap: 8px;
+      align-items: center;
+      margin-top: 7px;
+    }
+    .detm-poem-topic-name {
+      overflow: hidden;
+      color: #cbd5e1;
+      font-size: 10.5px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .detm-poem-topic-track {
+      height: 6px;
+      overflow: hidden;
+      border-radius: 5px;
+      background: rgba(148, 163, 184, 0.16);
+    }
+    .detm-poem-topic-bar {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #8b5cf6, #38bdf8);
+    }
+    .detm-poem-topic-probability {
+      color: #e2e8f0;
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
     /* Dual-Perspective Trajectory Toolbar & Views */
     .detm-perspective-toolbar {
       display: flex;
@@ -4596,7 +4746,7 @@ def get_detm_tab_js() -> str:
         if (b) b.classList.add('active');
       }
 
-      const views = ['pipeline', 'topics', 'epics', 'outliers'];
+      const views = ['pipeline', 'topics', 'epics', 'outliers', 'poem-profiles'];
       views.forEach(v => {
         const el = document.getElementById('detm-view-' + v);
         if (el) {
@@ -4617,9 +4767,90 @@ def get_detm_tab_js() -> str:
         if (typeof initMultiPoemExplorer === 'function') initMultiPoemExplorer();
       } else if (viewKey === 'outliers') {
         if (typeof filterOutlierAuthorsTable === 'function') filterOutlierAuthorsTable();
+      } else if (viewKey === 'poem-profiles') {
+        filterDetmPoemProfiles(true);
       }
     }
     const switchDetmView = switchDetmSubView;
+
+    let detmPoemProfilesCache = null;
+    let detmPoemProfilesVisible = 60;
+    const DETM_POEM_PROFILES_PAGE_SIZE = 60;
+
+    function getDetmPoemProfiles() {
+      if (detmPoemProfilesCache) return detmPoemProfilesCache;
+      const source = document.getElementById('detm-poem-profiles-json');
+      if (!source) return [];
+      try {
+        detmPoemProfilesCache = JSON.parse(source.textContent || '[]');
+      } catch (error) {
+        console.error('Could not read D-ETM poem profiles:', error);
+        detmPoemProfilesCache = [];
+      }
+      return detmPoemProfilesCache;
+    }
+
+    function filterDetmPoemProfiles(resetPage) {
+      if (resetPage !== false) detmPoemProfilesVisible = DETM_POEM_PROFILES_PAGE_SIZE;
+      const results = document.getElementById('detmPoemProfileResults');
+      const count = document.getElementById('detmPoemProfileCount');
+      const more = document.getElementById('detmPoemProfileMore');
+      if (!results || !count) return;
+
+      const author = document.getElementById('detmPoemProfileAuthor')?.value || '';
+      const query = (document.getElementById('detmPoemProfileSearch')?.value || '').trim().toLocaleLowerCase();
+      const filtered = getDetmPoemProfiles().filter(poem => {
+        if (author && poem.author !== author) return false;
+        if (!query) return true;
+        return `${poem.title || ''} ${poem.book || ''}`.toLocaleLowerCase().includes(query);
+      });
+
+      const visible = filtered.slice(0, detmPoemProfilesVisible);
+      results.replaceChildren();
+      visible.forEach(poem => {
+        const card = document.createElement('article');
+        card.className = 'detm-poem-profile-card';
+
+        const heading = document.createElement('div');
+        heading.className = 'detm-poem-profile-heading';
+        const title = document.createElement('strong');
+        title.textContent = poem.title || 'Untitled';
+        const metadata = document.createElement('div');
+        metadata.className = 'detm-poem-profile-meta';
+        metadata.textContent = [poem.author, poem.book, poem.year].filter(Boolean).join(' · ');
+        heading.append(title, metadata);
+        card.appendChild(heading);
+
+        (poem.topics || []).forEach(topic => {
+          const row = document.createElement('div');
+          row.className = 'detm-poem-topic-row';
+          const label = document.createElement('span');
+          label.className = 'detm-poem-topic-name';
+          label.textContent = topic.name;
+          const track = document.createElement('span');
+          track.className = 'detm-poem-topic-track';
+          const bar = document.createElement('span');
+          bar.className = 'detm-poem-topic-bar';
+          const probability = Math.max(0, Math.min(1, Number(topic.probability) || 0));
+          bar.style.width = `${probability * 100}%`;
+          track.appendChild(bar);
+          const value = document.createElement('span');
+          value.className = 'detm-poem-topic-probability';
+          value.textContent = `${(probability * 100).toFixed(1)}%`;
+          row.append(label, track, value);
+          card.appendChild(row);
+        });
+        results.appendChild(card);
+      });
+
+      count.textContent = `Showing ${visible.length.toLocaleString()} of ${filtered.length.toLocaleString()} modeled poems`;
+      if (more) more.style.display = visible.length < filtered.length ? 'block' : 'none';
+    }
+
+    function showMoreDetmPoemProfiles() {
+      detmPoemProfilesVisible += DETM_POEM_PROFILES_PAGE_SIZE;
+      filterDetmPoemProfiles(false);
+    }
 
     function switchDetmSubTab(tabKey, btn) {
       document.querySelectorAll('.detm-subnav-btn').forEach(b => b.classList.remove('active'));
