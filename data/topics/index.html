@@ -77816,7 +77816,9 @@ Entropy: 3.53 bits</title>
       const author = document.getElementById('detmPoemProfileAuthor')?.value || '';
       const status = document.getElementById('detmPoemProfileStatus')?.value || 'all';
       const query = (document.getElementById('detmPoemProfileSearch')?.value || '').trim().toLocaleLowerCase();
-      const filtered = getDetmPoemProfiles().filter(poem => {
+      const allProfiles = getDetmPoemProfiles();
+      const poetTotal = author ? allProfiles.filter(poem => poem.author === author).length : allProfiles.length;
+      const filtered = allProfiles.filter(poem => {
         if (author && poem.author !== author) return false;
         if (status === 'outlier' && !poem.outlier) return false;
         if (status === 'abstained' && !poem.abstained) return false;
@@ -77875,7 +77877,9 @@ Entropy: 3.53 bits</title>
         results.appendChild(card);
       });
 
-      count.textContent = `Showing ${visible.length.toLocaleString()} of ${filtered.length.toLocaleString()} modeled poems`;
+      const poetShare = poetTotal ? (filtered.length / poetTotal * 100).toFixed(1) : '0.0';
+      const denominatorLabel = author ? `${author}'s` : 'all';
+      count.textContent = `Showing ${visible.length.toLocaleString()} of ${filtered.length.toLocaleString()} filtered poems (${poetShare}% of ${denominatorLabel} ${poetTotal.toLocaleString()} modeled poems)`;
       if (more) more.style.display = visible.length < filtered.length ? 'block' : 'none';
     }
 
