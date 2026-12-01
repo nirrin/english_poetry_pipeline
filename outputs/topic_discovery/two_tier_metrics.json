@@ -43,7 +43,7 @@
       },
       {
         "pillar_id": 1,
-        "title": "Dialect, Oral Ballad & Vernacular Speech",
+        "title": "Comic Narrative and Character",
         "keywords": "Wen / Ave / Huh",
         "poems": 669,
         "top_author": "Paul Laurence Dunbar",
@@ -54,7 +54,7 @@
       },
       {
         "pillar_id": 2,
-        "title": "Classical Myth & Legendary Drama",
+        "title": "Popular Speech and Oral Verse",
         "keywords": "Pro / Beatrice / Cyclops",
         "poems": 753,
         "top_author": "Felicia Hemans",
@@ -65,7 +65,7 @@
       },
       {
         "pillar_id": 3,
-        "title": "Faith, Mortality & Spiritual Reflection",
+        "title": "Myth and Legendary Narrative",
         "keywords": "Poverty / Moses / Grave",
         "poems": 1210,
         "top_author": "Emily Dickinson",
@@ -76,7 +76,7 @@
       },
       {
         "pillar_id": 4,
-        "title": "War, Abolition & American Liberty",
+        "title": "Faith and Moral Reflection",
         "keywords": "Elm / Freedoms / Spoon River",
         "poems": 685,
         "top_author": "John Greenleaf Whittier",
@@ -87,7 +87,7 @@
       },
       {
         "pillar_id": 5,
-        "title": "Romantic Love & Domestic Relations",
+        "title": "War, Freedom, and Justice",
         "keywords": "Star / Osseo / Sleep",
         "poems": 840,
         "top_author": "Emily Dickinson",
@@ -98,7 +98,7 @@
       },
       {
         "pillar_id": 6,
-        "title": "Song, Music & Lament",
+        "title": "Night and Dream Imagery",
         "keywords": "Bird / Bee / Nest",
         "poems": 478,
         "top_author": "Emily Dickinson",
@@ -109,7 +109,7 @@
       },
       {
         "pillar_id": 7,
-        "title": "Sonnets & Poetic Art",
+        "title": "Animal Life and Nature",
         "keywords": "Spring / Marmion / Laura",
         "poems": 947,
         "top_author": "Emily Dickinson",
@@ -120,7 +120,7 @@
       },
       {
         "pillar_id": 8,
-        "title": "Flowers, Gardens & Natural Imagery",
+        "title": "Nature and Seasonal Change",
         "keywords": "Baby / Roses / Loves",
         "poems": 1053,
         "top_author": "Emily Dickinson",
@@ -131,7 +131,7 @@
       },
       {
         "pillar_id": 9,
-        "title": "Night, Stars & Dream",
+        "title": "Love and Domestic Relations",
         "keywords": "Song / Sorrow / Bird",
         "poems": 1025,
         "top_author": "Felicia Hemans",
@@ -142,7 +142,7 @@
       },
       {
         "pillar_id": 10,
-        "title": "Seasons, Weather & Landscape",
+        "title": "Song and Emotional Lyric",
         "keywords": "Sonnet / Dante / Poets",
         "poems": 219,
         "top_author": "Felicia Hemans",
@@ -153,7 +153,7 @@
       },
       {
         "pillar_id": 11,
-        "title": "Birds, Nests & Avian Life",
+        "title": "Poetic Form and Craft",
         "keywords": "Bells / Peter / Clotilde",
         "poems": 266,
         "top_author": "Emily Dickinson",
@@ -164,7 +164,7 @@
       },
       {
         "pillar_id": 12,
-        "title": "Sea Voyages & Maritime Life",
+        "title": "Sound and Communal Memory",
         "keywords": "Sea / Ship / Sail",
         "poems": 697,
         "top_author": "Emily Dickinson",
@@ -719,7 +719,7 @@
   "macro_pillars": [
     {
       "macro_id": 0,
-      "macro_title": "Victorian Nonsense, Limericks & Comic Verse",
+      "macro_title": "Comic Narrative and Character",
       "macro_keywords_summary": "Person / Papa / Young Lady",
       "poem_count": 725,
       "percentage": 6.41,
@@ -733,7 +733,7 @@
     },
     {
       "macro_id": 1,
-      "macro_title": "Dialect, Oral Ballad & Vernacular Speech",
+      "macro_title": "Popular Speech and Oral Verse",
       "macro_keywords_summary": "Wen / Ave / Huh",
       "poem_count": 669,
       "percentage": 5.92,
@@ -747,7 +747,7 @@
     },
     {
       "macro_id": 2,
-      "macro_title": "Classical Myth & Legendary Drama",
+      "macro_title": "Myth and Legendary Narrative",
       "macro_keywords_summary": "Pro / Beatrice / Cyclops",
       "poem_count": 753,
       "percentage": 6.66,
@@ -761,7 +761,7 @@
     },
     {
       "macro_id": 3,
-      "macro_title": "Faith, Mortality & Spiritual Reflection",
+      "macro_title": "Faith and Moral Reflection",
       "macro_keywords_summary": "Poverty / Moses / Grave",
       "poem_count": 1210,
       "percentage": 10.7,
@@ -775,7 +775,7 @@
     },
     {
       "macro_id": 4,
-      "macro_title": "War, Abolition & American Liberty",
+      "macro_title": "War, Freedom, and Justice",
       "macro_keywords_summary": "Elm / Freedoms / Spoon River",
       "poem_count": 685,
       "percentage": 6.06,
@@ -789,7 +789,7 @@
     },
     {
       "macro_id": 5,
-      "macro_title": "Romantic Love & Domestic Relations",
+      "macro_title": "Night and Dream Imagery",
       "macro_keywords_summary": "Star / Osseo / Sleep",
       "poem_count": 840,
       "percentage": 7.43,
@@ -803,7 +803,7 @@
     },
     {
       "macro_id": 6,
-      "macro_title": "Song, Music & Lament",
+      "macro_title": "Animal Life and Nature",
       "macro_keywords_summary": "Bird / Bee / Nest",
       "poem_count": 478,
       "percentage": 4.23,
@@ -817,7 +817,7 @@
     },
     {
       "macro_id": 7,
-      "macro_title": "Sonnets & Poetic Art",
+      "macro_title": "Nature and Seasonal Change",
       "macro_keywords_summary": "Spring / Marmion / Laura",
       "poem_count": 947,
       "percentage": 8.37,
@@ -831,7 +831,7 @@
     },
     {
       "macro_id": 8,
-      "macro_title": "Flowers, Gardens & Natural Imagery",
+      "macro_title": "Love and Domestic Relations",
       "macro_keywords_summary": "Baby / Roses / Loves",
       "poem_count": 1053,
       "percentage": 9.31,
@@ -845,7 +845,7 @@
     },
     {
       "macro_id": 9,
-      "macro_title": "Night, Stars & Dream",
+      "macro_title": "Song and Emotional Lyric",
       "macro_keywords_summary": "Song / Sorrow / Bird",
       "poem_count": 1025,
       "percentage": 9.06,
@@ -859,7 +859,7 @@
     },
     {
       "macro_id": 10,
-      "macro_title": "Seasons, Weather & Landscape",
+      "macro_title": "Poetic Form and Craft",
       "macro_keywords_summary": "Sonnet / Dante / Poets",
       "poem_count": 219,
       "percentage": 1.94,
@@ -873,7 +873,7 @@
     },
     {
       "macro_id": 11,
-      "macro_title": "Birds, Nests & Avian Life",
+      "macro_title": "Sound and Communal Memory",
       "macro_keywords_summary": "Bells / Peter / Clotilde",
       "poem_count": 266,
       "percentage": 2.35,
@@ -887,7 +887,7 @@
     },
     {
       "macro_id": 12,
-      "macro_title": "Sea Voyages & Maritime Life",
+      "macro_title": "Seafaring and Maritime Life",
       "macro_keywords_summary": "Sea / Ship / Sail",
       "poem_count": 697,
       "percentage": 6.16,

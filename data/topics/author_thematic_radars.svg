@@ -24,50 +24,50 @@
 <circle cx="550" cy="520" r="380.0" class="grid-circle"/>
 <text x="556" y="152.0" fill="#64748B" font-size="10" font-weight="600">40%</text>
 <line x1="550" y1="520" x2="550.0" y2="140.0" class="spoke" data-macro-id="0"/>
-<text x="550.0" y="102.0" class="axis-label" data-macro-id="0">M0: Victorian Nonsense</text>
+<text x="550.0" y="102.0" class="axis-label" data-macro-id="0">M0: Comic Narrative and Character</text>
 <line x1="550" y1="520" x2="726.6" y2="183.5" class="spoke" data-macro-id="1"/>
-<text x="744.3" y="149.9" class="axis-label" data-macro-id="1">M1: Dialect</text>
+<text x="744.3" y="149.9" class="axis-label" data-macro-id="1">M1: Popular Speech and Oral Verse</text>
 <line x1="550" y1="520" x2="862.7" y2="304.1" class="spoke" data-macro-id="2"/>
-<text x="894.0" y="282.5" class="axis-label" data-macro-id="2">M2: Classical Myth</text>
+<text x="894.0" y="282.5" class="axis-label" data-macro-id="2">M2: Myth and Legendary Narrative</text>
 <line x1="550" y1="520" x2="927.2" y2="474.2" class="spoke" data-macro-id="3"/>
-<text x="965.0" y="469.6" class="axis-label" data-macro-id="3">M3: Faith</text>
+<text x="965.0" y="469.6" class="axis-label" data-macro-id="3">M3: Faith and Moral Reflection</text>
 <line x1="550" y1="520" x2="905.3" y2="654.7" class="spoke" data-macro-id="4"/>
 <text x="940.8" y="668.2" class="axis-label" data-macro-id="4">M4: War</text>
 <line x1="550" y1="520" x2="802.0" y2="804.4" class="spoke" data-macro-id="5"/>
-<text x="827.2" y="832.9" class="axis-label" data-macro-id="5">M5: Romantic Love</text>
+<text x="827.2" y="832.9" class="axis-label" data-macro-id="5">M5: Night and Dream Imagery</text>
 <line x1="550" y1="520" x2="640.9" y2="889.0" class="spoke" data-macro-id="6"/>
-<text x="650.0" y="925.9" class="axis-label" data-macro-id="6">M6: Song</text>
+<text x="650.0" y="925.9" class="axis-label" data-macro-id="6">M6: Animal Life and Nature</text>
 <line x1="550" y1="520" x2="459.1" y2="889.0" class="spoke" data-macro-id="7"/>
-<text x="450.0" y="925.9" class="axis-label" data-macro-id="7">M7: Sonnets</text>
+<text x="450.0" y="925.9" class="axis-label" data-macro-id="7">M7: Nature and Seasonal Change</text>
 <line x1="550" y1="520" x2="298.0" y2="804.4" class="spoke" data-macro-id="8"/>
-<text x="272.8" y="832.9" class="axis-label" data-macro-id="8">M8: Flowers</text>
+<text x="272.8" y="832.9" class="axis-label" data-macro-id="8">M8: Love and Domestic Relations</text>
 <line x1="550" y1="520" x2="194.7" y2="654.7" class="spoke" data-macro-id="9"/>
-<text x="159.2" y="668.2" class="axis-label" data-macro-id="9">M9: Night</text>
+<text x="159.2" y="668.2" class="axis-label" data-macro-id="9">M9: Song and Emotional Lyric</text>
 <line x1="550" y1="520" x2="172.8" y2="474.2" class="spoke" data-macro-id="10"/>
-<text x="135.0" y="469.6" class="axis-label" data-macro-id="10">M10: Seasons</text>
+<text x="135.0" y="469.6" class="axis-label" data-macro-id="10">M10: Poetic Form and Craft</text>
 <line x1="550" y1="520" x2="237.3" y2="304.1" class="spoke" data-macro-id="11"/>
-<text x="206.0" y="282.5" class="axis-label" data-macro-id="11">M11: Birds</text>
+<text x="206.0" y="282.5" class="axis-label" data-macro-id="11">M11: Sound and Communal Memory</text>
 <line x1="550" y1="520" x2="373.4" y2="183.5" class="spoke" data-macro-id="12"/>
-<text x="355.7" y="149.9" class="axis-label" data-macro-id="12">M12: Sea Voyages</text>
+<text x="355.7" y="149.9" class="axis-label" data-macro-id="12">M12: Seafaring and Maritime Life</text>
 <g id="radar-polygons-group">
 <polygon id="radar-poly-walt_whitman" points="550.0,475.0 573.5,475.2 593.2,490.2 654.8,507.3 716.1,583.0 600.3,576.8 560.5,562.4 534.3,583.6 520.0,553.9 496.7,540.2 495.8,513.4 499.2,484.9 496.7,418.5" fill="#10B981" stroke="#10B981" class="radar-polygon radar-archetype">
   <title>Walt Whitman (Universalist)
-Peak: War, Abolition &amp; American Liberty (18.7%)
+Peak: War, Freedom, and Justice (18.7%)
 Entropy: 3.55 bits</title>
 </polygon>
 <polygon id="radar-poly-sara_teasdale" points="550.0,487.0 562.7,495.8 574.2,503.3 607.5,513.0 569.0,527.2 638.7,620.1 569.1,597.5 527.5,611.3 467.7,612.9 448.6,558.4 488.5,512.5 487.9,477.2 501.5,427.6" fill="#38BDF8" stroke="#38BDF8" class="radar-polygon radar-archetype">
   <title>Sara Teasdale (Pure Lyricist)
-Peak: Romantic Love &amp; Domestic Relations (14.1%)
+Peak: Night and Dream Imagery (14.1%)
 Entropy: 3.50 bits</title>
 </polygon>
 <polygon id="radar-poly-paul_laurence_dunbar" points="550.0,461.3 637.6,353.1 575.9,502.1 604.1,513.4 609.7,542.6 595.9,571.8 563.4,574.5 534.4,583.5 480.6,598.3 478.4,547.2 502.3,514.2 496.8,483.3 518.2,459.4" fill="#F59E0B" stroke="#F59E0B" class="radar-polygon radar-archetype">
   <title>Paul Laurence Dunbar (Dialect)
-Peak: Dialect, Oral Ballad &amp; Vernacular Speech (19.8%)
+Peak: Popular Speech and Oral Verse (19.8%)
 Entropy: 3.55 bits</title>
 </polygon>
 <polygon id="radar-poly-emily_dickinson" points="550.0,440.3 573.3,475.7 592.4,490.8 713.0,500.2 603.7,540.3 602.2,578.9 577.9,633.3 535.3,579.7 502.6,573.5 512.8,534.1 492.0,513.0 504.7,488.8 519.4,461.7" fill="#EC4899" stroke="#EC4899" class="radar-polygon radar-archetype">
   <title>Emily Dickinson (Pithy Persona)
-Peak: Faith, Mortality &amp; Spiritual Reflection (17.3%)
+Peak: Faith and Moral Reflection (17.3%)
 Entropy: 3.58 bits</title>
 </polygon>
 <polygon id="radar-poly-dynamic" points="" fill="#38BDF8" stroke="#38BDF8" stroke-width="3.5" class="radar-polygon" style="display: none; fill-opacity: 0.35; filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.8));">
