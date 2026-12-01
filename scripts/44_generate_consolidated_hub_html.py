@@ -5556,9 +5556,12 @@ def generate_consolidated_hub() -> None:
           </div>
           <section class="info-card" style="margin-top:14px; flex:0 0 auto;">
             <div class="card-title"><span>Review Poem-Level Soft HDBSCAN Memberships</span><span class="card-badge">{soft_review_data.get('n_poems', 0):,} poems &bull; {soft_review_data.get('n_facets', 0):,} facets</span></div>
-            <p class="prose" style="font-size:12px; line-height:1.55; margin:8px 0 12px;">Scores are HDBSCAN membership strengths for this fitted corpus, merged to the final Two-Tier facet IDs. They are not row-normalized probabilities. The initial topic threshold is {float(soft_review_data.get('membership_threshold', 0.15)):.2f}; {int(soft_review_data.get('summary', {}).get('multi_topic', 0)):,} poems currently clear that threshold for multiple facets. The initial abstention cutoff is {float(soft_review_data.get('minimum_confidence', 0.05)):.2f}. Adjust these controls to review how multi-topic and abstained results change. A check mark means the facet clears the selected topic threshold; cards show the top five facets, row total, and top-two margin.</p>
+            <p class="prose" style="font-size:12px; line-height:1.55; margin:8px 0 12px;">Stanza/chunk-level HDBSCAN membership strengths are merged to the final Two-Tier facet IDs, then aggregated by poem. Long stanzas are split into non-overlapping safe-size segments and weighted by word count. The scores are not row-normalized probabilities. Weighted mean uses stanza word counts; unweighted mean gives each stanza equal weight; max pooling keeps a theme that peaks in any stanza. Initial topic threshold: {float(soft_review_data.get('membership_threshold', 0.15)):.2f}; weighted mean currently yields {int(soft_review_data.get('summary', {}).get('multi_topic', 0)):,} poems with multiple facets above threshold. Adjust the aggregation and confidence controls to compare results. A check mark means the facet clears the selected topic threshold; cards show the top five facets, row total, and top-two margin.</p>
             <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
               <select id="softReviewAuthor" class="detm-poem-picker" onchange="filterSoftMembershipReview(true)" aria-label="Filter by poet"><option value="">All poets</option></select>
+              <select id="softReviewAggregation" class="detm-poem-picker" onchange="filterSoftMembershipReview(true)" aria-label="Stanza aggregation method">
+                <option value="weighted_mean">Length-weighted mean</option><option value="mean">Unweighted mean</option><option value="max">Max pooling</option>
+              </select>
               <select id="softReviewStatus" class="detm-poem-picker" onchange="filterSoftMembershipReview(true)" aria-label="Filter by review status">
                 <option value="all">All poems</option><option value="multi">Multiple soft topics</option><option value="abstained">Soft-abstained</option><option value="ambiguous">Ambiguous boundary</option><option value="outlier">Residual HDBSCAN outliers</option>
               </select>
@@ -6176,6 +6179,7 @@ def generate_consolidated_hub() -> None:
       const more = document.getElementById('softReviewMore');
       if (!results || !count) return;
       const author = document.getElementById('softReviewAuthor')?.value || '';
+      const aggregation = document.getElementById('softReviewAggregation')?.value || 'weighted_mean';
       const status = document.getElementById('softReviewStatus')?.value || 'all';
       const query = (document.getElementById('softReviewSearch')?.value || '').trim().toLocaleLowerCase();
       const threshold = Math.max(0, Math.min(1, Number(document.getElementById('softReviewThreshold')?.value) || 0));
@@ -6183,7 +6187,8 @@ def generate_consolidated_hub() -> None:
       const reviewMargin = Math.max(0, Math.min(1, Number(document.getElementById('softReviewMargin')?.value) || 0));
       const poems = getSoftMembershipReview();
       const scored = poems.map(poem => {{
-        const scores = Array.isArray(poem.membership_scores) ? poem.membership_scores : [];
+        const scoreMethods = poem.membership_scores_by_method || {{}};
+        const scores = Array.isArray(scoreMethods[aggregation]) ? scoreMethods[aggregation] : [];
         const order = scores.map((score, idx) => idx).sort((a, b) => scores[b] - scores[a]);
         const maxScore = order.length ? Number(scores[order[0]]) : 0;
         const secondScore = order.length > 1 ? Number(scores[order[1]]) : 0;

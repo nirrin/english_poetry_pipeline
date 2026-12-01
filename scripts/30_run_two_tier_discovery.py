@@ -14,9 +14,11 @@ Architecture (Alternative A):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import logging
 import os
+import re
 import time
 from collections import Counter
 from pathlib import Path
@@ -33,7 +35,12 @@ import torch
 from sentence_transformers import SentenceTransformer
 from umap import UMAP
 from hdbscan import HDBSCAN
-from src.soft_membership import membership_vectors_by_topic
+from src.soft_membership import (
+    aggregate_stanza_memberships,
+    map_membership_vectors_to_topics,
+    membership_vectors_by_topic,
+    membership_vectors_for_new_items,
+)
 from bertopic import BERTopic
 from bertopic.vectorizers import ClassTfidfTransformer
 from gensim.corpora import Dictionary
@@ -115,6 +122,64 @@ def extract_decade(year_str: str | None) -> str:
         dec = (y // 10) * 10
         return f"{dec}s"
     return "Unknown"
+
+
+def load_sentence_transformer(model_name: str, device: str) -> SentenceTransformer:
+    """Load the configured encoder from the local Hugging Face cache when available."""
+    model_source = model_name
+    cache_model_id = model_name
+    if "/" not in cache_model_id and not Path(cache_model_id).exists():
+        cache_model_id = f"sentence-transformers/{cache_model_id}"
+    if not Path(model_source).exists() and "/" in cache_model_id:
+        hub_cache = Path.home() / ".cache/huggingface/hub" / (
+            "models--" + cache_model_id.replace("/", "--")
+        )
+        revision_file = hub_cache / "refs/main"
+        if revision_file.exists():
+            local_snapshot = hub_cache / "snapshots" / revision_file.read_text(encoding="utf-8").strip()
+            if local_snapshot.is_dir():
+                model_source = str(local_snapshot)
+    if Path(model_source).is_dir():
+        os.environ.setdefault("HF_HUB_OFFLINE", "1")
+        return SentenceTransformer(model_source, device=device, trust_remote_code=True, local_files_only=True)
+    return SentenceTransformer(model_name, device=device, trust_remote_code=True)
+
+
+def stanza_units(poem_text: str, tokenizer, model_limit: int) -> list[tuple[str, int]]:
+    """Split a poem into blank-line stanzas; merge short headings and safe-split long stanzas."""
+    from src.embedding import split_chunks
+
+    paragraphs = [part.strip() for part in re.split(r"\n\s*\n+", str(poem_text or "")) if part.strip()]
+    merged: list[str] = []
+    carry: list[str] = []
+    for paragraph in paragraphs:
+        words = re.findall(r"\b\w+\b", paragraph)
+        lines = [line.strip() for line in paragraph.splitlines() if line.strip()]
+        heading = len(words) <= 10 and len(lines) <= 3 and all(line.upper() == line for line in lines)
+        if len(words) <= 2 or heading:
+            carry.append(paragraph)
+            continue
+        merged.append("\n".join(carry + [paragraph]) if carry else paragraph)
+        carry = []
+    if carry:
+        if merged:
+            merged[-1] = merged[-1] + "\n" + "\n".join(carry)
+        else:
+            merged = ["\n".join(carry)]
+
+    units: list[tuple[str, int]] = []
+    for stanza in merged or [str(poem_text or "")]:
+        chunks = split_chunks(
+            stanza,
+            tokenizer=tokenizer,
+            max_tokens=192,
+            overlap=0,
+            model_limit=model_limit,
+        )
+        for chunk in chunks:
+            word_count = max(1, len(re.findall(r"\b\w+\b", chunk.text)))
+            units.append((chunk.text, word_count))
+    return units or [(str(poem_text or ""), 1)]
 
 
 def facet_display_title(words: list[str], author_counts: pd.Series) -> str:
@@ -274,28 +339,7 @@ def main():
         embedding_model = None
     else:
         logger.info("Initializing SentenceTransformer('%s') on %s ...", embedding_model_name, args.device)
-        model_source = embedding_model_name
-        cache_model_id = embedding_model_name
-        if "/" not in cache_model_id and not Path(cache_model_id).exists():
-            cache_model_id = f"sentence-transformers/{cache_model_id}"
-        if not Path(model_source).exists() and "/" in cache_model_id:
-            hub_cache = Path.home() / ".cache/huggingface/hub" / (
-                "models--" + cache_model_id.replace("/", "--")
-            )
-            revision_file = hub_cache / "refs/main"
-            if revision_file.exists():
-                local_snapshot = hub_cache / "snapshots" / revision_file.read_text(encoding="utf-8").strip()
-                if local_snapshot.is_dir():
-                    model_source = str(local_snapshot)
-        if Path(model_source).is_dir():
-            os.environ.setdefault("HF_HUB_OFFLINE", "1")
-        try:
-            embedding_model = SentenceTransformer(
-                model_source, device=args.device, trust_remote_code=True, local_files_only=True
-            )
-        except OSError:
-            logger.warning("Embedding model is not fully cached locally; retrying via the configured model source.")
-            embedding_model = SentenceTransformer(embedding_model_name, device=args.device, trust_remote_code=True)
+        embedding_model = load_sentence_transformer(embedding_model_name, args.device)
         # Respect the selected model's positional-embedding limit. Jina-v3
         # supports long poem contexts; MiniLM is capped at 512 tokens.
         embedding_model.max_seq_length = min(8192, int(embedding_model.max_seq_length))
@@ -421,6 +465,7 @@ def main():
         detailed_topics,
         active_facet_ids,
     )
+    fitted_poem_membership_scores = soft_membership_scores.copy()
     logger.info(
         "Computed poem-level soft memberships: %s rows × %s final facets (threshold=%.2f, min confidence=%.2f).",
         soft_membership_scores.shape[0], soft_membership_scores.shape[1],
@@ -438,12 +483,110 @@ def main():
         member_authors = df.iloc[member_rows]["author"].value_counts()
         facet_labels[fid] = facet_display_title(words, member_authors)
 
+    # Predict each stanza/chunk against the fitted HDBSCAN model, then aggregate to poems.
+    if embedding_model is None:
+        embedding_model = load_sentence_transformer(embedding_model_name, args.device)
+    embedding_model.max_seq_length = min(8192, int(embedding_model.max_seq_length))
+    stanza_texts: list[str] = []
+    stanza_poem_ids: list[str] = []
+    stanza_lengths: list[int] = []
+    for _, poem in df.iterrows():
+        poem_units = stanza_units(
+            poem.get("poem_text", ""),
+            tokenizer=embedding_model.tokenizer,
+            model_limit=int(embedding_model.max_seq_length),
+        )
+        poem_id = str(poem.get("poem_id", ""))
+        for stanza_text, stanza_length in poem_units:
+            stanza_texts.append(stanza_text)
+            stanza_poem_ids.append(poem_id)
+            stanza_lengths.append(stanza_length)
+    logger.info("Segmented %d poems into %d stanza/chunk items for soft-membership prediction.", len(df), len(stanza_texts))
+
+    stanza_hash = hashlib.sha256()
+    for poem_id, stanza_text in zip(stanza_poem_ids, stanza_texts):
+        stanza_hash.update(poem_id.encode("utf-8"))
+        stanza_hash.update(b"\0")
+        stanza_hash.update(stanza_text.encode("utf-8"))
+        stanza_hash.update(b"\1")
+    stanza_cache_path = args.cache_dir / f"parsed_poem_stanza_embeddings_{stanza_hash.hexdigest()[:16]}.npy"
+    if stanza_cache_path.exists():
+        stanza_embeddings = np.load(stanza_cache_path, mmap_mode="r")
+        if stanza_embeddings.shape != (len(stanza_texts), embeddings.shape[1]):
+            raise ValueError(f"Stanza embedding cache has unexpected shape {stanza_embeddings.shape}")
+        logger.info("Loaded cached stanza embeddings from %s", stanza_cache_path)
+    else:
+        stanza_embeddings = np.empty(
+            (len(stanza_texts), embeddings.shape[1]), dtype=np.float32
+        )
+        stanza_batch_size = max(8, min(args.embedding_batch_size, 128))
+        for start in range(0, len(stanza_texts), stanza_batch_size):
+            end = min(len(stanza_texts), start + stanza_batch_size)
+            stanza_embeddings[start:end] = embedding_model.encode(
+                stanza_texts[start:end],
+                batch_size=stanza_batch_size,
+                show_progress_bar=False,
+                normalize_embeddings=True,
+            )
+            if end == len(stanza_texts) or end // 10000 > start // 10000:
+                logger.info("Encoded stanza/chunk items: %d / %d", end, len(stanza_texts))
+        np.save(stanza_cache_path, stanza_embeddings)
+        logger.info("Cached stanza embeddings to %s", stanza_cache_path)
+
+    stanza_umap_embeddings = topic_model.umap_model.transform(stanza_embeddings)
+    raw_stanza_scores_parts = []
+    stanza_cluster_labels: list[int] = []
+    for start in range(0, len(stanza_umap_embeddings), 5000):
+        score_part, part_labels = membership_vectors_for_new_items(
+            topic_model.hdbscan_model,
+            stanza_umap_embeddings[start : start + 5000],
+        )
+        raw_stanza_scores_parts.append(score_part)
+        if not stanza_cluster_labels:
+            stanza_cluster_labels = part_labels
+    raw_stanza_scores = np.concatenate(raw_stanza_scores_parts, axis=0)
+    stanza_topic_scores, stanza_topic_ids = map_membership_vectors_to_topics(
+        raw_stanza_scores,
+        stanza_cluster_labels,
+        topic_model.hdbscan_model.labels_,
+        detailed_topics,
+        active_facet_ids,
+    )
+    if stanza_topic_ids != soft_membership_facet_ids:
+        raise ValueError("Fitted-poem and stanza score columns do not share final facet ordering")
+
+    poem_score_ids: list[str] = []
+    poem_scores_by_method: dict[str, np.ndarray] = {}
+    for aggregation_method in ("weighted_mean", "mean", "max"):
+        method_poem_ids, method_scores = aggregate_stanza_memberships(
+            stanza_topic_scores,
+            stanza_poem_ids,
+            stanza_lengths,
+            method=aggregation_method,
+        )
+        if not poem_score_ids:
+            poem_score_ids = method_poem_ids
+        elif method_poem_ids != poem_score_ids:
+            raise ValueError("Stanza aggregation produced inconsistent poem order across methods")
+        poem_scores_by_method[aggregation_method] = method_scores
+    expected_poem_ids = df["poem_id"].astype(str).tolist()
+    if poem_score_ids != expected_poem_ids:
+        raise ValueError("Stanza-to-poem aggregation did not preserve corpus poem order")
+    soft_membership_scores = poem_scores_by_method["weighted_mean"]
+    logger.info(
+        "Aggregated stanza memberships to %s poems × %s final facets using weighted mean, mean, and max.",
+        soft_membership_scores.shape[0], soft_membership_scores.shape[1],
+    )
+
     soft_npz_path = args.output_dir / "two_tier_soft_membership_vectors.npz"
     np.savez_compressed(
         soft_npz_path,
-        poem_ids=np.asarray(df["poem_id"].astype(str).tolist(), dtype="U"),
+        poem_ids=np.asarray(poem_score_ids, dtype="U"),
         facet_ids=np.asarray(soft_membership_facet_ids, dtype=np.int32),
-        membership_scores=soft_membership_scores,
+        fitted_poem_membership_scores=fitted_poem_membership_scores,
+        weighted_mean=poem_scores_by_method["weighted_mean"],
+        mean=poem_scores_by_method["mean"],
+        max=poem_scores_by_method["max"],
     )
     soft_review_rows = []
     for row_idx, row_scores in enumerate(soft_membership_scores):
@@ -484,12 +627,39 @@ def main():
             "second_membership": round(second_score, 6),
             "membership_margin": round(max_score - second_score, 6),
             "total_membership": round(row_sum, 6),
-            "membership_scores": [round(float(score), 6) for score in row_scores],
+            "membership_scores_by_method": {
+                method: [round(float(score), 4) for score in method_matrix[row_idx]]
+                for method, method_matrix in poem_scores_by_method.items()
+            },
         })
     soft_review_path = args.output_dir / "two_tier_soft_membership_review.json"
+    summary_by_method = {}
+    for method, score_matrix in poem_scores_by_method.items():
+        method_multi = 0
+        method_abstained = 0
+        method_ambiguous = 0
+        for method_row in score_matrix:
+            ordered = np.sort(method_row)[::-1]
+            method_max = float(ordered[0]) if len(ordered) else 0.0
+            method_second = float(ordered[1]) if len(ordered) > 1 else 0.0
+            is_abstained = not len(ordered) or method_max < args.soft_membership_min_confidence
+            selected_count = int(np.sum(method_row >= args.soft_membership_threshold)) if not is_abstained else 0
+            if not is_abstained and selected_count == 0:
+                selected_count = 1
+            method_multi += int(selected_count > 1)
+            method_abstained += int(is_abstained)
+            method_ambiguous += int(len(ordered) > 1 and method_max - method_second <= args.soft_membership_ambiguity_margin)
+        summary_by_method[method] = {
+            "multi_topic": method_multi,
+            "abstained": method_abstained,
+            "ambiguous": method_ambiguous,
+        }
     soft_review_path.write_text(json.dumps({
         "n_poems": len(soft_review_rows),
         "n_facets": len(soft_membership_facet_ids),
+        "n_stanza_units": len(stanza_texts),
+        "aggregation_methods": ["weighted_mean", "mean", "max"],
+        "default_aggregation": "weighted_mean",
         "facets": [
             {"facet_id": int(fid), "label": facet_labels.get(int(fid), "Unlabeled facet")}
             for fid in soft_membership_facet_ids
@@ -497,13 +667,12 @@ def main():
         "membership_threshold": args.soft_membership_threshold,
         "minimum_confidence": args.soft_membership_min_confidence,
         "ambiguity_margin": args.soft_membership_ambiguity_margin,
-        "source": "hdbscan.all_points_membership_vectors",
+        "source": "hdbscan.membership_vector over stanza/chunk items, then aggregated by poem_id",
         "summary": {
-            "multi_topic": sum(bool(poem["multi_topic"]) for poem in soft_review_rows),
-            "abstained": sum(bool(poem["abstained"]) for poem in soft_review_rows),
-            "ambiguous": sum(bool(poem["ambiguous"]) for poem in soft_review_rows),
+            **summary_by_method["weighted_mean"],
             "residual_outliers": sum(bool(poem["residual_outlier"]) for poem in soft_review_rows),
         },
+        "summary_by_method": summary_by_method,
         "poems": soft_review_rows,
     }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     logger.info("Saved soft-membership review for %d poems to %s", len(soft_review_rows), soft_review_path)
