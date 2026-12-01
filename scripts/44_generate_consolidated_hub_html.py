@@ -2262,6 +2262,83 @@ def generate_consolidated_hub() -> None:
         "and autonomous-theme certification remains unestablished."
     )
 
+    soft_membership_example = '''import hdbscan
+import numpy as np
+
+# X: poem or stanza embeddings, shape (n_items, n_dimensions)
+clusterer = hdbscan.HDBSCAN(
+    min_cluster_size=15,
+    min_samples=5,
+    prediction_data=True,
+).fit(X)
+
+# Rows are fitted items; columns are selected HDBSCAN clusters.
+soft_probs = hdbscan.all_points_membership_vectors(clusterer)
+
+# For new items in the same embedding space and dimensions:
+new_soft_probs = hdbscan.membership_vector(clusterer, X_new)
+
+def assign_multi_topics(soft_probs, threshold=0.15, min_max_prob=0.05):
+    assignments = []
+    for row in soft_probs:
+        if row.size == 0 or row.max() < min_max_prob:
+            assignments.append([])  # abstain / unclustered
+            continue
+        topics = np.flatnonzero(row >= threshold).tolist()
+        if not topics:
+            topics = [int(np.argmax(row))]
+        assignments.append(topics)
+    return assignments
+
+multi_topic_ids = assign_multi_topics(soft_probs)'''
+    soft_membership_view_html = f'''
+        <div id="twotier-view-soft-membership" class="twotier-view" style="display:none; overflow-y:auto; height:auto; padding:22px 24px;">
+          <div style="max-width:1180px; width:100%; margin:0 auto;">
+            <div class="hero-header" style="padding:22px 26px;">
+              <div class="pretitle">HDBSCAN HOW-TO &bull; SOFT MEMBERSHIP &bull; MULTI-TOPIC POEM ASSIGNMENT</div>
+              <div class="title-row"><h2 style="font-size:25px; color:#fff; margin:4px 0;">Using Soft Cluster Membership Probabilities</h2></div>
+              <p class="subtitle" style="font-size:13px; max-width:1050px;">HDBSCAN’s hard label selects one cluster or noise (−1). Soft membership vectors instead score affinity to every selected cluster, so poems near cluster boundaries can retain more than one plausible topic and weak matches can remain unassigned.</p>
+            </div>
+
+            <div class="info-card" style="margin-top:14px;">
+              <div class="card-title"><span>1. Generate prediction data and extract membership vectors</span><span class="card-badge">Fitted and new items</span></div>
+              <p class="prose" style="font-size:13px; line-height:1.6; margin:8px 0;">HDBSCAN normally skips the auxiliary prediction structures. Set <code>prediction_data=True</code> when fitting, or call <code>clusterer.generate_prediction_data()</code> after fitting. Use <code>hdbscan.all_points_membership_vectors(clusterer)</code> for the training items and <code>hdbscan.membership_vector(clusterer, X_new)</code> for new items. Both return a matrix with items on rows and selected clusters on columns.</p>
+              <div style="padding:12px 14px; border:1px solid var(--border-subtle); border-radius:var(--radius-md); background:#090E1A; overflow:auto;"><pre style="margin:0; white-space:pre; color:#dbeafe; font:12px/1.55 var(--font-mono);"><code>{html.escape(soft_membership_example)}</code></pre></div>
+              <p class="prose" style="font-size:12px; line-height:1.55; margin:10px 0 0;"><strong>Interpret the row carefully:</strong> scores are not a softmax distribution. Their sum may be below 1 because HDBSCAN also represents the probability of belonging to any selected cluster; a near-zero row indicates little support for the selected clusters. A high score means stronger membership evidence, not a calibrated probability that a literary interpretation is objectively correct.</p>
+            </div>
+
+            <div class="info-card" style="margin-top:14px;">
+              <div class="card-title"><span>2. Convert scores into multi-topic assignments</span><span class="card-badge">Tune on validation poems</span></div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:10px;">
+                <div style="padding:12px; border-left:3px solid #38bdf8; background:rgba(56,189,248,.06);"><strong style="color:#7dd3fc;">Multi-label threshold</strong><p class="prose" style="font-size:12px; line-height:1.5; margin:6px 0 0;">Keep every cluster with score ≥ τ (for example, 0.15 or 0.20). These are starting examples, not universal cutoffs; tune τ against a reviewed validation set.</p></div>
+                <div style="padding:12px; border-left:3px solid #a78bfa; background:rgba(167,139,250,.06);"><strong style="color:#c4b5fd;">Ambiguity checks</strong><p class="prose" style="font-size:12px; line-height:1.5; margin:6px 0 0;">Track the gap between the highest and second-highest scores and the row sum. Small margins or low total membership can flag blended or borderline poems for review.</p></div>
+                <div style="padding:12px; border-left:3px solid #fbbf24; background:rgba(251,191,36,.06);"><strong style="color:#fcd34d;">Abstention</strong><p class="prose" style="font-size:12px; line-height:1.5; margin:6px 0 0;">If the maximum score is below a separately tuned minimum-confidence cutoff, keep the poem unassigned. Do not force a weak match just to avoid an outlier.</p></div>
+              </div>
+              <p class="prose" style="font-size:12px; line-height:1.55; margin:10px 0 0;">The example uses a fallback to the top-scoring cluster only when at least one score clears the minimum-confidence cutoff. If you want stricter abstention, remove that fallback and leave the poem unassigned whenever no score reaches τ.</p>
+            </div>
+
+            <div class="info-card" style="margin-top:14px;">
+              <div class="card-title"><span>3. Apply it to poetry responsibly</span><span class="card-badge">Embedding and aggregation choices matter</span></div>
+              <ul class="prose" style="font-size:12.5px; line-height:1.65; margin:8px 0 0; padding-left:20px;">
+                <li>Cluster in the original or a moderate-dimensional embedding space. A 2D visualization projection can distort neighborhood density and create misleading overlaps.</li>
+                <li>If items are stanzas or chunks, aggregate their membership scores to the poem level before applying thresholds. A length-weighted mean gives long sections more influence; a per-cluster maximum captures a strong local theme. Choose and validate the rule for the research question.</li>
+                <li>For unseen poems, <code>membership_vector</code> estimates membership in the existing fitted clusters; it does not discover new clusters. Refit when the corpus or embedding geometry changes substantially.</li>
+                <li>Keep the mapping from vector columns to selected cluster IDs and human-readable topic descriptions with the saved model.</li>
+              </ul>
+            </div>
+
+            <div class="info-card" style="margin-top:14px; border-left:3px solid #f59e0b;">
+              <div class="card-title"><span>How this relates to the current Two-Tier pipeline</span><span class="card-badge">Scope note</span></div>
+              <p class="prose" style="font-size:12px; line-height:1.55; margin:8px 0 0;">The current Two-Tier discovery and clustering code already fits HDBSCAN with <code>prediction_data=True</code>, but BERTopic is configured with <code>calculate_probabilities=False</code> and the pipeline does not currently call these membership-vector functions. This page documents how to enable and interpret soft memberships; the existing assignments and generated outputs remain based on the current hard/thresholded workflow.</p>
+            </div>
+
+            <div class="info-card" style="margin-top:14px; font-size:12px;">
+              <strong>References:</strong> <a href="https://hdbscan.readthedocs.io/en/latest/soft_clustering.html" target="_blank" rel="noopener" style="color:#38bdf8;">HDBSCAN soft clustering guide</a> · <a href="https://hdbscan.readthedocs.io/en/latest/api.html" target="_blank" rel="noopener" style="color:#38bdf8;">HDBSCAN API reference</a>
+            </div>
+          </div>
+        </div>
+    '''
+
     # 5. Master HTML Template
     master_html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -5520,6 +5597,9 @@ def generate_consolidated_hub() -> None:
             <button class="tab-btn twotier-view-btn" id="twotier-btn-hierarchy" onclick="switchTwoTierView('hierarchy', this)">
               <span>🌳</span> Multi-Tier Topic Hierarchy <span class="badge" style="font-size:10.5px; background:rgba(255,255,255,0.08); padding:1px 6px; border-radius:8px;">{metrics['active_macros']} Pillars / {metrics['active_facets']} Facets</span>
             </button>
+            <button class="tab-btn twotier-view-btn" id="twotier-btn-soft-membership" onclick="switchTwoTierView('soft-membership', this)">
+              <span>〰️</span> Soft HDBSCAN Membership
+            </button>
           </div>
           <div style="font-size:11.5px; color:var(--text-dim);">
             Two-Tier Engine: K-Means/Agglomerative &bull; Silhouette-Guided Macro Synthesis
@@ -5546,6 +5626,7 @@ def generate_consolidated_hub() -> None:
             <iframe id="frame-hierarchy" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
           </div>
         </div>
+        {soft_membership_view_html}
       </div>
 
       <!-- SUB-PANE 2: Intrinsic Diachronic D-ETM Engine Methodology -->
@@ -6121,6 +6202,7 @@ def generate_consolidated_hub() -> None:
 
       const vPipeline = document.getElementById('twotier-view-pipeline');
       const vHierarchy = document.getElementById('twotier-view-hierarchy');
+      const vSoftMembership = document.getElementById('twotier-view-soft-membership');
 
       if (viewKey === 'pipeline') {{
         if (vPipeline) {{
@@ -6130,6 +6212,10 @@ def generate_consolidated_hub() -> None:
         if (vHierarchy) {{
           vHierarchy.classList.remove('active');
           vHierarchy.style.display = 'none';
+        }}
+        if (vSoftMembership) {{
+          vSoftMembership.classList.remove('active');
+          vSoftMembership.style.display = 'none';
         }}
         const iframe = document.getElementById('frame-process');
         if (iframe && !iframe.dataset.loaded && EMBEDDED_APPS['process']) {{
@@ -6145,10 +6231,27 @@ def generate_consolidated_hub() -> None:
           vHierarchy.classList.add('active');
           vHierarchy.style.display = 'flex';
         }}
+        if (vSoftMembership) {{
+          vSoftMembership.classList.remove('active');
+          vSoftMembership.style.display = 'none';
+        }}
         const iframe = document.getElementById('frame-hierarchy');
         if (iframe && !iframe.dataset.loaded && EMBEDDED_APPS['hierarchy']) {{
           iframe.srcdoc = EMBEDDED_APPS['hierarchy'];
           iframe.dataset.loaded = "true";
+        }}
+      }} else if (viewKey === 'soft-membership') {{
+        if (vPipeline) {{
+          vPipeline.classList.remove('active');
+          vPipeline.style.display = 'none';
+        }}
+        if (vHierarchy) {{
+          vHierarchy.classList.remove('active');
+          vHierarchy.style.display = 'none';
+        }}
+        if (vSoftMembership) {{
+          vSoftMembership.classList.add('active');
+          vSoftMembership.style.display = 'flex';
         }}
       }}
     }}
