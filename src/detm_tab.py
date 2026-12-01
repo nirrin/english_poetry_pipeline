@@ -1763,8 +1763,8 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
           <tr class="outlier-author-row" data-author="{a_name.lower()}" data-typology="{typo}">
             <td style="font-weight:700; color:#e6edf3;">{a_name}</td>
             <td style="text-align:right; font-family:var(--font-mono);">{n_p}</td>
-            <td style="text-align:right; font-family:var(--font-mono);">{o_cnt} <span class="text-dim">({o_pct:.1f}%)</span></td>
-            <td style="text-align:right; font-family:var(--font-mono); font-weight:700; color:{ab_color};">{ab_cnt} <span style="font-weight:600;">({ab_pct:.1f}%)</span></td>
+            <td data-sort-value="{o_pct:.6f}" style="text-align:right; font-family:var(--font-mono);">{o_cnt} <span class="text-dim">({o_pct:.1f}%)</span></td>
+            <td data-sort-value="{ab_pct:.6f}" style="text-align:right; font-family:var(--font-mono); font-weight:700; color:{ab_color};">{ab_cnt} <span style="font-weight:600;">({ab_pct:.1f}%)</span></td>
             <td style="text-align:right; font-family:var(--font-mono); color:#cbd5e1;">{m_ent:.3f}</td>
             <td style="color:#94a3b8; font-size:12px;">{era}</td>
             <td style="text-align:center;"><span class="{b_cls}">{typo}</span></td>
@@ -5351,8 +5351,10 @@ def get_detm_tab_js() -> str:
         const cellA = a.children[colIndex]?.innerText.trim() || '';
         const cellB = b.children[colIndex]?.innerText.trim() || '';
 
-        const numA = parseFloat(cellA.replace(/[^0-9.-]/g, ''));
-        const numB = parseFloat(cellB.replace(/[^0-9.-]/g, ''));
+        const sortValueA = a.children[colIndex]?.dataset.sortValue;
+        const sortValueB = b.children[colIndex]?.dataset.sortValue;
+        const numA = sortValueA !== undefined ? Number(sortValueA) : parseFloat(cellA.replace(/[^0-9.-]/g, ''));
+        const numB = sortValueB !== undefined ? Number(sortValueB) : parseFloat(cellB.replace(/[^0-9.-]/g, ''));
 
         if (!isNaN(numA) && !isNaN(numB)) {
           return isAsc ? numA - numB : numB - numA;
