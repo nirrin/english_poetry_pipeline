@@ -1488,6 +1488,12 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
     cv_report = payload.get("cross_validation", {})
     svgs = payload.get("svgs", {})
     poem_profile_authors = sorted({item.get("author", "") for item in poem_profiles if item.get("author")})
+    poem_profile_total = len(poem_profiles)
+    poem_profile_outliers = sum(bool(item.get("outlier")) for item in poem_profiles)
+    poem_profile_abstentions = sum(bool(item.get("abstained")) for item in poem_profiles)
+    poem_profile_both = sum(bool(item.get("outlier")) and bool(item.get("abstained")) for item in poem_profiles)
+    def profile_pct(count: int) -> str:
+        return f"{(count / poem_profile_total * 100):.1f}%" if poem_profile_total else "0.0%"
     poem_profile_author_options = "".join(
         f'<option value="{html.escape(author, quote=True)}">{html.escape(author)}</option>'
         for author in poem_profile_authors
@@ -2897,10 +2903,10 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
                   {poem_profile_author_options}
                 </select>
                 <select id="detmPoemProfileStatus" class="detm-poem-picker" onchange="filterDetmPoemProfiles(true)" aria-label="Filter poems by classification status">
-                  <option value="all">All classification statuses</option>
-                  <option value="outlier">Residual HDBSCAN outliers</option>
-                  <option value="abstained">High theme abstentions</option>
-                  <option value="both">Both statuses</option>
+                  <option value="all">All poems — {poem_profile_total:,} (100.0%)</option>
+                  <option value="outlier">Residual HDBSCAN outliers — {poem_profile_outliers:,} ({profile_pct(poem_profile_outliers)})</option>
+                  <option value="abstained">High theme abstentions — {poem_profile_abstentions:,} ({profile_pct(poem_profile_abstentions)})</option>
+                  <option value="both">Both statuses — {poem_profile_both:,} ({profile_pct(poem_profile_both)})</option>
                 </select>
                 <input type="search" id="detmPoemProfileSearch" class="detm-search-input" placeholder="Search poem title or book..." oninput="filterDetmPoemProfiles(true)">
                 <span id="detmPoemProfileCount" class="detm-cards-count">Loading poem profiles...</span>
