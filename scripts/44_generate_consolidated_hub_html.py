@@ -2261,83 +2261,15 @@ def generate_consolidated_hub() -> None:
         "This is automated repeatability only, not human reliability. External-criteria motif validation is deferred, "
         "and autonomous-theme certification remains unestablished."
     )
-
-    soft_membership_example = '''import hdbscan
-import numpy as np
-
-# X: poem or stanza embeddings, shape (n_items, n_dimensions)
-clusterer = hdbscan.HDBSCAN(
-    min_cluster_size=15,
-    min_samples=5,
-    prediction_data=True,
-).fit(X)
-
-# Rows are fitted items; columns are selected HDBSCAN clusters.
-soft_probs = hdbscan.all_points_membership_vectors(clusterer)
-
-# For new items in the same embedding space and dimensions:
-new_soft_probs = hdbscan.membership_vector(clusterer, X_new)
-
-def assign_multi_topics(soft_probs, threshold=0.15, min_max_prob=0.05):
-    assignments = []
-    for row in soft_probs:
-        if row.size == 0 or row.max() < min_max_prob:
-            assignments.append([])  # abstain / unclustered
-            continue
-        topics = np.flatnonzero(row >= threshold).tolist()
-        if not topics:
-            topics = [int(np.argmax(row))]
-        assignments.append(topics)
-    return assignments
-
-multi_topic_ids = assign_multi_topics(soft_probs)'''
-    soft_membership_view_html = f'''
-        <div id="twotier-view-soft-membership" class="twotier-view" style="display:none; overflow-y:auto; height:auto; padding:22px 24px;">
-          <div style="max-width:1180px; width:100%; margin:0 auto;">
-            <div class="hero-header" style="padding:22px 26px;">
-              <div class="pretitle">HDBSCAN HOW-TO &bull; SOFT MEMBERSHIP &bull; MULTI-TOPIC POEM ASSIGNMENT</div>
-              <div class="title-row"><h2 style="font-size:25px; color:#fff; margin:4px 0;">Using Soft Cluster Membership Probabilities</h2></div>
-              <p class="subtitle" style="font-size:13px; max-width:1050px;">HDBSCAN’s hard label selects one cluster or noise (−1). Soft membership vectors instead score affinity to every selected cluster, so poems near cluster boundaries can retain more than one plausible topic and weak matches can remain unassigned.</p>
-            </div>
-
-            <div class="info-card" style="margin-top:14px;">
-              <div class="card-title"><span>1. Generate prediction data and extract membership vectors</span><span class="card-badge">Fitted and new items</span></div>
-              <p class="prose" style="font-size:13px; line-height:1.6; margin:8px 0;">HDBSCAN normally skips the auxiliary prediction structures. Set <code>prediction_data=True</code> when fitting, or call <code>clusterer.generate_prediction_data()</code> after fitting. Use <code>hdbscan.all_points_membership_vectors(clusterer)</code> for the training items and <code>hdbscan.membership_vector(clusterer, X_new)</code> for new items. Both return a matrix with items on rows and selected clusters on columns.</p>
-              <div style="padding:12px 14px; border:1px solid var(--border-subtle); border-radius:var(--radius-md); background:#090E1A; overflow:auto;"><pre style="margin:0; white-space:pre; color:#dbeafe; font:12px/1.55 var(--font-mono);"><code>{html.escape(soft_membership_example)}</code></pre></div>
-              <p class="prose" style="font-size:12px; line-height:1.55; margin:10px 0 0;"><strong>Interpret the row carefully:</strong> scores are not a softmax distribution. Their sum may be below 1 because HDBSCAN also represents the probability of belonging to any selected cluster; a near-zero row indicates little support for the selected clusters. A high score means stronger membership evidence, not a calibrated probability that a literary interpretation is objectively correct.</p>
-            </div>
-
-            <div class="info-card" style="margin-top:14px;">
-              <div class="card-title"><span>2. Convert scores into multi-topic assignments</span><span class="card-badge">Tune on validation poems</span></div>
-              <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:10px;">
-                <div style="padding:12px; border-left:3px solid #38bdf8; background:rgba(56,189,248,.06);"><strong style="color:#7dd3fc;">Multi-label threshold</strong><p class="prose" style="font-size:12px; line-height:1.5; margin:6px 0 0;">Keep every cluster with score ≥ τ (for example, 0.15 or 0.20). These are starting examples, not universal cutoffs; tune τ against a reviewed validation set.</p></div>
-                <div style="padding:12px; border-left:3px solid #a78bfa; background:rgba(167,139,250,.06);"><strong style="color:#c4b5fd;">Ambiguity checks</strong><p class="prose" style="font-size:12px; line-height:1.5; margin:6px 0 0;">Track the gap between the highest and second-highest scores and the row sum. Small margins or low total membership can flag blended or borderline poems for review.</p></div>
-                <div style="padding:12px; border-left:3px solid #fbbf24; background:rgba(251,191,36,.06);"><strong style="color:#fcd34d;">Abstention</strong><p class="prose" style="font-size:12px; line-height:1.5; margin:6px 0 0;">If the maximum score is below a separately tuned minimum-confidence cutoff, keep the poem unassigned. Do not force a weak match just to avoid an outlier.</p></div>
-              </div>
-              <p class="prose" style="font-size:12px; line-height:1.55; margin:10px 0 0;">The example uses a fallback to the top-scoring cluster only when at least one score clears the minimum-confidence cutoff. If you want stricter abstention, remove that fallback and leave the poem unassigned whenever no score reaches τ.</p>
-            </div>
-
-            <div class="info-card" style="margin-top:14px;">
-              <div class="card-title"><span>3. Apply it to poetry responsibly</span><span class="card-badge">Embedding and aggregation choices matter</span></div>
-              <ul class="prose" style="font-size:12.5px; line-height:1.65; margin:8px 0 0; padding-left:20px;">
-                <li>Cluster in the original or a moderate-dimensional embedding space. A 2D visualization projection can distort neighborhood density and create misleading overlaps.</li>
-                <li>If items are stanzas or chunks, aggregate their membership scores to the poem level before applying thresholds. A length-weighted mean gives long sections more influence; a per-cluster maximum captures a strong local theme. Choose and validate the rule for the research question.</li>
-                <li>For unseen poems, <code>membership_vector</code> estimates membership in the existing fitted clusters; it does not discover new clusters. Refit when the corpus or embedding geometry changes substantially.</li>
-                <li>Keep the mapping from vector columns to selected cluster IDs and human-readable topic descriptions with the saved model.</li>
-              </ul>
-            </div>
-
-            <div class="info-card" style="margin-top:14px; border-left:3px solid #f59e0b;">
-              <div class="card-title"><span>How this relates to the current Two-Tier pipeline</span><span class="card-badge">Scope note</span></div>
-              <p class="prose" style="font-size:12px; line-height:1.55; margin:8px 0 0;">The current Two-Tier discovery and clustering code already fits HDBSCAN with <code>prediction_data=True</code>, but BERTopic is configured with <code>calculate_probabilities=False</code> and the pipeline does not currently call these membership-vector functions. This page documents how to enable and interpret soft memberships; the existing assignments and generated outputs remain based on the current hard/thresholded workflow.</p>
-            </div>
-
-            <div class="info-card" style="margin-top:14px; font-size:12px;">
-              <strong>References:</strong> <a href="https://hdbscan.readthedocs.io/en/latest/soft_clustering.html" target="_blank" rel="noopener" style="color:#38bdf8;">HDBSCAN soft clustering guide</a> · <a href="https://hdbscan.readthedocs.io/en/latest/api.html" target="_blank" rel="noopener" style="color:#38bdf8;">HDBSCAN API reference</a>
-            </div>
-          </div>
-        </div>
-    '''
+    soft_review_path = DATA_TOPICS_DIR / "two_tier_soft_membership_review.json"
+    if not soft_review_path.exists():
+        soft_review_path = TOPICS_DIR / "two_tier_soft_membership_review.json"
+    try:
+        soft_review_data = json.loads(soft_review_path.read_text(encoding="utf-8")) if soft_review_path.exists() else {}
+    except Exception as exc:
+        logger.warning("Could not load Two-Tier soft-membership review data: %s", exc)
+        soft_review_data = {}
+    soft_review_json = json.dumps(soft_review_data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
     # 5. Master HTML Template
     master_html = f"""<!DOCTYPE html>
@@ -5597,9 +5529,6 @@ multi_topic_ids = assign_multi_topics(soft_probs)'''
             <button class="tab-btn twotier-view-btn" id="twotier-btn-hierarchy" onclick="switchTwoTierView('hierarchy', this)">
               <span>🌳</span> Multi-Tier Topic Hierarchy <span class="badge" style="font-size:10.5px; background:rgba(255,255,255,0.08); padding:1px 6px; border-radius:8px;">{metrics['active_macros']} Pillars / {metrics['active_facets']} Facets</span>
             </button>
-            <button class="tab-btn twotier-view-btn" id="twotier-btn-soft-membership" onclick="switchTwoTierView('soft-membership', this)">
-              <span>〰️</span> Soft HDBSCAN Membership
-            </button>
           </div>
           <div style="font-size:11.5px; color:var(--text-dim);">
             Two-Tier Engine: K-Means/Agglomerative &bull; Silhouette-Guided Macro Synthesis
@@ -5618,15 +5547,31 @@ multi_topic_ids = assign_multi_topics(soft_probs)'''
         </div>
 
         <!-- View 2: Multi-Tier Topic Hierarchy (Integrated under Two-Tier Engine) -->
-        <div id="twotier-view-hierarchy" class="twotier-view" style="display:none;">
-          <div class="iframe-container">
+        <div id="twotier-view-hierarchy" class="twotier-view" style="display:none; overflow-y:auto; height:auto; padding:10px 16px;">
+          <div class="iframe-container" style="height:min(66vh, 820px); flex:0 0 min(66vh, 820px);">
             <div class="pane-toolbar">
               <button class="tool-btn" onclick="toggleFullScreen('frame-hierarchy')">⛶ Fullscreen</button>
             </div>
             <iframe id="frame-hierarchy" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
           </div>
+          <section class="info-card" style="margin-top:14px; flex:0 0 auto;">
+            <div class="card-title"><span>Review Poem-Level Soft HDBSCAN Memberships</span><span class="card-badge">{soft_review_data.get('n_poems', 0):,} poems &bull; {soft_review_data.get('n_facets', 0):,} facets</span></div>
+            <p class="prose" style="font-size:12px; line-height:1.55; margin:8px 0 12px;">Scores are HDBSCAN membership strengths for this fitted corpus, merged to the final Two-Tier facet IDs. They are not row-normalized probabilities. The initial topic threshold is {float(soft_review_data.get('membership_threshold', 0.15)):.2f}; {int(soft_review_data.get('summary', {}).get('multi_topic', 0)):,} poems currently clear that threshold for multiple facets. The initial abstention cutoff is {float(soft_review_data.get('minimum_confidence', 0.05)):.2f}. Adjust these controls to review how multi-topic and abstained results change. A check mark means the facet clears the selected topic threshold; cards show the top five facets, row total, and top-two margin.</p>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+              <select id="softReviewAuthor" class="detm-poem-picker" onchange="filterSoftMembershipReview(true)" aria-label="Filter by poet"><option value="">All poets</option></select>
+              <select id="softReviewStatus" class="detm-poem-picker" onchange="filterSoftMembershipReview(true)" aria-label="Filter by review status">
+                <option value="all">All poems</option><option value="multi">Multiple soft topics</option><option value="abstained">Soft-abstained</option><option value="ambiguous">Ambiguous boundary</option><option value="outlier">Residual HDBSCAN outliers</option>
+              </select>
+              <label style="font-size:11px; color:var(--text-dim);">Topic τ <input id="softReviewThreshold" type="number" min="0" max="1" step="0.01" value="{float(soft_review_data.get('membership_threshold', 0.15)):.2f}" onchange="filterSoftMembershipReview(true)" style="width:66px; padding:6px; border:1px solid var(--border-subtle); border-radius:6px; background:var(--bg-card); color:var(--text-main);"></label>
+              <label style="font-size:11px; color:var(--text-dim);">Min confidence <input id="softReviewMinConfidence" type="number" min="0" max="1" step="0.01" value="{float(soft_review_data.get('minimum_confidence', 0.05)):.2f}" onchange="filterSoftMembershipReview(true)" style="width:66px; padding:6px; border:1px solid var(--border-subtle); border-radius:6px; background:var(--bg-card); color:var(--text-main);"></label>
+              <label style="font-size:11px; color:var(--text-dim);">Review margin <input id="softReviewMargin" type="number" min="0" max="1" step="0.01" value="{float(soft_review_data.get('ambiguity_margin', 0.05)):.2f}" onchange="filterSoftMembershipReview(true)" style="width:66px; padding:6px; border:1px solid var(--border-subtle); border-radius:6px; background:var(--bg-card); color:var(--text-main);"></label>
+              <input type="search" id="softReviewSearch" class="detm-search-input" placeholder="Search poem title or book..." oninput="filterSoftMembershipReview(true)" style="flex:1 1 220px;">
+              <span id="softReviewCount" class="detm-cards-count">Loading review records...</span>
+            </div>
+            <div id="softMembershipReviewResults" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr)); gap:12px;" aria-live="polite"></div>
+            <button type="button" id="softReviewMore" class="nav-btn" onclick="showMoreSoftMembershipReview()" style="display:none; margin:16px auto 0;">Show more poems</button>
+          </section>
         </div>
-        {soft_membership_view_html}
       </div>
 
       <!-- SUB-PANE 2: Intrinsic Diachronic D-ETM Engine Methodology -->
@@ -6050,6 +5995,8 @@ multi_topic_ids = assign_multi_topics(soft_probs)'''
 
   </main>
 
+  <script id="two-tier-soft-membership-review-json" type="application/json">{soft_review_json}</script>
+
   <!-- EMBEDDED INLINE SCRIPTS & APPLICATION BUNDLES (100% SELF-CONTAINED) -->
   <script>
     // Inlined application source code (zero external dependencies)
@@ -6190,6 +6137,142 @@ multi_topic_ids = assign_multi_topics(soft_probs)'''
       }}
     }}
 
+    let softMembershipReviewCache = null;
+    let softMembershipReviewFacets = [];
+    let softMembershipReviewVisible = 48;
+    const SOFT_MEMBERSHIP_REVIEW_PAGE_SIZE = 48;
+
+    function getSoftMembershipReview() {{
+      if (softMembershipReviewCache) return softMembershipReviewCache;
+      const source = document.getElementById('two-tier-soft-membership-review-json');
+      if (!source) return [];
+      try {{
+        const payload = JSON.parse(source.textContent || '{{}}');
+        softMembershipReviewCache = Array.isArray(payload.poems) ? payload.poems : [];
+        softMembershipReviewFacets = Array.isArray(payload.facets) ? payload.facets : [];
+      }} catch (error) {{
+        console.error('Could not read soft-membership review data:', error);
+        softMembershipReviewCache = [];
+      }}
+      const authorSelect = document.getElementById('softReviewAuthor');
+      if (authorSelect && authorSelect.options.length <= 1) {{
+        const authors = [...new Set(softMembershipReviewCache.map(poem => poem.author).filter(Boolean))]
+          .sort((a, b) => a.localeCompare(b));
+        authors.forEach(author => {{
+          const option = document.createElement('option');
+          option.value = author;
+          option.textContent = author;
+          authorSelect.appendChild(option);
+        }});
+        authorSelect.options[0].textContent = `All poets (${{authors.length}})`;
+      }}
+      return softMembershipReviewCache;
+    }}
+
+    function filterSoftMembershipReview(resetPage) {{
+      if (resetPage !== false) softMembershipReviewVisible = SOFT_MEMBERSHIP_REVIEW_PAGE_SIZE;
+      const results = document.getElementById('softMembershipReviewResults');
+      const count = document.getElementById('softReviewCount');
+      const more = document.getElementById('softReviewMore');
+      if (!results || !count) return;
+      const author = document.getElementById('softReviewAuthor')?.value || '';
+      const status = document.getElementById('softReviewStatus')?.value || 'all';
+      const query = (document.getElementById('softReviewSearch')?.value || '').trim().toLocaleLowerCase();
+      const threshold = Math.max(0, Math.min(1, Number(document.getElementById('softReviewThreshold')?.value) || 0));
+      const minConfidence = Math.max(0, Math.min(1, Number(document.getElementById('softReviewMinConfidence')?.value) || 0));
+      const reviewMargin = Math.max(0, Math.min(1, Number(document.getElementById('softReviewMargin')?.value) || 0));
+      const poems = getSoftMembershipReview();
+      const scored = poems.map(poem => {{
+        const scores = Array.isArray(poem.membership_scores) ? poem.membership_scores : [];
+        const order = scores.map((score, idx) => idx).sort((a, b) => scores[b] - scores[a]);
+        const maxScore = order.length ? Number(scores[order[0]]) : 0;
+        const secondScore = order.length > 1 ? Number(scores[order[1]]) : 0;
+        const selected = maxScore < minConfidence ? [] : order.filter(idx => Number(scores[idx]) >= threshold);
+        if (maxScore >= minConfidence && !selected.length && order.length) selected.push(order[0]);
+        return {{
+          ...poem,
+          _max: maxScore,
+          _second: secondScore,
+          _margin: maxScore - secondScore,
+          _sum: scores.reduce((total, value) => total + Number(value || 0), 0),
+          _abstained: maxScore < minConfidence,
+          _selected: selected,
+          _multi: selected.length > 1,
+          _ambiguous: order.length > 1 && (maxScore - secondScore) <= reviewMargin,
+          _scores: scores,
+        }};
+      }});
+      const filtered = scored.filter(poem => {{
+        if (author && poem.author !== author) return false;
+        if (status === 'multi' && !poem._multi) return false;
+        if (status === 'abstained' && !poem._abstained) return false;
+        if (status === 'ambiguous' && !poem._ambiguous) return false;
+        if (status === 'outlier' && !poem.residual_outlier) return false;
+        return !query || `${{poem.title || ''}} ${{poem.book || ''}}`.toLocaleLowerCase().includes(query);
+      }});
+      const visible = filtered.slice(0, softMembershipReviewVisible);
+      results.replaceChildren();
+      visible.forEach(poem => {{
+        const card = document.createElement('article');
+        card.className = 'detm-poem-profile-card';
+        const title = document.createElement('strong');
+        title.textContent = poem.title || 'Untitled';
+        title.style.cssText = 'display:block;color:#f8fafc;font-size:13px;line-height:1.4;';
+        const meta = document.createElement('div');
+        meta.className = 'detm-poem-profile-meta';
+        meta.textContent = [poem.author, poem.book, poem.year].filter(Boolean).join(' · ');
+        card.append(title, meta);
+
+        const flags = [];
+        if (poem.residual_outlier) flags.push('Residual HDBSCAN outlier');
+        if (poem._abstained) flags.push('Soft-abstained');
+        if (poem._multi) flags.push('Multiple topics');
+        if (poem._ambiguous) flags.push('Ambiguous boundary');
+        const flagLine = document.createElement('div');
+        flagLine.className = 'detm-poem-profile-meta';
+        flagLine.style.color = poem._abstained || poem._ambiguous ? '#fbbf24' : '#94a3b8';
+        flagLine.textContent = flags.length ? flags.join(' · ') : 'Single-topic soft assignment';
+        card.appendChild(flagLine);
+
+        const metrics = document.createElement('div');
+        metrics.className = 'detm-poem-profile-meta';
+        metrics.textContent = `Max ${{poem._max.toFixed(3)}} · Top-two margin ${{poem._margin.toFixed(3)}} · Total ${{poem._sum.toFixed(3)}}`;
+        card.appendChild(metrics);
+        const topicsToShow = poem._scores.map((probability, idx) => ({{
+          facet: softMembershipReviewFacets[idx] || {{facet_id: idx, label: `Facet ${{idx}}`}},
+          probability: Number(probability) || 0,
+          selected: poem._selected.includes(idx),
+        }})).sort((a, b) => b.probability - a.probability).slice(0, 5);
+        topicsToShow.forEach(topic => {{
+          const row = document.createElement('div');
+          row.className = 'detm-poem-topic-row';
+          const label = document.createElement('span');
+          label.className = 'detm-poem-topic-name';
+          label.textContent = `F${{topic.facet.facet_id}} · ${{topic.facet.label}}${{topic.selected ? ' ✓' : ''}}`;
+          const track = document.createElement('span');
+          track.className = 'detm-poem-topic-track';
+          const bar = document.createElement('span');
+          bar.className = 'detm-poem-topic-bar';
+          const score = Math.max(0, Math.min(1, topic.probability));
+          bar.style.width = `${{score * 100}}%`;
+          track.appendChild(bar);
+          const value = document.createElement('span');
+          value.className = 'detm-poem-topic-probability';
+          value.textContent = score.toFixed(3);
+          row.append(label, track, value);
+          card.appendChild(row);
+        }});
+        results.appendChild(card);
+      }});
+      count.textContent = `Showing ${{visible.length.toLocaleString()}} of ${{filtered.length.toLocaleString()}} poems`;
+      if (more) more.style.display = visible.length < filtered.length ? 'block' : 'none';
+    }}
+
+    function showMoreSoftMembershipReview() {{
+      softMembershipReviewVisible += SOFT_MEMBERSHIP_REVIEW_PAGE_SIZE;
+      filterSoftMembershipReview(false);
+    }}
+
     // Switch between 11-Phase Architecture and Multi-Tier Topic Hierarchy under Two-Tier Engine
     function switchTwoTierView(viewKey, btnElement) {{
       document.querySelectorAll('#proc-subpane-twotier .twotier-view-btn').forEach(b => b.classList.remove('active'));
@@ -6202,7 +6285,6 @@ multi_topic_ids = assign_multi_topics(soft_probs)'''
 
       const vPipeline = document.getElementById('twotier-view-pipeline');
       const vHierarchy = document.getElementById('twotier-view-hierarchy');
-      const vSoftMembership = document.getElementById('twotier-view-soft-membership');
 
       if (viewKey === 'pipeline') {{
         if (vPipeline) {{
@@ -6212,10 +6294,6 @@ multi_topic_ids = assign_multi_topics(soft_probs)'''
         if (vHierarchy) {{
           vHierarchy.classList.remove('active');
           vHierarchy.style.display = 'none';
-        }}
-        if (vSoftMembership) {{
-          vSoftMembership.classList.remove('active');
-          vSoftMembership.style.display = 'none';
         }}
         const iframe = document.getElementById('frame-process');
         if (iframe && !iframe.dataset.loaded && EMBEDDED_APPS['process']) {{
@@ -6231,28 +6309,12 @@ multi_topic_ids = assign_multi_topics(soft_probs)'''
           vHierarchy.classList.add('active');
           vHierarchy.style.display = 'flex';
         }}
-        if (vSoftMembership) {{
-          vSoftMembership.classList.remove('active');
-          vSoftMembership.style.display = 'none';
-        }}
         const iframe = document.getElementById('frame-hierarchy');
         if (iframe && !iframe.dataset.loaded && EMBEDDED_APPS['hierarchy']) {{
           iframe.srcdoc = EMBEDDED_APPS['hierarchy'];
           iframe.dataset.loaded = "true";
         }}
-      }} else if (viewKey === 'soft-membership') {{
-        if (vPipeline) {{
-          vPipeline.classList.remove('active');
-          vPipeline.style.display = 'none';
-        }}
-        if (vHierarchy) {{
-          vHierarchy.classList.remove('active');
-          vHierarchy.style.display = 'none';
-        }}
-        if (vSoftMembership) {{
-          vSoftMembership.classList.add('active');
-          vSoftMembership.style.display = 'flex';
-        }}
+        filterSoftMembershipReview(true);
       }}
     }}
 

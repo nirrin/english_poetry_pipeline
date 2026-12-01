@@ -18,6 +18,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 from umap import UMAP
 
 from src.config import PipelineConfig
+from src.soft_membership import membership_vectors_by_topic
 
 
 @dataclass
@@ -35,6 +36,8 @@ class DiscoveryResult:
     feature_names: List[str]
     topic_model: Any
     token_length_stats: Dict[str, Any] = field(default_factory=dict)
+    soft_membership_vectors: Optional[np.ndarray] = None
+    soft_membership_topic_ids: List[int] = field(default_factory=list)
 
 
 class TopicDiscoveryEngine:
@@ -191,6 +194,12 @@ class TopicDiscoveryEngine:
         # 4. Extract active topics & top keywords
         raw_cluster_keys = [t for t in topic_model.get_topics().keys() if t != -1]
         active_topics = sorted(raw_cluster_keys)
+        soft_membership_vectors, soft_membership_topic_ids = membership_vectors_by_topic(
+            topic_model.hdbscan_model,
+            topic_model.hdbscan_model.labels_,
+            final_topics,
+            active_topics,
+        )
         feature_names = topic_model.vectorizer_model.get_feature_names_out()
 
         top_keywords: Dict[int, List[str]] = {}
@@ -232,4 +241,6 @@ class TopicDiscoveryEngine:
             feature_names=list(feature_names),
             topic_model=topic_model,
             token_length_stats=token_length_stats,
+            soft_membership_vectors=soft_membership_vectors,
+            soft_membership_topic_ids=soft_membership_topic_ids,
         )

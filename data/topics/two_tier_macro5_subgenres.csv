@@ -1,3 +1,3 @@
-submacro_id,parent_macro_id,parent_macro_title,submacro_title,facet_ids,facet_labels,poem_count,submacro_share_in_macro,corpus_prior_probability,key_exemplars
-M2.A,1,Dialect and Vernacular Speech,Dialectal Speech Patterns,3,Dialectal Lyrical Expressions,165,0.5851,0.026,"Themes: ain, jes, huh, hit, dis, wid, kin, git"
-M2.B,1,Dialect and Vernacular Speech,Military Life and Struggle,18,Military Life and Humor,103,0.4149,0.0185,"Themes: ave, bloomin, ome, frae, sergeant, ind, sae, auld"
+subgenre_id,parent_macro_id,parent_macro_title,subgenre_title,facet_ids,facet_labels,poem_count,submacro_share_in_macro,corpus_prior_probability,key_exemplars
+M2.A,1,"Dialect, Oral Ballad & Vernacular Speech",Limericks & Comic Nonsense,3,Limericks & Comic Nonsense,168,0.563,0.029,"Themes: person, teddy, purchased, nose, conduct, fat, mice, sate"
+M2.B,1,"Dialect, Oral Ballad & Vernacular Speech",Limericks & Comic Nonsense,21,Limericks & Comic Nonsense,66,0.437,0.0225,"Themes: papa, papas, leonard, ernest, nice, kite, jam, inkstand"

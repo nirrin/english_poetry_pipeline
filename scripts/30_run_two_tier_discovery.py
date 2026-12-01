@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import time
 from collections import Counter
 from pathlib import Path
@@ -32,6 +33,7 @@ import torch
 from sentence_transformers import SentenceTransformer
 from umap import UMAP
 from hdbscan import HDBSCAN
+from src.soft_membership import membership_vectors_by_topic
 from bertopic import BERTopic
 from bertopic.vectorizers import ClassTfidfTransformer
 from gensim.corpora import Dictionary
@@ -206,6 +208,12 @@ def main():
     parser.add_argument("--target-submacros", type=int, default=35)
     parser.add_argument("--distance-threshold", type=float, default=0.0, help="Use an explicit macro count; set above 0 to use a natural distance cut instead")
     parser.add_argument("--outlier-threshold", type=float, default=0.55)
+    parser.add_argument("--soft-membership-threshold", type=float, default=0.15,
+                        help="Minimum HDBSCAN soft membership score for a multi-topic assignment")
+    parser.add_argument("--soft-membership-min-confidence", type=float, default=0.05,
+                        help="Below this maximum HDBSCAN membership score, leave a poem unassigned")
+    parser.add_argument("--soft-membership-ambiguity-margin", type=float, default=0.05,
+                        help="Flag poems whose top two HDBSCAN membership scores differ by no more than this")
     parser.add_argument(
         "--embeddings-path",
         type=Path,
@@ -225,6 +233,10 @@ def main():
         help="Number of poem texts per embedding batch",
     )
     args = parser.parse_args()
+    for name in ("soft_membership_threshold", "soft_membership_min_confidence", "soft_membership_ambiguity_margin"):
+        value = getattr(args, name)
+        if not 0.0 <= value <= 1.0:
+            parser.error(f"--{name.replace('_', '-')} must be between 0 and 1")
 
     args.cache_dir.mkdir(parents=True, exist_ok=True)
     args.models_dir.mkdir(parents=True, exist_ok=True)
@@ -246,14 +258,44 @@ def main():
         else (args.cache_dir / "parsed_poems_embeddings.npy")
     )
     embedding_model_name = args.embedding_model_name
+    cache_is_aligned = False
     if embeddings_path.exists():
+        cached_shape = np.load(embeddings_path, mmap_mode="r").shape
+        cache_is_aligned = len(cached_shape) == 2 and cached_shape[0] == len(docs)
+        if not cache_is_aligned:
+            logger.warning(
+                "Ignoring stale embedding cache with shape %s for %d current poems; recomputing aligned embeddings.",
+                cached_shape, len(docs),
+            )
+    if embeddings_path.exists() and cache_is_aligned:
         logger.info("Found cached embeddings at %s. Loading...", embeddings_path)
         embeddings = np.load(embeddings_path)
         logger.info("Loaded embeddings with shape: %s", embeddings.shape)
         embedding_model = None
     else:
         logger.info("Initializing SentenceTransformer('%s') on %s ...", embedding_model_name, args.device)
-        embedding_model = SentenceTransformer(embedding_model_name, device=args.device, trust_remote_code=True)
+        model_source = embedding_model_name
+        cache_model_id = embedding_model_name
+        if "/" not in cache_model_id and not Path(cache_model_id).exists():
+            cache_model_id = f"sentence-transformers/{cache_model_id}"
+        if not Path(model_source).exists() and "/" in cache_model_id:
+            hub_cache = Path.home() / ".cache/huggingface/hub" / (
+                "models--" + cache_model_id.replace("/", "--")
+            )
+            revision_file = hub_cache / "refs/main"
+            if revision_file.exists():
+                local_snapshot = hub_cache / "snapshots" / revision_file.read_text(encoding="utf-8").strip()
+                if local_snapshot.is_dir():
+                    model_source = str(local_snapshot)
+        if Path(model_source).is_dir():
+            os.environ.setdefault("HF_HUB_OFFLINE", "1")
+        try:
+            embedding_model = SentenceTransformer(
+                model_source, device=args.device, trust_remote_code=True, local_files_only=True
+            )
+        except OSError:
+            logger.warning("Embedding model is not fully cached locally; retrying via the configured model source.")
+            embedding_model = SentenceTransformer(embedding_model_name, device=args.device, trust_remote_code=True)
         # Respect the selected model's positional-embedding limit. Jina-v3
         # supports long poem contexts; MiniLM is capped at 512 tokens.
         embedding_model.max_seq_length = min(8192, int(embedding_model.max_seq_length))
@@ -373,6 +415,18 @@ def main():
     logger.info("Tier 2 Granular Facets: %d active topics, %d remaining outliers (%.2f%%)",
                 n_facets, remaining_outliers, 100 * remaining_outliers / len(docs))
 
+    soft_membership_scores, soft_membership_facet_ids = membership_vectors_by_topic(
+        topic_model.hdbscan_model,
+        topic_model.hdbscan_model.labels_,
+        detailed_topics,
+        active_facet_ids,
+    )
+    logger.info(
+        "Computed poem-level soft memberships: %s rows × %s final facets (threshold=%.2f, min confidence=%.2f).",
+        soft_membership_scores.shape[0], soft_membership_scores.shape[1],
+        args.soft_membership_threshold, args.soft_membership_min_confidence,
+    )
+
     # Extract top keywords and labels for each detailed facet
     facet_keywords = {}
     facet_labels = {}
@@ -383,6 +437,76 @@ def main():
         member_rows = np.flatnonzero(np.asarray(detailed_topics) == fid)
         member_authors = df.iloc[member_rows]["author"].value_counts()
         facet_labels[fid] = facet_display_title(words, member_authors)
+
+    soft_npz_path = args.output_dir / "two_tier_soft_membership_vectors.npz"
+    np.savez_compressed(
+        soft_npz_path,
+        poem_ids=np.asarray(df["poem_id"].astype(str).tolist(), dtype="U"),
+        facet_ids=np.asarray(soft_membership_facet_ids, dtype=np.int32),
+        membership_scores=soft_membership_scores,
+    )
+    soft_review_rows = []
+    for row_idx, row_scores in enumerate(soft_membership_scores):
+        order = np.argsort(row_scores)[::-1]
+        max_score = float(row_scores[order[0]]) if len(order) else 0.0
+        second_score = float(row_scores[order[1]]) if len(order) > 1 else 0.0
+        row_sum = float(row_scores.sum())
+        abstained_soft = not len(order) or max_score < args.soft_membership_min_confidence
+        selected_columns = (
+            [int(col) for col in np.flatnonzero(row_scores >= args.soft_membership_threshold)]
+            if not abstained_soft else []
+        )
+        if not abstained_soft and not selected_columns:
+            selected_columns = [int(order[0])]
+
+        source = df.iloc[row_idx]
+        year = source.get("poem_first_publication_year", source.get("first_publication_year", ""))
+        if pd.isna(year):
+            year = ""
+        poem_title = source.get("poem_title", "Untitled")
+        if pd.isna(poem_title) or not str(poem_title).strip():
+            poem_title = "Untitled"
+        book_title = source.get("title", "")
+        if pd.isna(book_title):
+            book_title = ""
+        soft_review_rows.append({
+            "poem_id": str(source.get("poem_id", row_idx)),
+            "author": str(source.get("author", "")),
+            "title": str(poem_title),
+            "book": str(book_title),
+            "year": str(year),
+            "hard_facet_id": int(detailed_topics[row_idx]),
+            "residual_outlier": bool(detailed_topics[row_idx] == -1),
+            "abstained": bool(abstained_soft),
+            "multi_topic": bool(len(selected_columns) > 1),
+            "ambiguous": bool(len(order) > 1 and (max_score - second_score) <= args.soft_membership_ambiguity_margin),
+            "max_membership": round(max_score, 6),
+            "second_membership": round(second_score, 6),
+            "membership_margin": round(max_score - second_score, 6),
+            "total_membership": round(row_sum, 6),
+            "membership_scores": [round(float(score), 6) for score in row_scores],
+        })
+    soft_review_path = args.output_dir / "two_tier_soft_membership_review.json"
+    soft_review_path.write_text(json.dumps({
+        "n_poems": len(soft_review_rows),
+        "n_facets": len(soft_membership_facet_ids),
+        "facets": [
+            {"facet_id": int(fid), "label": facet_labels.get(int(fid), "Unlabeled facet")}
+            for fid in soft_membership_facet_ids
+        ],
+        "membership_threshold": args.soft_membership_threshold,
+        "minimum_confidence": args.soft_membership_min_confidence,
+        "ambiguity_margin": args.soft_membership_ambiguity_margin,
+        "source": "hdbscan.all_points_membership_vectors",
+        "summary": {
+            "multi_topic": sum(bool(poem["multi_topic"]) for poem in soft_review_rows),
+            "abstained": sum(bool(poem["abstained"]) for poem in soft_review_rows),
+            "ambiguous": sum(bool(poem["ambiguous"]) for poem in soft_review_rows),
+            "residual_outliers": sum(bool(poem["residual_outlier"]) for poem in soft_review_rows),
+        },
+        "poems": soft_review_rows,
+    }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    logger.info("Saved soft-membership review for %d poems to %s", len(soft_review_rows), soft_review_path)
 
     # 4. Compute Facet Centroids
     logger.info("Computing normalized centroids for all %d Tier 2 granular facets...", n_facets)

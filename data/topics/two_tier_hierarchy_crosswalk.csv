@@ -1,53 +1,60 @@
 facet_id,facet_label,parent_macro_id,parent_macro_title,parent_macro_keywords,facet_poem_count,facet_corpus_probability,conditional_probability_in_macro,parent_macro_probability,parent_cohesion,parent_comp_distance
-0,Oceanic Voyages,12,Maritime Voyages,"sea, ship, sail, tide, shore, ships, sails, ocean",581,0.0271,1.0,0.0733,1.0,0.1846
-1,Eternal Life and Mortality,5,"Mortality, Wealth, and Desire","immortality, riches, satiety, eternity, poverty, perception, death, heir",297,0.0236,0.3502,0.0874,0.8403,0.1482
-2,Pastoral Labor and Wildlife,2,Animal and Childhood Verse,"legs, person, papa, dog, purchased, teddy, pooh, conduct",296,0.0187,0.2583,0.0806,0.8259,0.1646
-3,Dialectal Lyrical Expressions,1,Dialect and Vernacular Speech,"ain, ave, jes, bloomin, huh, ome, hit, frae",165,0.026,0.5851,0.0756,0.8562,0.2131
-4,Natural Rhythms,10,Seasonal Reflections,"spring, marmion, tap, rustum, wind, snow, winter, april",265,0.0218,0.1933,0.0777,0.8455,0.1038
-5,Life Cycle and Legacy,2,Animal and Childhood Verse,"legs, person, papa, dog, purchased, teddy, pooh, conduct",163,0.0303,0.4181,0.0806,0.8259,0.1646
-6,Floral Symbols and Emotion,9,Flora and Insect Life,"roses, endymion, bee, rose, apples, bees, flower, fruit",299,0.021,0.3617,0.0741,0.8466,0.116
-7,Musical Reflections,7,Spiritual Sorrow and Song,"spirit, pain, sorrow, music, christ, sonnet, mephistopheles, faustine",394,0.019,0.0992,0.082,0.8598,0.0942
-8,Military Life and Honor,4,Conflict and Freedom,"soldiers, spoon river, freedom, battle, lincoln, slavery, pioneers, spoon",266,0.0194,0.3176,0.0763,0.8077,0.1016
-9,Emotional Lamentation,7,Spiritual Sorrow and Song,"spirit, pain, sorrow, music, christ, sonnet, mephistopheles, faustine",330,0.018,0.0939,0.082,0.8598,0.0942
-10,Seasonal Transitions,10,Seasonal Reflections,"spring, marmion, tap, rustum, wind, snow, winter, april",261,0.0208,0.1847,0.0777,0.8455,0.1038
-11,Heroic Quests,3,Myth and Heroic Narrative,"king, hamilton, cyclops, panthea, beatrice, sigurd, captain, merlin",249,0.0191,0.1532,0.079,0.8489,0.0942
-12,Divine Inquiry and Doubt,7,Spiritual Sorrow and Song,"spirit, pain, sorrow, music, christ, sonnet, mephistopheles, faustine",325,0.0234,0.122,0.082,0.8598,0.0942
-13,Personal Loss and Remembrance,0,Character and Social Narrative,"elenor, maud, liza, young lady, lady, murray, katie, lullaby",298,0.018,0.2635,0.0662,0.8714,0.1536
-14,Haunted House Narratives,8,Dreamscapes and Night Visions,"files, dream, osseo, star, moon, night, ghost, dreams",270,0.0147,0.1644,0.0763,0.8418,0.1038
-15,Fruitful Imagery,9,Flora and Insect Life,"roses, endymion, bee, rose, apples, bees, flower, fruit",122,0.0194,0.3354,0.0741,0.8466,0.116
-16,Passionate Intimacy,6,Passionate Declarations,"love, love speak, kiss, white love, mea, love calling, speak does, woman",340,0.0205,0.3093,0.0901,0.8857,0.102
-17,Insect and Floral Harmony,9,Flora and Insect Life,"roses, endymion, bee, rose, apples, bees, flower, fruit",108,0.0175,0.3029,0.0741,0.8466,0.116
-18,Military Life and Humor,1,Dialect and Vernacular Speech,"ain, ave, jes, bloomin, huh, ome, hit, frae",103,0.0185,0.4149,0.0756,0.8562,0.2131
-19,Dreams and Reflections,8,Dreamscapes and Night Visions,"files, dream, osseo, star, moon, night, ghost, dreams",193,0.0173,0.1935,0.0763,0.8418,0.1038
-20,Childhood Play and Imagination,2,Animal and Childhood Verse,"legs, person, papa, dog, purchased, teddy, pooh, conduct",75,0.0234,0.3236,0.0806,0.8259,0.1646
-21,Twilight and Night Reflections,8,Dreamscapes and Night Visions,"files, dream, osseo, star, moon, night, ghost, dreams",199,0.0239,0.2667,0.0763,0.8418,0.1038
-22,Judicial and Moral Trials,4,Conflict and Freedom,"soldiers, spoon river, freedom, battle, lincoln, slavery, pioneers, spoon",96,0.0229,0.3738,0.0763,0.8077,0.1016
-23,Avian Song and Flight,11,Avian Harmony,"bird, bells, coo, birds, robin, nest, eagle, mocking bird",136,0.0159,1.0,0.0616,1.0,0.1468
-24,Incarceration and Social Struggle,3,Myth and Heroic Narrative,"king, hamilton, cyclops, panthea, beatrice, sigurd, captain, merlin",137,0.0187,0.1499,0.079,0.8489,0.0942
-25,Forest Solitude,10,Seasonal Reflections,"spring, marmion, tap, rustum, wind, snow, winter, april",156,0.0154,0.1367,0.0777,0.8455,0.1038
-26,Divine Presence and Wisdom,3,Myth and Heroic Narrative,"king, hamilton, cyclops, panthea, beatrice, sigurd, captain, merlin",180,0.0161,0.1286,0.079,0.8489,0.0942
-27,Love and Poetry,7,Spiritual Sorrow and Song,"spirit, pain, sorrow, music, christ, sonnet, mephistopheles, faustine",72,0.0122,0.0635,0.082,0.8598,0.0942
-28,Natural Landscapes and Waterscapes,10,Seasonal Reflections,"spring, marmion, tap, rustum, wind, snow, winter, april",209,0.0199,0.1763,0.0777,0.8455,0.1038
-29,Natural Forces and Spirits,10,Seasonal Reflections,"spring, marmion, tap, rustum, wind, snow, winter, april",197,0.0185,0.164,0.0777,0.8455,0.1038
-30,Celestial and Infernal Conflict,7,Spiritual Sorrow and Song,"spirit, pain, sorrow, music, christ, sonnet, mephistopheles, faustine",252,0.0167,0.0872,0.082,0.8598,0.0942
-31,Marriage and Courtship,0,Character and Social Narrative,"elenor, maud, liza, young lady, lady, murray, katie, lullaby",261,0.0145,0.212,0.0662,0.8714,0.1536
-32,Divine Presence and Beauty,7,Spiritual Sorrow and Song,"spirit, pain, sorrow, music, christ, sonnet, mephistopheles, faustine",326,0.0167,0.0871,0.082,0.8598,0.0942
-33,Religious Testimony and Praise,3,Myth and Heroic Narrative,"king, hamilton, cyclops, panthea, beatrice, sigurd, captain, merlin",201,0.0212,0.1698,0.079,0.8489,0.0942
-34,Celestial Wonders,8,Dreamscapes and Night Visions,"files, dream, osseo, star, moon, night, ghost, dreams",121,0.0178,0.1989,0.0763,0.8418,0.1038
-35,Imperial Decline,3,Myth and Heroic Narrative,"king, hamilton, cyclops, panthea, beatrice, sigurd, captain, merlin",77,0.0184,0.1473,0.079,0.8489,0.0942
-36,Avian Song and Pity,7,Spiritual Sorrow and Song,"spirit, pain, sorrow, music, christ, sonnet, mephistopheles, faustine",202,0.0198,0.1033,0.082,0.8598,0.0942
-37,Ephemeral Beauty and Sorrow,7,Spiritual Sorrow and Song,"spirit, pain, sorrow, music, christ, sonnet, mephistopheles, faustine",323,0.0143,0.0747,0.082,0.8598,0.0942
-38,Liberty and Union,4,Conflict and Freedom,"soldiers, spoon river, freedom, battle, lincoln, slavery, pioneers, spoon",81,0.0189,0.3086,0.0763,0.8077,0.1016
-39,Lyrical Love Songs,6,Passionate Declarations,"love, love speak, kiss, white love, mea, love calling, speak does, woman",137,0.0241,0.3627,0.0901,0.8857,0.102
-40,Wealth and Poverty,5,"Mortality, Wealth, and Desire","immortality, riches, satiety, eternity, poverty, perception, death, heir",60,0.0201,0.2975,0.0874,0.8403,0.1482
-41,Mythic Heroism,3,Myth and Heroic Narrative,"king, hamilton, cyclops, panthea, beatrice, sigurd, captain, merlin",142,0.0172,0.1375,0.079,0.8489,0.0942
-42,Conflict and Redemption,3,Myth and Heroic Narrative,"king, hamilton, cyclops, panthea, beatrice, sigurd, captain, merlin",239,0.0142,0.1137,0.079,0.8489,0.0942
-43,Love's Ambiguity,6,Passionate Declarations,"love, love speak, kiss, white love, mea, love calling, speak does, woman",78,0.0218,0.328,0.0901,0.8857,0.102
-44,Love and Power Dynamics,7,Spiritual Sorrow and Song,"spirit, pain, sorrow, music, christ, sonnet, mephistopheles, faustine",129,0.0213,0.1114,0.082,0.8598,0.0942
-45,Poetic Grief and Solitude,7,Spiritual Sorrow and Song,"spirit, pain, sorrow, music, christ, sonnet, mephistopheles, faustine",405,0.0182,0.0948,0.082,0.8598,0.0942
-46,Winter's Chill and Solitude,10,Seasonal Reflections,"spring, marmion, tap, rustum, wind, snow, winter, april",75,0.0163,0.145,0.0777,0.8455,0.1038
-47,Nocturnal Reflections,8,Dreamscapes and Night Visions,"files, dream, osseo, star, moon, night, ghost, dreams",84,0.0158,0.1765,0.0763,0.8418,0.1038
-48,Contentment and Discipline,5,"Mortality, Wealth, and Desire","immortality, riches, satiety, eternity, poverty, perception, death, heir",46,0.0238,0.3522,0.0874,0.8403,0.1482
-49,Poetic Ambition and Legacy,7,Spiritual Sorrow and Song,"spirit, pain, sorrow, music, christ, sonnet, mephistopheles, faustine",228,0.012,0.0628,0.082,0.8598,0.0942
-50,Childhood and Domestic Scenes,0,Character and Social Narrative,"elenor, maud, liza, young lady, lady, murray, katie, lullaby",91,0.0145,0.2125,0.0662,0.8714,0.1536
-51,Social Observation,0,Character and Social Narrative,"elenor, maud, liza, young lady, lady, murray, katie, lullaby",41,0.0213,0.312,0.0662,0.8714,0.1536
+0,Sea Voyages & Maritime Life,6,"Song, Music & Lament",Sea / Ship / Sail,494,0.0249,1.0,0.0754,1.0,0.1818
+1,elenor / maud / murray,0,"Victorian Nonsense, Limericks & Comic Verse",Elenor / Romney / Maud,387,0.0189,0.5558,0.0695,0.8896,0.1403
+2,Dialect & Vernacular Speech,2,Classical Myth & Legendary Drama,Wen / Ave / Dont,165,0.0246,0.4223,0.0774,0.8386,0.1905
+3,Limericks & Comic Nonsense,1,"Dialect, Oral Ballad & Vernacular Speech",Person / Papa / Teddy,168,0.029,0.563,0.0872,0.8242,0.1946
+4,Flowers & Garden Imagery,5,Romantic Love & Domestic Relations,Flowers / Moon / Stars,234,0.0198,0.0973,0.0805,0.8227,0.1007
+5,Seasons & Landscape,5,Romantic Love & Domestic Relations,Flowers / Moon / Stars,240,0.0207,0.1017,0.0805,0.8227,0.1007
+6,Birds & Avian Song,4,"War, Abolition & American Liberty",Bird / Bee / Bells,224,0.0154,0.4915,0.068,0.8045,0.1097
+7,Song & Musical Expression,10,"Seasons, Weather & Landscape",Pro / Lord / Faustine,334,0.0157,0.0948,0.0819,0.8439,0.1003
+8,Seasons & Landscape,5,Romantic Love & Domestic Relations,Flowers / Moon / Stars,256,0.0197,0.0965,0.0805,0.8227,0.1007
+9,Love & Family Relations,12,Sea Voyages & Maritime Life,Love / April / Wed,255,0.0213,0.2976,0.086,0.8667,0.1096
+10,"Faith, Grief & Mortality",11,"Birds, Nests & Avian Life",Sorrow / Immortality / Announce,247,0.0156,0.1804,0.0849,0.8658,0.1012
+11,immortality / eternity / heaven,11,"Birds, Nests & Avian Life",Sorrow / Immortality / Announce,124,0.0222,0.2564,0.0849,0.8658,0.1012
+12,"Faith, Grief & Mortality",10,"Seasons, Weather & Landscape",Pro / Lord / Faustine,252,0.0206,0.1244,0.0819,0.8439,0.1003
+13,announce / drama / paine,11,"Birds, Nests & Avian Life",Sorrow / Immortality / Announce,180,0.0194,0.2243,0.0849,0.8658,0.1012
+14,"Night, Stars & Dreams",9,"Night, Stars & Dream",Dream / House / Haunted,181,0.016,0.5519,0.0664,0.8427,0.1228
+15,tap / tree / wolf,3,"Faith, Mortality & Spiritual Reflection",Tap / Laura / Pantagruel,173,0.0137,0.2889,0.0684,0.8099,0.1107
+16,Dialect & Vernacular Speech,2,Classical Myth & Legendary Drama,Wen / Ave / Dont,112,0.0163,0.2809,0.0774,0.8386,0.1905
+17,War & National Liberty,8,"Flowers, Gardens & Natural Imagery",Soldiers / Spoon River / Freedoms,128,0.0166,0.1363,0.0795,0.8024,0.0991
+18,dont / juans / ive,2,Classical Myth & Legendary Drama,Wen / Ave / Dont,201,0.0173,0.2969,0.0774,0.8386,0.1905
+19,"Night, Stars & Dreams",5,Romantic Love & Domestic Relations,Flowers / Moon / Stars,150,0.0216,0.1057,0.0805,0.8227,0.1007
+20,faustine / mephistopheles / spirit,10,"Seasons, Weather & Landscape",Pro / Lord / Faustine,336,0.0149,0.0897,0.0819,0.8439,0.1003
+21,Limericks & Comic Nonsense,1,"Dialect, Oral Ballad & Vernacular Speech",Person / Papa / Teddy,66,0.0225,0.437,0.0872,0.8242,0.1946
+22,Sonnets & Poetic Art,10,"Seasons, Weather & Landscape",Pro / Lord / Faustine,74,0.0108,0.0652,0.0819,0.8439,0.1003
+23,love / penny / song,12,Sea Voyages & Maritime Life,Love / April / Wed,131,0.0227,0.3173,0.086,0.8667,0.1096
+24,years / bishop / jaffa,11,"Birds, Nests & Avian Life",Sorrow / Immortality / Announce,231,0.0123,0.142,0.0849,0.8658,0.1012
+25,spoon river / lincoln / colt,8,"Flowers, Gardens & Natural Imagery",Soldiers / Spoon River / Freedoms,80,0.0216,0.1773,0.0795,0.8024,0.0991
+26,romney / leigh / marian,0,"Victorian Nonsense, Limericks & Comic Verse",Elenor / Romney / Maud,213,0.0151,0.4442,0.0695,0.8896,0.1403
+27,Love & Family Relations,10,"Seasons, Weather & Landscape",Pro / Lord / Faustine,141,0.0195,0.1177,0.0819,0.8439,0.1003
+28,osseo / red heat / boom,5,Romantic Love & Domestic Relations,Flowers / Moon / Stars,166,0.0146,0.0717,0.0805,0.8227,0.1007
+29,"Faith, Grief & Mortality",7,Sonnets & Poetic Art,Dead / Sigurd / Beatrice,364,0.0127,0.1709,0.0749,0.8548,0.0991
+30,Classical Myth & Legendary Drama,7,Sonnets & Poetic Art,Dead / Sigurd / Beatrice,215,0.0158,0.2121,0.0749,0.8548,0.0991
+31,War & National Liberty,8,"Flowers, Gardens & Natural Imagery",Soldiers / Spoon River / Freedoms,84,0.0167,0.1371,0.0795,0.8024,0.0991
+32,hamilton / burr / money,8,"Flowers, Gardens & Natural Imagery",Soldiers / Spoon River / Freedoms,152,0.0158,0.1295,0.0795,0.8024,0.0991
+33,Song & Musical Expression,10,"Seasons, Weather & Landscape",Pro / Lord / Faustine,239,0.0152,0.0914,0.0819,0.8439,0.1003
+34,laura / lizzie / apples,3,"Faith, Mortality & Spiritual Reflection",Tap / Laura / Pantagruel,57,0.018,0.3807,0.0684,0.8099,0.1107
+35,lady pain / sate / calm,10,"Seasons, Weather & Landscape",Pro / Lord / Faustine,209,0.0159,0.096,0.0819,0.8439,0.1003
+36,"Faith, Grief & Mortality",11,"Birds, Nests & Avian Life",Sorrow / Immortality / Announce,93,0.017,0.1969,0.0849,0.8658,0.1012
+37,Love & Family Relations,10,"Seasons, Weather & Landscape",Pro / Lord / Faustine,124,0.0127,0.0764,0.0819,0.8439,0.1003
+38,april / june / pain,12,Sea Voyages & Maritime Life,Love / April / Wed,233,0.014,0.1954,0.086,0.8667,0.1096
+39,poverty / riches / valentines,8,"Flowers, Gardens & Natural Imagery",Soldiers / Spoon River / Freedoms,61,0.0191,0.1573,0.0795,0.8024,0.0991
+40,Seasons & Landscape,5,Romantic Love & Domestic Relations,Flowers / Moon / Stars,139,0.0178,0.0876,0.0805,0.8227,0.1007
+41,Flowers & Garden Imagery,4,"War, Abolition & American Liberty",Bird / Bee / Bells,62,0.0159,0.5085,0.068,0.8045,0.1097
+42,roderick / douglas / oer,10,"Seasons, Weather & Landscape",Pro / Lord / Faustine,280,0.0156,0.0939,0.0819,0.8439,0.1003
+43,moon / eulalie / nights,5,Romantic Love & Domestic Relations,Flowers / Moon / Stars,77,0.0135,0.0661,0.0805,0.8227,0.1007
+44,Classical Myth & Legendary Drama,7,Sonnets & Poetic Art,Dead / Sigurd / Beatrice,84,0.0161,0.2159,0.0749,0.8548,0.0991
+45,cyprian / daemon / semichorus,10,"Seasons, Weather & Landscape",Pro / Lord / Faustine,200,0.014,0.0845,0.0819,0.8439,0.1003
+46,flowers / lalla / oer,5,Romantic Love & Domestic Relations,Flowers / Moon / Stars,377,0.0154,0.0758,0.0805,0.8227,0.1007
+47,"Night, Stars & Dreams",5,Romantic Love & Domestic Relations,Flowers / Moon / Stars,112,0.0159,0.0782,0.0805,0.8227,0.1007
+48,brook / river / stream,5,Romantic Love & Domestic Relations,Flowers / Moon / Stars,138,0.013,0.0636,0.0805,0.8227,0.1007
+49,king / bedivere / merlin,8,"Flowers, Gardens & Natural Imagery",Soldiers / Spoon River / Freedoms,125,0.0172,0.1416,0.0795,0.8024,0.0991
+50,pantagruel / hunting / jungle,3,"Faith, Mortality & Spiritual Reflection",Tap / Laura / Pantagruel,92,0.0156,0.3304,0.0684,0.8099,0.1107
+51,Classical Myth & Legendary Drama,7,Sonnets & Poetic Art,Dead / Sigurd / Beatrice,110,0.0139,0.1873,0.0749,0.8548,0.0991
+52,rustum / sohrab / kelpie,5,Romantic Love & Domestic Relations,Flowers / Moon / Stars,115,0.0182,0.0895,0.0805,0.8227,0.1007
+53,Flowers & Garden Imagery,5,Romantic Love & Domestic Relations,Flowers / Moon / Stars,174,0.0135,0.0664,0.0805,0.8227,0.1007
+54,War & National Liberty,8,"Flowers, Gardens & Natural Imagery",Soldiers / Spoon River / Freedoms,146,0.0147,0.1209,0.0795,0.8024,0.0991
+55,house / haunted / daunted,9,"Night, Stars & Dream",Dream / House / Haunted,103,0.013,0.4481,0.0664,0.8427,0.1228
+56,bells / christmas / joseph,10,"Seasons, Weather & Landscape",Pro / Lord / Faustine,50,0.0109,0.066,0.0819,0.8439,0.1003
+57,Classical Myth & Legendary Drama,7,Sonnets & Poetic Art,Dead / Sigurd / Beatrice,127,0.0159,0.2138,0.0749,0.8548,0.0991
+58,wed / live love / white birds,12,Sea Voyages & Maritime Life,Love / April / Wed,53,0.0136,0.1898,0.086,0.8667,0.1096

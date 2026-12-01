@@ -440,6 +440,13 @@ class TwoTierReflectivePipeline:
             trends_dir.mkdir(parents=True, exist_ok=True)
 
             assignments_df.to_csv(out_p / f"two_tier_assignments_{n_poems}.csv", index=False)
+            if discovery.soft_membership_vectors is not None:
+                np.savez_compressed(
+                    out_p / "two_tier_soft_memberships.npz",
+                    poem_ids=np.asarray(cid_list, dtype=str),
+                    topic_ids=np.asarray(discovery.soft_membership_topic_ids, dtype=np.int32),
+                    membership_scores=discovery.soft_membership_vectors,
+                )
             decadal_trends_df.to_csv(out_p / f"two_tier_trends_{n_poems}.csv")
             decadal_trends_df.to_csv(trends_dir / f"two_tier_trends_{n_poems}.csv")
 
