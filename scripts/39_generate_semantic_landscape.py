@@ -35,8 +35,15 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 CATALOG_MACRO = DATA_DIR / "two_tier_macro_catalog.csv"
 ASSIGN_PARQUET = DATA_DIR / "two_tier_assignments_all.parquet"
 EMB_NPY_JINA = CACHE_DIR / "parsed_poems_embeddings_jina_v3.npy"
-EMB_NPY = EMB_NPY_JINA if EMB_NPY_JINA.exists() else (CACHE_DIR / "parsed_poems_embeddings.npy")
-COORDS_NPY = CACHE_DIR / "umap_2d_embeddings_jina_v3.npy" if EMB_NPY == EMB_NPY_JINA else (CACHE_DIR / "umap_2d_embeddings.npy")
+EMB_NPY_MINILM = CACHE_DIR / "parsed_poems_embeddings_minilm.npy"
+METRICS_JSON = OUTPUT_DIR / "two_tier_metrics.json"
+_embedding_model = pd.read_json(METRICS_JSON, typ="series").get("embedding_model", "") if METRICS_JSON.exists() else ""
+if "minilm" in str(_embedding_model).lower():
+    EMB_NPY = EMB_NPY_MINILM
+    COORDS_NPY = CACHE_DIR / "umap_2d_embeddings_minilm.npy"
+else:
+    EMB_NPY = EMB_NPY_JINA if EMB_NPY_JINA.exists() else (CACHE_DIR / "parsed_poems_embeddings.npy")
+    COORDS_NPY = CACHE_DIR / "umap_2d_embeddings_jina_v3.npy" if EMB_NPY == EMB_NPY_JINA else (CACHE_DIR / "umap_2d_embeddings.npy")
 
 PNG_PATH = OUTPUT_DIR / "poetry_corpus_semantic_map.png"
 SVG_PATH = OUTPUT_DIR / "poetry_corpus_semantic_map.svg"

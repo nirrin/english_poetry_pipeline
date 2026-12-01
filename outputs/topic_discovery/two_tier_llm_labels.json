@@ -3,373 +3,313 @@
   "prompt_version": "general-literary-topics-v1",
   "assignment_change": false,
   "review_note": "LLM proposals reviewed for generality, duplicate hierarchy labels, and exclusion of location/holiday-specific titles.",
-  "macro_review_overrides": {
-    "0": "Comic Narrative and Character",
-    "1": "Popular Speech and Oral Verse",
-    "2": "Myth and Legendary Narrative",
-    "3": "Faith and Moral Reflection",
-    "4": "War, Freedom, and Justice",
-    "5": "Night and Dream Imagery",
-    "6": "Animal Life and Nature",
-    "7": "Nature and Seasonal Change",
-    "8": "Love and Domestic Relations",
-    "9": "Song and Emotional Lyric",
-    "10": "Poetic Form and Craft",
-    "11": "Sound and Communal Memory",
-    "12": "Seafaring and Maritime Life"
-  },
-  "submacro_review_overrides": {
-    "M1.B": "Playful Childhood",
-    "M2.C": "Communal Song and Ritual",
-    "M3.A": "Mythic Conflict",
-    "M4.D": "Social Inequality",
-    "M6.B": "Dream Vision and Repose",
-    "M8.B": "Seasonal Imagery",
-    "M9.A": "Family Bonds",
-    "M10.C": "Wilderness Travel",
-    "M10.D": "Nature and Desire",
-    "M11.A": "Renaissance Sonnet Tradition",
-    "M12.A": "Public Mourning and Bell Ritual",
-    "M13.A": "Seafaring and Voyage"
-  },
-  "facet_review_overrides": {
-    "13": "Childhood Innocence",
-    "19": "Avian Life",
-    "21": "Elegiac Lament",
-    "24": "Domestic Haunting",
-    "26": "Birdsong and Flight",
-    "28": "Insect Life and Song",
-    "30": "Social Justice and Labor",
-    "31": "Temporal Journey",
-    "33": "Historical and Political Verse",
-    "34": "Lullaby and Comfort",
-    "36": "Historical Verse Drama",
-    "38": "Mountain Solitude",
-    "39": "Mortality and Loss",
-    "40": "Mythic Drama",
-    "41": "Civic Judgment and Justice",
-    "44": "Maternal Concerns",
-    "46": "Urban Rainfall",
-    "50": "Bells and Public Memory",
-    "42": "Woodland and Hunting",
-    "52": "Chivalric Narrative"
-  },
+  "macro_review_overrides": {},
+  "submacro_review_overrides": {},
+  "facet_review_overrides": {},
   "macro_labels": {
     "0": {
-      "title": "Comic Narrative and Character"
+      "title": "Character and Social Narrative"
     },
     "1": {
-      "title": "Popular Speech and Oral Verse"
+      "title": "Dialect and Vernacular Speech"
     },
     "2": {
-      "title": "Myth and Legendary Narrative"
+      "title": "Animal and Childhood Verse"
     },
     "3": {
-      "title": "Faith and Moral Reflection"
+      "title": "Myth and Heroic Narrative"
     },
     "4": {
-      "title": "War, Freedom, and Justice"
+      "title": "Conflict and Freedom"
     },
     "5": {
-      "title": "Night and Dream Imagery"
+      "title": "Mortality, Wealth, and Desire"
     },
     "6": {
-      "title": "Animal Life and Nature"
+      "title": "Passionate Declarations"
     },
     "7": {
-      "title": "Nature and Seasonal Change"
+      "title": "Spiritual Sorrow and Song"
     },
     "8": {
-      "title": "Love and Domestic Relations"
+      "title": "Dreamscapes and Night Visions"
     },
     "9": {
-      "title": "Song and Emotional Lyric"
+      "title": "Flora and Insect Life"
     },
     "10": {
-      "title": "Poetic Form and Craft"
+      "title": "Seasonal Reflections"
     },
     "11": {
-      "title": "Sound and Communal Memory"
+      "title": "Avian Harmony"
     },
     "12": {
-      "title": "Seafaring and Maritime Life"
+      "title": "Maritime Voyages"
     }
   },
   "submacro_labels": {
     "M1.A": {
-      "title": "Youth and Social Conduct"
+      "title": "Female Portraits and Domestic Scenes"
     },
     "M1.B": {
-      "title": "Playful Childhood"
+      "title": "Female Correspondence and Remembrance"
+    },
+    "M1.C": {
+      "title": "Youthful Portraits"
     },
     "M2.A": {
-      "title": "Rural Life and Seasons"
+      "title": "Dialectal Speech Patterns"
     },
     "M2.B": {
-      "title": "Social Commentary and Distress"
-    },
-    "M2.C": {
-      "title": "Communal Song and Ritual"
-    },
-    "M2.D": {
-      "title": "Childhood and Play"
+      "title": "Military Life and Struggle"
     },
     "M3.A": {
-      "title": "Mythic Conflict"
+      "title": "Animal Tales"
     },
     "M3.B": {
-      "title": "Knightly Tales"
-    },
-    "M3.C": {
-      "title": "Classical Allusion"
+      "title": "Elderly Narratives"
     },
     "M4.A": {
-      "title": "Religious Devotion"
+      "title": "Divine and Mortal Conflict"
     },
     "M4.B": {
-      "title": "Immortality and Death"
+      "title": "Knightly Legends"
     },
     "M4.C": {
-      "title": "Journey and Destiny"
+      "title": "Mythical Figures and Deities"
     },
     "M4.D": {
-      "title": "Social Inequality"
+      "title": "Political Power and Decline"
     },
     "M5.A": {
-      "title": "War and Freedom"
+      "title": "Military Struggles"
     },
     "M5.B": {
-      "title": "Community Justice"
+      "title": "Legal and Social Conflict"
     },
     "M6.A": {
-      "title": "Night and Sky"
+      "title": "Eternal Life and Death"
     },
     "M6.B": {
-      "title": "Dream Vision and Repose"
-    },
-    "M6.C": {
-      "title": "Urban Rain and Atmosphere"
-    },
-    "M6.D": {
-      "title": "Haunted House and Domestic Space"
+      "title": "Wealth and Inheritance"
     },
     "M7.A": {
-      "title": "Avian and Insect Motifs"
+      "title": "Intimate Affection"
+    },
+    "M7.B": {
+      "title": "Love's Lyrical Call"
     },
     "M8.A": {
-      "title": "Forest and Wildlife"
+      "title": "Divine Doubt and Faith"
     },
     "M8.B": {
-      "title": "Seasonal Imagery"
+      "title": "Spiritual Sorrow"
     },
     "M8.C": {
-      "title": "Storm Imagery"
+      "title": "Vocal Harmony"
+    },
+    "M8.D": {
+      "title": "Divine Comfort and Grief"
+    },
+    "M8.E": {
+      "title": "Divine and Ethereal Sorrow"
+    },
+    "M8.F": {
+      "title": "Poetic Sorrow and Grief"
+    },
+    "M8.G": {
+      "title": "Poetic Reflection and Love"
     },
     "M9.A": {
-      "title": "Family Bonds"
+      "title": "Dreams and Hauntings"
     },
     "M9.B": {
-      "title": "Maternal Loss and Memory"
+      "title": "Celestial and Twilight Visions"
     },
     "M9.C": {
-      "title": "Romantic Love and Desire"
-    },
-    "M9.D": {
-      "title": "Floral Imagery and Symbolism"
+      "title": "Lunar Reverie"
     },
     "M10.A": {
-      "title": "Avian Song and Nature"
+      "title": "Floral Imagery and Romance"
     },
     "M10.B": {
-      "title": "Spiritual Lamentation"
-    },
-    "M10.C": {
-      "title": "Wilderness Travel"
-    },
-    "M10.D": {
-      "title": "Nature and Desire"
-    },
-    "M10.E": {
-      "title": "Lyrical Grief"
+      "title": "Insect Harmony"
     },
     "M11.A": {
-      "title": "Renaissance Sonnet Tradition"
+      "title": "Seasonal Cycles"
+    },
+    "M11.B": {
+      "title": "Winter Solitude"
+    },
+    "M11.C": {
+      "title": "Natural Rhythms and Spirits"
+    },
+    "M11.D": {
+      "title": "Woodland Reverie"
     },
     "M12.A": {
-      "title": "Public Mourning and Bell Ritual"
+      "title": "Avian Solitude"
     },
     "M13.A": {
-      "title": "Seafaring and Voyage"
+      "title": "Maritime Journeys"
     }
   },
   "facet_labels": {
     "0": {
-      "title": "Seafaring and Nautical Life"
+      "title": "Oceanic Voyages"
     },
     "1": {
-      "title": "Seasonal Cycles and Nature"
+      "title": "Eternal Life and Mortality"
     },
     "2": {
-      "title": "Social Conduct and Elderly Figures"
+      "title": "Pastoral Labor and Wildlife"
     },
     "3": {
-      "title": "Lyrical Song and Musical Expression"
+      "title": "Dialectal Lyrical Expressions"
     },
     "4": {
-      "title": "War Remembrance"
+      "title": "Natural Rhythms"
     },
     "5": {
-      "title": "Floral Devotion"
+      "title": "Life Cycle and Legacy"
     },
     "6": {
-      "title": "Celestial Hours"
+      "title": "Floral Symbols and Emotion"
     },
     "7": {
-      "title": "Passionate Affection"
+      "title": "Musical Reflections"
     },
     "8": {
-      "title": "Wealth and Poverty"
+      "title": "Military Life and Honor"
     },
     "9": {
-      "title": "Dreams and Sleep"
+      "title": "Emotional Lamentation"
     },
     "10": {
-      "title": "Nature and Pastoral"
+      "title": "Seasonal Transitions"
     },
     "11": {
-      "title": "Garden and Fruit"
+      "title": "Heroic Quests"
     },
     "12": {
-      "title": "War and Military Engagement"
+      "title": "Divine Inquiry and Doubt"
     },
     "13": {
-      "title": "Childhood Innocence"
+      "title": "Personal Loss and Remembrance"
     },
     "14": {
-      "title": "Informal Dialogue and Vernacular Speech"
+      "title": "Haunted House Narratives"
     },
     "15": {
-      "title": "Poetic Form and Romantic Love"
+      "title": "Fruitful Imagery"
     },
     "16": {
-      "title": "Lunar Solitude"
+      "title": "Passionate Intimacy"
     },
     "17": {
-      "title": "Sacred Groves"
+      "title": "Insect and Floral Harmony"
     },
     "18": {
-      "title": "Labor and Divine"
+      "title": "Military Life and Humor"
     },
     "19": {
-      "title": "Avian Life"
+      "title": "Dreams and Reflections"
     },
     "20": {
-      "title": "Memorial and Eulogy"
+      "title": "Childhood Play and Imagination"
     },
     "21": {
-      "title": "Elegiac Lament"
+      "title": "Twilight and Night Reflections"
     },
     "22": {
-      "title": "Abolition and Liberty"
+      "title": "Judicial and Moral Trials"
     },
     "23": {
-      "title": "Love and Musical Expression"
+      "title": "Avian Song and Flight"
     },
     "24": {
-      "title": "Domestic Haunting"
+      "title": "Incarceration and Social Struggle"
     },
     "25": {
-      "title": "Atmospheric Rapture"
+      "title": "Forest Solitude"
     },
     "26": {
-      "title": "Birdsong and Flight"
+      "title": "Divine Presence and Wisdom"
     },
     "27": {
-      "title": "Female Character and Reflection"
+      "title": "Love and Poetry"
     },
     "28": {
-      "title": "Insect Life and Song"
+      "title": "Natural Landscapes and Waterscapes"
     },
     "29": {
-      "title": "Faith and Despair"
+      "title": "Natural Forces and Spirits"
     },
     "30": {
-      "title": "Social Justice and Labor"
+      "title": "Celestial and Infernal Conflict"
     },
     "31": {
-      "title": "Temporal Journey"
+      "title": "Marriage and Courtship"
     },
     "32": {
-      "title": "Divine and Demonic Conflict"
+      "title": "Divine Presence and Beauty"
     },
     "33": {
-      "title": "Historical and Political Verse"
+      "title": "Religious Testimony and Praise"
     },
     "34": {
-      "title": "Lullaby and Comfort"
+      "title": "Celestial Wonders"
     },
     "35": {
-      "title": "Voices of Nature and Spirit"
+      "title": "Imperial Decline"
     },
     "36": {
-      "title": "Historical Verse Drama"
+      "title": "Avian Song and Pity"
     },
     "37": {
-      "title": "Immortal Soul"
+      "title": "Ephemeral Beauty and Sorrow"
     },
     "38": {
-      "title": "Mountain Solitude"
+      "title": "Liberty and Union"
     },
     "39": {
-      "title": "Mortality and Loss"
+      "title": "Lyrical Love Songs"
     },
     "40": {
-      "title": "Mythic Drama"
+      "title": "Wealth and Poverty"
     },
     "41": {
-      "title": "Civic Judgment and Justice"
+      "title": "Mythic Heroism"
     },
     "42": {
-      "title": "Woodland and Hunting"
+      "title": "Conflict and Redemption"
     },
     "43": {
-      "title": "Rural and Pastoral Lament"
+      "title": "Love's Ambiguity"
     },
     "44": {
-      "title": "Maternal Concerns"
+      "title": "Love and Power Dynamics"
     },
     "45": {
-      "title": "Mythic Kings and Heroes"
+      "title": "Poetic Grief and Solitude"
     },
     "46": {
-      "title": "Urban Rainfall"
+      "title": "Winter's Chill and Solitude"
     },
     "47": {
-      "title": "Beauty and Virtue"
+      "title": "Nocturnal Reflections"
     },
     "48": {
-      "title": "Infant and Maternal Themes"
+      "title": "Contentment and Discipline"
     },
     "49": {
-      "title": "Celestial and Starlight Imagery"
+      "title": "Poetic Ambition and Legacy"
     },
     "50": {
-      "title": "Bells and Public Memory"
+      "title": "Childhood and Domestic Scenes"
     },
     "51": {
-      "title": "Childhood and Seasonal Songs"
-    },
-    "52": {
-      "title": "Chivalric Narrative"
-    },
-    "53": {
-      "title": "Seasonal Renewal"
-    },
-    "54": {
-      "title": "African American Folk"
-    },
-    "55": {
-      "title": "Childhood Fables"
+      "title": "Social Observation"
     }
   }
 }

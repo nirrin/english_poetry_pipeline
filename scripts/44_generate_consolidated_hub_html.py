@@ -821,7 +821,13 @@ def generate_consolidated_hub() -> None:
                     "secondary_macro_share": round(float(r["secondary_macro_share"]) * 100, 1),
                     "hybrid_poems_count": int(r.get("hybrid_poems_count", 0)),
                     "hybrid_poems_pct": round(float(r.get("hybrid_poems_percentage", 0.0)), 1),
-                    "probs": [round(float(r[f"M{m}_prob"]), 4) for m in range(1, 14)]
+                    "probs": [
+                        round(float(r[column]), 4)
+                        for column in sorted(
+                            (c for c in a_df.columns if re.fullmatch(r"M\d+_prob", c)),
+                            key=lambda c: int(c[1:c.index("_")]),
+                        )
+                    ]
                 }
                 authors_data.append(p_dict)
         except Exception as e:
@@ -5638,7 +5644,7 @@ def generate_consolidated_hub() -> None:
 
           <!-- CORPUS CONSTRUCTION, CHRONOLOGY & COUNT RECONCILIATION -->
           <div class="corpus-reconciliation-card" style="margin-bottom: 24px; padding: 20px; background: rgba(13, 17, 23, 0.85); border: 1px solid rgba(88, 166, 255, 0.25); border-radius: 12px;">
-            <p style="color: #fbbf24; font-size: 12px; margin: 0 0 12px 0;"><strong>Historical audit snapshot:</strong> The reconciliation details below describe the earlier 150-volume, 8,955-poem Gutenberg corpus. The live catalog above contains {corpus_poem_count:,} poems across {len(books_data):,} volumes; the four parsed collections have not been retroactively included in those historical audit figures.</p>
+            <p style="color: #fbbf24; font-size: 12px; margin: 0 0 12px 0;"><strong>Historical audit snapshot:</strong> The reconciliation details below describe the earlier 150-volume, 8,955-poem Gutenberg corpus. The live catalog above contains {corpus_poem_count:,} poems across {len(books_data):,} volumes, including ten parsed-poetry collections that were not part of that historical audit.</p>
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
               <div>
                 <h3 style="margin: 0 0 6px 0; color: #58a6ff; font-size: 17px; display: flex; align-items: center; gap: 8px;">

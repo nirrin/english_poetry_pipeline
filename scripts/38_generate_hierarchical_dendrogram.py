@@ -36,7 +36,13 @@ CATALOG_MACRO = DATA_DIR / "two_tier_macro_catalog.csv"
 CATALOG_FACET = DATA_DIR / "two_tier_detailed_catalog.csv"
 ASSIGN_PARQUET = DATA_DIR / "two_tier_assignments_all.parquet"
 EMB_NPY_JINA = ROOT / "data/cache/parsed_poems_embeddings_jina_v3.npy"
-EMB_NPY = EMB_NPY_JINA if EMB_NPY_JINA.exists() else ROOT / "data/cache/parsed_poems_embeddings.npy"
+EMB_NPY_MINILM = ROOT / "data/cache/parsed_poems_embeddings_minilm.npy"
+METRICS_JSON = ROOT / "outputs/topic_discovery/two_tier_metrics.json"
+_embedding_model = pd.read_json(METRICS_JSON, typ="series").get("embedding_model", "") if METRICS_JSON.exists() else ""
+if "minilm" in str(_embedding_model).lower():
+    EMB_NPY = EMB_NPY_MINILM
+else:
+    EMB_NPY = EMB_NPY_JINA if EMB_NPY_JINA.exists() else ROOT / "data/cache/parsed_poems_embeddings.npy"
 
 PNG_PATH = OUTPUT_DIR / "poetry_hierarchical_dendrogram.png"
 SVG_PATH = OUTPUT_DIR / "poetry_hierarchical_dendrogram.svg"

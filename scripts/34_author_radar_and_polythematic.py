@@ -385,7 +385,12 @@ def render_radar_svg(author_df: pd.DataFrame, macro_cat: pd.DataFrame, out_path:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", type=Path, default=Path("data/corpus/parsed_poems.parquet"))
-    default_emb = Path("data/cache/parsed_poems_embeddings_jina_v3.npy") if Path("data/cache/parsed_poems_embeddings_jina_v3.npy").exists() else Path("data/cache/parsed_poems_embeddings.npy")
+    metrics_path = Path("outputs/topic_discovery/two_tier_metrics.json")
+    embedding_model = json.loads(metrics_path.read_text()).get("embedding_model", "") if metrics_path.exists() else ""
+    if "minilm" in embedding_model.lower():
+        default_emb = Path("data/cache/parsed_poems_embeddings_minilm.npy")
+    else:
+        default_emb = Path("data/cache/parsed_poems_embeddings_jina_v3.npy") if Path("data/cache/parsed_poems_embeddings_jina_v3.npy").exists() else Path("data/cache/parsed_poems_embeddings.npy")
     parser.add_argument("--embeddings", type=Path, default=default_emb)
     parser.add_argument("--assignments", type=Path, default=Path("data/topics/two_tier_assignments_all.parquet"))
     parser.add_argument("--macro-catalog", type=Path, default=Path("data/topics/two_tier_macro_catalog.csv"))

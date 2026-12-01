@@ -1,37 +1,35 @@
 facet_id,n_chunks,unique_authors_in_sample,H_norm_topic,top_author,top_author_share,flag_author_topic
-20,115,2,0.0251,Henry Wadsworth Longfellow,0.98,True
-2,576,3,0.1076,Walter Scott,0.88,True
-19,660,4,0.2036,Thomas Moore,0.74,True
-4,329,5,0.2566,Walt Whitman,0.64,True
-23,343,6,0.2568,William Morris,0.72,True
-22,446,4,0.2572,Lord Byron,0.66,True
-5,660,4,0.2597,Thomas Moore,0.46,True
-29,314,6,0.2692,Lord Byron,0.68,True
-32,105,8,0.3414,Thomas Babington Macaulay,0.62,True
-17,171,6,0.3691,Henry Wadsworth Longfellow,0.4,True
-13,735,6,0.3722,Lord Byron,0.48,True
-0,1048,5,0.3759,Walter Scott,0.34,True
-1,816,8,0.4198,William Wordsworth,0.34,False
-18,423,7,0.4208,Walt Whitman,0.38,False
-6,814,6,0.4369,William Wordsworth,0.26,False
-35,570,7,0.4376,John Keats,0.28,False
-8,472,8,0.4384,Elizabeth Barrett Browning,0.3,False
-7,837,8,0.4508,"Charlotte, Emily & Anne Brontë",0.36,False
-31,497,8,0.4768,"Charlotte, Emily & Anne Brontë",0.28,False
-34,308,12,0.4785,Walt Whitman,0.48,False
-24,442,9,0.4828,Lord Byron,0.36,False
-27,518,9,0.4842,Lord Byron,0.28,False
-3,570,11,0.505,Elizabeth Barrett Browning,0.36,False
-9,532,12,0.5292,Walt Whitman,0.38,False
-10,423,11,0.5522,Christina Rossetti,0.24,False
-12,313,16,0.5679,Christina Rossetti,0.4,False
-14,323,13,0.5704,Walt Whitman,0.3,False
-21,375,12,0.5801,Elizabeth Barrett Browning,0.2,False
-26,390,14,0.5802,Walt Whitman,0.3,False
-25,293,14,0.5957,Christina Rossetti,0.3,False
-15,244,16,0.6171,Paul Laurence Dunbar,0.24,False
-11,338,17,0.6524,Paul Laurence Dunbar,0.18,False
-16,303,16,0.653,Walt Whitman,0.14,False
-33,261,20,0.653,Christina Rossetti,0.28,False
-30,353,19,0.6734,Robert Browning,0.18,False
-28,214,20,0.7197,John Keats,0.1,False
+29,247,2,0.058,Walter Scott,0.94,True
+17,349,5,0.0996,William Morris,0.92,True
+8,851,4,0.2701,Lord Byron,0.56,True
+11,1222,6,0.2731,Lord Byron,0.7,True
+28,135,5,0.2858,Thomas Babington Macaulay,0.62,True
+2,1046,5,0.2903,Walter Scott,0.58,True
+27,317,6,0.3085,Walter Scott,0.56,True
+13,491,9,0.3604,Lord Byron,0.58,True
+7,732,7,0.3771,William Wordsworth,0.36,True
+22,414,8,0.3841,Lord Byron,0.4,True
+9,513,7,0.3917,Thomas Moore,0.44,True
+10,651,6,0.4179,William Wordsworth & Samuel Taylor Coleridge,0.32,False
+12,767,6,0.4276,John Keats,0.26,False
+21,459,7,0.439,Lord Byron,0.26,False
+4,477,10,0.4433,Lord Byron,0.42,False
+1,952,6,0.4453,William Wordsworth & Samuel Taylor Coleridge,0.22,False
+25,474,9,0.4519,Lord Byron,0.42,False
+6,1136,8,0.4567,"Charlotte, Emily & Anne Brontë",0.36,False
+5,676,8,0.4671,Elizabeth Barrett Browning,0.34,False
+18,518,12,0.4796,"Charlotte, Emily & Anne Brontë",0.4,False
+16,391,9,0.487,William Morris,0.24,False
+3,641,9,0.516,William Wordsworth,0.24,False
+0,1093,9,0.5393,"Charlotte, Emily & Anne Brontë",0.18,False
+26,205,14,0.5762,Paul Laurence Dunbar,0.32,False
+14,412,13,0.5792,Elizabeth Barrett Browning,0.2,False
+19,459,11,0.5803,William Wordsworth,0.14,False
+20,324,13,0.5914,Algernon Charles Swinburne,0.18,False
+23,281,16,0.6216,Paul Laurence Dunbar,0.28,False
+24,392,19,0.6611,Paul Laurence Dunbar,0.2,False
+32,164,22,0.6686,Walt Whitman,0.32,False
+30,194,18,0.676,Walt Whitman,0.18,False
+15,227,20,0.6771,Paul Laurence Dunbar,0.16,False
+31,349,19,0.6925,Paul Laurence Dunbar,0.18,False
+33,96,24,0.7478,Rudyard Kipling,0.14,False

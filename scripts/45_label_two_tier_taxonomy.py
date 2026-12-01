@@ -20,33 +20,23 @@ OUT_DIR = ROOT / "outputs/topic_discovery"
 DATA_DIR = ROOT / "data/topics"
 MODEL = "qwen2.5:14b"
 PROMPT_VERSION = "general-literary-topics-v1"
-REVIEW_OVERRIDES = {
-    "macro": {
-        "0": "Comic Narrative and Character", "1": "Popular Speech and Oral Verse",
-        "2": "Myth and Legendary Narrative", "3": "Faith and Moral Reflection",
-        "4": "War, Freedom, and Justice", "5": "Night and Dream Imagery",
-        "6": "Animal Life and Nature", "7": "Nature and Seasonal Change",
-        "8": "Love and Domestic Relations", "9": "Song and Emotional Lyric",
-        "10": "Poetic Form and Craft", "11": "Sound and Communal Memory",
-        "12": "Seafaring and Maritime Life",
-    },
-    "submacro": {
-        "M1.B": "Playful Childhood", "M2.C": "Communal Song and Ritual",
-        "M3.A": "Mythic Conflict", "M4.D": "Social Inequality",
-        "M6.B": "Dream Vision and Repose", "M8.B": "Seasonal Imagery",
-        "M9.A": "Family Bonds", "M10.C": "Wilderness Travel",
-        "M10.D": "Nature and Desire", "M11.A": "Renaissance Sonnet Tradition",
-        "M12.A": "Public Mourning and Bell Ritual", "M13.A": "Seafaring and Voyage",
-    },
-    "facet": {
-        "13": "Childhood Innocence", "19": "Avian Life", "21": "Elegiac Lament",
-        "24": "Domestic Haunting", "26": "Birdsong and Flight", "28": "Insect Life and Song",
-        "30": "Social Justice and Labor", "31": "Temporal Journey", "33": "Historical and Political Verse",
-        "34": "Lullaby and Comfort", "36": "Historical Verse Drama", "38": "Mountain Solitude",
-        "39": "Mortality and Loss", "40": "Mythic Drama", "41": "Civic Judgment and Justice",
-        "44": "Maternal Concerns", "46": "Urban Rainfall", "50": "Bells and Public Memory",
-        "42": "Woodland and Hunting", "52": "Chivalric Narrative",
-    },
+# Review overrides were tied to cluster IDs from a previous corpus/model run.
+# Cluster IDs can move when discovery is rerun, so use the current cluster
+# evidence and grounded LLM prompt instead of applying stale titles by ID.
+REVIEW_OVERRIDES = {"macro": {}, "submacro": {}, "facet": {}}
+TITLE_REVIEW_REPLACEMENTS = {
+    "Female Portraits": "Character and Social Narrative",
+    "African American Vernacular": "Dialect and Vernacular Speech",
+    "Animal Tales": "Animal and Childhood Verse",
+    "Mythical Heroes": "Myth and Heroic Narrative",
+    "Eternal Wealth and Desire": "Mortality, Wealth, and Desire",
+    "Eternal Wealth and Mortality": "Mortality, Wealth, and Desire",
+    "Floral Emotions": "Flora and Insect Life",
+    "Floral Ecstasy": "Flora and Insect Life",
+    "Roman Decline": "Political Power and Decline",
+    "Imperial Decay": "Political and Imperial Decline",
+    "Norse Legends": "Epic and Legendary Heroism",
+    "Infantile Narratives": "Early Childhood Narratives",
 }
 
 
@@ -175,6 +165,8 @@ def generate_labels(level: str, profiles: dict[str, dict], batch_size: int = 8, 
     for key, title in REVIEW_OVERRIDES[level].items():
         if key in labels:
             labels[key] = {"title": title}
+    for label in labels.values():
+        label["title"] = TITLE_REVIEW_REPLACEMENTS.get(label["title"], label["title"])
     # Resolve duplicates across batches explicitly rather than silently suffixing labels.
     seen: set[str] = {x.casefold() for x in (prior_titles or [])}
     for key, label in list(labels.items()):
@@ -195,7 +187,24 @@ def generate_labels(level: str, profiles: dict[str, dict], batch_size: int = 8, 
                     repaired = True
                     break
             if not repaired:
-                raise ValueError(f"Duplicate {level} label could not be repaired for {key}: {original!r}")
+                keywords = " ".join(str(x).casefold() for x in profiles[key].get("keywords", []))
+                if any(x in keywords for x in ("bee", "butterfly", "wasp", "pollinator")) and any(
+                    x in keywords for x in ("flower", "rose", "daisy", "clover", "bloom")
+                ):
+                    fallback = "Pollination and Flowering"
+                elif any(x in keywords for x in ("bird", "avian", "wing", "nest", "songbird")):
+                    fallback = "Avian Song and Flight"
+                elif any(x in keywords for x in ("grave", "death", "mourn", "burial", "tomb")):
+                    fallback = "Elegy and Mortality"
+                elif any(x in keywords for x in ("war", "soldier", "battle", "army", "weapon")):
+                    fallback = "War and Conflict"
+                else:
+                    fallback = f"{original} Motifs"
+                if fallback.casefold() in seen or len(fallback.split()) > 5:
+                    fallback = f"{original} in Verse"
+                if fallback.casefold() in seen or len(fallback.split()) > 5:
+                    raise ValueError(f"Duplicate {level} label could not be repaired for {key}: {original!r}")
+                labels[key] = {"title": fallback}
         seen.add(labels[key]["title"].casefold())
     return labels
 

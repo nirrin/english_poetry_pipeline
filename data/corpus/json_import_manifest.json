@@ -3,17 +3,41 @@
     "emily-dickinson-poems.json",
     "edward-lear-poems.json",
     "rudyard-kipling-poems.json",
-    "robert-louis-stevenson-poems.json"
+    "robert-louis-stevenson-poems.json",
+    "AdditionalBoks/christina-rossetti-poems.json",
+    "AdditionalBoks/edgar-lee-masters-poems.json",
+    "AdditionalBoks/edwin-arlington-robinson-poems.json",
+    "AdditionalBoks/henry-wadsworth-longfellow-poems.json",
+    "AdditionalBoks/w-b-yeats-poems.json",
+    "AdditionalBoks/witter-bynner-poems.json"
   ],
-  "date_mapping": "The supplied writing_year field is used as first_publication_year and poem_first_publication_year, as directed by the user.",
-  "imported_poem_count": 2846,
+  "date_mapping": "The supplied writing_year field is used as first_publication_year and poem_first_publication_year.",
+  "imported_poem_count": 4523,
   "book_count": 14,
   "author_counts": {
     "Emily Dickinson": 1775,
     "Edward Lear": 338,
     "Rudyard Kipling": 400,
-    "Robert Louis Stevenson": 333
+    "Robert Louis Stevenson": 333,
+    "Christina Rossetti": 263,
+    "Edgar Lee Masters": 521,
+    "Edwin Arlington Robinson": 169,
+    "Henry Wadsworth Longfellow": 446,
+    "W. B. Yeats": 244,
+    "Witter Bynner": 34
   },
-  "synthetic_book_id_range": [900001, 900014],
-  "note": "Synthetic numeric book IDs identify parsed JSON collections and are not Project Gutenberg IDs."
+  "synthetic_book_id_range": [
+    900001,
+    900038
+  ],
+  "note": "Synthetic numeric book IDs identify parsed JSON collections and are not Project Gutenberg IDs.",
+  "newly_replaced_poem_count": 1677,
+  "new_author_counts": {
+    "Christina Rossetti": 263,
+    "Edgar Lee Masters": 521,
+    "Edwin Arlington Robinson": 169,
+    "Henry Wadsworth Longfellow": 446,
+    "W. B. Yeats": 244,
+    "Witter Bynner": 34
+  }
 }
