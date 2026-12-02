@@ -1,0 +1,2856 @@
+{
+  "model": "qwen2.5:14b",
+  "remote_engine": "Ollama",
+  "prompt_version": "hdbscan-soft-facets-grounded-literary-labels-v1",
+  "repair_prompt_version": "two-tier-grounded-label-review-v2",
+  "temperature": 0.0,
+  "facet_count": 59,
+  "poem_assignment_changes": false,
+  "membership_scores_changed": false,
+  "evidence": "Current facet keywords, parent macro context, membership counts, and excerpts from high-membership poems from distinct authors.",
+  "final_labels": {
+    "0": {
+      "title": "Maritime Voyages and Life",
+      "llm_suggestion": "Maritime Voyages and Adventures",
+      "llm_rationale": "Focuses on sea journeys and maritime life.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "1": {
+      "title": "Heterogeneous Motifs",
+      "llm_suggestion": "Heterogeneous Motifs",
+      "llm_rationale": "Keywords and excerpts do not cohere around a single theme.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "2": {
+      "title": "African American Vernacular",
+      "llm_suggestion": "African American Vernacular",
+      "llm_rationale": "Rejected due to rules; revised to 'Dialectical Speech Patterns' focusing on linguistic patterns without geographic or racial specificity.",
+      "review_note": "Kept the LLM’s evidence-based label; the facet is dominated by Paul Laurence Dunbar and includes James Weldon Johnson and Langston Hughes."
+    },
+    "3": {
+      "title": "Comic Limericks",
+      "llm_suggestion": "Comic Limericks and Nonsense",
+      "llm_rationale": "Includes humorous and nonsensical poems.",
+      "review_note": "Shortened to distinguish this predominantly limerick facet from the child-oriented nonsense facet."
+    },
+    "4": {
+      "title": "Floral Imagery and Symbolism",
+      "llm_suggestion": "Floral Imagery and Symbolism",
+      "llm_rationale": "Highlights poems with flower and garden imagery.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "5": {
+      "title": "Seasonal Cycles",
+      "llm_suggestion": "Seasonal Cycles",
+      "llm_rationale": "Excerpts emphasize recurring seasonal patterns and their symbolic meanings.",
+      "review_note": "Kept as a concise seasonal label and distinguished from woodland and landscape themes."
+    },
+    "6": {
+      "title": "Avian Life and Nesting",
+      "llm_suggestion": "Avian Life and Nesting",
+      "llm_rationale": "Focuses on birds, nests, and avian song.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "7": {
+      "title": "Song and Musical Expression",
+      "llm_suggestion": "Musical Themes and Lyrics",
+      "llm_rationale": "Highlights musical expression and song.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "8": {
+      "title": "Woodland and Seasonal Landscapes",
+      "llm_suggestion": "Natural Tranquility",
+      "llm_rationale": "Excerpts depict serene natural settings like woods and hills, emphasizing calm and peacefulness.",
+      "review_note": "Distinguished woodland and weather exemplars from the broader seasonal cycle facet."
+    },
+    "9": {
+      "title": "Romantic Love and Affection",
+      "llm_suggestion": "Romantic Love and Affection",
+      "llm_rationale": "Explores themes of love and intimate relationships.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "10": {
+      "title": "Grief and Mortality",
+      "llm_suggestion": "Grief and Mortality",
+      "llm_rationale": "Addresses sorrow, grief, and the human condition.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "11": {
+      "title": "Immortality and the Afterlife",
+      "llm_suggestion": "Eternal and Immortal Themes",
+      "llm_rationale": "Explores concepts of immortality and eternity.",
+      "review_note": "Clarified the concept as immortality and afterlife."
+    },
+    "12": {
+      "title": "Divine Comfort and Mortal Suffering",
+      "llm_suggestion": "Divine Comfort and Mortal Suffering",
+      "llm_rationale": "Poems explore faith, divine intervention, and human grief.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "13": {
+      "title": "Achievement and Moral Integrity",
+      "llm_suggestion": "Achievement and Moral Integrity",
+      "llm_rationale": "Themes of personal accomplishment and ethical living.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "14": {
+      "title": "Dreams and Nightly Reflections",
+      "llm_suggestion": "Dreams and Nightly Reflections",
+      "llm_rationale": "Poems focus on dreams, sleep, and nocturnal musings.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "15": {
+      "title": "Nature, Solitude, and Mortality",
+      "llm_suggestion": "Nature's Solace and Mortality",
+      "llm_rationale": "Imagery of trees and woods reflects on life and death.",
+      "review_note": "Retained the model’s nature and mortality interpretation with a more concise title."
+    },
+    "16": {
+      "title": "Regional Dialect and Verse",
+      "llm_suggestion": "Dialectical Narratives",
+      "llm_rationale": "Poems use regional dialects and vernacular speech.",
+      "review_note": "Replaced “dialectical,” which can mean argument or reasoning, with a clear regional dialect label."
+    },
+    "17": {
+      "title": "War and Soldier’s Lament",
+      "llm_suggestion": "War and Soldier's Lament",
+      "llm_rationale": "Themes of military conflict and soldiers' experiences.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "18": {
+      "title": "Animal Imagery and Behavior",
+      "llm_suggestion": "Animal Imagery and Behavior",
+      "llm_rationale": "Focuses on depictions of animal life and interactions.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "19": {
+      "title": "Nighttime Reflections and Nature",
+      "llm_suggestion": "Nighttime Reflections and Nature",
+      "llm_rationale": "Captures the serene and reflective mood of evening and night.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "20": {
+      "title": "Spiritual and Ethereal Themes",
+      "llm_suggestion": "Spiritual and Ethereal Themes",
+      "llm_rationale": "Involves spiritual and otherworldly elements in poetry.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "21": {
+      "title": "Children’s Nonsense and Play",
+      "llm_suggestion": "Limericks and Comic Nonsense",
+      "llm_rationale": "Includes playful and humorous short poems.",
+      "review_note": "Renamed from limericks to children’s nonsense and play based on the exemplar poems."
+    },
+    "22": {
+      "title": "Sonnets and Poetic Form",
+      "llm_suggestion": "Sonnets and Poetic Form",
+      "llm_rationale": "Focuses on the structure and themes of sonnets.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "23": {
+      "title": "Romantic Love and Reunion",
+      "llm_suggestion": "Yearning and Absence",
+      "llm_rationale": "Excerpts express longing for absent loved ones and the impact of their return.",
+      "review_note": "Distinguished romantic return and reunion from the separate parting and separation facet."
+    },
+    "24": {
+      "title": "Memory and Time’s Passage",
+      "llm_suggestion": "Memories of Youth and Age",
+      "llm_rationale": "Poems reflect on past times and the passage of life.",
+      "review_note": "Shortened the model suggestion while preserving its memory and aging focus."
+    },
+    "25": {
+      "title": "Law, Power, and Public Judgment",
+      "llm_suggestion": "Legal and Civic Reflections",
+      "llm_rationale": "Excerpts focus on legal figures and civic institutions, reflecting on their legacy and societal impact.",
+      "review_note": "Removed the named Spoon River reference and generalized toward legal and civic evidence."
+    },
+    "26": {
+      "title": "Domestic and Romantic Scenes",
+      "llm_suggestion": "Domestic and Romantic Scenes",
+      "llm_rationale": "Poems describe family and romantic relationships.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "27": {
+      "title": "Love and Loss",
+      "llm_suggestion": "Love and Loss",
+      "llm_rationale": "Themes of love and grief are central in the excerpts.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "28": {
+      "title": "Heat and Light Imagery",
+      "llm_suggestion": "Heat and Light Imagery",
+      "llm_rationale": "Poems use heat and light as central motifs.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "29": {
+      "title": "Faith and Mortality",
+      "llm_suggestion": "Faith and Mortality",
+      "llm_rationale": "Excerpts explore themes of death and spiritual reflection.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "30": {
+      "title": "Epic Sagas and Heroic Legends",
+      "llm_suggestion": "Classical Legends and Myths",
+      "llm_rationale": "Includes references to classical figures and themes.",
+      "review_note": "Replaced a generic classical-myth label with the epic-saga evidence in the keywords."
+    },
+    "31": {
+      "title": "Abolition and Liberty",
+      "llm_suggestion": "Abolition and Liberty",
+      "llm_rationale": "Focuses on themes of freedom and the abolition of slavery.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "32": {
+      "title": "Labor and Social Struggles",
+      "llm_suggestion": "Labor and Social Struggles",
+      "llm_rationale": "Highlights themes of labor, social inequality, and struggle.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "33": {
+      "title": "National Song and Landscape",
+      "llm_suggestion": "Nature's Melodic Voice",
+      "llm_rationale": "Excerpts emphasize singing and natural elements like wind and land, reflecting a poetic mode of expressing nature through song.",
+      "review_note": "Removed country-specific phrasing and retained the national song and landscape theme."
+    },
+    "34": {
+      "title": "Fruit and Temptation",
+      "llm_suggestion": "Fruit and Temptation",
+      "llm_rationale": "Involves fruit and themes of temptation and allure.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "35": {
+      "title": "Hope, Suffering, and Consolation",
+      "llm_suggestion": "Emotional Reflections",
+      "llm_rationale": "Explores themes of pain, hope, and emotional states.",
+      "review_note": "Replaced the vague emotional label with the hope, suffering, and consolation evidence."
+    },
+    "36": {
+      "title": "Grief and Despair",
+      "llm_suggestion": "Grief and Despair",
+      "llm_rationale": "Poems focus on themes of death, loss, and hopelessness.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "37": {
+      "title": "Family and Childhood",
+      "llm_suggestion": "Family and Childhood",
+      "llm_rationale": "Themes revolve around familial relationships and childhood memories.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "38": {
+      "title": "Spring and Sorrow",
+      "llm_suggestion": "Spring and Sorrow",
+      "llm_rationale": "Imagery of spring and dreams intertwined with pain and longing.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "39": {
+      "title": "Wealth and Poverty",
+      "llm_suggestion": "Wealth and Poverty",
+      "llm_rationale": "Poems explore contrasts between wealth and poverty, often through personal anecdotes.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "40": {
+      "title": "Storms and Landscape",
+      "llm_suggestion": "Stormy Nature",
+      "llm_rationale": "Poems depict natural elements like storms and winds, often symbolizing turmoil.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "41": {
+      "title": "Bees, Butterflies, and Pollination",
+      "llm_suggestion": "Insect Imagery",
+      "llm_rationale": "Poems use bees, butterflies, and other insects as central imagery.",
+      "review_note": "Made the insect facet more specific to bees, butterflies, and pollination."
+    },
+    "42": {
+      "title": "Religious Reflections and Solace",
+      "llm_suggestion": "Religious Reflections and Solace",
+      "llm_rationale": "Poems reflect on faith, despair, and hope in religious contexts.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "43": {
+      "title": "Moonlit Romanticism",
+      "llm_suggestion": "Moonlit Romanticism",
+      "llm_rationale": "Poems celebrate the moon and romanticize its beauty and symbolism.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "44": {
+      "title": "Roman Themes and Tragedy",
+      "llm_suggestion": "Classical and Historical Allusions",
+      "llm_rationale": "Poems reference classical myths and historical events in Rome.",
+      "review_note": "Separated Roman dramatic and historical evidence from the broader Greek myth facet."
+    },
+    "45": {
+      "title": "Divine Praise and Adoration",
+      "llm_suggestion": "Divine Praise and Adoration",
+      "llm_rationale": "Poems address and praise divine entities and seek spiritual guidance.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "46": {
+      "title": "Flora and Landscape",
+      "llm_suggestion": "Floral and Nature Imagery",
+      "llm_rationale": "Poems use floral imagery and nature scenes to convey emotions and themes.",
+      "review_note": "Shortened the floral and nature label to distinguish it from garden-focused facets."
+    },
+    "47": {
+      "title": "Nocturnal and Celestial Themes",
+      "llm_suggestion": "Nocturnal and Celestial Themes",
+      "llm_rationale": "Poems focus on night, stars, and the celestial beauty of the heavens.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "48": {
+      "title": "Rivers and Reflections",
+      "llm_suggestion": "River and Stream Reflections",
+      "llm_rationale": "Poems reflect on rivers and streams as symbols of life and memory.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "49": {
+      "title": "Kings and Monarchy",
+      "llm_suggestion": "Monarchic Imagery and Symbolism",
+      "llm_rationale": "Poems use monarchic figures and legends to convey themes of power and loyalty.",
+      "review_note": "Replaced abstract monarchic imagery with a plain label for kingship and monarchy."
+    },
+    "50": {
+      "title": "Hunting and Jungle Narratives",
+      "llm_suggestion": "Hunting and Jungle Narratives",
+      "llm_rationale": "Poems depict hunting scenes and jungle settings, often with a focus on mortality.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "51": {
+      "title": "Greek Myth and Classical Allusion",
+      "llm_suggestion": "Classical Mythological References",
+      "llm_rationale": "Poems draw on classical myths and legendary figures for thematic and symbolic content.",
+      "review_note": "Specified the Greek classical evidence to distinguish it from epic saga and Roman drama facets."
+    },
+    "52": {
+      "title": "Mountain and River Scenery",
+      "llm_suggestion": "Mountain and River Scenery",
+      "llm_rationale": "Poems describe mountainous and riverine landscapes, emphasizing natural beauty and solitude.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "53": {
+      "title": "Flowers and Garden Sentiment",
+      "llm_suggestion": "Floral and Garden Symbolism",
+      "llm_rationale": "Poems use floral imagery and garden settings to convey themes of beauty and sentiment.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "54": {
+      "title": "War, Liberty, and Memory",
+      "llm_suggestion": "Heroic Battle Narratives",
+      "llm_rationale": "Excerpts depict valorous combat and national pride in conflict.",
+      "review_note": "Removed the unsupported heroic-battle framing and preserved war, liberty, and remembrance."
+    },
+    "55": {
+      "title": "Haunted Houses and Ghostly Tales",
+      "llm_suggestion": "Haunted Houses and Ghostly Tales",
+      "llm_rationale": "Excerpts describe eerie, abandoned buildings and spectral presences.",
+      "review_note": "Accepted the evidence-grounded LLM wording after review."
+    },
+    "56": {
+      "title": "Bells and Chimes",
+      "llm_suggestion": "Bells and Chimes",
+      "llm_rationale": "The excerpts emphasize the sounds and imagery of bells and chimes, reflecting their significance in the poems.",
+      "review_note": "Removed the Christmas-specific label and retained the recurring bell and chime motif."
+    },
+    "57": {
+      "title": "Chivalric Romance",
+      "llm_suggestion": "Chivalric Imagery",
+      "llm_rationale": "Excerpts depict knights, squires, and legendary figures like Merlin and Vivian, emphasizing medieval chivalric themes.",
+      "review_note": "Removed the named Arthurian cycle and generalized to chivalric romance."
+    },
+    "58": {
+      "title": "Yearning and Separation",
+      "llm_suggestion": "Yearning and Separation",
+      "llm_rationale": "Excerpts express longing for absent loved ones and the pain of separation.",
+      "review_note": "Kept separation distinct from the reunion-focused romantic facet."
+    }
+  },
+  "profiles": [
+    {
+      "id": 0,
+      "current_label": "Sea Voyages & Maritime Life",
+      "parent_macro": "Song, Music & Lament",
+      "size": 494,
+      "keywords": [
+        "sea",
+        "ship",
+        "sail",
+        "ships",
+        "sails",
+        "shore",
+        "tide",
+        "seas",
+        "boat",
+        "port"
+      ],
+      "exemplars": [
+        {
+          "title": "If wrecked upon the Shoal of Thought",
+          "author": "Emily Dickinson",
+          "year": "1879",
+          "excerpt": "If wrecked upon the Shoal of Thought How is it with the Sea? The only Vessel that is shunned Is safe — Sumplicity —"
+        },
+        {
+          "title": "Beat off in our last fight were we?",
+          "author": "Rudyard Kipling",
+          "year": "1913",
+          "excerpt": "Beat off in our last fight were we? The greater need to seek the sea. For Fortune changeth as the moon To caravel and picaroon. Then Eastward Ho! or Westward Ho! Whichever wind may meetest blow. Our quarry sails on either sea, Fat prey for such bold lads as we. And every sun-dried buccaneer Must hand and reef and watch and steer. And bear"
+        },
+        {
+          "title": "Not The Pilot",
+          "author": "Walt Whitman",
+          "year": "1865",
+          "excerpt": "NOT THE PILOT. Not the pilot has charged himself to bring his ship into port, though beaten back and many times baffled; Not the pathfinder penetrating inland weary and long, By deserts parch'd, snows chill'd, rivers wet, perseveres till he reaches his destination, More than I have charged myself, heeded or unheeded, to compose a march fo"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "current_label": "elenor / maud / murray",
+      "parent_macro": "Victorian Nonsense, Limericks & Comic Verse",
+      "size": 387,
+      "keywords": [
+        "elenor",
+        "maud",
+        "murray",
+        "woman",
+        "elenor murray",
+        "margery",
+        "letters",
+        "hair",
+        "mary",
+        "lady"
+      ],
+      "exemplars": [
+        {
+          "title": "Nature affects to be sedate",
+          "author": "Emily Dickinson",
+          "year": "1870",
+          "excerpt": "Nature affects to be sedate Upon occasion, grand But let our observation shut Her practices extend To Necromancy and the Trades Remote to understand Behold our spacious Citizen Unto a Juggler turned -"
+        },
+        {
+          "title": "V.R. 1819–1901 A REVERIE",
+          "author": "Thomas Hardy",
+          "year": "1901",
+          "excerpt": "V.R. 1819–1901 A REVERIE MOMENTS the mightiest pass uncalendared, And when the Absolute In backward Time outgave the deedful word Whereby all life is stirred: “Let one be born and throned whose mould shall constitute The norm of every royal-reckoned attribute,” No mortal knew or heard. But in due days the purposed Life outshone— Serene, s"
+        },
+        {
+          "title": "NO SECOND TROY",
+          "author": "W. B. Yeats",
+          "year": "1910",
+          "excerpt": "Why should I blame her that she filled my days With misery, or that she would of late Have taught to ignorant men most violent ways, Or hurled the little streets upon the great, Had they but courage equal to desire? What could have made her peaceful with a mind That nobleness made simple as a fire, With beauty like a tightened bow, a kind"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "current_label": "Dialect & Vernacular Speech",
+      "parent_macro": "Classical Myth & Legendary Drama",
+      "size": 165,
+      "keywords": [
+        "wen",
+        "aint",
+        "huh",
+        "wid",
+        "dis",
+        "hit",
+        "kin",
+        "git",
+        "den",
+        "roun"
+      ],
+      "exemplars": [
+        {
+          "title": "SNOWIN'",
+          "author": "Paul Laurence Dunbar",
+          "year": "1899",
+          "excerpt": "SNOWIN' Dey is snow upon de meddahs, dey is snow upon de hill, An' de little branch's watahs is all glistenin' an' still; De win' goes roun' de cabin lak a sperrit wan'erin' 'roun'. An' de chillen shakes an' shivahs as dey listen to de soun'. Dey is hick'ry in de fiahplace, whah de blaze is risin' high, But de heat it meks ain't wa'min' u"
+        },
+        {
+          "title": "Nobody's Lookin' But De Owl And De Moon",
+          "author": "James Weldon Johnson",
+          "year": "1917",
+          "excerpt": "NOBODY'S LOOKIN' BUT DE OWL AND DE MOON (_A Negro Serenade_) De river is a-glistenin' in de moonlight, De owl is set'n high up in de tree; De little stars am twinklin' wid a sof' light, De night seems only jes fu' you an' me. Thoo de trees de breezes am a-sighin', Breathin' out a sort o' lover's croon, Der's nobody lookin' or a-spyin', No"
+        },
+        {
+          "title": "The Little Old Log Cabin",
+          "author": "Robert W. Service",
+          "year": "1907",
+          "excerpt": "The Little Old Log Cabin When a man gits on his uppers in a hard-pan sort of town, An' he ain't got nothin' comin' an' he can't afford ter eat, An' he's in a fix for lodgin' an' he wanders up an' down, An' you'd fancy he'd been boozin', he's so locoed 'bout the feet; When he's feelin' sneakin' sorry an' his belt is hangin' slack, An' his "
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "current_label": "Limericks & Comic Nonsense",
+      "parent_macro": "Dialect, Oral Ballad & Vernacular Speech",
+      "size": 168,
+      "keywords": [
+        "person",
+        "teddy",
+        "purchased",
+        "nose",
+        "conduct",
+        "fat",
+        "mice",
+        "sate",
+        "ate",
+        "replied"
+      ],
+      "exemplars": [
+        {
+          "title": "There was an Old Man of Vienna,",
+          "author": "Edward Lear",
+          "year": "1888",
+          "excerpt": "There was an Old Man of Vienna, Who lived upon Tincture of Senna; When that did not agree, he took Camomile Tea, That nasty Old Man of Vienna."
+        },
+        {
+          "title": "There was a man with tongue of wood",
+          "author": "Stephen Crane",
+          "year": "1899",
+          "excerpt": "There was a man with tongue of wood Who essayed to sing, And in truth it was lamentable. But there was one who heard The clip-clapper of this tongue of wood And knew what the man Wished to sing, And with that the singer was content."
+        },
+        {
+          "title": "TEDDY BEAR",
+          "author": "A. A. Milne",
+          "year": "1924",
+          "excerpt": "TEDDY BEAR A bear, however hard he tries, Grows tubby without exercise. Our Teddy Bear is short and fat Which is not to be wondered at; He gets what exercise he can By falling off the ottoman, But generally seems to lack The energy to clamber back. Now tubbiness is just the thing Which gets a fellow wondering; And Teddy worried lots about"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "current_label": "Flowers & Garden Imagery",
+      "parent_macro": "Romantic Love & Domestic Relations",
+      "size": 234,
+      "keywords": [
+        "roses",
+        "rose",
+        "sings roses",
+        "rose thats",
+        "bird sings",
+        "red rose",
+        "garden",
+        "rose white",
+        "white garden",
+        "flower"
+      ],
+      "exemplars": [
+        {
+          "title": "Epitaph",
+          "author": "Edna St. Vincent Millay",
+          "year": "1921",
+          "excerpt": "EPITAPH Heap not on this mound Roses that she loved so well; Why bewilder her with roses, That she cannot see or smell? She is happy where she lies With the dust upon her eyes."
+        },
+        {
+          "title": "I have but one rose in the world",
+          "author": "Christina Rossetti",
+          "year": "1872",
+          "excerpt": "I have but one rose in the world, And my one rose stands a-drooping: Oh, when my single rose is dead There’ll be but thorns for stooping."
+        },
+        {
+          "title": "A Bouquet",
+          "author": "Henry Timrod",
+          "year": "1860",
+          "excerpt": "A Bouquet Take first a Cowslip, then an Asphodel, A bridal Rose, some snowy Orange flowers; A Lily next, and by its spotless bell Place the bright Iris, darling of the showers; Set gold Nasturtiums, Elder blooms between, And Heart's-ease to the Orchis marry sweetly; Then with red Pinks, and slips of Evergreen, You will possess--all folded"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "current_label": "Seasons & Landscape",
+      "parent_macro": "Romantic Love & Domestic Relations",
+      "size": 240,
+      "keywords": [
+        "spring",
+        "winter",
+        "summer",
+        "year",
+        "april",
+        "autumn",
+        "violets",
+        "june",
+        "snow",
+        "seasons"
+      ],
+      "exemplars": [
+        {
+          "title": "Spring",
+          "author": "Edna St. Vincent Millay",
+          "year": "1921",
+          "excerpt": "SPRING To what purpose, April, do you return again? Beauty is not enough. You can no longer quiet me with the redness Of little leaves opening stickily. I know what I know. The sun is hot on my neck as I observe The spikes of the crocus. The smell of the earth is good. It is apparent that there is no death. But what does that signify? Not"
+        },
+        {
+          "title": "Wild May",
+          "author": "Claude McKay",
+          "year": "1922",
+          "excerpt": "WILD MAY Aleta mentions in her tender letters, Among a chain of quaint and touching things, That you are feeble, weighted down with fetters, And given to strange deeds and mutterings. No longer without trace or thought of fear, Do you leap to and ride the rebel roan; But have become the victim of grim care, With three brown beauties to su"
+        },
+        {
+          "title": "Did We abolish Frost",
+          "author": "Emily Dickinson",
+          "year": "1865",
+          "excerpt": "Did We abolish Frost The Summer would not cease — If Seasons perish or prevail Is optional with Us—"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "current_label": "Birds & Avian Song",
+      "parent_macro": "War, Abolition & American Liberty",
+      "size": 224,
+      "keywords": [
+        "bird",
+        "birds",
+        "bells",
+        "coo",
+        "nest",
+        "wings",
+        "lark",
+        "eagle",
+        "graham",
+        "robin"
+      ],
+      "exemplars": [
+        {
+          "title": "Mama never forgets her birds,",
+          "author": "Emily Dickinson",
+          "year": "1860",
+          "excerpt": "Mama never forgets her birds, Though in another tree — She looks down just as often And just as tenderly As when her little mortal nest With cunning care she wove — If either of her “sparrows fall,” She “notices,” above."
+        },
+        {
+          "title": "EARLY IN THE MORNING I HEAR ON YOUR PIANO",
+          "author": "Robert Louis Stevenson",
+          "year": "1918",
+          "excerpt": "Early in the morning I hear on your piano You (at least, I guess it’s you) proceed to learn to play. Mostly little minds should take and tackle their piano While the birds are singing in the morning of the day."
+        },
+        {
+          "title": "PREPARATION",
+          "author": "Paul Laurence Dunbar",
+          "year": "1896",
+          "excerpt": "PREPARATION The little bird sits in the nest and sings A shy, soft song to the morning light; And it flutters a little and prunes its wings. The song is halting and poor and brief, And the fluttering wings scarce stir a leaf; But the note is a prelude to sweeter things, And the busy bill and the flutter slight Are proving the wings for a "
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "current_label": "Song & Musical Expression",
+      "parent_macro": "Seasons, Weather & Landscape",
+      "size": 334,
+      "keywords": [
+        "pro",
+        "vit",
+        "music",
+        "ans",
+        "mon",
+        "song",
+        "songs",
+        "constance",
+        "sing",
+        "singing"
+      ],
+      "exemplars": [
+        {
+          "title": "We uncommiserate pass into the night",
+          "author": "Robert Louis Stevenson",
+          "year": "1896",
+          "excerpt": "We uncommiserate pass into the night From the loud banquet, and departing leave A tremor in men’s memories, faint and sweet And frail as music. Features of our face, The tones of the voice, the touch of the loved hand, Perish and vanish, one by one, from earth: Meanwhile, in the hall of song, the multitude Applauds the new performer. One,"
+        },
+        {
+          "title": "Sonnet 14: Are These Wild Thoughts, Thus Fettered in My Rhymes",
+          "author": "Henry Timrod",
+          "year": "1860",
+          "excerpt": "XIV \"Are These Wild Thoughts, Thus Fettered in My Rhymes\" Are these wild thoughts, thus fettered in my rhymes, Indeed the product of my heart and brain? How strange that on my ear the rhythmic strain Falls like faint memories of far-off times! When did I feel the sorrow, act the part, Which I have striv'n to shadow forth in song? In what "
+        },
+        {
+          "title": "Shakspere-Bacon’s Cipher",
+          "author": "Walt Whitman",
+          "year": "1855",
+          "excerpt": "Shakspere-Bacon’s Cipher I doubt it not--then more, far more; In each old song bequeath’d--in every noble page or text, (Different--something unreck’d before--some unsuspected author,) In every object, mountain, tree, and star--in every birth and life, As part of each--evolv’d from each--meaning, behind the ostent, A mystic cipher waits i"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "current_label": "Seasons & Landscape",
+      "parent_macro": "Romantic Love & Domestic Relations",
+      "size": 256,
+      "keywords": [
+        "marmion",
+        "clare",
+        "green",
+        "saint",
+        "autumn",
+        "summer",
+        "palmer",
+        "winter",
+        "lord",
+        "scottish"
+      ],
+      "exemplars": [
+        {
+          "title": "Dirge In Woods",
+          "author": "George Meredith",
+          "year": "1851",
+          "excerpt": "DIRGE IN WOODS A wind sways the pines, And below Not a breath of wild air; Still as the mosses that glow On the flooring and over the lines Of the roots here and there. The pine-tree drops its dead; They are quiet, as under the sea. Overhead, overhead Rushes life in a race, As the clouds the clouds chase; And we go, And we drop like the f"
+        },
+        {
+          "title": "Charles Webster",
+          "author": "Edgar Lee Masters",
+          "year": "1916",
+          "excerpt": "The pine woods on the hill, And the farmhouse miles away, Showed clear as though behind a lens Under a sky of peacock blue! But a blanket of cloud by afternoon Muffled the earth. And you walked the road And the clover field, where the only sound Was the cricket’s liquid tremolo. Then the sun went down between great drifts Of distant storm"
+        },
+        {
+          "title": "After The Winter",
+          "author": "Claude McKay",
+          "year": "1922",
+          "excerpt": "AFTER THE WINTER Some day, when trees have shed their leaves And against the morning’s white The shivering birds beneath the eaves Have sheltered for the night, We’ll turn our faces southward, love, Toward the summer isle Where bamboos spire to shafted grove And wide-mouthed orchids smile. And we will seek the quiet hill Where towers the "
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "current_label": "Love & Family Relations",
+      "parent_macro": "Sea Voyages & Maritime Life",
+      "size": 255,
+      "keywords": [
+        "loves",
+        "love",
+        "kiss",
+        "unfolded",
+        "love speak",
+        "lover",
+        "agnolo",
+        "lips",
+        "kisses",
+        "love loves"
+      ],
+      "exemplars": [
+        {
+          "title": "LOVE",
+          "author": "Paul Laurence Dunbar",
+          "year": "1899",
+          "excerpt": "LOVE A life was mine full of the close concern Of many-voiced affairs. The world sped fast; Behind me, ever rolled a pregnant past. A present came equipped with lore to learn. Art, science, letters, in their turn, Each one allured me with its treasures vast; And I staked all for wisdom, till at last Thou cam'st and taught my soul anew to "
+        },
+        {
+          "title": "LOVE",
+          "author": "Rupert Brooke",
+          "year": "1915",
+          "excerpt": "LOVE Love is a breach in the walls, a broken gate, Where that comes in that shall not go again; Love sells the proud heart's citadel to Fate. They have known shame, who love unloved. Even then, When two mouths, thirsty each for each, find slaking, And agony's forgot, and hushed the crying Of credulous hearts, in heaven--such are but takin"
+        },
+        {
+          "title": "Sonnet 2: Most Men Know Love But as a Part of Life",
+          "author": "Henry Timrod",
+          "year": "1860",
+          "excerpt": "II \"Most Men Know Love But as a Part of Life\" Most men know love but as a part of life; They hide it in some corner of the breast, Even from themselves; and only when they rest In the brief pauses of that daily strife, Wherewith the world might else be not so rife, They draw it forth (as one draws forth a toy To soothe some ardent, kiss-e"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "current_label": "Faith, Grief & Mortality",
+      "parent_macro": "Birds, Nests & Avian Life",
+      "size": 247,
+      "keywords": [
+        "sorrow",
+        "grief",
+        "pain",
+        "end mans",
+        "mans desire",
+        "goodbye",
+        "tears",
+        "weep",
+        "pity",
+        "pleasure"
+      ],
+      "exemplars": [
+        {
+          "title": "For Myself",
+          "author": "Countee Cullen",
+          "year": "1925",
+          "excerpt": "_For Myself_ What’s in this grave is worth your tear; There’s more than the eye can see; Folly and Pride and Love lie here Buried alive with me."
+        },
+        {
+          "title": "So glad we are—a Stranger’d deem",
+          "author": "Emily Dickinson",
+          "year": "1862",
+          "excerpt": "So glad we are—a Stranger’d deem ’T was sorry, that we were— For where the Holiday should be There publishes a Tear — Nor how Ourselves be justified Since Grief and Joy are done So similar — An Optizan Could not decide between —"
+        },
+        {
+          "title": "Widow McFarlane",
+          "author": "Edgar Lee Masters",
+          "year": "1915",
+          "excerpt": "I was the Widow McFarlane, Weaver of carpets for all the village. And I pity you still at the loom of life, You who are singing to the shuttle And lovingly watching the work of your hands, If you reach the day of hate, of terrible truth. For the cloth of life is woven, you know, To a pattern hidden under the loom— A pattern you never see!"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "current_label": "immortality / eternity / heaven",
+      "parent_macro": "Birds, Nests & Avian Life",
+      "size": 124,
+      "keywords": [
+        "immortality",
+        "eternity",
+        "heaven",
+        "vitality",
+        "death",
+        "estimate",
+        "isis",
+        "paradise",
+        "absolute",
+        "enable"
+      ],
+      "exemplars": [
+        {
+          "title": "To die— without the Dying",
+          "author": "Emily Dickinson",
+          "year": "1865",
+          "excerpt": "To die— without the Dying And hve - without the Life This is the hardest Miracle Propounded to Belief."
+        },
+        {
+          "title": "DEATHLESS.",
+          "author": "Ella Wheeler Wilcox",
+          "year": "1888",
+          "excerpt": "DEATHLESS. There lies in the center of each man’s heart, A longing and love for the good and pure; And if but an atom, or larger part, I tell you this shall endure--endure After the body has gone to decay-- Yea, after the world has passed away. The longer I live and the more I see Of the struggle of souls toward the heights above, The str"
+        },
+        {
+          "title": "A man said to the universe",
+          "author": "Stephen Crane",
+          "year": "1899",
+          "excerpt": "A man said to the universe: \"Sir, I exist!\" \"However,\" replied the universe, \"The fact has not created in me \"A sense of obligation.\""
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "current_label": "Faith, Grief & Mortality",
+      "parent_macro": "Seasons, Weather & Landscape",
+      "size": 252,
+      "keywords": [
+        "lord",
+        "christ",
+        "god",
+        "gods",
+        "mercy",
+        "prayer",
+        "sin",
+        "hell",
+        "faith",
+        "lord god"
+      ],
+      "exemplars": [
+        {
+          "title": "Only God — — detect the Sorrow —",
+          "author": "Emily Dickinson",
+          "year": "1862",
+          "excerpt": "Only God — — detect the Sorrow — Only God- The Jehovahs—are no Babblers — Unto God - God the Son — confide it— Still secure — God the Spirit’s Honor — Just as sure —"
+        },
+        {
+          "title": "Unnamed Sonnet IX",
+          "author": "Edna St. Vincent Millay",
+          "year": "1921",
+          "excerpt": "IX Let you not say of me when I am old, In pretty worship of my withered hands Forgetting who I am, and how the sands Of such a life as mine run red and gold Even to the ultimate sifting dust, \"Behold, Here walketh passionless age!\"--for there expands A curious superstition in these lands, And by its leave some weightless tales are told. "
+        },
+        {
+          "title": "The Prayer",
+          "author": "Sara Teasdale",
+          "year": "1911",
+          "excerpt": "The Prayer My answered prayer came up to me, And in the silence thus spake he: \"O you who prayed for me to come, Your greeting is but cold and dumb.\" My heart made answer: \"You are fair, But I have prayed too long to care. Why came you not when all was new, And I had died for joy of you.\""
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "current_label": "announce / drama / paine",
+      "parent_macro": "Birds, Nests & Avian Life",
+      "size": 180,
+      "keywords": [
+        "announce",
+        "drama",
+        "paine",
+        "camerado",
+        "skull",
+        "prudence",
+        "doubt",
+        "provided",
+        "gain",
+        "pamphlets"
+      ],
+      "exemplars": [
+        {
+          "title": "Deeds",
+          "author": "Archibald Lampman",
+          "year": "1888",
+          "excerpt": "DEEDS. 'Tis well with words, oh masters, ye have sought To turn men's yearning to the great and true, Yet first take heed to what your own hands do; By deeds not words the souls of men are taught; Good lives alone are fruitful; they are caught Into the fountain of all life (wherethrough Men's souls that drink are broken or made new) Like "
+        },
+        {
+          "title": "Oh what a Grace is this,",
+          "author": "Emily Dickinson",
+          "year": "1884",
+          "excerpt": "Oh what a Grace is this, What Majesties of Peace, That having breathed The fine—ensuing Right Without Diminuet Proceed!"
+        },
+        {
+          "title": "ACHIEVEMENT.",
+          "author": "Ella Wheeler Wilcox",
+          "year": "1888",
+          "excerpt": "ACHIEVEMENT. Trust in thine own untried capacity As thou wouldst trust in God Himself. Thy soul Is but an emanation from the whole. Thou dost not dream what forces lie in thee, Vast and unfathomed as the grandest sea. Thy silent mind o’er diamond caves may roll, Go seek them--but let pilot will control Those passions which thy favoring wi"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "current_label": "Night, Stars & Dreams",
+      "parent_macro": "Night, Stars & Dream",
+      "size": 181,
+      "keywords": [
+        "dream",
+        "dreams",
+        "sleep",
+        "dreamed",
+        "wake",
+        "fades dream",
+        "awake",
+        "dawn",
+        "night",
+        "room"
+      ],
+      "exemplars": [
+        {
+          "title": "THE DREAM-FOLLOWER",
+          "author": "Thomas Hardy",
+          "year": "1901",
+          "excerpt": "THE DREAM-FOLLOWER A DREAM of mine flew over the mead To the halls where my old Love reigns; And it drew me on to follow its lead: And I stood at her window-panes; And I saw but a thing of flesh and bone Speeding on to its cleft in the clay; And my dream was scared, and expired on a moan, And I whitely hastened away."
+        },
+        {
+          "title": "WHY FADES A DREAM?",
+          "author": "Paul Laurence Dunbar",
+          "year": "1896",
+          "excerpt": "WHY FADES A DREAM? Why fades a dream? An iridescent ray Flecked in between the tryst Of night and day. Why fades a dream?-- Of consciousness the shade Wrought out by lack of light and made Upon life's stream. Why fades a dream? That thought may thrive, So fades the fleshless dream; Lest men should learn to trust The things that seem. So f"
+        },
+        {
+          "title": "The Suburbs of a Secret",
+          "author": "Emily Dickinson",
+          "year": "1873",
+          "excerpt": "The Suburbs of a Secret A Strategist should keep, Better than on a Dream intrude To scrutinize the Sleep."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "current_label": "tap / tree / wolf",
+      "parent_macro": "Faith, Mortality & Spiritual Reflection",
+      "size": 173,
+      "keywords": [
+        "tap",
+        "tree",
+        "wolf",
+        "trees",
+        "thorn",
+        "maple",
+        "oak",
+        "trunk",
+        "woods",
+        "gisli"
+      ],
+      "exemplars": [
+        {
+          "title": "Samuel Gardner",
+          "author": "Edgar Lee Masters",
+          "year": "1915",
+          "excerpt": "I who kept the greenhouse, Lover of trees and flowers, Oft in life saw this umbrageous elm, Measuring its generous branches with my eye, And listened to its rejoicing leaves Lovingly patting each other With sweet aeolian whispers. And well they might: For the roots had grown so wide and deep That the soil of the hill could not withhold Au"
+        },
+        {
+          "title": "The Wood Road",
+          "author": "Edna St. Vincent Millay",
+          "year": "1923",
+          "excerpt": "THE WOOD ROAD If I were to walk this way Hand in hand with Grief, I should mark that maple-spray Coming into leaf. I should note how the old burrs Rot upon the ground. Yes, though Grief should know me hers While the world goes round, It could not in truth be said This was lost on me; A rock-maple showing red, Burrs beneath a tree."
+        },
+        {
+          "title": "THE CHASE",
+          "author": "Paul Laurence Dunbar",
+          "year": "1905",
+          "excerpt": "THE CHASE The wind told the little leaves to hurry, And chased them down the way, While the mother tree laughed loud in glee, For she thought her babes at play, The cruel wind and the rain laughed loudly, We'll bury them deep, they said, And the old tree grieves, and the little leaves Lie low, all chilled and dead."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "current_label": "Dialect & Vernacular Speech",
+      "parent_macro": "Classical Myth & Legendary Drama",
+      "size": 112,
+      "keywords": [
+        "ave",
+        "sae",
+        "frae",
+        "bloomin",
+        "ome",
+        "beind",
+        "hae",
+        "swat",
+        "loot",
+        "auld"
+      ],
+      "exemplars": [
+        {
+          "title": "\"SOLDIER AN' SAILOR TOO.\"",
+          "author": "Rudyard Kipling",
+          "year": "1896",
+          "excerpt": "As I was spittin' into the Ditch aboard o' the Crocodile, I seed a man on a man-o'-war got up in the Reg'lars' style. 'E was scrapin' the paint from off of 'er plates, an' I sez to 'im, \"'Oo are you?\" Sez 'e, \"I'm a Jolly—'Er Majesty's Jolly—soldier an' sailor too!\" Now 'is work begins at Gawd knows when, and 'is work is never through; 'E"
+        },
+        {
+          "title": "TO MESDAMES ZASSETSKY AND GARSCHINE",
+          "author": "Robert Louis Stevenson",
+          "year": "1918",
+          "excerpt": "The wind may blaw the lee-gang way And aye the lift be mirk an’ gray, An deep the moss and steigh the brae Where a’ maun gang— There’s still an hoor in ilka day For luve and sang. And canty hearts are strangely steeled. By some dikeside they’ll find a bield, Some couthy neuk by muir or field They’re sure to hit, Where, frae the blatherin’"
+        },
+        {
+          "title": "The Chances",
+          "author": "Wilfred Owen",
+          "year": "1920",
+          "excerpt": "The Chances I mind as 'ow the night afore that show Us five got talking,--we was in the know, \"Over the top to-morrer; boys, we're for it, First wave we are, first ruddy wave; that's tore it.\" \"Ah well,\" says Jimmy,--an' 'e's seen some scrappin'-- \"There ain't more nor five things as can 'appen; Ye get knocked out; else wounded--bad or cu"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "current_label": "War & National Liberty",
+      "parent_macro": "Flowers, Gardens & Natural Imagery",
+      "size": 128,
+      "keywords": [
+        "soldiers",
+        "soldier",
+        "boh",
+        "brigade",
+        "boys home",
+        "march",
+        "battle",
+        "war",
+        "cannon",
+        "marching"
+      ],
+      "exemplars": [
+        {
+          "title": "I Saw Old General At Bay",
+          "author": "Walt Whitman",
+          "year": "1865",
+          "excerpt": "I SAW OLD GENERAL AT BAY. I saw old General at bay, (Old as he was, his gray eyes yet shone out in battle like stars,) His small force was now completely hemm'd in, in his works, He call'd for volunteers to run the enemy's lines, a desperate emergency, I saw a hundred and more step forth from the ranks, but two or three were selected, I s"
+        },
+        {
+          "title": "Lamentations",
+          "author": "Siegfried Sassoon",
+          "year": "1918",
+          "excerpt": "LAMENTATIONS I found him in the guard-room at the Base. From the blind darkness I had heard his crying And blundered in. With puzzled, patient face A sergeant watched him; it was no good trying To stop it; for he howled and beat his chest. And, all because his brother had gone West, Raved at the bleeding war; his rampant grief Moaned, sho"
+        },
+        {
+          "title": "My friend attacks my friend!",
+          "author": "Emily Dickinson",
+          "year": "1859",
+          "excerpt": "My friend attacks my friend! Oh Battle picturesque! Then I turn Soldier too, And he turns Satirist! How martial is this place! Had I a mighty gun I think I’d shoot the human race And then to glory run!"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "current_label": "dont / juans / ive",
+      "parent_macro": "Classical Myth & Legendary Drama",
+      "size": 201,
+      "keywords": [
+        "dont",
+        "juans",
+        "ive",
+        "theres",
+        "seemd",
+        "pretty",
+        "slight",
+        "ill",
+        "hes",
+        "present"
+      ],
+      "exemplars": [
+        {
+          "title": "The beasts are very wise,",
+          "author": "Rudyard Kipling",
+          "year": "1913",
+          "excerpt": "The beasts are very wise, Their mouths are clean of lies, They talk one to the other, Bullock to bullock's brother Resting after their labours, Each in stall with his neighbours. But man with goad and whip, Breaks up their fellowship, Shouts in their silky ears Filling their souls with fears. When he has ploughed the land, He says: 'They "
+        },
+        {
+          "title": "Hop-o’-my-thumb and little Jack Horner",
+          "author": "Christina Rossetti",
+          "year": "1872",
+          "excerpt": "Hop-o’-my-thumb and little Jack Horner, What do you mean by tearing and fighting? Sturdy dog Trot close round the corner, I never caught him growling and biting."
+        },
+        {
+          "title": "Those Cattle smalle: than a Bee",
+          "author": "Emily Dickinson",
+          "year": "1876",
+          "excerpt": "Those Cattle smalle: than a Bee That herd upon the eye — Whose tillage is the passing Crumb — Those Cattle are the Fly — Of Barns for Winter — blameless — Extemporaneous stalls They found to our objection — On eligible walls - Reserving the presumption To suddenly descend And gallop on the Furniture — Or odiouser offend — Of their peculia"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "current_label": "Night, Stars & Dreams",
+      "parent_macro": "Romantic Love & Domestic Relations",
+      "size": 150,
+      "keywords": [
+        "nokomis",
+        "sunset",
+        "twilight",
+        "hiawatha",
+        "narcissus",
+        "stars",
+        "evening",
+        "dusk",
+        "tulips",
+        "shadows"
+      ],
+      "exemplars": [
+        {
+          "title": "A SUMMER'S NIGHT",
+          "author": "Paul Laurence Dunbar",
+          "year": "1896",
+          "excerpt": "A SUMMER'S NIGHT The night is dewy as a maiden's mouth, The skies are bright as are a maiden's eyes, Soft as a maiden's breath the wind that flies Up from the perfumed bosom of the South. Like sentinels, the pines stand in the park; And hither hastening, like rakes that roam, With lamps to light their wayward footsteps home, The fireflies"
+        },
+        {
+          "title": "Rests at Night",
+          "author": "Emily Dickinson",
+          "year": "1863",
+          "excerpt": "Rests at Night The Sun from shining, Nature—and some Men- Rest at Noon - some Men-— While Nature And the Sun -go on-"
+        },
+        {
+          "title": "The Dark Hills",
+          "author": "Edwin Arlington Robinson",
+          "year": "1920",
+          "excerpt": "Dark hills at evening in the west, Where sunset hovers like a sound Of golden horns that sang to rest Old bones of warriors under ground, Far now from all the bannered ways Where flash the legions of the sun, You fade — as if the last of days Were fading, and all wars were done."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "current_label": "faustine / mephistopheles / spirit",
+      "parent_macro": "Seasons, Weather & Landscape",
+      "size": 336,
+      "keywords": [
+        "faustine",
+        "mephistopheles",
+        "spirit",
+        "heaven",
+        "spirits",
+        "death",
+        "faust",
+        "wings",
+        "light",
+        "thro"
+      ],
+      "exemplars": [
+        {
+          "title": "As starts the absent dreamer when a train,",
+          "author": "Robert Louis Stevenson",
+          "year": "1918",
+          "excerpt": "As starts the absent dreamer when a train, Suddenly disengulphed below his feet, Roars forth into the sunlight, to its seat My soul was shaken with immediate pain Intolerable as the scanty breath Of that one word blew utterly away The fragile mist of fair deceit that lay O’er the bleak years that severed me from death. Yes, at the sight I"
+        },
+        {
+          "title": "Spirits Of The Dead",
+          "author": "Edgar Allan Poe",
+          "year": "1827",
+          "excerpt": "SPIRITS OF THE DEAD [Illustration] Thy soul shall find itself alone ’Mid dark thoughts of the grey tomb-stone— Not one, of all the crowd, to pry Into thine hour of secrecy. Be silent in that solitude Which is not loneliness—for then The spirits of the dead who stood In life before thee are again In death around thee—and their will Shall o"
+        },
+        {
+          "title": "THE RABBI'S SONG",
+          "author": "Rudyard Kipling",
+          "year": "1913",
+          "excerpt": "If Thought can reach to Heaven, On Heaven let it dwell, For fear thy Thought be given Like power to reach to Hell. For fear the desolation And darkness of thy mind Perplex an habitation Which thou hast left behind. Let nothing linger after— No whimpering ghost remain, In wall, or beam, or rafter, Of any hate or pain. Cleanse and call home"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "current_label": "Limericks & Comic Nonsense",
+      "parent_macro": "Dialect, Oral Ballad & Vernacular Speech",
+      "size": 66,
+      "keywords": [
+        "papa",
+        "papas",
+        "leonard",
+        "ernest",
+        "nice",
+        "kite",
+        "jam",
+        "inkstand",
+        "cook",
+        "zebra"
+      ],
+      "exemplars": [
+        {
+          "title": "B was once a little bear,",
+          "author": "Edward Lear",
+          "year": "1888",
+          "excerpt": "B was once a little bear, Beary, Wary, Hairy, Beary, Taky cary, Little bear!"
+        },
+        {
+          "title": "THE FOUR FRIENDS",
+          "author": "A. A. Milne",
+          "year": "1924",
+          "excerpt": "THE FOUR FRIENDS Ernest was an elephant, a great big fellow, Leonard was a lion with a six-foot tail, George was a goat, and his beard was yellow, And James was a very small snail. Leonard had a stall, and a great big strong one, Ernest had a manger, and its walls were thick, George found a pen, but I think it was the wrong one, And James"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "current_label": "Sonnets & Poetic Art",
+      "parent_macro": "Seasons, Weather & Landscape",
+      "size": 74,
+      "keywords": [
+        "sonnet",
+        "dante",
+        "sonnets",
+        "guido",
+        "rafaels",
+        "poets",
+        "meanings",
+        "que",
+        "amor",
+        "inferno"
+      ],
+      "exemplars": [
+        {
+          "title": "Prefatory Sonnet",
+          "author": "William Wordsworth",
+          "year": "1807",
+          "excerpt": "PREFATORY SONNET. * * * * * Nuns fret not at their Convent's narrow room; And Hermits are contented with their Cells; And Students with their pensive Citadels: Maids at the Wheel, the Weaver at his Loom, Sit blithe and happy; Bees that soar for bloom, High as the highest Peak of Furness Fells, Will murmur by the hour in Foxglove bells: In"
+        },
+        {
+          "title": "Introductory Sonnet",
+          "author": "Dante Gabriel Rossetti",
+          "year": "1881",
+          "excerpt": "INTRODUCTORY SONNET A Sonnet is a moment's monument,-- Memorial from the Soul's eternity To one dead deathless hour. Look that it be, Whether for lustral rite or dire portent, Of its own arduous fulness reverent: Carve it in ivory or in ebony, As Day or Night may rule; and let Time see Its flowering crest impearled and orient. A Sonnet is"
+        },
+        {
+          "title": "Sonnet To Liberty",
+          "author": "Oscar Wilde",
+          "year": "1881",
+          "excerpt": "SONNET TO LIBERTY NOT that I love thy children, whose dull eyes See nothing save their own unlovely woe, Whose minds know nothing, nothing care to know,— But that the roar of thy Democracies, Thy reigns of Terror, thy great Anarchies, Mirror my wildest passions like the sea And give my rage a brother—! Liberty! For this sake only do thy d"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "current_label": "love / penny / song",
+      "parent_macro": "Sea Voyages & Maritime Life",
+      "size": 131,
+      "keywords": [
+        "love",
+        "white love",
+        "love calling",
+        "penny",
+        "song love",
+        "song",
+        "loved",
+        "lost light",
+        "grass stars",
+        "stone feet"
+      ],
+      "exemplars": [
+        {
+          "title": "LINES",
+          "author": "Thomas Hood",
+          "year": "1825",
+          "excerpt": "LINES. Let us make a leap, my dear, In our love, of many a year, And date it very far away, On a bright clear summer day, When the heart was like a sun To itself, and falsehood none; And the rosy lips a part Of the very loving heart, And the shining of the eye But a sign to know it by;-- When my faults were all forgiven, And my life deser"
+        },
+        {
+          "title": "The Return",
+          "author": "Sara Teasdale",
+          "year": "1920",
+          "excerpt": "The Return He has come, he is here, My love has come home, The minutes are lighter Than flying foam, The hours are like dancers On gold-slippered feet, The days are young runners Naked and fleet-- For my love has returned, He is home, he is here, In the whole world no other Is dear as my dear!"
+        },
+        {
+          "title": "For an Unknown Lady",
+          "author": "Dorothy Parker",
+          "year": "1926",
+          "excerpt": "_For an Unknown Lady_ Lady, if you'd slumber sound, Keep your eyes upon the ground. If you'd toss and turn at night, Slip your glances left and right. Would the mornings find you gay, Never give your heart away. Would they find you pale and sad, Fling it to a whistling lad. Ah, but when his pleadings burn, Will you let my words return? Wi"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "current_label": "years / bishop / jaffa",
+      "parent_macro": "Birds, Nests & Avian Life",
+      "size": 231,
+      "keywords": [
+        "years",
+        "bishop",
+        "jaffa",
+        "past",
+        "youth",
+        "montreaux",
+        "lifes",
+        "hours",
+        "age",
+        "memory"
+      ],
+      "exemplars": [
+        {
+          "title": "Too happy Time dissolves itself",
+          "author": "Emily Dickinson",
+          "year": "1870",
+          "excerpt": "Too happy Time dissolves itself And leaves no remnant by — ’Tis Anguish not a Feather hath Or too much weight to fly—"
+        },
+        {
+          "title": "DE M. ANTONIO",
+          "author": "Robert Louis Stevenson",
+          "year": "1918",
+          "excerpt": "Now Antoninus, in a smiling age, Counts of his life the fifteenth finished stage. The rounded days and the safe years he sees, Nor fears death’s water mounting round his knees. To him remembering not one day is sad, Not one but that its memory makes him glad. So good men lengthen life; and to recall The past is to have twice enjoyed it al"
+        },
+        {
+          "title": "James Garber",
+          "author": "Edgar Lee Masters",
+          "year": "1915",
+          "excerpt": "Do you remember, passer-by, the path I wore across the lot where now stands the opera house Hasting with swift feet to work through many years? Take its meaning to heart: You too may walk, after the hills at Miller’s Ford Seem no longer far away; Long after you see them near at hand, Beyond four miles of meadow; And after woman’s love is "
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "current_label": "spoon river / lincoln / colt",
+      "parent_macro": "Flowers, Gardens & Natural Imagery",
+      "size": 80,
+      "keywords": [
+        "spoon river",
+        "spoon",
+        "lincoln",
+        "colt",
+        "elenor",
+        "county",
+        "elenor murray",
+        "burtons",
+        "murray",
+        "courthouse"
+      ],
+      "exemplars": [
+        {
+          "title": "Judge Somers",
+          "author": "Edgar Lee Masters",
+          "year": "1915",
+          "excerpt": "How does it happen, tell me, That I who was most erudite of lawyers, Who knew Blackstone and Coke Almost by heart, who made the greatest speech The court-house ever heard, and wrote A brief that won the praise of Justice Breese How does it happen, tell me, That I lie here unmarked, forgotten, While Chase Henry, the town drunkard, Has a ma"
+        },
+        {
+          "title": "I Hear It Was Charged Against Me",
+          "author": "Walt Whitman",
+          "year": "1855",
+          "excerpt": "I Hear It Was Charged Against Me I hear it was charged against me that I sought to destroy institutions, But really I am neither for nor against institutions, (What indeed have I in common with them? or what with the destruction of them?) Only I will establish in the Mannahatta and in every city of these States inland and seaboard, And in"
+        },
+        {
+          "title": "A Dead Statesman",
+          "author": "Rudyard Kipling",
+          "year": "1919",
+          "excerpt": "I could not dig; I dared not rob: Therefore I lied to please the mob. Now all my lies are proved untrue, And I must face the men I slew. What tale shall save me here among Mine angry and defrauded young?"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "current_label": "romney / leigh / marian",
+      "parent_macro": "Victorian Nonsense, Limericks & Comic Verse",
+      "size": 213,
+      "keywords": [
+        "romney",
+        "leigh",
+        "marian",
+        "aurora",
+        "kate",
+        "cousin",
+        "lady",
+        "wife",
+        "katie",
+        "woman"
+      ],
+      "exemplars": [
+        {
+          "title": "CURTAIN",
+          "author": "Paul Laurence Dunbar",
+          "year": "1896",
+          "excerpt": "CURTAIN Villain shows his indiscretion, Villain's partner makes confession. Juvenile, with golden tresses, Finds her pa and dons long dresses. Scapegrace comes home money-laden, Hero comforts tearful maiden, Soubrette marries loyal chappie, Villain skips, and all are happy."
+        },
+        {
+          "title": "Love and a Question",
+          "author": "Robert Frost",
+          "year": "1913",
+          "excerpt": "Love and a Question A STRANGER came to the door at eve, And he spoke the bridegroom fair. He bore a green-white stick in his hand, And, for all burden, care. He asked with the eyes more than the lips For a shelter for the night, And he turned and looked at the road afar Without a window light. The bridegroom came forth into the porch With"
+        },
+        {
+          "title": "SHOES AND STOCKINGS",
+          "author": "A. A. Milne",
+          "year": "1924",
+          "excerpt": "SHOES AND STOCKINGS There’s a cavern in the mountain where the old men meet (_Hammer, hammer, hammer . . . Hammer, hammer, hammer_ . . .) They make gold slippers for my lady’s feet (_Hammer, hammer, hammer . . . Hammer, hammer, hammer_ . . .) My lady is marrying her own true knight, White her gown, and her veil is white, But she must have"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "current_label": "Love & Family Relations",
+      "parent_macro": "Seasons, Weather & Landscape",
+      "size": 141,
+      "keywords": [
+        "theei",
+        "weep",
+        "tim",
+        "lips",
+        "knowest",
+        "love",
+        "jesus",
+        "loves",
+        "hast",
+        "pain"
+      ],
+      "exemplars": [
+        {
+          "title": "23",
+          "author": "Elizabeth Barrett Browning",
+          "year": "1850",
+          "excerpt": "XXIII Is it indeed so? If I lay here dead, Wouldst thou miss any life in losing mine? And would the sun for thee more coldly shine Because of grave-damps falling round my head? I marvelled, my Belovëd, when I read Thy thought so in the letter. I am thine— But . . . so much to thee? Can I pour thy wine While my hands tremble? Then my soul,"
+        },
+        {
+          "title": "TO MARY SHELLEY",
+          "author": "Percy Bysshe Shelley",
+          "year": "1810",
+          "excerpt": "TO MARY SHELLEY. My dearest Mary, wherefore hast thou gone, And left me in this dreary world alone? Thy form is here indeed—a lovely one— But thou art fled, gone down the dreary road, That leads to Sorrow’s most obscure abode; Thou sittest on the hearth of pale despair, Where For thine own sake I cannot follow thee."
+        },
+        {
+          "title": "Thou Reader",
+          "author": "Walt Whitman",
+          "year": "1855",
+          "excerpt": "Thou Reader Thou reader throbbest life and pride and love the same as I, Therefore for thee the following chants."
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "current_label": "osseo / red heat / boom",
+      "parent_macro": "Romantic Love & Domestic Relations",
+      "size": 166,
+      "keywords": [
+        "osseo",
+        "red heat",
+        "white heat",
+        "heat",
+        "boom",
+        "clang",
+        "moon",
+        "chimney",
+        "merlin",
+        "lamp"
+      ],
+      "exemplars": [
+        {
+          "title": "We met as Sparks — Diverging Flints",
+          "author": "Emily Dickinson",
+          "year": "1864",
+          "excerpt": "We met as Sparks — Diverging Flints Sent various — scattered ways — We parted as the Central Flint Were cloven with an Adze- Subsisting on the Light We bore Before We felt the Dark— A Flint unto this Day - perhaps — But for that single Spark."
+        },
+        {
+          "title": "Light",
+          "author": "Lola Ridge",
+          "year": "1918",
+          "excerpt": "Light... (Breaking mists... Hills gliding like hands out of a slipping hold...) Light over the pit mouths, Streaming in tenuous rays down the black gullets of the Hill... (The copper, insensate, sleeping in the buried lode.) Light... Forcing the clogged windows of arsenals... Probing with long sentient fingers in the copper chips... Gleam"
+        },
+        {
+          "title": "August Moonrise",
+          "author": "Sara Teasdale",
+          "year": "1920",
+          "excerpt": "August Moonrise The sun was gone, and the moon was coming Over the blue Connecticut hills; The west was rosy, the east was flushed, And over my head the swallows rushed This way and that, with changeful wills. I heard them twitter and watched them dart Now together and now apart Like dark petals blown from a tree; The maples stamped again"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "current_label": "Faith, Grief & Mortality",
+      "parent_macro": "Sonnets & Poetic Art",
+      "size": 364,
+      "keywords": [
+        "dead",
+        "peter",
+        "read",
+        "elenor",
+        "devil",
+        "truth",
+        "killigrew",
+        "grave",
+        "room",
+        "years"
+      ],
+      "exemplars": [
+        {
+          "title": "A CAMEO",
+          "author": "Algernon Charles Swinburne",
+          "year": "1866",
+          "excerpt": "A CAMEO There was a graven image of Desire Painted with red blood on a ground of gold Passing between the young men and the old, And by him Pain, whose body shone like fire, And Pleasure with gaunt hands that grasped their hire. Of his left wrist, with fingers clenched and cold, The insatiable Satiety kept hold, Walking with feet unshod t"
+        },
+        {
+          "title": "Zilpha Marsh",
+          "author": "Edgar Lee Masters",
+          "year": "1915",
+          "excerpt": "At four o’clock in late October I sat alone in the country school-house Back from the road, mid stricken fields, And an eddy of wind blew leaves on the pane, And crooned in the flue of the cannon-stove, With its open door blurring the shadows With the spectral glow of a dying fire. In an idle mood I was running the planchette— All at once"
+        },
+        {
+          "title": "I went to Heaven —",
+          "author": "Emily Dickinson",
+          "year": "1862",
+          "excerpt": "I went to Heaven — ’Twas a small Town — Lit— with a Ruby - Lathed- with Down- Stiller — than the fields At the full Dew - Beautiful —as Pictures — No Man drew. People —like the Moth - Of Mechlin — frames — Duties — of Gossamer — And Eider — names — Almost — contented — I—could be- Mong such unique Society —"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "current_label": "Classical Myth & Legendary Drama",
+      "parent_macro": "Sonnets & Poetic Art",
+      "size": 215,
+      "keywords": [
+        "sigurd",
+        "brynhild",
+        "king",
+        "kings",
+        "gudrun",
+        "sword",
+        "hall",
+        "nought",
+        "deeds",
+        "folk"
+      ],
+      "exemplars": [
+        {
+          "title": "OZYMANDIAS",
+          "author": "Percy Bysshe Shelley",
+          "year": "1818",
+          "excerpt": "OZYMANDIAS. I met a traveller from an antique land Who said: Two vast and trunkless legs of stone Stand in the desert...Near them, on the sand, Half sunk, a shattered visage lies, whose frown, And wrinkled lip, and sneer of cold command, Tell that its sculptor well those passions read Which yet survive, stamped on these lifeless things, T"
+        },
+        {
+          "title": "THE PEASANT GIRL OF THE RHONE.",
+          "author": "Felicia Hemans",
+          "year": "1808",
+          "excerpt": "THE PEASANT GIRL OF THE RHONE. ----“There is but one place in the world-- Thither, where he lies buried! ... There, there is all that still remains of him: That single spot is the whole earth to me.” Coleridge’s “Wallenstein.” “Alas! our young affections run to waste, Or water but the desert.”--Childe Harold. There went a warrior’s funera"
+        },
+        {
+          "title": "Tales of a Wayside Inn: Part Second, Prelude",
+          "author": "Henry Wadsworth Longfellow",
+          "year": "1872",
+          "excerpt": "A cold, uninterrupted rain, That washed each southern window-pane, And made a river of the road; A sea of mist that overflowed The house, the barns, the gilded vane, And drowned the upland and the plain, Through which the oak-trees, broad and high, Like phantom ships went drifting by; And, hidden behind a watery screen, The sun unseen, or"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "current_label": "War & National Liberty",
+      "parent_macro": "Flowers, Gardens & Natural Imagery",
+      "size": 84,
+      "keywords": [
+        "freedoms",
+        "freedom",
+        "slavery",
+        "carolina",
+        "slave",
+        "massachusetts",
+        "pennsylvania",
+        "liberty",
+        "free",
+        "flag"
+      ],
+      "exemplars": [
+        {
+          "title": "The Three Monuments",
+          "author": "W. B. Yeats",
+          "year": "1927",
+          "excerpt": "They hold their public meetings where Our most renowned patriots stand, One among the birds of the air, A stumpier on either hand; And all the popular statesmen say That purity built up the state And after kept it from decay; Admonish us to cling to that And let all base ambition be, For intellect would make us proud And pride bring in im"
+        },
+        {
+          "title": "Sersmith the Dentist",
+          "author": "Edgar Lee Masters",
+          "year": "1916",
+          "excerpt": "Do you think that odes and sermons, And the ringing of church bells, And the blood of old men and young men, Martyred for the truth they saw With eyes made bright by faith in God, Accomplished the world’s great reformations? Do you think that the Battle Hymn of the Republic Would have been heard if the chattel slave Had crowned the domina"
+        },
+        {
+          "title": "The Pine-Tree",
+          "author": "John Greenleaf Whittier",
+          "year": "1840",
+          "excerpt": "THE PINE-TREE. Written on hearing that the Anti-Slavery Resolves of Stephen C. Phillips had been rejected by the Whig Convention in Faneuil Hall, in 1846. LIFT again the stately emblem on the Bay State's rusted shield, Give to Northern winds the Pine-Tree on our banner's tattered field. Sons of men who sat in council with their Bibles rou"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "current_label": "hamilton / burr / money",
+      "parent_macro": "Flowers, Gardens & Natural Imagery",
+      "size": 152,
+      "keywords": [
+        "hamilton",
+        "burr",
+        "money",
+        "wage",
+        "hogs",
+        "work",
+        "clergyman",
+        "hunger",
+        "lubin",
+        "labour"
+      ],
+      "exemplars": [
+        {
+          "title": "Enslaved",
+          "author": "Claude McKay",
+          "year": "1922",
+          "excerpt": "ENSLAVED Oh when I think of my long-suffering race, For weary centuries despised, oppressed, Enslaved and lynched, denied a human place In the great life line of the Christian West; And in the Black Land disinherited, Robbed in the ancient country of its birth, My heart grows sick with hate, becomes as lead, For this my race that has no h"
+        },
+        {
+          "title": "The Discipline Of Wisdom",
+          "author": "George Meredith",
+          "year": "1851",
+          "excerpt": "THE DISCIPLINE OF WISDOM RICH labour is the struggle to be wise, While we make sure the struggle cannot cease. Else better were it in some bower of peace Slothful to swing, contending with the flies. You point at Wisdom fixed on lofty skies, As mid barbarian hordes a sculptured Greece: She falls. To live and shine, she grows her fleece, I"
+        },
+        {
+          "title": "All men for Honor hardest work",
+          "author": "Emily Dickinson",
+          "year": "1871",
+          "excerpt": "All men for Honor hardest work But are not known to earn — Paid after they have ceased to work In Infamy or Urn-"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "current_label": "Song & Musical Expression",
+      "parent_macro": "Seasons, Weather & Landscape",
+      "size": 239,
+      "keywords": [
+        "pioneers",
+        "pennant",
+        "songs",
+        "states",
+        "land",
+        "sing",
+        "america",
+        "song",
+        "wind",
+        "lands"
+      ],
+      "exemplars": [
+        {
+          "title": "From Paumanok Starting I Fly Like A Bird",
+          "author": "Walt Whitman",
+          "year": "1865",
+          "excerpt": "FROM PAUMANOK STARTING I FLY LIKE A BIRD From Paumanok starting I fly like a bird, Around and around to soar to sing the idea of all, To the north betaking myself to sing there arctic songs, To Kanada till I absorb Kanada in myself, to Michigan then, To Wisconsin, Iowa, Minnesota, to sing their songs, (they are inimitable;) Then to Ohio a"
+        },
+        {
+          "title": "WHAT being in rank-old nature should earlier have that breath been",
+          "author": "Gerard Manley Hopkins",
+          "year": "1918",
+          "excerpt": "_53_ WHAT being in rank-old nature should earlier have that breath been That here personal tells off these heart-song powerful peals?-- A bush-browed, beetle-browed billow is it? With a south-westerly wind blustering, with a tide rolls reels Of crumbling, fore-foundering, thundering all-surfy seas in; seen Underneath, their glassy barrel,"
+        },
+        {
+          "title": "COME, MY BELOVED, HEAR FROM ME",
+          "author": "Robert Louis Stevenson",
+          "year": "1918",
+          "excerpt": "Come, my beloved, hear from me Tales of the woods or open sea. Let our aspiring fancy rise A wren’s flight higher toward the skies; Or far from cities, brown and bare, Play at the least in open air. In all the tales men hear us tell Still let the unfathomed ocean swell, Or shallower forest sound abroad Below the lonely stars of God; In al"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "current_label": "laura / lizzie / apples",
+      "parent_macro": "Faith, Mortality & Spiritual Reflection",
+      "size": 57,
+      "keywords": [
+        "laura",
+        "lizzie",
+        "apples",
+        "fruit",
+        "peach",
+        "goblin",
+        "apple",
+        "grapes",
+        "buy",
+        "fruits"
+      ],
+      "exemplars": [
+        {
+          "title": "THE UNLUCKY APPLE",
+          "author": "Paul Laurence Dunbar",
+          "year": "1905",
+          "excerpt": "THE UNLUCKY APPLE 'Twas the apple that in Eden Caused our father's primal fall; And the Trojan War, remember-- 'Twas an apple caused it all. So for weeks I've hesitated, You can guess the reason why, For I want to tell my darling She's the apple of my eye."
+        },
+        {
+          "title": "THE COW IN APPLE TIME",
+          "author": "Robert Frost",
+          "year": "1916",
+          "excerpt": "THE COW IN APPLE TIME Something inspires the only cow of late To make no more of a wall than an open gate, And think no more of wall-builders than fools. Her face is flecked with pomace and she drools A cider syrup. Having tasted fruit, She scorns a pasture withering to the root. She runs from tree to tree where lie and sweeten The windfa"
+        },
+        {
+          "title": "Currants on a bush",
+          "author": "Christina Rossetti",
+          "year": "1872",
+          "excerpt": "Currants on a bush, And figs upon a stem, And cherries on a bending bough, And Ned to gather them."
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "current_label": "lady pain / sate / calm",
+      "parent_macro": "Seasons, Weather & Landscape",
+      "size": 209,
+      "keywords": [
+        "lady pain",
+        "sate",
+        "calm",
+        "hope",
+        "human",
+        "hopes",
+        "heaven",
+        "tears",
+        "pain",
+        "fear"
+      ],
+      "exemplars": [
+        {
+          "title": "TO-MORROW",
+          "author": "Percy Bysshe Shelley",
+          "year": "1810",
+          "excerpt": "TO-MORROW. Where art thou, beloved To-morrow? When young and old, and strong and weak, Rich and poor, through joy and sorrow, Thy sweet smiles we ever seek,— In thy place—ah! well-a-day! We find the thing we fled—To-day."
+        },
+        {
+          "title": "NECESSITY.",
+          "author": "Ella Wheeler Wilcox",
+          "year": "1888",
+          "excerpt": "NECESSITY. Necessity, whom long I deemed my foe, Thou cold, unsmiling, and hard-visaged dame, Now I no longer see thy face, I know Thou wert my friend beyond reproach or blame. My best achievements and the fairest flights Of my winged fancy were inspired by thee; Thy stern voice stirred me to the mountain heights; Thy importunings bade me"
+        },
+        {
+          "title": "THE FOUNT OF TEARS",
+          "author": "Paul Laurence Dunbar",
+          "year": "1903",
+          "excerpt": "THE FOUNT OF TEARS All hot and grimy from the road, Dust gray from arduous years, I sat me down and eased my load Beside the Fount of Tears. The waters sparkled to my eye, Calm, crystal-like, and cool, And breathing there a restful sigh, I bent me to the pool. When, lo! a voice cried: \"Pilgrim, rise, Harsh tho' the sentence be, And on to "
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "current_label": "Faith, Grief & Mortality",
+      "parent_macro": "Birds, Nests & Avian Life",
+      "size": 93,
+      "keywords": [
+        "grave",
+        "surely die",
+        "hope dead",
+        "dreamd",
+        "die",
+        "dead",
+        "prospective",
+        "consciousness",
+        "dead past",
+        "living dying"
+      ],
+      "exemplars": [
+        {
+          "title": "FRAGMENT: DEATH IN LIFE",
+          "author": "Percy Bysshe Shelley",
+          "year": "1810",
+          "excerpt": "FRAGMENT: DEATH IN LIFE. My head is heavy, my limbs are weary, And it is not life that makes me move."
+        },
+        {
+          "title": "More than the Grave is closed to me —",
+          "author": "Emily Dickinson",
+          "year": "1880",
+          "excerpt": "More than the Grave is closed to me — The Grave and that Eternity To which the Grave adheres — I cling to nowhere till I fall - The Crash of nothing, yet of all - How similar appears —"
+        },
+        {
+          "title": "Benjamin Pantier",
+          "author": "Edgar Lee Masters",
+          "year": "1915",
+          "excerpt": "Together in this grave lie Benjamin Pantier, attorney at law, And Nig, his dog, constant companion, solace and friend. Down the gray road, friends, children, men and women, Passing one by one out of life, left me till I was alone With Nig for partner, bed-fellow; comrade in drink. In the morning of life I knew aspiration and saw glory, Th"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "current_label": "Love & Family Relations",
+      "parent_macro": "Seasons, Weather & Landscape",
+      "size": 124,
+      "keywords": [
+        "child",
+        "mother",
+        "boy",
+        "baby",
+        "father",
+        "babe",
+        "mothers",
+        "judas",
+        "son",
+        "christian statesman"
+      ],
+      "exemplars": [
+        {
+          "title": "45",
+          "author": "Stephen Crane",
+          "year": "1895",
+          "excerpt": "XLV Tradition, thou art for suckling children, Thou art the enlivening milk for babes; But no meat for men is in thee. Then-- But, alas, we all are babes."
+        },
+        {
+          "title": "Who were “the Father and the Son”",
+          "author": "Emily Dickinson",
+          "year": "1873",
+          "excerpt": "Who were “the Father and the Son” We pondered when a child, And what had they to do with us And when portentous told With inference appalling By Childhood fortified We thought, at least they are no worse Than they have been described. Who are “the Father and the Son” Did we demand Today “The Father and the Son” himself Would doubtless spe"
+        },
+        {
+          "title": "The Forsaken",
+          "author": "Amy Lowell",
+          "year": "1914",
+          "excerpt": "The Forsaken Holy Mother of God, Merciful Mary. Hear me! I am very weary. I have come from a village miles away, all day I have been coming, and I ache for such far roaming. I cannot walk as light as I used, and my thoughts grow confused. I am heavier than I was. Mary Mother, you know the cause! Beautiful Holy Lady, take my shame away fro"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "current_label": "april / june / pain",
+      "parent_macro": "Sea Voyages & Maritime Life",
+      "size": 233,
+      "keywords": [
+        "april",
+        "june",
+        "pain",
+        "beauty",
+        "john keats",
+        "dreams",
+        "year thats",
+        "aroving",
+        "kiss",
+        "spring"
+      ],
+      "exemplars": [
+        {
+          "title": "MAID QUIET",
+          "author": "W. B. Yeats",
+          "year": "1899",
+          "excerpt": "Where has Maid Quiet gone to, Nodding her russet hood? The winds that awakened the stars Are blowing through my blood. O how could I be so calm When she rose up to depart? Now words that called up the lightning Are hurtling through my heart."
+        },
+        {
+          "title": "Troubled Woman",
+          "author": "Langston Hughes",
+          "year": "1926",
+          "excerpt": "TROUBLED WOMAN She stands In the quiet darkness, This troubled woman, Bowed by Weariness and pain, Like an Autumn flower In the frozen rain. Like a Wind-blown autumn flower That never lifts its head Again."
+        },
+        {
+          "title": "DREAMS",
+          "author": "Paul Laurence Dunbar",
+          "year": "1899",
+          "excerpt": "DREAMS What dreams we have and how they fly Like rosy clouds across the sky; Of wealth, of fame, of sure success, Of love that comes to cheer and bless; And how they wither, how they fade, The waning wealth, the jilting jade-- The fame that for a moment gleams, Then flies forever,--dreams, ah--dreams! O burning doubt and long regret, O te"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "current_label": "poverty / riches / valentines",
+      "parent_macro": "Flowers, Gardens & Natural Imagery",
+      "size": 61,
+      "keywords": [
+        "poverty",
+        "riches",
+        "valentines",
+        "oneandtwenty",
+        "advised",
+        "cent",
+        "price",
+        "debt",
+        "superseded",
+        "lower higher"
+      ],
+      "exemplars": [
+        {
+          "title": "It was given to me by the Gods —",
+          "author": "Emily Dickinson",
+          "year": "1862",
+          "excerpt": "It was given to me by the Gods — When I was a little Girl — They give us Presents most — you know — When we are new—and small. I kept it in my Hand- I never put it down — I did not dare to eat—or sleep— For fear it would be gone — I heard such words as “Rich” — When hurrying to school — From lips at Corners of the Streets — And wrestled w"
+        },
+        {
+          "title": "THE DEBT",
+          "author": "Paul Laurence Dunbar",
+          "year": "1903",
+          "excerpt": "THE DEBT This is the debt I pay Just for one riotous day, Years of regret and grief, Sorrow without relief. Pay it I will to the end-- Until the grave, my friend, Gives me a true release-- Gives me the clasp of peace. Slight was the thing I bought, Small was the debt I thought, Poor was the loan at best-- God! but the interest!"
+        },
+        {
+          "title": "The impact of a dollar upon the heart",
+          "author": "Stephen Crane",
+          "year": "1899",
+          "excerpt": "The impact of a dollar upon the heart Smiles warm red light, Sweeping from the hearth rosily upon the white table, With the hanging cool velvet shadows Moving softly upon the door. The impact of a million dollars Is a crash of flunkys, And yawning emblems of Persia Cheeked against oak, France and a sabre, The outcry of old beauty Whored b"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "current_label": "Seasons & Landscape",
+      "parent_macro": "Romantic Love & Domestic Relations",
+      "size": 139,
+      "keywords": [
+        "wind",
+        "rain",
+        "stake",
+        "swans",
+        "thunder",
+        "wind north",
+        "storm",
+        "wind shifts",
+        "gilbert",
+        "lightning"
+      ],
+      "exemplars": [
+        {
+          "title": "Wild Swans",
+          "author": "Edna St. Vincent Millay",
+          "year": "1921",
+          "excerpt": "WILD SWANS I looked in my heart while the wild swans went over. And what did I see I had not seen before? Only a question less or a question more; Nothing to match the flight of wild birds flying. Tiresome heart, forever living and dying, House without air, I leave you and lock your door. Wild swans, come over the town, come over The town"
+        },
+        {
+          "title": "Home Thoughts",
+          "author": "Claude McKay",
+          "year": "1922",
+          "excerpt": "HOME THOUGHTS Oh something just now must be happening there! That suddenly and quiveringly here, Amid the city’s noises, I must think Of mangoes leaning o’er the river’s brink, And dexterous Davie climbing high above, The gold fruits ebon-speckled to remove, And toss them quickly in the tangled mass Of wis-wis twisted round the guinea gra"
+        },
+        {
+          "title": "I bet with every Wind that blew",
+          "author": "Emily Dickinson",
+          "year": "1872",
+          "excerpt": "I bet with every Wind that blew Tull Nature in chagrin Employed a Fact to visit me And scuttle my Balloon -"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "current_label": "Flowers & Garden Imagery",
+      "parent_macro": "War, Abolition & American Liberty",
+      "size": 62,
+      "keywords": [
+        "bee",
+        "bees",
+        "wasp",
+        "honey",
+        "butterfly",
+        "butterflies",
+        "bumble",
+        "clover",
+        "build house",
+        "sharpe"
+      ],
+      "exemplars": [
+        {
+          "title": "Least Bee that brew—",
+          "author": "Emily Dickinson",
+          "year": "1863",
+          "excerpt": "Least Bee that brew— A Honey's Weight The Summer multiply -— Content Her smallest fraction help The Amber Quantity —"
+        },
+        {
+          "title": "What does the bee do?",
+          "author": "Christina Rossetti",
+          "year": "1872",
+          "excerpt": "What does the bee do? Bring home honey. And what does Father do? Bring home money. And what does Mother do? Lay out the money. And what does baby do? Eat up the honey."
+        },
+        {
+          "title": "IN A GARDEN.",
+          "author": "Bliss Carman & Richard Hovey",
+          "year": "1896",
+          "excerpt": "IN A GARDEN. Thought is a garden wide and old For airy creatures to explore, Where grow the great fantastic flowers With truth for honey at the core. There like a wild marauding bee Made desperate by hungry fears, From gorgeous _If_ to dark _Perhaps_ I blunder down the dusk of years."
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "current_label": "roderick / douglas / oer",
+      "parent_macro": "Seasons, Weather & Landscape",
+      "size": 280,
+      "keywords": [
+        "roderick",
+        "douglas",
+        "oer",
+        "eye",
+        "ellen",
+        "vain",
+        "hast",
+        "brow",
+        "breast",
+        "woe"
+      ],
+      "exemplars": [
+        {
+          "title": "SABBATH SONNET.",
+          "author": "Felicia Hemans",
+          "year": "1808",
+          "excerpt": "SABBATH SONNET. COMPOSED BY MRS HEMANS A FEW DAYS BEFORE HER DEATH, AND DICTATED TO HER BROTHER. How many blessed groups this hour are bending, Thro’ England’s primrose meadow-paths, their way Towards spire and tower, midst shadowy elms ascending, Whence the sweet chimes proclaim the hallow’d day! The halls from old heroic ages gray Pour "
+        },
+        {
+          "title": "(Carrion Comfort) NOT, I'll not, carrion comfort, Despair, not feast on thee;",
+          "author": "Gerard Manley Hopkins",
+          "year": "1918",
+          "excerpt": "_40 (Carrion Comfort)_ NOT, I'll not, carrion comfort, Despair, not feast on thee; Not untwist--slack they may be--these last strands of man In me or, most weary, cry _I can no more_. I can; Can something, hope, wish day come, not choose not to be. But ah, but O thou terrible, why wouldst thou rude on me Thy wring-world right foot rock? l"
+        },
+        {
+          "title": "7. SONG",
+          "author": "Percy Bysshe Shelley",
+          "year": "1810",
+          "excerpt": "7. SONG. HOPE. And said I that all hope was fled, That sorrow and despair were mine, That each enthusiast wish was dead, Had sank beneath pale Misery’s shrine.— Seest thou the sunbeam’s yellow glow, That robes with liquid streams of light; Yon distant Mountain’s craggy brow. And shows the rocks so fair,—so bright— Tis thus sweet expectati"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "current_label": "moon / eulalie / nights",
+      "parent_macro": "Romantic Love & Domestic Relations",
+      "size": 77,
+      "keywords": [
+        "moon",
+        "eulalie",
+        "moons",
+        "nights",
+        "moonbeam",
+        "sky",
+        "nimbus",
+        "youths maids",
+        "night moon",
+        "moon tonight"
+      ],
+      "exemplars": [
+        {
+          "title": "Look Down Fair Moon",
+          "author": "Walt Whitman",
+          "year": "1865",
+          "excerpt": "LOOK DOWN FAIR MOON. Look down fair moon and bathe this scene, Pour softly down night's nimbus floods on faces ghastly, swollen, purple, On the dead on their backs with arms toss'd wide, Pour down your unstinted nimbus sacred moon."
+        },
+        {
+          "title": "FRAGMENT: TO THE MOON",
+          "author": "Percy Bysshe Shelley",
+          "year": "1810",
+          "excerpt": "FRAGMENT: TO THE MOON. Bright wanderer, fair coquette of Heaven, To whom alone it has been given To change and be adored for ever, Envy not this dim world, for never But once within its shadow grew One fair as—"
+        },
+        {
+          "title": "MOONRISE",
+          "author": "D. H. Lawrence",
+          "year": "1917",
+          "excerpt": "_MOONRISE_ AND who has seen the moon, who has not seen Her rise from out the chamber of the deep, Flushed and grand and naked, as from the chamber Of finished bridegroom, seen her rise and throw Confession of delight upon the wave, Littering the waves with her own superscription Of bliss, till all her lambent beauty shakes towards us Spre"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "current_label": "Classical Myth & Legendary Drama",
+      "parent_macro": "Sonnets & Poetic Art",
+      "size": 84,
+      "keywords": [
+        "beatrice",
+        "lucretia",
+        "rome",
+        "bernardo",
+        "roman",
+        "enter",
+        "romes",
+        "claudius",
+        "judge",
+        "exit"
+      ],
+      "exemplars": [
+        {
+          "title": "FRAGMENT: A ROMAN’S CHAMBER",
+          "author": "Percy Bysshe Shelley",
+          "year": "1810",
+          "excerpt": "FRAGMENT: A ROMAN’S CHAMBER. 1. In the cave which wild weeds cover Wait for thine aethereal lover; For the pallid moon is waning, O’er the spiral cypress hanging And the moon no cloud is staining. 2. It was once a Roman’s chamber, Where he kept his darkest revels, And the wild weeds twine and clamber; It was then a chasm for devils."
+        },
+        {
+          "title": "FRANCESCO MARIA DE CONTI.",
+          "author": "Felicia Hemans",
+          "year": "1808",
+          "excerpt": "FRANCESCO MARIA DE CONTI. THE SHORE OF AFRICA. Pilgrim! whose steps those desert sands explore, Where verdure never spreads its bright array; Know, ’twas on this inhospitable shore From Pompey’s heart the life-blood ebb’d away. Twas here betray’d he fell, neglected lay; Nor found _his_ relics a sepulchral stone, Whose life, so long a brig"
+        },
+        {
+          "title": "31",
+          "author": "A. E. Housman",
+          "year": "1896",
+          "excerpt": "XXXI On Wenlock Edge the wood's in trouble; His forest fleece the Wrekin heaves; The gale, it plies the saplings double, And thick on Severn snow the leaves. 'Twould blow like this through holt and hanger When Uricon the city stood: 'Tis the old wind in the old anger, But then it threshed another wood. Then, 'twas before my time, the Roma"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "current_label": "cyprian / daemon / semichorus",
+      "parent_macro": "Seasons, Weather & Landscape",
+      "size": 200,
+      "keywords": [
+        "cyprian",
+        "daemon",
+        "semichorus",
+        "bless god",
+        "hassan",
+        "god",
+        "praise",
+        "holy",
+        "ahasuerus",
+        "victory"
+      ],
+      "exemplars": [
+        {
+          "title": "ADDRESS TO THE DEITY.",
+          "author": "Felicia Hemans",
+          "year": "1808",
+          "excerpt": "ADDRESS TO THE DEITY. WRITTEN AT THE AGE OF ELEVEN. The infant muse, Jehovah! would aspire To swell the adoration of the lyre: Source of all good! oh, teach my voice to sing Thee, from whom Nature’s genuine beauties spring; Thee, God of truth, omnipotent and wise, Who saidst to Chaos, “let the earth arise.” O Author of the rich luxuriant "
+        },
+        {
+          "title": "SONG OF CHANGE",
+          "author": "Edgar Lee Masters",
+          "year": "1916",
+          "excerpt": "Deep thought that comes through stainless skies; Pure moods that arch the fancy’s birth; Sweet sorrow, clear in youthful eyes; Soft laughter, speaking maiden mirth;— Such gifts were thine, ere time o’ercast The sunshine of thy tender heart; And now that joy itself is past Yet patience still will do its part. Sad stars from which the sun h"
+        },
+        {
+          "title": "Awake ye muses nine, sing me a strain divine,",
+          "author": "Emily Dickinson",
+          "year": "1850",
+          "excerpt": "Awake ye muses nine, sing me a strain divine, Unwind the solemn twine, and tie my Valentine! Oh the Earth was made for lovers, for damsel, and hopeless swain, For sighing, and gentle whispering, and unity made of twain All things do go a courting, in earth, or sea, or air, God hath made nothing single but thee in His world so fair! The br"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "current_label": "flowers / lalla / oer",
+      "parent_macro": "Romantic Love & Domestic Relations",
+      "size": 377,
+      "keywords": [
+        "flowers",
+        "lalla",
+        "oer",
+        "lalla rookh",
+        "rookh",
+        "leaves",
+        "light",
+        "summer",
+        "song",
+        "young"
+      ],
+      "exemplars": [
+        {
+          "title": "O Tan-Faced Prairie-Boy",
+          "author": "Walt Whitman",
+          "year": "1865",
+          "excerpt": "O TAN-FACED PRAIRIE-BOY. O tan-faced prairie-boy, Before you came to camp came many a welcome gift, Praises and presents came and nourishing food, till at last among the recruits, You came, taciturn, with nothing to give-we but look'd on each other, When lo; more than all the gifts of the world you gave me."
+        },
+        {
+          "title": "SEEK BY THE SILVERY DARRO.",
+          "author": "Felicia Hemans",
+          "year": "1808",
+          "excerpt": "SEEK BY THE SILVERY DARRO. Seek by the silvery Darro, Where jasmine flowers have blown: There hath she left no footsteps? --Weep, weep! the maid is gone! Seek where Our Lady’s image Smiles o’er the pine-hung steep: Hear ye not there her vespers? --Weep for the parted, weep! Seek in the porch where vine-leaves O’ershade her father’s head: "
+        },
+        {
+          "title": "\"UPON THE MOUNTAIN'S DISTANT HEAD.\"",
+          "author": "William Cullen Bryant",
+          "year": "1821",
+          "excerpt": "\"UPON THE MOUNTAIN'S DISTANT HEAD.\" Upon the mountain's distant head, With trackless snows for ever white, Where all is still, and cold, and dead, Late shines the day's departing light. But far below those icy rocks, The vales, in summer bloom arrayed, Woods full of birds, and fields of flocks, Are dim with mist and dark with shade. 'Tis "
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "current_label": "Night, Stars & Dreams",
+      "parent_macro": "Romantic Love & Domestic Relations",
+      "size": 112,
+      "keywords": [
+        "stars",
+        "star",
+        "orion",
+        "sun",
+        "melchior",
+        "visible forms",
+        "light",
+        "night",
+        "shine",
+        "moon"
+      ],
+      "exemplars": [
+        {
+          "title": "EVENING",
+          "author": "Percy Bysshe Shelley",
+          "year": "1810",
+          "excerpt": "EVENING. TO HARRIET. O thou bright Sun! beneath the dark blue line Of western distance that sublime descendest, And, gleaming lovelier as thy beams decline, Thy million hues to every vapour lendest, And, over cobweb lawn and grove and stream Sheddest the liquid magic of thy light, Till calm Earth, with the parting splendour bright, Shows "
+        },
+        {
+          "title": "Valley Candle",
+          "author": "Wallace Stevens",
+          "year": "1923",
+          "excerpt": "Valley Candle My candle burned alone in an immense valley. Beams of the huge night converged upon it, Until the wind blew. Then beams of the huge night Converged upon its image, Until the wind blew."
+        },
+        {
+          "title": "The Star Sirius",
+          "author": "George Meredith",
+          "year": "1851",
+          "excerpt": "THE STAR SIRIUS BRIGHT Sirius! that when Orion pales To dotlings under moonlight still art keen With cheerful fervour of a warrior’s mien Who holds in his great heart the battle-scales: Unquenched of flame though swift the flood assails, Reducing many lustrous to the lean: Be thou my star, and thou in me be seen To show what source divine"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "current_label": "brook / river / stream",
+      "parent_macro": "Romantic Love & Domestic Relations",
+      "size": 138,
+      "keywords": [
+        "brook",
+        "river",
+        "stream",
+        "wanderer",
+        "sebastian",
+        "cit",
+        "rivers",
+        "waters",
+        "brooklet",
+        "thyrsis"
+      ],
+      "exemplars": [
+        {
+          "title": "THE RIVER CLWYD IN NORTH WALES.",
+          "author": "Felicia Hemans",
+          "year": "1808",
+          "excerpt": "THE RIVER CLWYD IN NORTH WALES. O Cambrian river! with slow music gliding By pastoral hills, old woods, and ruin’d towers; Now midst thy reeds and golden willows hiding, Now gleaming forth by some rich bank of flowers; Long flow’d the current of my life’s clear hours Onward with thine, whose voice yet haunts my dream, Tho’ time and change"
+        },
+        {
+          "title": "Inscription on the Shanklin Fountain",
+          "author": "Henry Wadsworth Longfellow",
+          "year": "1882",
+          "excerpt": "O traveller, stay thy weary feet; Drink of this fountain, pure and sweet; It flows for rich and poor the same. Then go thy way, remembering still The wayside well beneath the hill, The cup of water in His name."
+        },
+        {
+          "title": "III. The Fire Sermon",
+          "author": "T. S. Eliot",
+          "year": "1922",
+          "excerpt": "III. THE FIRE SERMON The river’s tent is broken: the last fingers of leaf Clutch and sink into the wet bank. The wind Crosses the brown land, unheard. The nymphs are departed. Sweet Thames, run softly, till I end my song. The river bears no empty bottles, sandwich papers, Silk handkerchiefs, cardboard boxes, cigarette ends Or other testim"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "current_label": "king / bedivere / merlin",
+      "parent_macro": "Flowers, Gardens & Natural Imagery",
+      "size": 125,
+      "keywords": [
+        "king",
+        "bedivere",
+        "merlin",
+        "clive",
+        "shakespeare",
+        "dagonet",
+        "csar",
+        "arthur",
+        "lamorak",
+        "laud"
+      ],
+      "exemplars": [
+        {
+          "title": "From his slim Palace in the Dust",
+          "author": "Emily Dickinson",
+          "year": "1874",
+          "excerpt": "From his slim Palace in the Dust He relegates the Realm, More loyal for the exody That has befallen him."
+        },
+        {
+          "title": "If I were a Queen",
+          "author": "Christina Rossetti",
+          "year": "1872",
+          "excerpt": "If I were a Queen, What would I do? I’d make you King, And I’d wait on you. If I were a King, What would I do? I’d make you Queen, For I’d marry you."
+        },
+        {
+          "title": "Xiii. Addressed To Haydon",
+          "author": "John Keats",
+          "year": "1817",
+          "excerpt": "XIII. ADDRESSED TO HAYDON. Highmindedness, a jealousy for good, A loving-kindness for the great man's fame, Dwells here and there with people of no name, In noisome alley, and in pathless wood: And where we think the truth least understood, Oft may be found a \"singleness of aim,\" That ought to frighten into hooded shame A money mong'ring,"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "current_label": "pantagruel / hunting / jungle",
+      "parent_macro": "Faith, Mortality & Spiritual Reflection",
+      "size": 92,
+      "keywords": [
+        "pantagruel",
+        "hunting",
+        "jungle",
+        "mondamin",
+        "chibiabos",
+        "elephants",
+        "hiawatha",
+        "wolf",
+        "pack",
+        "tiger"
+      ],
+      "exemplars": [
+        {
+          "title": "What of the hunting, hunter bold?",
+          "author": "Rudyard Kipling",
+          "year": "1913",
+          "excerpt": "What of the hunting, hunter bold? Brother, the watch was long and cold. What of the quarry ye went to kill? Brother, he crops in the jungle still. Where is the power that made your pride? Brother, it ebbs from my flank and side. Where is the haste that ye hurry by? Brother, I go to my lair to die!"
+        },
+        {
+          "title": "TRAVELS",
+          "author": "Robert Louis Stevenson",
+          "year": "1885",
+          "excerpt": "I should like to rise and go Where the golden apples grow;— Where below another sky Parrot islands anchored lie, And, watched by cockatoos and goats, Lonely Crusoes building boats;— Where in sunshine reaching out Eastern cities, miles about, Are with mosque and minaret Among sandy gardens set, And the rich goods from near and far Hang for"
+        },
+        {
+          "title": "Mending Wall",
+          "author": "Robert Frost",
+          "year": "1914",
+          "excerpt": "Mending Wall SOMETHING there is that doesn't love a wall, That sends the frozen-ground-swell under it, And spills the upper boulders in the sun; And makes gaps even two can pass abreast. The work of hunters is another thing: I have come after them and made repair Where they have left not one stone on a stone, But they would have the rabbi"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "current_label": "Classical Myth & Legendary Drama",
+      "parent_macro": "Sonnets & Poetic Art",
+      "size": 110,
+      "keywords": [
+        "cyclops",
+        "ulysses",
+        "attila",
+        "silenus",
+        "panthea",
+        "leg",
+        "prometheus",
+        "asia",
+        "chorus",
+        "golden"
+      ],
+      "exemplars": [
+        {
+          "title": "At Rest",
+          "author": "Julia C. R. Dorr",
+          "year": "1871",
+          "excerpt": "AT REST “‘When Greek meets Greek,’ you know,” he sadly said, “‘Then comes the tug of war.’ I deem him great, And own him wise and good. Yet adverse fate Hath made us enemies. If I were dead, And buried deep with grave-mould on my head, I still believe that, came he soon or late Where I was lying in my last estate, My dust would quiver at "
+        },
+        {
+          "title": "Greece",
+          "author": "Henry David Thoreau",
+          "year": "1895",
+          "excerpt": "GREECE When life contracts into a vulgar span, And human nature tires to be a man, I thank the Gods for Greece, That permanent realm of peace. For as the rising moon far in the night Chequers the shade with her forerunning light, So in my darkest hour my senses seem To catch from her Acropolis a gleam. Greece, who am I that should remembe"
+        },
+        {
+          "title": "THE WHITE LIGHTS (BROADWAY, 1906)",
+          "author": "Edwin Arlington Robinson",
+          "year": "1910",
+          "excerpt": "When in from Delos came the gold That held the dream of Pericles, When first Athenian ears were told The tumult of Euripides, When men met Aristophanes, Who fledged them with immortal quills— Here, where the time knew none of these, There were some islands and some hills. When Rome went ravening to see The sons of mothers end their days, "
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "current_label": "rustum / sohrab / kelpie",
+      "parent_macro": "Romantic Love & Domestic Relations",
+      "size": 115,
+      "keywords": [
+        "rustum",
+        "sohrab",
+        "kelpie",
+        "mountain",
+        "river",
+        "trail",
+        "hills",
+        "oxus",
+        "mountains",
+        "stream"
+      ],
+      "exemplars": [
+        {
+          "title": "Mountain Water",
+          "author": "Sara Teasdale",
+          "year": "1926",
+          "excerpt": "You have taken a drink from a wild fountain Early in the year; There is nowhere to go from the top of a mountain But down, my dear; And the springs that flow on the floor of the valley Will never seem fresh or clear For thinking of the glitter of the mountain water In the feathery green of the year."
+        },
+        {
+          "title": "The Hills erect ther Purple Heads",
+          "author": "Emily Dickinson",
+          "year": "1863",
+          "excerpt": "The Hills erect ther Purple Heads The Rivers lean to see Yet Man has not of all the Throng A Curiosity."
+        },
+        {
+          "title": "Shadow River Muskoka",
+          "author": "E. Pauline Johnson",
+          "year": "1912",
+          "excerpt": "SHADOW RIVER MUSKOKA A stream of tender gladness, Of filmy sun, and opal tinted skies; Of warm midsummer air that lightly lies In mystic rings, Where softly swings The music of a thousand wings That almost tones to sadness. Midway 'twixt earth and heaven, A bubble in the pearly air, I seem To float upon the sapphire floor, a dream Of clou"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "current_label": "Flowers & Garden Imagery",
+      "parent_macro": "Romantic Love & Domestic Relations",
+      "size": 174,
+      "keywords": [
+        "endymion",
+        "flower",
+        "flowers",
+        "mea",
+        "ringlet",
+        "fairy",
+        "human",
+        "spirit",
+        "gentle",
+        "faint"
+      ],
+      "exemplars": [
+        {
+          "title": "Mabel Osborne",
+          "author": "Edgar Lee Masters",
+          "year": "1915",
+          "excerpt": "Your red blossoms amid green leaves Are drooping, beautiful geranium! But you do not ask for water. You cannot speak! You do not need to speak— Everyone knows that you are dying of thirst, Yet they do not bring water! They pass on, saying: “The geranium wants water.” And I, who had happiness to share And longed to share your happiness; I "
+        },
+        {
+          "title": "MOORISH BRIDAL-SONG.",
+          "author": "Felicia Hemans",
+          "year": "1808",
+          "excerpt": "MOORISH BRIDAL-SONG. The citron-groves their fruit and flowers were strewing Around a Moorish palace, while the sigh Of low sweet summer winds the branches wooing With music through their shadowy bowers went by; Music and voices, from the marble halls Through the leaves gleaming, and the fountain-falls. A song of joy, a bridal-song came s"
+        },
+        {
+          "title": "Flower-Life",
+          "author": "Henry Timrod",
+          "year": "1860",
+          "excerpt": "Flower-Life I think that, next to your sweet eyes, And pleasant books, and starry skies, I love the world of flowers; Less for their beauty of a day, Than for the tender things they say, And for a creed I've held alway, That they are sentient powers. It may be matter for a smile-- And I laugh secretly the while I speak the fancy out-- But"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "current_label": "War & National Liberty",
+      "parent_macro": "Flowers, Gardens & Natural Imagery",
+      "size": 146,
+      "keywords": [
+        "england",
+        "victory",
+        "battle",
+        "brave",
+        "banner",
+        "flag",
+        "waring",
+        "fame",
+        "fight",
+        "war"
+      ],
+      "exemplars": [
+        {
+          "title": "’Tis Seasons since the Dimpled War",
+          "author": "Emily Dickinson",
+          "year": "1881",
+          "excerpt": "’Tis Seasons since the Dimpled War In which we each were Conqueror And each of us were slain And Centuries twill be and more Another Massacre before So modest and so vain — Without a Formula we fought Each was to each the Pink Redoubt —"
+        },
+        {
+          "title": "Galahad, Knight Who Perished",
+          "author": "Vachel Lindsay",
+          "year": "1914",
+          "excerpt": "Galahad, Knight Who Perished A Poem Dedicated to All Crusaders against the International and Interstate Traffic in Young Girls Galahad... soldier that perished... ages ago, Our hearts are breaking with shame, our tears overflow. Galahad... knight who perished... awaken again, Teach us to fight for immaculate ways among men. Soldiers fanta"
+        },
+        {
+          "title": "TO THE MEMORY OF SIR H—Y E—LL—S,",
+          "author": "Felicia Hemans",
+          "year": "1808",
+          "excerpt": "TO THE MEMORY OF SIR H--Y E--LL--S, WHO FELL IN THE BATTLE OF WATERLOO. “Happy are they who die in youth, when their renown is around them.”--Ossian. Weep’st thou for him, whose doom was seal’d On England’s proudest battle-field? For him, the lion-heart, who died In victory’s full resistless tide? Oh, mourn him not! By deeds like his that"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "current_label": "house / haunted / daunted",
+      "parent_macro": "Night, Stars & Dream",
+      "size": 103,
+      "keywords": [
+        "house",
+        "haunted",
+        "daunted",
+        "ghosts",
+        "ear place",
+        "sense mystery",
+        "fear sense",
+        "mystery spirit",
+        "rooms",
+        "whisper ear"
+      ],
+      "exemplars": [
+        {
+          "title": "The Props assist the House",
+          "author": "Emily Dickinson",
+          "year": "1863",
+          "excerpt": "The Props assist the House Until the House is built And then the Props withdraw And adequate, erect, The House support itself And cease to recollect The Auger and the Carpenter — Just such a retrospect Hath the perfected Life - A past of Plank and Nail And slowness — then the Scaffolds drop Affirming it a Soul"
+        },
+        {
+          "title": "The Tavern",
+          "author": "Edwin Arlington Robinson",
+          "year": "1897",
+          "excerpt": "Whenever I go by there nowadays And look at the rank weeds and the strange grass, The torn blue curtains and the broken glass, I seem to be afraid of the old place; And something stiffens up and down my face, For all the world as if I saw the ghost Of old Ham Amory, the murdered host, With his dead eyes turned on me all aglaze. The Tavern"
+        },
+        {
+          "title": "Sonnet IV",
+          "author": "Edna St. Vincent Millay",
+          "year": "1917",
+          "excerpt": "IV Not in this chamber only at my birth-- When the long hours of that mysterious night Were over, and the morning was in sight-- I cried, but in strange places, steppe and firth I have not seen, through alien grief and mirth; And never shall one room contain me quite Who in so many rooms first saw the light, Child of all mothers, native o"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "current_label": "bells / christmas / joseph",
+      "parent_macro": "Seasons, Weather & Landscape",
+      "size": 50,
+      "keywords": [
+        "bells",
+        "christmas",
+        "joseph",
+        "chimes",
+        "mary",
+        "dingdong",
+        "lynn",
+        "bell",
+        "ding",
+        "dong"
+      ],
+      "exemplars": [
+        {
+          "title": "Joy-Bells",
+          "author": "Siegfried Sassoon",
+          "year": "1918",
+          "excerpt": "JOY-BELLS Ring your sweet bells; but let them be farewells To the green-vista'd gladness of the past That changed us into soldiers; swing your bells To a joyful chime; but let it be the last. What means this metal in windy belfries hung When guns are all our need? Dissolve these bells Whose tones are tuned for peace: with martial tongue L"
+        },
+        {
+          "title": "A Christmas Sonnet",
+          "author": "Julia C. R. Dorr",
+          "year": "1871",
+          "excerpt": "A CHRISTMAS SONNET I wake at midnight from a slumber deep. Hark! are the clear stars singing? Sweet and low, As from far skies, floats music’s liquid flow, Waking earth’s happy children from their sleep. Now, from the bells a myriad voices leap, And all the brazen lilies are aglow With rapturous heart-beats, swinging to and fro As the gla"
+        },
+        {
+          "title": "When Bells stop ringing - Church — begins —",
+          "author": "Emily Dickinson",
+          "year": "1862",
+          "excerpt": "When Bells stop ringing - Church — begins — The Positive — of Bells— When Cogs — stop - that's Circumference — The Ultimate — of Wheels."
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "current_label": "Classical Myth & Legendary Drama",
+      "parent_macro": "Sonnets & Poetic Art",
+      "size": 127,
+      "keywords": [
+        "knight",
+        "king",
+        "gareth",
+        "lancelot",
+        "queen",
+        "arthur",
+        "tristram",
+        "merlin",
+        "launcelot",
+        "knights"
+      ],
+      "exemplars": [
+        {
+          "title": "KNIGHTS AND LADIES",
+          "author": "A. A. Milne",
+          "year": "1924",
+          "excerpt": "KNIGHTS AND LADIES There is in my old picture-book A page at which I like to look, Where knights and squires come riding down The cobbles of some steep old town, And ladies from beneath the eaves Flutter their bravest handkerchiefs, Or, smiling proudly, toss down gages . . . But that was in the Middle Ages. It wouldn’t happen now; but sti"
+        },
+        {
+          "title": "Merlin: I",
+          "author": "Edwin Arlington Robinson",
+          "year": "1917",
+          "excerpt": "“Gawaine, Gawaine, what look ye for to see, So far beyond the faint edge of the world? D’ye look to see the lady Vivian, Pursued by divers ominous vile demons That have another king more fierce than ours? Or think ye that if ye look far enough And hard enough into the feathery west Ye’ll have a glimmer of the Grail itself? And if ye look "
+        },
+        {
+          "title": "Specimen Of An Induction To A Poem",
+          "author": "John Keats",
+          "year": "1817",
+          "excerpt": "SPECIMEN OF AN INDUCTION TO A POEM. Lo! I must tell a tale of chivalry; For large white plumes are dancing in mine eye. Not like the formal crest of latter days: But bending in a thousand graceful ways; So graceful, that it seems no mortal hand, Or e'en the touch of Archimago's wand, Could charm them into such an attitude. We must think r"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "current_label": "wed / live love / white birds",
+      "parent_macro": "Sea Voyages & Maritime Life",
+      "size": 53,
+      "keywords": [
+        "wed",
+        "live love",
+        "white birds",
+        "austerities",
+        "beat beats",
+        "seagrasses",
+        "follow leads",
+        "bough silent",
+        "body dark",
+        "peace flows"
+      ],
+      "exemplars": [
+        {
+          "title": "I WOULD WE HAD NOT MET AGAIN.",
+          "author": "Felicia Hemans",
+          "year": "1808",
+          "excerpt": "I WOULD WE HAD NOT MET AGAIN. I would we had not met again! I had a dream of thee, Lovely, though sad, on desert-plain-- Mournful on midnight sea. What though it haunted me by night, And troubled through the day? It touch’d all earth with spirit-light, It glorified my way! Oh! what shall now my faith restore In holy things and fair? We me"
+        },
+        {
+          "title": "She of the Dancing Feet Sings",
+          "author": "Countee Cullen",
+          "year": "1925",
+          "excerpt": "_She of the Dancing Feet Sings_ (_To Ottie Graham_) “And what would I do in heaven, pray, Me with my dancing feet, And limbs like apple boughs that sway When the gusty rain winds beat? And how would I thrive in a perfect place Where dancing would be sin, With not a man to love my face, Nor an arm to hold me in? The seraphs and the cherubi"
+        },
+        {
+          "title": "A FRIEND'S WISH. To C. W. S.",
+          "author": "Bliss Carman & Richard Hovey",
+          "year": "1896",
+          "excerpt": "A FRIEND'S WISH. To C. W. S. Give me your last _Aloha_, When I go out of sight, Over the dark rim of the sea Into the Polar night! And all the Northland give you _Skoal_ for the voyage begun, When your bright summer sail goes down Into the zones of sun!"
+        }
+      ]
+    }
+  ],
+  "llm_proposed_labels": {
+    "0": {
+      "title": "Maritime Voyages and Adventures",
+      "rationale": "Focuses on sea journeys and maritime life."
+    },
+    "1": {
+      "title": "Heterogeneous Motifs",
+      "rationale": "Keywords and excerpts do not cohere around a single theme."
+    },
+    "2": {
+      "title": "African American Vernacular",
+      "rationale": "Rejected due to rules; revised to 'Dialectical Speech Patterns' focusing on linguistic patterns without geographic or racial specificity."
+    },
+    "3": {
+      "title": "Comic Limericks and Nonsense",
+      "rationale": "Includes humorous and nonsensical poems."
+    },
+    "4": {
+      "title": "Floral Imagery and Symbolism",
+      "rationale": "Highlights poems with flower and garden imagery."
+    },
+    "5": {
+      "title": "Seasonal Cycles",
+      "rationale": "Excerpts emphasize recurring seasonal patterns and their symbolic meanings."
+    },
+    "6": {
+      "title": "Avian Life and Nesting",
+      "rationale": "Focuses on birds, nests, and avian song."
+    },
+    "7": {
+      "title": "Musical Themes and Lyrics",
+      "rationale": "Highlights musical expression and song."
+    },
+    "8": {
+      "title": "Natural Tranquility",
+      "rationale": "Excerpts depict serene natural settings like woods and hills, emphasizing calm and peacefulness."
+    },
+    "9": {
+      "title": "Romantic Love and Affection",
+      "rationale": "Explores themes of love and intimate relationships."
+    },
+    "10": {
+      "title": "Grief and Mortality",
+      "rationale": "Addresses sorrow, grief, and the human condition."
+    },
+    "11": {
+      "title": "Eternal and Immortal Themes",
+      "rationale": "Explores concepts of immortality and eternity."
+    },
+    "12": {
+      "title": "Divine Comfort and Mortal Suffering",
+      "rationale": "Poems explore faith, divine intervention, and human grief."
+    },
+    "13": {
+      "title": "Achievement and Moral Integrity",
+      "rationale": "Themes of personal accomplishment and ethical living."
+    },
+    "14": {
+      "title": "Dreams and Nightly Reflections",
+      "rationale": "Poems focus on dreams, sleep, and nocturnal musings."
+    },
+    "15": {
+      "title": "Nature's Solace and Mortality",
+      "rationale": "Imagery of trees and woods reflects on life and death."
+    },
+    "16": {
+      "title": "Dialectical Narratives",
+      "rationale": "Poems use regional dialects and vernacular speech."
+    },
+    "17": {
+      "title": "War and Soldier's Lament",
+      "rationale": "Themes of military conflict and soldiers' experiences."
+    },
+    "18": {
+      "title": "Animal Imagery and Behavior",
+      "rationale": "Focuses on depictions of animal life and interactions."
+    },
+    "19": {
+      "title": "Nighttime Reflections and Nature",
+      "rationale": "Captures the serene and reflective mood of evening and night."
+    },
+    "20": {
+      "title": "Spiritual and Ethereal Themes",
+      "rationale": "Involves spiritual and otherworldly elements in poetry."
+    },
+    "21": {
+      "title": "Limericks and Comic Nonsense",
+      "rationale": "Includes playful and humorous short poems."
+    },
+    "22": {
+      "title": "Sonnets and Poetic Form",
+      "rationale": "Focuses on the structure and themes of sonnets."
+    },
+    "23": {
+      "title": "Yearning and Absence",
+      "rationale": "Excerpts express longing for absent loved ones and the impact of their return."
+    },
+    "24": {
+      "title": "Memories of Youth and Age",
+      "rationale": "Poems reflect on past times and the passage of life."
+    },
+    "25": {
+      "title": "Legal and Civic Reflections",
+      "rationale": "Excerpts focus on legal figures and civic institutions, reflecting on their legacy and societal impact."
+    },
+    "26": {
+      "title": "Domestic and Romantic Scenes",
+      "rationale": "Poems describe family and romantic relationships."
+    },
+    "27": {
+      "title": "Love and Loss",
+      "rationale": "Themes of love and grief are central in the excerpts."
+    },
+    "28": {
+      "title": "Heat and Light Imagery",
+      "rationale": "Poems use heat and light as central motifs."
+    },
+    "29": {
+      "title": "Faith and Mortality",
+      "rationale": "Excerpts explore themes of death and spiritual reflection."
+    },
+    "30": {
+      "title": "Classical Legends and Myths",
+      "rationale": "Includes references to classical figures and themes."
+    },
+    "31": {
+      "title": "Abolition and Liberty",
+      "rationale": "Focuses on themes of freedom and the abolition of slavery."
+    },
+    "32": {
+      "title": "Labor and Social Struggles",
+      "rationale": "Highlights themes of labor, social inequality, and struggle."
+    },
+    "33": {
+      "title": "Nature's Melodic Voice",
+      "rationale": "Excerpts emphasize singing and natural elements like wind and land, reflecting a poetic mode of expressing nature through song."
+    },
+    "34": {
+      "title": "Fruit and Temptation",
+      "rationale": "Involves fruit and themes of temptation and allure."
+    },
+    "35": {
+      "title": "Emotional Reflections",
+      "rationale": "Explores themes of pain, hope, and emotional states."
+    },
+    "36": {
+      "title": "Grief and Despair",
+      "rationale": "Poems focus on themes of death, loss, and hopelessness."
+    },
+    "37": {
+      "title": "Family and Childhood",
+      "rationale": "Themes revolve around familial relationships and childhood memories."
+    },
+    "38": {
+      "title": "Spring and Sorrow",
+      "rationale": "Imagery of spring and dreams intertwined with pain and longing."
+    },
+    "39": {
+      "title": "Wealth and Poverty",
+      "rationale": "Poems explore contrasts between wealth and poverty, often through personal anecdotes."
+    },
+    "40": {
+      "title": "Stormy Nature",
+      "rationale": "Poems depict natural elements like storms and winds, often symbolizing turmoil."
+    },
+    "41": {
+      "title": "Insect Imagery",
+      "rationale": "Poems use bees, butterflies, and other insects as central imagery."
+    },
+    "42": {
+      "title": "Religious Reflections and Solace",
+      "rationale": "Poems reflect on faith, despair, and hope in religious contexts."
+    },
+    "43": {
+      "title": "Moonlit Romanticism",
+      "rationale": "Poems celebrate the moon and romanticize its beauty and symbolism."
+    },
+    "44": {
+      "title": "Classical and Historical Allusions",
+      "rationale": "Poems reference classical myths and historical events in Rome."
+    },
+    "45": {
+      "title": "Divine Praise and Adoration",
+      "rationale": "Poems address and praise divine entities and seek spiritual guidance."
+    },
+    "46": {
+      "title": "Floral and Nature Imagery",
+      "rationale": "Poems use floral imagery and nature scenes to convey emotions and themes."
+    },
+    "47": {
+      "title": "Nocturnal and Celestial Themes",
+      "rationale": "Poems focus on night, stars, and the celestial beauty of the heavens."
+    },
+    "48": {
+      "title": "River and Stream Reflections",
+      "rationale": "Poems reflect on rivers and streams as symbols of life and memory."
+    },
+    "49": {
+      "title": "Monarchic Imagery and Symbolism",
+      "rationale": "Poems use monarchic figures and legends to convey themes of power and loyalty."
+    },
+    "50": {
+      "title": "Hunting and Jungle Narratives",
+      "rationale": "Poems depict hunting scenes and jungle settings, often with a focus on mortality."
+    },
+    "51": {
+      "title": "Classical Mythological References",
+      "rationale": "Poems draw on classical myths and legendary figures for thematic and symbolic content."
+    },
+    "52": {
+      "title": "Mountain and River Scenery",
+      "rationale": "Poems describe mountainous and riverine landscapes, emphasizing natural beauty and solitude."
+    },
+    "53": {
+      "title": "Floral and Garden Symbolism",
+      "rationale": "Poems use floral imagery and garden settings to convey themes of beauty and sentiment."
+    },
+    "54": {
+      "title": "Heroic Battle Narratives",
+      "rationale": "Excerpts depict valorous combat and national pride in conflict."
+    },
+    "55": {
+      "title": "Haunted Houses and Ghostly Tales",
+      "rationale": "Excerpts describe eerie, abandoned buildings and spectral presences."
+    },
+    "56": {
+      "title": "Bells and Chimes",
+      "rationale": "The excerpts emphasize the sounds and imagery of bells and chimes, reflecting their significance in the poems."
+    },
+    "57": {
+      "title": "Chivalric Imagery",
+      "rationale": "Excerpts depict knights, squires, and legendary figures like Merlin and Vivian, emphasizing medieval chivalric themes."
+    },
+    "58": {
+      "title": "Yearning and Separation",
+      "rationale": "Excerpts express longing for absent loved ones and the pain of separation."
+    }
+  },
+  "second_pass_repair_ids": [
+    "2",
+    "5",
+    "8",
+    "23",
+    "25",
+    "33",
+    "54",
+    "56",
+    "57",
+    "58"
+  ],
+  "review_note": "LLM wording suggestions were reviewed against keywords and representative poem excerpts. Display labels were edited for clarity, specificity, and separation of overlapping facets. Facet IDs, poem assignments, and scores remain unchanged."
+}

@@ -5554,26 +5554,6 @@ def generate_consolidated_hub() -> None:
             </div>
             <iframe id="frame-hierarchy" class="app-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
           </div>
-          <section class="info-card" style="margin-top:14px; flex:0 0 auto;">
-            <div class="card-title"><span>Review Poem-Level Soft HDBSCAN Memberships</span><span class="card-badge">{soft_review_data.get('n_poems', 0):,} poems &bull; {soft_review_data.get('n_facets', 0):,} facets</span></div>
-            <p class="prose" style="font-size:12px; line-height:1.55; margin:8px 0 12px;">Stanza/chunk-level HDBSCAN membership strengths are merged to the final Two-Tier facet IDs, then aggregated by poem. Long stanzas are split into non-overlapping safe-size segments and weighted by word count. The scores are not row-normalized probabilities. Weighted mean uses stanza word counts; unweighted mean gives each stanza equal weight; max pooling keeps a theme that peaks in any stanza. Initial topic threshold: {float(soft_review_data.get('membership_threshold', 0.15)):.2f}; weighted mean currently yields {int(soft_review_data.get('summary', {}).get('multi_topic', 0)):,} poems with multiple facets above threshold. Adjust the aggregation and confidence controls to compare results. A check mark means the facet clears the selected topic threshold; cards show the top five facets, row total, and top-two margin.</p>
-            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
-              <select id="softReviewAuthor" class="detm-poem-picker" onchange="filterSoftMembershipReview(true)" aria-label="Filter by poet"><option value="">All poets</option></select>
-              <select id="softReviewAggregation" class="detm-poem-picker" onchange="filterSoftMembershipReview(true)" aria-label="Stanza aggregation method">
-                <option value="weighted_mean">Length-weighted mean</option><option value="mean">Unweighted mean</option><option value="max">Max pooling</option>
-              </select>
-              <select id="softReviewStatus" class="detm-poem-picker" onchange="filterSoftMembershipReview(true)" aria-label="Filter by review status">
-                <option value="all">All poems</option><option value="multi">Multiple soft topics</option><option value="abstained">Soft-abstained</option><option value="ambiguous">Ambiguous boundary</option><option value="outlier">Residual HDBSCAN outliers</option>
-              </select>
-              <label style="font-size:11px; color:var(--text-dim);">Topic τ <input id="softReviewThreshold" type="number" min="0" max="1" step="0.01" value="{float(soft_review_data.get('membership_threshold', 0.15)):.2f}" onchange="filterSoftMembershipReview(true)" style="width:66px; padding:6px; border:1px solid var(--border-subtle); border-radius:6px; background:var(--bg-card); color:var(--text-main);"></label>
-              <label style="font-size:11px; color:var(--text-dim);">Min confidence <input id="softReviewMinConfidence" type="number" min="0" max="1" step="0.01" value="{float(soft_review_data.get('minimum_confidence', 0.05)):.2f}" onchange="filterSoftMembershipReview(true)" style="width:66px; padding:6px; border:1px solid var(--border-subtle); border-radius:6px; background:var(--bg-card); color:var(--text-main);"></label>
-              <label style="font-size:11px; color:var(--text-dim);">Review margin <input id="softReviewMargin" type="number" min="0" max="1" step="0.01" value="{float(soft_review_data.get('ambiguity_margin', 0.05)):.2f}" onchange="filterSoftMembershipReview(true)" style="width:66px; padding:6px; border:1px solid var(--border-subtle); border-radius:6px; background:var(--bg-card); color:var(--text-main);"></label>
-              <input type="search" id="softReviewSearch" class="detm-search-input" placeholder="Search poem title or book..." oninput="filterSoftMembershipReview(true)" style="flex:1 1 220px;">
-              <span id="softReviewCount" class="detm-cards-count">Loading review records...</span>
-            </div>
-            <div id="softMembershipReviewResults" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr)); gap:12px;" aria-live="polite"></div>
-            <button type="button" id="softReviewMore" class="nav-btn" onclick="showMoreSoftMembershipReview()" style="display:none; margin:16px auto 0;">Show more poems</button>
-          </section>
         </div>
       </div>
 

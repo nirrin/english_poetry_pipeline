@@ -2579,6 +2579,9 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
                 <div class="flowchart-hint" style="margin-top:2px;">
                   Click any stage component below to jump directly to its formal mathematical derivations, citations, and hyperparameters
                 </div>
+                <p class="flowchart-hint" style="max-width:920px; margin-top:10px; line-height:1.55;">
+                  <strong>Why the poem counts differ:</strong> the full corpus and HDBSCAN catalog contain 12,123 poems. The D-ETM preprocessing rule is a source of this difference: it models chunks only when they contain at least 20 in-vocabulary content tokens after tokenization, lemmatization, and vocabulary pruning. The current D-ETM profile export contains {len(poem_profiles):,} poems, leaving {max(0, 12_123 - len(poem_profiles)):,} corpus poems without a D-ETM profile. The checked-in run manifest reports 8,064 poems and 88 authors, which conflicts with the current {len(poem_profiles):,}-poem, {len(poem_profile_authors):,}-author export; the run manifest and export still need reconciliation.
+                </p>
               </div>
               <div class="detm-flow-toggle-group">
                 <button class="flow-view-toggle-btn active" id="detm-flow-btn-arch" onclick="switchDetmFlowView('arch', this)">
@@ -2888,11 +2891,11 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
         <div class="detm-container">
           <div class="detm-wrapper">
             <div class="hero-header detm-hero" style="padding:22px 28px;">
-              <div class="pretitle">D-ETM POSTERIOR MIXTURES &bull; {len(poem_profiles):,} MODELED POEMS &bull; {len(poem_profile_authors):,} AUTHORS</div>
+              <div class="pretitle">D-ETM POEM-PROFILE EXPORT &bull; {len(poem_profiles):,} PROFILED POEMS &bull; {len(poem_profile_authors):,} AUTHORS &nbsp;|&nbsp; HDBSCAN COMPARISON</div>
               <div class="title-row"><h2 style="font-size:24px; color:#fff; margin:4px 0;">Top Five Topic Probabilities per Poem</h2></div>
               <p class="subtitle" style="font-size:13px; max-width:1100px;">
                 D-ETM assigns a probability distribution over 30 topics to each modeled chunk, so a poem can express several themes. For multi-chunk poems, chunk distributions are combined using chunk word-count weights. The values below are each topic's probability in the full 30-topic mixture; the five displayed values are not renormalized.
-                This view includes poems retained by D-ETM preprocessing ({len(poem_profiles):,} poems), and lets you filter by author, residual HDBSCAN outlier status, and high theme abstention (primary-theme probability below 0.45).
+                The corpus catalog contains 12,123 unique poems across 89 poets. This D-ETM profile export contains {len(poem_profiles):,} poems; its IDs are matched against the HDBSCAN catalog by poem ID. Poems without a D-ETM profile are not included in the comparison. D-ETM preprocessing applies a minimum in-vocabulary content length, which excludes short or sparse poems. Filter by poet or search by title. D-ETM values are posterior probabilities. HDBSCAN values are normalized to each poem’s total across 59 facets and shown as percentages, so their relative shares can be compared on the same scale; they are not posterior probabilities, and the 30 D-ETM topics do not map one-to-one to the 59 HDBSCAN facets.
               </p>
             </div>
             <div class="detm-panel-box info-card" style="margin-top:14px;">
@@ -2911,7 +2914,7 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
                 <input type="search" id="detmPoemProfileSearch" class="detm-search-input" placeholder="Search poem title or book..." oninput="filterDetmPoemProfiles(true)">
                 <span id="detmPoemProfileCount" class="detm-cards-count">Loading poem profiles...</span>
               </div>
-              <div id="detmPoemProfileResults" class="detm-poem-profile-grid" aria-live="polite"></div>
+              <div id="detmPoemProfileResults" style="display:grid; grid-template-columns:1fr; gap:12px;" aria-live="polite"></div>
               <button type="button" id="detmPoemProfileMore" class="nav-btn" onclick="showMoreDetmPoemProfiles()" style="display:none; margin:16px auto 0;">Show more poems</button>
             </div>
           </div>
@@ -4818,6 +4821,58 @@ def get_detm_tab_js() -> str:
       return detmPoemProfilesCache;
     }
 
+    function getSoftMembershipByPoem() {
+      return new Map(getSoftMembershipReview().map(poem => [String(poem.poem_id || ''), poem]));
+    }
+
+    function appendSoftComparisonCard(comparison, softPoem) {
+      const card = document.createElement('article');
+      card.className = 'detm-poem-profile-card';
+      const heading = document.createElement('div');
+      heading.className = 'detm-poem-profile-heading';
+      const title = document.createElement('strong');
+      title.textContent = 'Soft HDBSCAN membership strengths';
+      const metadata = document.createElement('div');
+      metadata.className = 'detm-poem-profile-meta';
+      metadata.textContent = 'Normalized membership share · full 59-facet vector';
+      heading.append(title, metadata);
+      card.appendChild(heading);
+      if (!softPoem) {
+        const note = document.createElement('div');
+        note.className = 'detm-poem-profile-meta';
+        note.textContent = 'No matching HDBSCAN record found for this poem ID.';
+        card.appendChild(note);
+        comparison.appendChild(card);
+        return;
+      }
+      const scores = softPoem.membership_scores_by_method?.weighted_mean || [];
+      const scoreTotal = scores.reduce((sum, score) => sum + (Number(score) || 0), 0);
+      const facets = softMembershipReviewFacets;
+      const topics = scores.map((score, idx) => ({
+        facet: facets[idx] || {facet_id: idx, label: `Facet ${idx}`},
+        probability: scoreTotal > 0 ? (Number(score) || 0) / scoreTotal : 0,
+      })).sort((a, b) => b.probability - a.probability).slice(0, 5);
+      topics.forEach(topic => {
+        const row = document.createElement('div');
+        row.className = 'detm-poem-topic-row';
+        const label = document.createElement('span');
+        label.className = 'detm-poem-topic-name';
+        label.textContent = `F${topic.facet.facet_id} · ${topic.facet.label}`;
+        const track = document.createElement('span');
+        track.className = 'detm-poem-topic-track';
+        const bar = document.createElement('span');
+        bar.className = 'detm-poem-topic-bar';
+        bar.style.width = `${Math.max(0, Math.min(1, topic.probability)) * 100}%`;
+        track.appendChild(bar);
+        const value = document.createElement('span');
+        value.className = 'detm-poem-topic-probability';
+        value.textContent = `${(topic.probability * 100).toFixed(1)}%`;
+        row.append(label, track, value);
+        card.appendChild(row);
+      });
+      comparison.appendChild(card);
+    }
+
     function filterDetmPoemProfiles(resetPage) {
       if (resetPage !== false) detmPoemProfilesVisible = DETM_POEM_PROFILES_PAGE_SIZE;
       const results = document.getElementById('detmPoemProfileResults');
@@ -4829,6 +4884,7 @@ def get_detm_tab_js() -> str:
       const status = document.getElementById('detmPoemProfileStatus')?.value || 'all';
       const query = (document.getElementById('detmPoemProfileSearch')?.value || '').trim().toLocaleLowerCase();
       const allProfiles = getDetmPoemProfiles();
+      const softByPoem = getSoftMembershipByPoem();
       const poetTotal = author ? allProfiles.filter(poem => poem.author === author).length : allProfiles.length;
       const filtered = allProfiles.filter(poem => {
         if (author && poem.author !== author) return false;
@@ -4842,16 +4898,29 @@ def get_detm_tab_js() -> str:
       const visible = filtered.slice(0, detmPoemProfilesVisible);
       results.replaceChildren();
       visible.forEach(poem => {
+        const comparison = document.createElement('section');
+        comparison.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px;padding:12px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-card);';
+        const poemHeading = document.createElement('div');
+        poemHeading.style.cssText = 'grid-column:1/-1;';
+        const poemTitle = document.createElement('strong');
+        poemTitle.textContent = poem.title || 'Untitled';
+        poemTitle.style.cssText = 'display:block;color:#f8fafc;font-size:15px;line-height:1.4;';
+        const poemMetadata = document.createElement('div');
+        poemMetadata.className = 'detm-poem-profile-meta';
+        poemMetadata.textContent = [poem.author, poem.book, poem.year].filter(Boolean).join(' · ');
+        poemHeading.append(poemTitle, poemMetadata);
+        comparison.appendChild(poemHeading);
+
         const card = document.createElement('article');
         card.className = 'detm-poem-profile-card';
 
         const heading = document.createElement('div');
         heading.className = 'detm-poem-profile-heading';
         const title = document.createElement('strong');
-        title.textContent = poem.title || 'Untitled';
+        title.textContent = 'D-ETM posterior probabilities';
         const metadata = document.createElement('div');
         metadata.className = 'detm-poem-profile-meta';
-        metadata.textContent = [poem.author, poem.book, poem.year].filter(Boolean).join(' · ');
+        metadata.textContent = 'Top five of 30 topics';
         heading.append(title, metadata);
         card.appendChild(heading);
 
@@ -4886,12 +4955,14 @@ def get_detm_tab_js() -> str:
           row.append(label, track, value);
           card.appendChild(row);
         });
-        results.appendChild(card);
+        comparison.appendChild(card);
+        appendSoftComparisonCard(comparison, softByPoem.get(String(poem.poem_id || '')));
+        results.appendChild(comparison);
       });
 
       const poetShare = poetTotal ? (filtered.length / poetTotal * 100).toFixed(1) : '0.0';
       const denominatorLabel = author ? `${author}'s` : 'all';
-      count.textContent = `Showing ${visible.length.toLocaleString()} of ${filtered.length.toLocaleString()} filtered poems (${poetShare}% of ${denominatorLabel} ${poetTotal.toLocaleString()} modeled poems)`;
+      count.textContent = `Showing ${visible.length.toLocaleString()} of ${filtered.length.toLocaleString()} D-ETM profile records (${poetShare}% of ${denominatorLabel} ${poetTotal.toLocaleString()}); corpus catalog: 12,123 poems`;
       if (more) more.style.display = visible.length < filtered.length ? 'block' : 'none';
     }
 
