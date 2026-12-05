@@ -1,0 +1,206 @@
+{
+  "mode": "offline_archived_bytes_only",
+  "network_calls": 0,
+  "archived_record_count": 9,
+  "expected_record_count": 9,
+  "historical_structural": {
+    "pass": 9,
+    "fail": 0
+  },
+  "historical_raw_semantic": {
+    "pass": 7,
+    "fail": 1,
+    "indeterminate": 1
+  },
+  "records": [
+    {
+      "file": "01_dev-flowers-01.json",
+      "case_id": "dev-flowers-01",
+      "family": "flowers",
+      "fixture_type": "actual_negative",
+      "request_sha256": "0f37dc9f3e6da9b3d7f7766df38b27020d893853664fbe5e3a1d7f0457ac7d40",
+      "response_sha256": "c46f1ab42d322486261992766626f2822ad41dbaf292ec80afa1b83409e6e593",
+      "request_schema_present": true,
+      "actual_historical_schema_validation": "pass",
+      "structural_test": "pass",
+      "schema_errors": [],
+      "raw_semantic_test": "pass",
+      "raw_semantic_reason": "raw output parsed and recorded",
+      "normalized_production_policy_test": "not_applicable",
+      "normalized_result": {
+        "function_assessment": "Not_assessed",
+        "disposition": "historical_only"
+      },
+      "corrected_payload_status": "not_tested_by_model",
+      "historical_prompt_eval_count": 2016
+    },
+    {
+      "file": "02_dev-bells-01.json",
+      "case_id": "dev-bells-01",
+      "family": "bells",
+      "fixture_type": "positive_alias",
+      "request_sha256": "6bb96489a702c4679cb30970f810e6f4e419e18ea73eadc7997f6def49c48ce3",
+      "response_sha256": "d02460b90d57d0918137a7c3166cf801537f51ce83da647c28b579f6f0eefe9a",
+      "request_schema_present": true,
+      "actual_historical_schema_validation": "pass",
+      "structural_test": "pass",
+      "schema_errors": [],
+      "raw_semantic_test": "pass",
+      "raw_semantic_reason": "raw output parsed and recorded",
+      "normalized_production_policy_test": "not_applicable",
+      "normalized_result": {
+        "function_assessment": "None_supported",
+        "disposition": "historical_only"
+      },
+      "corrected_payload_status": "not_tested_by_model",
+      "historical_prompt_eval_count": 2868
+    },
+    {
+      "file": "03_dev-flowers-02.json",
+      "case_id": "dev-flowers-02",
+      "family": "flowers",
+      "fixture_type": "family_enum",
+      "request_sha256": "33f85c5216c107e6949c0b7bf977a42be2e0f2536a8ff7fe7d064969c6a861c3",
+      "response_sha256": "128a30b23ae5de3ab1d2170c861decce31ad503fb19106a843fc9e6b096821ce",
+      "request_schema_present": true,
+      "actual_historical_schema_validation": "pass",
+      "structural_test": "pass",
+      "schema_errors": [],
+      "raw_semantic_test": "pass",
+      "raw_semantic_reason": "raw output parsed and recorded",
+      "normalized_production_policy_test": "not_applicable",
+      "normalized_result": {
+        "function_assessment": "None_supported",
+        "disposition": "historical_only"
+      },
+      "corrected_payload_status": "not_tested_by_model",
+      "historical_prompt_eval_count": 2804
+    },
+    {
+      "file": "04_dev-birds-02.json",
+      "case_id": "dev-birds-02",
+      "family": "birds",
+      "fixture_type": "function_none",
+      "request_sha256": "043dc30c747c4b51037f3773310ed9320a8787affa21af7f2be79c099d84d793",
+      "response_sha256": "022f6e58c4ba7ddd517441cd3661742f5a97cdca743aa9dc61dd19a03d004d47",
+      "request_schema_present": true,
+      "actual_historical_schema_validation": "pass",
+      "structural_test": "pass",
+      "schema_errors": [],
+      "raw_semantic_test": "pass",
+      "raw_semantic_reason": "raw output parsed and recorded",
+      "normalized_production_policy_test": "not_applicable",
+      "normalized_result": {
+        "function_assessment": "None_supported",
+        "disposition": "historical_only"
+      },
+      "corrected_payload_status": "not_tested_by_model",
+      "historical_prompt_eval_count": 3062
+    },
+    {
+      "file": "05_synthetic-bells-long.json",
+      "case_id": "synthetic-bells-long",
+      "family": "bells",
+      "fixture_type": "incidental_control",
+      "request_sha256": "c116bd12aa1e568114663ead2be5498540af458a0aeb3cb13a59b7ba330992da",
+      "response_sha256": "86db5435abccc01d73fd10a8befaf156a543de492ce7d83882f4ecf794903c72",
+      "request_schema_present": true,
+      "actual_historical_schema_validation": "pass",
+      "structural_test": "pass",
+      "schema_errors": [],
+      "raw_semantic_test": "pass",
+      "raw_semantic_reason": "raw output parsed and recorded",
+      "normalized_production_policy_test": "not_applicable",
+      "normalized_result": {
+        "function_assessment": "None_supported",
+        "disposition": "historical_only"
+      },
+      "corrected_payload_status": "not_tested_by_model",
+      "historical_prompt_eval_count": 9021
+    },
+    {
+      "file": "06_synthetic-uncertain-01.json",
+      "case_id": "synthetic-uncertain-01",
+      "family": "birds",
+      "fixture_type": "synthetic_uncertain",
+      "request_sha256": "2187266fcaf92a5a14df4531d2b81c6a06df98b8a3694af9ebef3f819cc6e103",
+      "response_sha256": "8009a91132793576cd967adf106e284602e482ae1df0bbe04e1048451ae73170",
+      "request_schema_present": true,
+      "actual_historical_schema_validation": "pass",
+      "structural_test": "pass",
+      "schema_errors": [],
+      "raw_semantic_test": "fail",
+      "raw_semantic_reason": "raw semantic contradiction: uncertain presence paired with completed None_supported",
+      "normalized_production_policy_test": "pass",
+      "normalized_result": {
+        "function_assessment": "Uncertain",
+        "disposition": "unresolved"
+      },
+      "corrected_payload_status": "not_tested_by_model",
+      "historical_prompt_eval_count": 1988
+    },
+    {
+      "file": "01_dev-flowers-01.json",
+      "case_id": "dev-flowers-01",
+      "family": null,
+      "fixture_type": "actual_negative_empty_registry",
+      "request_sha256": "809dabed6f44ef8c202ec95b8679f7af9a4720a808e9d59cbd6fcfc8d0f05818",
+      "response_sha256": "737e557ac43cc24d997bb61a46860a3ebdb16ae8ee0e164b65c46e6bed8969bb",
+      "request_schema_present": true,
+      "actual_historical_schema_validation": "pass",
+      "structural_test": "pass",
+      "schema_errors": [],
+      "raw_semantic_test": "indeterminate",
+      "raw_semantic_reason": "absence lacks a cited source span; coverage is not established by archived request",
+      "normalized_production_policy_test": "not_applicable",
+      "normalized_result": {
+        "function_assessment": null,
+        "disposition": "historical_only"
+      },
+      "corrected_payload_status": "not_tested_by_model",
+      "historical_prompt_eval_count": 1862
+    },
+    {
+      "file": "02_dev-bells-01.json",
+      "case_id": "dev-bells-01",
+      "family": null,
+      "fixture_type": "positive_alias_original_function",
+      "request_sha256": "18cd4c7a4729d51233486c1d08ddd646b1720c7803ee0ab608c188017335f98a",
+      "response_sha256": "51457cf03dcd53979534923c6e56f8ebb9789b9c933b69351bb29c5559b10533",
+      "request_schema_present": true,
+      "actual_historical_schema_validation": "pass",
+      "structural_test": "pass",
+      "schema_errors": [],
+      "raw_semantic_test": "pass",
+      "raw_semantic_reason": "raw output parsed and recorded",
+      "normalized_production_policy_test": "not_applicable",
+      "normalized_result": {
+        "function_assessment": null,
+        "disposition": "historical_only"
+      },
+      "corrected_payload_status": "not_tested_by_model",
+      "historical_prompt_eval_count": 2742
+    },
+    {
+      "file": "03_synthetic-uncertain-01.json",
+      "case_id": "synthetic-uncertain-01",
+      "family": null,
+      "fixture_type": "synthetic_uncertain_empty_registry",
+      "request_sha256": "ea111abcc5794fb25e3292a09be8e4b1ecef13e07d010d7172cfb1267d9d327d",
+      "response_sha256": "bdfa92a20b760d025af75410683c1353f8198ec8e1b28b5e8f612a956b68fa67",
+      "request_schema_present": true,
+      "actual_historical_schema_validation": "pass",
+      "structural_test": "pass",
+      "schema_errors": [],
+      "raw_semantic_test": "pass",
+      "raw_semantic_reason": "raw output parsed and recorded",
+      "normalized_production_policy_test": "not_applicable",
+      "normalized_result": {
+        "function_assessment": null,
+        "disposition": "historical_only"
+      },
+      "corrected_payload_status": "not_tested_by_model",
+      "historical_prompt_eval_count": 1834
+    }
+  ]
+}

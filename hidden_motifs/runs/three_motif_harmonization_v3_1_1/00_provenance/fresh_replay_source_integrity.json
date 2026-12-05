@@ -1,0 +1,14 @@
+{
+  "source_root": "/var/home/nir/workspace/english_poetry_pipeline/hidden_motifs/runs/three_motif_harmonization_v3",
+  "immutable_source_verified_by_sha256sums": true,
+  "verified_files": 1178,
+  "failures": [],
+  "cases_sha256": "bde007e7bbdeda73c4559d9081da63e20e9000087b6e178e7530d104d529e036",
+  "case_count": 120,
+  "unique_case_ids": 120,
+  "case_input_hash_mismatches": [],
+  "sample_lock_target": 120,
+  "sample_cells": 48,
+  "v3_manifest_validation": "PASS",
+  "raw_attempt_count": 304
+}

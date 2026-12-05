@@ -1,0 +1,7 @@
+layer,family,selected_n,applicable_positive_n,admitted_acoustic_n,unresolved_acoustic_n,not_applicable_cases_n
+uniform,bells,40,51,51,0,-11
+uniform,flowers,40,0,0,0,40
+uniform,birds,40,51,51,0,-11
+adaptive,bells,40,54,51,3,-14
+adaptive,flowers,40,0,0,0,40
+adaptive,birds,40,54,51,3,-14

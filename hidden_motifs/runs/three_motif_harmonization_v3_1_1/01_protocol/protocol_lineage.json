@@ -1,0 +1,8 @@
+{
+  "model_protocol": "frozen v3/v3.1 Qwen2.5 14B protocol",
+  "admission_policy": "v3.1.1 deterministic closure",
+  "new_inference": false,
+  "new_gpu_requests": 0,
+  "repair_queue_changed": false,
+  "shared_implementation": "scripts/closure_policy_v311.py"
+}

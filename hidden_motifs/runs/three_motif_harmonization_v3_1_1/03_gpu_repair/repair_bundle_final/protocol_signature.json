@@ -1,0 +1,12 @@
+{
+  "protocol": "three_motif_v3_1_bounded_repairs",
+  "model": "qwen2.5:14b",
+  "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "temperature": 0,
+  "seed": 1798,
+  "num_ctx": 16384,
+  "workers": 1,
+  "queue_case_count": 5,
+  "repair_window_cap_per_case": 1,
+  "technical_retries": 0
+}

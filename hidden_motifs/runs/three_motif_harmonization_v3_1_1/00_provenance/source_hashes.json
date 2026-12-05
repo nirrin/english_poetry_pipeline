@@ -1,0 +1,44 @@
+{
+  "v3_zip": {
+    "basename": "three_motif_harmonization_v3_outputs.zip",
+    "sha256": "23d5016725e50286a1bd9db68c6e861f60954fca5be7d08bef538f8b94334742",
+    "bytes": 20819287
+  },
+  "v31_zip": {
+    "basename": "three_motif_harmonization_v3_1_outputs.zip",
+    "sha256": "6ba83df446977961595633cf28286e7c297751c869cce85bfa2ccf899eaca29b",
+    "bytes": 700053
+  },
+  "v3_directory": {
+    "basename": "three_motif_harmonization_v3",
+    "sha256sum_entries": 1178,
+    "sha256sums_verified": true,
+    "cases_sha256": "bde007e7bbdeda73c4559d9081da63e20e9000087b6e178e7530d104d529e036",
+    "sample_lock_sha256": "bea5a66610c33f8d2ce600bc9d0f573bc297783d84af1602ec0c59f3753e9be6"
+  },
+  "v31_directory": {
+    "basename": "three_motif_harmonization_v3_1",
+    "sha256sum_entries": 139,
+    "sha256sums_verified": true,
+    "case_input_sha256": "bde007e7bbdeda73c4559d9081da63e20e9000087b6e178e7530d104d529e036",
+    "prior_offline_summary_sha256": "153a36457acaf5b21c78d01c52fd65923befc3945d1b485381d72886d13cbcd9",
+    "prior_annotations_sha256": "76a26cb5edc87198c04a89d6452bd71e8e82e1ca6e2b73a68a46321d2666f130",
+    "prior_final_annotations_sha256": "2c4a5a4aa6af612ca0fa9839b4bbb991795d8dd6eb1fb54c1611315b8f90e67c"
+  },
+  "verification": {
+    "v3_extracted_zip_files_verified": 1178,
+    "v31_extracted_zip_files_verified": 139,
+    "fresh_replay_cases": 120,
+    "fresh_replay_attempts": 304,
+    "fresh_replay_queue": 5,
+    "fresh_replay_registry_rows": 198,
+    "fresh_replay_diagnostic_mismatches": 10,
+    "fresh_replay_dispositions": {
+      "fully_admitted": 71,
+      "partially_admitted": 24,
+      "unresolved_presence": 25
+    },
+    "outer_zip_sha256_verified_against_prior_output_archives": true,
+    "notes": "Source ZIP archives and source directories were not modified. The current v3.1 offline_summary.json is historically updated post-GPU and its SHA is preserved above; fresh uniform baseline resides in /tmp/v31_closure_baseline."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "bundle_sha256": "abd75a8f1a063e3fa4994c5db8f7e387b31567d04c1986b488840ae35343c06f",
+  "protocol_signature": {
+    "protocol": "three_motif_v3_1_bounded_repairs",
+    "model": "qwen2.5:14b",
+    "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "workers": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "targeted_repair_prompt_sha256": "0cbb48c5eb4b7be58a0eae70945059834e5230ba5afb51e1ec71f0d9213883d5",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "policy_module_sha256": "aa29747e9bd3d6768184f783d389c3d6392e7b0ca363a2a76e715110bd0c3934",
+    "bundle_manifest_sha256": "abd75a8f1a063e3fa4994c5db8f7e387b31567d04c1986b488840ae35343c06f",
+    "max_substantive_requests_per_case": 2,
+    "technical_retries": 0
+  },
+  "completed_case_ids": [
+    "3d4efff9636d939e",
+    "64fb4dd2449d98ae",
+    "70f0102bdb2bd5ca",
+    "a0d8e712f6ac0846",
+    "b62642f36aad2267"
+  ],
+  "updated_at_utc": "2026-12-05T12:35:16Z"
+}

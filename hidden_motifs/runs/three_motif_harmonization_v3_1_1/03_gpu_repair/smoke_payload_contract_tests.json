@@ -1,0 +1,70 @@
+{
+  "network_calls": 0,
+  "corrected_prompts_executed": false,
+  "results": [
+    {
+      "file": "01_dev-flowers-01.json",
+      "contract_test": "pass",
+      "corrected_payload_status": "not_tested_by_model",
+      "unknown_coverage_preserved": true,
+      "error": null
+    },
+    {
+      "file": "02_dev-bells-01.json",
+      "contract_test": "pass",
+      "corrected_payload_status": "not_tested_by_model",
+      "unknown_coverage_preserved": true,
+      "error": null
+    },
+    {
+      "file": "03_dev-flowers-02.json",
+      "contract_test": "pass",
+      "corrected_payload_status": "not_tested_by_model",
+      "unknown_coverage_preserved": true,
+      "error": null
+    },
+    {
+      "file": "04_dev-birds-02.json",
+      "contract_test": "pass",
+      "corrected_payload_status": "not_tested_by_model",
+      "unknown_coverage_preserved": true,
+      "error": null
+    },
+    {
+      "file": "05_synthetic-bells-long.json",
+      "contract_test": "pass",
+      "corrected_payload_status": "not_tested_by_model",
+      "unknown_coverage_preserved": true,
+      "error": null
+    },
+    {
+      "file": "06_synthetic-uncertain-01.json",
+      "contract_test": "pass",
+      "corrected_payload_status": "not_tested_by_model",
+      "unknown_coverage_preserved": true,
+      "error": null
+    },
+    {
+      "file": "01_dev-flowers-01.json",
+      "contract_test": "pass",
+      "corrected_payload_status": "not_tested_by_model",
+      "unknown_coverage_preserved": true,
+      "error": null
+    },
+    {
+      "file": "02_dev-bells-01.json",
+      "contract_test": "pass",
+      "corrected_payload_status": "not_tested_by_model",
+      "unknown_coverage_preserved": true,
+      "error": null
+    },
+    {
+      "file": "03_synthetic-uncertain-01.json",
+      "contract_test": "pass",
+      "corrected_payload_status": "not_tested_by_model",
+      "unknown_coverage_preserved": true,
+      "error": null
+    }
+  ],
+  "pass": true
+}

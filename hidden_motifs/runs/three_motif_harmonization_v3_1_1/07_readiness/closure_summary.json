@@ -1,0 +1,72 @@
+{
+  "policy": "v3.1.1",
+  "new_llm_requests": 0,
+  "gpu_time": 0,
+  "panels": {
+    "offline": {
+      "selected": 120,
+      "family_counts": {
+        "bells": 40,
+        "flowers": 40,
+        "birds": 40
+      },
+      "presence": {
+        "Present": 79,
+        "Absent": 16
+      },
+      "unresolved_presence": 25,
+      "case_disposition": {
+        "fully_admitted": 76,
+        "partially_admitted": 19,
+        "unresolved_presence": 25,
+        "technical_failure": 0
+      },
+      "function": {
+        "None_supported": 42,
+        "complete": 68,
+        "active_claims": 30,
+        "cases_with_claims": 27
+      },
+      "acoustic": {
+        "applicable_positive": 51,
+        "admitted": 51,
+        "unresolved": 0,
+        "not_applicable": 52
+      }
+    },
+    "post_repair": {
+      "selected": 120,
+      "family_counts": {
+        "bells": 40,
+        "flowers": 40,
+        "birds": 40
+      },
+      "presence": {
+        "Present": 82,
+        "Absent": 16
+      },
+      "unresolved_presence": 22,
+      "case_disposition": {
+        "fully_admitted": 76,
+        "partially_admitted": 22,
+        "unresolved_presence": 22,
+        "technical_failure": 0
+      },
+      "function": {
+        "None_supported": 42,
+        "complete": 68,
+        "active_claims": 31,
+        "cases_with_claims": 28
+      },
+      "acoustic": {
+        "applicable_positive": 54,
+        "admitted": 51,
+        "unresolved": 3,
+        "not_applicable": 52
+      }
+    }
+  },
+  "source_prior_offline_summary_sha256": "153a36457acaf5b21c78d01c52fd65923befc3945d1b485381d72886d13cbcd9",
+  "reader_review_status": "0/48",
+  "historical_audit": "bounded 24-case record retained; 16-entry bibliography record retained; D-ETM availability 112/120"
+}

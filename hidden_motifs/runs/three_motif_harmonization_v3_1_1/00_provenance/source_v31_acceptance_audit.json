@@ -1,0 +1,46 @@
+{
+  "case_disposition_counts": {
+    "fully_admitted": 71,
+    "partially_admitted": 24,
+    "unresolved_presence": 25
+  },
+  "claim_rows": 233,
+  "coverage_rows": 120,
+  "function_assessment_counts": {
+    "None_supported|complete": 46,
+    "Not_assessed|not_assessed": 41,
+    "Supported_proposal|complete": 26,
+    "Supported_proposal|partial": 1,
+    "Uncertain|unresolved": 6
+  },
+  "offline_cases": 120,
+  "postrepair": {
+    "final_cases": 120,
+    "postrepair_case_disposition_counts": {
+      "fully_admitted": 71,
+      "partially_admitted": 27,
+      "unresolved_presence": 22
+    },
+    "postrepair_function_claims": 31,
+    "postrepair_presence_counts": {
+      "Absent|admitted": 16,
+      "Present|admitted": 82,
+      "Uncertain|unresolved": 22
+    },
+    "postrepair_violations": [],
+    "repair_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "repair_requests": 10,
+    "repair_results": 5
+  },
+  "presence_counts": {
+    "Absent|admitted": 16,
+    "Present|admitted": 79,
+    "Present|unresolved": 5,
+    "Uncertain|unresolved": 20
+  },
+  "repair_queue_cases": 5,
+  "source_cases": 120,
+  "status": "PASS",
+  "verified_registry_rows": 198,
+  "violations": []
+}

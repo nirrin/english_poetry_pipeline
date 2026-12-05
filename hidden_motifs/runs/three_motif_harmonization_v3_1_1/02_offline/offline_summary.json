@@ -1,0 +1,35 @@
+{
+  "policy": "v3.1.1",
+  "layer": "uniform_offline",
+  "summary": {
+    "selected": 120,
+    "family_counts": {
+      "bells": 40,
+      "flowers": 40,
+      "birds": 40
+    },
+    "presence": {
+      "Present": 79,
+      "Absent": 16
+    },
+    "unresolved_presence": 25,
+    "case_disposition": {
+      "fully_admitted": 76,
+      "partially_admitted": 19,
+      "unresolved_presence": 25,
+      "technical_failure": 0
+    },
+    "function": {
+      "None_supported": 42,
+      "complete": 68,
+      "active_claims": 30,
+      "cases_with_claims": 27
+    },
+    "acoustic": {
+      "applicable_positive": 51,
+      "admitted": 51,
+      "unresolved": 0,
+      "not_applicable": 52
+    }
+  }
+}

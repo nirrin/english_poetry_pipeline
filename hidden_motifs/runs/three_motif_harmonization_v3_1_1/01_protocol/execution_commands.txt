@@ -1,0 +1,6 @@
+python scripts/test_v311_closure.py
+python scripts/test_v311_smoke_contract.py
+python scripts/apply_v311_closure.py --source-v31 ../three_motif_harmonization_v3_1 --source-v3 ../three_motif_harmonization_v3 --out . --strict
+python scripts/audit_v311_smoke_replay.py --source ../three_motif_harmonization_v3_1 --out 03_gpu_repair
+python scripts/validate_v311.py --source-v3 ../three_motif_harmonization_v3 --source-v31 ../three_motif_harmonization_v3_1 --root .
+python scripts/report_v311.py --source-v3 ../three_motif_harmonization_v3 --source-v31 ../three_motif_harmonization_v3_1 --root .

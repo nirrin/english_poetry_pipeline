@@ -1,0 +1,26 @@
+test_absent_conflicts_with_local_present_and_family_enum_is_enforced (__main__.V3RunnerTests.test_absent_conflicts_with_local_present_and_family_enum_is_enforced) ... ok
+test_atomic_checkpoint_and_duplicate_lock (__main__.V3RunnerTests.test_atomic_checkpoint_and_duplicate_lock) ... ok
+test_both_schemas_are_valid_draft_2020_12 (__main__.V3RunnerTests.test_both_schemas_are_valid_draft_2020_12) ... ok
+test_capitalization_is_not_repaired_and_repeated_quote_is_ambiguous (__main__.V3RunnerTests.test_capitalization_is_not_repaired_and_repeated_quote_is_ambiguous) ... ok
+test_end_to_end_offline_case_writes_immutable_attempts_and_registry (__main__.V3RunnerTests.test_end_to_end_offline_case_writes_immutable_attempts_and_registry) ... {"case_id": "offline-one", "phase": "smoke", "family": "bells", "status": "valid", "windows": 1, "attempts": 2, "seconds": 0.0007}
+ok
+test_every_stage_request_injects_complete_codebook (__main__.V3RunnerTests.test_every_stage_request_injects_complete_codebook) ... ok
+test_exact_quote_and_canonical_offsets (__main__.V3RunnerTests.test_exact_quote_and_canonical_offsets) ... ok
+test_invalid_segment_is_rejected (__main__.V3RunnerTests.test_invalid_segment_is_rejected) ... ok
+test_long_segment_split_preserves_exact_source_offsets (__main__.V3RunnerTests.test_long_segment_split_preserves_exact_source_offsets) ... ok
+test_model_digest_is_matched_to_exact_tag_not_its_prefix (__main__.V3RunnerTests.test_model_digest_is_matched_to_exact_tag_not_its_prefix) ... ok
+test_output_length_termination_is_detected_for_initial_and_repair (__main__.V3RunnerTests.test_output_length_termination_is_detected_for_initial_and_repair) ... ok
+test_partial_coverage_allows_local_positive_but_not_global_negative (__main__.V3RunnerTests.test_partial_coverage_allows_local_positive_but_not_global_negative) ... ok
+test_positive_case_can_use_same_id_for_presence_and_function (__main__.V3RunnerTests.test_positive_case_can_use_same_id_for_presence_and_function) ... ok
+test_positive_na_absent_with_claims_and_uncertain_function_fail (__main__.V3RunnerTests.test_positive_na_absent_with_claims_and_uncertain_function_fail) ... ok
+test_repair_request_retains_the_original_evidence_scope (__main__.V3RunnerTests.test_repair_request_retains_the_original_evidence_scope) ... ok
+test_resume_signature_and_missing_case_checks (__main__.V3RunnerTests.test_resume_signature_and_missing_case_checks) ... ok
+test_segment_gaps_with_substantive_text_fail_closed (__main__.V3RunnerTests.test_segment_gaps_with_substantive_text_fail_closed) ... ok
+test_spaced_slash_maps_only_to_actual_linebreak (__main__.V3RunnerTests.test_spaced_slash_maps_only_to_actual_linebreak) ... ok
+test_unique_whitespace_match_preserves_source (__main__.V3RunnerTests.test_unique_whitespace_match_preserves_source) ... ok
+test_unknown_ids_wrong_theme_and_missing_rationale_fail (__main__.V3RunnerTests.test_unknown_ids_wrong_theme_and_missing_rationale_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.013s
+
+OK

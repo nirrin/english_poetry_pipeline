@@ -1,0 +1,36 @@
+{
+  "status": "pass",
+  "panels": {
+    "offline": {
+      "n": 120,
+      "dispositions": {
+        "fully_admitted": 76,
+        "partially_admitted": 19,
+        "unresolved_presence": 25,
+        "technical_failure": 0
+      },
+      "presence": {
+        "Present": 79,
+        "Absent": 16
+      },
+      "acoustic_applicable_positive": 51,
+      "admitted_acoustic": 51
+    },
+    "post_repair": {
+      "n": 120,
+      "dispositions": {
+        "fully_admitted": 76,
+        "partially_admitted": 22,
+        "unresolved_presence": 22,
+        "technical_failure": 0
+      },
+      "presence": {
+        "Present": 82,
+        "Absent": 16
+      },
+      "acoustic_applicable_positive": 54,
+      "admitted_acoustic": 51
+    }
+  },
+  "errors": []
+}

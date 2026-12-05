@@ -1,0 +1,37 @@
+{
+  "policy": "v3.1.1",
+  "layer": "adaptive_historical_repair_supplement",
+  "historical_repair_cases": 5,
+  "new_model_requests": 0,
+  "summary": {
+    "selected": 120,
+    "family_counts": {
+      "bells": 40,
+      "flowers": 40,
+      "birds": 40
+    },
+    "presence": {
+      "Present": 82,
+      "Absent": 16
+    },
+    "unresolved_presence": 22,
+    "case_disposition": {
+      "fully_admitted": 76,
+      "partially_admitted": 22,
+      "unresolved_presence": 22,
+      "technical_failure": 0
+    },
+    "function": {
+      "None_supported": 42,
+      "complete": 68,
+      "active_claims": 31,
+      "cases_with_claims": 28
+    },
+    "acoustic": {
+      "applicable_positive": 54,
+      "admitted": 51,
+      "unresolved": 3,
+      "not_applicable": 52
+    }
+  }
+}

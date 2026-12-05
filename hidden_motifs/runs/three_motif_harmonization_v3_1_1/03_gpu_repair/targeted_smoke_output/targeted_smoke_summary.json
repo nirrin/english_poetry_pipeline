@@ -1,0 +1,43 @@
+{
+  "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "case_count": 3,
+  "all_targeted_schemas_valid": true,
+  "results": [
+    {
+      "case_id": "dev-flowers-01",
+      "fixture_type": "actual_negative_empty_registry",
+      "schema_sha256": "53cae2a57cffde4d499542ffb5ecd0cf9a8dd57b81cb97d5e4a09f014deee0ad",
+      "request_sha256": "809dabed6f44ef8c202ec95b8679f7af9a4720a808e9d59cbd6fcfc8d0f05818",
+      "response_sha256": "737e557ac43cc24d997bb61a46860a3ebdb16ae8ee0e164b65c46e6bed8969bb",
+      "schema_errors": [],
+      "unknown_aliases": [],
+      "well_formed": true,
+      "prompt_eval_count": 1862,
+      "wall_seconds": 4.191647585001192
+    },
+    {
+      "case_id": "dev-bells-01",
+      "fixture_type": "positive_alias_original_function",
+      "schema_sha256": "3cb031b27e80864f2d28c3bd7a51cca61b7fb5c2ee16a2f697fafe2481fcc808",
+      "request_sha256": "18cd4c7a4729d51233486c1d08ddd646b1720c7803ee0ab608c188017335f98a",
+      "response_sha256": "51457cf03dcd53979534923c6e56f8ebb9789b9c933b69351bb29c5559b10533",
+      "schema_errors": [],
+      "unknown_aliases": [],
+      "well_formed": true,
+      "prompt_eval_count": 2742,
+      "wall_seconds": 4.997594137006672
+    },
+    {
+      "case_id": "synthetic-uncertain-01",
+      "fixture_type": "synthetic_uncertain_empty_registry",
+      "schema_sha256": "53cae2a57cffde4d499542ffb5ecd0cf9a8dd57b81cb97d5e4a09f014deee0ad",
+      "request_sha256": "ea111abcc5794fb25e3292a09be8e4b1ecef13e07d010d7172cfb1267d9d327d",
+      "response_sha256": "bdfa92a20b760d025af75410683c1353f8198ec8e1b28b5e8f612a956b68fa67",
+      "schema_errors": [],
+      "unknown_aliases": [],
+      "well_formed": true,
+      "prompt_eval_count": 1834,
+      "wall_seconds": 0.6049901509977644
+    }
+  ]
+}

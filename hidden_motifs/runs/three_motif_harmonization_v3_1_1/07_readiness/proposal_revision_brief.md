@@ -1,0 +1,3 @@
+# Proposal revision brief
+
+Retain the three motif families, four operational year bins, H1–H5 and the question of changing symbolic functions. Use the corrected uniform panel (120 pairs, 40 per family; 95 admitted presence judgments) as the main feasibility basis. Describe the five-case adaptive repair layer separately. Present model function proposals as evidence-grounded aids for researcher-led contextual interpretation. Reader assessment is pending (0/48); do not claim interpretive accuracy. Keep unresolved evidence and dates explicit. The stratified development sample does not support corpus prevalence estimates.

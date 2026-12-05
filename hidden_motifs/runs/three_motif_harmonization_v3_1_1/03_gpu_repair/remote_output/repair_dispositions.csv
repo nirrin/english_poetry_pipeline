@@ -1,0 +1,6 @@
+case_id,status,requested_dimensions,reason,stage_a_evidence_count,repair_request_count
+3d4efff9636d939e,complete,"[""presence"", ""evidence""]",,1,2
+64fb4dd2449d98ae,complete,"[""presence"", ""evidence""]",,1,2
+70f0102bdb2bd5ca,complete,"[""presence"", ""evidence""]",,2,2
+a0d8e712f6ac0846,complete,"[""presence"", ""evidence""]",,1,2
+b62642f36aad2267,complete,"[""presence"", ""evidence"", ""symbolic_functions""]",,1,2

@@ -1,0 +1,40 @@
+{
+  "protocol_signature": {
+    "protocol": "three_motif_v3_1_bounded_repairs",
+    "model": "qwen2.5:14b",
+    "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "workers": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "targeted_repair_prompt_sha256": "0cbb48c5eb4b7be58a0eae70945059834e5230ba5afb51e1ec71f0d9213883d5",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "policy_module_sha256": "aa29747e9bd3d6768184f783d389c3d6392e7b0ca363a2a76e715110bd0c3934",
+    "bundle_manifest_sha256": "abd75a8f1a063e3fa4994c5db8f7e387b31567d04c1986b488840ae35343c06f",
+    "max_substantive_requests_per_case": 2,
+    "technical_retries": 0
+  },
+  "bundle_sha256": "abd75a8f1a063e3fa4994c5db8f7e387b31567d04c1986b488840ae35343c06f",
+  "model_digest_observed": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "hardware_check_required_outside_runner": true,
+  "workers": 1,
+  "case_count": 5,
+  "results_count": 5,
+  "completed_at_utc": "2026-12-05T12:35:16Z",
+  "substantive_request_cap": 2,
+  "technical_retries": 0,
+  "request_sha256s": [
+    "830ecc0cc150c324af58d7532ee80990cf5cdbbe98ff6263e80d10fce7745389",
+    "f7cee86e5b1f3349069632b1f0fda17279c8571b0c491f8144e842251594b9ab",
+    "77487776c57412c8d3cd302c329fa959ed33e6f40e54040fd931e1f10fa11a09",
+    "15e71f3492d39c0bf0faf8b0ed5e40cb4aa4c1ee104d79041ee30d902b326c6a",
+    "ab301095baecc389dc1826c7f5cd6fecd728b8dca9c79c8cd26d77bbb8fce868",
+    "61a24f683da08a7c75aa8bf78a2f5ffa701e272839982a22546303256ceee479",
+    "1252786ea716632f61f0498fb49a547d5aababc1237d02635f29cab8a37d7849",
+    "10f99555606f8f7b243b84ee395b9b8c5acc8a8cf7131a1d2a4f45848b33ecdf",
+    "7d1dc4ad4919e3d2c86b53359f9c7185cc8342dc263c2183c113fa188ca5936b",
+    "b9f116822f00d4003952d2b91a125f4c454ff3f91749cb5a6861c4c75bdc4f8c"
+  ]
+}

@@ -1,0 +1,8 @@
+v3.1.1 closure tests: 8 passed.
+v3.1.1 smoke payload contract tests: 3 passed.
+v3.1 archived regression tests: 45 passed.
+v3 archived regression tests: 20 passed.
+Strict two-panel closure audit: PASS (240 total records).
+Idempotence: PASS (240 second-pass records unchanged; zero events).
+Deterministic offline/adaptive summaries: PASS (two generation runs byte-identical).
+Archived smoke: 9/9 structural pass; raw semantic: 7 pass, 1 fail, 1 indeterminate; corrected payload contract 9/9 pass; no calls issued.

@@ -1,0 +1,6 @@
+Closure commands (workspace root):
+python hidden_motifs/runs/three_motif_harmonization_v3_1_1/scripts/apply_v311_closure.py --source-v31 hidden_motifs/runs/three_motif_harmonization_v3_1 --source-v3 hidden_motifs/runs/three_motif_harmonization_v3 --out hidden_motifs/runs/three_motif_harmonization_v3_1_1 --strict
+python hidden_motifs/runs/three_motif_harmonization_v3_1_1/scripts/audit_v311_smoke_replay.py --source hidden_motifs/runs/three_motif_harmonization_v3_1 --out hidden_motifs/runs/three_motif_harmonization_v3_1_1/03_gpu_repair
+python hidden_motifs/runs/three_motif_harmonization_v3_1_1/scripts/validate_v311.py --source-v3 hidden_motifs/runs/three_motif_harmonization_v3 --source-v31 hidden_motifs/runs/three_motif_harmonization_v3_1 --root hidden_motifs/runs/three_motif_harmonization_v3_1_1
+python hidden_motifs/runs/three_motif_harmonization_v3_1_1/scripts/report_v311.py --source-v3 hidden_motifs/runs/three_motif_harmonization_v3 --source-v31 hidden_motifs/runs/three_motif_harmonization_v3_1 --root hidden_motifs/runs/three_motif_harmonization_v3_1_1
+New inference calls: 0. GPU calls: 0.
