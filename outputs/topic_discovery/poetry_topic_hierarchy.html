@@ -45,10 +45,10 @@
 
     /* Container */
     .container {
-      max-width: 1720px;
-      width: 96%;
+      max-width: none;
+      width: 100%;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 clamp(12px, 2vw, 28px);
     }
 
     /* Header */
@@ -157,6 +157,12 @@
       gap: 16px;
     }
 
+    .controls-row > *,
+    .controls-row .search-box,
+    .controls-row .btn-group {
+      min-width: 0;
+    }
+
     .search-box {
       position: relative;
       flex: 1 1 360px;
@@ -192,6 +198,7 @@
 
     .btn-group {
       display: inline-flex;
+      flex-wrap: wrap;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
@@ -251,6 +258,8 @@
       display: flex;
       flex-direction: column;
       gap: 24px;
+      width: 100%;
+      min-width: 0;
     }
 
     /* Macro Card (Tier 1) */
@@ -790,7 +799,7 @@
     /* Two-Column Responsive Layout */
     .hierarchy-main-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 460px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
       gap: 28px;
       align-items: start;
     }
@@ -837,7 +846,7 @@
 
     @media (max-width: 1100px) {
       .hierarchy-main-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .hierarchy-sidebar {
         position: static;
@@ -845,6 +854,24 @@
         overflow-y: visible;
         margin-top: 24px;
       }
+    }
+
+    @media (max-width: 600px) {
+      .hero-title { font-size: clamp(1.65rem, 7vw, 2.1rem); }
+      .controls-row { align-items: stretch; }
+      .controls-row .search-box { flex-basis: 100%; }
+      .controls-row .btn-group { max-width: 100%; }
+      .control-btn { white-space: normal; padding: 7px 9px; }
+      .hierarchy-main-layout,
+      .tree-column,
+      .tree-container,
+      details.macro-card { width: 100%; min-width: 0; }
+      .hierarchy-main-layout { overflow-x: clip; }
+      .macro-summary { padding: 16px; }
+      .macro-summary *,
+      .facet-card *,
+      .submacro-card * { min-width: 0; overflow-wrap: anywhere; }
+      .hierarchy-sidebar { width: 100%; min-width: 0; }
     }
 
     /* Statistical Metrics Guide Panel (Sidebar Mode) */
