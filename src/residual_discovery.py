@@ -82,8 +82,6 @@ class ResidualTopicDiscoveryEngine:
         out_dir: Optional[Path | str] = None,
     ) -> ResidualDiscoveryResult:
         """Partition uncovered poems, recluster their embeddings, and evaluate admission criteria."""
-        N = len(assignments_df)
-
         # 1. Partition uncovered poems:
         # Status "unassigned" or top1_macro_score < 0.45 or is_outlier == True
         unassigned_mask = assignments_df["theme_assignment_status"].isin(["unassigned", "tentative"])

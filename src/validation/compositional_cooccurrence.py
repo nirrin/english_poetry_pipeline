@@ -169,7 +169,6 @@ class ThematicProposition:
 
 
 def synthesize_candidate_propositions(
-    classifications_path: Path = Path("artifacts/topic_classifications.json"),
     evidence_profiles_path: Path = Path("artifacts/topic_evidence_profiles.json"),
     coda_report: Optional[CoDASensitivityReport] = None,
     output_path: Path = Path("artifacts/candidate_theme_propositions.json"),
@@ -177,12 +176,6 @@ def synthesize_candidate_propositions(
     """Synthesize falsifiable thematic propositions from blinded evidence."""
     with open(evidence_profiles_path, "r", encoding="utf-8") as f:
         profiles = json.load(f)
-
-    if Path(classifications_path).exists():
-        with open(classifications_path, "r", encoding="utf-8") as f:
-            classifications = json.load(f)
-    else:
-        classifications = {}
 
     propositions: List[ThematicProposition] = []
 

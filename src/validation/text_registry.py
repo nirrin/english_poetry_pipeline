@@ -18,7 +18,6 @@ import pandas as pd
 from tqdm import tqdm
 
 from src.validation.manifest import get_slice_lookup, load_manifest
-from src.validation.quote_verifier import QuoteVerifier
 
 logger = logging.getLogger(__name__)
 
@@ -75,7 +74,6 @@ def build_dual_offset_registry(
     poem_token_sums = detm_df.groupby("poem_id")[token_col].sum().to_dict()
     poem_word_sums = detm_df.groupby("poem_id")["word_count"].sum().to_dict()
 
-    verifier = QuoteVerifier()
     records: List[Dict[str, Any]] = []
 
     logger.info("Building dual-offset registry records for %d chunks...", len(detm_df))

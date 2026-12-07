@@ -467,7 +467,6 @@ def main() -> None:
         report = run_compositional_sensitivity_analysis(theta, mu=mu)
         synthesize_candidate_propositions(
             evidence_profiles_path=args.output_dir / "topic_evidence_profiles.json",
-            classifications_path=args.output_dir / "topic_classifications.json",
             coda_report=report,
             output_path=args.output_dir / "candidate_theme_propositions.json",
         )

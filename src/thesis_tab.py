@@ -270,12 +270,7 @@ def get_thesis_tab_nav_button_html() -> str:
 def get_thesis_tab_pane_html(payload: dict) -> str:
     """Renders the complete view-pane for the Thesis tab."""
     json_data = json.dumps(payload)
-    quadrants = payload["quadrants"]
-    q1 = quadrants["q1"]
-    q2 = quadrants["q2"]
-    q3 = quadrants["q3"]
-    q3_alt = quadrants["q3_alt"]
-    q4 = quadrants["q4"]
+    q1 = payload["quadrants"]["q1"]
     totals = payload["corpus_totals"]
 
     html_content = f"""

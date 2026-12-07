@@ -39,8 +39,6 @@ Thumbs.db
 data/runs/
 data/drafts/
 data/topics/backup_0based/
-scripts/scratch/screenshots/
-scripts/scratch/screenshots_*/
 outputs/detm/screenshots/
 
 # D-ETM heavy binary model checkpoints and embeddings (reproducible via scripts 54-55)

@@ -36,7 +36,6 @@ class ThematicEvidenceValidator:
     ) -> Tuple[pd.DataFrame, pd.DataFrame, Dict[int, float]]:
         """Gate A: Multi-level Author Diversity Accounting across Facets, Discovery Clusters, and Scored Cohorts."""
         N = len(df)
-        K = len(taxonomy.macro_pillars)
         poets = df["author"].tolist() if "author" in df.columns else df["poet"].tolist()
         doc_facets = discovery.doc_assignments
         is_outlier = discovery.is_outlier
@@ -188,9 +187,7 @@ class ThematicEvidenceValidator:
         for p_id, pillar in taxonomy.macro_pillars.items():
             row = pillar_audit_df.loc[pillar_audit_df["pillar_id"] == p_id].iloc[0]
             h_share = float(row["pillar_cluster_author_max_share"])
-            h_top = str(row["hard_cluster_dominant_author"])
             s_share = float(row["pillar_scored_author_max_share"])
-            s_top = str(row["scored_dominant_author"])
             loao_r = loao_scores.get(p_id, float("nan"))
             c_type = pillar.cluster_type
 

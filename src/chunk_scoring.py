@@ -166,8 +166,6 @@ class ChunkThematicScorer:
                 })
             else:
                 p_chunk_scores = chunk_scores[s_start:s_end]  # shape (C_i, K)
-                # Mean chunk score
-                mean_chunk = np.mean(p_chunk_scores, axis=0)
                 # Upper 85th percentile quantile across chunks
                 q85_chunk = np.quantile(p_chunk_scores, 0.85, axis=0)
                 # Fraction of chunks supporting each theme

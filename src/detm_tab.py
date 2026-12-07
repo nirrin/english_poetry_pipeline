@@ -1486,7 +1486,6 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
     multi_arcs = payload.get("multi_arcs", {})
     poem_profiles = payload.get("poem_profiles", [])
     cv_report = payload.get("cross_validation", {})
-    svgs = payload.get("svgs", {})
     poem_profile_authors = sorted({item.get("author", "") for item in poem_profiles if item.get("author")})
     poem_profile_total = len(poem_profiles)
     poem_profile_outliers = sum(bool(item.get("outlier")) for item in poem_profiles)
@@ -1730,17 +1729,6 @@ def get_detm_tab_pane_html(payload: Dict[str, Any]) -> str:
             <td style="font-family:var(--font-mono); text-align:right; color:var(--text-dim);">{sec:.1f}s</td>
           </tr>
         """)
-
-    total_multi_poems = len(multi_arcs)
-
-    prevalence_svg = svgs.get("prevalence", "<p>Decadal Prevalence SVG not found.</p>")
-    prevalence_market_svg = svgs.get("prevalence_market", "<p>Market Prevalence SVG not found.</p>")
-    arc_svg = svgs.get("internal_arc", "<p>Internal Arc SVG not found.</p>")
-    drift_00 = svgs.get("drift_00", "<p>Heatmap 00 not found.</p>")
-    drift_01 = svgs.get("drift_01", "<p>Heatmap 01 not found.</p>")
-    drift_02 = svgs.get("drift_02", "<p>Heatmap 02 not found.</p>")
-    drift_03 = svgs.get("drift_03", "<p>Heatmap 03 not found.</p>")
-    drift_04 = svgs.get("drift_04", "<p>Heatmap 04 not found.</p>")
 
     # Build Pre-rendered Outlier & Abstention Rows for View 4
     outlier_diag = payload.get("outlier_diagnostics", {})

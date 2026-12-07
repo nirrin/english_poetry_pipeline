@@ -141,7 +141,6 @@ class DETM(nn.Module):
         num_docs_total: int,
     ) -> Dict[str, torch.Tensor]:
         """Forward pass computing author-weighted ELBO and topic dynamics loss."""
-        batch_size = bow.size(0)
         mu, log_sigma2 = self.encode(normalized_bow, timestamps)
         gamma, theta = self.reparameterize(mu, log_sigma2)  # theta: (B, K)
 

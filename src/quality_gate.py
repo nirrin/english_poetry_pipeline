@@ -213,9 +213,6 @@ class CorpusQualityGate:
         else:
             raw_text = raw_text.strip()
             text = clean_poem_text(raw_text)
-        author = str(row.get("poet", row.get("author", ""))).strip()
-        gid = str(row.get("gutenberg_id", "")).strip()
-
         flags = []
         status = "pass"
         if str(row.get('authorship_review_required', '')).strip().lower() not in ('','false','0','no','n'):
