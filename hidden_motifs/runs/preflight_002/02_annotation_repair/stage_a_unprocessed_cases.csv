@@ -1,0 +1,3 @@
+poem_id,family,reason
+legacy_004520,bells,full-prompt exceeded practical remote inference context/runtime; no result accepted; quarantined for human review
+legacy_002922,bells,Stage B full-text prompt exceeded practical inference context/runtime; Stage A evidence retained but not interpreted

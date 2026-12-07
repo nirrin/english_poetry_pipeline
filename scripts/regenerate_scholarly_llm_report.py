@@ -32,7 +32,6 @@ Regenerates the complete, publication-grade Scholarly Evaluation report for Tab 
     * Uses relative portable links (artifacts/...) for all evidence references
 """
 
-import json
 from pathlib import Path
 import pandas as pd
 

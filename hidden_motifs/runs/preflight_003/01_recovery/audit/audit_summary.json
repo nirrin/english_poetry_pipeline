@@ -1,0 +1,22 @@
+{
+  "stage_a_candidates": 48,
+  "status_counts": {
+    "whitespace_recovered": 31,
+    "exact": 14,
+    "not_found": 3
+  },
+  "affected_cases": 14,
+  "preflight_002_totals": {
+    "selected_n": 160,
+    "schema_valid_n": 158,
+    "Present": 62,
+    "Absent": 95,
+    "Uncertain": 1,
+    "INVALID": 2,
+    "traceable_present_n": 52,
+    "unchanged_traceable_present_n": 46,
+    "repaired_traceable_present_n": 6,
+    "unsupported_present_n": 10
+  },
+  "scope": "Recovery candidates only; no Stage B inference, no repaired annotations and no literary validation. Checked frozen prompt text against recorded canonical hashes, not independent Parquet access."
+}

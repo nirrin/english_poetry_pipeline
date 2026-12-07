@@ -37,9 +37,8 @@ from umap import UMAP
 from hdbscan import HDBSCAN
 from src.soft_membership import (
     aggregate_stanza_memberships,
-    map_membership_vectors_to_topics,
-    membership_vectors_by_topic,
-    membership_vectors_for_new_items,
+    audit_soft_matrix,
+    compute_embedding_soft_affinities,
 )
 from bertopic import BERTopic
 from bertopic.vectorizers import ClassTfidfTransformer
@@ -273,12 +272,12 @@ def main():
     parser.add_argument("--target-submacros", type=int, default=35)
     parser.add_argument("--distance-threshold", type=float, default=0.0, help="Use an explicit macro count; set above 0 to use a natural distance cut instead")
     parser.add_argument("--outlier-threshold", type=float, default=0.55)
-    parser.add_argument("--soft-membership-threshold", type=float, default=0.15,
-                        help="Minimum HDBSCAN soft membership score for a multi-topic assignment")
-    parser.add_argument("--soft-membership-min-confidence", type=float, default=0.05,
-                        help="Below this maximum HDBSCAN membership score, leave a poem unassigned")
+    parser.add_argument("--soft-membership-threshold", type=float, default=0.65,
+        help="Minimum independent cosine affinity for a multi-topic assignment")
+    parser.add_argument("--soft-membership-min-confidence", type=float, default=0.55,
+        help="Below this maximum cosine affinity, leave a poem unassigned")
     parser.add_argument("--soft-membership-ambiguity-margin", type=float, default=0.05,
-                        help="Flag poems whose top two HDBSCAN membership scores differ by no more than this")
+        help="Flag poems whose top two cosine affinities differ by no more than this")
     parser.add_argument(
         "--embeddings-path",
         type=Path,
@@ -459,17 +458,19 @@ def main():
     logger.info("Tier 2 Granular Facets: %d active topics, %d remaining outliers (%.2f%%)",
                 n_facets, remaining_outliers, 100 * remaining_outliers / len(docs))
 
-    soft_membership_scores, soft_membership_facet_ids = membership_vectors_by_topic(
-        topic_model.hdbscan_model,
-        topic_model.hdbscan_model.labels_,
+    fitted_poem_membership_scores, facet_embedding_centroids = compute_embedding_soft_affinities(
+        embeddings,
         detailed_topics,
         active_facet_ids,
     )
-    fitted_poem_membership_scores = soft_membership_scores.copy()
+    soft_membership_facet_ids = [int(fid) for fid in active_facet_ids]
+    soft_audit = audit_soft_matrix(
+        detailed_topics, fitted_poem_membership_scores, soft_membership_facet_ids
+    )
     logger.info(
-        "Computed poem-level soft memberships: %s rows × %s final facets (threshold=%.2f, min confidence=%.2f).",
-        soft_membership_scores.shape[0], soft_membership_scores.shape[1],
-        args.soft_membership_threshold, args.soft_membership_min_confidence,
+        "Computed original-embedding poem affinities: %s rows × %s final facets; hard/soft match %.1f%%, median own-facet %.4f.",
+        fitted_poem_membership_scores.shape[0], fitted_poem_membership_scores.shape[1],
+        soft_audit["hard_soft_match_rate"] * 100, soft_audit["median_own_facet_affinity"],
     )
 
     # Extract top keywords and labels for each detailed facet
@@ -483,7 +484,7 @@ def main():
         member_authors = df.iloc[member_rows]["author"].value_counts()
         facet_labels[fid] = facet_display_title(words, member_authors)
 
-    # Predict each stanza/chunk against the fitted HDBSCAN model, then aggregate to poems.
+    # Score each stanza/chunk against final facet centroids in original embedding space.
     if embedding_model is None:
         embedding_model = load_sentence_transformer(embedding_model_name, args.device)
     embedding_model.max_seq_length = min(8192, int(embedding_model.max_seq_length))
@@ -533,27 +534,12 @@ def main():
         np.save(stanza_cache_path, stanza_embeddings)
         logger.info("Cached stanza embeddings to %s", stanza_cache_path)
 
-    stanza_umap_embeddings = topic_model.umap_model.transform(stanza_embeddings)
-    raw_stanza_scores_parts = []
-    stanza_cluster_labels: list[int] = []
-    for start in range(0, len(stanza_umap_embeddings), 5000):
-        score_part, part_labels = membership_vectors_for_new_items(
-            topic_model.hdbscan_model,
-            stanza_umap_embeddings[start : start + 5000],
-        )
-        raw_stanza_scores_parts.append(score_part)
-        if not stanza_cluster_labels:
-            stanza_cluster_labels = part_labels
-    raw_stanza_scores = np.concatenate(raw_stanza_scores_parts, axis=0)
-    stanza_topic_scores, stanza_topic_ids = map_membership_vectors_to_topics(
-        raw_stanza_scores,
-        stanza_cluster_labels,
-        topic_model.hdbscan_model.labels_,
-        detailed_topics,
-        active_facet_ids,
+    stanza_topic_scores, _ = compute_embedding_soft_affinities(
+        stanza_embeddings,
+        np.full(len(stanza_embeddings), -1, dtype=int),
+        soft_membership_facet_ids,
+        centroids=facet_embedding_centroids,
     )
-    if stanza_topic_ids != soft_membership_facet_ids:
-        raise ValueError("Fitted-poem and stanza score columns do not share final facet ordering")
 
     poem_score_ids: list[str] = []
     poem_scores_by_method: dict[str, np.ndarray] = {}
@@ -573,6 +559,8 @@ def main():
     if poem_score_ids != expected_poem_ids:
         raise ValueError("Stanza-to-poem aggregation did not preserve corpus poem order")
     soft_membership_scores = poem_scores_by_method["weighted_mean"]
+    if not np.isfinite(soft_membership_scores).all():
+        raise AssertionError("Aggregated poem affinities contain non-finite values")
     logger.info(
         "Aggregated stanza memberships to %s poems × %s final facets using weighted mean, mean, and max.",
         soft_membership_scores.shape[0], soft_membership_scores.shape[1],
@@ -667,7 +655,9 @@ def main():
         "membership_threshold": args.soft_membership_threshold,
         "minimum_confidence": args.soft_membership_min_confidence,
         "ambiguity_margin": args.soft_membership_ambiguity_margin,
-        "source": "hdbscan.membership_vector over stanza/chunk items, then aggregated by poem_id",
+        "source": "clipped cosine affinity from original embedding space to final-facet centroids; stanza/chunk scores aggregated by poem_id",
+        "score_interpretation": "Independent affinity in [0, 1], not a row-normalized probability; scores across facets do not sum to one.",
+        "pre_export_audit": soft_audit,
         "summary": {
             **summary_by_method["weighted_mean"],
             "residual_outliers": sum(bool(poem["residual_outlier"]) for poem in soft_review_rows),

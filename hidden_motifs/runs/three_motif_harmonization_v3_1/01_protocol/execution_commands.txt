@@ -1,0 +1,10 @@
+Executed from project workspace root:
+
+python hidden_motifs/runs/three_motif_harmonization_v3_1/scripts/test_v31.py
+python hidden_motifs/runs/three_motif_harmonization_v3/scripts/test_v3_runner.py
+python hidden_motifs/runs/three_motif_harmonization_v3_1/scripts/replay_v31.py --source hidden_motifs/runs/three_motif_harmonization_v3 --out /tmp/three_motif_v31_repeat --strict-provenance
+python hidden_motifs/runs/three_motif_harmonization_v3_1/scripts/validate_v31.py --source hidden_motifs/runs/three_motif_harmonization_v3 --offline hidden_motifs/runs/three_motif_harmonization_v3_1/02_offline --out hidden_motifs/runs/three_motif_harmonization_v3_1/04_comparison/postrepair_acceptance_audit.json
+python hidden_motifs/runs/three_motif_harmonization_v3_1/scripts/merge_v31_repairs.py --source hidden_motifs/runs/three_motif_harmonization_v3 --root hidden_motifs/runs/three_motif_harmonization_v3_1 --gpu-output hidden_motifs/runs/three_motif_harmonization_v3_1/03_gpu_repair/remote_output
+python hidden_motifs/runs/three_motif_harmonization_v3_1/scripts/report_v31.py
+
+The remote commands ran in the isolated Docker/NVIDIA environment; no CPU or smaller-model fallback was used. Each queued case received exactly one Stage A request and one targeted Stage B request.

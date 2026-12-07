@@ -1,0 +1,250 @@
+poem_id,author,year,decade,period,family,lexical,lexical_direct,primary,hard,wm,max,degree,adjusted,stratum,stratum_size,sample_size,inclusion_probability
+legacy_000243,"Charlotte, Emily & Anne Brontë",1846,1840,1837–1880,bells,False,False,True,True,False,False,0,False,assignment_only,20,12,0.6
+json_900020_0036,Edgar Lee Masters,1918,1910,1914–1929,bells,False,False,True,False,False,False,0,False,assignment_only,20,12,0.6
+json_900002_0850,Emily Dickinson,1864,1860,1837–1880,bells,False,False,True,False,False,False,0,False,assignment_only,20,12,0.6
+legacy_000817,William Morris,1858,1850,1837–1880,bells,False,False,True,False,False,False,0,False,assignment_only,20,12,0.6
+legacy_006011,Julia C. R. Dorr,1871,1870,1837–1880,bells,False,False,True,False,False,False,0,False,assignment_only,20,12,0.6
+legacy_005030,Felicia Hemans,1808,1800,1798–1836,bells,False,False,True,False,False,False,0,False,assignment_only,20,12,0.6
+legacy_007826,Adelaide Crapsey,1915,1910,1914–1929,bells,False,False,True,False,False,False,0,False,assignment_only,20,12,0.6
+legacy_002987,Vachel Lindsay,1914,1910,1914–1929,bells,False,False,True,False,False,False,0,False,assignment_only,20,12,0.6
+json_900029_0015,Edwin Arlington Robinson,1920,1920,1914–1929,bells,False,False,True,False,False,False,0,False,assignment_only,20,12,0.6
+json_900002_1703,Emily Dickinson,1863,1860,1837–1880,bells,False,False,True,True,False,False,0,False,assignment_only,20,12,0.6
+json_900002_0431,Emily Dickinson,1862,1860,1837–1880,bells,False,False,True,False,False,False,0,False,assignment_only,20,12,0.6
+legacy_001108,Algernon Charles Swinburne,1866,1860,1837–1880,bells,False,False,True,True,False,False,0,False,assignment_only,20,12,0.6
+legacy_006146,Lewis Carroll,1869,1860,1837–1880,bells,True,True,False,False,False,True,0,False,lex_max_only,161,12,0.07453416149068323
+legacy_006213,Thomas Hood,1837,1830,1837–1880,bells,True,True,False,False,False,True,0,False,lex_max_only,161,12,0.07453416149068323
+json_900004_0006,Robert Louis Stevenson,1890,1890,1881–1900,bells,True,True,False,False,False,True,0,False,lex_max_only,161,12,0.07453416149068323
+legacy_004922,Felicia Hemans,1808,1800,1798–1836,bells,True,False,False,False,False,True,9,False,lex_max_only,161,12,0.07453416149068323
+legacy_005874,Julia C. R. Dorr,1871,1870,1837–1880,bells,True,True,False,False,False,True,0,False,lex_max_only,161,12,0.07453416149068323
+legacy_002121,Paul Laurence Dunbar,1896,1890,1881–1900,bells,True,True,False,False,False,True,0,True,lex_max_only,161,12,0.07453416149068323
+legacy_006020,Julia C. R. Dorr,1871,1870,1837–1880,bells,True,True,True,False,False,True,0,True,lex_max_only,161,12,0.07453416149068323
+legacy_004886,Felicia Hemans,1808,1800,1798–1836,bells,True,True,False,False,False,True,7,False,lex_max_only,161,12,0.07453416149068323
+legacy_006003,Julia C. R. Dorr,1871,1870,1837–1880,bells,True,True,False,False,False,True,0,False,lex_max_only,161,12,0.07453416149068323
+json_900006_0062,Robert Louis Stevenson,1918,1910,1914–1929,bells,True,True,False,False,False,True,0,False,lex_max_only,161,12,0.07453416149068323
+legacy_000756,Robert Browning,1855,1850,1837–1880,bells,True,True,False,False,False,True,0,False,lex_max_only,161,12,0.07453416149068323
+legacy_005493,Henry David Thoreau,1895,1890,1881–1900,bells,True,True,True,True,False,True,0,True,lex_max_only,161,12,0.07453416149068323
+legacy_001296,Dante Gabriel Rossetti,1881,1880,1881–1900,bells,True,True,False,False,False,False,0,False,lex_no_affinity,819,12,0.014652014652014652
+legacy_006310,Thomas Hood,1825,1820,1798–1836,bells,True,True,False,False,False,False,0,False,lex_no_affinity,819,12,0.014652014652014652
+json_900030_0297,Henry Wadsworth Longfellow,1878,1870,1837–1880,bells,True,True,False,False,False,False,0,False,lex_no_affinity,819,12,0.014652014652014652
+legacy_006257,Thomas Hood,1825,1820,1798–1836,bells,True,True,False,False,False,False,0,False,lex_no_affinity,819,12,0.014652014652014652
+json_900007_0012,Robert Louis Stevenson,1896,1890,1881–1900,bells,True,True,False,False,False,False,1,False,lex_no_affinity,819,12,0.014652014652014652
+legacy_007761,Bliss Carman,1895,1890,1881–1900,bells,True,True,False,False,False,False,0,False,lex_no_affinity,819,12,0.014652014652014652
+legacy_008333,John Greenleaf Whittier,1831,1830,1798–1836,bells,True,True,False,False,False,False,0,False,lex_no_affinity,819,12,0.014652014652014652
+json_900030_0087,Henry Wadsworth Longfellow,1850,1850,1837–1880,bells,True,True,False,False,False,False,0,False,lex_no_affinity,819,12,0.014652014652014652
+legacy_003168,Sara Teasdale,1915,1910,1914–1929,bells,True,True,False,False,False,False,0,False,lex_no_affinity,819,12,0.014652014652014652
+legacy_007851,Lionel Johnson,1895,1890,1881–1900,bells,True,False,False,False,False,False,0,False,lex_no_affinity,819,12,0.014652014652014652
+legacy_000789,William Morris,1858,1850,1837–1880,bells,True,True,False,False,False,False,0,False,lex_no_affinity,819,12,0.014652014652014652
+legacy_005464,Felicia Hemans,1808,1800,1798–1836,bells,True,True,False,False,False,False,19,False,lex_no_affinity,819,12,0.014652014652014652
+json_900002_0912,Emily Dickinson,1864,1860,1837–1880,bells,True,True,True,True,True,True,1,True,lex_wm,9,9,1.0
+legacy_005372,Felicia Hemans,1808,1800,1798–1836,bells,True,True,False,False,True,True,16,False,lex_wm,9,9,1.0
+legacy_005939,Julia C. R. Dorr,1871,1870,1837–1880,bells,True,True,False,False,True,True,10,False,lex_wm,9,9,1.0
+legacy_001554,Edgar Allan Poe,1849,1840,1837–1880,bells,True,True,True,False,True,True,1,True,lex_wm,9,9,1.0
+json_900002_1008,Emily Dickinson,1865,1860,1837–1880,bells,True,True,True,False,True,True,1,True,lex_wm,9,9,1.0
+legacy_005408,Felicia Hemans,1808,1800,1798–1836,bells,True,False,False,False,True,True,4,False,lex_wm,9,9,1.0
+legacy_005921,Julia C. R. Dorr,1871,1870,1837–1880,bells,True,False,False,False,True,True,11,False,lex_wm,9,9,1.0
+legacy_005466,Felicia Hemans,1808,1800,1798–1836,bells,True,True,False,False,True,True,8,False,lex_wm,9,9,1.0
+legacy_005954,Julia C. R. Dorr,1871,1870,1837–1880,bells,True,True,True,True,True,True,9,True,lex_wm,9,9,1.0
+legacy_005123,Felicia Hemans,1808,1800,1798–1836,bells,False,False,False,False,False,True,3,False,max_no_lex,91,12,0.13186813186813187
+legacy_003325,Charlotte Mew,1916,1910,1914–1929,bells,False,False,True,False,False,True,0,False,max_no_lex,91,12,0.13186813186813187
+legacy_005366,Felicia Hemans,1808,1800,1798–1836,bells,False,False,False,False,False,True,1,False,max_no_lex,91,12,0.13186813186813187
+json_900019_0029,Edgar Lee Masters,1916,1910,1914–1929,bells,False,False,False,False,False,True,8,False,max_no_lex,91,12,0.13186813186813187
+legacy_000003,William Wordsworth & Samuel Taylor Coleridge,1798,1790,1798–1836,bells,False,False,False,False,False,True,8,False,max_no_lex,91,12,0.13186813186813187
+legacy_004849,Felicia Hemans,1808,1800,1798–1836,bells,False,False,False,False,False,True,16,False,max_no_lex,91,12,0.13186813186813187
+legacy_005087,Felicia Hemans,1808,1800,1798–1836,bells,False,False,False,False,False,True,0,False,max_no_lex,91,12,0.13186813186813187
+legacy_006339,George Meredith,1851,1850,1837–1880,bells,False,False,False,False,False,True,12,False,max_no_lex,91,12,0.13186813186813187
+legacy_001110,Algernon Charles Swinburne,1866,1860,1837–1880,bells,False,False,False,False,False,True,0,False,max_no_lex,91,12,0.13186813186813187
+legacy_005148,Felicia Hemans,1808,1800,1798–1836,bells,False,False,False,False,False,True,0,False,max_no_lex,91,12,0.13186813186813187
+json_900002_0001,Emily Dickinson,1850,1850,1837–1880,bells,False,False,False,False,False,True,8,False,max_no_lex,91,12,0.13186813186813187
+legacy_005042,Felicia Hemans,1808,1800,1798–1836,bells,False,False,False,False,False,True,0,False,max_no_lex,91,12,0.13186813186813187
+legacy_000119,William Wordsworth,1807,1800,1798–1836,bells,False,False,False,False,False,False,0,False,missed_all,11001,12,0.00109080992637033
+json_900019_0020,Edgar Lee Masters,1916,1910,1914–1929,bells,False,False,False,False,False,False,0,False,missed_all,11001,12,0.00109080992637033
+legacy_005410,Felicia Hemans,1808,1800,1798–1836,bells,False,False,False,False,False,False,13,False,missed_all,11001,12,0.00109080992637033
+json_900002_0419,Emily Dickinson,1862,1860,1837–1880,bells,False,False,False,False,False,False,0,False,missed_all,11001,12,0.00109080992637033
+legacy_006742,Archibald Lampman,1888,1880,1881–1900,bells,False,False,False,False,False,False,1,False,missed_all,11001,12,0.00109080992637033
+json_900002_1247,Emily Dickinson,1873,1870,1837–1880,bells,False,False,False,False,False,False,0,False,missed_all,11001,12,0.00109080992637033
+legacy_006451,George Meredith,1851,1850,1837–1880,bells,False,False,False,False,False,False,0,False,missed_all,11001,12,0.00109080992637033
+json_900016_0091,Christina Rossetti,1872,1870,1837–1880,bells,False,False,False,False,False,False,0,False,missed_all,11001,12,0.00109080992637033
+legacy_003834,Claude McKay,1922,1920,1914–1929,bells,False,False,False,False,False,False,0,False,missed_all,11001,12,0.00109080992637033
+json_900002_1218,Emily Dickinson,1878,1870,1837–1880,bells,False,False,False,False,False,False,3,False,missed_all,11001,12,0.00109080992637033
+json_900019_0031,Edgar Lee Masters,1916,1910,1914–1929,bells,False,False,False,False,False,False,0,False,missed_all,11001,12,0.00109080992637033
+legacy_003144,Sara Teasdale,1915,1910,1914–1929,bells,False,False,False,False,False,False,2,False,missed_all,11001,12,0.00109080992637033
+legacy_000145,John Keats,1817,1810,1798–1836,bells,False,False,False,False,True,True,27,False,wm_no_lex,22,12,0.5454545454545454
+legacy_005937,Julia C. R. Dorr,1871,1870,1837–1880,bells,False,False,False,False,True,True,11,False,wm_no_lex,22,12,0.5454545454545454
+legacy_005424,Felicia Hemans,1808,1800,1798–1836,bells,False,False,False,False,True,True,26,False,wm_no_lex,22,12,0.5454545454545454
+legacy_000816,William Morris,1858,1850,1837–1880,bells,False,False,False,False,True,True,18,False,wm_no_lex,22,12,0.5454545454545454
+legacy_006567,Alice Meynell,1875,1870,1837–1880,bells,False,False,False,False,True,True,11,False,wm_no_lex,22,12,0.5454545454545454
+legacy_005388,Felicia Hemans,1808,1800,1798–1836,bells,False,False,False,False,True,True,22,False,wm_no_lex,22,12,0.5454545454545454
+json_900031_0021,W. B. Yeats,1899,1890,1881–1900,bells,False,False,False,False,True,True,28,False,wm_no_lex,22,12,0.5454545454545454
+legacy_005462,Felicia Hemans,1808,1800,1798–1836,bells,False,False,False,False,True,True,42,False,wm_no_lex,22,12,0.5454545454545454
+legacy_005379,Felicia Hemans,1808,1800,1798–1836,bells,False,False,False,False,True,True,27,False,wm_no_lex,22,12,0.5454545454545454
+legacy_005386,Felicia Hemans,1808,1800,1798–1836,bells,False,False,False,False,True,True,25,False,wm_no_lex,22,12,0.5454545454545454
+json_900030_0058,Henry Wadsworth Longfellow,1845,1840,1837–1880,bells,False,False,False,False,True,True,18,False,wm_no_lex,22,12,0.5454545454545454
+legacy_005929,Julia C. R. Dorr,1871,1870,1837–1880,bells,False,False,False,False,True,True,35,False,wm_no_lex,22,12,0.5454545454545454
+legacy_002092,Paul Laurence Dunbar,1896,1890,1881–1900,flowers,False,False,False,True,False,False,0,False,assignment_only,127,12,0.09448818897637795
+json_900007_0014,Robert Louis Stevenson,1896,1890,1881–1900,flowers,False,False,False,True,False,False,0,False,assignment_only,127,12,0.09448818897637795
+legacy_007262,Sara Teasdale,1920,1920,1914–1929,flowers,False,False,False,True,False,False,0,False,assignment_only,127,12,0.09448818897637795
+legacy_004960,Felicia Hemans,1808,1800,1798–1836,flowers,False,False,True,False,False,False,0,False,assignment_only,127,12,0.09448818897637795
+legacy_003352,D. H. Lawrence,1917,1910,1914–1929,flowers,False,False,False,True,False,False,0,False,assignment_only,127,12,0.09448818897637795
+json_900002_0082,Emily Dickinson,1859,1850,1837–1880,flowers,False,False,True,True,False,False,0,False,assignment_only,127,12,0.09448818897637795
+legacy_006867,Sara Teasdale,1917,1910,1914–1929,flowers,False,False,True,True,False,False,0,True,assignment_only,127,12,0.09448818897637795
+json_900030_0236,Henry Wadsworth Longfellow,1873,1870,1837–1880,flowers,False,False,False,True,False,False,0,False,assignment_only,127,12,0.09448818897637795
+json_900003_0031,Robert Louis Stevenson,1885,1880,1881–1900,flowers,False,False,False,True,False,False,0,False,assignment_only,127,12,0.09448818897637795
+legacy_005901,Julia C. R. Dorr,1871,1870,1837–1880,flowers,False,False,False,True,False,False,0,False,assignment_only,127,12,0.09448818897637795
+legacy_003536,Gerard Manley Hopkins,1918,1910,1914–1929,flowers,False,False,True,True,False,False,0,False,assignment_only,127,12,0.09448818897637795
+legacy_000259,"Charlotte, Emily & Anne Brontë",1846,1840,1837–1880,flowers,False,False,True,True,False,False,0,False,assignment_only,127,12,0.09448818897637795
+legacy_001121,Algernon Charles Swinburne,1866,1860,1837–1880,flowers,True,True,False,False,False,True,0,False,lex_max_only,1041,12,0.011527377521613832
+legacy_005869,Julia C. R. Dorr,1871,1870,1837–1880,flowers,True,True,False,False,False,True,0,False,lex_max_only,1041,12,0.011527377521613832
+legacy_001929,Amy Lowell,1912,1910,1901–1913,flowers,True,True,False,False,False,True,0,False,lex_max_only,1041,12,0.011527377521613832
+legacy_000165,John Keats,1820,1820,1798–1836,flowers,True,True,False,False,False,True,0,False,lex_max_only,1041,12,0.011527377521613832
+legacy_006118,John Hay,1871,1870,1837–1880,flowers,True,False,False,False,False,True,0,False,lex_max_only,1041,12,0.011527377521613832
+json_900017_0087,Edgar Lee Masters,1915,1910,1914–1929,flowers,True,False,False,False,False,True,5,False,lex_max_only,1041,12,0.011527377521613832
+legacy_003192,D. H. Lawrence,1916,1910,1914–1929,flowers,True,True,True,True,False,True,0,False,lex_max_only,1041,12,0.011527377521613832
+legacy_003859,Ezra Pound,1921,1920,1914–1929,flowers,True,False,False,False,False,True,0,False,lex_max_only,1041,12,0.011527377521613832
+legacy_005162,Felicia Hemans,1808,1800,1798–1836,flowers,True,True,False,False,False,True,0,False,lex_max_only,1041,12,0.011527377521613832
+legacy_004937,Felicia Hemans,1808,1800,1798–1836,flowers,True,True,False,False,False,True,0,False,lex_max_only,1041,12,0.011527377521613832
+legacy_006013,Julia C. R. Dorr,1871,1870,1837–1880,flowers,True,True,True,True,False,True,0,False,lex_max_only,1041,12,0.011527377521613832
+legacy_005363,Felicia Hemans,1808,1800,1798–1836,flowers,True,True,False,False,False,True,0,False,lex_max_only,1041,12,0.011527377521613832
+legacy_008269,John Greenleaf Whittier,1854,1850,1837–1880,flowers,True,False,False,False,False,False,0,False,lex_no_affinity,2412,12,0.004975124378109453
+json_900021_0044,Edgar Lee Masters,1919,1910,1914–1929,flowers,True,True,False,False,False,False,0,False,lex_no_affinity,2412,12,0.004975124378109453
+json_900036_0030,W. B. Yeats,1927,1920,1914–1929,flowers,True,True,False,False,False,False,1,False,lex_no_affinity,2412,12,0.004975124378109453
+json_900006_0096,Robert Louis Stevenson,1918,1910,1914–1929,flowers,True,True,False,False,False,False,0,False,lex_no_affinity,2412,12,0.004975124378109453
+json_900002_0899,Emily Dickinson,1864,1860,1837–1880,flowers,True,True,False,False,False,False,1,True,lex_no_affinity,2412,12,0.004975124378109453
+legacy_005837,Julia C. R. Dorr,1871,1870,1837–1880,flowers,True,True,False,False,False,False,0,False,lex_no_affinity,2412,12,0.004975124378109453
+json_900002_1734,Emily Dickinson,1863,1860,1837–1880,flowers,True,True,False,False,False,False,0,False,lex_no_affinity,2412,12,0.004975124378109453
+json_900002_0517,Emily Dickinson,1862,1860,1837–1880,flowers,True,False,False,False,False,False,0,False,lex_no_affinity,2412,12,0.004975124378109453
+legacy_008356,William Ernest Henley,1888,1880,1881–1900,flowers,True,True,False,False,False,False,0,False,lex_no_affinity,2412,12,0.004975124378109453
+legacy_004053,Robert Frost,1923,1920,1914–1929,flowers,True,True,False,False,False,False,0,False,lex_no_affinity,2412,12,0.004975124378109453
+legacy_008151,John Greenleaf Whittier,1850,1850,1837–1880,flowers,True,True,False,False,False,False,0,False,lex_no_affinity,2412,12,0.004975124378109453
+legacy_005980,Julia C. R. Dorr,1871,1870,1837–1880,flowers,True,True,False,False,False,False,0,False,lex_no_affinity,2412,12,0.004975124378109453
+legacy_001928,Amy Lowell,1912,1910,1901–1913,flowers,True,True,False,False,True,True,3,True,lex_wm,294,12,0.04081632653061224
+legacy_000327,Elizabeth Barrett Browning,1850,1850,1837–1880,flowers,True,True,True,True,True,True,3,True,lex_wm,294,12,0.04081632653061224
+legacy_005423,Felicia Hemans,1808,1800,1798–1836,flowers,True,True,True,True,True,True,7,True,lex_wm,294,12,0.04081632653061224
+json_900030_0429,Henry Wadsworth Longfellow,1839,1830,1837–1880,flowers,True,True,False,False,True,True,2,False,lex_wm,294,12,0.04081632653061224
+json_900006_0068,Robert Louis Stevenson,1918,1910,1914–1929,flowers,True,True,False,False,True,True,7,True,lex_wm,294,12,0.04081632653061224
+legacy_005280,Felicia Hemans,1808,1800,1798–1836,flowers,True,True,False,True,True,True,7,True,lex_wm,294,12,0.04081632653061224
+legacy_005057,Felicia Hemans,1808,1800,1798–1836,flowers,True,True,False,False,True,True,4,False,lex_wm,294,12,0.04081632653061224
+legacy_006053,Joseph Rodman Drake,1835,1830,1798–1836,flowers,True,False,True,True,True,True,4,True,lex_wm,294,12,0.04081632653061224
+legacy_005062,Felicia Hemans,1808,1800,1798–1836,flowers,True,True,False,False,True,True,4,False,lex_wm,294,12,0.04081632653061224
+legacy_002013,Robert Frost,1913,1910,1901–1913,flowers,True,True,False,False,True,True,15,False,lex_wm,294,12,0.04081632653061224
+legacy_004800,Felicia Hemans,1808,1800,1798–1836,flowers,True,True,True,True,True,True,11,True,lex_wm,294,12,0.04081632653061224
+legacy_002141,Paul Laurence Dunbar,1899,1890,1881–1900,flowers,True,True,True,True,True,True,9,True,lex_wm,294,12,0.04081632653061224
+legacy_006212,Thomas Hood,1825,1820,1798–1836,flowers,False,False,False,False,False,True,6,False,max_no_lex,315,12,0.0380952380952381
+legacy_000618,Walt Whitman,1855,1850,1837–1880,flowers,False,False,False,False,False,True,4,False,max_no_lex,315,12,0.0380952380952381
+legacy_005283,Felicia Hemans,1808,1800,1798–1836,flowers,False,False,False,False,False,True,0,False,max_no_lex,315,12,0.0380952380952381
+legacy_002531,Percy Bysshe Shelley,1822,1820,1798–1836,flowers,False,False,False,False,False,True,0,False,max_no_lex,315,12,0.0380952380952381
+legacy_002818,Thomas Hardy,1914,1910,1914–1929,flowers,False,False,False,False,False,True,0,False,max_no_lex,315,12,0.0380952380952381
+legacy_006739,Archibald Lampman,1888,1880,1881–1900,flowers,False,False,False,False,False,True,6,False,max_no_lex,315,12,0.0380952380952381
+legacy_000461,Walt Whitman,1855,1850,1837–1880,flowers,False,False,False,False,False,True,0,False,max_no_lex,315,12,0.0380952380952381
+legacy_000198,"Charlotte, Emily & Anne Brontë",1846,1840,1837–1880,flowers,False,False,False,False,False,True,0,False,max_no_lex,315,12,0.0380952380952381
+legacy_001886,Ezra Pound,1909,1900,1901–1913,flowers,False,False,False,False,False,True,0,False,max_no_lex,315,12,0.0380952380952381
+legacy_002663,Percy Bysshe Shelley,1810,1810,1798–1836,flowers,False,False,False,False,False,True,0,False,max_no_lex,315,12,0.0380952380952381
+legacy_005359,Felicia Hemans,1808,1800,1798–1836,flowers,False,False,False,False,False,True,5,False,max_no_lex,315,12,0.0380952380952381
+legacy_005799,Eugene Field,1889,1880,1881–1900,flowers,False,False,False,False,False,True,0,False,max_no_lex,315,12,0.0380952380952381
+json_900017_0089,Edgar Lee Masters,1915,1910,1914–1929,flowers,False,False,False,False,False,False,0,False,missed_all,7764,12,0.0015455950540958269
+json_900014_0004,Rudyard Kipling,1911,1910,1901–1913,flowers,False,False,False,False,False,False,0,False,missed_all,7764,12,0.0015455950540958269
+json_900017_0066,Edgar Lee Masters,1915,1910,1914–1929,flowers,False,False,False,False,False,False,0,False,missed_all,7764,12,0.0015455950540958269
+legacy_007442,Robert W. Service,1907,1900,1901–1913,flowers,False,False,False,False,False,False,0,False,missed_all,7764,12,0.0015455950540958269
+legacy_006949,Lola Ridge,1918,1910,1914–1929,flowers,False,False,False,False,False,False,0,False,missed_all,7764,12,0.0015455950540958269
+json_900030_0327,Henry Wadsworth Longfellow,1882,1880,1881–1900,flowers,False,False,False,False,False,False,0,False,missed_all,7764,12,0.0015455950540958269
+json_900002_0640,Emily Dickinson,1862,1860,1837–1880,flowers,False,False,False,False,False,False,0,False,missed_all,7764,12,0.0015455950540958269
+legacy_000568,Walt Whitman,1855,1850,1837–1880,flowers,False,False,False,False,False,False,0,False,missed_all,7764,12,0.0015455950540958269
+legacy_002702,Percy Bysshe Shelley,1810,1810,1798–1836,flowers,False,False,False,False,False,False,0,False,missed_all,7764,12,0.0015455950540958269
+json_900027_0015,Edwin Arlington Robinson,1916,1910,1914–1929,flowers,False,False,False,False,False,False,0,False,missed_all,7764,12,0.0015455950540958269
+legacy_002181,Paul Laurence Dunbar,1899,1890,1881–1900,flowers,False,False,False,False,False,False,1,False,missed_all,7764,12,0.0015455950540958269
+json_900011_0001,Rudyard Kipling,1903,1900,1901–1913,flowers,False,False,False,False,False,False,0,False,missed_all,7764,12,0.0015455950540958269
+json_900002_0083,Emily Dickinson,1859,1850,1837–1880,flowers,False,False,False,False,True,True,8,False,wm_no_lex,170,12,0.07058823529411765
+legacy_001574,Edgar Allan Poe,1835,1830,1798–1836,flowers,False,False,False,False,True,True,6,True,wm_no_lex,170,12,0.07058823529411765
+legacy_005936,Julia C. R. Dorr,1871,1870,1837–1880,flowers,False,False,False,False,True,True,13,True,wm_no_lex,170,12,0.07058823529411765
+legacy_001563,Edgar Allan Poe,1835,1830,1798–1836,flowers,False,False,False,False,True,True,10,False,wm_no_lex,170,12,0.07058823529411765
+json_900006_0103,Robert Louis Stevenson,1918,1910,1914–1929,flowers,False,False,False,False,True,True,29,True,wm_no_lex,170,12,0.07058823529411765
+json_900030_0433,Henry Wadsworth Longfellow,1878,1870,1837–1880,flowers,False,False,False,False,True,True,18,False,wm_no_lex,170,12,0.07058823529411765
+json_900031_0002,W. B. Yeats,1899,1890,1881–1900,flowers,False,False,False,False,True,True,14,False,wm_no_lex,170,12,0.07058823529411765
+legacy_002737,Percy Bysshe Shelley,1810,1810,1798–1836,flowers,False,False,False,False,True,True,15,False,wm_no_lex,170,12,0.07058823529411765
+legacy_005462,Felicia Hemans,1808,1800,1798–1836,flowers,False,False,False,False,True,True,42,True,wm_no_lex,170,12,0.07058823529411765
+legacy_003755,Edna St. Vincent Millay,1921,1920,1914–1929,flowers,False,False,False,False,True,True,11,False,wm_no_lex,170,12,0.07058823529411765
+legacy_000306,Elizabeth Barrett Browning,1850,1850,1837–1880,flowers,False,False,False,False,True,True,23,False,wm_no_lex,170,12,0.07058823529411765
+json_900030_0248,Henry Wadsworth Longfellow,1875,1870,1837–1880,flowers,False,False,False,False,True,True,2,True,wm_no_lex,170,12,0.07058823529411765
+legacy_007684,Bliss Carman & Richard Hovey,1896,1890,1881–1900,seasonal,False,False,True,True,False,False,0,False,assignment_only,114,12,0.10526315789473684
+legacy_001419,A. E. Housman,1896,1890,1881–1900,seasonal,False,False,False,True,False,False,0,False,assignment_only,114,12,0.10526315789473684
+legacy_003727,Edna St. Vincent Millay,1921,1920,1914–1929,seasonal,False,False,False,True,False,False,0,False,assignment_only,114,12,0.10526315789473684
+legacy_007296,Sara Teasdale,1920,1920,1914–1929,seasonal,False,False,False,True,False,False,0,False,assignment_only,114,12,0.10526315789473684
+legacy_001863,Ezra Pound,1909,1900,1901–1913,seasonal,False,False,True,True,False,False,0,False,assignment_only,114,12,0.10526315789473684
+legacy_004070,Robert Frost,1923,1920,1914–1929,seasonal,False,False,False,True,False,False,0,False,assignment_only,114,12,0.10526315789473684
+legacy_007320,Sara Teasdale,1920,1920,1914–1929,seasonal,False,False,False,True,False,False,0,True,assignment_only,114,12,0.10526315789473684
+legacy_007214,Sara Teasdale,1911,1910,1901–1913,seasonal,False,False,True,True,False,False,0,False,assignment_only,114,12,0.10526315789473684
+legacy_004211,Countee Cullen,1925,1920,1914–1929,seasonal,False,False,True,True,False,False,0,False,assignment_only,114,12,0.10526315789473684
+legacy_001874,Ezra Pound,1909,1900,1901–1913,seasonal,False,False,False,True,False,False,0,False,assignment_only,114,12,0.10526315789473684
+json_900002_0898,Emily Dickinson,1864,1860,1837–1880,seasonal,False,False,True,True,False,False,0,False,assignment_only,114,12,0.10526315789473684
+legacy_003417,Edna St. Vincent Millay,1917,1910,1914–1929,seasonal,False,False,True,True,False,False,0,False,assignment_only,114,12,0.10526315789473684
+legacy_005192,Felicia Hemans,1808,1800,1798–1836,seasonal,True,True,False,False,False,True,0,False,lex_max_only,998,12,0.012024048096192385
+legacy_008024,Ella Wheeler Wilcox,1883,1880,1881–1900,seasonal,True,False,False,False,False,True,4,False,lex_max_only,998,12,0.012024048096192385
+legacy_002443,Paul Laurence Dunbar,1905,1900,1901–1913,seasonal,True,True,False,False,False,True,0,False,lex_max_only,998,12,0.012024048096192385
+legacy_003927,T. S. Eliot,1922,1920,1914–1929,seasonal,True,True,False,False,False,True,0,False,lex_max_only,998,12,0.012024048096192385
+legacy_007576,Bliss Carman,1921,1920,1914–1929,seasonal,True,True,False,False,False,True,0,False,lex_max_only,998,12,0.012024048096192385
+legacy_005897,Julia C. R. Dorr,1871,1870,1837–1880,seasonal,True,True,False,False,False,True,0,False,lex_max_only,998,12,0.012024048096192385
+json_900002_0631,Emily Dickinson,1862,1860,1837–1880,seasonal,True,True,True,True,False,True,0,False,lex_max_only,998,12,0.012024048096192385
+legacy_005644,William Cullen Bryant,1821,1820,1798–1836,seasonal,True,False,False,False,False,True,5,False,lex_max_only,998,12,0.012024048096192385
+legacy_005149,Felicia Hemans,1808,1800,1798–1836,seasonal,True,True,False,False,False,True,0,False,lex_max_only,998,12,0.012024048096192385
+legacy_006670,Isabella Valancy Crawford,1884,1880,1881–1900,seasonal,True,False,False,False,False,True,8,False,lex_max_only,998,12,0.012024048096192385
+json_900026_0031,Edwin Arlington Robinson,1910,1910,1901–1913,seasonal,True,False,False,False,False,True,0,False,lex_max_only,998,12,0.012024048096192385
+legacy_006368,George Meredith,1851,1850,1837–1880,seasonal,True,True,False,False,False,True,0,False,lex_max_only,998,12,0.012024048096192385
+legacy_001952,Amy Lowell,1912,1910,1901–1913,seasonal,True,True,False,False,False,False,0,True,lex_no_affinity,3231,12,0.003714020427112349
+legacy_004489,Countee Cullen,1929,1920,1914–1929,seasonal,True,False,False,False,False,False,0,False,lex_no_affinity,3231,12,0.003714020427112349
+legacy_001383,Frances Ellen Watkins Harper,1895,1890,1881–1900,seasonal,True,False,False,False,False,False,0,False,lex_no_affinity,3231,12,0.003714020427112349
+json_900030_0119,Henry Wadsworth Longfellow,1858,1850,1837–1880,seasonal,True,False,False,False,False,False,0,False,lex_no_affinity,3231,12,0.003714020427112349
+json_900030_0272,Henry Wadsworth Longfellow,1875,1870,1837–1880,seasonal,True,False,False,False,False,False,0,False,lex_no_affinity,3231,12,0.003714020427112349
+legacy_008226,John Greenleaf Whittier,1853,1850,1837–1880,seasonal,True,True,False,False,False,False,0,False,lex_no_affinity,3231,12,0.003714020427112349
+legacy_006753,Archibald Lampman,1888,1880,1881–1900,seasonal,True,True,False,False,False,False,7,False,lex_no_affinity,3231,12,0.003714020427112349
+legacy_000242,"Charlotte, Emily & Anne Brontë",1846,1840,1837–1880,seasonal,True,False,False,False,False,False,0,False,lex_no_affinity,3231,12,0.003714020427112349
+legacy_005559,William Cullen Bryant,1821,1820,1798–1836,seasonal,True,False,False,False,False,False,0,False,lex_no_affinity,3231,12,0.003714020427112349
+legacy_004775,Mary Robinson,1800,1800,1798–1836,seasonal,True,True,False,False,False,False,0,False,lex_no_affinity,3231,12,0.003714020427112349
+legacy_008258,John Greenleaf Whittier,1831,1830,1798–1836,seasonal,True,True,False,False,False,False,0,False,lex_no_affinity,3231,12,0.003714020427112349
+legacy_006653,Isabella Valancy Crawford,1884,1880,1881–1900,seasonal,True,False,False,False,False,False,0,False,lex_no_affinity,3231,12,0.003714020427112349
+legacy_001934,Amy Lowell,1912,1910,1901–1913,seasonal,True,True,False,False,True,True,5,False,lex_wm,211,12,0.05687203791469194
+legacy_007180,Sara Teasdale,1911,1910,1901–1913,seasonal,True,False,False,False,True,True,2,False,lex_wm,211,12,0.05687203791469194
+legacy_005710,Henry Timrod,1860,1860,1837–1880,seasonal,True,False,False,False,True,True,13,False,lex_wm,211,12,0.05687203791469194
+legacy_004357,Langston Hughes,1926,1920,1914–1929,seasonal,True,True,True,True,True,True,1,False,lex_wm,211,12,0.05687203791469194
+legacy_003319,Charlotte Mew,1916,1910,1914–1929,seasonal,True,True,False,False,True,True,2,True,lex_wm,211,12,0.05687203791469194
+json_900031_0054,W. B. Yeats,1886,1880,1881–1900,seasonal,True,False,False,False,True,True,19,False,lex_wm,211,12,0.05687203791469194
+legacy_002431,Paul Laurence Dunbar,1905,1900,1901–1913,seasonal,True,True,True,False,True,True,9,True,lex_wm,211,12,0.05687203791469194
+json_900002_0221,Emily Dickinson,1861,1860,1837–1880,seasonal,True,True,True,True,True,True,1,True,lex_wm,211,12,0.05687203791469194
+legacy_000414,Walt Whitman,1855,1850,1837–1880,seasonal,True,True,False,False,True,True,1,True,lex_wm,211,12,0.05687203791469194
+legacy_005310,Felicia Hemans,1808,1800,1798–1836,seasonal,True,True,False,False,True,True,7,False,lex_wm,211,12,0.05687203791469194
+legacy_005650,William Cullen Bryant,1821,1820,1798–1836,seasonal,True,True,True,False,True,True,2,True,lex_wm,211,12,0.05687203791469194
+json_900030_0359,Henry Wadsworth Longfellow,1833,1830,1798–1836,seasonal,True,True,False,False,True,True,17,False,lex_wm,211,12,0.05687203791469194
+json_900030_0225,Henry Wadsworth Longfellow,1867,1860,1837–1880,seasonal,False,False,False,False,False,True,0,False,max_no_lex,413,12,0.029055690072639227
+json_900013_0006,Rudyard Kipling,1896,1890,1881–1900,seasonal,False,False,False,False,False,True,0,False,max_no_lex,413,12,0.029055690072639227
+json_900030_0400,Henry Wadsworth Longfellow,1845,1840,1837–1880,seasonal,False,False,False,False,False,True,0,False,max_no_lex,413,12,0.029055690072639227
+json_900009_0018,Rudyard Kipling,1890,1890,1881–1900,seasonal,False,False,False,False,False,True,0,False,max_no_lex,413,12,0.029055690072639227
+legacy_005222,Felicia Hemans,1808,1800,1798–1836,seasonal,False,False,False,False,False,True,0,False,max_no_lex,413,12,0.029055690072639227
+json_900033_0022,W. B. Yeats,1912,1910,1901–1913,seasonal,False,False,False,False,False,True,0,False,max_no_lex,413,12,0.029055690072639227
+legacy_007350,Sara Teasdale,1920,1920,1914–1929,seasonal,False,False,False,False,False,True,0,False,max_no_lex,413,12,0.029055690072639227
+legacy_006338,George Meredith,1851,1850,1837–1880,seasonal,False,False,False,False,False,True,2,False,max_no_lex,413,12,0.029055690072639227
+legacy_007940,Josephine Preston Peabody,1911,1910,1901–1913,seasonal,False,False,False,False,False,True,1,False,max_no_lex,413,12,0.029055690072639227
+legacy_005378,Felicia Hemans,1808,1800,1798–1836,seasonal,False,False,False,False,False,True,5,False,max_no_lex,413,12,0.029055690072639227
+legacy_007228,Sara Teasdale,1911,1910,1901–1913,seasonal,False,False,False,True,False,True,1,False,max_no_lex,413,12,0.029055690072639227
+legacy_002050,Paul Laurence Dunbar,1896,1890,1881–1900,seasonal,False,False,False,False,False,True,0,False,max_no_lex,413,12,0.029055690072639227
+legacy_000367,Walt Whitman,1855,1850,1837–1880,seasonal,False,False,False,False,False,False,0,False,missed_all,6973,12,0.001720923562311774
+legacy_001811,Oscar Wilde,1881,1880,1881–1900,seasonal,False,False,False,False,False,False,3,False,missed_all,6973,12,0.001720923562311774
+legacy_001491,Thomas Hardy,1898,1890,1881–1900,seasonal,False,False,False,False,False,False,0,False,missed_all,6973,12,0.001720923562311774
+legacy_002164,Paul Laurence Dunbar,1899,1890,1881–1900,seasonal,False,False,False,False,False,False,0,False,missed_all,6973,12,0.001720923562311774
+json_900030_0327,Henry Wadsworth Longfellow,1882,1880,1881–1900,seasonal,False,False,False,False,False,False,0,False,missed_all,6973,12,0.001720923562311774
+json_900027_0004,Edwin Arlington Robinson,1916,1910,1914–1929,seasonal,False,False,False,False,False,False,0,False,missed_all,6973,12,0.001720923562311774
+json_900009_0010,Rudyard Kipling,1890,1890,1881–1900,seasonal,False,False,False,False,False,False,0,False,missed_all,6973,12,0.001720923562311774
+legacy_000726,Walt Whitman,1855,1850,1837–1880,seasonal,False,False,False,False,False,False,0,False,missed_all,6973,12,0.001720923562311774
+legacy_003076,Rupert Brooke,1915,1910,1914–1929,seasonal,False,False,False,False,False,False,2,True,missed_all,6973,12,0.001720923562311774
+legacy_001342,Dante Gabriel Rossetti,1881,1880,1881–1900,seasonal,False,False,False,False,False,False,0,False,missed_all,6973,12,0.001720923562311774
+json_900002_1165,Emily Dickinson,1870,1870,1837–1880,seasonal,False,False,False,False,False,False,0,False,missed_all,6973,12,0.001720923562311774
+legacy_003921,Isaac Rosenberg,1922,1920,1914–1929,seasonal,False,False,False,False,False,False,0,False,missed_all,6973,12,0.001720923562311774
+legacy_000642,Walt Whitman,1855,1850,1837–1880,seasonal,False,False,False,False,True,True,7,False,wm_no_lex,183,12,0.06557377049180328
+legacy_002078,Paul Laurence Dunbar,1896,1890,1881–1900,seasonal,False,False,False,True,True,True,8,False,wm_no_lex,183,12,0.06557377049180328
+json_900017_0100,Edgar Lee Masters,1916,1910,1914–1929,seasonal,False,False,False,False,True,True,7,False,wm_no_lex,183,12,0.06557377049180328
+legacy_005715,Henry Timrod,1860,1860,1837–1880,seasonal,False,False,False,True,True,True,8,False,wm_no_lex,183,12,0.06557377049180328
+json_900006_0048,Robert Louis Stevenson,1918,1910,1914–1929,seasonal,False,False,True,True,True,True,1,True,wm_no_lex,183,12,0.06557377049180328
+legacy_000429,Walt Whitman,1855,1850,1837–1880,seasonal,False,False,False,True,True,True,1,False,wm_no_lex,183,12,0.06557377049180328
+legacy_001258,Dante Gabriel Rossetti,1881,1880,1881–1900,seasonal,False,False,False,False,True,True,2,False,wm_no_lex,183,12,0.06557377049180328
+legacy_003802,Claude McKay,1922,1920,1914–1929,seasonal,False,False,True,True,True,True,15,False,wm_no_lex,183,12,0.06557377049180328
+legacy_005945,Julia C. R. Dorr,1871,1870,1837–1880,seasonal,False,False,False,False,True,True,20,False,wm_no_lex,183,12,0.06557377049180328
+legacy_005398,Felicia Hemans,1808,1800,1798–1836,seasonal,False,False,False,False,True,True,16,False,wm_no_lex,183,12,0.06557377049180328
+legacy_005391,Felicia Hemans,1808,1800,1798–1836,seasonal,False,False,False,False,True,True,10,False,wm_no_lex,183,12,0.06557377049180328
+json_900021_0031,Edgar Lee Masters,1919,1910,1914–1929,seasonal,False,False,False,False,True,True,7,False,wm_no_lex,183,12,0.06557377049180328

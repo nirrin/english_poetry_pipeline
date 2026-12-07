@@ -1,0 +1,233 @@
+{"case_id": "891e409b4370f0ce", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E76343296151F\", \"EDA43D2F6C041\"]", "reason_codes": ""}
+{"case_id": "891e409b4370f0ce", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E76343296151F\", \"EDA43D2F6C041\"]", "reason_codes": ""}
+{"case_id": "891e409b4370f0ce", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E76343296151F\", \"EDA43D2F6C041\"]", "reason_codes": ""}
+{"case_id": "86b17dfd11b4e02f", "claim_id": "t001", "claim_type": "theme", "disposition": "invalid", "evidence_ids": "[\"legacy_006289:s0000\", \"legacy_006289:s0001\", \"legacy_006289:s0002\", \"legacy_006289:s0003\", \"legacy_006289:s0004\", \"legacy_006289:s0005\"]", "reason_codes": "invalid_evidence_or_rationale_or_duplicate_id"}
+{"case_id": "3ecd9abed8a889f9", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E33B6FCB82B20\", \"E2A971F6F230B\", \"E493517CF5BA8\"]", "reason_codes": ""}
+{"case_id": "3ecd9abed8a889f9", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E33B6FCB82B20\", \"E2A971F6F230B\"]", "reason_codes": ""}
+{"case_id": "3ecd9abed8a889f9", "claim_id": "symbolic_function_1", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E493517CF5BA8\"]", "reason_codes": ""}
+{"case_id": "3ecd9abed8a889f9", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E33B6FCB82B20\", \"E2A971F6F230B\", \"E493517CF5BA8\"]", "reason_codes": ""}
+{"case_id": "3d4efff9636d939e", "claim_id": "legacy_000143:t0001", "claim_type": "theme", "disposition": "invalid", "evidence_ids": "[\"legacy_000143:s0007\"]", "reason_codes": "invalid_evidence_or_rationale_or_duplicate_id"}
+{"case_id": "3d4efff9636d939e", "claim_id": "legacy_000143:t0001", "claim_type": "motif_theme_link", "disposition": "invalid", "evidence_ids": "[\"legacy_000143:s0007\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "f78ceba175c7dea1", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E68E5DA528F9D\", \"E1BE462597C67\"]", "reason_codes": ""}
+{"case_id": "f78ceba175c7dea1", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E68E5DA528F9D\", \"E1BE462597C67\"]", "reason_codes": ""}
+{"case_id": "c4d4064f4ee5010e", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E1ECE76520D67\", \"E985A694F582A\", \"E137A3E5C7D2B\"]", "reason_codes": ""}
+{"case_id": "c4d4064f4ee5010e", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E1ECE76520D67\", \"E985A694F582A\", \"E137A3E5C7D2B\"]", "reason_codes": ""}
+{"case_id": "4ef67bd21819f7e0", "claim_id": "theme_001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EE39B423D0E80\"]", "reason_codes": ""}
+{"case_id": "4ef67bd21819f7e0", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"EE39B423D0E80\"]", "reason_codes": ""}
+{"case_id": "4ef67bd21819f7e0", "claim_id": "theme_001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EE39B423D0E80\"]", "reason_codes": ""}
+{"case_id": "a0d8e712f6ac0846", "claim_id": "legacy_005580:t0001", "claim_type": "theme", "disposition": "invalid", "evidence_ids": "[\"legacy_005580:s0004\"]", "reason_codes": "invalid_evidence_or_rationale_or_duplicate_id"}
+{"case_id": "a0d8e712f6ac0846", "claim_id": "legacy_005580:t0001", "claim_type": "motif_theme_link", "disposition": "invalid", "evidence_ids": "[\"legacy_005580:s0004\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "06402863531a3889", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E419C9DC69E4B\"]", "reason_codes": ""}
+{"case_id": "06402863531a3889", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E419C9DC69E4B\"]", "reason_codes": ""}
+{"case_id": "e9f6a91afcd610f9", "claim_id": "vision_of_holy_grail", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EBE13587792B0\"]", "reason_codes": ""}
+{"case_id": "e9f6a91afcd610f9", "claim_id": "vision_of_holy_grail", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EBE13587792B0\"]", "reason_codes": ""}
+{"case_id": "a498471c7637fe54", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E23EF981CD43A\"]", "reason_codes": ""}
+{"case_id": "a498471c7637fe54", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E23EF981CD43A\"]", "reason_codes": ""}
+{"case_id": "43bae2cb01d13f44", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E0BCE0C2543B7\", \"E7DCAE9656AE0\", \"E16C2B8A9A178\", \"E1FB0EF44932D\", \"ECB13A451DAE8\", \"EBDEE846B1B62\", \"EEFF708D4F05F\"]", "reason_codes": ""}
+{"case_id": "43bae2cb01d13f44", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E0BCE0C2543B7\", \"E7DCAE9656AE0\", \"E16C2B8A9A178\", \"E1FB0EF44932D\", \"ECB13A451DAE8\", \"EBDEE846B1B62\", \"EEFF708D4F05F\"]", "reason_codes": ""}
+{"case_id": "43bae2cb01d13f44", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E0BCE0C2543B7\", \"E7DCAE9656AE0\", \"E16C2B8A9A178\", \"E1FB0EF44932D\", \"ECB13A451DAE8\", \"EBDEE846B1B62\", \"EEFF708D4F05F\"]", "reason_codes": ""}
+{"case_id": "084c03af76394b70", "claim_id": "theme_001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EBB83F1E53C6D\"]", "reason_codes": ""}
+{"case_id": "084c03af76394b70", "claim_id": "theme_001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EBB83F1E53C6D\"]", "reason_codes": ""}
+{"case_id": "9ec99e51fb3fa6da", "claim_id": "theme_001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EB4CA96270340\"]", "reason_codes": ""}
+{"case_id": "9ec99e51fb3fa6da", "claim_id": "theme_001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EB4CA96270340\"]", "reason_codes": ""}
+{"case_id": "f782a28d54a09c5f", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EE0E700D2A46B\", \"EFF3696C845D0\", \"E2B576EE91DC9\", \"EB033C5E2267B\", \"E6AF9C1984578\", \"EA27AE3378486\", \"E6CEFDEF81359\", \"E9ECB8B47DBF8\", \"EA5E7A00B35CD\", \"E6060D971BDD9\"]", "reason_codes": ""}
+{"case_id": "f782a28d54a09c5f", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EE0E700D2A46B\", \"EFF3696C845D0\", \"E2B576EE91DC9\", \"EB033C5E2267B\", \"E6AF9C1984578\", \"EA27AE3378486\", \"E6CEFDEF81359\", \"E9ECB8B47DBF8\", \"EA5E7A00B35CD\", \"E6060D971BDD9\"]", "reason_codes": ""}
+{"case_id": "5eb59b2089b9cb50", "claim_id": "T1", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E175A97E75D02\"]", "reason_codes": ""}
+{"case_id": "5eb59b2089b9cb50", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E175A97E75D02\"]", "reason_codes": ""}
+{"case_id": "5eb59b2089b9cb50", "claim_id": "T1", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E175A97E75D02\"]", "reason_codes": ""}
+{"case_id": "535b1af911304abf", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E79CBCB5B5B65\"]", "reason_codes": ""}
+{"case_id": "535b1af911304abf", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E79CBCB5B5B65\"]", "reason_codes": ""}
+{"case_id": "535b1af911304abf", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E79CBCB5B5B65\"]", "reason_codes": ""}
+{"case_id": "3046e22691ad584a", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EE2C14F395B58\", \"EAC1795B3208D\"]", "reason_codes": ""}
+{"case_id": "3046e22691ad584a", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EE2C14F395B58\", \"EAC1795B3208D\"]", "reason_codes": ""}
+{"case_id": "9a0a0a878f46462c", "claim_id": "theme_001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EF8F850E803F4\"]", "reason_codes": ""}
+{"case_id": "9a0a0a878f46462c", "claim_id": "theme_001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EF8F850E803F4\"]", "reason_codes": ""}
+{"case_id": "8ebbeeaab2f1ae5a", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E69A7C379F24E\"]", "reason_codes": ""}
+{"case_id": "8ebbeeaab2f1ae5a", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E69A7C379F24E\"]", "reason_codes": ""}
+{"case_id": "8ebbeeaab2f1ae5a", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E69A7C379F24E\"]", "reason_codes": ""}
+{"case_id": "65af47705391de05", "claim_id": "theme_001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"ECBBA6BE049CF\"]", "reason_codes": ""}
+{"case_id": "65af47705391de05", "claim_id": "theme_001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"ECBBA6BE049CF\"]", "reason_codes": ""}
+{"case_id": "dc659197bb844fa3", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E9E22EC4FE18F\"]", "reason_codes": ""}
+{"case_id": "dc659197bb844fa3", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "conditional", "evidence_ids": "[\"E9E22EC4FE18F\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "650843630655acbf", "claim_id": "legacy_001357:t0000", "claim_type": "theme", "disposition": "invalid", "evidence_ids": "[\"legacy_001357:s0000\", \"legacy_001357:s0001\", \"legacy_001357:s0002\", \"legacy_001357:s0003\", \"legacy_001357:s0004\", \"legacy_001357:s0005\", \"legacy_001357:s0006\", \"legacy_001357:s0007\"]", "reason_codes": "invalid_evidence_or_rationale_or_duplicate_id"}
+{"case_id": "4d8115231894443f", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E0E72809BF0C9\"]", "reason_codes": ""}
+{"case_id": "4d8115231894443f", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E0E72809BF0C9\"]", "reason_codes": ""}
+{"case_id": "4d8115231894443f", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E0E72809BF0C9\"]", "reason_codes": ""}
+{"case_id": "2d80a5f9be4a80c4", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E5C8EEC93EE5E\"]", "reason_codes": ""}
+{"case_id": "2d80a5f9be4a80c4", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E5C8EEC93EE5E\"]", "reason_codes": ""}
+{"case_id": "f6100b814b07ed08", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E63DE9680A9F4\"]", "reason_codes": ""}
+{"case_id": "f6100b814b07ed08", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "conditional", "evidence_ids": "[\"E63DE9680A9F4\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "a1f321df0eddb719", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E10EA293B9690\"]", "reason_codes": ""}
+{"case_id": "a1f321df0eddb719", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E10EA293B9690\"]", "reason_codes": ""}
+{"case_id": "a1f321df0eddb719", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E10EA293B9690\"]", "reason_codes": ""}
+{"case_id": "f8592500cb311ccf", "claim_id": "T1", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E50987E838A3B\", \"E5A85A4214A9F\"]", "reason_codes": ""}
+{"case_id": "f8592500cb311ccf", "claim_id": "T1", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E50987E838A3B\", \"E5A85A4214A9F\"]", "reason_codes": ""}
+{"case_id": "009b2da40fe90089", "claim_id": "T1", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E149054CF8D45\"]", "reason_codes": ""}
+{"case_id": "009b2da40fe90089", "claim_id": "T1", "claim_type": "motif_theme_link", "disposition": "conditional", "evidence_ids": "[\"E149054CF8D45\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "64fb4dd2449d98ae", "claim_id": "legacy_002969:t0000", "claim_type": "theme", "disposition": "invalid", "evidence_ids": "[\"legacy_002969:s0000\"]", "reason_codes": "invalid_evidence_or_rationale_or_duplicate_id"}
+{"case_id": "64fb4dd2449d98ae", "claim_id": "legacy_002969:t0000", "claim_type": "motif_theme_link", "disposition": "invalid", "evidence_ids": "[\"legacy_002969:s0000\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "79ae9b288dcecc08", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E2C379048F461\", \"E6C1685080AD1\"]", "reason_codes": ""}
+{"case_id": "79ae9b288dcecc08", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E2C379048F461\", \"E6C1685080AD1\"]", "reason_codes": ""}
+{"case_id": "e84058c1478ad61e", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E069EF5B82300\", \"E6CAAF454DA76\"]", "reason_codes": ""}
+{"case_id": "e84058c1478ad61e", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E069EF5B82300\", \"E6CAAF454DA76\"]", "reason_codes": ""}
+{"case_id": "e9134acea034e99c", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EE99493883E3C\"]", "reason_codes": ""}
+{"case_id": "e9134acea034e99c", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EE99493883E3C\"]", "reason_codes": ""}
+{"case_id": "b5ecc8f67a308205", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EDE3AE1DEA182\", \"EE538F25EFD96\", \"E7E1E33FC11B7\"]", "reason_codes": ""}
+{"case_id": "b5ecc8f67a308205", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"EDE3AE1DEA182\", \"EE538F25EFD96\", \"E7E1E33FC11B7\"]", "reason_codes": ""}
+{"case_id": "b5ecc8f67a308205", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EDE3AE1DEA182\", \"EE538F25EFD96\", \"E7E1E33FC11B7\"]", "reason_codes": ""}
+{"case_id": "07bcd390ff1768dd", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E08BB45B1C515\"]", "reason_codes": ""}
+{"case_id": "07bcd390ff1768dd", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "conditional", "evidence_ids": "[\"E08BB45B1C515\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "8a39adb12f3d8705", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E67F3743D2FF3\"]", "reason_codes": ""}
+{"case_id": "8a39adb12f3d8705", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E67F3743D2FF3\"]", "reason_codes": ""}
+{"case_id": "953567ef47f0e0e8", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E883CF8425F78\"]", "reason_codes": ""}
+{"case_id": "953567ef47f0e0e8", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "conditional", "evidence_ids": "[\"E883CF8425F78\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "9278f2341ae5a1fb", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E8E64C3C2EAC1\"]", "reason_codes": ""}
+{"case_id": "9278f2341ae5a1fb", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E8E64C3C2EAC1\"]", "reason_codes": ""}
+{"case_id": "a91a128a2cfccd43", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E620D677981E6\"]", "reason_codes": ""}
+{"case_id": "a91a128a2cfccd43", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E620D677981E6\"]", "reason_codes": ""}
+{"case_id": "5c5b84ed3a61a857", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EB1BC077CD028\"]", "reason_codes": ""}
+{"case_id": "5c5b84ed3a61a857", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EB1BC077CD028\"]", "reason_codes": ""}
+{"case_id": "5ceb1985334142c5", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E6C070565E056\", \"EC0B9165AD80D\"]", "reason_codes": ""}
+{"case_id": "5ceb1985334142c5", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "conditional", "evidence_ids": "[\"E6C070565E056\", \"EC0B9165AD80D\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "8ce8f6e7616addcc", "claim_id": "T1", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E41956553F886\"]", "reason_codes": ""}
+{"case_id": "8ce8f6e7616addcc", "claim_id": "T1", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E41956553F886\"]", "reason_codes": ""}
+{"case_id": "2264e3d811a19a76", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E39ACBC770738\", \"E951FD2DF7AC0\"]", "reason_codes": ""}
+{"case_id": "2264e3d811a19a76", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E39ACBC770738\", \"E951FD2DF7AC0\"]", "reason_codes": ""}
+{"case_id": "e415ed1ea88a39a3", "claim_id": "theme_001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"ECD1FE7A0F255\"]", "reason_codes": ""}
+{"case_id": "e415ed1ea88a39a3", "claim_id": "theme_001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"ECD1FE7A0F255\"]", "reason_codes": ""}
+{"case_id": "466e84499c1a91d0", "claim_id": "theme_001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EBCB0BEFFCF2E\"]", "reason_codes": ""}
+{"case_id": "466e84499c1a91d0", "claim_id": "theme_001", "claim_type": "motif_theme_link", "disposition": "conditional", "evidence_ids": "[\"EBCB0BEFFCF2E\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "f4a84312b5fdf431", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E9AB2D5406429\", \"E47868BF52F6C\"]", "reason_codes": ""}
+{"case_id": "f4a84312b5fdf431", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E9AB2D5406429\", \"E47868BF52F6C\"]", "reason_codes": ""}
+{"case_id": "f4a84312b5fdf431", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E9AB2D5406429\", \"E47868BF52F6C\"]", "reason_codes": ""}
+{"case_id": "793b3b696e193d2d", "claim_id": "theme_001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EAFCF808F605A\"]", "reason_codes": ""}
+{"case_id": "793b3b696e193d2d", "claim_id": "theme_001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EAFCF808F605A\"]", "reason_codes": ""}
+{"case_id": "95eab86cd34d0b28", "claim_id": "T1", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E930743668541\", \"E9BBC18885F39\", \"E2649E342536C\", \"E8C52B53899CA\", \"E18570A0CFF3A\", \"E0F8C81AB1224\", \"E13AFE627F51A\", \"E434D6933366E\"]", "reason_codes": ""}
+{"case_id": "95eab86cd34d0b28", "claim_id": "T1", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E930743668541\", \"E9BBC18885F39\", \"E2649E342536C\", \"E8C52B53899CA\", \"E18570A0CFF3A\", \"E0F8C81AB1224\", \"E13AFE627F51A\", \"E434D6933366E\"]", "reason_codes": ""}
+{"case_id": "8d8e596bd058ba02", "claim_id": "T1", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E6E2A3DF1F956\"]", "reason_codes": ""}
+{"case_id": "8d8e596bd058ba02", "claim_id": "T1", "claim_type": "motif_theme_link", "disposition": "conditional", "evidence_ids": "[\"E6E2A3DF1F956\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "7e964746a284bc01", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EAA8BA42FD671\"]", "reason_codes": ""}
+{"case_id": "7e964746a284bc01", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EAA8BA42FD671\"]", "reason_codes": ""}
+{"case_id": "462c7b1ce5b49416", "claim_id": "legacy_001829:t0001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EF6D33602921B\", \"E9D243F467D4A\", \"E9C1E517FAB6F\", \"ED1299182CDEB\", \"E0E02D988A490\", \"E0CE61DF77EF9\", \"E97F5A8A22037\"]", "reason_codes": ""}
+{"case_id": "462c7b1ce5b49416", "claim_id": "legacy_001829:t0001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EF6D33602921B\", \"E9D243F467D4A\", \"E9C1E517FAB6F\", \"ED1299182CDEB\", \"E0E02D988A490\", \"E0CE61DF77EF9\", \"E97F5A8A22037\"]", "reason_codes": ""}
+{"case_id": "0d9be24abd6209e8", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E9AD42CA9FF02\"]", "reason_codes": ""}
+{"case_id": "0d9be24abd6209e8", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E9AD42CA9FF02\"]", "reason_codes": ""}
+{"case_id": "df075fa60294457d", "claim_id": "summer_nostalgia", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EA014DB0A5F37\", \"E38F6C31D2765\"]", "reason_codes": ""}
+{"case_id": "df075fa60294457d", "claim_id": "summer_nostalgia", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EA014DB0A5F37\", \"E38F6C31D2765\"]", "reason_codes": ""}
+{"case_id": "b475fb02308d3c32", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E4738E7E92201\", \"ECDA89DFC9BBA\", \"EBBC545873013\", \"EB5D3E744C980\", \"EEE4401A7B48E\", \"ED5D954E3F694\", \"E375787EE7348\", \"E6FEAB4675DEF\", \"E4046A3E92922\", \"E22883D40D698\", \"ECB7F6D6B0894\"]", "reason_codes": ""}
+{"case_id": "b475fb02308d3c32", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E4738E7E92201\", \"ECDA89DFC9BBA\", \"EBBC545873013\", \"EB5D3E744C980\", \"EEE4401A7B48E\", \"ED5D954E3F694\", \"E375787EE7348\", \"E6FEAB4675DEF\", \"E4046A3E92922\", \"E22883D40D698\", \"ECB7F6D6B0894\"]", "reason_codes": ""}
+{"case_id": "02fe3114770c1ac2", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E86EC270B5C39\"]", "reason_codes": ""}
+{"case_id": "02fe3114770c1ac2", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "conditional", "evidence_ids": "[\"E86EC270B5C39\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "3df7da76d607a84f", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EB17CB1D41748\", \"E81691B4F2682\"]", "reason_codes": ""}
+{"case_id": "3df7da76d607a84f", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"EB17CB1D41748\", \"E81691B4F2682\"]", "reason_codes": ""}
+{"case_id": "3df7da76d607a84f", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EB17CB1D41748\", \"E81691B4F2682\"]", "reason_codes": ""}
+{"case_id": "c9a7236a566ea896", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"ED818D241A861\"]", "reason_codes": ""}
+{"case_id": "c9a7236a566ea896", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"ED818D241A861\"]", "reason_codes": ""}
+{"case_id": "7f9db462a0e28879", "claim_id": "legacy_003926:s0001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EA9675DB5D0B6\"]", "reason_codes": ""}
+{"case_id": "7f9db462a0e28879", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"EA9675DB5D0B6\"]", "reason_codes": ""}
+{"case_id": "7f9db462a0e28879", "claim_id": "legacy_003926:s0001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EA9675DB5D0B6\"]", "reason_codes": ""}
+{"case_id": "db70edbbde5f83ba", "claim_id": "self_completeness", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"ED48252565174\"]", "reason_codes": ""}
+{"case_id": "db70edbbde5f83ba", "claim_id": "self_completeness", "claim_type": "motif_theme_link", "disposition": "conditional", "evidence_ids": "[\"ED482525174\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "19eb970e515167e1", "claim_id": "context", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EDA5668D7446A\"]", "reason_codes": ""}
+{"case_id": "19eb970e515167e1", "claim_id": "context", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EDA5668D7446A\"]", "reason_codes": ""}
+{"case_id": "317a3d57f29fd2fc", "claim_id": "T12345", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E4381CA5A0ACB\"]", "reason_codes": ""}
+{"case_id": "317a3d57f29fd2fc", "claim_id": "T12345", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E4381CA5A0ACB\"]", "reason_codes": ""}
+{"case_id": "08b4778fd779c25e", "claim_id": "legacy_004297:t000", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EC18C5DE02A52\"]", "reason_codes": ""}
+{"case_id": "08b4778fd779c25e", "claim_id": "legacy_004297:t000", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EC18C5DE02A52\"]", "reason_codes": ""}
+{"case_id": "8b16549f396bd990", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EFC677BD69D9F\"]", "reason_codes": ""}
+{"case_id": "8b16549f396bd990", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EFC677BD69D9F\"]", "reason_codes": ""}
+{"case_id": "4d1f32eed7c7e8c8", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EECA5A1DC22B6\"]", "reason_codes": ""}
+{"case_id": "4d1f32eed7c7e8c8", "claim_id": "T002", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E23138D85D5D6\", \"E549E29B137C9\"]", "reason_codes": ""}
+{"case_id": "4d1f32eed7c7e8c8", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EECA5A1DC22B6\"]", "reason_codes": ""}
+{"case_id": "4d1f32eed7c7e8c8", "claim_id": "T002", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E23138D85D5D6\", \"E549E29B137C9\"]", "reason_codes": ""}
+{"case_id": "46e4f08ad9963987", "claim_id": "legacy_002306:t0000", "claim_type": "theme", "disposition": "invalid", "evidence_ids": "[\"legacy_002306:s0000\", \"legacy_002306:s0001\", \"legacy_002306:s0002\", \"legacy_002306:s0003\", \"legacy_002306:s0004\", \"legacy_002306:s0005\", \"legacy_002306:s0006\", \"legacy_002306:s0007\"]", "reason_codes": "invalid_evidence_or_rationale_or_duplicate_id"}
+{"case_id": "6a43b5562cd8a6f7", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EC6BF06BAA2B4\", \"E6FC871D41009\"]", "reason_codes": ""}
+{"case_id": "6a43b5562cd8a6f7", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EC6BF06BAA2B4\", \"E6FC871D41009\"]", "reason_codes": ""}
+{"case_id": "7e7cd38764178831", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EE630E4E6BC1D\", \"EE948E3559764\"]", "reason_codes": ""}
+{"case_id": "7e7cd38764178831", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EE630E4E6BC1D\", \"EE948E3559764\"]", "reason_codes": ""}
+{"case_id": "89d43d46ba83816b", "claim_id": "theme_001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EDADA3D7A0D2E\", \"E64911E3EDB26\", \"E64EB3AE233CF\"]", "reason_codes": ""}
+{"case_id": "89d43d46ba83816b", "claim_id": "theme_001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EDADA3D7A0D2E\", \"E64911E3EDB26\", \"E64EB3AE233CF\"]", "reason_codes": ""}
+{"case_id": "5057bd29d7b27bb1", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E0BD188A138BC\", \"ED2AF8C0317A5\", \"EF7551BE87A13\", \"E0E7F782E4F7E\", \"E4D43FF6B3E65\", \"EC7E03158A1EA\", \"E9DAEC1C25BA0\"]", "reason_codes": ""}
+{"case_id": "5057bd29d7b27bb1", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E0BD188A138BC\", \"ED2AF8C0317A5\", \"EF7551BE87A13\", \"E0E7F782E4F7E\", \"E4D43FF6B3E65\", \"EC7E03158A1EA\", \"E9DAEC1C25BA0\"]", "reason_codes": ""}
+{"case_id": "b62642f36aad2267", "claim_id": "legacy_005367:t0001", "claim_type": "theme", "disposition": "invalid", "evidence_ids": "[\"legacy_005367:s0023\"]", "reason_codes": "invalid_evidence_or_rationale_or_duplicate_id"}
+{"case_id": "b62642f36aad2267", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "invalid", "evidence_ids": "[\"legacy_005367:s0023\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "b62642f36aad2267", "claim_id": "legacy_005367:t0001", "claim_type": "motif_theme_link", "disposition": "invalid", "evidence_ids": "[\"legacy_005367:s0023\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "fc3778b7a014c389", "claim_id": "legacy_005156:t0000", "claim_type": "theme", "disposition": "invalid", "evidence_ids": "[\"legacy_005156:s0000\", \"legacy_005156:s0001\", \"legacy_005156:s0002\", \"legacy_005156:s0003\", \"legacy_005156:s0004\", \"legacy_005156:s0005\", \"legacy_005156:s0006\", \"legacy_005156:s0007\", \"legacy_005156:s0008\", \"legacy_005156:s0009\", \"legacy_005156:s0010\", \"legacy_005156:s0011\", \"legacy_005156:s0012\", \"legacy_005156:s0013\"]", "reason_codes": "invalid_evidence_or_rationale_or_duplicate_id"}
+{"case_id": "7477321a9725832c", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E4BD32ED18524\", \"EB4F747A9A987\"]", "reason_codes": ""}
+{"case_id": "7477321a9725832c", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E4BD32ED18524\", \"EB4F747A9A987\"]", "reason_codes": ""}
+{"case_id": "7477321a9725832c", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E4BD32ED18524\", \"EB4F747A9A987\"]", "reason_codes": ""}
+{"case_id": "57e1fdcd743d4265", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E1AFBEBE49397\", \"EB47B8C5B212E\"]", "reason_codes": ""}
+{"case_id": "57e1fdcd743d4265", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E1AFBEBE49397\", \"EB47B8C5B212E\"]", "reason_codes": ""}
+{"case_id": "57e1fdcd743d4265", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E1AFBEBE49397\", \"EB47B8C5B212E\"]", "reason_codes": ""}
+{"case_id": "55744d204573defa", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E3A963285E787\", \"EA0FA306059CC\"]", "reason_codes": ""}
+{"case_id": "55744d204573defa", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E3A963285E787\", \"EA0FA306059CC\"]", "reason_codes": ""}
+{"case_id": "7a1415d8fc75734e", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E992AFBDE6BFE\"]", "reason_codes": ""}
+{"case_id": "7a1415d8fc75734e", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E992AFBDE6BFE\"]", "reason_codes": ""}
+{"case_id": "7a1415d8fc75734e", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E992AFBDE6BFE\"]", "reason_codes": ""}
+{"case_id": "17854119fba69b39", "claim_id": "theme_0001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EFAFE3AC536C7\", \"ECDE23803C18E\"]", "reason_codes": ""}
+{"case_id": "17854119fba69b39", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"ECDE23803C18E\"]", "reason_codes": ""}
+{"case_id": "17854119fba69b39", "claim_id": "theme_0001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EFAFE3AC536C7\", \"ECDE23803C18E\"]", "reason_codes": ""}
+{"case_id": "35b6ef176aca585f", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EF2F0597F8A1E\"]", "reason_codes": ""}
+{"case_id": "35b6ef176aca585f", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"EF2F0597F8A1E\"]", "reason_codes": ""}
+{"case_id": "35b6ef176aca585f", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EF2F0597F8A1E\"]", "reason_codes": ""}
+{"case_id": "64b1cb8ccd3889c9", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EBC52A7AB2406\"]", "reason_codes": ""}
+{"case_id": "64b1cb8ccd3889c9", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"EBC52A7AB2406\"]", "reason_codes": ""}
+{"case_id": "64b1cb8ccd3889c9", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EBC52A7AB2406\"]", "reason_codes": ""}
+{"case_id": "17646a8aaf9da0d5", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E44DC9961E8C5\", \"E43FD86C82E68\"]", "reason_codes": ""}
+{"case_id": "17646a8aaf9da0d5", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E44DC9961E8C5\", \"E43FD86C82E68\"]", "reason_codes": ""}
+{"case_id": "76ffd8bbf0133370", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E21248ED939D1\"]", "reason_codes": ""}
+{"case_id": "76ffd8bbf0133370", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E21248ED939D1\"]", "reason_codes": ""}
+{"case_id": "76ffd8bbf0133370", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E21248ED939D1\"]", "reason_codes": ""}
+{"case_id": "82f2f285c6742b4c", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E27C5E6F058C8\", \"E3E19E3EE2A99\"]", "reason_codes": ""}
+{"case_id": "82f2f285c6742b4c", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E27C5E6F058C8\", \"E3E19E3EE2A99\"]", "reason_codes": ""}
+{"case_id": "82f2f285c6742b4c", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E27C5E6F058C8\", \"E3E19E3EE2A99\"]", "reason_codes": ""}
+{"case_id": "f0ec56d30498c478", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E0D5AE4E08A7D\"]", "reason_codes": ""}
+{"case_id": "f0ec56d30498c478", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E0D5AE4E08A7D\"]", "reason_codes": ""}
+{"case_id": "7e1e53f65597729b", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E3703B4F42984\"]", "reason_codes": ""}
+{"case_id": "7e1e53f65597729b", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E3703B4F42984\"]", "reason_codes": ""}
+{"case_id": "3cccf35ba2915c1c", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E26567F093E2C\", \"E205E70E2AB75\", \"E5A5B7CBF721C\"]", "reason_codes": ""}
+{"case_id": "3cccf35ba2915c1c", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E26567F093E2C\", \"E205E70E2AB75\", \"E5A5B7CBF721C\"]", "reason_codes": ""}
+{"case_id": "3d45330f45a1d8d5", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E5100DB30334F\"]", "reason_codes": ""}
+{"case_id": "3d45330f45a1d8d5", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E5100DB30334F\"]", "reason_codes": ""}
+{"case_id": "3d45330f45a1d8d5", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E5100DB30334F\"]", "reason_codes": ""}
+{"case_id": "651ffbe5cc7a82c1", "claim_id": "T1", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E1CE254CFF5FA\"]", "reason_codes": ""}
+{"case_id": "651ffbe5cc7a82c1", "claim_id": "T1", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E1CE254CFF5FA\"]", "reason_codes": ""}
+{"case_id": "70f0102bdb2bd5ca", "claim_id": "t001", "claim_type": "theme", "disposition": "invalid", "evidence_ids": "[\"json_900016_0010:s0000\", \"json_900016_0010:s0001\"]", "reason_codes": "invalid_evidence_or_rationale_or_duplicate_id"}
+{"case_id": "70f0102bdb2bd5ca", "claim_id": "t001", "claim_type": "motif_theme_link", "disposition": "invalid", "evidence_ids": "[\"json_900016_0010:s0000\", \"json_900016_0010:s0001\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "99e5a154273e01c1", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E5763BC1D1B2A\", \"E0649C50A9069\", \"EFE7D3EBD14A3\", \"EAB4BE7331B02\"]", "reason_codes": ""}
+{"case_id": "99e5a154273e01c1", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E5763BC1D1B2A\", \"E0649C50A9069\", \"EFE7D3EBD14A3\", \"EAB4BE7331B02\"]", "reason_codes": ""}
+{"case_id": "33a79a9696f4e24d", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E8861A0990262\", \"E621A227D516B\", \"E1129B855201B\", \"ECA33EB022DF0\"]", "reason_codes": ""}
+{"case_id": "33a79a9696f4e24d", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E8861A0990262\", \"E621A227D516B\", \"E1129B855201B\", \"ECA33EB022DF0\"]", "reason_codes": ""}
+{"case_id": "33a79a9696f4e24d", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E8861A0990262\", \"E621A227D516B\", \"E1129B855201B\", \"ECA33EB022DF0\"]", "reason_codes": ""}
+{"case_id": "bc14f483d853a7a1", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E02537B8ADCFF\"]", "reason_codes": ""}
+{"case_id": "bc14f483d853a7a1", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E02537B8ADCFF\"]", "reason_codes": ""}
+{"case_id": "91aa0a1f4ae579c9", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E6BD30CE29AEE\"]", "reason_codes": ""}
+{"case_id": "91aa0a1f4ae579c9", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "conditional", "evidence_ids": "[\"E6BD30CE29AEE\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "6a762c7a8ecac500", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EDEAE1204CF3D\"]", "reason_codes": ""}
+{"case_id": "6a762c7a8ecac500", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "conditional", "evidence_ids": "[\"EDEAE1204CF3D\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "9df1d33258f12a52", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EB4E63B61089A\"]", "reason_codes": ""}
+{"case_id": "9df1d33258f12a52", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EB4E63B61089A\"]", "reason_codes": ""}
+{"case_id": "413bce781413552d", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E01F4D6C0F0B8\", \"E7DEC5B7396BB\"]", "reason_codes": ""}
+{"case_id": "413bce781413552d", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E01F4D6C0F0B8\"]", "reason_codes": ""}
+{"case_id": "413bce781413552d", "claim_id": "symbolic_function_1", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E7DEC5B7396BB\"]", "reason_codes": ""}
+{"case_id": "413bce781413552d", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E01F4D6C0F0B8\", \"E7DEC5B7396BB\"]", "reason_codes": ""}
+{"case_id": "6e9af6fdb505fcfd", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E2F717308AC7B\"]", "reason_codes": ""}
+{"case_id": "6e9af6fdb505fcfd", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"E2F717308AC7B\"]", "reason_codes": ""}
+{"case_id": "484f3e20a048fa6f", "claim_id": "theme_001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EE3418E8F0487\", \"EAD34B1A4E13D\"]", "reason_codes": ""}
+{"case_id": "484f3e20a048fa6f", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"EE3418E8F0487\", \"EAD34B1A4E13D\"]", "reason_codes": ""}
+{"case_id": "484f3e20a048fa6f", "claim_id": "theme_001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EE3418E8F0487\", \"EAD34B1A4E13D\"]", "reason_codes": ""}
+{"case_id": "e2c60bf5f07877e5", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"ED01F63ECFD61\"]", "reason_codes": ""}
+{"case_id": "e2c60bf5f07877e5", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E397A6AE2C2A5\"]", "reason_codes": ""}
+{"case_id": "e2c60bf5f07877e5", "claim_id": "symbolic_function_1", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"ED01F63ECFD61\"]", "reason_codes": ""}
+{"case_id": "e2c60bf5f07877e5", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"ED01F63ECFD61\"]", "reason_codes": ""}
+{"case_id": "8b01ed636f61a401", "claim_id": "json_900017_0165:s0003", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"ED9127166F0F6\"]", "reason_codes": ""}
+{"case_id": "8b01ed636f61a401", "claim_id": "json_900017_0165:s0003", "claim_type": "motif_theme_link", "disposition": "conditional", "evidence_ids": "[\"ED9127166F0F6\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "171948d06c2bdb98", "claim_id": "T75705A60792C", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"E75705A60792C\"]", "reason_codes": ""}
+{"case_id": "171948d06c2bdb98", "claim_id": "symbolic_function_0", "claim_type": "symbolic_function", "disposition": "admitted", "evidence_ids": "[\"E75705A60792C\"]", "reason_codes": ""}
+{"case_id": "171948d06c2bdb98", "claim_id": "T75705A60792C", "claim_type": "motif_theme_link", "disposition": "invalid", "evidence_ids": "[\"E75705A660792C\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "1f8237b38473694e", "claim_id": "T001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EDA8F4DD8FC07\", \"E158636DDC61C\", \"E161987536F38\", \"EC00C11D44EAF\"]", "reason_codes": ""}
+{"case_id": "1f8237b38473694e", "claim_id": "T001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"EDA8F4DD8FC07\", \"E158636DDC61C\", \"E161987536F38\", \"EC00C11D44EAF\"]", "reason_codes": ""}
+{"case_id": "a7ef42eb53fcafd5", "claim_id": "theme_silence", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"EA25D096D1244\"]", "reason_codes": ""}
+{"case_id": "a7ef42eb53fcafd5", "claim_id": "theme_silence", "claim_type": "motif_theme_link", "disposition": "conditional", "evidence_ids": "[\"EA25D096D1244\"]", "reason_codes": "failed_dependency_or_evidence_or_fields"}
+{"case_id": "b5e5b02eccc6cf87", "claim_id": "legacy_007437:t0001", "claim_type": "theme", "disposition": "admitted", "evidence_ids": "[\"ED3B57580071E\", \"EEAF9A15B64F1\"]", "reason_codes": ""}
+{"case_id": "b5e5b02eccc6cf87", "claim_id": "legacy_007437:t0001", "claim_type": "motif_theme_link", "disposition": "admitted", "evidence_ids": "[\"ED3B57580071E\", \"EEAF9A15B64F1\"]", "reason_codes": ""}

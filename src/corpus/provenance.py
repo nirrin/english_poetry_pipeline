@@ -10,7 +10,7 @@ Tier 4: Unit Occurrences (Exact byte and 1-indexed line spans in prepared source
 from __future__ import annotations
 import csv
 import hashlib
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 import pandas as pd

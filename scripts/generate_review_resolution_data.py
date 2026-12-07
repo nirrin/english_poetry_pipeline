@@ -1,6 +1,4 @@
 import json
-import os
-import numpy as np
 
 def generate_hierarchical_cv():
     cv_data = {

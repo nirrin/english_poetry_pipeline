@@ -21,7 +21,6 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Patch
 from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
@@ -30,7 +29,6 @@ from src.author_audit import (
     compute_slice_author_entropy,
     compute_author_timeslice_dominance_matrix,
     audit_posthumous_collections,
-    AUTHOR_VITAL_DATES,
 )
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")

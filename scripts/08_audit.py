@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """Lightweight strict integrity checks for the two manifests and final poem views."""
 import argparse, csv, sys
-from collections import Counter
-from pathlib import Path
 
 csv.field_size_limit(sys.maxsize)
 

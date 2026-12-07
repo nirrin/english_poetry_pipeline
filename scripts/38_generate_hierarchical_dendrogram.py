@@ -10,17 +10,14 @@ Generates publication-grade Hierarchical Dendrogram visualizations for the Engli
 - Outputs high-resolution 300 DPI PNG and scalable vector SVG.
 """
 
-import html
 import logging
 from pathlib import Path
 from typing import Dict, List, Tuple
 
 import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
-from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
-from scipy.cluster.hierarchy import dendrogram, linkage, fcluster
+from scipy.cluster.hierarchy import dendrogram, linkage
 from scipy.spatial.distance import squareform
 from sklearn.metrics.pairwise import cosine_distances
 

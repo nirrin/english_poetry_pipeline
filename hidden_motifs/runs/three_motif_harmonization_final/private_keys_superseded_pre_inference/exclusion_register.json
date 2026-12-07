@@ -1,0 +1,37 @@
+{
+  "excluded_known_poem_ids_n": 124,
+  "excluded_known_text_hashes_n": 124,
+  "sources": [
+    {
+      "path": "motif_expansion/05_contextual_pilot/pilot_key.csv",
+      "rows": 100,
+      "sha256": "209172b6b1168947928a6bb01a25e4d7269d3f55a0cca4aea396997a2440f76f"
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_001/03_retrieval/contextual_validation/human_review_sample_key.csv",
+      "rows": 24,
+      "sha256": "dd116004db25cc21e3953b3a5aa0400be9df5889cd403babc492eba619f73187"
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_002/01_human_review/locked/human_review_sample_key.csv",
+      "rows": 24,
+      "sha256": "dd116004db25cc21e3953b3a5aa0400be9df5889cd403babc492eba619f73187"
+    },
+    {
+      "path": "motif_expansion/05_contextual_pilot/pilot_blind.csv",
+      "rows": 100,
+      "sha256": "99a5b40402ec10fd1c5b4184de0be2894c0849df464785701f5facd0f51a26ed"
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_001/03_retrieval/contextual_validation/human_review_blind.csv",
+      "rows": 24,
+      "sha256": "b0db66d1ec843f269c0086311814326ece5f7acd6862a733e4b11b641c32cf43"
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_002/01_human_review/private_blind/human_review_blind.csv",
+      "rows": 24,
+      "sha256": "b0db66d1ec843f269c0086311814326ece5f7acd6862a733e4b11b641c32cf43"
+    }
+  ],
+  "individual_keys_private": true
+}

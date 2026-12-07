@@ -1,0 +1,15 @@
+family,stratum,target,pool_n,initial_selected,shortfall,actual_selected_including_redistribution
+bells,lexical_and_weighted_mean_agreement,8,9,8,0,9
+bells,lexical_only,16,963,16,0,18
+bells,affinity_only,12,22,12,0,14
+bells,maximum_only,12,91,12,0,14
+bells,adjusted_affinity_only,12,2,2,10,2
+bells,high_general_affinity,10,977,10,0,12
+bells,missed_by_all_controls,10,10042,10,0,11
+flowers,lexical_and_weighted_mean_agreement,8,274,8,0,8
+flowers,lexical_only,16,3410,16,0,16
+flowers,affinity_only,12,162,12,0,12
+flowers,maximum_only,12,310,12,0,12
+flowers,adjusted_affinity_only,12,96,12,0,12
+flowers,high_general_affinity,10,323,10,0,10
+flowers,missed_by_all_controls,10,7451,10,0,10

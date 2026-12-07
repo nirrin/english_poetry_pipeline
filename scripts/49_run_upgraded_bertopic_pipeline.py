@@ -19,7 +19,7 @@ import json
 import logging
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Dict, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -35,7 +35,6 @@ from src.author_audit import (
 from src.chunking import (
     analyze_corpus_lengths,
     build_chunked_corpus,
-    count_words,
     reaggregate_chunks_to_poems,
 )
 from src.clustering import (
@@ -47,14 +46,12 @@ from src.diachronic import run_diachronic_analysis
 from src.preprocessing import (
     ARCHAIC_STOPWORDS,
     PARATEXT_STOPWORDS,
-    build_clean_vectorizer,
     get_combined_stopwords,
     inspect_top_frequent_vocabulary,
     track_a_normalize_for_jina,
     track_b_lemmatize_for_ctfidf,
 )
 from src.taxonomy_sync import (
-    build_qwen_inspection_prompt,
     export_taxonomy_master_json,
     generate_grounded_title_from_evidence,
     most_common_surface,

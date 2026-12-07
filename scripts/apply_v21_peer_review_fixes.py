@@ -22,16 +22,13 @@ Comprehensive resolution of Topic Discovery Peer Review findings (v21):
 
 from __future__ import annotations
 
-import csv
 import hashlib
 import json
 import logging
 from pathlib import Path
 import re
-import shutil
 import zipfile
 import pandas as pd
-import numpy as np
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("v21_fixes")

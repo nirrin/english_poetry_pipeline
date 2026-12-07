@@ -1,0 +1,127 @@
+poem_id,family,evidence_id,segment_id,role,old_status,new_status,original_quote,canonical_quote,start_char,end_char,match_count,source_segment_sha256,source_text_sha256,literary_status
+legacy_001554,bells,E1,legacy_001554:s0004,motif_presence,not_found,whitespace_recovered,"Hear the sledges with the bells— Silver bells! What a world of merriment their melody foretells! How they tinkle, tinkle, tinkle, In the icy air of night!","Hear the sledges with the bells—
+                  Silver bells!
+  What a world of merriment their melody foretells!
+          How they tinkle, tinkle, tinkle,
+              In the icy air of night!",70,268,1,3e2e3aaf9e6375c5e527115745d1e6407c8d058e3412fad29d35c1d788e383af,34041ba87ae57eff7170c0f663c6799d6fb13daefb07dadf38f5db0dd4ca3b73,not_independently_adjudicated
+legacy_001554,bells,E2,legacy_001554:s0006,motif_presence,not_found,whitespace_recovered,"Hear the mellow wedding bells, Golden bells! What a world of happiness their harmony foretells!","Hear the mellow wedding bells,
+                Golden bells!
+  What a world of happiness their harmony foretells!",677,790,1,550ee8305a175f711b757a21d082336d8f822f2227cba0fd5facf096d5a9143b,34041ba87ae57eff7170c0f663c6799d6fb13daefb07dadf38f5db0dd4ca3b73,not_independently_adjudicated
+legacy_001554,bells,E3,legacy_001554:s0009,motif_presence,not_found,whitespace_recovered,Hear the loud alarum bells— Brazen bells! What a tale of terror now their turbulency tells!,"Hear the loud alarum bells—
+                Brazen bells!
+  What a tale of terror now their turbulency tells!",1533,1642,1,6b44e5637d07472bdc25d8f3f323f6e8a2a422993633c536b01f9ad8f1a2c356,34041ba87ae57eff7170c0f663c6799d6fb13daefb07dadf38f5db0dd4ca3b73,not_independently_adjudicated
+json_900030_0066,bells,E1,json_900030_0066:s0001,motif_presence,verified,exact,Echoed far o'er the fields came the roll of drums from the churchyard.,Echoed far o'er the fields came the roll of drums from the churchyard.,908,978,1,63909722dbe22edc7201abb28969c5ade9e3e010f32d83d8c0d0008638f89d78,e8a1b46ab6433f611b4e6fad76c56d4bc2bec5512a6c68f644d81d0afd98a522,not_independently_adjudicated
+json_900030_0066,bells,E2,json_900030_0066:s0004,function_context,verified,exact,"Benedicite!"" murmured the priest, in tones of compassion.","Benedicite!"" murmured the priest, in tones of compassion.",5278,5335,1,3f68088719b95c5f9878d011b8bffd56cf78a64eb87a178082353de64413421e,e8a1b46ab6433f611b4e6fad76c56d4bc2bec5512a6c68f644d81d0afd98a522,not_independently_adjudicated
+json_900030_0066,bells,E3,json_900030_0066:s0006,function_context,verified,exact,"Then rose a sound of dread, such as startles the sleeping encampments","Then rose a sound of dread, such as startles the sleeping encampments",6941,7010,1,b7bb5111e2c00d7433ca021c13ee5bdabec627ce780543bcc3d7ba42fe34cb32,e8a1b46ab6433f611b4e6fad76c56d4bc2bec5512a6c68f644d81d0afd98a522,not_independently_adjudicated
+legacy_005672,bells,E1,legacy_005672:s0001,motif_presence,not_found,whitespace_recovered,"When the bells rang in the Christmas morn, It scarcely seemed a sin to say That they rang because that babe was born, Not less than for the sacred day.","When the bells rang in the Christmas morn,
+     It scarcely seemed a sin to say
+     That they rang because that babe was born,
+     Not less than for the sacred day.",933,1099,1,e1d81a26104755594a34851dccde367f742bec3e0403e93bfffddcdfcd32c148,e1b31d0a2fd5e96760b5c0f6641dcc9a94fe6bd86530cfa6a236e2a89bbb6451,not_independently_adjudicated
+legacy_006726,bells,E1,legacy_006726:s0001,motif_presence,not_found,whitespace_recovered,"Soon with hollow stroke and knell, Thou shalt count the palace bell, Calling that the hour is here.","Soon with hollow stroke and knell,
+    Thou shalt count the palace bell,
+        Calling that the hour is here.",195,306,1,a2a821d90f005579703d276678bb94a5064e508e4b9bba074b0d97ca9d2bd104,b43b7f90ced576efef53b1329d80c8f2c0a4673c85f630ff49500658a64c0225,not_independently_adjudicated
+legacy_006726,bells,E2,legacy_006726:s0012,motif_presence,not_found,whitespace_recovered,"Where the sound of sin and riot Broke upon the night's dim quiet, And the solemn bells hung nigh it Echoed from their looming towers;","Where the sound of sin and riot
+    Broke upon the night's dim quiet,
+    And the solemn bells hung nigh it
+        Echoed from their looming towers;",3138,3287,1,b6692bfc95c457d50c5599fc421a640056ef3bd816c415e6c6b6fdcfade4db27,b43b7f90ced576efef53b1329d80c8f2c0a4673c85f630ff49500658a64c0225,not_independently_adjudicated
+legacy_006726,bells,E3,legacy_006726:s0023,motif_presence,not_found,whitespace_recovered,But when bells at midnight sound Thou must rise and come with me.,"But when bells at midnight sound
+        Thou must rise and come with me.",6483,6556,1,1ada41e9b7b833a997023aad7902973f1a82f5c82c59ffd15c2b9a84c9387b3e,b43b7f90ced576efef53b1329d80c8f2c0a4673c85f630ff49500658a64c0225,not_independently_adjudicated
+legacy_008218,bells,E1,legacy_008218:s0012,motif_presence,verified,exact,chanting priest and clanging bell,chanting priest and clanging bell,2273,2306,1,05daadafed04e5e5f9619258e59c078a4ebf2ed1d3f4d67cb74319e985579233,42763609b8ddf34accc2926da9077d97e8fc0cefbda03548756dc1ba5cbe95da,not_independently_adjudicated
+legacy_008218,bells,E2,legacy_008218:s0013,motif_presence,not_found,not_found,clanging bell,,,,0,45d40fbc08a7908055aed5f60e87379ddbda96a72bfda10a0fbcdc6b6b41491b,42763609b8ddf34accc2926da9077d97e8fc0cefbda03548756dc1ba5cbe95da,not_independently_adjudicated
+legacy_005889,bells,E1,legacy_005889:s0001,motif_presence,not_found,whitespace_recovered,"Ring soft and low, ring loud and clear, Ye chiming bells that swing on high!","Ring soft and low, ring loud and clear,
+      Ye chiming bells that swing on high!",92,174,1,3a930942130b29b2f24d7aadfa9bb8f60a1d8af1c4bc5ae1e545800251e86ed7,e1f7d25e1b7381cd6f0b926e9301e6304c29c821baea1b285ecf3666e210adc4,not_independently_adjudicated
+legacy_005889,bells,E2,legacy_005889:s0004,motif_presence,not_found,whitespace_recovered,"Hark! how the jubilant voices ring! Lo! as we stand in the shadow here, While far above us the gay bells swing, I catch the gleam of a happy tear!","Hark! how the jubilant voices ring!
+      Lo! as we stand in the shadow here,
+    While far above us the gay bells swing,
+      I catch the gleam of a happy tear!",1236,1398,1,7b5c1869c639743ac583c64a61dda14c3524099b1cb0c0accc9d4cd034960853,e1f7d25e1b7381cd6f0b926e9301e6304c29c821baea1b285ecf3666e210adc4,not_independently_adjudicated
+legacy_005889,bells,E3,legacy_005889:s0002,motif_presence,not_found,whitespace_recovered,"She comes! she comes! The happy bells With joyous clamor fill the air, While the great organ dies and swells, Soaring to trembling heights of prayer!","She comes! she comes! The happy bells
+      With joyous clamor fill the air,
+    While the great organ dies and swells,
+      Soaring to trembling heights of prayer!",367,532,1,37bb9939be4e01ad5c3e726cf6c66c55a209448d1fe078d159ccaf3e734fd0c2,e1f7d25e1b7381cd6f0b926e9301e6304c29c821baea1b285ecf3666e210adc4,not_independently_adjudicated
+legacy_008247,bells,E1,legacy_008247:s0004,motif_presence,verified,exact,With taper and bell;,With taper and bell;,1305,1325,1,87733d302c4ee044edb447f2efb3fb1eac5475c934cd0a9b829ddace261a4690,529f8780544cfff835015a5131c649cc2d526a0de657043b540327473ab567ad,not_independently_adjudicated
+legacy_008247,bells,E2,legacy_008247:s0011,function_context,not_found,whitespace_recovered,While the walls of thy castle Yet spouted with flame.,"While the walls of thy castle
+     Yet spouted with flame.",3056,3114,1,ac99f260688c66cd54735522de7d971aea5188a78ba35e8a3249f5e2b492d20e,529f8780544cfff835015a5131c649cc2d526a0de657043b540327473ab567ad,not_independently_adjudicated
+legacy_008247,bells,E3,legacy_008247:s0013,function_context,not_found,whitespace_recovered,"Half-veiled in the smoke-cloud, Her hand grasped thy pennon, While her dark tresses swayed In the hot breath of cannon!","Half-veiled in the smoke-cloud,
+     Her hand grasped thy pennon,
+     While her dark tresses swayed
+     In the hot breath of cannon!",3358,3492,1,70cb2a6a9db23df43c638427aa791a2941be773e33b3a91bf1dddf3061092eb6,529f8780544cfff835015a5131c649cc2d526a0de657043b540327473ab567ad,not_independently_adjudicated
+json_900030_0020,bells,E1,json_900030_0020:s0002,motif_presence,not_found,whitespace_recovered,"You can hear him swing his heavy sledge, With measured beat and slow, Like a sexton ringing the village bell, When the evening sun is low.","You can hear him swing his heavy sledge,
+  With measured beat and slow,
+Like a sexton ringing the village bell,
+  When the evening sun is low.",459,601,1,3535e68d6e300004d115e9aba5b8e650db2213656d2904123763bd5438954579,bce2d8efa78a621d2bceebc6dea3ba6c53faea5207a493403696eee44f794eb8,not_independently_adjudicated
+json_900030_0020,bells,E2,json_900030_0020:s0003,function_context,not_found,whitespace_recovered,"And children coming home from school Look in at the open door; They love to see the flaming forge, And bear the bellows roar, And catch the burning sparks that fly Like chaff from a threshing-floor.","And children coming home from school
+  Look in at the open door;
+They love to see the flaming forge,
+  And bear the bellows roar,
+And catch the burning sparks that fly
+  Like chaff from a threshing-floor.",603,807,1,e338f5a6903707e3ba1ecf26e412cd2ab644316a35d999d9cea95ececd692ba0,bce2d8efa78a621d2bceebc6dea3ba6c53faea5207a493403696eee44f794eb8,not_independently_adjudicated
+legacy_005308,bells,E1,legacy_005308:s0003,motif_presence,verified,exact,_This_ was their language.,_This_ was their language.,1053,1079,1,f732124e27390898bf8476c23b41c227613d70ac53c9b4b9c8df32dc20ff81b3,c432e3336718c7b8a0a50025a810f1ed97d69776ce4f6a493858eba3763589a4,not_independently_adjudicated
+legacy_005308,bells,E2,legacy_005308:s0011,motif_presence,not_found,whitespace_recovered,"Thus flow’d the death-chant on; while mournfully
+Low winds and waves made answer, and the tones
+Buried in rocks along the Grecian stream--","Thus flow’d the death-chant on; while mournfully
+    Low winds and waves made answer, and the tones
+    Buried in rocks along the Grecian stream--",2293,2439,1,4b9bfb1e6c6447f1548fa803c39790a8b395cd186e123464c3546915479ee0e2,c432e3336718c7b8a0a50025a810f1ed97d69776ce4f6a493858eba3763589a4,not_independently_adjudicated
+legacy_005308,bells,E3,legacy_005308:s0011,motif_presence,verified,exact,_Farewell! farewell!_,_Farewell! farewell!_,2565,2586,1,4b9bfb1e6c6447f1548fa803c39790a8b395cd186e123464c3546915479ee0e2,c432e3336718c7b8a0a50025a810f1ed97d69776ce4f6a493858eba3763589a4,not_independently_adjudicated
+legacy_005356,bells,E1,legacy_005356:s0002,ambiguity,not_found,whitespace_recovered,"Hark! how the flood
+Of the rich organ-harmony bears up
+Their voice on its high waves!--a mighty burst!
+A forest-sounding music!","Hark! how the flood
+    Of the rich organ-harmony bears up
+    Their voice on its high waves!--a mighty burst!
+    A forest-sounding music!",1793,1932,1,eef838b43ef347dd8fcd3767ae9effe3e7c04ffb10b954c5b5d3df0460f2ae03,7ee101070d2e50d4f2bdafcc85b93c6a92278215ebb95cdb06ac6c19bfd48e2d,not_independently_adjudicated
+legacy_005071,bells,E1,legacy_005071:s0003,motif_presence,not_found,whitespace_recovered,"A sound of music, from amidst the hills, Came suddenly, and died; a fitful sound Of mirth, soon lost in wail.","A sound of music, from amidst the hills,
+Came suddenly, and died; a fitful sound
+Of mirth, soon lost in wail.",1365,1474,1,40500a35dd5d4e3948ce76415c46a09641e6a2634bac43d502f0b9974f96dbe9,9cb97eae93af22cc7f13c15d88da7763ca51ab4b24f724831a6375737661514a,not_independently_adjudicated
+legacy_005071,bells,E2,legacy_005071:s0004,motif_presence,not_found,whitespace_recovered,"Voice of the grave! I hear thy thrilling call; It comes in the dash of the foaming wave, In the sere leaf’s trembling fall!","Voice of the grave!
+        I hear thy thrilling call;
+      It comes in the dash of the foaming wave,
+        In the sere leaf’s trembling fall!",2874,3019,1,ddcb7c574ba4b09b6c89b23e6eac79434ce2e55187c7a9ab44dd9c05defab787,9cb97eae93af22cc7f13c15d88da7763ca51ab4b24f724831a6375737661514a,not_independently_adjudicated
+legacy_005071,bells,E3,legacy_005071:s0008,motif_presence,not_found,whitespace_recovered,"No strain of festal flow That my hand for thee hath tried, But into dirge-notes wild and low Its ringing tones have died.","No strain of festal flow
+        That my hand for thee hath tried,
+      But into dirge-notes wild and low
+        Its ringing tones have died.",4275,4418,1,694dee66d4e1054c794713051b02e1708c0087b1800d5717daaf89263251f2b5,9cb97eae93af22cc7f13c15d88da7763ca51ab4b24f724831a6375737661514a,not_independently_adjudicated
+legacy_005921,bells,E1,legacy_005921:s0002,motif_presence,verified,exact,And the trump call to battle?,And the trump call to battle?,423,452,1,2ebe2d4116339cc23cee48bc1aa51ca568aa6656322a560c72f4e74ff3123732,77821c574e8599a5dd75e61c389787817195080acdfc71bf2e430dbf433bb270,not_independently_adjudicated
+legacy_005921,bells,E2,legacy_005921:s0004,motif_presence,not_found,not_found,"It hears the song that rings Through heaven’s high arches when some angel brings Gifts to the Throne, on wings that never tire!",,,,0,556945779cccc0d13b9c2d3352a6e6ddc51d687a8121e33947e0cd864d5e7096,77821c574e8599a5dd75e61c389787817195080acdfc71bf2e430dbf433bb270,not_independently_adjudicated
+legacy_005921,bells,E3,legacy_005921:s0004,motif_presence,verified,exact,The trumpet-peal that thrills the battle-hour!,The trumpet-peal that thrills the battle-hour!,1414,1460,1,556945779cccc0d13b9c2d3352a6e6ddc51d687a8121e33947e0cd864d5e7096,77821c574e8599a5dd75e61c389787817195080acdfc71bf2e430dbf433bb270,not_independently_adjudicated
+legacy_001993,flowers,E1,legacy_001993:s0001,motif_presence,not_found,whitespace_recovered,"A SATURATED meadow, Sun-shaped and jewel-small, A circle scarcely wider Than the trees around were tall;","A SATURATED meadow,
+    Sun-shaped and jewel-small,
+    A circle scarcely wider
+    Than the trees around were tall;",19,135,1,644f06a51c4a70d078e1afa91aac9fca27680cc5f2890fdb2cc5b1a0a8478b5c,cc772f99757ccbfea06969343218272f73c5b6d7f135f6489fe62102c892849d,not_independently_adjudicated
+legacy_001993,flowers,E2,legacy_001993:s0001,motif_presence,not_found,whitespace_recovered,"Where winds were quite excluded, And the air was stifling sweet With the breath of many flowers,-- A temple of the heat.","Where winds were quite excluded,
+    And the air was stifling sweet
+    With the breath of many flowers,--
+    A temple of the heat.",140,272,1,644f06a51c4a70d078e1afa91aac9fca27680cc5f2890fdb2cc5b1a0a8478b5c,cc772f99757ccbfea06969343218272f73c5b6d7f135f6489fe62102c892849d,not_independently_adjudicated
+legacy_001993,flowers,E3,legacy_001993:s0001,motif_presence,not_found,whitespace_recovered,"We raised a simple prayer Before we left the spot, That in the general mowing That place might be forgot;","We raised a simple prayer
+    Before we left the spot,
+    That in the general mowing
+    That place might be forgot;",552,669,1,644f06a51c4a70d078e1afa91aac9fca27680cc5f2890fdb2cc5b1a0a8478b5c,cc772f99757ccbfea06969343218272f73c5b6d7f135f6489fe62102c892849d,not_independently_adjudicated
+legacy_003177,flowers,E1,legacy_003177:s0003,motif_presence,not_found,not_found,"Here on the rock Zeus lifted from the waves, I shall await the waking of the dawn, Lying beneath the weight of dark as one Lies breathless, till the lover shall awake.",,,,0,2bb47d89a07900bcbdea7ab18437b86704f3321fb912f7e3628f7f309011aa6b,a6f6f1c4479ecf1e53d442495bb52fb45bef804a500aa7820af814830cf17733,not_independently_adjudicated
+legacy_003177,flowers,E2,legacy_003177:s0008,motif_presence,not_found,whitespace_recovered,"See how the temple's solid square of shade Points north to Lesbos, and the splendid sea That you have never seen, oh evening-eyed.","See how the temple's solid square of shade
+  Points north to Lesbos, and the splendid sea
+  That you have never seen, oh evening-eyed.",4954,5088,1,8f9988a9b244edfa4161f47197eb91cf74935f493f016e79cd77c623a7c0527c,a6f6f1c4479ecf1e53d442495bb52fb45bef804a500aa7820af814830cf17733,not_independently_adjudicated
+legacy_003177,flowers,E3,legacy_003177:s0010,motif_presence,not_found,whitespace_recovered,"Twilight has veiled the little flower-face Here on my heart, but still the night is kind And leaves her warm sweet weight against my breast.","Twilight has veiled the little flower-face
+  Here on my heart, but still the night is kind
+  And leaves her warm sweet weight against my breast.",7628,7772,1,7f7074ca6c59b2aefbe332d3104ec3413b412e2b55df51d2674f0cc94caa8959,a6f6f1c4479ecf1e53d442495bb52fb45bef804a500aa7820af814830cf17733,not_independently_adjudicated
+legacy_000563,flowers,E1,legacy_000563:s0001,motif_presence,verified,exact,"Warble me now for joy of lilac-time, (returning in reminiscence,)","Warble me now for joy of lilac-time, (returning in reminiscence,)",25,90,1,9fa5ada9ad5915845d7ca1ab0e52c4d69c22adc2db29a2e3a4b43bb771f9e2d9,f1c74b65c123ceebf7fa477280b67b9983e7655e0ac8a7cbfbe94c627430cc18,not_independently_adjudicated
+legacy_000563,flowers,E2,legacy_000563:s0001,motif_presence,verified,exact,"The lilac-scent, the bushes with dark green heart-shaped leaves","The lilac-scent, the bushes with dark green heart-shaped leaves",1452,1515,1,9fa5ada9ad5915845d7ca1ab0e52c4d69c22adc2db29a2e3a4b43bb771f9e2d9,f1c74b65c123ceebf7fa477280b67b9983e7655e0ac8a7cbfbe94c627430cc18,not_independently_adjudicated
+legacy_000563,flowers,E3,legacy_000563:s0001,motif_presence,verified,exact,"Wood-violets, the little delicate pale blossoms called innocence","Wood-violets, the little delicate pale blossoms called innocence",1519,1583,1,9fa5ada9ad5915845d7ca1ab0e52c4d69c22adc2db29a2e3a4b43bb771f9e2d9,f1c74b65c123ceebf7fa477280b67b9983e7655e0ac8a7cbfbe94c627430cc18,not_independently_adjudicated
+legacy_005832,flowers,E1,legacy_005832:s0008,motif_presence,not_found,whitespace_recovered,"For she whom you crowned with fresh roses, down yonder, five summers ago,","For she whom you crowned with fresh roses, down yonder, five
+         summers ago,",1248,1330,1,b0bed574deede29df07c159b9beefa16669ad50513cf2c051af2d1e3a28ba35c,4c0cd30cf4ef106aae964501481b3bea85706afd112e543a6e7cbb2b38aed013,not_independently_adjudicated
+legacy_003909,flowers,E1,legacy_003909:s0001,motif_presence,verified,exact,The flake-blossoms thickly fall,The flake-blossoms thickly fall,173,204,1,b5d60553b20606e55833f19ebaa0e0e7b4179074765b64734f104340562fcc78,8b791e38321f76dae9ff1fc598e05447c6f5cff40cabd2f166162facc6550814,not_independently_adjudicated
+legacy_003909,flowers,E2,legacy_003909:s0001,motif_presence,verified,exact,"And the hid roots sigh, “How long will our flowers be marred?”","And the hid roots sigh, “How long will our flowers be marred?”",210,272,1,b5d60553b20606e55833f19ebaa0e0e7b4179074765b64734f104340562fcc78,8b791e38321f76dae9ff1fc598e05447c6f5cff40cabd2f166162facc6550814,not_independently_adjudicated
+legacy_005494,flowers,E1,legacy_005494:s0006,motif_presence,not_found,whitespace_recovered,"This bed of herdsgrass and wild oats was spread Last year with nicer skill than monarchs use, A clover tuft is pillow for my head, And violets quite overtop my shoes.","This bed of herdsgrass and wild oats was spread
+      Last year with nicer skill than monarchs use,
+    A clover tuft is pillow for my head,
+      And violets quite overtop my shoes.",1019,1201,1,ba941410881eb162fa96496e8b315767a2aa29ce34452455ebb802fe308f59a7,f5e1b1f508424d97f9ae6a086f5096d33a38e46101e72e20ee088042d3e1c03a,not_independently_adjudicated
+legacy_005494,flowers,E2,legacy_005494:s0007,motif_presence,not_found,whitespace_recovered,"The scattered drops are falling fast and thin, Some in the pool, some in the flower-bell.","The scattered drops are falling fast and thin,
+      Some in the pool, some in the flower-bell.",1308,1403,1,1b36a1a586bebbec6f4d6aeaa2534bb861fb0865993be38246b1117de55c0f25,f5e1b1f508424d97f9ae6a086f5096d33a38e46101e72e20ee088042d3e1c03a,not_independently_adjudicated
+legacy_005494,flowers,E3,legacy_005494:s0009,motif_presence,not_found,whitespace_recovered,"Drip, drip the trees for all the country round, And richness rare distils from every bough;","Drip, drip the trees for all the country round,
+      And richness rare distils from every bough;",1599,1696,1,e95f615aaec47ca1af55a3b45af6de7f266b569eb127519adeacb4d0e947244c,f5e1b1f508424d97f9ae6a086f5096d33a38e46101e72e20ee088042d3e1c03a,not_independently_adjudicated
+legacy_006867,flowers,E1,legacy_006867:s0003,motif_presence,not_found,whitespace_recovered,"The milk-white peacocks slept, And their dreams were strange and dim.","The milk-white peacocks slept,
+   And their dreams were strange and dim.",323,395,1,b41d5f187e68bfa476665239b48af721c6e9d1d7005b675d4d72c042499cc3f4,0d6f6bacc431b78defa1629a3c6d253b6e86013ce9a54cbe05d82614d625b79d,not_independently_adjudicated
+legacy_006867,flowers,E2,legacy_006867:s0004,motif_presence,not_found,whitespace_recovered,"Bright dew was on the grass, And on the ilex, dew, The dreamy milk-white birds Were all a-glisten, too.","Bright dew was on the grass,
+   And on the ilex, dew,
+  The dreamy milk-white birds
+   Were all a-glisten, too.",399,510,1,585134ef4ae64ae79e0a61c951c3488e2c641e444f6386a67409cc5b4e5ce460,0d6f6bacc431b78defa1629a3c6d253b6e86013ce9a54cbe05d82614d625b79d,not_independently_adjudicated
+legacy_006867,flowers,E3,legacy_006867:s0005,motif_presence,not_found,whitespace_recovered,The dreaming peacocks stirred And the gleaming dew-drops fell.,"The dreaming peacocks stirred
+   And the gleaming dew-drops fell.",574,639,1,245025e19dbf381406c834cdf0672e12f629ff5b548ef6c677d7fe4a76b605c9,0d6f6bacc431b78defa1629a3c6d253b6e86013ce9a54cbe05d82614d625b79d,not_independently_adjudicated

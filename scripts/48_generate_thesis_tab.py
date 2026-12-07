@@ -7,10 +7,6 @@ CLI wrapper for the Thesis Tab generator module.
 
 from src.thesis_tab import (
     compute_thesis_payload,
-    get_thesis_tab_nav_button_html,
-    get_thesis_tab_pane_html,
-    get_thesis_tab_css,
-    get_thesis_tab_js,
 )
 
 if __name__ == "__main__":

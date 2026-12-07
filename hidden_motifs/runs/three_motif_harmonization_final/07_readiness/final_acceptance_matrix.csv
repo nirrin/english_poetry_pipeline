@@ -1,0 +1,9 @@
+gate,status,evidence_or_remaining_action
+G0_identity_provenance,qualified_pass,"Canonical IDs/text, segments and candidate counts reconciled; bibliography/date verification remains bounded and incomplete"
+G1_comparable_procedure,completed_with_quarantines,"Frozen Qwen2.5 14B v2.2 protocol; 120 common attempts: 110 valid, 10 quarantined; all attempts retained; run manifest records settings and code hashes"
+G2_bird_bridge,completed_with_quarantine,"20 paired Qwen attempts: 19 valid, 1 quarantined; paired old/new comparison and findings generated; this is not an isolated model-size effect"
+G3_evidence,outputs_generated_with_quarantines,"Common and bridge status files, admitted annotations, evidence ledgers, request/raw-response bundles and common family/stratum summary generated; quarantined cases retained"
+G4_literary_review,pending_researcher,"48 common and 28 legacy first readings require real researcher responses; common repeat not before 2026-12-18"
+G5_conceptual_alignment,partial,"Shared codebook frozen; theme/function mapping and reader-supported examples await locked human judgments"
+G6_historical_design,partial,"Descriptive baselines and sensitivity outputs complete; source witnesses located for all 24; exact first-publication and text-version adjudication remains pending"
+G7_reporting,model_outputs_ready_human_evidence_pending,"Model feasibility counts and paired bridge are available; integrate real reader locks and complete date adjudication before claim-specific proposal revision"

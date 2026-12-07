@@ -1,0 +1,51 @@
+{
+  "run_id": "preflight_001",
+  "created_local": "2026-12-02",
+  "timezone": "Asia/Jerusalem",
+  "git_head": "644d51c221eac2a6e42bb6b13125d4d4d0bef138",
+  "working_tree_dirty": true,
+  "python": "3.12.16",
+  "libraries": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "pyarrow": "26.0.1"
+  },
+  "frozen_inputs": [
+    {
+      "path": "inputs/canonical_poems.parquet",
+      "bytes": 16756662,
+      "sha256": "a3a919457e6e4282a7081622c85c5cb9f129cf7ad93f9c827a795c977b5b0682"
+    },
+    {
+      "path": "inputs/current_proposal.md",
+      "bytes": 30009,
+      "sha256": "98c8eeb36c24386c8dbdb61a902aab291f8d4554371ab3ddec33e7c5857bee35"
+    },
+    {
+      "path": "inputs/hdbscan_soft_membership_results.csv",
+      "bytes": 35636937,
+      "sha256": "12ff24bf6a5fea96354adabdd77e1fe280d70ba221598325acb6aaf01cc85c2e"
+    },
+    {
+      "path": "inputs/hdbscan_soft_membership_results.md",
+      "bytes": 96909,
+      "sha256": "845eb75135df111f0f18362b092d89127721485128c0865c982379ae5b675667"
+    },
+    {
+      "path": "inputs/index.html",
+      "bytes": 41788769,
+      "sha256": "82573c4e5685d4c0d37e4d9d42ddb468255c38afbed52b765a1a47fb7f5ad6e2"
+    },
+    {
+      "path": "inputs/pre_research_implementation_plan.md",
+      "bytes": 59521,
+      "sha256": "fea0821f36b6e57aa340b49fef92ce05a109a9c4abab542bafa9eded6d472a83"
+    }
+  ],
+  "input_substitutions": {
+    "soft_membership_csv": "Current regenerated data/topics export; plan-referenced filename with (1) unavailable.",
+    "dashboard_html": "Current regenerated data/topics/index.html; timestamped plan reference unavailable.",
+    "proposal": "thesis_proposal_dh_metapoetics.md is the available proposal and covers meta-poetics, not the plan\u2019s hidden-motif research question. Original hidden_motifs_research_plan_v1_1.md not found."
+  }
+}

@@ -25,7 +25,6 @@ import re
 import html
 from pathlib import Path
 import pandas as pd
-import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PARQUET = ROOT / "data/topics/two_tier_assignments_all.parquet"

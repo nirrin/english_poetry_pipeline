@@ -1,0 +1,25 @@
+{
+  "mode": "lexical_and_model",
+  "model_sha256": "12ff24bf6a5fea96354adabdd77e1fe280d70ba221598325acb6aaf01cc85c2e",
+  "lexicon_sha256": "147b249c41e6d4231005099289e90258905e7ff42bc5ed90ff58b4a9e4b1762a",
+  "poems_sha256": "9a200e1f8068111a330a15a8f14dcafcc5b24d18926d13384f973c0d4acce980",
+  "n_poems": 12123,
+  "author_labels": 89,
+  "periods": [
+    "1798–1839",
+    "1840–1869",
+    "1870–1899",
+    "1900–1929"
+  ],
+  "config_version": "expansion-v1.0-frozen",
+  "test_status": "passed",
+  "threshold": 0.65,
+  "matched_budget": "per family global count of weighted mean >= .65; tie-break poem_id",
+  "pandas": "2.3.3",
+  "numpy": "2.5.5",
+  "outputs": {
+    "lexical_hits.csv": "ab348be960e4c3c1a137de787b202b7c0b9886c6af88b8cdeb3fe008cf3cb87f",
+    "poem_family_signals.csv": "72736344c2d677fd0c7a7879b893bb741bd6b72dac7284bace1d893be790be99",
+    "family_period_summary.csv": "41414cf49a91ce61dbc9d48ddb1160a438faa4c727b78b83b0f52b2d36913bff"
+  }
+}

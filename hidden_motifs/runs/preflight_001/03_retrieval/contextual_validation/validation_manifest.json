@@ -1,0 +1,16 @@
+{
+  "sampled_poems": 160,
+  "annotated_unique_poems": 160,
+  "missing_poems": [],
+  "unexpected_poems": [],
+  "error_records": 0,
+  "poems_by_family": {
+    "bells": 80,
+    "flowers": 80
+  },
+  "evidence_spans": 147,
+  "valid_or_uniquely_recovered_offsets": 108,
+  "evidence_offset_rate": 0.7346938775510204,
+  "model": "qwen2.5:14b",
+  "annotation_is_provisional": true
+}

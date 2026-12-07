@@ -7,7 +7,7 @@ granular date confidence tiers ('high', 'medium', 'low').
 from __future__ import annotations
 import re
 import unicodedata
-from typing import Dict, Optional, Tuple
+from typing import Dict, Tuple
 
 
 def norm_str(s: str) -> str:

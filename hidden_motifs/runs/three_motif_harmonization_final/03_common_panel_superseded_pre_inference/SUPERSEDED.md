@@ -1,0 +1,1 @@
+This pre-inference sample was superseded after expanding the exclusion audit to include all prior model/human sample keys and proposal exemplars. No model inference or reader judgments were run on it. Do not use these cases in the harmonized panel.

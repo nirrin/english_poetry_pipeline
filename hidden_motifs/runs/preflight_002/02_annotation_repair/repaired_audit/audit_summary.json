@@ -1,0 +1,14 @@
+{
+  "cases": 160,
+  "schema_valid": 158,
+  "span_status": {
+    "exact_offsets": 97
+  },
+  "positives": {
+    "total": 62,
+    "without_verified_span": 10
+  },
+  "repair_cases": 12,
+  "source_annotation_sha256": "b4e5a843f2b179aace9ebe50d150e3a83f15bbfe50454c713c7a678599948891",
+  "scope": "Text checked against frozen prompt, not independently against canonical corpus. Exact quotes do not establish motif relevance or interpretation."
+}

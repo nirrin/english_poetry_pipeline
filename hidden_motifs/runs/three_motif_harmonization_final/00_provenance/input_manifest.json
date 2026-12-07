@@ -1,0 +1,116 @@
+{
+  "created_utc": "2026-12-04T13:53:33.507959+00:00",
+  "git_commit": "644d51c221eac2a6e42bb6b13125d4d4d0bef138",
+  "git_status": "M data/topics/index.html\n M data/topics/two_tier_soft_membership_review.json\n M data/topics/two_tier_soft_membership_vectors.npz\n D edward-lear-poems.json\n D emily-dickinson-poems.json\n M outputs/topic_discovery/index.html\n D robert-louis-stevenson-poems.json\n D rudyard-kipling-poems.json\n M scripts/30_run_two_tier_discovery.py\n M src/soft_membership.py\n?? \"The Complete Poems of Emily Dickinson -- Dickinson, Emily & Johnson, Thomas Herbert, 1976 -- Amereon Limited.epub\"\n?? additional_motif_feasibility_plan.md\n?? christina-rossetti-poems.json\n?? data/topics/hdbscan_soft_membership_results.csv\n?? data/topics/hdbscan_soft_membership_results.md\n?? edgar-lee-masters-poems.json\n?? edwin-arlington-robinson-poems.json\n?? henry-wadsworth-longfellow-poems.json\n?? hidden_motifs/\n?? motif_expansion/\n?? motif_expansion_feasibility_review.zip\n?? motif_expansion_feasibility_review.zip.sha256\n?? motif_expansion_lexicon.json\n?? motif_expansion_screen.py\n?? scripts/three_motif_h0_audit.py\n?? scripts/three_motif_h1_corrections.py\n?? scripts/three_motif_h3_sample.py\n?? scripts/three_motif_smoke_test.py\n?? three_motif_.zip\n?? w-b-yeats-poems.json\n?? witter-bynner-poems.json",
+  "python": "3.12.16",
+  "canonical": {
+    "path": "hidden_motifs/inputs/canonical_poems.parquet",
+    "sha256": "a3a919457e6e4282a7081622c85c5cb9f129cf7ad93f9c827a795c977b5b0682",
+    "rows": 12123,
+    "unique_poem_ids": 12123,
+    "poem_text_sha256_count": 12123,
+    "authors": 89,
+    "columns": [
+      "poem_id",
+      "poem_text",
+      "poem_title",
+      "author",
+      "book_title",
+      "gutenberg_id",
+      "year"
+    ]
+  },
+  "workspace_canonical": {
+    "path": "data/corpus/parsed_poems.parquet",
+    "sha256": "9a200e1f8068111a330a15a8f14dcafcc5b24d18926d13384f973c0d4acce980",
+    "rows": 12123,
+    "id_set_matches_frozen_snapshot": true,
+    "exact_text_matches": 12123
+  },
+  "model_scores": {
+    "path": "data/topics/hdbscan_soft_membership_results.csv",
+    "sha256": "12ff24bf6a5fea96354adabdd77e1fe280d70ba221598325acb6aaf01cc85c2e",
+    "rows": 12123,
+    "unique_ids": 12123,
+    "id_set_matches_canonical": true,
+    "author_mismatches": 0,
+    "year_mismatches": 0
+  },
+  "segments": {
+    "path": "hidden_motifs/runs/preflight_001/04_segment_provenance/analysis_segments.parquet",
+    "sha256": "be4ec0deb5e58dbd368dd43f1fc8be3c172e18ed0dc8bba706204fc0d674beab",
+    "rows": 103830,
+    "unique_segment_ids": 103830,
+    "exact_offset_text_mismatches": 0,
+    "segmentation_versions": [
+      "blankline-v1",
+      "line4-fallback-v1"
+    ]
+  },
+  "date_register": {
+    "path": "hidden_motifs/runs/preflight_001/04_segment_provenance/poem_dates.csv",
+    "sha256": "39bb9262d5ece6d6b6363c996be770dd22b52a15c6b263363bb49f30384380d7",
+    "rows": 12123,
+    "unique_poem_ids": 12123,
+    "id_set_matches_canonical": true,
+    "operational_year_mismatches": 0,
+    "bibliographic_date_verified": false
+  },
+  "lexical_hits": {
+    "path": "hidden_motifs/runs/preflight_001/diagnostics/lexical_hits.csv",
+    "sha256": "7db2c78f1b4e9a555fcb46e2bec6f9b0309c70385190132e965a4787de3db4c9",
+    "rows": 28427,
+    "families": {
+      "seasonal": 13664,
+      "flowers": 12678,
+      "bells": 2085
+    },
+    "missing_or_bad_exact_offsets": 0
+  },
+  "expansion_archive": {
+    "path": "motif_expansion_feasibility_review.zip",
+    "sha256": "03515d08b1cff35e339d494f79d7fbb7d695b51e26f9d991725902f0e5d89afe",
+    "signals_rows": 84861,
+    "signal_unique_pair_count": 84861,
+    "principal_family_signal_pairs": 36369,
+    "family_counts": {
+      "bells": 12123,
+      "flowers": 12123,
+      "birds": 12123,
+      "ghosts": 12123,
+      "rivers": 12123,
+      "maritime": 12123,
+      "celestial": 12123
+    },
+    "source_manifest_reference_count_table_status": "see immutable archived input_manifest.json"
+  },
+  "expansion_lexical_hits": {
+    "rows": 73793,
+    "principal_family_rows": 24656,
+    "principal_family_poem_family_pairs": 8009,
+    "exact_offset_text_mismatches": 0,
+    "sha256_of_uncompressed_csv": "ab348be960e4c3c1a137de787b202b7c0b9886c6af88b8cdeb3fe008cf3cb87f"
+  },
+  "principal_lexical_baseline": {
+    "candidate_poems_by_family": {
+      "bells": 989,
+      "birds": 3273,
+      "flowers": 3747
+    },
+    "distinct_union": 5581,
+    "poem_family_pairs": 8009,
+    "expected_counts_per_plan": {
+      "bells": 989,
+      "flowers": 3747,
+      "birds": 3273,
+      "distinct_union": 5581,
+      "poem_family_pairs": 8009
+    }
+  },
+  "scope_limitations": [
+    "First-publication dates are operational metadata, not individually bibliographically verified.",
+    "Corpus lineage and duplicate/version treatment are not fully established by these files.",
+    "Preflight lexical hits were checked against the canonical text snapshot but require family/subtype-specific review.",
+    "No sealed keys were opened or emitted."
+  ]
+}

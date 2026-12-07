@@ -13,11 +13,10 @@ Phase 6:
 from __future__ import annotations
 
 import html
-import json
 import logging
 from collections import Counter
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd

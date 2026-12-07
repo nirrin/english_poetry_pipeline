@@ -1,0 +1,186 @@
+{
+  "case_id": "64fb4dd2449d98ae",
+  "family": "bells",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "e0bd814f3cb5433c9e1eb037affe14c9d16470dc6721863583cb3420eeee7764",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "0e036fecc682a5f57bca1febc7cdd4775299b2def7e4e0e53c4ca73491bd6c06",
+  "case_status": "quarantined",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_002969:s0000",
+        "legacy_002969:s0001",
+        "legacy_002969:s0002"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": []
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_002969:s0001",
+      "model_quote": "A jar of green jade throws its shadow half over the floor.  Below the stone steps a lute tinkles.  A big-bellied Frog hops through the sunlight and plops in the gold-bubbled water of a basin, Sunk in the black and white marble.",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "bell_object"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "unmatched",
+      "window_id": "w000",
+      "candidate_index": 0
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "legacy_002969:s0000"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "bell_sound"
+    ],
+    "acoustic_statuses": [
+      "actual"
+    ],
+    "expression": "Literal",
+    "extent": "Localized",
+    "significance": "Incidental",
+    "literary_themes": [
+      {
+        "theme_id": "legacy_002969:t0000",
+        "label": "Descriptive imagery of a room",
+        "evidence_ids": [
+          "legacy_002969:s0000",
+          "legacy_002969:s0001",
+          "legacy_002969:s0002"
+        ],
+        "rationale": "The poem describes a room with various objects and sounds, including a lute and a clock ticking."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "None_supported",
+        "evidence_ids": [
+          "legacy_002969:s0000"
+        ],
+        "rationale": "The ticking of the clock is a literal sound in the room and does not appear to have a deeper symbolic function.",
+        "alternative": "The ticking could symbolize the passage of time or the emptiness of the room, but there is no textual support for this interpretation.",
+        "uncertainty": "The clock's ticking is straightforward and does not require a symbolic interpretation."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "legacy_002969:t0000",
+        "relationship": "Incidental",
+        "evidence_ids": [
+          "legacy_002969:s0000"
+        ],
+        "rationale": "The ticking of the clock is part of the descriptive imagery of the room and does not directly contribute to a broader theme."
+      }
+    ],
+    "function_status": "None_supported",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "annotation_admitted": null,
+  "schema_errors": [],
+  "semantic_validation_errors": [
+    "unknown_presence_evidence_id",
+    "subtype_outside_family_enumeration",
+    "literary_themes[0]:unknown_evidence_id",
+    "symbolic_functions[0]:unknown_evidence_id",
+    "motif_theme_links[0]:unknown_evidence_id",
+    "function_status_inconsistent_with_claims"
+  ],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Descriptive imagery of a room",
+      "evidence_ids": [
+        "legacy_002969:s0000",
+        "legacy_002969:s0001",
+        "legacy_002969:s0002"
+      ],
+      "disposition": "not_admitted_case_quarantined",
+      "reasons": [
+        "unknown_evidence_id",
+        "case_level:unknown_presence_evidence_id",
+        "case_level:subtype_outside_family_enumeration",
+        "case_level:literary_themes[0]:unknown_evidence_id",
+        "case_level:symbolic_functions[0]:unknown_evidence_id",
+        "case_level:motif_theme_links[0]:unknown_evidence_id",
+        "case_level:function_status_inconsistent_with_claims"
+      ]
+    },
+    {
+      "claim_type": "symbolic_functions",
+      "claim_index": 0,
+      "label": "None_supported",
+      "evidence_ids": [
+        "legacy_002969:s0000"
+      ],
+      "disposition": "not_admitted_case_quarantined",
+      "reasons": [
+        "unknown_evidence_id",
+        "case_level:unknown_presence_evidence_id",
+        "case_level:subtype_outside_family_enumeration",
+        "case_level:literary_themes[0]:unknown_evidence_id",
+        "case_level:symbolic_functions[0]:unknown_evidence_id",
+        "case_level:motif_theme_links[0]:unknown_evidence_id",
+        "case_level:function_status_inconsistent_with_claims"
+      ]
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "legacy_002969:t0000",
+      "evidence_ids": [
+        "legacy_002969:s0000"
+      ],
+      "disposition": "not_admitted_case_quarantined",
+      "reasons": [
+        "unknown_evidence_id",
+        "case_level:unknown_presence_evidence_id",
+        "case_level:subtype_outside_family_enumeration",
+        "case_level:literary_themes[0]:unknown_evidence_id",
+        "case_level:symbolic_functions[0]:unknown_evidence_id",
+        "case_level:motif_theme_links[0]:unknown_evidence_id",
+        "case_level:function_status_inconsistent_with_claims"
+      ]
+    }
+  ],
+  "attempt_count": 2,
+  "wall_seconds": 16.202,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T09:00:35Z"
+}

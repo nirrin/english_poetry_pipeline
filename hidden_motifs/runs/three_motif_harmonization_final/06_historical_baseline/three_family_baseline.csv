@@ -1,0 +1,4 @@
+family,corpus_poems,candidate_poems,direct_lexical_poems,ambiguous_only_poems,multi_segment_recurrence_n,multi_segment_recurrence_denominator,direct_occurrence_recurrence_n,direct_positive_multisegment_denominator,direct_positive_single_segment_n,lexical_primary_intersection,candidate_denominator_model_flags,detm_candidate_available_n,detm_candidate_missing_n,detm_availability_basis,topK_weighted_mean_intersection,topK_weighted_mean_n,topK_maximum_intersection,topK_maximum_n,topK_background_adjusted_intersection,topK_background_adjusted_n
+bells,12123,989,855,134,249,989,200,849,6,60,989,954,35,"archive coverage, not missing=0",9,31,29,31,28,31
+flowers,12123,3747,2788,959,1606,3747,1022,2765,23,466,3747,3518,229,"archive coverage, not missing=0",294,464,405,464,367,464
+birds,12123,3273,2294,979,1203,3273,682,2271,23,186,3273,3038,235,"archive coverage, not missing=0",78,91,91,91,88,91

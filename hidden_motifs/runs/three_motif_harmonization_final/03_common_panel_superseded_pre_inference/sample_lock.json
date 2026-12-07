@@ -1,0 +1,48 @@
+{
+  "design": "SRS without replacement per family × fixed period × frozen stratum",
+  "seed": 1798,
+  "target_n": 120,
+  "masked_review_target_n": 48,
+  "masked_subset_rule": "one selected case per family-period-stratum, greedily avoids repeated canonical poem IDs",
+  "all_cells_feasible_after_exclusions": true,
+  "prior_exposed_ids_excluded_n": 124,
+  "prior_exposed_text_hashes_excluded_n": 124,
+  "exposure_source_manifests": [
+    {
+      "path": "motif_expansion/05_contextual_pilot/pilot_key.csv",
+      "rows": 100,
+      "sha256": "209172b6b1168947928a6bb01a25e4d7269d3f55a0cca4aea396997a2440f76f"
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_001/03_retrieval/contextual_validation/human_review_sample_key.csv",
+      "rows": 24,
+      "sha256": "dd116004db25cc21e3953b3a5aa0400be9df5889cd403babc492eba619f73187"
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_002/01_human_review/locked/human_review_sample_key.csv",
+      "rows": 24,
+      "sha256": "dd116004db25cc21e3953b3a5aa0400be9df5889cd403babc492eba619f73187"
+    },
+    {
+      "path": "motif_expansion/05_contextual_pilot/pilot_blind.csv",
+      "rows": 100,
+      "sha256": "99a5b40402ec10fd1c5b4184de0be2894c0849df464785701f5facd0f51a26ed"
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_001/03_retrieval/contextual_validation/human_review_blind.csv",
+      "rows": 24,
+      "sha256": "b0db66d1ec843f269c0086311814326ece5f7acd6862a733e4b11b641c32cf43"
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_002/01_human_review/private_blind/human_review_blind.csv",
+      "rows": 24,
+      "sha256": "b0db66d1ec843f269c0086311814326ece5f7acd6862a733e4b11b641c32cf43"
+    }
+  ],
+  "private_key_path": "private_keys/common_sample_key.csv",
+  "common_panel_sha256": "742497dc20f32e65338a35a2f266055e25074489204461b1751bf88c5224af28",
+  "reader_packet_sha256": "5011d666438de5ee885c1d591e4b11a2ccc7c1de3d614b8828d0d05ee76a8147",
+  "case_ids_generated_randomly": true,
+  "keys_not_printed": true,
+  "locked_before_inference": true
+}

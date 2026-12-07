@@ -1,0 +1,432 @@
+{
+  "case_id": "4d1f32eed7c7e8c8",
+  "family": "flowers",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "7d50b09fdd29619b9fa069643655c1e6b7e89d4e07edd7684241eb33fd98dd07",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "12c9221e9eb8d29e5bd0094b6b3e0eca1875d4fae86a449d22952993570a394d",
+  "case_status": "valid",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_003889:s0000",
+        "legacy_003889:s0001",
+        "legacy_003889:s0002",
+        "legacy_003889:s0003",
+        "legacy_003889:s0004",
+        "legacy_003889:s0005",
+        "legacy_003889:s0006",
+        "legacy_003889:s0007",
+        "legacy_003889:s0008",
+        "legacy_003889:s0009",
+        "legacy_003889:s0010",
+        "legacy_003889:s0011",
+        "legacy_003889:s0012",
+        "legacy_003889:s0013",
+        "legacy_003889:s0014",
+        "legacy_003889:s0015",
+        "legacy_003889:s0016",
+        "legacy_003889:s0017",
+        "legacy_003889:s0018",
+        "legacy_003889:s0019",
+        "legacy_003889:s0020",
+        "legacy_003889:s0021",
+        "legacy_003889:s0022",
+        "legacy_003889:s0023",
+        "legacy_003889:s0024",
+        "legacy_003889:s0025",
+        "legacy_003889:s0026",
+        "legacy_003889:s0027",
+        "legacy_003889:s0028",
+        "legacy_003889:s0029",
+        "legacy_003889:s0030",
+        "legacy_003889:s0031",
+        "legacy_003889:s0032",
+        "legacy_003889:s0033",
+        "legacy_003889:s0034",
+        "legacy_003889:s0035",
+        "legacy_003889:s0036",
+        "legacy_003889:s0037",
+        "legacy_003889:s0038",
+        "legacy_003889:s0039",
+        "legacy_003889:s0040",
+        "legacy_003889:s0041",
+        "legacy_003889:s0042",
+        "legacy_003889:s0043",
+        "legacy_003889:s0044",
+        "legacy_003889:s0045",
+        "legacy_003889:s0046",
+        "legacy_003889:s0047",
+        "legacy_003889:s0048",
+        "legacy_003889:s0049",
+        "legacy_003889:s0050",
+        "legacy_003889:s0051",
+        "legacy_003889:s0052",
+        "legacy_003889:s0053",
+        "legacy_003889:s0054",
+        "legacy_003889:s0055",
+        "legacy_003889:s0056",
+        "legacy_003889:s0057",
+        "legacy_003889:s0058",
+        "legacy_003889:s0059",
+        "legacy_003889:s0060",
+        "legacy_003889:s0061",
+        "legacy_003889:s0062",
+        "legacy_003889:s0063",
+        "legacy_003889:s0064",
+        "legacy_003889:s0065",
+        "legacy_003889:s0066",
+        "legacy_003889:s0067",
+        "legacy_003889:s0068",
+        "legacy_003889:s0069",
+        "legacy_003889:s0070",
+        "legacy_003889:s0071",
+        "legacy_003889:s0072",
+        "legacy_003889:s0073",
+        "legacy_003889:s0074"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": []
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_003889:s0003",
+      "model_quote": "LILITH _sits under pomegranate trees watching her child_ AMAK _playing",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 191,
+      "end_char": 261,
+      "canonical_quote": "LILITH _sits under pomegranate trees watching her child_ AMAK _playing",
+      "parent_segment_id": "legacy_003889:s0003",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "EECA5A1DC22B6"
+    },
+    {
+      "segment_id": "legacy_003889:s0025",
+      "model_quote": "The shadow of these pomegranate boughs\nIs sweet and restful; sit and ease your feet. Eat of these figs;",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 3889,
+      "end_char": 3993,
+      "canonical_quote": "The shadow of these pomegranate boughs\n Is sweet and restful; sit and ease your feet. Eat of these figs;",
+      "parent_segment_id": "legacy_003889:s0025",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "E23138D85D5D6"
+    },
+    {
+      "segment_id": "legacy_003889:s0050",
+      "model_quote": "There is a crazed shadow from no golden body\nThat poisons at the core\nWhat smiles may stray:\nIt mixes with all God-ancestralled essences,\nAnd twists the brain and heart.\nThis shadow sits in the texture of Saul’s being,\nMauling your love and beauty with its lies:\nI hold a power like light to shrivel it—\nThere, in your throat’s hollow—that green jade.",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 7305,
+      "end_char": 7664,
+      "canonical_quote": "There is a crazed shadow from no golden body\n That poisons at the core\n What smiles may stray:\n It mixes with all God-ancestralled essences,\n And twists the brain and heart.\n This shadow sits in the texture of Saul’s being,\n Mauling your love and beauty with its lies:\n I hold a power like light to shrivel it—\n There, in your throat’s hollow—that green jade.",
+      "parent_segment_id": "legacy_003889:s0050",
+      "window_id": "w000",
+      "candidate_index": 3,
+      "evidence_id": "E549E29B137C9"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_003889:s0003",
+      "model_quote": "LILITH _sits under pomegranate trees watching her child_ AMAK _playing",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 191,
+      "end_char": 261,
+      "canonical_quote": "LILITH _sits under pomegranate trees watching her child_ AMAK _playing",
+      "parent_segment_id": "legacy_003889:s0003",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "EECA5A1DC22B6"
+    },
+    {
+      "segment_id": "legacy_003889:s0025",
+      "model_quote": "The shadow of these pomegranate boughs\nIs sweet and restful; sit and ease your feet. Eat of these figs;",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 3889,
+      "end_char": 3993,
+      "canonical_quote": "The shadow of these pomegranate boughs\n Is sweet and restful; sit and ease your feet. Eat of these figs;",
+      "parent_segment_id": "legacy_003889:s0025",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "E23138D85D5D6"
+    },
+    {
+      "segment_id": "legacy_003889:s0036",
+      "model_quote": "I think beauty is a bad bargain made of life.\nMen’s iron sinews hew them room in the world\nAnd use deceits to gain them trophies:\nO, when our beauty fails us did we not use\nDeceits, where were our room in the world—\nOnly our room in the world?",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "unmatched",
+      "window_id": "w000",
+      "candidate_index": 2
+    },
+    {
+      "segment_id": "legacy_003889:s0050",
+      "model_quote": "There is a crazed shadow from no golden body\nThat poisons at the core\nWhat smiles may stray:\nIt mixes with all God-ancestralled essences,\nAnd twists the brain and heart.\nThis shadow sits in the texture of Saul’s being,\nMauling your love and beauty with its lies:\nI hold a power like light to shrivel it—\nThere, in your throat’s hollow—that green jade.",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 7305,
+      "end_char": 7664,
+      "canonical_quote": "There is a crazed shadow from no golden body\n That poisons at the core\n What smiles may stray:\n It mixes with all God-ancestralled essences,\n And twists the brain and heart.\n This shadow sits in the texture of Saul’s being,\n Mauling your love and beauty with its lies:\n I hold a power like light to shrivel it—\n There, in your throat’s hollow—that green jade.",
+      "parent_segment_id": "legacy_003889:s0050",
+      "window_id": "w000",
+      "candidate_index": 3,
+      "evidence_id": "E549E29B137C9"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "EECA5A1DC22B6",
+      "E23138D85D5D6",
+      "E549E29B137C9"
+    ],
+    "occurrence_count": 3,
+    "subtypes": [
+      "botanical_flower"
+    ],
+    "acoustic_statuses": [
+      "not_applicable"
+    ],
+    "expression": "Literal",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Motherhood and Childhood",
+        "evidence_ids": [
+          "EECA5A1DC22B6"
+        ],
+        "rationale": "The motif of pomegranate trees is associated with Lilith watching her child Amak, emphasizing the theme of motherhood and childhood."
+      },
+      {
+        "theme_id": "T002",
+        "label": "Nature and the Natural World",
+        "evidence_ids": [
+          "E23138D85D5D6",
+          "E549E29B137C9"
+        ],
+        "rationale": "The motif of pomegranate trees and figs is used to describe the natural setting and the restful, sweet shade of the boughs, contributing to the theme of nature and the natural world."
+      }
+    ],
+    "symbolic_functions": [],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "EECA5A1DC22B6"
+        ],
+        "rationale": "The pomegranate trees are part of the context where Lilith watches her child, reinforcing the theme of motherhood and childhood."
+      },
+      {
+        "theme_id": "T002",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E23138D85D5D6",
+          "E549E29B137C9"
+        ],
+        "rationale": "The pomegranate trees and figs are part of the natural setting that provides a restful and sweet environment, supporting the theme of nature and the natural world."
+      }
+    ],
+    "function_status": "None_supported",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "annotation_admitted": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "EECA5A1DC22B6",
+      "E23138D85D5D6",
+      "E549E29B137C9"
+    ],
+    "occurrence_count": 3,
+    "subtypes": [
+      "botanical_flower"
+    ],
+    "acoustic_statuses": [
+      "not_applicable"
+    ],
+    "expression": "Literal",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Motherhood and Childhood",
+        "evidence_ids": [
+          "EECA5A1DC22B6"
+        ],
+        "rationale": "The motif of pomegranate trees is associated with Lilith watching her child Amak, emphasizing the theme of motherhood and childhood."
+      },
+      {
+        "theme_id": "T002",
+        "label": "Nature and the Natural World",
+        "evidence_ids": [
+          "E23138D85D5D6",
+          "E549E29B137C9"
+        ],
+        "rationale": "The motif of pomegranate trees and figs is used to describe the natural setting and the restful, sweet shade of the boughs, contributing to the theme of nature and the natural world."
+      }
+    ],
+    "symbolic_functions": [],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "EECA5A1DC22B6"
+        ],
+        "rationale": "The pomegranate trees are part of the context where Lilith watches her child, reinforcing the theme of motherhood and childhood."
+      },
+      {
+        "theme_id": "T002",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E23138D85D5D6",
+          "E549E29B137C9"
+        ],
+        "rationale": "The pomegranate trees and figs are part of the natural setting that provides a restful and sweet environment, supporting the theme of nature and the natural world."
+      }
+    ],
+    "function_status": "None_supported",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "schema_errors": [],
+  "semantic_validation_errors": [],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Motherhood and Childhood",
+      "evidence_ids": [
+        "EECA5A1DC22B6"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 1,
+      "label": "Nature and the Natural World",
+      "evidence_ids": [
+        "E23138D85D5D6",
+        "E549E29B137C9"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "T001",
+      "evidence_ids": [
+        "EECA5A1DC22B6"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 1,
+      "label": "T002",
+      "evidence_ids": [
+        "E23138D85D5D6",
+        "E549E29B137C9"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    }
+  ],
+  "attempt_count": 2,
+  "wall_seconds": 34.9536,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T10:14:33Z"
+}

@@ -10,10 +10,9 @@ from __future__ import annotations
 import json
 import logging
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import numpy as np
-import pandas as pd
 
 from src.validation.manifest import get_slice_lookup, load_manifest
 from src.validation.text_registry import DualOffsetRegistry

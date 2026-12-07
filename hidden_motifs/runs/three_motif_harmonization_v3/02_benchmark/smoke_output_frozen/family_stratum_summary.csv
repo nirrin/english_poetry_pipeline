@@ -1,0 +1,4 @@
+family,period,stratum,selected,valid,valid_partial_coverage,quarantined,present,absent,uncertain,missing
+bells,,,4,4,0,0,4,0,0,0
+birds,,,4,4,0,0,4,0,0,0
+flowers,,,4,3,0,1,3,0,0,0

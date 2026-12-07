@@ -1,0 +1,347 @@
+{
+  "case_id": "c4d4064f4ee5010e",
+  "family": "bells",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "e0bd814f3cb5433c9e1eb037affe14c9d16470dc6721863583cb3420eeee7764",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "175f8973a3a3de7ab92c761a791c51b3f4da42974e53973347296ee8e9aba463",
+  "case_status": "valid",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_004932:s0000",
+        "legacy_004932:s0001",
+        "legacy_004932:s0002",
+        "legacy_004932:s0003",
+        "legacy_004932:s0004",
+        "legacy_004932:s0005",
+        "legacy_004932:s0006",
+        "legacy_004932:s0007",
+        "legacy_004932:s0008",
+        "legacy_004932:s0009"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": []
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_004932:s0001",
+      "model_quote": "A voice from Scio’s isle--\nA voice of song, a voice of old\nSwept far as cloud or billow roll’d,\nAnd earth was hush’d the while--",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 26,
+      "end_char": 168,
+      "canonical_quote": "A voice from Scio’s isle--\n    A voice of song, a voice of old\n    Swept far as cloud or billow roll’d,\n      And earth was hush’d the while--",
+      "parent_segment_id": "legacy_004932:s0001",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E1ECE76520D67"
+    },
+    {
+      "segment_id": "legacy_004932:s0006",
+      "model_quote": "A voice from Scio’s isle,\nA voice as deep hath risen again;\nAs far shall peal its thrilling strain,\nWhere’er our sun may smile!",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 783,
+      "end_char": 924,
+      "canonical_quote": "A voice from Scio’s isle,\n    A voice as deep hath risen again;\n    As far shall peal its thrilling strain,\n      Where’er our sun may smile!",
+      "parent_segment_id": "legacy_004932:s0006",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "E985A694F582A"
+    },
+    {
+      "segment_id": "legacy_004932:s0007",
+      "model_quote": "Let not its tones expire!\nSuch power to waken earth and heaven,\nAnd might and vengeance, ne’er was given\nTo mortal song or lyre!",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 932,
+      "end_char": 1074,
+      "canonical_quote": "Let not its tones expire!\n    Such power to waken earth and heaven,\n    And might and vengeance, ne’er was given\n      To mortal song or lyre!",
+      "parent_segment_id": "legacy_004932:s0007",
+      "window_id": "w000",
+      "candidate_index": 2,
+      "evidence_id": "E137A3E5C7D2B"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_004932:s0001",
+      "model_quote": "A voice from Scio’s isle--\nA voice of song, a voice of old\nSwept far as cloud or billow roll’d,\nAnd earth was hush’d the while--",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 26,
+      "end_char": 168,
+      "canonical_quote": "A voice from Scio’s isle--\n    A voice of song, a voice of old\n    Swept far as cloud or billow roll’d,\n      And earth was hush’d the while--",
+      "parent_segment_id": "legacy_004932:s0001",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E1ECE76520D67"
+    },
+    {
+      "segment_id": "legacy_004932:s0006",
+      "model_quote": "A voice from Scio’s isle,\nA voice as deep hath risen again;\nAs far shall peal its thrilling strain,\nWhere’er our sun may smile!",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 783,
+      "end_char": 924,
+      "canonical_quote": "A voice from Scio’s isle,\n    A voice as deep hath risen again;\n    As far shall peal its thrilling strain,\n      Where’er our sun may smile!",
+      "parent_segment_id": "legacy_004932:s0006",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "E985A694F582A"
+    },
+    {
+      "segment_id": "legacy_004932:s0007",
+      "model_quote": "Let not its tones expire!\nSuch power to waken earth and heaven,\nAnd might and vengeance, ne’er was given\nTo mortal song or lyre!",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 932,
+      "end_char": 1074,
+      "canonical_quote": "Let not its tones expire!\n    Such power to waken earth and heaven,\n    And might and vengeance, ne’er was given\n      To mortal song or lyre!",
+      "parent_segment_id": "legacy_004932:s0007",
+      "window_id": "w000",
+      "candidate_index": 2,
+      "evidence_id": "E137A3E5C7D2B"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E1ECE76520D67",
+      "E985A694F582A",
+      "E137A3E5C7D2B"
+    ],
+    "occurrence_count": 3,
+    "subtypes": [
+      "ringing_sound"
+    ],
+    "acoustic_statuses": [
+      "actual"
+    ],
+    "expression": "Figurative",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Victory and Glory",
+        "evidence_ids": [
+          "E1ECE76520D67",
+          "E985A694F582A",
+          "E137A3E5C7D2B"
+        ],
+        "rationale": "The motif of ringing sound is associated with the glorification of victory and the valor of fallen warriors."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Evoke the Power of Victory and Glory",
+        "evidence_ids": [
+          "E1ECE76520D67",
+          "E985A694F582A",
+          "E137A3E5C7D2B"
+        ],
+        "rationale": "The ringing sound symbolizes the power and reach of victory and glory, evoking the valor and sacrifice of past heroes.",
+        "alternative": "The ringing sound could also be seen as a call to remember and honor the fallen, rather than a celebration of victory.",
+        "uncertainty": "The interpretation hinges on the figurative use of ringing sound to convey the poem's themes."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E1ECE76520D67",
+          "E985A694F582A",
+          "E137A3E5C7D2B"
+        ],
+        "rationale": "The ringing sound is contextual to the theme of victory and glory, reinforcing the poem's message."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "annotation_admitted": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E1ECE76520D67",
+      "E985A694F582A",
+      "E137A3E5C7D2B"
+    ],
+    "occurrence_count": 3,
+    "subtypes": [
+      "ringing_sound"
+    ],
+    "acoustic_statuses": [
+      "actual"
+    ],
+    "expression": "Figurative",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Victory and Glory",
+        "evidence_ids": [
+          "E1ECE76520D67",
+          "E985A694F582A",
+          "E137A3E5C7D2B"
+        ],
+        "rationale": "The motif of ringing sound is associated with the glorification of victory and the valor of fallen warriors."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Evoke the Power of Victory and Glory",
+        "evidence_ids": [
+          "E1ECE76520D67",
+          "E985A694F582A",
+          "E137A3E5C7D2B"
+        ],
+        "rationale": "The ringing sound symbolizes the power and reach of victory and glory, evoking the valor and sacrifice of past heroes.",
+        "alternative": "The ringing sound could also be seen as a call to remember and honor the fallen, rather than a celebration of victory.",
+        "uncertainty": "The interpretation hinges on the figurative use of ringing sound to convey the poem's themes."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E1ECE76520D67",
+          "E985A694F582A",
+          "E137A3E5C7D2B"
+        ],
+        "rationale": "The ringing sound is contextual to the theme of victory and glory, reinforcing the poem's message."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "schema_errors": [],
+  "semantic_validation_errors": [],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Victory and Glory",
+      "evidence_ids": [
+        "E137A3E5C7D2B",
+        "E1ECE76520D67",
+        "E985A694F582A"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "symbolic_functions",
+      "claim_index": 0,
+      "label": "Evoke the Power of Victory and Glory",
+      "evidence_ids": [
+        "E137A3E5C7D2B",
+        "E1ECE76520D67",
+        "E985A694F582A"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "T001",
+      "evidence_ids": [
+        "E137A3E5C7D2B",
+        "E1ECE76520D67",
+        "E985A694F582A"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    }
+  ],
+  "attempt_count": 2,
+  "wall_seconds": 23.1734,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T08:49:46Z"
+}

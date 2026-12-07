@@ -1,0 +1,13 @@
+case_id,family,origin,qualitative_check,source_eligibility
+"dev-bells-01","bells","previously_exposed_development_case","lexical near-match / peal in a sound context; do not force a literal bell","excluded_from_locked_panel"
+"dev-bells-02","bells","previously_exposed_development_case","figurative peal of laughter; distinguish acoustic metaphor from bell object","excluded_from_locked_panel"
+"dev-bells-03","bells","previously_exposed_development_case","explicit bell comparison; test a plausible but qualified interpretation","excluded_from_locked_panel"
+"dev-birds-01","birds","previously_exposed_development_case","explicit dawn crows; distinguish actual vocalization from metaphor","excluded_from_locked_panel"
+"dev-birds-02","birds","previously_exposed_development_case","incidental explicit bird reference; avoid forcing centrality or function","excluded_from_locked_panel"
+"dev-birds-03","birds","previously_exposed_development_case","figurative “wings”; distinguish avian imagery from a literal creature","excluded_from_locked_panel"
+"dev-flowers-01","flowers","previously_exposed_development_case","ambiguous “rose” form; reject lexical matching without a botanical reading","excluded_from_locked_panel"
+"dev-flowers-02","flowers","previously_exposed_development_case","explicit list of flowers; test incidental positive classification","excluded_from_locked_panel"
+"dev-flowers-03","flowers","previously_exposed_development_case","flower imagery associated with infancy and time; assess a plausible function with an alternative","excluded_from_locked_panel"
+"synthetic-bells-long","bells","synthetic_fixture","long context, localized incidental bell sound represented as actual","never_part_of_research_sample"
+"synthetic-flowers-long","flowers","synthetic_fixture","long context, localized incidental botanical flower; no inferred symbolism","never_part_of_research_sample"
+"synthetic-birds-long","birds","synthetic_fixture","long context, bird present with explicit silence; do not infer birdsong","never_part_of_research_sample"

@@ -4,7 +4,7 @@
 Exact duplicates alone merge automatically. Fuzzy pairs remain pending. Neither
 source-layout proposals nor inherited dates can make a candidate release-ready.
 """
-import argparse,csv,json,subprocess,sys
+import argparse,json,subprocess,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from src.corpus.integrity import sha256

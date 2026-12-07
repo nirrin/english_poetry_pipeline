@@ -1,0 +1,699 @@
+{
+  "case_id": "b475fb02308d3c32",
+  "family": "flowers",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "7d50b09fdd29619b9fa069643655c1e6b7e89d4e07edd7684241eb33fd98dd07",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "db00cd9ea7b2d50b1bdf7d6daa79871f4a4f3a84b666228bca7d5f296b9fdcf0",
+  "case_status": "valid",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "json_900016_0113:s0000",
+        "json_900016_0113:s0001",
+        "json_900016_0113:s0002",
+        "json_900016_0113:s0003"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": []
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "json_900016_0113:s0000",
+      "model_quote": "A rose has thorns as well as honey",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 0,
+      "end_char": 34,
+      "canonical_quote": "A rose has thorns as well as honey",
+      "parent_segment_id": "json_900016_0113:s0000",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E4738E7E92201"
+    },
+    {
+      "segment_id": "json_900016_0113:s0000",
+      "model_quote": "An iris grows so straight and fine",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 73,
+      "end_char": 107,
+      "canonical_quote": "An iris grows so straight and fine",
+      "parent_segment_id": "json_900016_0113:s0000",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "ECDA89DFC9BBA"
+    },
+    {
+      "segment_id": "json_900016_0113:s0001",
+      "model_quote": "Snowdrops like the snow would chill me",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 146,
+      "end_char": 184,
+      "canonical_quote": "Snowdrops like the snow would chill me",
+      "parent_segment_id": "json_900016_0113:s0001",
+      "window_id": "w000",
+      "candidate_index": 2,
+      "evidence_id": "EBBC545873013"
+    },
+    {
+      "segment_id": "json_900016_0113:s0001",
+      "model_quote": "Nightshade would caress and kill me",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 186,
+      "end_char": 221,
+      "canonical_quote": "Nightshade would caress and kill me",
+      "parent_segment_id": "json_900016_0113:s0001",
+      "window_id": "w000",
+      "candidate_index": 3,
+      "evidence_id": "EB5D3E744C980"
+    },
+    {
+      "segment_id": "json_900016_0113:s0001",
+      "model_quote": "Crocus like a spear would fright me",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 223,
+      "end_char": 258,
+      "canonical_quote": "Crocus like a spear would fright me",
+      "parent_segment_id": "json_900016_0113:s0001",
+      "window_id": "w000",
+      "candidate_index": 4,
+      "evidence_id": "EEE4401A7B48E"
+    },
+    {
+      "segment_id": "json_900016_0113:s0001",
+      "model_quote": "Dragon’s-mouth might bark or bite me",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 260,
+      "end_char": 296,
+      "canonical_quote": "Dragon’s-mouth might bark or bite me",
+      "parent_segment_id": "json_900016_0113:s0001",
+      "window_id": "w000",
+      "candidate_index": 5,
+      "evidence_id": "ED5D954E3F694"
+    },
+    {
+      "segment_id": "json_900016_0113:s0002",
+      "model_quote": "Convolvulus but blooms to die",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 298,
+      "end_char": 327,
+      "canonical_quote": "Convolvulus but blooms to die",
+      "parent_segment_id": "json_900016_0113:s0002",
+      "window_id": "w000",
+      "candidate_index": 6,
+      "evidence_id": "E375787EE7348"
+    },
+    {
+      "segment_id": "json_900016_0113:s0002",
+      "model_quote": "A wind-flower suggests a sigh",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 329,
+      "end_char": 358,
+      "canonical_quote": "A wind-flower suggests a sigh",
+      "parent_segment_id": "json_900016_0113:s0002",
+      "window_id": "w000",
+      "candidate_index": 7,
+      "evidence_id": "E6FEAB4675DEF"
+    },
+    {
+      "segment_id": "json_900016_0113:s0002",
+      "model_quote": "Love-lies-bleeding makes me sad",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 359,
+      "end_char": 390,
+      "canonical_quote": "Love-lies-bleeding makes me sad",
+      "parent_segment_id": "json_900016_0113:s0002",
+      "window_id": "w000",
+      "candidate_index": 8,
+      "evidence_id": "E4046A3E92922"
+    },
+    {
+      "segment_id": "json_900016_0113:s0002",
+      "model_quote": "And poppy-juice would drive me mad",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 392,
+      "end_char": 426,
+      "canonical_quote": "And poppy-juice would drive me mad",
+      "parent_segment_id": "json_900016_0113:s0002",
+      "window_id": "w000",
+      "candidate_index": 9,
+      "evidence_id": "E22883D40D698"
+    },
+    {
+      "segment_id": "json_900016_0113:s0003",
+      "model_quote": "But give me holly, bold and jolly",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 427,
+      "end_char": 460,
+      "canonical_quote": "But give me holly, bold and jolly",
+      "parent_segment_id": "json_900016_0113:s0003",
+      "window_id": "w000",
+      "candidate_index": 10,
+      "evidence_id": "ECB7F6D6B0894"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "json_900016_0113:s0000",
+      "model_quote": "A rose has thorns as well as honey",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 0,
+      "end_char": 34,
+      "canonical_quote": "A rose has thorns as well as honey",
+      "parent_segment_id": "json_900016_0113:s0000",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E4738E7E92201"
+    },
+    {
+      "segment_id": "json_900016_0113:s0000",
+      "model_quote": "An iris grows so straight and fine",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 73,
+      "end_char": 107,
+      "canonical_quote": "An iris grows so straight and fine",
+      "parent_segment_id": "json_900016_0113:s0000",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "ECDA89DFC9BBA"
+    },
+    {
+      "segment_id": "json_900016_0113:s0001",
+      "model_quote": "Snowdrops like the snow would chill me",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 146,
+      "end_char": 184,
+      "canonical_quote": "Snowdrops like the snow would chill me",
+      "parent_segment_id": "json_900016_0113:s0001",
+      "window_id": "w000",
+      "candidate_index": 2,
+      "evidence_id": "EBBC545873013"
+    },
+    {
+      "segment_id": "json_900016_0113:s0001",
+      "model_quote": "Nightshade would caress and kill me",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 186,
+      "end_char": 221,
+      "canonical_quote": "Nightshade would caress and kill me",
+      "parent_segment_id": "json_900016_0113:s0001",
+      "window_id": "w000",
+      "candidate_index": 3,
+      "evidence_id": "EB5D3E744C980"
+    },
+    {
+      "segment_id": "json_900016_0113:s0001",
+      "model_quote": "Crocus like a spear would fright me",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 223,
+      "end_char": 258,
+      "canonical_quote": "Crocus like a spear would fright me",
+      "parent_segment_id": "json_900016_0113:s0001",
+      "window_id": "w000",
+      "candidate_index": 4,
+      "evidence_id": "EEE4401A7B48E"
+    },
+    {
+      "segment_id": "json_900016_0113:s0001",
+      "model_quote": "Dragon’s-mouth might bark or bite me",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 260,
+      "end_char": 296,
+      "canonical_quote": "Dragon’s-mouth might bark or bite me",
+      "parent_segment_id": "json_900016_0113:s0001",
+      "window_id": "w000",
+      "candidate_index": 5,
+      "evidence_id": "ED5D954E3F694"
+    },
+    {
+      "segment_id": "json_900016_0113:s0002",
+      "model_quote": "Convolvulus but blooms to die",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 298,
+      "end_char": 327,
+      "canonical_quote": "Convolvulus but blooms to die",
+      "parent_segment_id": "json_900016_0113:s0002",
+      "window_id": "w000",
+      "candidate_index": 6,
+      "evidence_id": "E375787EE7348"
+    },
+    {
+      "segment_id": "json_900016_0113:s0002",
+      "model_quote": "A wind-flower suggests a sigh",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 329,
+      "end_char": 358,
+      "canonical_quote": "A wind-flower suggests a sigh",
+      "parent_segment_id": "json_900016_0113:s0002",
+      "window_id": "w000",
+      "candidate_index": 7,
+      "evidence_id": "E6FEAB4675DEF"
+    },
+    {
+      "segment_id": "json_900016_0113:s0002",
+      "model_quote": "Love-lies-bleeding makes me sad",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 359,
+      "end_char": 390,
+      "canonical_quote": "Love-lies-bleeding makes me sad",
+      "parent_segment_id": "json_900016_0113:s0002",
+      "window_id": "w000",
+      "candidate_index": 8,
+      "evidence_id": "E4046A3E92922"
+    },
+    {
+      "segment_id": "json_900016_0113:s0002",
+      "model_quote": "And poppy-juice would drive me mad",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 392,
+      "end_char": 426,
+      "canonical_quote": "And poppy-juice would drive me mad",
+      "parent_segment_id": "json_900016_0113:s0002",
+      "window_id": "w000",
+      "candidate_index": 9,
+      "evidence_id": "E22883D40D698"
+    },
+    {
+      "segment_id": "json_900016_0113:s0003",
+      "model_quote": "But give me holly, bold and jolly",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 427,
+      "end_char": 460,
+      "canonical_quote": "But give me holly, bold and jolly",
+      "parent_segment_id": "json_900016_0113:s0003",
+      "window_id": "w000",
+      "candidate_index": 10,
+      "evidence_id": "ECB7F6D6B0894"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E4738E7E92201",
+      "ECDA89DFC9BBA",
+      "EBBC545873013",
+      "EB5D3E744C980",
+      "EEE4401A7B48E",
+      "ED5D954E3F694",
+      "E375787EE7348",
+      "E6FEAB4675DEF",
+      "E4046A3E92922",
+      "E22883D40D698",
+      "ECB7F6D6B0894"
+    ],
+    "occurrence_count": 11,
+    "subtypes": [
+      "botanical_flower"
+    ],
+    "acoustic_statuses": [
+      "not_applicable"
+    ],
+    "expression": "Literal",
+    "extent": "Pervasive",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Contrast and Duality",
+        "evidence_ids": [
+          "E4738E7E92201",
+          "ECDA89DFC9BBA",
+          "EBBC545873013",
+          "EB5D3E744C980",
+          "EEE4401A7B48E",
+          "ED5D954E3F694",
+          "E375787EE7348",
+          "E6FEAB4675DEF",
+          "E4046A3E92922",
+          "E22883D40D698",
+          "ECB7F6D6B0894"
+        ],
+        "rationale": "The poem contrasts various flowers with their positive and negative attributes, highlighting the dual nature of beauty and danger."
+      }
+    ],
+    "symbolic_functions": [],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E4738E7E92201",
+          "ECDA89DFC9BBA",
+          "EBBC545873013",
+          "EB5D3E744C980",
+          "EEE4401A7B48E",
+          "ED5D954E3F694",
+          "E375787EE7348",
+          "E6FEAB4675DEF",
+          "E4046A3E92922",
+          "E22883D40D698",
+          "ECB7F6D6B0894"
+        ],
+        "rationale": "The flowers are used to illustrate the theme of contrast and duality, showing how beauty can coexist with danger."
+      }
+    ],
+    "function_status": "None_supported",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "annotation_admitted": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E4738E7E92201",
+      "ECDA89DFC9BBA",
+      "EBBC545873013",
+      "EB5D3E744C980",
+      "EEE4401A7B48E",
+      "ED5D954E3F694",
+      "E375787EE7348",
+      "E6FEAB4675DEF",
+      "E4046A3E92922",
+      "E22883D40D698",
+      "ECB7F6D6B0894"
+    ],
+    "occurrence_count": 11,
+    "subtypes": [
+      "botanical_flower"
+    ],
+    "acoustic_statuses": [
+      "not_applicable"
+    ],
+    "expression": "Literal",
+    "extent": "Pervasive",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Contrast and Duality",
+        "evidence_ids": [
+          "E4738E7E92201",
+          "ECDA89DFC9BBA",
+          "EBBC545873013",
+          "EB5D3E744C980",
+          "EEE4401A7B48E",
+          "ED5D954E3F694",
+          "E375787EE7348",
+          "E6FEAB4675DEF",
+          "E4046A3E92922",
+          "E22883D40D698",
+          "ECB7F6D6B0894"
+        ],
+        "rationale": "The poem contrasts various flowers with their positive and negative attributes, highlighting the dual nature of beauty and danger."
+      }
+    ],
+    "symbolic_functions": [],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E4738E7E92201",
+          "ECDA89DFC9BBA",
+          "EBBC545873013",
+          "EB5D3E744C980",
+          "EEE4401A7B48E",
+          "ED5D954E3F694",
+          "E375787EE7348",
+          "E6FEAB4675DEF",
+          "E4046A3E92922",
+          "E22883D40D698",
+          "ECB7F6D6B0894"
+        ],
+        "rationale": "The flowers are used to illustrate the theme of contrast and duality, showing how beauty can coexist with danger."
+      }
+    ],
+    "function_status": "None_supported",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "schema_errors": [],
+  "semantic_validation_errors": [],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Contrast and Duality",
+      "evidence_ids": [
+        "E22883D40D698",
+        "E375787EE7348",
+        "E4046A3E92922",
+        "E4738E7E92201",
+        "E6FEAB4675DEF",
+        "EB5D3E744C980",
+        "EBBC545873013",
+        "ECB7F6D6B0894",
+        "ECDA89DFC9BBA",
+        "ED5D954E3F694",
+        "EEE4401A7B48E"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "T001",
+      "evidence_ids": [
+        "E22883D40D698",
+        "E375787EE7348",
+        "E4046A3E92922",
+        "E4738E7E92201",
+        "E6FEAB4675DEF",
+        "EB5D3E744C980",
+        "EBBC545873013",
+        "ECB7F6D6B0894",
+        "ECDA89DFC9BBA",
+        "ED5D954E3F694",
+        "EEE4401A7B48E"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    }
+  ],
+  "attempt_count": 3,
+  "wall_seconds": 65.4824,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T10:10:51Z"
+}

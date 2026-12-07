@@ -6,12 +6,10 @@ continuous candidate ranking from confident thematic classification via theme-sp
 
 from __future__ import annotations
 import json
-from dataclasses import dataclass, field
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from dataclasses import dataclass
+from typing import Any, Dict, List, Optional
 import numpy as np
 import pandas as pd
-from scipy.stats import scoreatpercentile
 
 
 @dataclass

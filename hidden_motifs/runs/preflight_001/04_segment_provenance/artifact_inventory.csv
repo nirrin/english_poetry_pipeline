@@ -1,0 +1,10 @@
+artifact,path,key,availability_and_limitations
+canonical_poems,data/corpus/parsed_poems.parquet,poem_id,available; full canonical text
+analysis_segments,hidden_motifs/runs/preflight_001/04_segment_provenance/analysis_segments.parquet,poem_id+segment_id,generated with exact offsets; blank-line and four-line fallback
+model_segments,hidden_motifs/runs/preflight_001/04_segment_provenance/model_segments.parquet,poem_id+model_segment_id,exact upstream chunk texts; some source offsets not recoverable because headings/paragraphs are merged
+model_segment_affinities,hidden_motifs/runs/preflight_001/04_segment_provenance/model_segment_affinities.parquet,poem_id+model_segment_id,reconstructed from exact cached embeddings and final facet centroids
+facet_centroids,reconstructed from data/cache/parsed_poems_embeddings.npy and final poem labels,F00-F58,available by reproducible reconstruction; not persisted as a standalone upstream file
+D-ETM theta chunks,data/detm/runs/detm_k30_delta0.005_seed42/theta_chunks.npy,row-aligned to chunk metadata,"available; 16,258 x 30 current snapshot"
+D-ETM chunk metadata,data/detm/detm_chunk_metadata.parquet,chunk_id,available; unique IDs validated
+date sources,data/corpus/source_editions.csv; data/corpus/book_level_date_registry.csv,gutenberg_id,available; collection/edition evidence does not establish composition date
+previous native-membership export,not found in current workspace,unknown,unavailable; provenance-only artifact was not modified or fabricated

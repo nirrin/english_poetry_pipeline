@@ -1,0 +1,15 @@
+{
+  "cases": 20,
+  "family": "birds",
+  "source": "motif_expansion/05_contextual_pilot/pilot_blind.csv",
+  "legacy_pipeline": "Llama 3 8B, exploratory; rerun Qwen results must remain paired and separate",
+  "output_status": "Qwen paired rerun completed",
+  "private_key": "private_keys/avian_bridge_key.csv",
+  "sha256": "28ded4c83456c766c13600911da1aee968b76f13ceea3e6a1c5ff99dceda3031",
+  "qwen_status": "completed",
+  "qwen_attempted_cases": 20,
+  "qwen_valid_cases": 19,
+  "runner_sha256": "b552b0b646302280144c92c8bea53e35686b61ee431453496720a1f468695602",
+  "validator_sha256": "39834172663118c05054a1917e2346a1bd9f9c98b2d4490ca8c9bc3fbc5c57d2",
+  "finalizer_sha256": "3caf618c97015ec0c027e6faabfa1a6e31053fea6eea6f9cd446df0b53117662"
+}

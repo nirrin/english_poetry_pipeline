@@ -13,11 +13,9 @@ for the English Poetry Topic Hierarchy (8,955 historical poems, 1798–1929):
 import html
 import logging
 from pathlib import Path
-from typing import Dict, List, Tuple
 
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
-from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go

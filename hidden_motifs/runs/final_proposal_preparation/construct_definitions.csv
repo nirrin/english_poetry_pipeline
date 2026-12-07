@@ -1,0 +1,11 @@
+construct,definition,unit,constraint
+Lexical candidate,"surface lexical hit, direct/ambiguous tier",occurrence_id,string match only; may be false positive
+Motif occurrence,"context-supported, traceable occurrence",occurrence_id,quote authenticity alone is insufficient
+Motif presence,one or more admissible occurrences in case,poem_id × family,case-level; model label not ground truth
+Extent numeric,segment/word/passage coverage and recurrence count,poem_id × family; occurrence spans,keep one-segment cases separate
+Extent interpretive,localized / recurring / pervasive from contextual evidence,poem_id × family,multiple words in one passage do not establish recurrence
+Theme,independent broad concern with evidence,poem/theme,do not infer from motif or model label
+Symbolic function,"context-supported motif role, multi-label/uncertain",occurrence then poem × family,retain alternative readings
+Motif–theme relationship,direct / contextual / incidental / none / uncertain,occurrence/function link,co-presence alone is not a link
+Model signal,"model-specific assignment, affinity or posterior",model-defined,not literary truth or interchangeable probability
+Historical eligibility,"date/version sourced, confidence and interval recorded",poem × family × population,composition/publication/collection/operational dates distinct

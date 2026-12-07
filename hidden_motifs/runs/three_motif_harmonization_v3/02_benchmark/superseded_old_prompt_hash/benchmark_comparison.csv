@@ -1,0 +1,7 @@
+case_id,family,workers_1_seconds,workers_2_seconds,selected_field_differences,workers_1_status,workers_2_status,function_proposals_w1,function_proposals_w2
+synthetic-bells-long,bells,35.0367,97.3483,,valid,valid,1,1
+dev-bells-03,bells,16.0124,25.4496,,valid,valid,1,1
+synthetic-birds-long,birds,38.5936,62.9667,,valid,valid,1,1
+synthetic-flowers-long,flowers,39.1714,74.325,,valid,valid,1,1
+dev-flowers-03,flowers,48.5069,65.5644,,valid,valid,1,1
+dev-birds-01,birds,38.9943,40.0021,extent,valid,valid,1,1

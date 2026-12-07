@@ -1,0 +1,10 @@
+claim,status,permitted_wording_or_limit
+Three-family matched 120-case sample,executed_with_quarantines,"Target allocation was 40 per family; bells 35 valid/5 quarantined, birds 38/2, flowers 37/3; all selected attempts remain in denominators"
+Common Qwen2.5 14B protocol,completed_with_quarantines,"Frozen v2.2 run completed 120 attempts: 110 valid and 10 quarantined; outputs are model proposals, not human labels"
+Bird legacy bridge,completed_with_quarantine,"Paired Qwen bridge completed 20 attempts: 19 valid and 1 quarantined; old/new comparison is a pipeline comparison, not proof of model superiority"
+Model evidence traceability,outputs_generated,"Canonical evidence ledgers and case-level validation outputs generated for all 140 attempts; traceable quotation does not establish motif relevance or interpretation"
+Reader-validated interpretation,not_established,"No human responses received; model annotations remain proposals"
+Delayed intra-rater consistency,not_established,"Repeat packet locked for no earlier than 2026-12-18"
+Corpus-wide motif prevalence,not_established,"Enriched development sample is not a prevalence or recall sample"
+Historical transformation,not_established,"Requires verified poem-version dates and research-phase analysis"
+Independent interpretive accuracy,not_established,"Requires independent human reference assessment"

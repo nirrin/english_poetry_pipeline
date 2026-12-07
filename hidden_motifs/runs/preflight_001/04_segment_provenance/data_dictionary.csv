@@ -1,0 +1,9 @@
+field,definition,representation
+poem_id,Stable corpus key used for all joins,string
+period,Exploratory inclusive date bin based on operational CSV year,categorical
+soft_*_Fxx,"Independent original-space centroid cosine affinities, clipped to [0,1]; not probabilities",float
+hard_facet_id,Final Two-Tier hard facet after BERTopic embedding-based outlier reduction; -1 is residual noise,integer
+primary_facet_id,Primary semantic-affinity assignment; may differ from hard HDBSCAN-derived facet,integer
+analysis_segments,Non-overlapping blank-line stanzas; single-block fallback uses four physical lines,text+exact offsets
+model_segments,Upstream stanza/chunk inputs used for stanza-level soft scoring; headings may be merged,text; exact offsets only when direct exact substring found
+D-ETM probability,Word-count-weighted poem theta re-aggregated from chunk theta,30-topic simplex

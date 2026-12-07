@@ -1,0 +1,231 @@
+{
+  "case_id": "7a1415d8fc75734e",
+  "family": "birds",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "7d50b09fdd29619b9fa069643655c1e6b7e89d4e07edd7684241eb33fd98dd07",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "47e26673cc33f051a859f6dd74b1a64502b8f1c789f175412430f2ffd5ca0c32",
+  "case_status": "valid",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_005346:s0000",
+        "legacy_005346:s0001",
+        "legacy_005346:s0002",
+        "legacy_005346:s0003"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": []
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_005346:s0002",
+      "model_quote": "Let your silvery laughter\n      Echo yet once more;\n    While the joyous bounding\n      Of your dewy feet\n    Rings to that old chorus--\n      “The daisy is so sweet!”",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "avian_vocalization"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 313,
+      "end_char": 480,
+      "canonical_quote": "Let your silvery laughter\n      Echo yet once more;\n    While the joyous bounding\n      Of your dewy feet\n    Rings to that old chorus--\n      “The daisy is so sweet!”",
+      "parent_segment_id": "legacy_005346:s0002",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E992AFBDE6BFE"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_005346:s0002",
+      "model_quote": "Let your silvery laughter\n      Echo yet once more;\n    While the joyous bounding\n      Of your dewy feet\n    Rings to that old chorus--\n      “The daisy is so sweet!”",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "avian_vocalization"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 313,
+      "end_char": 480,
+      "canonical_quote": "Let your silvery laughter\n      Echo yet once more;\n    While the joyous bounding\n      Of your dewy feet\n    Rings to that old chorus--\n      “The daisy is so sweet!”",
+      "parent_segment_id": "legacy_005346:s0002",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E992AFBDE6BFE"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E992AFBDE6BFE"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "avian_vocalization"
+    ],
+    "acoustic_statuses": [
+      "imagined_recalled"
+    ],
+    "expression": "Figurative",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Recalling a joyful past",
+        "evidence_ids": [
+          "E992AFBDE6BFE"
+        ],
+        "rationale": "The motif of the old chorus 'The daisy is so sweet' evokes a joyful past associated with fairies and their laughter, contributing to the poem's theme of recalling a magical and joyful time."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Evoke nostalgia and joy",
+        "evidence_ids": [
+          "E992AFBDE6BFE"
+        ],
+        "rationale": "The motif of the old chorus 'The daisy is so sweet' evokes a nostalgic and joyful atmosphere, reinforcing the poem's theme of recalling a magical and joyful time.",
+        "alternative": "The motif could be seen as a simple reference to a past event without deeper symbolic significance.",
+        "uncertainty": "The extent to which the motif evokes nostalgia and joy is open to interpretation."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E992AFBDE6BFE"
+        ],
+        "rationale": "The motif of the old chorus 'The daisy is so sweet' is contextual to the theme of recalling a joyful past, as it evokes a specific joyful moment associated with fairies and their laughter."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "annotation_admitted": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E992AFBDE6BFE"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "avian_vocalization"
+    ],
+    "acoustic_statuses": [
+      "imagined_recalled"
+    ],
+    "expression": "Figurative",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Recalling a joyful past",
+        "evidence_ids": [
+          "E992AFBDE6BFE"
+        ],
+        "rationale": "The motif of the old chorus 'The daisy is so sweet' evokes a joyful past associated with fairies and their laughter, contributing to the poem's theme of recalling a magical and joyful time."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Evoke nostalgia and joy",
+        "evidence_ids": [
+          "E992AFBDE6BFE"
+        ],
+        "rationale": "The motif of the old chorus 'The daisy is so sweet' evokes a nostalgic and joyful atmosphere, reinforcing the poem's theme of recalling a magical and joyful time.",
+        "alternative": "The motif could be seen as a simple reference to a past event without deeper symbolic significance.",
+        "uncertainty": "The extent to which the motif evokes nostalgia and joy is open to interpretation."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E992AFBDE6BFE"
+        ],
+        "rationale": "The motif of the old chorus 'The daisy is so sweet' is contextual to the theme of recalling a joyful past, as it evokes a specific joyful moment associated with fairies and their laughter."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "schema_errors": [],
+  "semantic_validation_errors": [],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Recalling a joyful past",
+      "evidence_ids": [
+        "E992AFBDE6BFE"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "symbolic_functions",
+      "claim_index": 0,
+      "label": "Evoke nostalgia and joy",
+      "evidence_ids": [
+        "E992AFBDE6BFE"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "T001",
+      "evidence_ids": [
+        "E992AFBDE6BFE"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    }
+  ],
+  "attempt_count": 2,
+  "wall_seconds": 15.5695,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T10:20:17Z"
+}

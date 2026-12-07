@@ -1,0 +1,9 @@
+work_package,gate,status,evidence_path,limitation_or_decision
+T0,Freeze prior runs and source integrity,pass,00_manifest/manifest_003.json,Source ZIPs hashed; prior run artifacts untouched; review key hash only
+T1,Whitespace-only recovery,qualified_pass,01_recovery/audit/,45/48 candidates located; 3 unresolved; 14 affected cases; canonical Parquet offsets checked
+T2,Stage B targeted reconsideration and reporting,qualified_pass,02_annotation_repair/,Stage B rerun deferred; 002 remains active; corrected 002 stratum reporting supplied
+T3,Literary validation strategy,qualified_pass exploratory,03_validation/VALIDATION_STRATEGY.md,"Path B explicit; human packet blank; F1/F3 deferred, not passed"
+T4,Standalone proposal v1.2,qualified_pass,04_proposal/research_proposal_v1_2_final.md;04_proposal/references/,Bibliographic details checked for selected sources; focused scan not systematic
+T5,Research handoff and backlog,qualified_pass,PRE_RESEARCH_FINAL_SUMMARY_003.md;05_readiness/,GO for bounded exploratory pilot; confirmatory claims conditional
+F1,Independent human annotation,deferred,03_validation/VALIDATION_STRATEGY.md,0/24; moved to research phase
+F3,Human-model agreement,deferred,03_validation/VALIDATION_STRATEGY.md,No human labels; no agreement statistics

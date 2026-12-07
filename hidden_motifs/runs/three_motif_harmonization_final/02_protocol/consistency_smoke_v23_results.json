@@ -1,0 +1,57 @@
+[
+  {
+    "case_id": "CONSISTENCY-SMOKE-01",
+    "family": "bells",
+    "stage_a_seconds": 17.14,
+    "stage_b_seconds": 60.817,
+    "stage_a_schema_valid": true,
+    "stage_a_presence_claim_consistent": true,
+    "stage_b_schema_valid": true,
+    "admitted_cross_field_valid": true,
+    "bounded_repair_attempted": false,
+    "sanitization_edits": [],
+    "validation_errors": [],
+    "stage_a_presence": "Present",
+    "stage_a_evidence_n": 1,
+    "prompt_stage_a_sha256": "5192615a505c65194c6bb5b4513bc5229a1ead0921e0e4c3a8f75bfd913c642f",
+    "prompt_stage_b_sha256": "d0aad0471823997ac18c4e20a0a7e76be5c5943ed7d9fb3b224feea2e364caac"
+  },
+  {
+    "case_id": "CONSISTENCY-SMOKE-02",
+    "family": "flowers",
+    "stage_a_seconds": 30.025,
+    "stage_b_seconds": 46.802,
+    "stage_a_schema_valid": true,
+    "stage_a_presence_claim_consistent": true,
+    "stage_b_schema_valid": true,
+    "admitted_cross_field_valid": true,
+    "bounded_repair_attempted": false,
+    "sanitization_edits": [
+      "applied required Absent-field constraints"
+    ],
+    "validation_errors": [],
+    "stage_a_presence": "Absent",
+    "stage_a_evidence_n": 2,
+    "prompt_stage_a_sha256": "5192615a505c65194c6bb5b4513bc5229a1ead0921e0e4c3a8f75bfd913c642f",
+    "prompt_stage_b_sha256": "d0aad0471823997ac18c4e20a0a7e76be5c5943ed7d9fb3b224feea2e364caac"
+  },
+  {
+    "case_id": "CONSISTENCY-SMOKE-03",
+    "family": "birds",
+    "stage_a_seconds": 34.705,
+    "stage_b_seconds": 40.644,
+    "stage_a_schema_valid": true,
+    "stage_a_presence_claim_consistent": true,
+    "stage_b_schema_valid": true,
+    "admitted_cross_field_valid": true,
+    "bounded_repair_attempted": false,
+    "sanitization_edits": [
+      "applied required Absent-field constraints"
+    ],
+    "validation_errors": [],
+    "stage_a_presence": "Absent",
+    "stage_a_evidence_n": 1,
+    "prompt_stage_a_sha256": "5192615a505c65194c6bb5b4513bc5229a1ead0921e0e4c3a8f75bfd913c642f",
+    "prompt_stage_b_sha256": "d0aad0471823997ac18c4e20a0a7e76be5c5943ed7d9fb3b224feea2e364caac"
+  }
+]

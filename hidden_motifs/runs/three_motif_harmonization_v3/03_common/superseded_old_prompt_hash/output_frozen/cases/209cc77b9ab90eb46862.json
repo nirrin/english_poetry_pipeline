@@ -1,0 +1,278 @@
+{
+  "case_id": "535b1af911304abf",
+  "family": "bells",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "e0bd814f3cb5433c9e1eb037affe14c9d16470dc6721863583cb3420eeee7764",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "27e65c3615f30977a7f6480869ee99e7c795d354f7cab200f49d20504da55b2c",
+  "case_status": "valid",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_006033:s0000",
+        "legacy_006033:s0001",
+        "legacy_006033:s0002",
+        "legacy_006033:s0003",
+        "legacy_006033:s0004"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": [
+        "The phrase 'the rose of consolation' could be interpreted as a botanical flower or a metaphorical use of the rose, but it does not clearly establish a bell motif."
+      ]
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_006033:s0001",
+      "model_quote": "the years\nShall be set to the chime of falling tears",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 152,
+      "end_char": 208,
+      "canonical_quote": "the years\n    Shall be set to the chime of falling tears",
+      "parent_segment_id": "legacy_006033:s0001",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E79CBCB5B5B65"
+    },
+    {
+      "segment_id": "legacy_006033:s0004",
+      "model_quote": "the rose of consolation",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 1083,
+      "end_char": 1106,
+      "canonical_quote": "the rose of consolation",
+      "parent_segment_id": "legacy_006033:s0004",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "E09218B8DB975"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_006033:s0001",
+      "model_quote": "the years\nShall be set to the chime of falling tears",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 152,
+      "end_char": 208,
+      "canonical_quote": "the years\n    Shall be set to the chime of falling tears",
+      "parent_segment_id": "legacy_006033:s0001",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E79CBCB5B5B65"
+    },
+    {
+      "segment_id": "legacy_006033:s0004",
+      "model_quote": "the rose of consolation",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 1083,
+      "end_char": 1106,
+      "canonical_quote": "the rose of consolation",
+      "parent_segment_id": "legacy_006033:s0004",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "E09218B8DB975"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E79CBCB5B5B65"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "ringing_sound"
+    ],
+    "acoustic_statuses": [
+      "actual"
+    ],
+    "expression": "Figurative",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Reflection on time and mortality",
+        "evidence_ids": [
+          "E79CBCB5B5B65"
+        ],
+        "rationale": "The chime of falling tears metaphorically sets the years, reflecting on the passage of time and the inevitability of mortality."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Marking the passage of time and the inevitability of loss",
+        "evidence_ids": [
+          "E79CBCB5B5B65"
+        ],
+        "rationale": "The chime of falling tears symbolizes the relentless passage of time and the sorrow that accompanies it, emphasizing the theme of mortality.",
+        "alternative": "The chime could be seen as a neutral marker of time without emotional connotation.",
+        "uncertainty": "The emotional weight of the chime is open to interpretation."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Direct",
+        "evidence_ids": [
+          "E79CBCB5B5B65"
+        ],
+        "rationale": "The chime of falling tears directly relates to the theme of reflection on time and mortality, as it metaphorically sets the years and evokes the passage of time and loss."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The phrase 'the rose of consolation' could be interpreted as a botanical flower or a metaphorical use of the rose, but it does not clearly establish a bell motif."
+    ],
+    "confidence": "High"
+  },
+  "annotation_admitted": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E79CBCB5B5B65"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "ringing_sound"
+    ],
+    "acoustic_statuses": [
+      "actual"
+    ],
+    "expression": "Figurative",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Reflection on time and mortality",
+        "evidence_ids": [
+          "E79CBCB5B5B65"
+        ],
+        "rationale": "The chime of falling tears metaphorically sets the years, reflecting on the passage of time and the inevitability of mortality."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Marking the passage of time and the inevitability of loss",
+        "evidence_ids": [
+          "E79CBCB5B5B65"
+        ],
+        "rationale": "The chime of falling tears symbolizes the relentless passage of time and the sorrow that accompanies it, emphasizing the theme of mortality.",
+        "alternative": "The chime could be seen as a neutral marker of time without emotional connotation.",
+        "uncertainty": "The emotional weight of the chime is open to interpretation."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Direct",
+        "evidence_ids": [
+          "E79CBCB5B5B65"
+        ],
+        "rationale": "The chime of falling tears directly relates to the theme of reflection on time and mortality, as it metaphorically sets the years and evokes the passage of time and loss."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The phrase 'the rose of consolation' could be interpreted as a botanical flower or a metaphorical use of the rose, but it does not clearly establish a bell motif."
+    ],
+    "confidence": "High"
+  },
+  "schema_errors": [],
+  "semantic_validation_errors": [],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Reflection on time and mortality",
+      "evidence_ids": [
+        "E79CBCB5B5B65"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "symbolic_functions",
+      "claim_index": 0,
+      "label": "Marking the passage of time and the inevitability of loss",
+      "evidence_ids": [
+        "E79CBCB5B5B65"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "T001",
+      "evidence_ids": [
+        "E79CBCB5B5B65"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    }
+  ],
+  "attempt_count": 2,
+  "wall_seconds": 17.6191,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T08:56:29Z"
+}

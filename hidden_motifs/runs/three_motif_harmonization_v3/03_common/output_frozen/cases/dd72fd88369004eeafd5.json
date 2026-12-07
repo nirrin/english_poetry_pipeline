@@ -1,0 +1,386 @@
+{
+  "case_id": "17854119fba69b39",
+  "family": "birds",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "7d50b09fdd29619b9fa069643655c1e6b7e89d4e07edd7684241eb33fd98dd07",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "9d5ac26295011001db5fc708b4fdd32fa59259dba07ee113ce811a0362efef7f",
+  "case_status": "valid",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 2,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_000827:s0000",
+        "legacy_000827:s0001",
+        "legacy_000827:s0002",
+        "legacy_000827:s0003",
+        "legacy_000827:s0004",
+        "legacy_000827:s0005",
+        "legacy_000827:s0006",
+        "legacy_000827:s0007",
+        "legacy_000827:s0008",
+        "legacy_000827:s0009",
+        "legacy_000827:s0010",
+        "legacy_000827:s0011",
+        "legacy_000827:s0012",
+        "legacy_000827:s0013",
+        "legacy_000827:s0014",
+        "legacy_000827:s0015",
+        "legacy_000827:s0016",
+        "legacy_000827:s0017",
+        "legacy_000827:s0018",
+        "legacy_000827:s0019",
+        "legacy_000827:s0020",
+        "legacy_000827:s0021",
+        "legacy_000827:s0022",
+        "legacy_000827:s0023",
+        "legacy_000827:s0024",
+        "legacy_000827:s0025",
+        "legacy_000827:s0026",
+        "legacy_000827:s0027",
+        "legacy_000827:s0028",
+        "legacy_000827:s0029",
+        "legacy_000827:s0030",
+        "legacy_000827:s0031",
+        "legacy_000827:s0032",
+        "legacy_000827:s0033"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": []
+    },
+    {
+      "window_id": "w001",
+      "status": "complete",
+      "scope": [
+        "legacy_000827:s0033",
+        "legacy_000827:s0034",
+        "legacy_000827:s0035",
+        "legacy_000827:s0036",
+        "legacy_000827:s0037",
+        "legacy_000827:s0038",
+        "legacy_000827:s0039",
+        "legacy_000827:s0040",
+        "legacy_000827:s0041",
+        "legacy_000827:s0042",
+        "legacy_000827:s0043",
+        "legacy_000827:s0044",
+        "legacy_000827:s0045",
+        "legacy_000827:s0046",
+        "legacy_000827:s0047",
+        "legacy_000827:s0048",
+        "legacy_000827:s0049",
+        "legacy_000827:s0050",
+        "legacy_000827:s0051",
+        "legacy_000827:s0052",
+        "legacy_000827:s0053",
+        "legacy_000827:s0054",
+        "legacy_000827:s0055"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": [
+        "The bird vocalization is implied through the metaphor of 'hollow woods at hunting-tide' and the absence of bird sounds in the garden setting is explicitly noted."
+      ]
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_000827:s0034",
+      "model_quote": "Then bounded forward to the castle walls, And raised a bugle hanging from his neck, And winded it, and that so musically That all the old echoes hidden in the wall Rang out like hollow woods at hunting-tide.",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "avian_vocalization"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 16635,
+      "end_char": 16850,
+      "canonical_quote": "Then bounded forward to the castle walls,\n  And raised a bugle hanging from his neck,\n  And winded it, and that so musically\n  That all the old echoes hidden in the wall\n  Rang out like hollow woods at hunting-tide.",
+      "parent_segment_id": "legacy_000827:s0034",
+      "window_id": "w001",
+      "candidate_index": 0,
+      "evidence_id": "EFAFE3AC536C7"
+    },
+    {
+      "segment_id": "legacy_000827:s0042",
+      "model_quote": "Save that one rivulet from a tiny cave Came lightening downward, and so spilt itself Among the roses, and was lost again.",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "avian_vocalization"
+      ],
+      "acoustic_statuses": [
+        "explicitly_silenced_absent"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 19476,
+      "end_char": 19601,
+      "canonical_quote": "Save that one rivulet from a tiny cave\n  Came lightening downward, and so spilt itself\n  Among the roses, and was lost again.",
+      "parent_segment_id": "legacy_000827:s0042",
+      "window_id": "w001",
+      "candidate_index": 1,
+      "evidence_id": "ECDE23803C18E"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_000827:s0003",
+      "model_quote": "And his eyes closed. And since he loved all maidens, but no maid in special, half-awake he whispered, “Where? O where? I love thee, though I know thee not. For fair thou art and pure as Guinevere, and I will make thee with my spear and sword as famous—O my Queen, my Guinevere, for I will be thine Arthur when we meet.”",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "avian_vocalization"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "unmatched",
+      "window_id": "w000",
+      "candidate_index": 0
+    },
+    {
+      "segment_id": "legacy_000827:s0003",
+      "model_quote": "And then a fawn; and his eyes closed.",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "avian_vocalization"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "unmatched",
+      "window_id": "w000",
+      "candidate_index": 1
+    },
+    {
+      "segment_id": "legacy_000827:s0034",
+      "model_quote": "Then bounded forward to the castle walls, And raised a bugle hanging from his neck, And winded it, and that so musically That all the old echoes hidden in the wall Rang out like hollow woods at hunting-tide.",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "avian_vocalization"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 16635,
+      "end_char": 16850,
+      "canonical_quote": "Then bounded forward to the castle walls,\n  And raised a bugle hanging from his neck,\n  And winded it, and that so musically\n  That all the old echoes hidden in the wall\n  Rang out like hollow woods at hunting-tide.",
+      "parent_segment_id": "legacy_000827:s0034",
+      "window_id": "w001",
+      "candidate_index": 0,
+      "evidence_id": "EFAFE3AC536C7"
+    },
+    {
+      "segment_id": "legacy_000827:s0042",
+      "model_quote": "Save that one rivulet from a tiny cave Came lightening downward, and so spilt itself Among the roses, and was lost again.",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "avian_vocalization"
+      ],
+      "acoustic_statuses": [
+        "explicitly_silenced_absent"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 19476,
+      "end_char": 19601,
+      "canonical_quote": "Save that one rivulet from a tiny cave\n  Came lightening downward, and so spilt itself\n  Among the roses, and was lost again.",
+      "parent_segment_id": "legacy_000827:s0042",
+      "window_id": "w001",
+      "candidate_index": 1,
+      "evidence_id": "ECDE23803C18E"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "EFAFE3AC536C7",
+      "ECDE23803C18E"
+    ],
+    "occurrence_count": 2,
+    "subtypes": [
+      "avian_vocalization"
+    ],
+    "acoustic_statuses": [
+      "imagined_recalled",
+      "explicitly_silenced_absent"
+    ],
+    "expression": "Figurative",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "theme_0001",
+        "label": "Love and Betrayal",
+        "evidence_ids": [
+          "EFAFE3AC536C7",
+          "ECDE23803C18E"
+        ],
+        "rationale": "The bird imagery is tied to the theme of love and betrayal, as it reflects Pelleas's emotional turmoil and the deceitful actions of Ettarre."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Symbolizes the absence of genuine love and the silence of truth",
+        "evidence_ids": [
+          "ECDE23803C18E"
+        ],
+        "rationale": "The explicitly silenced bird in the garden setting symbolizes the absence of genuine love and the silence of truth in Ettarre's actions.",
+        "alternative": "The bird could also symbolize the natural beauty and purity that contrasts with the corruption and deceit in the poem.",
+        "uncertainty": "The interpretation is plausible but not definitively supported by the text alone."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "theme_0001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "EFAFE3AC536C7",
+          "ECDE23803C18E"
+        ],
+        "rationale": "The bird imagery is contextual to the theme of love and betrayal, reflecting the emotional and moral landscape of the characters."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The bird vocalization is implied through the metaphor of 'hollow woods at hunting-tide' and the absence of bird sounds in the garden setting is explicitly noted."
+    ],
+    "confidence": "High"
+  },
+  "annotation_admitted": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "EFAFE3AC536C7",
+      "ECDE23803C18E"
+    ],
+    "occurrence_count": 2,
+    "subtypes": [
+      "avian_vocalization"
+    ],
+    "acoustic_statuses": [
+      "imagined_recalled",
+      "explicitly_silenced_absent"
+    ],
+    "expression": "Figurative",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "theme_0001",
+        "label": "Love and Betrayal",
+        "evidence_ids": [
+          "EFAFE3AC536C7",
+          "ECDE23803C18E"
+        ],
+        "rationale": "The bird imagery is tied to the theme of love and betrayal, as it reflects Pelleas's emotional turmoil and the deceitful actions of Ettarre."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Symbolizes the absence of genuine love and the silence of truth",
+        "evidence_ids": [
+          "ECDE23803C18E"
+        ],
+        "rationale": "The explicitly silenced bird in the garden setting symbolizes the absence of genuine love and the silence of truth in Ettarre's actions.",
+        "alternative": "The bird could also symbolize the natural beauty and purity that contrasts with the corruption and deceit in the poem.",
+        "uncertainty": "The interpretation is plausible but not definitively supported by the text alone."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "theme_0001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "EFAFE3AC536C7",
+          "ECDE23803C18E"
+        ],
+        "rationale": "The bird imagery is contextual to the theme of love and betrayal, reflecting the emotional and moral landscape of the characters."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The bird vocalization is implied through the metaphor of 'hollow woods at hunting-tide' and the absence of bird sounds in the garden setting is explicitly noted."
+    ],
+    "confidence": "High"
+  },
+  "schema_errors": [],
+  "semantic_validation_errors": [],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Love and Betrayal",
+      "evidence_ids": [
+        "ECDE23803C18E",
+        "EFAFE3AC536C7"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "symbolic_functions",
+      "claim_index": 0,
+      "label": "Symbolizes the absence of genuine love and the silence of truth",
+      "evidence_ids": [
+        "ECDE23803C18E"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "theme_0001",
+      "evidence_ids": [
+        "ECDE23803C18E",
+        "EFAFE3AC536C7"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    }
+  ],
+  "attempt_count": 4,
+  "wall_seconds": 61.9472,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T10:21:19Z"
+}

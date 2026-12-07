@@ -1,0 +1,10 @@
+case_id,family,stage_a_done_reason,stage_a_prompt_eval_count,stage_a_eval_count,stage_a_seconds,stage_a_schema_valid,stage_a_validation_error,stage_b_done_reason,stage_b_prompt_eval_count,stage_b_eval_count,stage_b_seconds,stage_b_schema_valid,stage_b_validation_error,verified_evidence_n,context_limit_reached
+01_bells,bells,stop,326,151,41.598,True,,stop,223,154,29.758,True,,0,False
+02_bells,bells,stop,447,216,42.235,True,,stop,279,133,25.131,True,,0,False
+03_bells,bells,stop,571,200,42.297,True,,stop,479,537,97.144,True,,2,False
+04_flowers,flowers,stop,317,138,29.017,True,,stop,294,528,93.665,True,,1,False
+05_flowers,flowers,stop,421,247,45.981,True,,stop,444,924,178.868,True,,2,False
+06_flowers,flowers,stop,489,250,54.22,True,,stop,305,129,30.239,True,,0,False
+07_birds,birds,stop,298,186,39.072,True,,stop,304,755,144.395,True,,1,False
+08_birds,birds,stop,374,225,45.545,True,,stop,402,734,148.2,True,,2,False
+09_birds,birds,stop,419,141,31.052,True,,stop,308,512,99.861,True,,1,False

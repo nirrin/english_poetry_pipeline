@@ -1,0 +1,294 @@
+case_id,family,claim_type,claim_index,claim_label,quote,provenance_status,offset_candidates,canonical_excerpt,interpretive_support
+P-973516,ghosts,general_evidence,0,Evidence of the haunting presence of Menewee's spirit,"In the third night-watch I heard, / Far and low, a spirit-bird;",unmatched,,,pending_independent_human_review
+P-973516,ghosts,function_evidence,0,Haunting,"In the third night-watch I heard, / Far and low, a spirit-bird;",unmatched,,,quarantined_untraceable
+P-973516,ghosts,function_evidence,1,Warning,"Well I knew the dreadful signs / In the whispers of the pines, / In the river roaring loud, / In the mutter of the cloud.",unmatched,,,quarantined_untraceable
+P-950900,birds,general_evidence,0,description of natural environment,The dip of the wild-fowl,exact,2123:2147,The dip of the wild-fowl,pending_independent_human_review
+P-950900,birds,function_evidence,0,None,The dip of the wild-fowl,exact,2123:2147,The dip of the wild-fowl,pending_independent_human_review
+P-461223,maritime,general_evidence,0,Setting,The Sea upon our place—,exact,30:53,The Sea upon our place—,pending_independent_human_review
+P-461223,maritime,function_evidence,0,Setting,The Sea upon our place—,exact,30:53,The Sea upon our place—,pending_independent_human_review
+P-762539,celestial,general_evidence,0,Guiding force,That strange light beyond our light,whitespace_only_unique,93:128,that strange light beyond our light,pending_independent_human_review
+P-762539,celestial,general_evidence,1,Source of beauty,"Her face, to most unknown",exact,204:229,"Her face, to most unknown",pending_independent_human_review
+P-762539,celestial,function_evidence,0,Guiding force,That strange light beyond our light,whitespace_only_unique,93:128,that strange light beyond our light,pending_independent_human_review
+P-762539,celestial,function_evidence,1,Source of beauty,"Her face, to most unknown",exact,204:229,"Her face, to most unknown",pending_independent_human_review
+P-352387,rivers,general_evidence,0,introduction of the brook,"Lo, where the grassy meadow runs in waves!",exact,1349:1391,"Lo, where the grassy meadow runs in waves!",pending_independent_human_review
+P-352387,rivers,function_evidence,0,refreshment,"Oh, come and breathe upon the fainting earth Coolness and life.",whitespace_only_unique,1087:1150,"Oh, come and breathe upon the fainting earth
+Coolness and life.",pending_independent_human_review
+P-352387,rivers,function_evidence,1,harbinger of change,The deep distressful silence of the scene Breaks up with mingling of unnumbered sounds And universal motion.,whitespace_only_unique,1392:1500,"The deep distressful silence of the scene
+Breaks up with mingling of unnumbered sounds
+And universal motion.",pending_independent_human_review
+P-317329,ghosts,general_evidence,0,Evidence of the Vision's presence,"For one fair Vision ever fled / Down the waste waters day and night, / And still we follow'd where she led, / In hope to gain upon her flight.",unmatched,,,pending_independent_human_review
+P-317329,ghosts,function_evidence,0,Guiding Force,"For one fair Vision ever fled / Down the waste waters day and night, / And still we follow'd where she led, / In hope to gain upon her flight.",unmatched,,,quarantined_untraceable
+P-317329,ghosts,function_evidence,1,Unattainable Goal,"Her face was evermore unseen, / And fixt upon the far sea-line;",unmatched,,,quarantined_untraceable
+P-960542,celestial,general_evidence,0,Establishes the celestial motif as a symbol of eternal beauty,Like the long years of blest Eternity,exact,197:234,Like the long years of blest Eternity,pending_independent_human_review
+P-960542,celestial,general_evidence,1,Highlights the connection between the celestial motif and the theme of beauty,The very idol of its portraiture,exact,1084:1116,The very idol of its portraiture,pending_independent_human_review
+P-960542,celestial,general_evidence,2,Emphasizes the connection between the celestial motif and the theme of mortality,The violet dies not till it,exact,3768:3795,The violet dies not till it,pending_independent_human_review
+P-960542,celestial,function_evidence,0,Representation of eternal beauty,All gems that make the earth's dark bosom gay.,unmatched,,,quarantined_untraceable
+P-960542,celestial,function_evidence,1,Symbol of love and beauty,You are hastening to a marriage-bed; I to the grave!,whitespace_only_unique,2887:2939,"You are hastening to a marriage-bed;
+I to the grave!",pending_independent_human_review
+P-576606,birds,general_evidence,0,Establishes the context of the morning and the natural world,"The bell is sounding and the children pass, Frog-leaping, skipping, shouting, laughing shrill",whitespace_only_unique,891:988,"The bell is sounding and the children pass,
+    Frog-leaping, skipping, shouting, laughing shrill",pending_independent_human_review
+P-576606,birds,function_evidence,0,None,"The bell is sounding and the children pass, Frog-leaping, skipping, shouting, laughing shrill",whitespace_only_unique,891:988,"The bell is sounding and the children pass,
+    Frog-leaping, skipping, shouting, laughing shrill",pending_independent_human_review
+P-707528,rivers,general_evidence,0,Description of the spirit's influence,Evenly lightly rising and falling while the steps keep time,exact,1022:1081,Evenly lightly rising and falling while the steps keep time,pending_independent_human_review
+P-707528,rivers,function_evidence,0,Identification,Leave me your pulses of rage-bequeath them to me-fill me with currents convulsive,whitespace_only_unique,1229:1322,"Leave me your pulses of rage-bequeath them to me-fill me with
+            currents convulsive",pending_independent_human_review
+P-672888,birds,general_evidence,0,Evidence of the speaker's yearning for connection,I hear a whisper’d call / In every breeze that stirs the leaf and bids the blossom fall.,unmatched,,,pending_independent_human_review
+P-672888,birds,function_evidence,0,Yearning for connection,I hear a whisper’d call / In every breeze that stirs the leaf and bids the blossom fall.,unmatched,,,quarantined_untraceable
+P-745528,birds,function_evidence,0,representing beauty and nature,"Nightingales hold the wood, and fragrance loads the dark.",exact,95:152,"Nightingales hold the wood, and fragrance loads the dark.",pending_independent_human_review
+P-622945,rivers,general_evidence,0,Comparison,"As dew beneath the wind of morning,",exact,782:817,"As dew beneath the wind of morning,",pending_independent_human_review
+P-622945,rivers,general_evidence,1,Comparison,"As the sea which whirlwinds waken,",exact,818:852,"As the sea which whirlwinds waken,",pending_independent_human_review
+P-622945,rivers,function_evidence,0,Nature's power,"As dew beneath the wind of morning, As the sea which whirlwinds waken,",whitespace_only_unique,782:852,"As dew beneath the wind of morning,
+As the sea which whirlwinds waken,",pending_independent_human_review
+P-148211,maritime,general_evidence,0,Setting,The sound of the hollow sea's release / From stormy tumult to starry peace;,unmatched,,,pending_independent_human_review
+P-148211,maritime,function_evidence,0,Setting,The sound of the hollow sea's release / From stormy tumult to starry peace;,unmatched,,,quarantined_untraceable
+P-807355,ghosts,general_evidence,0,Illustrates the speaker's emotional state,We are two ghosts that go;,exact,485:511,We are two ghosts that go;,pending_independent_human_review
+P-807355,ghosts,function_evidence,0,Representation of the speaker's emotional state,We are two ghosts that go;,exact,485:511,We are two ghosts that go;,pending_independent_human_review
+P-807355,ghosts,function_evidence,1,Emphasis on the speaker's isolation,"We are two shades of a thing that died, Once in the long ago.",unmatched,,,quarantined_untraceable
+P-755860,maritime,general_evidence,0,Setting,"By sea and land, o'er many a rood:",unmatched,,,pending_independent_human_review
+P-755860,maritime,function_evidence,0,Setting,"By sea and land, o'er many a rood:",unmatched,,,quarantined_untraceable
+P-121992,ghosts,general_evidence,0,Evidence of the ghostly presence,"“Dead in Samoa.” ... Cry your cries, O city of the golden dome, Under the gray Atlantic skies!",whitespace_only_unique,717:819,"“Dead in Samoa.” ... Cry your cries,
+    O city of the golden dome,
+    Under the gray Atlantic skies!",pending_independent_human_review
+P-121992,ghosts,general_evidence,1,Evidence of the haunting,"And there where time will set no mark For his irrevocable rest, Under the spacious melting dark, With all the nomad tented stars About him, they have laid him down Above the crumbling of the sea, Beyond the turmoil of renown.",whitespace_only_unique,1150:1400,"And there where time will set no mark
+    For his irrevocable rest,
+    Under the spacious melting dark,
+
+    With all the nomad tented stars
+    About him, they have laid him down
+    Above the crumbling of the sea,
+    Beyond the turmoil of renown.",pending_independent_human_review
+P-121992,ghosts,function_evidence,0,Haunting,"“Dead in Samoa.” ... Cry your cries, O city of the golden dome, Under the gray Atlantic skies!",whitespace_only_unique,717:819,"“Dead in Samoa.” ... Cry your cries,
+    O city of the golden dome,
+    Under the gray Atlantic skies!",pending_independent_human_review
+P-121992,ghosts,function_evidence,1,Haunting,"And there where time will set no mark For his irrevocable rest, Under the spacious melting dark, With all the nomad tented stars About him, they have laid him down Above the crumbling of the sea, Beyond the turmoil of renown.",whitespace_only_unique,1150:1400,"And there where time will set no mark
+    For his irrevocable rest,
+    Under the spacious melting dark,
+
+    With all the nomad tented stars
+    About him, they have laid him down
+    Above the crumbling of the sea,
+    Beyond the turmoil of renown.",pending_independent_human_review
+P-665140,rivers,general_evidence,0,Description,"And the slow river, quiet as a pool!",exact,1527:1563,"And the slow river, quiet as a pool!",pending_independent_human_review
+P-665140,rivers,function_evidence,0,Reflection,"The ripples quiver at the prow, And all the long reflections shake Unsteadily beneath the lake.",whitespace_only_unique,566:661,"The ripples quiver at the prow,
+And all the long reflections shake
+Unsteadily beneath the lake.",pending_independent_human_review
+P-665140,rivers,function_evidence,1,Transition,And thou and I--and thou and I--,exact,1564:1596,And thou and I--and thou and I--,pending_independent_human_review
+P-523586,ghosts,general_evidence,0,Evidence of haunting presence,"One dreary night when Winter’s icy breath / Half petrified the scene, when not a star / Gleam’d o’er the black infinity of space, / Sudden, the HERMIT started from his couch / Fear-struck and trembling!",unmatched,,,pending_independent_human_review
+P-523586,ghosts,function_evidence,0,Haunting,"One dreary night when Winter’s icy breath / Half petrified the scene, when not a star / Gleam’d o’er the black infinity of space, / Sudden, the HERMIT started from his couch / Fear-struck and trembling!",unmatched,,,quarantined_untraceable
+P-523586,ghosts,function_evidence,1,Ghostly,"Like the pale Image of Despair he sat, / The cold drops pacing down his hollow cheek, / When a deep groan assail’d his startled ear, / And rous’d him into action.",unmatched,,,quarantined_untraceable
+P-752662,celestial,general_evidence,0,Incidental,Though here and there a thread of gray / Steals through them like a lunar ray.,unmatched,,,pending_independent_human_review
+P-752662,celestial,general_evidence,1,Incidental,In the white courts beyond the stars / The noblest brow is seamed with scars;,unmatched,,,pending_independent_human_review
+P-752662,celestial,function_evidence,0,Representation of the passage of time,Though here and there a thread of gray / Steals through them like a lunar ray.,unmatched,,,quarantined_untraceable
+P-752662,celestial,function_evidence,1,Representation of the beauty and wonder of the celestial world,In the white courts beyond the stars / The noblest brow is seamed with scars;,unmatched,,,quarantined_untraceable
+P-865934,birds,general_evidence,0,Setting the scene for the peaceful atmosphere,"The whispering waves were half asleep, / The clouds were gone to play",unmatched,,,pending_independent_human_review
+P-865934,birds,general_evidence,1,Evoking the peaceful atmosphere,The breath of peace we drew / With its soft motion made not less / The calm that round us grew.,unmatched,,,pending_independent_human_review
+P-865934,birds,function_evidence,0,Representation of serenity,The breath of peace we drew / With its soft motion made not less / The calm that round us grew.,unmatched,,,quarantined_untraceable
+P-865934,birds,function_evidence,1,Connection to the natural world,"The lovely forests grew, / As in the upper air",unmatched,,,quarantined_untraceable
+P-636826,celestial,general_evidence,0,Contextual,What evil and infirm perversity / Had been at work with him to bring him back?,unmatched,,,pending_independent_human_review
+P-636826,celestial,general_evidence,1,Supporting,"Though you are silent, what you say is true.",exact,2312:2356,"Though you are silent, what you say is true.",pending_independent_human_review
+P-636826,celestial,function_evidence,0,Hope,"Though you are silent, what you say is true.",exact,2312:2356,"Though you are silent, what you say is true.",pending_independent_human_review
+P-636826,celestial,function_evidence,1,Memory,What evil and infirm perversity / Had been at work with him to bring him back?,unmatched,,,quarantined_untraceable
+P-590108,rivers,general_evidence,0,Comparative device,"And voiceless as a rivulet frost-congealed,",exact,256:299,"And voiceless as a rivulet frost-congealed,",pending_independent_human_review
+P-590108,rivers,function_evidence,0,Unspoken admiration,My admiration for thy verse divine.,exact,302:337,My admiration for thy verse divine.,pending_independent_human_review
+P-720183,rivers,general_evidence,0,Introduction to the river's presence,"Our boat is asleep on Serchio's stream,",unmatched,,,pending_independent_human_review
+P-720183,rivers,general_evidence,1,Description of the river's flow and path,"The Serchio, twisting forth / Between the marble barriers which it clove",unmatched,,,pending_independent_human_review
+P-720183,rivers,function_evidence,0,Representation of life and energy,"Swift as fire, tempestuously / It sweeps into the affrighted sea;",unmatched,,,quarantined_untraceable
+P-720183,rivers,function_evidence,1,Transition and change,"The wave that died the death which lovers love, / Living in what it sought;",unmatched,,,quarantined_untraceable
+P-555020,celestial,general_evidence,0,Establishes the peaceful atmosphere,"Once again the night dropped round them—night so holy and so calm That the moonbeams hushed the spirit, like the sound of prayer or psalm.",whitespace_only_unique,730:880,"Once again the night dropped round them—night so holy and so calm
+    That the moonbeams hushed the spirit, like the sound of prayer or
+        psalm.",pending_independent_human_review
+P-555020,celestial,general_evidence,1,Introduces the celestial imagery,"Midnight came with ebon garments and a diadem of stars, While right upward in the zenith hung the fiery planet Mars.",whitespace_only_unique,1571:1691,"Midnight came with ebon garments and a diadem of stars,
+    While right upward in the zenith hung the fiery planet Mars.",pending_independent_human_review
+P-555020,celestial,function_evidence,0,Sanctification,"For their saintly hearts yearned o'er it in that hour of sorest need, And they felt that Death was holy and it sanctified the deed.",unmatched,,,quarantined_untraceable
+P-555020,celestial,function_evidence,1,Comfort,"And the moonbeams hushed the spirit, like the sound of prayer or psalm.",unmatched,,,quarantined_untraceable
+P-465745,maritime,general_evidence,0,Description of the protagonist's state,"Dreadfully staring Thro' muddy impurity, As when with the daring Last look of despairing Fix'd on futurity.",whitespace_only_unique,2048:2155,"Dreadfully staring
+Thro' muddy impurity,
+As when with the daring
+Last look of despairing
+Fix'd on futurity.",pending_independent_human_review
+P-465745,maritime,general_evidence,1,Description of the protagonist's death,"Perishing gloomily, Spurr'd by contumely, Cold inhumanity, Burning insanity, Into her rest.--",whitespace_only_unique,2157:2250,"Perishing gloomily,
+Spurr'd by contumely,
+Cold inhumanity,
+Burning insanity,
+Into her rest.--",pending_independent_human_review
+P-465745,maritime,function_evidence,0,Death as escape from suffering,"Mad from life's history, Glad to death's mystery, Swit to be hurl'd-- Any where, any where Out of the world!",whitespace_only_unique,1540:1648,"Mad from life's history,
+Glad to death's mystery,
+Swit to be hurl'd--
+Any where, any where
+Out of the world!",pending_independent_human_review
+P-465745,maritime,function_evidence,1,The river as a symbol of transition and transformation,"In she plunged boldly, No matter how coldly The rough river ran,--",whitespace_only_unique,1650:1716,"In she plunged boldly,
+No matter how coldly
+The rough river ran,--",pending_independent_human_review
+P-122053,maritime,general_evidence,0,Establishes the sea as a symbol of emotional depth,That your look may light a waste of years,exact,339:380,That your look may light a waste of years,pending_independent_human_review
+P-122053,maritime,function_evidence,0,Sea as a symbol of emotional depth,That your look may light a waste of years,exact,339:380,That your look may light a waste of years,pending_independent_human_review
+P-570812,ghosts,general_evidence,0,Evidence of the motif,"Years prophetical! the space ahead as I walk, as I vainly try to pierce it, is full of phantoms,",whitespace_only_unique,1855:1957,"Years prophetical! the space ahead as I walk, as I vainly try to
+      pierce it, is full of phantoms,",pending_independent_human_review
+P-570812,ghosts,function_evidence,0,Portent of the Unseen,"Years prophetical! the space ahead as I walk, as I vainly try to pierce it, is full of phantoms,",whitespace_only_unique,1855:1957,"Years prophetical! the space ahead as I walk, as I vainly try to
+      pierce it, is full of phantoms,",pending_independent_human_review
+P-759863,birds,general_evidence,0,comparative,"Look at my face, toil-furrowed; look at my calloused hands;",exact,299:358,"Look at my face, toil-furrowed; look at my calloused hands;",pending_independent_human_review
+P-759863,birds,function_evidence,0,None,"Look at my face, toil-furrowed; look at my calloused hands;",exact,299:358,"Look at my face, toil-furrowed; look at my calloused hands;",pending_independent_human_review
+P-645112,celestial,general_evidence,0,Example of the poet's creative process being guided by nature,"I sing one way like the west wind through thee, / With my whole heart, and hear thy sweet strings chime.",unmatched,,,pending_independent_human_review
+P-645112,celestial,function_evidence,0,Representation of the poet's creative process,"I sing one way like the west wind through thee, / With my whole heart, and hear thy sweet strings chime.",unmatched,,,quarantined_untraceable
+P-586491,ghosts,general_evidence,0,Haunting presence,He never smiled again!,exact,301:323;614:636;905:927,He never smiled again!,pending_independent_human_review
+P-586491,ghosts,function_evidence,0,Haunting,He never smiled again!,exact,301:323;614:636;905:927,He never smiled again!,pending_independent_human_review
+P-419138,maritime,general_evidence,0,Setting,"Under the sea, her beams within abide",exact,406:443,"Under the sea, her beams within abide",pending_independent_human_review
+P-419138,maritime,general_evidence,1,Plot,"And having yoked to her immortal car / The beam-invested steeds whose necks on high / Curve back, she drives to a remoter sky",unmatched,,,pending_independent_human_review
+P-419138,maritime,function_evidence,0,Divine power,"The beam-invested steeds whose necks on high / Curve back, she drives to a remoter sky",unmatched,,,quarantined_untraceable
+P-419138,maritime,function_evidence,1,Immortality,"Among the Gods, whose lives eternal are",exact,1086:1125,"Among the Gods, whose lives eternal are",pending_independent_human_review
+P-327830,celestial,general_evidence,0,Establishes the celestial context,From Sinai's cloud of darkness / The vivid lightnings play,unmatched,,,pending_independent_human_review
+P-327830,celestial,general_evidence,1,Highlights the mercy and justice of God,The boundless might of Heaven / Its law in mercy furled,unmatched,,,pending_independent_human_review
+P-327830,celestial,general_evidence,2,Illustrates the redemptive power of Calvary,And Calvary's light inspire us / The love of God to win,unmatched,,,pending_independent_human_review
+P-327830,celestial,function_evidence,0,Divine Intervention,The boundless might of Heaven / Its law in mercy furled,unmatched,,,quarantined_untraceable
+P-327830,celestial,function_evidence,1,Redemption,To ransom / The earth from utter loss,unmatched,,,quarantined_untraceable
+P-284158,birds,general_evidence,0,Context,"He wrote for certain papers, which, as everybody knows, / Is worse than serving in a shop or scaring off the crows.",unmatched,,,pending_independent_human_review
+P-284158,birds,function_evidence,0,None,"He praised her “queenly beauty” first; and, later on, he hinted / At the “vastness of her intellect” with compliment unstinted.",unmatched,,,quarantined_untraceable
+P-284158,birds,function_evidence,1,None,"Ulysses went a-riding, and they talked of love and flowers; / Ulysses went a-calling, and he called for several hours; / Ulysses went a-waltzing, and Delilah helped him dance— / Ulysses let the waltzes go, and waited for his chance.",unmatched,,,quarantined_untraceable
+P-569944,maritime,general_evidence,0,Warning,"A sound is on the breeze, / A murmur as of swelling seas!",unmatched,,,pending_independent_human_review
+P-569944,maritime,function_evidence,0,Warning,The Saxon on his way! / A conqueror’s chain to bear?,unmatched,,,quarantined_untraceable
+P-905581,celestial,general_evidence,0,Evidence of the perpetual shade and lack of celestial light,"Under the shade perpetual, that never / Ray of the sun lets in, nor of the moon.",unmatched,,,pending_independent_human_review
+P-905581,celestial,function_evidence,0,Representation of the unknown or the subconscious,"Under the shade perpetual, that never / Ray of the sun lets in, nor of the moon.",unmatched,,,quarantined_untraceable
+P-734254,birds,general_evidence,0,Context,"Like the sweetheart of the sun, / Who many a glowing kiss had won.",unmatched,,,pending_independent_human_review
+P-734254,birds,function_evidence,0,None,"Like the sweetheart of the sun, / Who many a glowing kiss had won.",unmatched,,,quarantined_untraceable
+P-273723,maritime,general_evidence,0,Evidence of the motif's presence and significance,"From the far heights a voice cries, “Come up higher!”",exact,1281:1334,"From the far heights a voice cries, “Come up higher!”",pending_independent_human_review
+P-273723,maritime,function_evidence,0,Sea as a symbol of uncertainty and the unknown,"From the far heights a voice cries, “Come up higher!”",exact,1281:1334,"From the far heights a voice cries, “Come up higher!”",pending_independent_human_review
+P-594881,rivers,general_evidence,0,Transition,And the ears of the horse went sinking away in the hollow night...,unmatched,,,pending_independent_human_review
+P-594881,rivers,function_evidence,0,Transition,And the ears of the horse went sinking away in the hollow night...,unmatched,,,quarantined_untraceable
+P-594881,rivers,function_evidence,1,Separation,"And I rode away on the surges, where, high as the saddle bow, Fled foam underneath me, and round me, a wandering and milky smoke.",unmatched,,,quarantined_untraceable
+P-117738,birds,general_evidence,0,Illustrates the Jay's confident and authoritative nature,Sitting a Bough like a Brigadier,exact,121:153,Sitting a Bough like a Brigadier,pending_independent_human_review
+P-117738,birds,function_evidence,0,Representative of authority,Sitting a Bough like a Brigadier,exact,121:153,Sitting a Bough like a Brigadier,pending_independent_human_review
+P-633594,rivers,general_evidence,0,Establishes the speaker's longing for distant lands,Lie the lands I'll never see--,exact,70:100,Lie the lands I'll never see--,pending_independent_human_review
+P-633594,rivers,function_evidence,0,Representation of distant lands,Lie the lands I'll never see--,exact,70:100,Lie the lands I'll never see--,pending_independent_human_review
+P-140916,maritime,general_evidence,0,Illustrates turmoil,"And I hear them in the driving storm,",unmatched,,,pending_independent_human_review
+P-140916,maritime,general_evidence,1,Illustrates longing for connection,"And oh, to be with that ship / That I watch through the blinding brine!",unmatched,,,pending_independent_human_review
+P-140916,maritime,function_evidence,0,Representation of turmoil,"And I hear them in the driving storm,",unmatched,,,quarantined_untraceable
+P-140916,maritime,function_evidence,1,Longing for connection,"And oh, to be with that ship / That I watch through the blinding brine!",unmatched,,,quarantined_untraceable
+P-530306,ghosts,general_evidence,0,Evidence of the motif's presence,Of the look of a room on returning thence.,exact,482:524,Of the look of a room on returning thence.,pending_independent_human_review
+P-530306,ghosts,function_evidence,0,Haunting,Of the look of a room on returning thence.,exact,482:524,Of the look of a room on returning thence.,pending_independent_human_review
+P-741611,birds,general_evidence,0,description,Most like a sea-fowl,exact,1242:1262,Most like a sea-fowl,pending_independent_human_review
+P-741611,birds,function_evidence,0,None,Most like a sea-fowl,exact,1242:1262,Most like a sea-fowl,pending_independent_human_review
+P-216551,maritime,general_evidence,0,Comparing the child's death to a natural phenomenon,Thou'rt gone as a dewdrop is swept from the bough:,unmatched,,,pending_independent_human_review
+P-216551,maritime,function_evidence,0,Death as a departure from life,"Thou'rt gone from us, bright one!--that _thou_ shouldst die, / And life be left to the butterfly!",unmatched,,,quarantined_untraceable
+P-781594,ghosts,general_evidence,0,Evidence of the motif's presence,"And as I paused beneath the arch I saw / Their moonlit figures—slow, as in surprise— / Descend the slope, and vanish on the haw.",unmatched,,,pending_independent_human_review
+P-781594,ghosts,function_evidence,0,Haunting,"And as I paused beneath the arch I saw / Their moonlit figures—slow, as in surprise— / Descend the slope, and vanish on the haw.",unmatched,,,quarantined_untraceable
+P-781594,ghosts,function_evidence,1,Protection,"At once she flung her faint form shieldingly / On his, against the vengeance of my vows;",unmatched,,,quarantined_untraceable
+P-831302,ghosts,general_evidence,0,Evidence of the motif's presence,"Still their music wanders--till the dying / Hears them pass, as on a spirit's wing:",unmatched,,,pending_independent_human_review
+P-831302,ghosts,function_evidence,0,Haunting,"Still their music wanders--till the dying / Hears them pass, as on a spirit's wing:",unmatched,,,quarantined_untraceable
+P-634792,ghosts,general_evidence,0,Introduces the motif,Ethereal Guest at e’en an Outcast’s Pillow—,exact,95:138,Ethereal Guest at e’en an Outcast’s Pillow—,pending_independent_human_review
+P-634792,ghosts,function_evidence,0,Haunting presence,Ethereal Guest at e’en an Outcast’s Pillow—,exact,95:138,Ethereal Guest at e’en an Outcast’s Pillow—,pending_independent_human_review
+P-504177,rivers,general_evidence,0,Contextual,"And there, close-pressed again within her own, / Quivered his cold thin fingers. And, ah! yes, / There were the words, those dying words again, / And hers that answered when she promised him.",unmatched,,,pending_independent_human_review
+P-504177,rivers,function_evidence,0,River as symbol of life and death,"And there, close-pressed again within her own, / Quivered his cold thin fingers. And, ah! yes, / There were the words, those dying words again, / And hers that answered when she promised him.",unmatched,,,quarantined_untraceable
+P-591020,rivers,general_evidence,0,Description of the islet,"A mountain islet pointed and peak'd; Waves on a diamond shingle dash, Cataract brooks to the ocean run...",unmatched,,,pending_independent_human_review
+P-591020,rivers,function_evidence,0,Description of a place,"A mountain islet pointed and peak'd; Waves on a diamond shingle dash, Cataract brooks to the ocean run...",unmatched,,,quarantined_untraceable
+P-591020,rivers,function_evidence,1,Warning or caution,"And a worm is there in the lonely wood, That pierces the liver and blackens the blood...",unmatched,,,quarantined_untraceable
+P-495391,maritime,general_evidence,0,Evidence,"Even as the snow, among the living rafters / Upon the back of Italy, congeals, / Blown on and beaten by Sclavonian winds",unmatched,,,pending_independent_human_review
+P-495391,maritime,function_evidence,0,Maritime Disaster,"Even as the snow, among the living rafters / Upon the back of Italy, congeals, / Blown on and beaten by Sclavonian winds",unmatched,,,quarantined_untraceable
+P-720710,maritime,general_evidence,0,Warning,The breakers rolled on her beam with ruinous shock;,exact,5483:5534,The breakers rolled on her beam with ruinous shock;,pending_independent_human_review
+P-720710,maritime,function_evidence,0,Warning,The breakers rolled on her beam with ruinous shock;,exact,5483:5534,The breakers rolled on her beam with ruinous shock;,pending_independent_human_review
+P-720710,maritime,function_evidence,1,Redemption,"Our King back, oh, upon English souls!",exact,14046:14084,"Our King back, oh, upon English souls!",pending_independent_human_review
+P-256061,ghosts,general_evidence,0,Establishes the motif of ghosts,"And the Sensitive Plant was the earliest upgathered into the bosom of rest; A sweet child weary of its delight, The feeblest and yet the favourite, Cradled within the embrace of Night.",unmatched,,,pending_independent_human_review
+P-256061,ghosts,function_evidence,0,Haunting,"And the Sensitive Plant was the earliest upgathered into the bosom of rest; A sweet child weary of its delight, The feeblest and yet the favourite, Cradled within the embrace of Night.",unmatched,,,quarantined_untraceable
+P-256061,ghosts,function_evidence,1,Haunting,"And the unseen clouds of the dew, which lie Like fire in the flowers till the sun rides high, Then wander like spirits among the spheres, Each cloud faint with the fragrance it bears;",unmatched,,,quarantined_untraceable
+P-571302,rivers,general_evidence,0,Setting,the grass,exact,265:274;816:825,the grass,pending_independent_human_review
+P-571302,rivers,function_evidence,0,Setting,the setting sun,exact,40:55,the setting sun,pending_independent_human_review
+P-535119,celestial,general_evidence,0,Establishes the peaceful and safe environment,"A harbour and a hold,",exact,99:120,"A harbour and a hold,",pending_independent_human_review
+P-535119,celestial,general_evidence,1,Provides a vivid and beautiful image,"""And lovely as a Lapland night,""",unmatched,,,pending_independent_human_review
+P-535119,celestial,function_evidence,0,Hope,"""A light to young and old.""",unmatched,,,quarantined_untraceable
+P-535119,celestial,function_evidence,1,Beauty,"""And lovely as a Lapland night,""",unmatched,,,quarantined_untraceable
+P-605283,maritime,general_evidence,0,Illustrates the sea's role in life,It founds the Homes and decks the Days,exact,330:368,It founds the Homes and decks the Days,pending_independent_human_review
+P-605283,maritime,function_evidence,0,Sea as source of life,It founds the Homes and decks the Days,exact,330:368,It founds the Homes and decks the Days,pending_independent_human_review
+P-921644,maritime,general_evidence,0,Illustrates the power of the sea,even lovers drown,exact,144:161,even lovers drown,pending_independent_human_review
+P-921644,maritime,function_evidence,0,Sea as a force of nature,even lovers drown,exact,144:161,even lovers drown,pending_independent_human_review
+P-761966,rivers,general_evidence,0,Description of the crown,"Fair was the crown to behold, and beauty its poorest part—",exact,343:401,"Fair was the crown to behold, and beauty its poorest part—",pending_independent_human_review
+P-761966,rivers,general_evidence,1,Contextualizing the queen's mortality,And the queen that we call to mind sleeps with the brave and the just;,exact,532:602,And the queen that we call to mind sleeps with the brave and the just;,pending_independent_human_review
+P-761966,rivers,function_evidence,0,Crowning,crowned her himself with the crown,exact,182:216,crowned her himself with the crown,pending_independent_human_review
+P-761966,rivers,function_evidence,1,Wounding,the scar of the wound,exact,410:431,the scar of the wound,pending_independent_human_review
+P-439272,birds,general_evidence,0,Establishes the atmosphere of confinement,Like the port-holes of a hulk,exact,62:91,Like the port-holes of a hulk,pending_independent_human_review
+P-439272,birds,function_evidence,0,Unspecified,Like the port-holes of a hulk,exact,62:91,Like the port-holes of a hulk,pending_independent_human_review
+P-769569,celestial,general_evidence,0,Establishes the setting and mood,The moon is sinking into shadow-land.,exact,191:228,The moon is sinking into shadow-land.,pending_independent_human_review
+P-769569,celestial,function_evidence,0,Representation of the past,The love of long ago;,exact,118:139,The love of long ago;,pending_independent_human_review
+P-892606,rivers,general_evidence,0,Introduction to the river motif,"I hear thee, O thou rushing stream!",exact,1976:2011,"I hear thee, O thou rushing stream!",pending_independent_human_review
+P-892606,rivers,function_evidence,0,Reflection,"I hear thee, O thou rushing stream!",exact,1976:2011,"I hear thee, O thou rushing stream!",pending_independent_human_review
+P-892606,rivers,function_evidence,1,Escape,"And fare thee well--flow on, my stream!--flow on, thou bright and free!",unmatched,,,quarantined_untraceable
+P-287597,celestial,general_evidence,0,Evidence of the violence and bloodshed of war,And the broad fields beneath them turn crimson,exact,249:295,And the broad fields beneath them turn crimson,pending_independent_human_review
+P-287597,celestial,general_evidence,1,Evidence of the opposition and conflict,And the swords clash,whitespace_only_unique,1428:1448,and the swords clash,pending_independent_human_review
+P-287597,celestial,function_evidence,0,Imagery of conflict and violence,And the broad fields beneath them turn crimson,exact,249:295,And the broad fields beneath them turn crimson,pending_independent_human_review
+P-287597,celestial,function_evidence,1,Imagery of opposition,And the swords clash,whitespace_only_unique,1428:1448,and the swords clash,pending_independent_human_review
+P-796996,celestial,general_evidence,0,Establishes the celestial motif,How long at that celestial wick,exact,99:130,How long at that celestial wick,pending_independent_human_review
+P-796996,celestial,function_evidence,0,Guiding force,How long at that celestial wick,exact,99:130,How long at that celestial wick,pending_independent_human_review
+P-412008,rivers,general_evidence,0,Evidence of the river's symbolic function,And sing of Spring's returning.,exact,588:619,And sing of Spring's returning.,pending_independent_human_review
+P-412008,rivers,function_evidence,0,Representation of Spring's return,And sing of Spring's returning.,exact,588:619,And sing of Spring's returning.,pending_independent_human_review
+P-658743,maritime,general_evidence,0,Establishes the river as a symbol of the unknown,When Life's swift River striven through,unmatched,,,pending_independent_human_review
+P-658743,maritime,function_evidence,0,Sea as a symbol of the unknown,When Life's swift River striven through,unmatched,,,quarantined_untraceable
+P-863501,rivers,general_evidence,0,introduction of the motif,I know where Wells grow — Droughtless Wells—,exact,0:44,I know where Wells grow — Droughtless Wells—,pending_independent_human_review
+P-863501,rivers,function_evidence,0,representation of a natural resource,I know where Wells grow — Droughtless Wells—,exact,0:44,I know where Wells grow — Droughtless Wells—,pending_independent_human_review
+P-331870,rivers,general_evidence,0,Setting,O'er the spiral cypress hanging,unmatched,,,pending_independent_human_review
+P-331870,rivers,function_evidence,0,Setting,"It was once a Roman's chamber, / Where he kept his darkest revels",unmatched,,,quarantined_untraceable
+P-261617,celestial,general_evidence,0,Comparative device,"As when in heaven the stars about the moon / Look beautiful, when all the winds are laid...",unmatched,,,pending_independent_human_review
+P-261617,celestial,function_evidence,0,Peace and Harmony,"As when in heaven the stars about the moon / Look beautiful, when all the winds are laid...",unmatched,,,quarantined_untraceable
+P-759537,celestial,general_evidence,0,Setting the tone for Crispin's introspective journey,And on the clopping foot-ways of the moon,exact,1942:1983,And on the clopping foot-ways of the moon,pending_independent_human_review
+P-759537,celestial,general_evidence,1,Representing the unknown or the subconscious,The sea-stars,whitespace_only_unique,1923:1936,the sea-stars,pending_independent_human_review
+P-759537,celestial,function_evidence,0,Representation of the unknown or the subconscious,"A vocable thing, but with a speech belched out of hoary darks",whitespace_only_unique,3182:3247,"a vocable thing,
+    But with a speech belched out of hoary darks",pending_independent_human_review
+P-759537,celestial,function_evidence,1,Indication of the passage of time,The dead brine melted in him like a dew of winter,whitespace_only_unique,2662:2715,"The dead brine melted in him like a dew
+    Of winter",pending_independent_human_review
+P-672094,birds,general_evidence,0,"Desire is winged, suggesting a connection to flight",I have winged it with desire,exact,199:227,I have winged it with desire,pending_independent_human_review
+P-672094,birds,function_evidence,0,Desire,I have winged it with desire,exact,199:227,I have winged it with desire,pending_independent_human_review
+P-442192,celestial,general_evidence,0,Description of the Sun's beauty,Thy million hues to every vapour lendest,exact,160:200,Thy million hues to every vapour lendest,pending_independent_human_review
+P-442192,celestial,function_evidence,0,Representation of beauty and love,Thy million hues to every vapour lendest,exact,160:200,Thy million hues to every vapour lendest,pending_independent_human_review
+P-670424,celestial,general_evidence,0,Evidence of the symbolic function of hope,"To where the future, greater than all the past, / Is swiftly, surely preparing for you.",unmatched,,,pending_independent_human_review
+P-670424,celestial,function_evidence,0,Hope,"To where the future, greater than all the past, / Is swiftly, surely preparing for you.",unmatched,,,quarantined_untraceable
+P-853550,rivers,general_evidence,0,Reflection of emotional state,"o'er sweet waters of my life, that yield",exact,512:552,"o'er sweet waters of my life, that yield",pending_independent_human_review
+P-853550,rivers,function_evidence,0,Reflection,"o'er sweet waters of my life, that yield",exact,512:552,"o'er sweet waters of my life, that yield",pending_independent_human_review
+P-827738,celestial,general_evidence,0,Introduction to the motif,"Ah, the dead, the unforgot!",exact,4743:4770,"Ah, the dead, the unforgot!",pending_independent_human_review
+P-827738,celestial,function_evidence,0,Representation of the Past,Unto whom her early grave / Was as freedom to the slave,unmatched,,,quarantined_untraceable
+P-507336,birds,general_evidence,0,Evidence of the eternal and infinite nature of reality,"Ever the dim beginning, / Ever the growth, the rounding of the circle, / Ever the summit and the merge at last, (to surely start again,) / Eidolons! eidolons!",unmatched,,,pending_independent_human_review
+P-507336,birds,function_evidence,0,Representation of the eternal and the infinite,"Ever the dim beginning, / Ever the growth, the rounding of the circle, / Ever the summit and the merge at last, (to surely start again,) / Eidolons! eidolons!",unmatched,,,quarantined_untraceable
+P-828568,rivers,general_evidence,0,Setting,And the wild rice of the river.,exact,1117:1148,And the wild rice of the river.,pending_independent_human_review
+P-828568,rivers,function_evidence,0,Setting,And the wild rice of the river.,exact,1117:1148,And the wild rice of the river.,pending_independent_human_review
+P-729851,celestial,general_evidence,0,Representing joy,"When even the deep blue heavens look glad,",exact,103:145,"When even the deep blue heavens look glad,",pending_independent_human_review
+P-729851,celestial,general_evidence,1,Symbolizing happiness,"And a smile on the fruit, and a smile on the flower,",unmatched,,,pending_independent_human_review
+P-729851,celestial,function_evidence,0,Representation of Joy,"When even the deep blue heavens look glad,",exact,103:145,"When even the deep blue heavens look glad,",pending_independent_human_review
+P-729851,celestial,function_evidence,1,Symbol of Happiness,"And a smile on the fruit, and a smile on the flower,",unmatched,,,quarantined_untraceable
+P-739229,rivers,general_evidence,0,establishes the urban landscape,Dream by her river.,exact,157:176,Dream by her river.,pending_independent_human_review
+P-739229,rivers,function_evidence,0,setting,Dream by her river.,exact,157:176,Dream by her river.,pending_independent_human_review
+P-327577,celestial,general_evidence,0,Setting,The stars of midnight sifted / Above her sands of gold;,unmatched,,,pending_independent_human_review
+P-327577,celestial,general_evidence,1,Transition,"The mid-watch moonlight / Was shimmering through the grove,",unmatched,,,pending_independent_human_review
+P-327577,celestial,function_evidence,0,Representation of the unknown or mysterious,"She seemed a slumbering statue, / So fair and white and cold.",unmatched,,,quarantined_untraceable
+P-327577,celestial,function_evidence,1,Indication of the passage of time,"When the mid-watch moonlight / Was shimmering through the grove,",unmatched,,,quarantined_untraceable
+P-424996,birds,general_evidence,0,illustration of fleeting nature,Part of the sunshine of the scene / With thee did disappear.,unmatched,,,pending_independent_human_review
+P-424996,birds,function_evidence,0,representation of fleeting nature of life,Part of the sunshine of the scene / With thee did disappear.,unmatched,,,quarantined_untraceable
+P-700179,ghosts,general_evidence,0,Evidence of haunting,By ghostly door and haunted stair,exact,1053:1086,By ghostly door and haunted stair,pending_independent_human_review
+P-700179,ghosts,function_evidence,0,Haunting,By ghostly door and haunted stair,exact,1053:1086,By ghostly door and haunted stair,pending_independent_human_review
+P-625835,maritime,general_evidence,0,Example,"And anchors, for those who never sailed.",exact,656:696,"And anchors, for those who never sailed.",pending_independent_human_review
+P-625835,maritime,function_evidence,0,Warning,"And anchors, for those who never sailed.",exact,656:696,"And anchors, for those who never sailed.",pending_independent_human_review
+P-181618,birds,general_evidence,0,Evidence of the symbolic function,The bluebird in the orchard / Is lyrical for her,unmatched,,,pending_independent_human_review
+P-181618,birds,general_evidence,1,Evidence of the symbolic function,The blue hepaticas are out / Under the chestnut trees,unmatched,,,pending_independent_human_review
+P-181618,birds,function_evidence,0,Representation of beauty and joy,The bluebird in the orchard / Is lyrical for her,unmatched,,,quarantined_untraceable
+P-181618,birds,function_evidence,1,Indication of spring's arrival,The blue hepaticas are out / Under the chestnut trees,unmatched,,,quarantined_untraceable
+P-804428,birds,general_evidence,0,illustrates the power and suddenness of the wind,His Speech was like the Push / Of numerous Humming Birds at once / From a superior Bush —,unmatched,,,pending_independent_human_review
+P-804428,birds,function_evidence,0,Uninvited Guest,A Rapid —footless Guest —,exact,119:144,A Rapid —footless Guest —,pending_independent_human_review
+P-804428,birds,function_evidence,1,Nature's Power,His Speech was like the Push / Of numerous Humming Birds at once / From a superior Bush —,unmatched,,,quarantined_untraceable
+P-576572,birds,general_evidence,0,Establishes the bird's presence,Did the volley of a thrush-song / Lodge among some leaves and dew,unmatched,,,pending_independent_human_review
+P-576572,birds,general_evidence,1,Uses the bird's song to illustrate the passing of time,In the hush when Cleopatra / Felt the darkness reel and cease,unmatched,,,pending_independent_human_review
+P-576572,birds,function_evidence,0,Representation of the fleeting nature of life,"For man walks the world in twilight, / But the morn shall wipe all trace / Of the dust from off his forehead, / And the shadow from his face.",unmatched,,,quarantined_untraceable
+P-576572,birds,function_evidence,1,Symbol of the soul's longing for freedom,"I pursue the endless way / Of the dust and shadew kindred, / Thou art perfect for a day.",unmatched,,,quarantined_untraceable
+P-543537,birds,general_evidence,0,Comparing the writer's creative process to a brook's natural flow,"Garrulous like a brook you go,",exact,784:814,"Garrulous like a brook you go,",pending_independent_human_review
+P-543537,birds,function_evidence,0,Nature's inspiration,And find you at the window pane;,exact,645:677,And find you at the window pane;,pending_independent_human_review
+P-746619,ghosts,general_evidence,0,Haunting presence,They live through us again,exact,479:505,They live through us again,pending_independent_human_review
+P-746619,ghosts,general_evidence,1,Nostalgia,I see a little green by Camolin,exact,888:919,I see a little green by Camolin,pending_independent_human_review
+P-746619,ghosts,function_evidence,0,Haunting,"They live through us again / And we through them, who wish for lips and eyes / Wherewith to feel, not fancy, the old pain",unmatched,,,quarantined_untraceable
+P-746619,ghosts,function_evidence,1,Nostalgia,I see a little green by Camolin / And odorous orchards blooming in Provence,unmatched,,,quarantined_untraceable
+P-608811,celestial,general_evidence,0,Establishing the bleak past,Full many a withered year,exact,40:65,Full many a withered year,pending_independent_human_review
+P-608811,celestial,general_evidence,1,Introducing the hopeful present,Flutes softly to us from some green byeway,exact,267:309,Flutes softly to us from some green byeway,pending_independent_human_review
+P-608811,celestial,function_evidence,0,Hope as a guiding force,Flutes softly to us from some green byeway,exact,267:309,Flutes softly to us from some green byeway,pending_independent_human_review
+P-608811,celestial,function_evidence,1,Love as a source of comfort,"Bless love and hope, true soul; for we are here.",exact,368:416,"Bless love and hope, true soul; for we are here.",pending_independent_human_review
+P-391707,ghosts,general_evidence,0,Evidence of the ghost motif,"There's a ghost at Yell'ham Bottom chiding loud at the fall of the night, / There's a ghost in Froom-side Vale, thin lipped and vague, in a shroud of white, / There is one in the railway-train whenever I do not want it near, / I see its profile against the pane, saying what I would not hear.",unmatched,,,pending_independent_human_review
+P-391707,ghosts,function_evidence,0,Haunting,"There's a ghost at Yell'ham Bottom chiding loud at the fall of the night, / There's a ghost in Froom-side Vale, thin lipped and vague, in a shroud of white, / There is one in the railway-train whenever I do not want it near, / I see its profile against the pane, saying what I would not hear.",unmatched,,,quarantined_untraceable
+P-248267,birds,general_evidence,0,Illustrates the speaker's longing,"As from their bowers of rain the birds Sing feebly, pining for the sun.",whitespace_only_unique,531:602,"As from their bowers of rain the birds
+Sing feebly, pining for the sun.",pending_independent_human_review
+P-248267,birds,function_evidence,0,Hope,"As from their bowers of rain the birds Sing feebly, pining for the sun.",whitespace_only_unique,531:602,"As from their bowers of rain the birds
+Sing feebly, pining for the sun.",pending_independent_human_review
+P-248267,birds,function_evidence,1,Longing,"Sing feebly, pining for the sun.",exact,570:602,"Sing feebly, pining for the sun.",pending_independent_human_review
+P-533613,ghosts,general_evidence,0,Establishes the spectral presence,"Like the charger cut in stone, / Rearing stiff, the warrior host, / Which had life from him alone, / Craved the trumpet's eager note, / As the bridled earth the Spring.",unmatched,,,pending_independent_human_review
+P-533613,ghosts,function_evidence,0,Haunting,"Like the charger cut in stone, / Rearing stiff, the warrior host, / Which had life from him alone, / Craved the trumpet's eager note, / As the bridled earth the Spring.",unmatched,,,quarantined_untraceable
+P-533613,ghosts,function_evidence,1,Portent,"Who breathed on the king cold breath? / Said a voice amid the host, / He is Death that weds a ghost, / Else a ghost that weds with Death?",unmatched,,,quarantined_untraceable

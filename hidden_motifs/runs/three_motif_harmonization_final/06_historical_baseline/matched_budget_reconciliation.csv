@@ -1,0 +1,10 @@
+family,budget_type,K,method,lexical_candidates,selected,lexical_intersection,fraction_lexical_candidates_selected,selected_lexical_fraction,cutoff_score,n_tied_at_cutoff,tie_break
+bells,weighted_065_size,31,weighted_mean,989,31,9,0.0091001011122345,0.2903225806451613,0.65176624,1,stable poem_id ascending
+bells,weighted_065_size,31,maximum,989,31,29,0.0293225480283114,0.935483870967742,0.71331835,1,stable poem_id ascending
+bells,weighted_065_size,31,background_adjusted,989,31,28,0.0283114256825075,0.9032258064516128,0.1440610989655172,1,stable poem_id ascending
+flowers,weighted_065_size,464,weighted_mean,3747,464,294,0.0784627702161729,0.6336206896551724,0.6502265,1,stable poem_id ascending
+flowers,weighted_065_size,464,maximum,3747,464,405,0.1080864691753402,0.8728448275862069,0.72069085,1,stable poem_id ascending
+flowers,weighted_065_size,464,background_adjusted,3747,464,367,0.0979450226848145,0.790948275862069,0.1393056560714286,1,stable poem_id ascending
+birds,weighted_065_size,91,weighted_mean,3273,91,78,0.0238313473877176,0.8571428571428571,0.65144867,1,stable poem_id ascending
+birds,weighted_065_size,91,maximum,3273,91,91,0.0278032386190039,1.0,0.71992016,1,stable poem_id ascending
+birds,weighted_065_size,91,background_adjusted,3273,91,88,0.0268866483348609,0.967032967032967,0.1699763575862067,1,stable poem_id ascending

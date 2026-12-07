@@ -9,7 +9,6 @@ Automated Playwright verification test for:
 4. Full HD (1920x1080) responsive rendering and horizontal scroll/wrap controls.
 """
 
-import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 

@@ -11,7 +11,6 @@ from every tab, subpane, view, modal, and drawer, and extract:
 
 import json
 import os
-import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 

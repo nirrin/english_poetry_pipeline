@@ -1,5 +1,17 @@
 # Session Status — 2026-11-25/26 (Updated)
 
+## Current Status — 2026-12-06 (Repository cleanup)
+
+- Latest GitHub commit: `f1f5177` (`Add three motif v3.1.1 closure package`), pushed to `origin/main`.
+- Cleanup performed locally: removed project-local `__pycache__` and `.pytest_cache` directories; removed unused imports from 88 tracked Python source/script files. Ruff F401 checks pass for those cleaned files.
+- Existing user edits were preserved, including modified topic-discovery files, deleted root-level poem JSON files, and untracked research data/runs. The cleanup changes have not been committed.
+- No data, historical scripts, or project files were deleted: the audit could not safely classify these as unused. Exact duplicate files in `motif_expansion/` and its self-contained `review_package/` were retained because the package builder preserves a standalone snapshot.
+- Manual review resumed 2026-12-06. `ruff check --select F841 .` reports 117 candidates (including exact archived bundle copies and two unrelated parser-version syntax diagnostics); the findings mix dead computations, variables that expose likely missing checks, and retained historical/reproducibility scripts. Removing assignments wholesale could suppress intended validation or obscure incomplete code, so no F841 edits were made without line-specific evidence.
+- Reviewed `scripts/scratch/` (10 files): it is not in the supported README workflow, but contains one-off migration/debug/UI probes with local-project assumptions. No safe deletion was established. The research and closure bundles also contain repeated scripts intentionally for standalone replay.
+- No project files were deleted. Cache directories remain absent. No tests were run.
+- Repository cleanup review is complete at the evidence available: retain the remaining F841 candidates and historical/scratch files pending targeted maintenance decisions; don't classify them as disposable solely from static unused-variable or filename checks.
+
+
 
 ## Current Status — 2026-11-29 (H2)
 

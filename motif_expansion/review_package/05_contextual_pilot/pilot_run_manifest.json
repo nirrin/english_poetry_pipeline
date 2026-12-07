@@ -1,0 +1,90 @@
+{
+  "created": "2026-12-03T18:06:55.835811+00:00",
+  "pilot": "five new families; 20 poem-family cases per family; one case per family-period in the 20-case human subset",
+  "sample_seed": 1798,
+  "selected_cases": 100,
+  "unique_poem_ids": 100,
+  "cross_family_duplicate_cases": 0,
+  "local_model": {
+    "tag": "llama3:latest",
+    "identity": "Meta-Llama-3-8B-Instruct",
+    "ollama_version": "0.40.19",
+    "preferred_plan_model": "Qwen2.5 14B; not installed",
+    "fallback_reason": "only local model available",
+    "context_window_tokens": 8192,
+    "temperature": 0,
+    "generation_seed": 1798,
+    "max_output_tokens": 800,
+    "word_cap": 5600,
+    "device": "CPU"
+  },
+  "generation_status_counts": {
+    "ok": 98,
+    "context_limited": 1,
+    "error_after_retry": 1
+  },
+  "schema_valid_annotations": 98,
+  "llm_prediction_counts_by_family": [
+    {
+      "family": "birds",
+      "schema_valid_n": 20,
+      "present_n": 19,
+      "present_with_traceable_evidence_n": 9,
+      "absent_n": 1,
+      "uncertain_n": 0,
+      "function_proposals_n": 25,
+      "traceable_function_quotes_n": 12
+    },
+    {
+      "family": "celestial",
+      "schema_valid_n": 20,
+      "present_n": 20,
+      "present_with_traceable_evidence_n": 13,
+      "absent_n": 0,
+      "uncertain_n": 0,
+      "function_proposals_n": 32,
+      "traceable_function_quotes_n": 14
+    },
+    {
+      "family": "ghosts",
+      "schema_valid_n": 19,
+      "present_n": 16,
+      "present_with_traceable_evidence_n": 8,
+      "absent_n": 3,
+      "uncertain_n": 0,
+      "function_proposals_n": 25,
+      "traceable_function_quotes_n": 8
+    },
+    {
+      "family": "maritime",
+      "schema_valid_n": 19,
+      "present_n": 16,
+      "present_with_traceable_evidence_n": 9,
+      "absent_n": 3,
+      "uncertain_n": 0,
+      "function_proposals_n": 20,
+      "traceable_function_quotes_n": 11
+    },
+    {
+      "family": "rivers",
+      "schema_valid_n": 20,
+      "present_n": 19,
+      "present_with_traceable_evidence_n": 14,
+      "absent_n": 1,
+      "uncertain_n": 0,
+      "function_proposals_n": 26,
+      "traceable_function_quotes_n": 17
+    }
+  ],
+  "retry_record": "Two HTTP 500 errors were each retried once: one succeeded and one remained an error. No further retries. One 6,045-word poem was marked context-limited before inference.",
+  "human_review": {
+    "completed_cases": 0,
+    "target_cases": 20,
+    "review_packet": "pilot_review_20_blind.csv",
+    "blank_form": "pilot_review_20_form.csv",
+    "labels_locked": false
+  },
+  "interpretation": "LLM predictions and quote traceability are not human motif validation or supported literary functions.",
+  "key_handling": "pilot_key.csv, pilot_review_selection_key.csv and pilot_case_id_crosswalk.csv remain outside the review ZIP until blind labels are locked.",
+  "by_stratum_comparison": "not generated before human lock; do not join the key to model predictions."
+}

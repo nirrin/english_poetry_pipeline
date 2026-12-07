@@ -1,0 +1,7 @@
+metric,reported_a,reported_b,provenance,status
+hard/soft top-facet alignment,0.8648674792029406,0.608241439349971,"A: poem-level fitted embeddings vs final labels in two_tier_soft_membership_vectors.npz; B: exported stanza scores aggregated to poem, checked against same poem hard label",stage/granularity-specific; both retained
+median own-facet affinity,0.672292172908783,0.54737446,same distinction as hard/soft alignment,stage/granularity-specific; both retained
+residual outliers,1785.0,1742.0,Current 59-facet poem export vs older embedded process explainer; older explainer reports 52 facets,older metric superseded; old poem-level ID set unavailable for setwise reconciliation
+D-ETM modeled poems,9543.0,8064.0,A: live theta_chunks.npy + current chunk metadata + CSV; B: checked-in cross-pipeline manifest run exp_run_20261127_canonical,"different snapshots; historical 8,064/13,871 manifest superseded for current output; missing reason for 2,580 current-corpus poems not established"
+hard vs primary facet disagreements,3158.0,,"soft hard facet vs Two-Tier primary facet, poem ID aligned","different assignment concepts; 3,158 rows, not an export join error"
+dashboard vector rounding,5.0000000000105516e-05,5e-05,inlined dashboard rows joined by poem_id against CSV,within expected JSON rounding tolerance; hard facet IDs exactly match

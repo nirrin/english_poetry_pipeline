@@ -1,0 +1,198 @@
+{
+  "case_id": "dc659197bb844fa3",
+  "family": "bells",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "e0bd814f3cb5433c9e1eb037affe14c9d16470dc6721863583cb3420eeee7764",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "a7f4152e8851a9f0d8d0527d61c53a489d35bf89ea7733a150985aeb628b4c13",
+  "case_status": "quarantined",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": false,
+  "evidence_selection_complete": false,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_008461:s0000",
+        "legacy_008461:s0001",
+        "legacy_008461:s0002",
+        "legacy_008461:s0003",
+        "legacy_008461:s0004"
+      ],
+      "window_presence": "Uncertain",
+      "coverage_status": "Partial",
+      "evidence_selection_incomplete": true,
+      "ambiguities": [
+        "The phrase 'scores of rings, which rings are years' could potentially refer to tree rings, but it is not clear if this is a direct reference to a bell or chime imagery."
+      ]
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_008461:s0004",
+      "model_quote": "Thus under the constraint of Night\nThese gross and simple creatures,\nEach in his scores of rings, which rings are years,\nA servant of the Will!\nAnd God, the Craftsman, as He walks\nThe floor of His workshop, hearkens, full of cheer\nIn thus accomplishing\nThe aims of His miraculous artistry.",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "bell_setting"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 2599,
+      "end_char": 2909,
+      "canonical_quote": "Thus under the constraint of Night\n   These gross and simple creatures,\n   Each in his scores of rings, which rings are years,\n   A servant of the Will!\n   And God, the Craftsman, as He walks\n   The floor of His workshop, hearkens, full of cheer\n   In thus accomplishing\n   The aims of His miraculous artistry.",
+      "parent_segment_id": "legacy_008461:s0004",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E9E22EC4FE18F"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_008461:s0004",
+      "model_quote": "Thus under the constraint of Night\nThese gross and simple creatures,\nEach in his scores of rings, which rings are years,\nA servant of the Will!\nAnd God, the Craftsman, as He walks\nThe floor of His workshop, hearkens, full of cheer\nIn thus accomplishing\nThe aims of His miraculous artistry.",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "bell_setting"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 2599,
+      "end_char": 2909,
+      "canonical_quote": "Thus under the constraint of Night\n   These gross and simple creatures,\n   Each in his scores of rings, which rings are years,\n   A servant of the Will!\n   And God, the Craftsman, as He walks\n   The floor of His workshop, hearkens, full of cheer\n   In thus accomplishing\n   The aims of His miraculous artistry.",
+      "parent_segment_id": "legacy_008461:s0004",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E9E22EC4FE18F"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Uncertain",
+    "presence_evidence_ids": [
+      "E9E22EC4FE18F"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "bell_setting"
+    ],
+    "acoustic_statuses": [
+      "not_applicable"
+    ],
+    "expression": "Implicit",
+    "extent": "Localized",
+    "significance": "Uncertain",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Nature's cyclical transformation",
+        "evidence_ids": [
+          "E9E22EC4FE18F"
+        ],
+        "rationale": "The passage discusses the cyclical nature of trees and their transformation under the influence of night, which can be seen as a broader theme of natural cycles and transformations."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Uncertain",
+        "evidence_ids": [
+          "E9E22EC4FE18F"
+        ],
+        "rationale": "The phrase 'scores of rings, which rings are years' could potentially refer to tree rings, but it is not clear if this is a direct reference to a bell or chime imagery. The context does not provide a clear symbolic function for the motif.",
+        "alternative": "The motif could symbolize the passage of time and the cyclical nature of life, but this is speculative without further context.",
+        "uncertainty": "The evidence is ambiguous and does not clearly establish a symbolic function for the motif."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Incidental",
+        "evidence_ids": [
+          "E9E22EC4FE18F"
+        ],
+        "rationale": "The motif is present in a passage that discusses the cyclical nature of trees, but it is not central to the theme. The theme of nature's cyclical transformation is broader and not directly linked to the motif."
+      }
+    ],
+    "function_status": "Uncertain",
+    "interpretive_coverage": "Partial",
+    "ambiguities": [
+      "The phrase 'scores of rings, which rings are years' could potentially refer to tree rings, but it is not clear if this is a direct reference to a bell or chime imagery."
+    ],
+    "confidence": "Low"
+  },
+  "annotation_admitted": null,
+  "schema_errors": [],
+  "semantic_validation_errors": [
+    "uncertain_presence_with_focal_interpretation",
+    "function_status_inconsistent_with_claims"
+  ],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Nature's cyclical transformation",
+      "evidence_ids": [
+        "E9E22EC4FE18F"
+      ],
+      "disposition": "not_admitted_case_quarantined",
+      "reasons": [
+        "case_level:uncertain_presence_with_focal_interpretation",
+        "case_level:function_status_inconsistent_with_claims"
+      ]
+    },
+    {
+      "claim_type": "symbolic_functions",
+      "claim_index": 0,
+      "label": "Uncertain",
+      "evidence_ids": [
+        "E9E22EC4FE18F"
+      ],
+      "disposition": "not_admitted_case_quarantined",
+      "reasons": [
+        "case_level:uncertain_presence_with_focal_interpretation",
+        "case_level:function_status_inconsistent_with_claims"
+      ]
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "T001",
+      "evidence_ids": [
+        "E9E22EC4FE18F"
+      ],
+      "disposition": "not_admitted_case_quarantined",
+      "reasons": [
+        "case_level:uncertain_presence_with_focal_interpretation",
+        "case_level:function_status_inconsistent_with_claims"
+      ]
+    }
+  ],
+  "attempt_count": 2,
+  "wall_seconds": 19.2961,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T08:58:08Z"
+}

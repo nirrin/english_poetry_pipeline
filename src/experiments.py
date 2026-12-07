@@ -1,7 +1,6 @@
 """Controlled refits and grouped held-out evaluation, independent of the fitted cohort."""
 from dataclasses import replace
 import numpy as np
-import pandas as pd
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.metrics import adjusted_rand_score
 from src.discovery import TopicDiscoveryEngine

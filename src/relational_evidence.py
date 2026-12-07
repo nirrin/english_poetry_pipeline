@@ -6,7 +6,6 @@ No lexical heuristic or generated interpretation creates a reference judgment.
 """
 from __future__ import annotations
 import math
-from collections import Counter
 from src.corpus.integrity import sha256
 
 SEA_PROPOSITIONS = {

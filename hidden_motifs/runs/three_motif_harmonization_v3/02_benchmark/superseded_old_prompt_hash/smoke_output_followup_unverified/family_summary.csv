@@ -1,0 +1,4 @@
+family,period,selected,valid,valid_partial_coverage,quarantined,present,absent,uncertain,missing_or_quarantined,technical_complete,model_coverage_complete,cases_with_function_proposal,function_proposals,function_status_supported_proposal,function_status_none_supported,function_status_uncertain,function_status_not_assessed
+bells,ALL,4,4,0,0,4,0,0,0,4,3,4,4,4,0,0,0
+birds,ALL,4,4,0,0,4,0,0,0,4,3,4,4,4,0,0,0
+flowers,ALL,4,4,0,0,3,1,0,0,4,3,3,3,3,0,0,1

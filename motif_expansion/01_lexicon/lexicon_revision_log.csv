@@ -1,0 +1,3 @@
+version,change,reason,impact
+expansion-v0.1-provisional,seed lexicon supplied and preserved as motif_expansion_lexicon_v0.1.json,starting point,none
+expansion-v1.0-frozen,"Move bare star(s) to ambiguous tier; add moon-lit variant",stage-linguistic review: star may mean performer and moon-lit was required compound case,record revised celestial candidate sets; no model-score tuning

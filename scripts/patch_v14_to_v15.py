@@ -3,7 +3,6 @@
 Patch generate_review_v14_resolutions.py to implement all peer review Version 15 fixes.
 """
 
-import re
 import pathlib
 
 v14_path = pathlib.Path("scripts/generate_review_v14_resolutions.py")

@@ -1,0 +1,125 @@
+{
+  "run_id": "preflight_003",
+  "created_local": "2026-12-02 Asia/Jerusalem",
+  "source_git_commit": "644d51c221eac2a6e42bb6b13125d4d4d0bef138",
+  "python": "3.12.16",
+  "scope": "bounded handoff; no model inference or retraining",
+  "source_inputs": [
+    {
+      "path": "/tmp/pre_research_preflight_001.zip",
+      "description": "preflight_001 source archive",
+      "sha256": "0dd64d6cee36d2e21787f61b575abfb6d4dcb6b34c0265c91e085e4fe272ff86",
+      "bytes": 93331334
+    },
+    {
+      "path": "/tmp/pre_research_preflight_002.zip",
+      "description": "preflight_002 source archive",
+      "sha256": "64b09f3ddba681ee996d96bcf9eaa19bf6820817a3fb59c723fe1a27cfd2d854",
+      "bytes": 360349
+    },
+    {
+      "path": "preflight_003_final_handoff_plan.md",
+      "description": "handoff plan",
+      "sha256": "932d3cc38d25692aa793274293d337395aaca4ea448695db4cead7a7a931cc93",
+      "bytes": 31926
+    },
+    {
+      "path": "preflight_003_recovery_audit.py",
+      "description": "recovery audit script",
+      "sha256": "b96c6df71d556a75ce12b3b0b707317794f3b399dfe7e4cb53a78067aa7ca7e1",
+      "bytes": 7259
+    },
+    {
+      "path": "hidden_motifs/inputs/canonical_poems.parquet",
+      "description": "canonical poem corpus",
+      "sha256": "a3a919457e6e4282a7081622c85c5cb9f129cf7ad93f9c827a795c977b5b0682",
+      "bytes": 16756662
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_002/00_manifest/source_text_integrity.csv",
+      "description": "002 prompt text integrity ledger",
+      "sha256": "f1b730124ecf43ff353d3790396bc0a237b7eb57fec42c194716ede462f1894e",
+      "bytes": 26754
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_002/02_annotation_repair/feasibility_annotations_original.jsonl",
+      "description": "original annotation predictions",
+      "sha256": "6378a8d55ef3b6f4fb56f95caf95929152958365262673edee950bbd8e3c0356",
+      "bytes": 169041
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_002/02_annotation_repair/feasibility_annotations_repaired.jsonl",
+      "description": "repaired annotation predictions",
+      "sha256": "b4e5a843f2b179aace9ebe50d150e3a83f15bbfe50454c713c7a678599948891",
+      "bytes": 196782
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_002/02_annotation_repair/stage_a_requests.jsonl",
+      "description": "Stage A requests",
+      "sha256": "5c80da6ce7cdebde264433805223a73522244789246629bbaf2bc2b7bbb5b7af",
+      "bytes": 203163
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_002/02_annotation_repair/stage_a_results.jsonl",
+      "description": "Stage A results",
+      "sha256": "99f0285be3f0f080e51147c85c6a44a99a99b02c2facb72e234074f0e0067d94",
+      "bytes": 20587
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_002/02_annotation_repair/stage_a_evidence_ledger.csv",
+      "description": "Stage A evidence ledger",
+      "sha256": "ce7f13f7b25899030fb68617508c3161ef74131a0be5a3a2d6126016a9739c4c",
+      "bytes": 12235
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_002/02_annotation_repair/stage_b_requests.jsonl",
+      "description": "Stage B requests",
+      "sha256": "b2189d92bb7eaeea50c90233d2f8c16b998b7aeb96bf434ecf34d02dbf664700",
+      "bytes": 169972
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_002/02_annotation_repair/stage_b_raw.jsonl",
+      "description": "Stage B raw responses",
+      "sha256": "1e0e531ccd97dc77650f4b4d9abab56b38024b5cb22dded8941050468054948c",
+      "bytes": 19561
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_002/02_annotation_repair/annotation_codebook_addendum.md",
+      "description": "annotation clarification addendum",
+      "sha256": "c6244cf78c036ecd04b47558ad25ab70b64760c777fca82e44343231a61559c5",
+      "bytes": 2057
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_002/01_human_review/private_blind/human_review_blind.csv",
+      "description": "blank human review packet",
+      "sha256": "b0db66d1ec843f269c0086311814326ece5f7acd6862a733e4b11b641c32cf43",
+      "bytes": 60007
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_002/01_human_review/locked/human_review_sample_key.csv",
+      "description": "private hidden key (hash recorded only; not copied)",
+      "sha256": "dd116004db25cc21e3953b3a5aa0400be9df5889cd403babc492eba619f73187",
+      "bytes": 1038
+    },
+    {
+      "path": "hidden_motifs/runs/preflight_002/05_proposal/research_proposal_v1_2.md",
+      "description": "002 proposal baseline",
+      "sha256": "a0d60b441aa4964566eda29ac71c1c72dd63c380471526759c64f3ee4389fb4a",
+      "bytes": 18932
+    }
+  ],
+  "outputs": {
+    "stage_a_candidates": 48,
+    "exact": 14,
+    "whitespace_recovered": 31,
+    "unresolved": 3,
+    "affected_poem_family_cases": 14,
+    "active_annotation_revision": "preflight_002 repaired JSONL by reference",
+    "validation_path": "B exploratory; independent human review deferred",
+    "canonical_text_check": "160 prompt bodies joined exactly against canonical Parquet; all 45 located quotations rechecked at offsets"
+  },
+  "model": {
+    "inference_run": "none"
+  },
+  "privacy": "hidden human sample key SHA-256 recorded only; key omitted from preflight_003 outputs"
+}

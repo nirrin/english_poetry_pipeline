@@ -1,0 +1,102 @@
+poem_id,segment_id,start,end,anchor,acoustic_term,candidate_excerpt,status,year,period,manual_screen
+legacy_002514,legacy_002514:s0004,511,544,nightingale,singing,"Like clouds above the flower from which they rose,                   
+The singing of that happy nightingale
+In this sweet forest, from the golden close",candidate_only_unreviewed,1810,1798–1839,candidate retained for acoustic review; see development_examples_review.md
+legacy_006303,legacy_006303:s0004,572,599,birds,cry,"f my course he has been a nice chalker,
+        Not far, were his words,
+        I could go without birds:
+If my legs could cry out, they'd cry ""Walker!""",candidate_only_unreviewed,1825,1798–1839,candidate retained for acoustic review; see development_examples_review.md
+legacy_005153,legacy_005153:s0001,461,475,bird,Sings,"art! that lovedst the clarion’s blast,
+    Silent is thy place at last;
+    Silent--save when early bird
+    Sings where once the mass was heard;
+    Silent--save when breeze’s moan
+    Comes through flowers or fre",candidate_only_unreviewed,1808,1798–1839,candidate retained for acoustic review; see development_examples_review.md
+legacy_002458,legacy_002458:s0002,651,661,swan,sings,"nstant April’s minions,                          
+Because it cannot climb the purest sky,
+Where the swan sings, amid the sun’s dominions?
+Not thine. Thou knowest ’tis its doom to die,
+When Day shall hide within",candidate_only_unreviewed,1824,1798–1839,candidate retained for acoustic review; see development_examples_review.md
+legacy_000151,legacy_000151:s0029,38824,38932,nightingale,sings,"
+  For I have ever thought that it might bless
+  The world with benefits unknowingly;
+  As does the nightingale, upperched high,
+  And cloister'd among cool and bunched leaves--                830
+  She sings but to her love, nor e'er conceives
+  How tiptoe Night holds back her dark-grey hood.
+  Just so may",candidate_only_unreviewed,1818,1798–1839,candidate retained for acoustic review; see development_examples_review.md
+json_900015_0058,json_900015_0058:s0008,1611,1626,bird,song,"One by one flitting,
+  Like a mournful bird
+Whose song is tired at last
+  For no mate is heard.
+The loving voice is silent,
+  The useless word;
+One by one",candidate_only_unreviewed,1862,1840–1869,candidate retained for acoustic review; see development_examples_review.md
+legacy_006372,legacy_006372:s0004,1218,1236,skylark,singing,",
+   The marshes are thick with king-cup gold,
+   Clear is the cry of the lambs in the fold,
+   The skylark is singing, and singing, and singing.",candidate_only_unreviewed,1851,1840–1869,candidate retained for acoustic review; see development_examples_review.md
+legacy_000253,legacy_000253:s0025,3956,3977,birds,sing,"     ""But when, beneath that scorching ray,
+     I languished, weary through the day,
+     While birds refused to sing,
+     Verdure decayed from field and tree,
+     And panting Nature mourned with me
+     The freshne",candidate_only_unreviewed,1846,1840–1869,candidate retained for acoustic review; see development_examples_review.md
+legacy_006350,legacy_006350:s0001,128,142,birds,sang,"eathing May,
+   In the mild spring-time I lay,
+   Lonely, for I had no love;
+         And the sweet birds all sang for pity,
+      Cuckoo, lark, and dove.",candidate_only_unreviewed,1851,1840–1869,candidate retained for acoustic review; see development_examples_review.md
+json_900015_0035,json_900015_0035:s0001,171,181,birds,song,"From bough to bough the song-birds crossed,
+  From flower to flower the moths and bees;
+  With all its nests and stately trees
+It had ",candidate_only_unreviewed,1862,1840–1869,candidate retained for acoustic review; see development_examples_review.md
+legacy_006104,legacy_006104:s0002,163,202,birds,Sing,"  The birds in the rustling branches
+    Sing gaily overhead;
+  Grey stones like sentinel spectres
+    Are guarding the silent dead.",candidate_only_unreviewed,1871,1870–1899,candidate retained for acoustic review; see development_examples_review.md
+legacy_005873,legacy_005873:s0003,5409,5421,bird,song,"      Since in the sunbeams golden glow,
+          The rippling river’s silvery flow,
+          The song of bird or murmuring bee,
+          The fragrant flower, the stately tree,
+          The royal pomp of suns",candidate_only_unreviewed,1871,1870–1899,candidate retained for acoustic review; see development_examples_review.md
+legacy_002151,legacy_002151:s0001,222,232,bird,sings," soft through the springing grass,
+  And the river flows like a stream of glass;
+    When the first bird sings and the first bud opes,
+  And the faint perfume from its chalice steals--
+  I know what the caged b",candidate_only_unreviewed,1899,1870–1899,candidate retained for acoustic review; see development_examples_review.md
+json_900031_0069,json_900031_0069:s0005,627,640,sparrow,chirp,"Upon the time of sparrow chirp
+When the moths came once more,
+The old priest Peter Gilligan
+Stood upright on the floor.",candidate_only_unreviewed,1890,1870–1899,candidate retained for acoustic review; see development_examples_review.md
+legacy_007854,legacy_007854:s0013,1410,1450,gull,cries,"  A cliff of rent, black rock,
+  About whose stern height flies
+  The wrangling sea-gull flock,
+  With querulous, thin cries.",candidate_only_unreviewed,1895,1870–1899,candidate retained for acoustic review; see development_examples_review.md
+legacy_007350,legacy_007350:s0004,978,1019,robins,sings,"gs.
+  The night-wind murmurs of the sea
+  With veiled music ceaselessly,
+  That to my shaken spirit sings.
+  From their frail nest the robins rouse,
+  In your pungent darkness stirred,
+  Twittering a low drowsy word--
+  And me you shelter, e",candidate_only_unreviewed,1920,1900–1929,candidate retained for acoustic review; see development_examples_review.md
+json_900028_0005,json_900028_0005:s0042,7044,7100,bird,call,"It’s only a bird-pie that you are eating.”
+“I know not what you call it,” Merlin said;
+“Nor more do I forget your name and image,
+Though I do eat; and if I did not eat,",candidate_only_unreviewed,1917,1900–1929,candidate retained for acoustic review; see development_examples_review.md
+legacy_001877,legacy_001877:s0003,526,541,birds,song,"   ""Fair friend and sweet, thy lips! Our lips again!
+   Lo, in the meadow there the birds give song!
+   Ours be the love and Jealousy's the pain!
+   Ah God! Ah God! That dawn should come so soon!",candidate_only_unreviewed,1909,1900–1929,candidate retained for acoustic review; see development_examples_review.md
+json_900033_0022,json_900033_0022:s0002,649,685,bird,cry,"d,
+That even the best of love must die,
+And had been savagely undone
+Were it not that love upon the cry
+Of a most ridiculous little bird
+Tore from the clouds his marvellous moon.",candidate_only_unreviewed,1912,1900–1929,candidate retained for acoustic review; see development_examples_review.md
+legacy_006837,legacy_006837:s0002,278,315,gulls,singing,"It is dark in the Lost Lagoon,
+And gone are the depths of haunting blue,
+The grouping gulls, and the old canoe,
+The singing firs, and the dusk and--you,
+And gone is the golden moon.",candidate_only_unreviewed,1912,1900–1929,candidate retained for acoustic review; see development_examples_review.md

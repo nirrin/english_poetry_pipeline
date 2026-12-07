@@ -1,0 +1,195 @@
+{
+  "case_id": "19eb970e515167e1",
+  "family": "flowers",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "e0bd814f3cb5433c9e1eb037affe14c9d16470dc6721863583cb3420eeee7764",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "15b4061faac6353c9a23ed27738116506e15504ecfdc0d367fba6d31ffc40921",
+  "case_status": "quarantined",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_003396:s0000",
+        "legacy_003396:s0001"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": []
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_003396:s0001",
+      "model_quote": "If the lady and gentleman wish to take their tea in the garden, if the lady and gentleman wish to take their tea in the garden ...",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "garden_setting"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 469,
+      "end_char": 601,
+      "canonical_quote": "If the lady and\n gentleman wish to take their tea in the garden, if the lady and\n gentleman wish to take their tea in the garden ...",
+      "parent_segment_id": "legacy_003396:s0001",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "EDA5668D7446A"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_003396:s0001",
+      "model_quote": "If the lady and gentleman wish to take their tea in the garden, if the lady and gentleman wish to take their tea in the garden ...",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "garden_setting"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 469,
+      "end_char": 601,
+      "canonical_quote": "If the lady and\n gentleman wish to take their tea in the garden, if the lady and\n gentleman wish to take their tea in the garden ...",
+      "parent_segment_id": "legacy_003396:s0001",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "EDA5668D7446A"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "EDA5668D7446A"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "garden_setting"
+    ],
+    "acoustic_statuses": [
+      "not_applicable"
+    ],
+    "expression": "Literal",
+    "extent": "Localized",
+    "significance": "Incidental",
+    "literary_themes": [
+      {
+        "theme_id": "theme_001",
+        "label": "Setting and Atmosphere",
+        "evidence_ids": [
+          "EDA5668D7446A"
+        ],
+        "rationale": "The garden setting is described as part of the scene where the lady and gentleman are invited to take their tea."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "None_supported",
+        "evidence_ids": [
+          "EDA5678D7446A"
+        ],
+        "rationale": "The garden setting is mentioned as a neutral backdrop for the scene and does not appear to carry a deeper symbolic meaning.",
+        "alternative": "It could be argued that the garden represents a space of tranquility or escape, but the evidence does not support this interpretation.",
+        "uncertainty": "The garden is described without additional symbolic context."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "theme_001",
+        "relationship": "Incidental",
+        "evidence_ids": [
+          "EDA5668D7446A"
+        ],
+        "rationale": "The garden setting is mentioned as part of the scene but does not directly contribute to the main literary concerns of the poem."
+      }
+    ],
+    "function_status": "None_supported",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "annotation_admitted": null,
+  "schema_errors": [],
+  "semantic_validation_errors": [
+    "symbolic_functions[0]:unknown_evidence_id",
+    "symbolic_functions[0]:no_presence_evidence_support",
+    "function_status_inconsistent_with_claims"
+  ],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Setting and Atmosphere",
+      "evidence_ids": [
+        "EDA5668D7446A"
+      ],
+      "disposition": "not_admitted_case_quarantined",
+      "reasons": [
+        "case_level:symbolic_functions[0]:unknown_evidence_id",
+        "case_level:symbolic_functions[0]:no_presence_evidence_support",
+        "case_level:function_status_inconsistent_with_claims"
+      ]
+    },
+    {
+      "claim_type": "symbolic_functions",
+      "claim_index": 0,
+      "label": "None_supported",
+      "evidence_ids": [
+        "EDA5678D7446A"
+      ],
+      "disposition": "not_admitted_case_quarantined",
+      "reasons": [
+        "unknown_evidence_id",
+        "no_presence_evidence_support",
+        "case_level:symbolic_functions[0]:unknown_evidence_id",
+        "case_level:symbolic_functions[0]:no_presence_evidence_support",
+        "case_level:function_status_inconsistent_with_claims"
+      ]
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "theme_001",
+      "evidence_ids": [
+        "EDA5668D7446A"
+      ],
+      "disposition": "not_admitted_case_quarantined",
+      "reasons": [
+        "case_level:symbolic_functions[0]:unknown_evidence_id",
+        "case_level:symbolic_functions[0]:no_presence_evidence_support",
+        "case_level:function_status_inconsistent_with_claims"
+      ]
+    }
+  ],
+  "attempt_count": 2,
+  "wall_seconds": 13.7219,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T09:12:08Z"
+}

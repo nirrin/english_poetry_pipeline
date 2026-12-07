@@ -12,10 +12,9 @@ from __future__ import annotations
 import logging
 import re
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Tuple, Union
+from typing import Iterable, List, Optional, Union
 
 import numpy as np
-import torch
 from gensim.models import Word2Vec
 
 logger = logging.getLogger(__name__)

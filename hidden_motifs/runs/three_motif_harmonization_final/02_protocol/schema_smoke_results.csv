@@ -1,0 +1,10 @@
+case_id,family,stage_a_wall_seconds,stage_b_wall_seconds,stage_a_prompt_eval_count,stage_b_prompt_eval_count,stage_a_eval_count,stage_b_eval_count,stage_a_done_reason,stage_b_done_reason,stage_a_json_valid,verified_evidence_count,stage_b_full_schema_valid,stage_b_validation_error
+SMOKE-01,bells,41.612,29.76,326,223,151,154,stop,stop,True,0,False,ModuleNotFoundError
+SMOKE-02,bells,42.239,25.133,447,279,216,133,stop,stop,True,0,False,ModuleNotFoundError
+SMOKE-03,bells,42.3,97.146,571,479,200,537,stop,stop,True,2,False,ModuleNotFoundError
+SMOKE-04,flowers,29.018,93.667,317,294,138,528,stop,stop,True,1,False,ModuleNotFoundError
+SMOKE-05,flowers,45.983,4553.353,421,444,247,924,stop,stop,True,2,False,ModuleNotFoundError
+SMOKE-06,flowers,54.222,30.241,489,305,250,129,stop,stop,True,0,False,ModuleNotFoundError
+SMOKE-07,birds,39.074,144.397,298,304,186,755,stop,stop,True,1,False,ModuleNotFoundError
+SMOKE-08,birds,45.547,148.203,374,402,225,734,stop,stop,True,2,False,ModuleNotFoundError
+SMOKE-09,birds,31.054,99.864,419,308,141,512,stop,stop,True,1,False,ModuleNotFoundError

@@ -1,0 +1,13 @@
+family,operational_period,locked_cases,detm_profile_available,availability_rate
+bells,1798–1839,10,9,0.900
+bells,1840–1869,10,9,0.900
+bells,1870–1899,10,10,1.000
+bells,1900–1929,10,10,1.000
+flowers,1798–1839,10,10,1.000
+flowers,1840–1869,10,9,0.900
+flowers,1870–1899,10,10,1.000
+flowers,1900–1929,10,10,1.000
+birds,1798–1839,10,10,1.000
+birds,1840–1869,10,8,0.800
+birds,1870–1899,10,7,0.700
+birds,1900–1929,10,10,1.000

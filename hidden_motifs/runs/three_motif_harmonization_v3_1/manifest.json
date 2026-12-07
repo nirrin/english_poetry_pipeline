@@ -1,0 +1,697 @@
+{
+  "package": "three_motif_harmonization_v3_1",
+  "created_utc": "2026-12-05",
+  "file_count": 138,
+  "files": [
+    {
+      "path": "00_provenance/attempt_lineage.jsonl",
+      "bytes": 486385,
+      "sha256": "aa5ddf2f607012cab25e01466a0e95ec94d6e2d7f1db2f60e3df84114dbd96c2"
+    },
+    {
+      "path": "00_provenance/baseline_reproduced.json",
+      "bytes": 1943,
+      "sha256": "5fe50c8070250633348b821937d477b51921a9e2386e5a663e42db2d91641d58"
+    },
+    {
+      "path": "00_provenance/diagnostic_reconciliation.csv",
+      "bytes": 26580,
+      "sha256": "ab2d15f7d38b8cd721a6ee0dcd47968439c7ba6a603afe24fc4771813318e24e"
+    },
+    {
+      "path": "00_provenance/source_integrity.json",
+      "bytes": 498,
+      "sha256": "77ea23ff9c4f7f52c03253022d421f9a2c53e9e46e8a6fe1e9afb05cd27d7c50"
+    },
+    {
+      "path": "00_provenance/stage_a_registry_lineage.csv",
+      "bytes": 27943,
+      "sha256": "5a280d0fbac4200048fce86739ff1e4be4206755c710b8f83f39676cf85e9034"
+    },
+    {
+      "path": "00_provenance/three_motif_v3_1_targeted_repair_plan.md",
+      "bytes": 57690,
+      "sha256": "6dec112ec0c85cd054e28fd3582a4715106161810d30ff5aa35e91700290f919"
+    },
+    {
+      "path": "01_protocol/admission_policy_v31.md",
+      "bytes": 1759,
+      "sha256": "0949b810c3fa99495d5697dc3b1748de2a1e4606fdcfa6b7345e0de721114e9a"
+    },
+    {
+      "path": "01_protocol/codebook_v3_addendum.md",
+      "bytes": 4197,
+      "sha256": "72cac9674197b710c934c764e3fd5d3c9b8afc33c5fd2cbac703f6a0a13c5d1d"
+    },
+    {
+      "path": "01_protocol/common_codebook_v2.md",
+      "bytes": 2795,
+      "sha256": "929fd42547517667d60fd810ba9722efa91bcb9f6a02fab040e4c445ec511923"
+    },
+    {
+      "path": "01_protocol/dimension_schema.json",
+      "bytes": 1965,
+      "sha256": "b1a47ee2d475b8becf115baeb1e91378f093b08e911ce264b2ebea27d99b2f30"
+    },
+    {
+      "path": "01_protocol/execution_commands.txt",
+      "bytes": 1268,
+      "sha256": "acabf4a3c55551370e77709101c3bb3bbd71d361b00a2fbb8389c3b96cdd05a1"
+    },
+    {
+      "path": "01_protocol/protocol_signature.json",
+      "bytes": 1009,
+      "sha256": "40d38810aa3ebde8446d391d21f91526339ff99e77d478058bdaa9c34332ea70"
+    },
+    {
+      "path": "01_protocol/repair_prompt_template.txt",
+      "bytes": 1611,
+      "sha256": "0cbb48c5eb4b7be58a0eae70945059834e5230ba5afb51e1ec71f0d9213883d5"
+    },
+    {
+      "path": "01_protocol/repair_prompt_templates/targeted_repair_prompt_template.txt",
+      "bytes": 1611,
+      "sha256": "0cbb48c5eb4b7be58a0eae70945059834e5230ba5afb51e1ec71f0d9213883d5"
+    },
+    {
+      "path": "01_protocol/requirements-v3.txt",
+      "bytes": 19,
+      "sha256": "756cc9e506ae4ee1a6f6c0507088b5cfc0dc8ba350fb2d2d46f1ffa72033adb6"
+    },
+    {
+      "path": "01_protocol/runtime_versions.txt",
+      "bytes": 211,
+      "sha256": "d14263729f6fd721b8adf3959a56559b8a194ecfc33735f0967171be2ec8d2ea"
+    },
+    {
+      "path": "01_protocol/stage_a_prompt.txt",
+      "bytes": 870,
+      "sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d"
+    },
+    {
+      "path": "01_protocol/stage_a_schema.json",
+      "bytes": 1380,
+      "sha256": "2ccba17299fdcd9988e34a2fad286583163de472cbdaa16e5604ac44a046df2d"
+    },
+    {
+      "path": "01_protocol/stage_b_prompt.txt",
+      "bytes": 2414,
+      "sha256": "7d50b09fdd29619b9fa069643655c1e6b7e89d4e07edd7684241eb33fd98dd07"
+    },
+    {
+      "path": "01_protocol/stage_b_schema.json",
+      "bytes": 3197,
+      "sha256": "358e7d037f888d9393bc1fb4e152d854385f608235e397aa437888cb1b231306"
+    },
+    {
+      "path": "01_protocol/test_results.txt",
+      "bytes": 6056,
+      "sha256": "b574628dbfbf0cd1d3a34cc0385790f44b3e61eacc070531320ed0e82aabf362"
+    },
+    {
+      "path": "01_protocol/test_results_v3.txt",
+      "bytes": 3044,
+      "sha256": "4c13ffc694aa13e03b62e9d6ff6993b993e9b2d24bc47ac412a692824705922d"
+    },
+    {
+      "path": "02_offline/acceptance_audit.json",
+      "bytes": 677,
+      "sha256": "46875dbd4d7ffa46d7737ad2536f93493548d672a9dfd7deae28b3fd18c8556d"
+    },
+    {
+      "path": "02_offline/annotations_dimensionwise.jsonl",
+      "bytes": 162395,
+      "sha256": "76a26cb5edc87198c04a89d6452bd71e8e82e1ca6e2b73a68a46321d2666f130"
+    },
+    {
+      "path": "02_offline/case_dispositions.csv",
+      "bytes": 13120,
+      "sha256": "275b2d30516264245001ddad495a279a485586b23d338907a00b95a8c8074dae"
+    },
+    {
+      "path": "02_offline/claim_dispositions.jsonl",
+      "bytes": 45800,
+      "sha256": "0b188879c20e7c6d5d9ad455a5636b3672143a37587563398499406b47d9cf83"
+    },
+    {
+      "path": "02_offline/coverage_discrepancies.csv",
+      "bytes": 27178,
+      "sha256": "4ad6eb4dcd05b1f839cbd7435fba024a1d26c098da74b254d0859341a4a24f54"
+    },
+    {
+      "path": "02_offline/coverage_v31.csv",
+      "bytes": 79045,
+      "sha256": "068cc4209d31c52118770e6eb2f6cb9dea21a4cd25e396262ef0f1313336ba4a"
+    },
+    {
+      "path": "02_offline/evidence_ledger_v31.jsonl",
+      "bytes": 143264,
+      "sha256": "b0f4e9c4bcdfea44d05266319f900c65d89d19600d763fea44a9e50efaf3890d"
+    },
+    {
+      "path": "02_offline/evidence_registry_v31.jsonl",
+      "bytes": 148448,
+      "sha256": "2b91066a7346fff85ec202ec831bfa9321fa6989b3f848f42bb94faf73eea941"
+    },
+    {
+      "path": "02_offline/normalization_log.jsonl",
+      "bytes": 5792,
+      "sha256": "32a61d9ff1eeb2f5fbbe78ed37485f0adc0bd1b848d9b4e0dfd1d36fa2131eac"
+    },
+    {
+      "path": "02_offline/offline_summary.json",
+      "bytes": 2924,
+      "sha256": "153a36457acaf5b21c78d01c52fd65923befc3945d1b485381d72886d13cbcd9"
+    },
+    {
+      "path": "02_offline/repair_queue.jsonl",
+      "bytes": 8384,
+      "sha256": "4f1b281d4987eb913a5256182ac9e0ae0d495d44e5936aa5c4f558964b314fd1"
+    },
+    {
+      "path": "03_gpu_repair/bundle_manifest.json",
+      "bytes": 1243,
+      "sha256": "52f38aab3111e88f2200e2cb42dde1695c8a15a1e67d548cf071161b880e8fa7"
+    },
+    {
+      "path": "03_gpu_repair/execution_notes.md",
+      "bytes": 821,
+      "sha256": "6c0c0ae7551efab5f24dc474eaac62ae38d7391c583a97a1b41bdf080bcb0a49"
+    },
+    {
+      "path": "03_gpu_repair/remote_container.log",
+      "bytes": 91,
+      "sha256": "b059f24a2764d3a446eef165aaf6fba0205a61d825a15a48a204b39a632bf830"
+    },
+    {
+      "path": "03_gpu_repair/remote_output/checkpoint.json",
+      "bytes": 1218,
+      "sha256": "b131a07de3c7d38889bba7aef50ecf8f62a4d0645309dd8ec507e7131c32f99e"
+    },
+    {
+      "path": "03_gpu_repair/remote_output/output_checksums.sha256",
+      "bytes": 1590,
+      "sha256": "0444358eace4e37ffcec2605be865724d5c4cc298bbc6f60edad1a397ed8633e"
+    },
+    {
+      "path": "03_gpu_repair/remote_output/repair_attempts/3d4efff9636d939e/0001_stage_a.json",
+      "bytes": 36757,
+      "sha256": "aa8da73b29308848d986e0ea54553ac8ca67f7dbc51114ce0ac1725a96949d78"
+    },
+    {
+      "path": "03_gpu_repair/remote_output/repair_attempts/3d4efff9636d939e/0002_stage_b.json",
+      "bytes": 36148,
+      "sha256": "227f77987396b4908258798fb7cf9cfca63e0c6d31b6ac50285a0e4f6d88f403"
+    },
+    {
+      "path": "03_gpu_repair/remote_output/repair_attempts/64fb4dd2449d98ae/0001_stage_a.json",
+      "bytes": 31503,
+      "sha256": "8d757255af27d1900b1daef067ce341f2318278af980a1b2dfb7a99cb577476f"
+    },
+    {
+      "path": "03_gpu_repair/remote_output/repair_attempts/64fb4dd2449d98ae/0002_stage_b.json",
+      "bytes": 31943,
+      "sha256": "8fc4a5b876498f2e6ded605bea262f55dc24a3c0660995582318302354d8ba32"
+    },
+    {
+      "path": "03_gpu_repair/remote_output/repair_attempts/70f0102bdb2bd5ca/0001_stage_a.json",
+      "bytes": 27940,
+      "sha256": "cb1a686d2765e9c7a3e9b5b035267598f6c2005901651c5398fd174e0b0bb9c8"
+    },
+    {
+      "path": "03_gpu_repair/remote_output/repair_attempts/70f0102bdb2bd5ca/0002_stage_b.json",
+      "bytes": 29223,
+      "sha256": "1277365ed67742bed1acd35ae4485ec4be48b07b0c003c4356e0c4f4b2e75457"
+    },
+    {
+      "path": "03_gpu_repair/remote_output/repair_attempts/a0d8e712f6ac0846/0001_stage_a.json",
+      "bytes": 40164,
+      "sha256": "ba2122757ec619090875483f947d344a6b0d9151c92a46ee46269b0ad948aa39"
+    },
+    {
+      "path": "03_gpu_repair/remote_output/repair_attempts/a0d8e712f6ac0846/0002_stage_b.json",
+      "bytes": 40250,
+      "sha256": "e53b5befbe873b9a25400cfc5c545307a9245e54243b430b08a0ec61d15aa60f"
+    },
+    {
+      "path": "03_gpu_repair/remote_output/repair_attempts/b62642f36aad2267/0001_stage_a.json",
+      "bytes": 52872,
+      "sha256": "78e0c3e9787f2c680c5a06c2f63b90b402c9900ab2161fa77fa73ff0425c7de6"
+    },
+    {
+      "path": "03_gpu_repair/remote_output/repair_attempts/b62642f36aad2267/0002_stage_b.json",
+      "bytes": 49768,
+      "sha256": "a4677a0d1ab6970bd243e9193aad8adfd2bfbcd593d77ff43cacf694a4aa71bc"
+    },
+    {
+      "path": "03_gpu_repair/remote_output/repair_dispositions.csv",
+      "bytes": 427,
+      "sha256": "c8abac3efa9ec0169089c186146d01b72f7baf27cdc0a1e492eaddc606c6d049"
+    },
+    {
+      "path": "03_gpu_repair/remote_output/repair_results.jsonl",
+      "bytes": 13321,
+      "sha256": "adec0b1185025c754e310a479a6a40a15bb8edefd3f61ec85f98f07edb1462ff"
+    },
+    {
+      "path": "03_gpu_repair/remote_output/run_manifest.json",
+      "bytes": 2077,
+      "sha256": "c64a767ce7c32acc00cac833ec4401c512852fb5e125ec72d6b4ac19410dd88d"
+    },
+    {
+      "path": "03_gpu_repair/remote_output/timing.csv",
+      "bytes": 493,
+      "sha256": "d767be9ae3fd3959fa2029c9b9c4e5c6c5f8abcc64f70454ec5dfe081f3dfe3d"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle/01_protocol/codebook_v3_addendum.md",
+      "bytes": 4197,
+      "sha256": "72cac9674197b710c934c764e3fd5d3c9b8afc33c5fd2cbac703f6a0a13c5d1d"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle/01_protocol/common_codebook_v2.md",
+      "bytes": 2795,
+      "sha256": "929fd42547517667d60fd810ba9722efa91bcb9f6a02fab040e4c445ec511923"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle/01_protocol/repair_prompt_template.txt",
+      "bytes": 1611,
+      "sha256": "0cbb48c5eb4b7be58a0eae70945059834e5230ba5afb51e1ec71f0d9213883d5"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle/01_protocol/stage_a_prompt.txt",
+      "bytes": 870,
+      "sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle/01_protocol/stage_a_schema.json",
+      "bytes": 1380,
+      "sha256": "2ccba17299fdcd9988e34a2fad286583163de472cbdaa16e5604ac44a046df2d"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle/README.md",
+      "bytes": 547,
+      "sha256": "94b81b44104679922075a768cbec46fc41460d18290d63e522b4026c69dbdc1d"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle/protocol_signature.json",
+      "bytes": 365,
+      "sha256": "dfa4b91ac034d807ce6c7b6bea050f41673e82c951c76fed248eb7afd5772fdf"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle/repair_cases.jsonl",
+      "bytes": 33114,
+      "sha256": "431c4788bd8a895d1bb78b290272d1941fa815fd67d2a44cdff077161d3ab9db"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle/repair_queue.jsonl",
+      "bytes": 8024,
+      "sha256": "3d31c4fa7441f326d09583eff0230b0b1856e9e1403bb17d79b91db00f271f1b"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle/scripts/run_v31_repairs.py",
+      "bytes": 16471,
+      "sha256": "6e1f12a428f8b26206413d5b584d1fc0777b0391fef5f8fb27d08f22dc0bbd05"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle/scripts/v31_policy.py",
+      "bytes": 8360,
+      "sha256": "aa29747e9bd3d6768184f783d389c3d6392e7b0ca363a2a76e715110bd0c3934"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle_final/01_protocol/codebook_v3_addendum.md",
+      "bytes": 4197,
+      "sha256": "72cac9674197b710c934c764e3fd5d3c9b8afc33c5fd2cbac703f6a0a13c5d1d"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle_final/01_protocol/common_codebook_v2.md",
+      "bytes": 2795,
+      "sha256": "929fd42547517667d60fd810ba9722efa91bcb9f6a02fab040e4c445ec511923"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle_final/01_protocol/repair_prompt_template.txt",
+      "bytes": 1611,
+      "sha256": "0cbb48c5eb4b7be58a0eae70945059834e5230ba5afb51e1ec71f0d9213883d5"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle_final/01_protocol/stage_a_prompt.txt",
+      "bytes": 870,
+      "sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle_final/01_protocol/stage_a_schema.json",
+      "bytes": 1380,
+      "sha256": "2ccba17299fdcd9988e34a2fad286583163de472cbdaa16e5604ac44a046df2d"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle_final/README.md",
+      "bytes": 349,
+      "sha256": "f950c675cfb1a8e7e7ebb95f461fa0f99719a09b9a317c1790cbe739c452d726"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle_final/protocol_signature.json",
+      "bytes": 323,
+      "sha256": "fea297c8e60da78f1a4d6f30d48865b51b7b84b1f95adf82e6982c1f202f3c82"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle_final/repair_cases.jsonl",
+      "bytes": 33507,
+      "sha256": "d69d364271a7572651854e604b646312a1421a5e93c70778aeed284d92067f44"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle_final/repair_queue.jsonl",
+      "bytes": 8384,
+      "sha256": "2204fc321c98ed2aa57f9ca57923b202e47360abcd2abed312737dcf741b50a8"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle_final/scripts/run_v31_repairs.py",
+      "bytes": 16503,
+      "sha256": "abeb41f67792ba55b8347c5f78c656d5fc02475f5f29f4fbd240e144946395d3"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle_final/scripts/v31_policy.py",
+      "bytes": 8360,
+      "sha256": "aa29747e9bd3d6768184f783d389c3d6392e7b0ca363a2a76e715110bd0c3934"
+    },
+    {
+      "path": "03_gpu_repair/repair_bundle_final/v31_policy.py",
+      "bytes": 8360,
+      "sha256": "aa29747e9bd3d6768184f783d389c3d6392e7b0ca363a2a76e715110bd0c3934"
+    },
+    {
+      "path": "03_gpu_repair/repair_claim_dispositions.jsonl",
+      "bytes": 217,
+      "sha256": "cd7789a6aaa7960aa45261fac009146b47d3ac5196da2708d29e6de73342bcfc"
+    },
+    {
+      "path": "03_gpu_repair/repair_evidence_ledger.jsonl",
+      "bytes": 4671,
+      "sha256": "18412c593f8d560c44a8f301db85e12d922f333e181e552cb764f92d8367c0a3"
+    },
+    {
+      "path": "03_gpu_repair/repair_evidence_registry.jsonl",
+      "bytes": 4671,
+      "sha256": "18412c593f8d560c44a8f301db85e12d922f333e181e552cb764f92d8367c0a3"
+    },
+    {
+      "path": "03_gpu_repair/run_environment.json",
+      "bytes": 1227,
+      "sha256": "6607b5a602c8746bcfae7f1ce410a6c12b09f6645525201875ab8d0d01f4875c"
+    },
+    {
+      "path": "03_gpu_repair/smoke_bundle/01_protocol/codebook_v3_addendum.md",
+      "bytes": 4197,
+      "sha256": "72cac9674197b710c934c764e3fd5d3c9b8afc33c5fd2cbac703f6a0a13c5d1d"
+    },
+    {
+      "path": "03_gpu_repair/smoke_bundle/01_protocol/common_codebook_v2.md",
+      "bytes": 2795,
+      "sha256": "929fd42547517667d60fd810ba9722efa91bcb9f6a02fab040e4c445ec511923"
+    },
+    {
+      "path": "03_gpu_repair/smoke_bundle/01_protocol/repair_prompt_template.txt",
+      "bytes": 1611,
+      "sha256": "0cbb48c5eb4b7be58a0eae70945059834e5230ba5afb51e1ec71f0d9213883d5"
+    },
+    {
+      "path": "03_gpu_repair/smoke_bundle/01_protocol/stage_b_prompt.txt",
+      "bytes": 2414,
+      "sha256": "7d50b09fdd29619b9fa069643655c1e6b7e89d4e07edd7684241eb33fd98dd07"
+    },
+    {
+      "path": "03_gpu_repair/smoke_bundle/01_protocol/stage_b_schema.json",
+      "bytes": 3197,
+      "sha256": "358e7d037f888d9393bc1fb4e152d854385f608235e397aa437888cb1b231306"
+    },
+    {
+      "path": "03_gpu_repair/smoke_bundle/Dockerfile",
+      "bytes": 92,
+      "sha256": "9364a8a79c5bbf5183e3b5c8b707c54592cb59329ba2ba42890e97f12fc5467b"
+    },
+    {
+      "path": "03_gpu_repair/smoke_bundle/README.md",
+      "bytes": 451,
+      "sha256": "d14b4fffcd96fd507722a87c584c4e47221173e3b220987545a6171dc5fa6a66"
+    },
+    {
+      "path": "03_gpu_repair/smoke_bundle/protocol_signature.json",
+      "bytes": 300,
+      "sha256": "c22f8d4fa0162aa5cd344b46c2a2a4ec96a9797f0e8d1df58a346b5c65940d76"
+    },
+    {
+      "path": "03_gpu_repair/smoke_bundle/smoke_cases_v31.jsonl",
+      "bytes": 44888,
+      "sha256": "cc4dfa2110e1b0e458cebd63bda945746819a91fba94df73e346a629108feefc"
+    },
+    {
+      "path": "03_gpu_repair/smoke_bundle/smoke_v31.py",
+      "bytes": 5589,
+      "sha256": "9d40c7e38403cf3a66cb77f1456d0e8c20a324f0fdd7ba6cd576cdb0f621c2d4"
+    },
+    {
+      "path": "03_gpu_repair/smoke_bundle/smoke_v31_targeted.py",
+      "bytes": 4157,
+      "sha256": "d31365b8b89e192bb18e9af60edeb1505aeba85de7f579bcbde959a55ea22677"
+    },
+    {
+      "path": "03_gpu_repair/smoke_bundle/targeted_fixtures.jsonl",
+      "bytes": 2206,
+      "sha256": "eac5554c7588fae4d170ba99d2fc0e361fd30e366119736e8fabd18b733af48a"
+    },
+    {
+      "path": "03_gpu_repair/smoke_bundle/v31_policy.py",
+      "bytes": 8360,
+      "sha256": "aa29747e9bd3d6768184f783d389c3d6392e7b0ca363a2a76e715110bd0c3934"
+    },
+    {
+      "path": "03_gpu_repair/smoke_output/attempts/01_dev-flowers-01.json",
+      "bytes": 33753,
+      "sha256": "af49a14d67a8ceb0816c4a15f3653c401d64c126a0d5f5628c903ae9cda1ae15"
+    },
+    {
+      "path": "03_gpu_repair/smoke_output/attempts/02_dev-bells-01.json",
+      "bytes": 46646,
+      "sha256": "81e905f19a62620e0368100be276ea4ac293c514208651f584f6fc83464f4ece"
+    },
+    {
+      "path": "03_gpu_repair/smoke_output/attempts/03_dev-flowers-02.json",
+      "bytes": 44656,
+      "sha256": "91b2b0954afd4912d31602ee2df9a66ab48cc6338acc43a5ef2b33faad842836"
+    },
+    {
+      "path": "03_gpu_repair/smoke_output/attempts/04_dev-birds-02.json",
+      "bytes": 48238,
+      "sha256": "4ed21a93f1eb5e4f0d055f3ec88ca4773184cea1d01db6dd313857e06c5f6a43"
+    },
+    {
+      "path": "03_gpu_repair/smoke_output/attempts/05_synthetic-bells-long.json",
+      "bytes": 121423,
+      "sha256": "a62160ae1db81c0c88066ccb21cf27f581051b09a465d599af7d4dffd52ea592"
+    },
+    {
+      "path": "03_gpu_repair/smoke_output/attempts/06_synthetic-uncertain-01.json",
+      "bytes": 33612,
+      "sha256": "818a91ef6ab272ef7e045f8a9ba2516276687342cd59b57ba9c3593bdec69ed3"
+    },
+    {
+      "path": "03_gpu_repair/smoke_output/container.log",
+      "bytes": 4699,
+      "sha256": "fbed05e5c9e8457eafc910cb6ed97d4a833d2ad2c9496beb07fc6589bca59894"
+    },
+    {
+      "path": "03_gpu_repair/smoke_output/output_checksums.sha256",
+      "bytes": 779,
+      "sha256": "78019775522a765aa887475d9cf0430583ff2e103f22c2e60729fbe3b2e57ef0"
+    },
+    {
+      "path": "03_gpu_repair/smoke_output/smoke_summary.json",
+      "bytes": 4699,
+      "sha256": "fbed05e5c9e8457eafc910cb6ed97d4a833d2ad2c9496beb07fc6589bca59894"
+    },
+    {
+      "path": "03_gpu_repair/targeted_smoke_output/01_dev-flowers-01.json",
+      "bytes": 26155,
+      "sha256": "1d9f4363ffd1f8145f63b2bf9765c2ef1f2337f960643bd61f89f22894c83e5d"
+    },
+    {
+      "path": "03_gpu_repair/targeted_smoke_output/02_dev-bells-01.json",
+      "bytes": 40026,
+      "sha256": "f99e5faa5895f3be9e9bbe722c77b05be348ef9c9206618a83a332c7e4d5c900"
+    },
+    {
+      "path": "03_gpu_repair/targeted_smoke_output/03_synthetic-uncertain-01.json",
+      "bytes": 25915,
+      "sha256": "af9cd4b61ec2479ea233abaa9cca49213aa1cc880848f19af6986a6497b3f5a7"
+    },
+    {
+      "path": "03_gpu_repair/targeted_smoke_output/container.log",
+      "bytes": 1786,
+      "sha256": "b443a864c2dcde2175bfe3ceb502c37f24f7833ac553a4073a3b55610e67d422"
+    },
+    {
+      "path": "03_gpu_repair/targeted_smoke_output/output_checksums.sha256",
+      "bytes": 367,
+      "sha256": "dc9ec8040092bdc5752cb7d97f3e81cae0cd324a6ab195f4467274e1e4ed876f"
+    },
+    {
+      "path": "03_gpu_repair/targeted_smoke_output/targeted_smoke_summary.json",
+      "bytes": 1786,
+      "sha256": "b443a864c2dcde2175bfe3ceb502c37f24f7833ac553a4073a3b55610e67d422"
+    },
+    {
+      "path": "04_comparison/comparative_feasibility_table.csv",
+      "bytes": 1931,
+      "sha256": "08ee2e9b23067cf8c68c6cc79ee32eb08056af3779220d03c5c11f9a3810d6d0"
+    },
+    {
+      "path": "04_comparison/dimension_coverage_by_family_period_stratum.csv",
+      "bytes": 3102,
+      "sha256": "d447f9e1cb83f8239dbae65a42c459b6e4b8ccc05f90ffdb380610bc5e7248fc"
+    },
+    {
+      "path": "04_comparison/final_annotations.jsonl",
+      "bytes": 163484,
+      "sha256": "2c4a5a4aa6af612ca0fa9839b4bbb991795d8dd6eb1fb54c1611315b8f90e67c"
+    },
+    {
+      "path": "04_comparison/final_case_dispositions.csv",
+      "bytes": 12100,
+      "sha256": "4c48943ccc2468bb3c725bd39ac0364ea82d8cfbafb023e454ccab9dc1709f03"
+    },
+    {
+      "path": "04_comparison/function_dispositions.csv",
+      "bytes": 4777,
+      "sha256": "89fb3094adf1d46267fe3b8583c06d9987553cbacb0205ed7afbdb3167ee7688"
+    },
+    {
+      "path": "04_comparison/postrepair_acceptance_audit.json",
+      "bytes": 1219,
+      "sha256": "39989c831d20520138fbb377e9643b6b3e91a18f55362c9e808e678fa6c2a127"
+    },
+    {
+      "path": "04_comparison/repair_transitions.csv",
+      "bytes": 12116,
+      "sha256": "8711b44853121dbf43b248ecc002519fb8ccea3bc4c8c8c94bed5c59a2ba5969"
+    },
+    {
+      "path": "04_comparison/unresolved_register.csv",
+      "bytes": 4411,
+      "sha256": "76b55f316ef8f6ba9152ae085ea5ed96fb1a27d23ed3b515ef02117bdb556b38"
+    },
+    {
+      "path": "04_comparison/v3_offline_repaired_transitions.csv",
+      "bytes": 18421,
+      "sha256": "40e363b8ad90b540c4bad9416098c0d0ca204b45f3d51fe1e9676488abc41b7b"
+    },
+    {
+      "path": "05_literary_review/reader_instructions_v3.md",
+      "bytes": 1539,
+      "sha256": "db471580135a97019e00e32ef0663d1ebbc0b4230676dfda094b7479c1644acb"
+    },
+    {
+      "path": "05_literary_review/review_status.json",
+      "bytes": 253,
+      "sha256": "271872a74e80783ed1e4a3d7a2511a52b89437ba756d65ef3739e6f3552c9009"
+    },
+    {
+      "path": "06_historical/bibliography_check.csv",
+      "bytes": 6942,
+      "sha256": "f0c270fbf8d3b02832106d6fe40c84290d24da5229db84576585d9205367e99d"
+    },
+    {
+      "path": "06_historical/bibliography_verification_v31.csv",
+      "bytes": 6025,
+      "sha256": "a37208eeefcb879205c9e454b295ff3b968b219f2fb415b6a5b55900d4631a34"
+    },
+    {
+      "path": "06_historical/date_audit_24_cases_public.csv",
+      "bytes": 11868,
+      "sha256": "bc8bb7d69c5e21f8defef99319216b070fdf518dbafec6bb2011b2cd59d9e9c5"
+    },
+    {
+      "path": "06_historical/date_audit_existing_findings.md",
+      "bytes": 5072,
+      "sha256": "d94df219d3df49a3b79e9f9bc2ae9ea6a2a16fd1d913c2da984c00dd6ba63ed7"
+    },
+    {
+      "path": "06_historical/detm_common_panel_coverage.csv",
+      "bytes": 456,
+      "sha256": "d1ceb92b617630a22515ffbd491a4a7be48c0fe073949d11082706c88e1c1599"
+    },
+    {
+      "path": "06_historical/historical_readiness.md",
+      "bytes": 7528,
+      "sha256": "5f448a51431c0f939eefd85011a3d817dbb37874f407f105509efce886bd015b"
+    },
+    {
+      "path": "06_historical/proposal_claim_register.csv",
+      "bytes": 1093,
+      "sha256": "edeaef72cd03a73efedfa7bd6dec6513c7b5a18897e456bd5badb33e6e9d4541"
+    },
+    {
+      "path": "07_readiness/acceptance_matrix.md",
+      "bytes": 2790,
+      "sha256": "523cedb2dc914e576491874627df1bba7c0f6573dc41e5a9f4464f761f56a3ea"
+    },
+    {
+      "path": "07_readiness/final_readiness_decision.md",
+      "bytes": 1675,
+      "sha256": "c5954ae51046421345803b8d1aaba7a30d0740d36464d98e5236a0ef68ca8feb"
+    },
+    {
+      "path": "07_readiness/proposal_revision_brief.md",
+      "bytes": 1983,
+      "sha256": "b3ae522cbc051e7123dbc8261cfeb64f6b04c13cb9e1cea13b896b9567b70647"
+    },
+    {
+      "path": "FINAL_V31_SUMMARY.md",
+      "bytes": 6518,
+      "sha256": "a8cdadd1297da15916b29f81f336b18d221cdce4f701778f955ddb5f9f3ae64e"
+    },
+    {
+      "path": "scripts/merge_v31_repairs.py",
+      "bytes": 9357,
+      "sha256": "43c850eae0fa1a02193896b91d308209d4f172affddbf0e39a13498a94dd7279"
+    },
+    {
+      "path": "scripts/replay_v31.py",
+      "bytes": 29616,
+      "sha256": "b7b0b2ebc9f7d8871ded714fe2eacd0b4d31d92a779f25c23d9aa8ae0ab8b987"
+    },
+    {
+      "path": "scripts/report_v31.py",
+      "bytes": 9693,
+      "sha256": "35bc1d1085998f65ed23a60f1824bfa0799bbf124d31d8abb88277f8df9cdce7"
+    },
+    {
+      "path": "scripts/run_v31_repairs.py",
+      "bytes": 16503,
+      "sha256": "abeb41f67792ba55b8347c5f78c656d5fc02475f5f29f4fbd240e144946395d3"
+    },
+    {
+      "path": "scripts/smoke_v31.py",
+      "bytes": 5589,
+      "sha256": "9d40c7e38403cf3a66cb77f1456d0e8c20a324f0fdd7ba6cd576cdb0f621c2d4"
+    },
+    {
+      "path": "scripts/smoke_v31_targeted.py",
+      "bytes": 4157,
+      "sha256": "d31365b8b89e192bb18e9af60edeb1505aeba85de7f579bcbde959a55ea22677"
+    },
+    {
+      "path": "scripts/test_v31.py",
+      "bytes": 16316,
+      "sha256": "2d397335f3cb07390c755b0678f78159d8b079bb68eca7850cfb019e63b31888"
+    },
+    {
+      "path": "scripts/v31_policy.py",
+      "bytes": 8360,
+      "sha256": "aa29747e9bd3d6768184f783d389c3d6392e7b0ca363a2a76e715110bd0c3934"
+    },
+    {
+      "path": "scripts/validate_v31.py",
+      "bytes": 9418,
+      "sha256": "9bde1cc059c7721332495037dcf7f9e90ef45baa502abcbee510477090f4ac11"
+    }
+  ]
+}

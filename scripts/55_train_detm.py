@@ -15,10 +15,8 @@ import argparse
 import json
 import logging
 from pathlib import Path
-from typing import Any, Dict, List
 
 import numpy as np
-import pandas as pd
 import torch
 
 from src.author_audit import DECADE_SLICES

@@ -1,0 +1,10 @@
+{
+  "run_id": "preflight_002",
+  "human_responses_locked": false,
+  "human_responses_present": 0,
+  "packet_cases": 24,
+  "reviewer_ids": [],
+  "sample_key_file": "human_review_sample_key.csv",
+  "sample_key_access": "Do not share with reviewers until their labels are saved and locked.",
+  "status": "Awaiting human reviewer; no model-generated labels substituted."
+}

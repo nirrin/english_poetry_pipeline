@@ -1,0 +1,435 @@
+{
+  "case_id": "99e5a154273e01c1",
+  "family": "birds",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "7d50b09fdd29619b9fa069643655c1e6b7e89d4e07edd7684241eb33fd98dd07",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "f921584fc79b4aca304d509fd8dc4832bf8c83c5581b16f38e75f5dec69030de",
+  "case_status": "valid",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_006664:s0000",
+        "legacy_006664:s0001",
+        "legacy_006664:s0002",
+        "legacy_006664:s0003",
+        "legacy_006664:s0004",
+        "legacy_006664:s0005",
+        "legacy_006664:s0006",
+        "legacy_006664:s0007",
+        "legacy_006664:s0008",
+        "legacy_006664:s0009",
+        "legacy_006664:s0010",
+        "legacy_006664:s0011",
+        "legacy_006664:s0012",
+        "legacy_006664:s0013",
+        "legacy_006664:s0014",
+        "legacy_006664:s0015",
+        "legacy_006664:s0016",
+        "legacy_006664:s0017",
+        "legacy_006664:s0018",
+        "legacy_006664:s0019",
+        "legacy_006664:s0020",
+        "legacy_006664:s0021",
+        "legacy_006664:s0022",
+        "legacy_006664:s0023",
+        "legacy_006664:s0024",
+        "legacy_006664:s0025",
+        "legacy_006664:s0026",
+        "legacy_006664:s0027",
+        "legacy_006664:s0028",
+        "legacy_006664:s0029",
+        "legacy_006664:s0030",
+        "legacy_006664:s0031",
+        "legacy_006664:s0032",
+        "legacy_006664:s0033",
+        "legacy_006664:s0034",
+        "legacy_006664:s0035",
+        "legacy_006664:s0036",
+        "legacy_006664:s0037",
+        "legacy_006664:s0038",
+        "legacy_006664:s0039",
+        "legacy_006664:s0040",
+        "legacy_006664:s0041",
+        "legacy_006664:s0042",
+        "legacy_006664:s0043",
+        "legacy_006664:s0044",
+        "legacy_006664:s0045",
+        "legacy_006664:s0046",
+        "legacy_006664:s0047",
+        "legacy_006664:s0048",
+        "legacy_006664:s0049",
+        "legacy_006664:s0050",
+        "legacy_006664:s0051",
+        "legacy_006664:s0052",
+        "legacy_006664:s0053",
+        "legacy_006664:s0054",
+        "legacy_006664:s0055",
+        "legacy_006664:s0056",
+        "legacy_006664:s0057",
+        "legacy_006664:s0058",
+        "legacy_006664:s0059",
+        "legacy_006664:s0060",
+        "legacy_006664:s0061",
+        "legacy_006664:s0062",
+        "legacy_006664:s0063",
+        "legacy_006664:s0064",
+        "legacy_006664:s0065"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": [
+        "The term 'shaft' in the context of 'Gisli's shaft' and 'arrows' may refer to literal arrows or metaphorical bird vocalizations. The context suggests an imagined or recalled scene involving birds, but the exact nature of the bird imagery is ambiguous."
+      ]
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_006664:s0005",
+      "model_quote": "Beneath his dun wing from the eastward\nShrill-chaunted the long shaft of Gisli!",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "avian_creature"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 671,
+      "end_char": 752,
+      "canonical_quote": "Beneath his dun wing from the eastward\n  Shrill-chaunted the long shaft of Gisli!",
+      "parent_segment_id": "legacy_006664:s0005",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E5763BC1D1B2A"
+    },
+    {
+      "segment_id": "legacy_006664:s0006",
+      "model_quote": "Beneath his dun wing from the westward\nShook a shaft that laugh'd in its biting--\nMet in the fierce breast of the eagle\nThe arrows of Gisli and Brynhild!",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "avian_creature"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 756,
+      "end_char": 915,
+      "canonical_quote": "Beneath his dun wing from the westward\n  Shook a shaft that laugh'd in its biting--\n  Met in the fierce breast of the eagle\n  The arrows of Gisli and Brynhild!",
+      "parent_segment_id": "legacy_006664:s0006",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "E0649C50A9069"
+    },
+    {
+      "segment_id": "legacy_006664:s0054",
+      "model_quote": "Of warriors triumphant--he\nStrode out from harps and revelry;\nAnd sped his shaft above the sea!",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "avian_vocalization"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 6294,
+      "end_char": 6393,
+      "canonical_quote": "Of warriors triumphant--he\n  Strode out from harps and revelry;\n  And sped his shaft above the sea!",
+      "parent_segment_id": "legacy_006664:s0054",
+      "window_id": "w000",
+      "candidate_index": 2,
+      "evidence_id": "EFE7D3EBD14A3"
+    },
+    {
+      "segment_id": "legacy_006664:s0056",
+      "model_quote": "Again their arrows meet--swift lies\nThat pierc'd me from their smiling eyes;\nHow fiercely hard a man's heart dies!",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "avian_vocalization"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 6513,
+      "end_char": 6631,
+      "canonical_quote": "Again their arrows meet--swift lies\n  That pierc'd me from their smiling eyes;\n  How fiercely hard a man's heart dies!",
+      "parent_segment_id": "legacy_006664:s0056",
+      "window_id": "w000",
+      "candidate_index": 4,
+      "evidence_id": "EAB4BE7331B02"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_006664:s0005",
+      "model_quote": "Beneath his dun wing from the eastward\nShrill-chaunted the long shaft of Gisli!",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "avian_creature"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 671,
+      "end_char": 752,
+      "canonical_quote": "Beneath his dun wing from the eastward\n  Shrill-chaunted the long shaft of Gisli!",
+      "parent_segment_id": "legacy_006664:s0005",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E5763BC1D1B2A"
+    },
+    {
+      "segment_id": "legacy_006664:s0006",
+      "model_quote": "Beneath his dun wing from the westward\nShook a shaft that laugh'd in its biting--\nMet in the fierce breast of the eagle\nThe arrows of Gisli and Brynhild!",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "avian_creature"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 756,
+      "end_char": 915,
+      "canonical_quote": "Beneath his dun wing from the westward\n  Shook a shaft that laugh'd in its biting--\n  Met in the fierce breast of the eagle\n  The arrows of Gisli and Brynhild!",
+      "parent_segment_id": "legacy_006664:s0006",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "E0649C50A9069"
+    },
+    {
+      "segment_id": "legacy_006664:s0054",
+      "model_quote": "Of warriors triumphant--he\nStrode out from harps and revelry;\nAnd sped his shaft above the sea!",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "avian_vocalization"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 6294,
+      "end_char": 6393,
+      "canonical_quote": "Of warriors triumphant--he\n  Strode out from harps and revelry;\n  And sped his shaft above the sea!",
+      "parent_segment_id": "legacy_006664:s0054",
+      "window_id": "w000",
+      "candidate_index": 2,
+      "evidence_id": "EFE7D3EBD14A3"
+    },
+    {
+      "segment_id": "legacy_006664:s0055",
+      "model_quote": "Look, father, doth my heart bleed yet?\nHis arrow Brynhild's arrow met--\nMy galleys anchor'd in their rest.",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "avian_vocalization"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "unmatched",
+      "window_id": "w000",
+      "candidate_index": 3
+    },
+    {
+      "segment_id": "legacy_006664:s0056",
+      "model_quote": "Again their arrows meet--swift lies\nThat pierc'd me from their smiling eyes;\nHow fiercely hard a man's heart dies!",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "avian_vocalization"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 6513,
+      "end_char": 6631,
+      "canonical_quote": "Again their arrows meet--swift lies\n  That pierc'd me from their smiling eyes;\n  How fiercely hard a man's heart dies!",
+      "parent_segment_id": "legacy_006664:s0056",
+      "window_id": "w000",
+      "candidate_index": 4,
+      "evidence_id": "EAB4BE7331B02"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E5763BC1D1B2A",
+      "E0649C50A9069",
+      "EFE7D3EBD14A3",
+      "EAB4BE7331B02"
+    ],
+    "occurrence_count": 4,
+    "subtypes": [
+      "avian_creature",
+      "avian_vocalization"
+    ],
+    "acoustic_statuses": [
+      "imagined_recalled"
+    ],
+    "expression": "Figurative",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Imagined or recalled scenes involving birds and arrows",
+        "evidence_ids": [
+          "E5763BC1D1B2A",
+          "E0649C50A9069",
+          "EFE7D3EBD14A3",
+          "EAB4BE7331B02"
+        ],
+        "rationale": "The poem includes several instances where birds and arrows are described in an imagined or recalled context, contributing to the overall theme of the poem."
+      }
+    ],
+    "symbolic_functions": [],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E5763BC1D1B2A",
+          "E0649C50A9069",
+          "EFE7D3EBD14A3",
+          "EAB4BE7331B02"
+        ],
+        "rationale": "The motif of birds and arrows is linked to the theme of imagined or recalled scenes involving these elements, providing context for the narrative and emotional development of the poem."
+      }
+    ],
+    "function_status": "None_supported",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The term 'shaft' in the context of 'Gisli's shaft' and 'arrows' may refer to literal arrows or metaphorical bird vocalizations. The context suggests an imagined or recalled scene involving birds, but the exact nature of the bird imagery is ambiguous."
+    ],
+    "confidence": "High"
+  },
+  "annotation_admitted": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E5763BC1D1B2A",
+      "E0649C50A9069",
+      "EFE7D3EBD14A3",
+      "EAB4BE7331B02"
+    ],
+    "occurrence_count": 4,
+    "subtypes": [
+      "avian_creature",
+      "avian_vocalization"
+    ],
+    "acoustic_statuses": [
+      "imagined_recalled"
+    ],
+    "expression": "Figurative",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Imagined or recalled scenes involving birds and arrows",
+        "evidence_ids": [
+          "E5763BC1D1B2A",
+          "E0649C50A9069",
+          "EFE7D3EBD14A3",
+          "EAB4BE7331B02"
+        ],
+        "rationale": "The poem includes several instances where birds and arrows are described in an imagined or recalled context, contributing to the overall theme of the poem."
+      }
+    ],
+    "symbolic_functions": [],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E5763BC1D1B2A",
+          "E0649C50A9069",
+          "EFE7D3EBD14A3",
+          "EAB4BE7331B02"
+        ],
+        "rationale": "The motif of birds and arrows is linked to the theme of imagined or recalled scenes involving these elements, providing context for the narrative and emotional development of the poem."
+      }
+    ],
+    "function_status": "None_supported",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The term 'shaft' in the context of 'Gisli's shaft' and 'arrows' may refer to literal arrows or metaphorical bird vocalizations. The context suggests an imagined or recalled scene involving birds, but the exact nature of the bird imagery is ambiguous."
+    ],
+    "confidence": "High"
+  },
+  "schema_errors": [],
+  "semantic_validation_errors": [],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Imagined or recalled scenes involving birds and arrows",
+      "evidence_ids": [
+        "E0649C50A9069",
+        "E5763BC1D1B2A",
+        "EAB4BE7331B02",
+        "EFE7D3EBD14A3"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "T001",
+      "evidence_ids": [
+        "E0649C50A9069",
+        "E5763BC1D1B2A",
+        "EAB4BE7331B02",
+        "EFE7D3EBD14A3"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    }
+  ],
+  "attempt_count": 2,
+  "wall_seconds": 34.5815,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T10:25:07Z"
+}

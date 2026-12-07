@@ -1,0 +1,2 @@
+family,tier,subtype,pattern,status
+birds,direct,avian_sound_near_creature,\b(?:bird|birds|nightingale|skylark|thrush|robin|cuckoo|raven|swan|eagle|sparrow|owl|finch|blackbird|wren|gull|pigeon|falcon|hawk|heron|kingfisher|songbird)s?\b within 20 tokens of \b(?:sing|song|call|cry|chirp|warbl)\w*\b,supplemental candidate retrieval only

@@ -1,0 +1,693 @@
+{
+  "case_id": "43bae2cb01d13f44",
+  "family": "bells",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "7d50b09fdd29619b9fa069643655c1e6b7e89d4e07edd7684241eb33fd98dd07",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "1ee7acb93bfd72f0cbf7e6d19911ee79605accd65e786b83f3b8e975145e3642",
+  "case_status": "valid",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_006223:s0000",
+        "legacy_006223:s0001",
+        "legacy_006223:s0002",
+        "legacy_006223:s0003",
+        "legacy_006223:s0004",
+        "legacy_006223:s0005",
+        "legacy_006223:s0006",
+        "legacy_006223:s0007",
+        "legacy_006223:s0008",
+        "legacy_006223:s0009",
+        "legacy_006223:s0010",
+        "legacy_006223:s0011",
+        "legacy_006223:s0012",
+        "legacy_006223:s0013",
+        "legacy_006223:s0014",
+        "legacy_006223:s0015",
+        "legacy_006223:s0016",
+        "legacy_006223:s0017",
+        "legacy_006223:s0018",
+        "legacy_006223:s0019",
+        "legacy_006223:s0020",
+        "legacy_006223:s0021",
+        "legacy_006223:s0022",
+        "legacy_006223:s0023",
+        "legacy_006223:s0024",
+        "legacy_006223:s0025",
+        "legacy_006223:s0026",
+        "legacy_006223:s0027",
+        "legacy_006223:s0028",
+        "legacy_006223:s0029",
+        "legacy_006223:s0030",
+        "legacy_006223:s0031",
+        "legacy_006223:s0032",
+        "legacy_006223:s0033",
+        "legacy_006223:s0034",
+        "legacy_006223:s0035",
+        "legacy_006223:s0036",
+        "legacy_006223:s0037",
+        "legacy_006223:s0038",
+        "legacy_006223:s0039",
+        "legacy_006223:s0040",
+        "legacy_006223:s0041",
+        "legacy_006223:s0042",
+        "legacy_006223:s0043",
+        "legacy_006223:s0044",
+        "legacy_006223:s0045",
+        "legacy_006223:s0046",
+        "legacy_006223:s0047",
+        "legacy_006223:s0048",
+        "legacy_006223:s0049",
+        "legacy_006223:s0050",
+        "legacy_006223:s0051",
+        "legacy_006223:s0052",
+        "legacy_006223:s0053",
+        "legacy_006223:s0054",
+        "legacy_006223:s0055",
+        "legacy_006223:s0056",
+        "legacy_006223:s0057",
+        "legacy_006223:s0058",
+        "legacy_006223:s0059",
+        "legacy_006223:s0060",
+        "legacy_006223:s0061",
+        "legacy_006223:s0062",
+        "legacy_006223:s0063",
+        "legacy_006223:s0064",
+        "legacy_006223:s0065",
+        "legacy_006223:s0066",
+        "legacy_006223:s0067",
+        "legacy_006223:s0068",
+        "legacy_006223:s0069",
+        "legacy_006223:s0070",
+        "legacy_006223:s0071",
+        "legacy_006223:s0072",
+        "legacy_006223:s0073",
+        "legacy_006223:s0074",
+        "legacy_006223:s0075",
+        "legacy_006223:s0076",
+        "legacy_006223:s0077",
+        "legacy_006223:s0078",
+        "legacy_006223:s0079",
+        "legacy_006223:s0080",
+        "legacy_006223:s0081",
+        "legacy_006223:s0082",
+        "legacy_006223:s0083",
+        "legacy_006223:s0084",
+        "legacy_006223:s0085",
+        "legacy_006223:s0086",
+        "legacy_006223:s0087",
+        "legacy_006223:s0088",
+        "legacy_006223:s0089",
+        "legacy_006223:s0090",
+        "legacy_006223:s0091",
+        "legacy_006223:s0092",
+        "legacy_006223:s0093"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": [
+        "The ringing of the witwall's shrilly laughter",
+        "The window jingled in its crumbled frame",
+        "The Death Watch tick'd behind the panel'd oak"
+      ]
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_006223:s0019",
+      "model_quote": "The ringing of the witwall's shrilly laughter",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 2567,
+      "end_char": 2612,
+      "canonical_quote": "The ringing of the witwall's shrilly laughter",
+      "parent_segment_id": "legacy_006223:s0019",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E0BCE0C2543B7"
+    },
+    {
+      "segment_id": "legacy_006223:s0044",
+      "model_quote": "The startled bats flew out,--bird after bird,--\nThe screech-owl overhead began to flutter",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 6273,
+      "end_char": 6362,
+      "canonical_quote": "The startled bats flew out,--bird after bird,--\nThe screech-owl overhead began to flutter",
+      "parent_segment_id": "legacy_006223:s0044",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "E7DCAE9656AE0"
+    },
+    {
+      "segment_id": "legacy_006223:s0048",
+      "model_quote": "The window jingled in its crumbled frame",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 6929,
+      "end_char": 6969,
+      "canonical_quote": "The window jingled in its crumbled frame",
+      "parent_segment_id": "legacy_006223:s0048",
+      "window_id": "w000",
+      "candidate_index": 2,
+      "evidence_id": "E16C2B8A9A178"
+    },
+    {
+      "segment_id": "legacy_006223:s0054",
+      "model_quote": "For over all there hung a cloud of fear,\nA sense of mystery the spirit daunted,\nAnd said, as plain as whisper in the ear,\nThe place is Haunted!",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 7842,
+      "end_char": 7985,
+      "canonical_quote": "For over all there hung a cloud of fear,\nA sense of mystery the spirit daunted,\nAnd said, as plain as whisper in the ear,\nThe place is Haunted!",
+      "parent_segment_id": "legacy_006223:s0054",
+      "window_id": "w000",
+      "candidate_index": 3,
+      "evidence_id": "E1FB0EF44932D"
+    },
+    {
+      "segment_id": "legacy_006223:s0061",
+      "model_quote": "For over all there hung a cloud of fear,\nA sense of mystery the spirit daunted,\nAnd said, as plain as whisper in the ear,\nThe place is Haunted!",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 8932,
+      "end_char": 9075,
+      "canonical_quote": "For over all there hung a cloud of fear,\nA sense of mystery the spirit daunted,\nAnd said, as plain as whisper in the ear,\nThe place is Haunted!",
+      "parent_segment_id": "legacy_006223:s0061",
+      "window_id": "w000",
+      "candidate_index": 4,
+      "evidence_id": "ECB13A451DAE8"
+    },
+    {
+      "segment_id": "legacy_006223:s0070",
+      "model_quote": "For over all there hung a cloud of fear,\nA sense of mystery the spirit daunted,\nAnd said, as plain as whisper in the ear,\nThe place is Haunted!",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 10215,
+      "end_char": 10358,
+      "canonical_quote": "For over all there hung a cloud of fear,\nA sense of mystery the spirit daunted,\nAnd said, as plain as whisper in the ear,\nThe place is Haunted!",
+      "parent_segment_id": "legacy_006223:s0070",
+      "window_id": "w000",
+      "candidate_index": 5,
+      "evidence_id": "EBDEE846B1B62"
+    },
+    {
+      "segment_id": "legacy_006223:s0083",
+      "model_quote": "The Death Watch tick'd behind the panel'd oak",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 12239,
+      "end_char": 12284,
+      "canonical_quote": "The Death Watch tick'd behind the panel'd oak",
+      "parent_segment_id": "legacy_006223:s0083",
+      "window_id": "w000",
+      "candidate_index": 6,
+      "evidence_id": "EEFF708D4F05F"
+    },
+    {
+      "segment_id": "legacy_006223:s0093",
+      "model_quote": "O'er all there hung the shadow of a fear,\nA sense of mystery the spirit daunted,\nAnd said, as plain as whisper in the ear,\nThe place is Haunted!",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 13791,
+      "end_char": 13935,
+      "canonical_quote": "O'er all there hung the shadow of a fear,\nA sense of mystery the spirit daunted,\nAnd said, as plain as whisper in the ear,\nThe place is Haunted!",
+      "parent_segment_id": "legacy_006223:s0093",
+      "window_id": "w000",
+      "candidate_index": 7,
+      "evidence_id": "E8164591B62D6"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_006223:s0019",
+      "model_quote": "The ringing of the witwall's shrilly laughter",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 2567,
+      "end_char": 2612,
+      "canonical_quote": "The ringing of the witwall's shrilly laughter",
+      "parent_segment_id": "legacy_006223:s0019",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E0BCE0C2543B7"
+    },
+    {
+      "segment_id": "legacy_006223:s0044",
+      "model_quote": "The startled bats flew out,--bird after bird,--\nThe screech-owl overhead began to flutter",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 6273,
+      "end_char": 6362,
+      "canonical_quote": "The startled bats flew out,--bird after bird,--\nThe screech-owl overhead began to flutter",
+      "parent_segment_id": "legacy_006223:s0044",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "E7DCAE9656AE0"
+    },
+    {
+      "segment_id": "legacy_006223:s0048",
+      "model_quote": "The window jingled in its crumbled frame",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 6929,
+      "end_char": 6969,
+      "canonical_quote": "The window jingled in its crumbled frame",
+      "parent_segment_id": "legacy_006223:s0048",
+      "window_id": "w000",
+      "candidate_index": 2,
+      "evidence_id": "E16C2B8A9A178"
+    },
+    {
+      "segment_id": "legacy_006223:s0054",
+      "model_quote": "For over all there hung a cloud of fear,\nA sense of mystery the spirit daunted,\nAnd said, as plain as whisper in the ear,\nThe place is Haunted!",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 7842,
+      "end_char": 7985,
+      "canonical_quote": "For over all there hung a cloud of fear,\nA sense of mystery the spirit daunted,\nAnd said, as plain as whisper in the ear,\nThe place is Haunted!",
+      "parent_segment_id": "legacy_006223:s0054",
+      "window_id": "w000",
+      "candidate_index": 3,
+      "evidence_id": "E1FB0EF44932D"
+    },
+    {
+      "segment_id": "legacy_006223:s0061",
+      "model_quote": "For over all there hung a cloud of fear,\nA sense of mystery the spirit daunted,\nAnd said, as plain as whisper in the ear,\nThe place is Haunted!",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 8932,
+      "end_char": 9075,
+      "canonical_quote": "For over all there hung a cloud of fear,\nA sense of mystery the spirit daunted,\nAnd said, as plain as whisper in the ear,\nThe place is Haunted!",
+      "parent_segment_id": "legacy_006223:s0061",
+      "window_id": "w000",
+      "candidate_index": 4,
+      "evidence_id": "ECB13A451DAE8"
+    },
+    {
+      "segment_id": "legacy_006223:s0070",
+      "model_quote": "For over all there hung a cloud of fear,\nA sense of mystery the spirit daunted,\nAnd said, as plain as whisper in the ear,\nThe place is Haunted!",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 10215,
+      "end_char": 10358,
+      "canonical_quote": "For over all there hung a cloud of fear,\nA sense of mystery the spirit daunted,\nAnd said, as plain as whisper in the ear,\nThe place is Haunted!",
+      "parent_segment_id": "legacy_006223:s0070",
+      "window_id": "w000",
+      "candidate_index": 5,
+      "evidence_id": "EBDEE846B1B62"
+    },
+    {
+      "segment_id": "legacy_006223:s0083",
+      "model_quote": "The Death Watch tick'd behind the panel'd oak",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 12239,
+      "end_char": 12284,
+      "canonical_quote": "The Death Watch tick'd behind the panel'd oak",
+      "parent_segment_id": "legacy_006223:s0083",
+      "window_id": "w000",
+      "candidate_index": 6,
+      "evidence_id": "EEFF708D4F05F"
+    },
+    {
+      "segment_id": "legacy_006223:s0093",
+      "model_quote": "O'er all there hung the shadow of a fear,\nA sense of mystery the spirit daunted,\nAnd said, as plain as whisper in the ear,\nThe place is Haunted!",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "imagined_recalled"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 13791,
+      "end_char": 13935,
+      "canonical_quote": "O'er all there hung the shadow of a fear,\nA sense of mystery the spirit daunted,\nAnd said, as plain as whisper in the ear,\nThe place is Haunted!",
+      "parent_segment_id": "legacy_006223:s0093",
+      "window_id": "w000",
+      "candidate_index": 7,
+      "evidence_id": "E8164591B62D6"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E0BCE0C2543B7",
+      "E7DCAE9656AE0",
+      "E16C2B8A9A178",
+      "E1FB0EF44932D",
+      "ECB13A451DAE8",
+      "EBDEE846B1B62",
+      "EEFF708D4F05F"
+    ],
+    "occurrence_count": 7,
+    "subtypes": [
+      "ringing_sound"
+    ],
+    "acoustic_statuses": [
+      "actual",
+      "imagined_recalled"
+    ],
+    "expression": "Literal",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Haunted House",
+        "evidence_ids": [
+          "E0BCE0C2543B7",
+          "E7DCAE9656AE0",
+          "E16C2B8A9A178",
+          "E1FB0EF44932D",
+          "ECB13A451DAE8",
+          "EBDEE846B1B62",
+          "EEFF708D4F05F"
+        ],
+        "rationale": "The ringing sound and other eerie occurrences contribute to the atmosphere of a haunted house."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Establishes eerie atmosphere",
+        "evidence_ids": [
+          "E0BCE0C2543B7",
+          "E7DCAE9656AE0",
+          "E16C2B8A9A178",
+          "E1FB0EF44932D",
+          "ECB13A451DAE8",
+          "EBDEE846B1B62",
+          "EEFF708D4F05F"
+        ],
+        "rationale": "The ringing sound and other eerie occurrences contribute to the atmosphere of a haunted house.",
+        "alternative": "The ringing sound could be a mundane occurrence, but the context suggests it is part of the eerie atmosphere.",
+        "uncertainty": "The ringing sound is clearly part of the eerie atmosphere, but its exact symbolic function may vary depending on interpretation."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E0BCE0C2543B7",
+          "E7DCAE9656AE0",
+          "E16C2B8A9A178",
+          "E1FB0EF44932D",
+          "ECB13A451DAE8",
+          "EBDEE846B1B62",
+          "EEFF708D4F05F"
+        ],
+        "rationale": "The ringing sound and other eerie occurrences contribute to the atmosphere of a haunted house."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The ringing of the witwall's shrilly laughter",
+      "The window jingled in its crumbled frame",
+      "The Death Watch tick'd behind the panel'd oak"
+    ],
+    "confidence": "High"
+  },
+  "annotation_admitted": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E0BCE0C2543B7",
+      "E7DCAE9656AE0",
+      "E16C2B8A9A178",
+      "E1FB0EF44932D",
+      "ECB13A451DAE8",
+      "EBDEE846B1B62",
+      "EEFF708D4F05F"
+    ],
+    "occurrence_count": 7,
+    "subtypes": [
+      "ringing_sound"
+    ],
+    "acoustic_statuses": [
+      "actual",
+      "imagined_recalled"
+    ],
+    "expression": "Literal",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Haunted House",
+        "evidence_ids": [
+          "E0BCE0C2543B7",
+          "E7DCAE9656AE0",
+          "E16C2B8A9A178",
+          "E1FB0EF44932D",
+          "ECB13A451DAE8",
+          "EBDEE846B1B62",
+          "EEFF708D4F05F"
+        ],
+        "rationale": "The ringing sound and other eerie occurrences contribute to the atmosphere of a haunted house."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Establishes eerie atmosphere",
+        "evidence_ids": [
+          "E0BCE0C2543B7",
+          "E7DCAE9656AE0",
+          "E16C2B8A9A178",
+          "E1FB0EF44932D",
+          "ECB13A451DAE8",
+          "EBDEE846B1B62",
+          "EEFF708D4F05F"
+        ],
+        "rationale": "The ringing sound and other eerie occurrences contribute to the atmosphere of a haunted house.",
+        "alternative": "The ringing sound could be a mundane occurrence, but the context suggests it is part of the eerie atmosphere.",
+        "uncertainty": "The ringing sound is clearly part of the eerie atmosphere, but its exact symbolic function may vary depending on interpretation."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E0BCE0C2543B7",
+          "E7DCAE9656AE0",
+          "E16C2B8A9A178",
+          "E1FB0EF44932D",
+          "ECB13A451DAE8",
+          "EBDEE846B1B62",
+          "EEFF708D4F05F"
+        ],
+        "rationale": "The ringing sound and other eerie occurrences contribute to the atmosphere of a haunted house."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The ringing of the witwall's shrilly laughter",
+      "The window jingled in its crumbled frame",
+      "The Death Watch tick'd behind the panel'd oak"
+    ],
+    "confidence": "High"
+  },
+  "schema_errors": [],
+  "semantic_validation_errors": [],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Haunted House",
+      "evidence_ids": [
+        "E0BCE0C2543B7",
+        "E16C2B8A9A178",
+        "E1FB0EF44932D",
+        "E7DCAE9656AE0",
+        "EBDEE846B1B62",
+        "ECB13A451DAE8",
+        "EEFF708D4F05F"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "symbolic_functions",
+      "claim_index": 0,
+      "label": "Establishes eerie atmosphere",
+      "evidence_ids": [
+        "E0BCE0C2543B7",
+        "E16C2B8A9A178",
+        "E1FB0EF44932D",
+        "E7DCAE9656AE0",
+        "EBDEE846B1B62",
+        "ECB13A451DAE8",
+        "EEFF708D4F05F"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "T001",
+      "evidence_ids": [
+        "E0BCE0C2543B7",
+        "E16C2B8A9A178",
+        "E1FB0EF44932D",
+        "E7DCAE9656AE0",
+        "EBDEE846B1B62",
+        "ECB13A451DAE8",
+        "EEFF708D4F05F"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    }
+  ],
+  "attempt_count": 2,
+  "wall_seconds": 52.0112,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T09:53:00Z"
+}

@@ -8,12 +8,10 @@ Gate B: Thematic Evidence Admission evaluating direct textual evidence, cross-au
 """
 
 from __future__ import annotations
-import json
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Dict, List, Tuple
 import numpy as np
 import pandas as pd
-from sklearn.metrics.pairwise import cosine_distances, cosine_similarity
+from sklearn.metrics.pairwise import cosine_distances
 
 from src.discovery import DiscoveryResult
 from src.hierarchy import TwoTierTaxonomy

@@ -19,7 +19,6 @@ Key Features:
 - Output: outputs/topic_discovery/poetry_sunburst_hierarchy.html and data/topics/poetry_sunburst_hierarchy.html
 """
 
-import html
 import json
 import logging
 import os

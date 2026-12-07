@@ -105,6 +105,90 @@ def membership_vectors_for_new_items(clusterer, reduced_embeddings: np.ndarray) 
     return scores, labels
 
 
+def compute_embedding_soft_affinities(
+    embeddings: np.ndarray,
+    hard_labels: Sequence[int],
+    facet_ids: Sequence[int],
+    centroids: np.ndarray | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Score poems/stanzas independently against final facet centroids in embedding space.
+
+    Scores are clipped cosine affinities in [0, 1], not probabilities: facets do
+    not compete for a fixed row sum. Centroids are built from non-outlier poem
+    embeddings assigned to each final facet, then reused for stanza scoring.
+    """
+    vectors = np.asarray(embeddings, dtype=np.float32)
+    labels = np.asarray(hard_labels, dtype=int)
+    ids = [int(fid) for fid in facet_ids]
+    if vectors.ndim != 2 or labels.shape != (vectors.shape[0],):
+        raise ValueError("Embeddings and hard labels must be aligned 2D/1D arrays")
+    if not ids or len(set(ids)) != len(ids):
+        raise ValueError("Facet IDs must be non-empty and unique")
+
+    vectors = vectors / np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), 1e-12)
+    if centroids is None:
+        centroid_rows = []
+        for fid in ids:
+            members = vectors[labels == fid]
+            if not len(members):
+                raise ValueError(f"Facet {fid} has no non-outlier assigned poems")
+            centroid = members.mean(axis=0)
+            centroid_rows.append(centroid / max(float(np.linalg.norm(centroid)), 1e-12))
+        centroids = np.asarray(centroid_rows, dtype=np.float32)
+    else:
+        centroids = np.asarray(centroids, dtype=np.float32)
+        if centroids.shape != (len(ids), vectors.shape[1]):
+            raise ValueError("Centroid matrix does not match facet IDs and embedding dimension")
+        centroids = centroids / np.maximum(np.linalg.norm(centroids, axis=1, keepdims=True), 1e-12)
+
+    scores = np.clip(vectors @ centroids.T, 0.0, 1.0)
+    return scores.astype(np.float32, copy=False), centroids
+
+
+def audit_soft_matrix(
+    hard_labels: Sequence[int],
+    soft_matrix: np.ndarray,
+    facet_ids: Sequence[int],
+) -> dict[str, float | int]:
+    """Fail fast on misalignment, weak assigned-facet affinity, or sink-like spikes."""
+    labels = np.asarray(hard_labels, dtype=int)
+    scores = np.asarray(soft_matrix, dtype=np.float32)
+    ids = np.asarray(facet_ids, dtype=int)
+    if scores.shape != (len(labels), len(ids)) or scores.ndim != 2:
+        raise AssertionError("Hard labels, soft matrix, and facet IDs are not row/column aligned")
+    if not np.isfinite(scores).all() or np.any(scores < 0.0) or np.any(scores > 1.0):
+        raise AssertionError("Soft affinities must be finite and in [0, 1]")
+
+    non_outlier = labels >= 0
+    valid_label = np.isin(labels[non_outlier], ids)
+    if not valid_label.all():
+        raise AssertionError("A non-outlier hard label is missing from the soft matrix columns")
+    if not non_outlier.any():
+        raise AssertionError("No non-outlier rows available for soft-membership audit")
+    argmax_soft = ids[scores[non_outlier].argmax(axis=1)]
+    match_rate = float(np.mean(labels[non_outlier] == argmax_soft))
+    lookup = {int(fid): col for col, fid in enumerate(ids)}
+    own_scores = np.asarray([
+        scores[row, lookup[int(label)]]
+        for row, label in enumerate(labels)
+        if label >= 0
+    ])
+    median_own = float(np.median(own_scores))
+    assert match_rate >= 0.85, f"Hard/soft mismatch! Only {match_rate:.1%} match."
+    assert median_own >= 0.25, f"Own-facet median soft score too low: {median_own:.4f}"
+
+    for col, fid in enumerate(ids):
+        high = np.round(scores[:, col][scores[:, col] >= 0.15], 4)
+        if len(high) >= 50:
+            values, counts = np.unique(high, return_counts=True)
+            max_share = float(counts.max() / len(high))
+            assert max_share < 0.05, (
+                f"Facet F{int(fid):02d} has a constant-score spike: "
+                f"value={values[counts.argmax()]} appears in {max_share:.1%} of hits."
+            )
+    return {"hard_soft_match_rate": match_rate, "median_own_facet_affinity": median_own}
+
+
 def aggregate_stanza_memberships(
     stanza_scores: np.ndarray,
     poem_ids: Sequence[str],

@@ -1,0 +1,12 @@
+poem_id,family,original_presence,repaired_presence,repair_status,human_reviewed
+legacy_001554,bells,Present,Present,quarantined_unsupported_positive,False
+legacy_006726,bells,Present,Present,quarantined_unsupported_positive,False
+legacy_008218,bells,Present,Present,provisional_model_supported,False
+legacy_008247,bells,Present,Present,provisional_model_supported,False
+legacy_005356,bells,Present,Absent,provisional_model_only,False
+legacy_005921,bells,Present,Present,provisional_model_supported,False
+legacy_005140,bells,Present,Absent,provisional_model_only,False
+legacy_003177,flowers,Present,Present,quarantined_unsupported_positive,False
+legacy_005832,flowers,Present,Present,quarantined_unsupported_positive,False
+json_900017_0186,flowers,Present,Absent,provisional_model_only,False
+json_900001_0142,flowers,Present,Absent,provisional_model_only,False

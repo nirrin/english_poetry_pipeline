@@ -1,0 +1,11 @@
+{
+  "protocol": "three_motif_v3_1_smoke",
+  "model": "qwen2.5:14b",
+  "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "temperature": 0,
+  "seed": 1798,
+  "num_ctx": 16384,
+  "workers": 1,
+  "cases": 6,
+  "origin": "exposed development/synthetic fixtures only"
+}

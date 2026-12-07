@@ -33,7 +33,6 @@ Comprehensive Peer Review v20 Resolution Master Script:
 """
 
 import sys
-import os
 import json
 import math
 import hashlib

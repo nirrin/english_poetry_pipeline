@@ -5,9 +5,7 @@ Generates and injects the comprehensive Cross-Pipeline Topic Comparison UI into 
 Contrasts Pipeline 1 (Two-Tier Algorithmic Engine: 13 Macros / 50 Facets) and Pipeline 2 (Intrinsic Diachronic D-ETM: 30 Continuous Topics).
 """
 
-import json
 import re
-import os
 import pandas as pd
 
 def build_comparison_markup():

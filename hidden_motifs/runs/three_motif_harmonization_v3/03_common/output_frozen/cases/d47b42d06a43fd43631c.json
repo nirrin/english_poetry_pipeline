@@ -1,0 +1,372 @@
+{
+  "case_id": "3ecd9abed8a889f9",
+  "family": "bells",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "7d50b09fdd29619b9fa069643655c1e6b7e89d4e07edd7684241eb33fd98dd07",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "9ed7a12e3f8b3e8d06cbc002a9f540152a4e91b92e0edad2521b8ee9b66e1f9c",
+  "case_status": "valid",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "json_900030_0385:s0000",
+        "json_900030_0385:s0001",
+        "json_900030_0385:s0002",
+        "json_900030_0385:s0003"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": []
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "json_900030_0385:s0000",
+      "model_quote": "Bell! thou soundest merrily,\nWhen the bridal party\n  To the church doth hie!\nBell! thou soundest solemnly.\nWhen, on Sabbath morning,\n  Fields deserted lie!",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 0,
+      "end_char": 155,
+      "canonical_quote": "Bell! thou soundest merrily,\nWhen the bridal party\n  To the church doth hie!\nBell! thou soundest solemnly.\nWhen, on Sabbath morning,\n  Fields deserted lie!",
+      "parent_segment_id": "json_900030_0385:s0000",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E33B6FCB82B20"
+    },
+    {
+      "segment_id": "json_900030_0385:s0001",
+      "model_quote": "Bell! thou soundest merrily;\nTellest thou at evening,\n  Bed-time draweth nigh!\nBell! thou soundest mournfully.\nTellest thou the bitter\n  Parting hath gone by!",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 157,
+      "end_char": 315,
+      "canonical_quote": "Bell! thou soundest merrily;\nTellest thou at evening,\n  Bed-time draweth nigh!\nBell! thou soundest mournfully.\nTellest thou the bitter\n  Parting hath gone by!",
+      "parent_segment_id": "json_900030_0385:s0001",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "E2A971F6F230B"
+    },
+    {
+      "segment_id": "json_900030_0385:s0003",
+      "model_quote": "God hath wonders many,\nWhich we cannot fathom,\n  Placed within thy form!\nWhen the heart is sinking,\nThou alone canst raise it,\n  Trembling in the storm!",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 475,
+      "end_char": 627,
+      "canonical_quote": "God hath wonders many,\nWhich we cannot fathom,\n  Placed within thy form!\nWhen the heart is sinking,\nThou alone canst raise it,\n  Trembling in the storm!",
+      "parent_segment_id": "json_900030_0385:s0003",
+      "window_id": "w000",
+      "candidate_index": 2,
+      "evidence_id": "E493517CF5BA8"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "json_900030_0385:s0000",
+      "model_quote": "Bell! thou soundest merrily,\nWhen the bridal party\n  To the church doth hie!\nBell! thou soundest solemnly.\nWhen, on Sabbath morning,\n  Fields deserted lie!",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 0,
+      "end_char": 155,
+      "canonical_quote": "Bell! thou soundest merrily,\nWhen the bridal party\n  To the church doth hie!\nBell! thou soundest solemnly.\nWhen, on Sabbath morning,\n  Fields deserted lie!",
+      "parent_segment_id": "json_900030_0385:s0000",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E33B6FCB82B20"
+    },
+    {
+      "segment_id": "json_900030_0385:s0001",
+      "model_quote": "Bell! thou soundest merrily;\nTellest thou at evening,\n  Bed-time draweth nigh!\nBell! thou soundest mournfully.\nTellest thou the bitter\n  Parting hath gone by!",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 157,
+      "end_char": 315,
+      "canonical_quote": "Bell! thou soundest merrily;\nTellest thou at evening,\n  Bed-time draweth nigh!\nBell! thou soundest mournfully.\nTellest thou the bitter\n  Parting hath gone by!",
+      "parent_segment_id": "json_900030_0385:s0001",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "E2A971F6F230B"
+    },
+    {
+      "segment_id": "json_900030_0385:s0003",
+      "model_quote": "God hath wonders many,\nWhich we cannot fathom,\n  Placed within thy form!\nWhen the heart is sinking,\nThou alone canst raise it,\n  Trembling in the storm!",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 475,
+      "end_char": 627,
+      "canonical_quote": "God hath wonders many,\nWhich we cannot fathom,\n  Placed within thy form!\nWhen the heart is sinking,\nThou alone canst raise it,\n  Trembling in the storm!",
+      "parent_segment_id": "json_900030_0385:s0003",
+      "window_id": "w000",
+      "candidate_index": 2,
+      "evidence_id": "E493517CF5BA8"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E33B6FCB82B20",
+      "E2A971F6F230B",
+      "E493517CF5BA8"
+    ],
+    "occurrence_count": 3,
+    "subtypes": [
+      "ringing_sound"
+    ],
+    "acoustic_statuses": [
+      "actual"
+    ],
+    "expression": "Literal",
+    "extent": "Recurring",
+    "significance": "Central",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Emotional resonance and divine mystery",
+        "evidence_ids": [
+          "E33B6FCB82B20",
+          "E2A971F6F230B",
+          "E493517CF5BA8"
+        ],
+        "rationale": "The poem explores the bell's ability to evoke emotions and its mysterious divine nature."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Evoke emotional states",
+        "evidence_ids": [
+          "E33B6FCB82B20",
+          "E2A971F6F230B"
+        ],
+        "rationale": "The bell's ringing is associated with various emotional states such as joy and sorrow.",
+        "alternative": "The bell's ringing could be seen as a neutral, everyday occurrence without deeper emotional significance.",
+        "uncertainty": "The extent to which the bell evokes emotions is open to interpretation."
+      },
+      {
+        "label": "Represent divine mystery",
+        "evidence_ids": [
+          "E493517CF5BA8"
+        ],
+        "rationale": "The bell is described as containing divine wonders that are beyond human understanding.",
+        "alternative": "The bell could be seen as a mundane object without any divine significance.",
+        "uncertainty": "The interpretation of the bell's divine nature is subjective."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E33B6FCB82B20",
+          "E2A971F6F230B",
+          "E493517CF5BA8"
+        ],
+        "rationale": "The bell's ringing and its mysterious nature contribute to the theme of emotional resonance and divine mystery."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The extent to which the bell evokes emotions is open to interpretation.",
+      "The interpretation of the bell's divine nature is subjective."
+    ],
+    "confidence": "High"
+  },
+  "annotation_admitted": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E33B6FCB82B20",
+      "E2A971F6F230B",
+      "E493517CF5BA8"
+    ],
+    "occurrence_count": 3,
+    "subtypes": [
+      "ringing_sound"
+    ],
+    "acoustic_statuses": [
+      "actual"
+    ],
+    "expression": "Literal",
+    "extent": "Recurring",
+    "significance": "Central",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Emotional resonance and divine mystery",
+        "evidence_ids": [
+          "E33B6FCB82B20",
+          "E2A971F6F230B",
+          "E493517CF5BA8"
+        ],
+        "rationale": "The poem explores the bell's ability to evoke emotions and its mysterious divine nature."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Evoke emotional states",
+        "evidence_ids": [
+          "E33B6FCB82B20",
+          "E2A971F6F230B"
+        ],
+        "rationale": "The bell's ringing is associated with various emotional states such as joy and sorrow.",
+        "alternative": "The bell's ringing could be seen as a neutral, everyday occurrence without deeper emotional significance.",
+        "uncertainty": "The extent to which the bell evokes emotions is open to interpretation."
+      },
+      {
+        "label": "Represent divine mystery",
+        "evidence_ids": [
+          "E493517CF5BA8"
+        ],
+        "rationale": "The bell is described as containing divine wonders that are beyond human understanding.",
+        "alternative": "The bell could be seen as a mundane object without any divine significance.",
+        "uncertainty": "The interpretation of the bell's divine nature is subjective."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E33B6FCB82B20",
+          "E2A971F6F230B",
+          "E493517CF5BA8"
+        ],
+        "rationale": "The bell's ringing and its mysterious nature contribute to the theme of emotional resonance and divine mystery."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The extent to which the bell evokes emotions is open to interpretation.",
+      "The interpretation of the bell's divine nature is subjective."
+    ],
+    "confidence": "High"
+  },
+  "schema_errors": [],
+  "semantic_validation_errors": [],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Emotional resonance and divine mystery",
+      "evidence_ids": [
+        "E2A971F6F230B",
+        "E33B6FCB82B20",
+        "E493517CF5BA8"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "symbolic_functions",
+      "claim_index": 0,
+      "label": "Evoke emotional states",
+      "evidence_ids": [
+        "E2A971F6F230B",
+        "E33B6FCB82B20"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "symbolic_functions",
+      "claim_index": 1,
+      "label": "Represent divine mystery",
+      "evidence_ids": [
+        "E493517CF5BA8"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "T001",
+      "evidence_ids": [
+        "E2A971F6F230B",
+        "E33B6FCB82B20",
+        "E493517CF5BA8"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    }
+  ],
+  "attempt_count": 2,
+  "wall_seconds": 25.4613,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T09:48:05Z"
+}

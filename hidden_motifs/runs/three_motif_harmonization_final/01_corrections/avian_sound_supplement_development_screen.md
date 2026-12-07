@@ -1,0 +1,3 @@
+# Supplemental avian-sound retrieval: development screen
+
+A fixed, period-stratified set of 20 retrieval candidates was read in context. Sixteen contained a contextually plausible explicit avian vocalization, three were clear proximity false positives, and one was uncertain because nearby singing was attributed to wind rather than birds. This small convenience screen checks that the supplemental rule retrieves intended examples; it estimates neither precision nor recall. All hits remain candidate-only pending full contextual annotation. The acoustic family is not added to the primary lexical baseline or sample strata. Per-case notes are in `avian_sound_supplement_development_screen.csv`.

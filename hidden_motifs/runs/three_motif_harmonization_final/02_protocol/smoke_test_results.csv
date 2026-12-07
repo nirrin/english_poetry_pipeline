@@ -1,0 +1,4 @@
+case_id,family,request_sha256,prompt_chars,prompt_eval_count,eval_count,total_duration_ns,wall_seconds,done_reason,json_parse_valid,schema_shape_valid
+legacy_004254,bells,29b8b62774851e241c5e0154b547b2cf9f1fcb9f8da6e25ca67e2e6086a710c1,981,242,74,29171759422,29.187,stop,True,True
+legacy_002487,flowers,3cbfc3d7a6934e65970addc1d1150446bc63f68ae5548d08a2b1148cd3e77119,964,238,103,19419602698,19.422,stop,True,True
+P-555171,birds,6b288e0d65e31846674a4b94e9aaa4a2112ea92e012b837c00e3413a4196a0d4,973,236,100,19020060830,19.022,stop,True,True

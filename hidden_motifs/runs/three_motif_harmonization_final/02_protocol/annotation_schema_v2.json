@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Three-family motif annotation v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["motif_presence", "subtypes", "expression", "extent", "significance", "presence_evidence_ids", "literary_themes", "symbolic_functions", "motif_theme_links", "function_status", "ambiguities_or_alternative_readings", "confidence", "evidence"],
+  "properties": {
+    "motif_presence": {"enum": ["Present", "Absent", "Uncertain"]},
+    "subtypes": {"type": "array", "items": {"type": "string"}},
+    "expression": {"enum": ["Literal", "Figurative", "Implicit", "Mixed", "Not_applicable", "Uncertain"]},
+    "extent": {"enum": ["Localized", "Recurring", "Pervasive", "Not_applicable", "Uncertain"]},
+    "significance": {"enum": ["Incidental", "Supporting", "Central", "Not_applicable", "Uncertain"]},
+    "presence_evidence_ids": {"type": "array", "items": {"type": "string"}},
+    "literary_themes": {"type": "array", "items": {"$ref": "#/$defs/theme"}},
+    "symbolic_functions": {"type": "array", "items": {"$ref": "#/$defs/function"}},
+    "motif_theme_links": {"type": "array", "items": {"$ref": "#/$defs/link"}},
+    "function_status": {"enum": ["Supported_proposal", "None_supported", "Uncertain", "Not_assessed"]},
+    "ambiguities_or_alternative_readings": {"type": "array", "items": {"type": "string"}},
+    "confidence": {"enum": ["High", "Medium", "Low"]},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "coverage_status": {"enum": ["Complete", "Context_limited", "Partial", "Unknown"]}
+  },
+  "$defs": {
+    "evidence": {"type": "object", "additionalProperties": false, "required": ["evidence_id", "segment_id", "quote", "role"], "properties": {"evidence_id": {"type": "string"}, "segment_id": {"type": "string"}, "quote": {"type": "string", "minLength": 1}, "role": {"enum": ["presence", "ambiguity", "theme", "function", "link"]}}},
+    "theme": {"type": "object", "additionalProperties": false, "required": ["label", "evidence_ids", "rationale"], "properties": {"label": {"type": "string"}, "evidence_ids": {"type": "array", "items": {"type": "string"}}, "rationale": {"type": "string"}}},
+    "function": {"type": "object", "additionalProperties": false, "required": ["label", "evidence_ids", "rationale", "alternative", "uncertainty"], "properties": {"label": {"type": "string"}, "evidence_ids": {"type": "array", "items": {"type": "string"}}, "rationale": {"type": "string"}, "alternative": {"type": "string"}, "uncertainty": {"type": "string"}}},
+    "link": {"type": "object", "additionalProperties": false, "required": ["theme", "relationship", "evidence_ids", "rationale"], "properties": {"theme": {"type": "string"}, "relationship": {"enum": ["Direct", "Contextual", "Incidental", "None", "Uncertain"]}, "evidence_ids": {"type": "array", "items": {"type": "string"}}, "rationale": {"type": "string"}}}
+  }
+}

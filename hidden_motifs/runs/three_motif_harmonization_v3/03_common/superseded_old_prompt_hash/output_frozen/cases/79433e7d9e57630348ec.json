@@ -1,0 +1,232 @@
+{
+  "case_id": "793b3b696e193d2d",
+  "family": "flowers",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "e0bd814f3cb5433c9e1eb037affe14c9d16470dc6721863583cb3420eeee7764",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "2409757eeec3308a9a841c9530e832c1d0fe31ff654a6586e03a9588a4f52601",
+  "case_status": "valid",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_000172:s0000",
+        "legacy_000172:s0001",
+        "legacy_000172:s0002"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": []
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_000172:s0002",
+      "model_quote": "The bough of cherries some officious fool\n   Broke in the orchard for her, the white mule",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 1301,
+      "end_char": 1390,
+      "canonical_quote": "The bough of cherries some officious fool\n   Broke in the orchard for her, the white mule",
+      "parent_segment_id": "legacy_000172:s0002",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "EAFCF808F605A"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_000172:s0002",
+      "model_quote": "The bough of cherries some officious fool\n   Broke in the orchard for her, the white mule",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 1301,
+      "end_char": 1390,
+      "canonical_quote": "The bough of cherries some officious fool\n   Broke in the orchard for her, the white mule",
+      "parent_segment_id": "legacy_000172:s0002",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "EAFCF808F605A"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "EAFCF808F605A"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "botanical_flower"
+    ],
+    "acoustic_statuses": [
+      "not_applicable"
+    ],
+    "expression": "Literal",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "theme_001",
+        "label": "Duchess's appreciation of beauty",
+        "evidence_ids": [
+          "EAFCF808F605A"
+        ],
+        "rationale": "The Duchess's fondness for beauty is evident in her appreciation of the bough of cherries, which she received as a gift."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Symbolizes the Duchess's appreciation of beauty",
+        "evidence_ids": [
+          "EAFCF808F605A"
+        ],
+        "rationale": "The bough of cherries represents the Duchess's appreciation for beauty, as she enjoyed such gifts.",
+        "alternative": "It could also be seen as a trivial gift that the Duke disapproves of.",
+        "uncertainty": "The significance of the gift is ambiguous, as it could be seen as either a meaningful token or a trivial object."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "theme_001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "EAFCF808F605A"
+        ],
+        "rationale": "The bough of cherries is part of the context that illustrates the Duchess's appreciation of beauty."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The significance of the bough of cherries is ambiguous, as it could be seen as either a meaningful token or a trivial object."
+    ],
+    "confidence": "High"
+  },
+  "annotation_admitted": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "EAFCF808F605A"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "botanical_flower"
+    ],
+    "acoustic_statuses": [
+      "not_applicable"
+    ],
+    "expression": "Literal",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "theme_001",
+        "label": "Duchess's appreciation of beauty",
+        "evidence_ids": [
+          "EAFCF808F605A"
+        ],
+        "rationale": "The Duchess's fondness for beauty is evident in her appreciation of the bough of cherries, which she received as a gift."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Symbolizes the Duchess's appreciation of beauty",
+        "evidence_ids": [
+          "EAFCF808F605A"
+        ],
+        "rationale": "The bough of cherries represents the Duchess's appreciation for beauty, as she enjoyed such gifts.",
+        "alternative": "It could also be seen as a trivial gift that the Duke disapproves of.",
+        "uncertainty": "The significance of the gift is ambiguous, as it could be seen as either a meaningful token or a trivial object."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "theme_001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "EAFCF808F605A"
+        ],
+        "rationale": "The bough of cherries is part of the context that illustrates the Duchess's appreciation of beauty."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The significance of the bough of cherries is ambiguous, as it could be seen as either a meaningful token or a trivial object."
+    ],
+    "confidence": "High"
+  },
+  "schema_errors": [],
+  "semantic_validation_errors": [],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Duchess's appreciation of beauty",
+      "evidence_ids": [
+        "EAFCF808F605A"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "symbolic_functions",
+      "claim_index": 0,
+      "label": "Symbolizes the Duchess's appreciation of beauty",
+      "evidence_ids": [
+        "EAFCF808F605A"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "theme_001",
+      "evidence_ids": [
+        "EAFCF808F605A"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    }
+  ],
+  "attempt_count": 2,
+  "wall_seconds": 16.0745,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T09:05:51Z"
+}

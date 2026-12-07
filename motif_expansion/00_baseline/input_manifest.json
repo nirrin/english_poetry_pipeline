@@ -1,0 +1,169 @@
+{
+  "created_utc": "2026-12-03T16:53:57.966686+00:00",
+  "period_bins": "[1798,1840,1870,1900,1930), operational year",
+  "source_paths": {
+    "poems": "data/corpus/parsed_poems.parquet",
+    "model": "data/topics/hdbscan_soft_membership_results.csv",
+    "segments": "hidden_motifs/runs/preflight_001/04_segment_provenance/analysis_segments.parquet",
+    "dates": "hidden_motifs/runs/preflight_001/04_segment_provenance/poem_dates.csv",
+    "facet_catalog": "hidden_motifs/runs/preflight_001/01_baseline/facet_catalog.csv",
+    "reference_hits": "hidden_motifs/runs/preflight_001/diagnostics/lexical_hits.csv",
+    "reference_overlap": "hidden_motifs/runs/preflight_001/diagnostics/lexical_overlap_by_poem.csv",
+    "reference_localization": "hidden_motifs/runs/preflight_001/03_retrieval/lexical_localization.csv",
+    "lexicon_seed": "motif_expansion_lexicon.json",
+    "screen_script": "motif_expansion_screen.py"
+  },
+  "sha256": {
+    "poems": "9a200e1f8068111a330a15a8f14dcafcc5b24d18926d13384f973c0d4acce980",
+    "model": "12ff24bf6a5fea96354adabdd77e1fe280d70ba221598325acb6aaf01cc85c2e",
+    "segments": "be4ec0deb5e58dbd368dd43f1fc8be3c172e18ed0dc8bba706204fc0d674beab",
+    "dates": "39bb9262d5ece6d6b6363c996be770dd22b52a15c6b263363bb49f30384380d7",
+    "facet_catalog": "7fc333429f95fc11df85dbb34f7f5d54efbe9b9e9e2d8977c03da0d1d86c7318",
+    "reference_hits": "7db2c78f1b4e9a555fcb46e2bec6f9b0309c70385190132e965a4787de3db4c9",
+    "reference_overlap": "8fdca6b1ca4c5a3c7fc7295ae2beb1b980e57d4fb56a2bdb8c3fd74fd41d333d",
+    "reference_localization": "83d3b9e734a83bb483dbe9064e7f687c39b6eafaedffb38f53862e5c83cf7997",
+    "lexicon_seed": "b77ad43bd48fe259b2cfc81986d3cf3a8d00150b4823aa5142a3bd009f895c10",
+    "screen_script": "9c46f4033d5ba81d8f34c2787a2d92cf49c13eb6ef210884113863a66bb83d2c"
+  },
+  "validation": {
+    "poem_count": 12123,
+    "unique_poem_ids": 12123,
+    "model_id_set_matches": true,
+    "date_id_set_matches": true,
+    "author_labels": 89,
+    "analysis_segments": 103830,
+    "segment_poem_count": 12123,
+    "exact_segment_text_mismatches": 0,
+    "segment_overlap_count": 0,
+    "nonempty_poem_texts": 12123,
+    "baseline_candidate_sets_reconciled": true,
+    "analysis_segments_exact_text_mismatches": 0,
+    "analysis_segments_have_nonwhitespace_gaps": 0,
+    "fallback_poems": 1731,
+    "model_date_author_disagreements": 0,
+    "model_date_operational_year_disagreements": 0,
+    "canonical_author_vs_model_disagreements": 0
+  },
+  "reference_count_table": [
+    {
+      "family": "bells",
+      "period": "1798–1839",
+      "expected_poems": 1650,
+      "observed_poems": 1650,
+      "reference_expected_candidates": 264,
+      "reference_hit_poem_ids": 989,
+      "reference_period_candidate_count": 0,
+      "reference_period_match": false
+    },
+    {
+      "family": "bells",
+      "period": "1840–1869",
+      "expected_poems": 2806,
+      "observed_poems": 2806,
+      "reference_expected_candidates": 245,
+      "reference_hit_poem_ids": 989,
+      "reference_period_candidate_count": 0,
+      "reference_period_match": false
+    },
+    {
+      "family": "bells",
+      "period": "1870–1899",
+      "expected_poems": 3413,
+      "observed_poems": 3413,
+      "reference_expected_candidates": 253,
+      "reference_hit_poem_ids": 989,
+      "reference_period_candidate_count": 0,
+      "reference_period_match": false
+    },
+    {
+      "family": "bells",
+      "period": "1900–1929",
+      "expected_poems": 4254,
+      "observed_poems": 4254,
+      "reference_expected_candidates": 227,
+      "reference_hit_poem_ids": 989,
+      "reference_period_candidate_count": 0,
+      "reference_period_match": false
+    },
+    {
+      "family": "bells",
+      "period": "All",
+      "expected_poems": 12123,
+      "observed_poems": 12123,
+      "reference_expected_candidates": 1978,
+      "reference_hit_poem_ids": 989,
+      "reference_period_candidate_count": 989,
+      "reference_period_match": false
+    },
+    {
+      "family": "flowers",
+      "period": "1798–1839",
+      "expected_poems": 1650,
+      "observed_poems": 1650,
+      "reference_expected_candidates": 829,
+      "reference_hit_poem_ids": 3747,
+      "reference_period_candidate_count": 0,
+      "reference_period_match": false
+    },
+    {
+      "family": "flowers",
+      "period": "1840–1869",
+      "expected_poems": 2806,
+      "observed_poems": 2806,
+      "reference_expected_candidates": 835,
+      "reference_hit_poem_ids": 3747,
+      "reference_period_candidate_count": 0,
+      "reference_period_match": false
+    },
+    {
+      "family": "flowers",
+      "period": "1870–1899",
+      "expected_poems": 3413,
+      "observed_poems": 3413,
+      "reference_expected_candidates": 916,
+      "reference_hit_poem_ids": 3747,
+      "reference_period_candidate_count": 0,
+      "reference_period_match": false
+    },
+    {
+      "family": "flowers",
+      "period": "1900–1929",
+      "expected_poems": 4254,
+      "observed_poems": 4254,
+      "reference_expected_candidates": 1167,
+      "reference_hit_poem_ids": 3747,
+      "reference_period_candidate_count": 0,
+      "reference_period_match": false
+    },
+    {
+      "family": "flowers",
+      "period": "All",
+      "expected_poems": 12123,
+      "observed_poems": 12123,
+      "reference_expected_candidates": 7494,
+      "reference_hit_poem_ids": 3747,
+      "reference_period_candidate_count": 3747,
+      "reference_period_match": false
+    }
+  ],
+  "baseline_period_bins_match": true,
+  "archived_old_period_bins": "preflight artifacts used prior bins; candidate IDs retained and recounted into this study’s bins",
+  "reference_population_counts": {
+    "bells:1798–1839": 264,
+    "bells:1840–1869": 245,
+    "bells:1870–1899": 253,
+    "bells:1900–1929": 227,
+    "bells:All": 989,
+    "flowers:1798–1839": 829,
+    "flowers:1840–1869": 835,
+    "flowers:1870–1899": 916,
+    "flowers:1900–1929": 1167,
+    "flowers:All": 3747
+  },
+  "alias_inputs": {
+    "hidden_motifs/inputs/hdbscan_soft_membership_results.csv": {
+      "sha256": "12ff24bf6a5fea96354adabdd77e1fe280d70ba221598325acb6aaf01cc85c2e",
+      "identical_to_data_topics_export": true
+    }
+  }
+}

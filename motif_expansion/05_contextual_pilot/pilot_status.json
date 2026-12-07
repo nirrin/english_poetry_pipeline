@@ -1,0 +1,10 @@
+{
+  "status": "LLM run completed as available; human review pending",
+  "selected_cases": 100,
+  "successful_or_schema_valid": 98,
+  "context_limited": 1,
+  "error_after_retry": 1,
+  "human_review_completed": 0,
+  "reviewer_subset": 20,
+  "key_remains_separate": true
+}

@@ -1,0 +1,13 @@
+v2_2_presence,v3_presence_or_status,cases
+Absent,Present,9
+Absent,Quarantined,23
+Absent,Uncertain,3
+Missing,Present,5
+Missing,Quarantined,4
+Missing,Uncertain,1
+Present,Present,35
+Present,Quarantined,5
+Uncertain,Absent,2
+Uncertain,Present,19
+Uncertain,Quarantined,13
+Uncertain,Uncertain,1

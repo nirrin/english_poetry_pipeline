@@ -1,0 +1,7 @@
+# Research gap and contribution (preflight_003)
+
+The reviewed literature already includes computational poetic topic modeling that distinguishes theme-like from motif-like topic relations (Navarro-Colorado 2018), diachronic analysis of poetic trope associations (Haider and Eger 2019), explicit human annotation of motif candidate usage and LLM difficulty (Yarlott et al. 2024), poetry theme classification (Choi 2023), and computational interpretation of literary metaphor (Ichien et al. 2024). Neither motif detection, poetic theme modeling, diachronic trope analysis, nor LLM literary interpretation is claimed as novel here.
+
+The bounded contribution is an empirical, corpus-specific comparison of bell and flower imagery in English poetry dated 1798–1929 that keeps lexical retrieval, contextual presence, passage extent, theme, and symbolic function distinct; preserves exact evidence spans; compares these with existing topic-model signals; and treats human review as a future validation step. Prior criticism of bells in nineteenth-century French poetry and flowers in nineteenth-century German song supplies historical examples of symbolic variability, not evidence about this English corpus.
+
+This is a focused review, not a systematic review. It suggests a defensible research question but does not establish priority. A broader database search and full assessment of adjacent mixed-literature classifiers remain research-phase work.

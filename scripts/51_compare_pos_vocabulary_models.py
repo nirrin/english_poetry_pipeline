@@ -8,10 +8,8 @@ to nouns and adjectives only vs. nouns, verbs, and adjectives.
 from __future__ import annotations
 
 import argparse
-from collections import Counter
 import logging
 from pathlib import Path
-from typing import Dict, List, Set, Tuple
 
 import pandas as pd
 

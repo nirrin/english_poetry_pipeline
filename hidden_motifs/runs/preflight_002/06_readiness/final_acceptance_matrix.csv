@@ -1,0 +1,8 @@
+work_package,gate,status,evidence_path,limitation_or_decision
+F0,Freeze sample and verify canonical texts,pass,00_manifest/manifest_002.json;00_manifest/source_text_integrity.csv,All 160 prompt bodies exactly match canonical text by poem_id; blind key not exposed
+F1,Independent human annotation of 24 cases,blocked,01_human_review/private_blind/human_review_blind.csv;01_human_review/locked/review_lock_manifest.json,0/24 complete; no human validity claims
+F2,Schema repair and evidence grounding,qualified_pass,02_annotation_repair/feasibility_annotations_repaired.jsonl;02_annotation_repair/evidence_ledger.csv;02_annotation_repair/repaired_audit/audit_summary.json,97 current quotes traceable; 2 schema-invalid excluded; 10 unsupported positives quarantined; traceability is not literary relevance
+F3,Human-model agreement and qualitative disagreements,blocked,03_agreement/HUMAN_VALIDATION_FINDINGS.md,No human labels; no agreement statistics can be computed
+F4,Localization and date limitations,qualified_pass,../preflight_001/03_retrieval/LOCALIZATION_FINDINGS.md;../preflight_001/06_readiness/DATE_AUDIT_FINDINGS.md;04_limitations/RESEARCH_LIMITATIONS_REGISTER.md,"Corpus-wide composition/first-publication years absent; selected poems need sourced dates; 13,751 model chunks lack exact source mapping"
+F5,Proposal v1.2 and research contribution,qualified_pass,05_proposal/research_proposal_v1_2.md;../preflight_001/05_literature/literature_evidence_matrix.csv,Focused literature scan does not establish priority; human validation is pending
+F6,Final readiness and handoff,qualified_pass,PRE_RESEARCH_FINAL_SUMMARY.md;06_readiness/final_readiness_decision.md;06_readiness/claim_register.csv,Qualified GO for proposal review and candidate exploration only

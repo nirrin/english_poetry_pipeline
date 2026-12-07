@@ -33,7 +33,7 @@ from sklearn.metrics import (
     normalized_mutual_info_score,
     silhouette_score,
 )
-from sklearn.metrics.pairwise import cosine_distances, cosine_similarity
+from sklearn.metrics.pairwise import cosine_distances
 from sklearn.model_selection import KFold
 
 from src.config import POETIC_STOPWORDS

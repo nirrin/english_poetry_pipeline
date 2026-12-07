@@ -1,0 +1,14 @@
+{
+  "created_date": "2026-12-04",
+  "round1_cases": 48,
+  "round2_cases": 48,
+  "round2_not_before": "2026-12-18",
+  "same_cases_different_opaque_ids_and_order": true,
+  "round1_sha256": "8131b5847deda94e9b71cf4c3b1aa9ca3bd705e8b7eb647d56cdcd97a118f193",
+  "round2_sha256": "b7380eae8dc55b2a00442c2cdc122d4c0f7e9b3a87e87950be01d5368aa0dfb9",
+  "key_private": "private_keys/reader_round2_key.csv",
+  "labels_status": "blank; no reader results generated",
+  "status": "packets_locked_before_model; no human responses received",
+  "round1_response_status": "not_received",
+  "round2_response_status": "not_before_2026-12-18"
+}

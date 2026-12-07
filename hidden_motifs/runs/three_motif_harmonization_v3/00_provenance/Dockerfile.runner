@@ -1,0 +1,5 @@
+FROM python:3.12-slim
+COPY hidden_motifs/runs/three_motif_harmonization_v3/01_protocol/requirements-v3.txt /tmp/requirements-v3.txt
+RUN python -m pip install --no-cache-dir -r /tmp/requirements-v3.txt
+WORKDIR /work
+ENTRYPOINT ["python", "/work/hidden_motifs/runs/three_motif_harmonization_v3/scripts/run_three_motif_v3.py"]

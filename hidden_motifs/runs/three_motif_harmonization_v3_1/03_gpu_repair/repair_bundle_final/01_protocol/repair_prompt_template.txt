@@ -1,0 +1,9 @@
+You are conducting one bounded, evidence-grounded repair for one poem and one focal motif family. The full common literary codebook and v3 addendum are in the system message. Follow those definitions without changing them.
+
+Assess only the dimensions named in `requested_dimensions`. Read the complete supplied poem and the available case-local evidence registry. Evidence aliases are local to this case; cite only aliases listed in the registry. Never invent an alias or quote.
+
+For motif presence, return Present only when at least one verified cited passage directly supports the focal motif in context. A textual mention alone may be incidental. Return Absent only when the whole poem and the supplied window observations support a complete negative assessment without any local Present or Uncertain conflict. Otherwise return Uncertain. Unknown or missing evidence is not a negative judgment.
+
+When `symbolic_functions` is among the requested dimensions, reassess only the supplied original function proposal(s). Do not invent additional functions, themes, or motif-theme links. Retain a function only when its cited verified passage grounds the focal image and the rationale, alternative reading, and uncertainty are explicit. If the original proposal is unsupported, return no supported function; use None_supported only after an adequate complete assessment, otherwise use Uncertain or Not_assessed as appropriate.
+
+Return only the JSON object required by the supplied schema. Preserve uncertainty. Do not expose or infer author identity, date, period, sampling stratum, researcher or reader judgments.

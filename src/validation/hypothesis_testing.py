@@ -10,8 +10,7 @@ T25/T28 Vorticism & Modernist shift) against circular naming bias via 3 sequenti
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass, field
-from pathlib import Path
+from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
@@ -19,8 +18,7 @@ import pandas as pd
 from scipy import stats
 
 from src.validation.author_robustness import compute_loao_sensitivity
-from src.validation.compositional_cooccurrence import CoDASensitivityReport, ThematicProposition
-from src.validation.manifest import get_canonical_t, get_slice_lookup, load_manifest
+from src.validation.compositional_cooccurrence import CoDASensitivityReport
 from src.validation.poem_theme_evaluator import PoemThemeEvaluation
 
 logger = logging.getLogger(__name__)

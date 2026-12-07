@@ -1,0 +1,268 @@
+family,author,corpus_poems,lexical_candidates,direct_tier_candidates,prevalence,unique_candidate_authors,leading_author,leading_author_share,author_hhi,detm_available_candidates,detm_candidate_count
+bells,A. A. Milne,79,4,4,0.05063291139240506,1,A. A. Milne,1.0,1.0,4,4
+bells,A. E. Housman,63,4,4,0.06349206349206349,1,A. E. Housman,1.0,1.0,4,4
+bells,Adelaide Crapsey,69,1,1,0.014492753623188406,1,Adelaide Crapsey,1.0,1.0,1,1
+bells,Alfred Noyes,54,9,8,0.16666666666666666,1,Alfred Noyes,1.0,1.0,9,9
+bells,"Alfred, Lord Tennyson",44,15,12,0.3409090909090909,1,"Alfred, Lord Tennyson",1.0,1.0,15,15
+bells,Algernon Charles Swinburne,62,2,2,0.03225806451612903,1,Algernon Charles Swinburne,1.0,1.0,2,2
+bells,Alice Meynell,65,6,6,0.09230769230769231,1,Alice Meynell,1.0,1.0,6,6
+bells,Amy Lowell,153,20,19,0.13071895424836602,1,Amy Lowell,1.0,1.0,20,20
+bells,Archibald Lampman,71,12,11,0.16901408450704225,1,Archibald Lampman,1.0,1.0,12,12
+bells,Bliss Carman,185,18,15,0.0972972972972973,1,Bliss Carman,1.0,1.0,18,18
+bells,Bliss Carman & Richard Hovey,87,4,2,0.04597701149425287,1,Bliss Carman & Richard Hovey,1.0,1.0,4,4
+bells,Charlotte Mew,27,6,6,0.2222222222222222,1,Charlotte Mew,1.0,1.0,6,6
+bells,"Charlotte, Emily & Anne Brontë",85,5,4,0.058823529411764705,1,"Charlotte, Emily & Anne Brontë",1.0,1.0,5,5
+bells,Christina Rossetti,263,17,15,0.06463878326996197,1,Christina Rossetti,1.0,1.0,13,17
+bells,Claude McKay,74,4,4,0.05405405405405406,1,Claude McKay,1.0,1.0,4,4
+bells,Countee Cullen,120,6,3,0.05,1,Countee Cullen,1.0,1.0,5,6
+bells,D. H. Lawrence,168,8,8,0.047619047619047616,1,D. H. Lawrence,1.0,1.0,8,8
+bells,Dante Gabriel Rossetti,96,6,5,0.0625,1,Dante Gabriel Rossetti,1.0,1.0,6,6
+bells,Dorothy Parker,60,3,3,0.05,1,Dorothy Parker,1.0,1.0,3,3
+bells,Duncan Campbell Scott,39,6,6,0.15384615384615385,1,Duncan Campbell Scott,1.0,1.0,6,6
+bells,E. Pauline Johnson,88,3,2,0.03409090909090909,1,E. Pauline Johnson,1.0,1.0,3,3
+bells,Edgar Allan Poe,47,5,5,0.10638297872340426,1,Edgar Allan Poe,1.0,1.0,5,5
+bells,Edgar Lee Masters,521,37,35,0.0710172744721689,1,Edgar Lee Masters,1.0,1.0,36,37
+bells,Edna St. Vincent Millay,161,6,5,0.037267080745341616,1,Edna St. Vincent Millay,1.0,1.0,6,6
+bells,Edward Lear,338,5,5,0.014792899408284023,1,Edward Lear,1.0,1.0,2,5
+bells,Edwin Arlington Robinson,169,11,11,0.0650887573964497,1,Edwin Arlington Robinson,1.0,1.0,11,11
+bells,Elizabeth Barrett Browning,45,2,1,0.044444444444444446,1,Elizabeth Barrett Browning,1.0,1.0,2,2
+bells,Ella Wheeler Wilcox,162,6,6,0.037037037037037035,1,Ella Wheeler Wilcox,1.0,1.0,6,6
+bells,Emily Dickinson,1775,39,37,0.021971830985915493,1,Emily Dickinson,1.0,1.0,16,39
+bells,Eugene Field,94,5,5,0.05319148936170213,1,Eugene Field,1.0,1.0,5,5
+bells,Ezra Pound,97,3,3,0.030927835051546393,1,Ezra Pound,1.0,1.0,3,3
+bells,Felicia Hemans,678,127,78,0.1873156342182891,1,Felicia Hemans,1.0,1.0,127,127
+bells,Frances Ellen Watkins Harper,42,2,2,0.047619047619047616,1,Frances Ellen Watkins Harper,1.0,1.0,2,2
+bells,G. K. Chesterton,1,1,1,1.0,1,G. K. Chesterton,1.0,1.0,1,1
+bells,George Meredith,161,29,24,0.18012422360248448,1,George Meredith,1.0,1.0,29,29
+bells,Gerard Manley Hopkins,71,6,4,0.08450704225352113,1,Gerard Manley Hopkins,1.0,1.0,6,6
+bells,H. D. (Hilda Doolittle),27,0,0,0.0,0,,,,0,0
+bells,Henry David Thoreau,49,7,7,0.14285714285714285,1,Henry David Thoreau,1.0,1.0,7,7
+bells,Henry Timrod,82,7,7,0.08536585365853659,1,Henry Timrod,1.0,1.0,7,7
+bells,Henry Wadsworth Longfellow,446,73,72,0.16367713004484305,1,Henry Wadsworth Longfellow,1.0,1.0,73,73
+bells,Isaac Rosenberg,59,0,0,0.0,0,,,,0,0
+bells,Isabella Valancy Crawford,43,7,7,0.16279069767441862,1,Isabella Valancy Crawford,1.0,1.0,7,7
+bells,James Joyce,36,1,1,0.027777777777777776,1,James Joyce,1.0,1.0,1,1
+bells,James Weldon Johnson,63,1,1,0.015873015873015872,1,James Weldon Johnson,1.0,1.0,1,1
+bells,John Greenleaf Whittier,231,57,51,0.24675324675324675,1,John Greenleaf Whittier,1.0,1.0,57,57
+bells,John Hay,75,7,6,0.09333333333333334,1,John Hay,1.0,1.0,7,7
+bells,John Keats,33,16,15,0.48484848484848486,1,John Keats,1.0,1.0,16,16
+bells,John McCrae,29,0,0,0.0,0,,,,0,0
+bells,Joseph Rodman Drake,19,2,1,0.10526315789473684,1,Joseph Rodman Drake,1.0,1.0,2,2
+bells,Josephine Preston Peabody,16,3,3,0.1875,1,Josephine Preston Peabody,1.0,1.0,3,3
+bells,Julia C. R. Dorr,210,41,38,0.19523809523809524,1,Julia C. R. Dorr,1.0,1.0,41,41
+bells,Langston Hughes,63,0,0,0.0,0,,,,0,0
+bells,Lewis Carroll,18,2,2,0.1111111111111111,1,Lewis Carroll,1.0,1.0,2,2
+bells,Lionel Johnson,87,12,10,0.13793103448275862,1,Lionel Johnson,1.0,1.0,12,12
+bells,Lola Ridge,42,2,2,0.047619047619047616,1,Lola Ridge,1.0,1.0,2,2
+bells,Lord Byron,2,2,2,1.0,1,Lord Byron,1.0,1.0,2,2
+bells,Marianne Moore,24,2,2,0.08333333333333333,1,Marianne Moore,1.0,1.0,2,2
+bells,Mary Robinson,22,6,5,0.2727272727272727,1,Mary Robinson,1.0,1.0,6,6
+bells,Matthew Arnold,34,6,4,0.17647058823529413,1,Matthew Arnold,1.0,1.0,6,6
+bells,Oliver Wendell Holmes Sr.,4,1,1,0.25,1,Oliver Wendell Holmes Sr.,1.0,1.0,1,1
+bells,Oscar Wilde,80,10,10,0.125,1,Oscar Wilde,1.0,1.0,10,10
+bells,Paul Laurence Dunbar,433,17,14,0.03926096997690531,1,Paul Laurence Dunbar,1.0,1.0,17,17
+bells,Percy Bysshe Shelley,301,31,25,0.10299003322259136,1,Percy Bysshe Shelley,1.0,1.0,29,31
+bells,Robert Browning,55,16,16,0.2909090909090909,1,Robert Browning,1.0,1.0,16,16
+bells,Robert Frost,124,5,4,0.04032258064516129,1,Robert Frost,1.0,1.0,5,5
+bells,Robert Louis Stevenson,333,26,25,0.07807807807807808,1,Robert Louis Stevenson,1.0,1.0,25,26
+bells,Robert W. Service,33,7,7,0.21212121212121213,1,Robert W. Service,1.0,1.0,7,7
+bells,Rudyard Kipling,400,18,16,0.045,1,Rudyard Kipling,1.0,1.0,18,18
+bells,Rupert Brooke,32,1,1,0.03125,1,Rupert Brooke,1.0,1.0,1,1
+bells,Sara Teasdale,398,4,4,0.010050251256281407,1,Sara Teasdale,1.0,1.0,4,4
+bells,Siegfried Sassoon,41,1,1,0.024390243902439025,1,Siegfried Sassoon,1.0,1.0,1,1
+bells,Stephen Crane,96,2,2,0.020833333333333332,1,Stephen Crane,1.0,1.0,2,2
+bells,T. S. Eliot,41,5,5,0.12195121951219512,1,T. S. Eliot,1.0,1.0,5,5
+bells,Thomas Babington Macaulay,4,2,0,0.5,1,Thomas Babington Macaulay,1.0,1.0,2,2
+bells,Thomas Hardy,255,18,15,0.07058823529411765,1,Thomas Hardy,1.0,1.0,18,18
+bells,Thomas Hood,170,38,33,0.2235294117647059,1,Thomas Hood,1.0,1.0,38,38
+bells,Thomas Moore,1,1,1,1.0,1,Thomas Moore,1.0,1.0,1,1
+bells,Vachel Lindsay,79,7,7,0.08860759493670886,1,Vachel Lindsay,1.0,1.0,7,7
+bells,W. B. Yeats,244,11,11,0.045081967213114756,1,W. B. Yeats,1.0,1.0,11,11
+bells,Wallace Stevens,73,3,3,0.0410958904109589,1,Wallace Stevens,1.0,1.0,3,3
+bells,Walt Whitman,425,22,14,0.05176470588235294,1,Walt Whitman,1.0,1.0,22,22
+bells,Walter Scott,2,2,2,1.0,1,Walter Scott,1.0,1.0,2,2
+bells,Wilfred Owen,21,2,2,0.09523809523809523,1,Wilfred Owen,1.0,1.0,2,2
+bells,William Cullen Bryant,131,10,8,0.07633587786259542,1,William Cullen Bryant,1.0,1.0,10,10
+bells,William Ernest Henley,130,10,8,0.07692307692307693,1,William Ernest Henley,1.0,1.0,10,10
+bells,William Morris,31,10,10,0.3225806451612903,1,William Morris,1.0,1.0,10,10
+bells,William Wordsworth,105,6,6,0.05714285714285714,1,William Wordsworth,1.0,1.0,6,6
+bells,William Wordsworth & Samuel Taylor Coleridge,23,4,4,0.17391304347826086,1,William Wordsworth & Samuel Taylor Coleridge,1.0,1.0,4,4
+bells,Witter Bynner,34,2,2,0.058823529411764705,1,Witter Bynner,1.0,1.0,2,2
+flowers,A. A. Milne,79,8,5,0.10126582278481013,1,A. A. Milne,1.0,1.0,8,8
+flowers,A. E. Housman,63,14,9,0.2222222222222222,1,A. E. Housman,1.0,1.0,13,14
+flowers,Adelaide Crapsey,69,19,10,0.2753623188405797,1,Adelaide Crapsey,1.0,1.0,12,19
+flowers,Alfred Noyes,54,22,13,0.4074074074074074,1,Alfred Noyes,1.0,1.0,22,22
+flowers,"Alfred, Lord Tennyson",44,36,30,0.8181818181818182,1,"Alfred, Lord Tennyson",1.0,1.0,36,36
+flowers,Algernon Charles Swinburne,62,46,44,0.7419354838709677,1,Algernon Charles Swinburne,1.0,1.0,46,46
+flowers,Alice Meynell,65,31,26,0.47692307692307695,1,Alice Meynell,1.0,1.0,31,31
+flowers,Amy Lowell,153,76,64,0.49673202614379086,1,Amy Lowell,1.0,1.0,75,76
+flowers,Archibald Lampman,71,32,26,0.4507042253521127,1,Archibald Lampman,1.0,1.0,32,32
+flowers,Bliss Carman,185,81,71,0.43783783783783786,1,Bliss Carman,1.0,1.0,81,81
+flowers,Bliss Carman & Richard Hovey,87,32,21,0.367816091954023,1,Bliss Carman & Richard Hovey,1.0,1.0,32,32
+flowers,Charlotte Mew,27,13,12,0.48148148148148145,1,Charlotte Mew,1.0,1.0,12,13
+flowers,"Charlotte, Emily & Anne Brontë",85,35,20,0.4117647058823529,1,"Charlotte, Emily & Anne Brontë",1.0,1.0,35,35
+flowers,Christina Rossetti,263,111,93,0.4220532319391635,1,Christina Rossetti,1.0,1.0,89,111
+flowers,Claude McKay,74,22,15,0.2972972972972973,1,Claude McKay,1.0,1.0,22,22
+flowers,Countee Cullen,120,24,19,0.2,1,Countee Cullen,1.0,1.0,22,24
+flowers,D. H. Lawrence,168,65,56,0.3869047619047619,1,D. H. Lawrence,1.0,1.0,65,65
+flowers,Dante Gabriel Rossetti,96,28,21,0.2916666666666667,1,Dante Gabriel Rossetti,1.0,1.0,28,28
+flowers,Dorothy Parker,60,14,8,0.23333333333333334,1,Dorothy Parker,1.0,1.0,14,14
+flowers,Duncan Campbell Scott,39,18,13,0.46153846153846156,1,Duncan Campbell Scott,1.0,1.0,18,18
+flowers,E. Pauline Johnson,88,14,9,0.1590909090909091,1,E. Pauline Johnson,1.0,1.0,14,14
+flowers,Edgar Allan Poe,47,17,13,0.3617021276595745,1,Edgar Allan Poe,1.0,1.0,17,17
+flowers,Edgar Lee Masters,521,185,143,0.3550863723608445,1,Edgar Lee Masters,1.0,1.0,185,185
+flowers,Edna St. Vincent Millay,161,45,34,0.2795031055900621,1,Edna St. Vincent Millay,1.0,1.0,41,45
+flowers,Edward Lear,338,8,6,0.023668639053254437,1,Edward Lear,1.0,1.0,2,8
+flowers,Edwin Arlington Robinson,169,37,22,0.21893491124260356,1,Edwin Arlington Robinson,1.0,1.0,37,37
+flowers,Elizabeth Barrett Browning,45,12,8,0.26666666666666666,1,Elizabeth Barrett Browning,1.0,1.0,12,12
+flowers,Ella Wheeler Wilcox,162,33,21,0.2037037037037037,1,Ella Wheeler Wilcox,1.0,1.0,33,33
+flowers,Emily Dickinson,1775,218,158,0.12281690140845071,1,Emily Dickinson,1.0,1.0,70,218
+flowers,Eugene Field,94,22,16,0.23404255319148937,1,Eugene Field,1.0,1.0,22,22
+flowers,Ezra Pound,97,32,25,0.32989690721649484,1,Ezra Pound,1.0,1.0,31,32
+flowers,Felicia Hemans,678,400,321,0.5899705014749262,1,Felicia Hemans,1.0,1.0,400,400
+flowers,Frances Ellen Watkins Harper,42,12,6,0.2857142857142857,1,Frances Ellen Watkins Harper,1.0,1.0,12,12
+flowers,G. K. Chesterton,1,1,1,1.0,1,G. K. Chesterton,1.0,1.0,1,1
+flowers,George Meredith,161,95,72,0.5900621118012422,1,George Meredith,1.0,1.0,95,95
+flowers,Gerard Manley Hopkins,71,22,12,0.30985915492957744,1,Gerard Manley Hopkins,1.0,1.0,22,22
+flowers,H. D. (Hilda Doolittle),27,20,19,0.7407407407407407,1,H. D. (Hilda Doolittle),1.0,1.0,20,20
+flowers,Henry David Thoreau,49,11,11,0.22448979591836735,1,Henry David Thoreau,1.0,1.0,11,11
+flowers,Henry Timrod,82,40,37,0.4878048780487805,1,Henry Timrod,1.0,1.0,39,40
+flowers,Henry Wadsworth Longfellow,446,160,106,0.35874439461883406,1,Henry Wadsworth Longfellow,1.0,1.0,159,160
+flowers,Isaac Rosenberg,59,19,13,0.3220338983050847,1,Isaac Rosenberg,1.0,1.0,18,19
+flowers,Isabella Valancy Crawford,43,38,32,0.8837209302325582,1,Isabella Valancy Crawford,1.0,1.0,38,38
+flowers,James Joyce,36,3,3,0.08333333333333333,1,James Joyce,1.0,1.0,3,3
+flowers,James Weldon Johnson,63,10,4,0.15873015873015872,1,James Weldon Johnson,1.0,1.0,10,10
+flowers,John Greenleaf Whittier,231,118,81,0.5108225108225108,1,John Greenleaf Whittier,1.0,1.0,118,118
+flowers,John Hay,75,30,15,0.4,1,John Hay,1.0,1.0,30,30
+flowers,John Keats,33,26,25,0.7878787878787878,1,John Keats,1.0,1.0,26,26
+flowers,John McCrae,29,4,4,0.13793103448275862,1,John McCrae,1.0,1.0,4,4
+flowers,Joseph Rodman Drake,19,7,5,0.3684210526315789,1,Joseph Rodman Drake,1.0,1.0,7,7
+flowers,Josephine Preston Peabody,16,9,8,0.5625,1,Josephine Preston Peabody,1.0,1.0,9,9
+flowers,Julia C. R. Dorr,210,129,95,0.6142857142857143,1,Julia C. R. Dorr,1.0,1.0,129,129
+flowers,Langston Hughes,63,8,6,0.12698412698412698,1,Langston Hughes,1.0,1.0,7,8
+flowers,Lewis Carroll,18,7,4,0.3888888888888889,1,Lewis Carroll,1.0,1.0,7,7
+flowers,Lionel Johnson,87,36,25,0.41379310344827586,1,Lionel Johnson,1.0,1.0,36,36
+flowers,Lola Ridge,42,17,15,0.40476190476190477,1,Lola Ridge,1.0,1.0,16,17
+flowers,Lord Byron,2,2,2,1.0,1,Lord Byron,1.0,1.0,2,2
+flowers,Marianne Moore,24,7,6,0.2916666666666667,1,Marianne Moore,1.0,1.0,6,7
+flowers,Mary Robinson,22,18,7,0.8181818181818182,1,Mary Robinson,1.0,1.0,18,18
+flowers,Matthew Arnold,34,13,10,0.38235294117647056,1,Matthew Arnold,1.0,1.0,13,13
+flowers,Oliver Wendell Holmes Sr.,4,3,2,0.75,1,Oliver Wendell Holmes Sr.,1.0,1.0,3,3
+flowers,Oscar Wilde,80,46,43,0.575,1,Oscar Wilde,1.0,1.0,46,46
+flowers,Paul Laurence Dunbar,433,77,54,0.17782909930715934,1,Paul Laurence Dunbar,1.0,1.0,77,77
+flowers,Percy Bysshe Shelley,301,110,93,0.3654485049833887,1,Percy Bysshe Shelley,1.0,1.0,106,110
+flowers,Robert Browning,55,34,25,0.6181818181818182,1,Robert Browning,1.0,1.0,34,34
+flowers,Robert Frost,124,54,44,0.43548387096774194,1,Robert Frost,1.0,1.0,53,54
+flowers,Robert Louis Stevenson,333,89,70,0.2672672672672673,1,Robert Louis Stevenson,1.0,1.0,85,89
+flowers,Robert W. Service,33,14,6,0.42424242424242425,1,Robert W. Service,1.0,1.0,14,14
+flowers,Rudyard Kipling,400,60,28,0.15,1,Rudyard Kipling,1.0,1.0,60,60
+flowers,Rupert Brooke,32,12,9,0.375,1,Rupert Brooke,1.0,1.0,12,12
+flowers,Sara Teasdale,398,83,66,0.20854271356783918,1,Sara Teasdale,1.0,1.0,69,83
+flowers,Siegfried Sassoon,41,6,6,0.14634146341463414,1,Siegfried Sassoon,1.0,1.0,6,6
+flowers,Stephen Crane,96,13,11,0.13541666666666666,1,Stephen Crane,1.0,1.0,10,13
+flowers,T. S. Eliot,41,18,11,0.43902439024390244,1,T. S. Eliot,1.0,1.0,18,18
+flowers,Thomas Babington Macaulay,4,4,3,1.0,1,Thomas Babington Macaulay,1.0,1.0,4,4
+flowers,Thomas Hardy,255,47,20,0.1843137254901961,1,Thomas Hardy,1.0,1.0,47,47
+flowers,Thomas Hood,170,80,52,0.47058823529411764,1,Thomas Hood,1.0,1.0,80,80
+flowers,Thomas Moore,1,1,1,1.0,1,Thomas Moore,1.0,1.0,1,1
+flowers,Vachel Lindsay,79,29,19,0.3670886075949367,1,Vachel Lindsay,1.0,1.0,29,29
+flowers,W. B. Yeats,244,57,35,0.2336065573770492,1,W. B. Yeats,1.0,1.0,55,57
+flowers,Wallace Stevens,73,29,12,0.3972602739726027,1,Wallace Stevens,1.0,1.0,28,29
+flowers,Walt Whitman,425,74,48,0.17411764705882352,1,Walt Whitman,1.0,1.0,74,74
+flowers,Walter Scott,2,2,2,1.0,1,Walter Scott,1.0,1.0,2,2
+flowers,Wilfred Owen,21,9,6,0.42857142857142855,1,Wilfred Owen,1.0,1.0,9,9
+flowers,William Cullen Bryant,131,86,71,0.6564885496183206,1,William Cullen Bryant,1.0,1.0,86,86
+flowers,William Ernest Henley,130,27,13,0.2076923076923077,1,William Ernest Henley,1.0,1.0,27,27
+flowers,William Morris,31,24,21,0.7741935483870968,1,William Morris,1.0,1.0,24,24
+flowers,William Wordsworth,105,29,26,0.2761904761904762,1,William Wordsworth,1.0,1.0,29,29
+flowers,William Wordsworth & Samuel Taylor Coleridge,23,6,5,0.2608695652173913,1,William Wordsworth & Samuel Taylor Coleridge,1.0,1.0,6,6
+flowers,Witter Bynner,34,12,10,0.35294117647058826,1,Witter Bynner,1.0,1.0,11,12
+seasonal,A. A. Milne,79,14,4,0.17721518987341772,1,A. A. Milne,1.0,1.0,14,14
+seasonal,A. E. Housman,63,23,8,0.36507936507936506,1,A. E. Housman,1.0,1.0,23,23
+seasonal,Adelaide Crapsey,69,14,4,0.2028985507246377,1,Adelaide Crapsey,1.0,1.0,10,14
+seasonal,Alfred Noyes,54,31,11,0.5740740740740741,1,Alfred Noyes,1.0,1.0,31,31
+seasonal,"Alfred, Lord Tennyson",44,32,23,0.7272727272727273,1,"Alfred, Lord Tennyson",1.0,1.0,32,32
+seasonal,Algernon Charles Swinburne,62,45,28,0.7258064516129032,1,Algernon Charles Swinburne,1.0,1.0,45,45
+seasonal,Alice Meynell,65,24,14,0.36923076923076925,1,Alice Meynell,1.0,1.0,23,24
+seasonal,Amy Lowell,153,59,34,0.38562091503267976,1,Amy Lowell,1.0,1.0,58,59
+seasonal,Archibald Lampman,71,25,14,0.352112676056338,1,Archibald Lampman,1.0,1.0,25,25
+seasonal,Bliss Carman,185,133,102,0.7189189189189189,1,Bliss Carman,1.0,1.0,133,133
+seasonal,Bliss Carman & Richard Hovey,87,42,24,0.4827586206896552,1,Bliss Carman & Richard Hovey,1.0,1.0,40,42
+seasonal,Charlotte Mew,27,13,6,0.48148148148148145,1,Charlotte Mew,1.0,1.0,13,13
+seasonal,"Charlotte, Emily & Anne Brontë",85,62,33,0.7294117647058823,1,"Charlotte, Emily & Anne Brontë",1.0,1.0,62,62
+seasonal,Christina Rossetti,263,112,55,0.42585551330798477,1,Christina Rossetti,1.0,1.0,88,112
+seasonal,Claude McKay,74,23,8,0.3108108108108108,1,Claude McKay,1.0,1.0,23,23
+seasonal,Countee Cullen,120,34,4,0.2833333333333333,1,Countee Cullen,1.0,1.0,32,34
+seasonal,D. H. Lawrence,168,31,13,0.18452380952380953,1,D. H. Lawrence,1.0,1.0,31,31
+seasonal,Dante Gabriel Rossetti,96,42,11,0.4375,1,Dante Gabriel Rossetti,1.0,1.0,42,42
+seasonal,Dorothy Parker,60,15,7,0.25,1,Dorothy Parker,1.0,1.0,13,15
+seasonal,Duncan Campbell Scott,39,20,10,0.5128205128205128,1,Duncan Campbell Scott,1.0,1.0,20,20
+seasonal,E. Pauline Johnson,88,36,18,0.4090909090909091,1,E. Pauline Johnson,1.0,1.0,36,36
+seasonal,Edgar Allan Poe,47,25,7,0.5319148936170213,1,Edgar Allan Poe,1.0,1.0,25,25
+seasonal,Edgar Lee Masters,521,209,84,0.40115163147792704,1,Edgar Lee Masters,1.0,1.0,208,209
+seasonal,Edna St. Vincent Millay,161,52,26,0.32298136645962733,1,Edna St. Vincent Millay,1.0,1.0,49,52
+seasonal,Edward Lear,338,8,2,0.023668639053254437,1,Edward Lear,1.0,1.0,6,8
+seasonal,Edwin Arlington Robinson,169,96,13,0.5680473372781065,1,Edwin Arlington Robinson,1.0,1.0,96,96
+seasonal,Elizabeth Barrett Browning,45,10,2,0.2222222222222222,1,Elizabeth Barrett Browning,1.0,1.0,10,10
+seasonal,Ella Wheeler Wilcox,162,59,14,0.36419753086419754,1,Ella Wheeler Wilcox,1.0,1.0,59,59
+seasonal,Emily Dickinson,1775,288,150,0.16225352112676056,1,Emily Dickinson,1.0,1.0,93,288
+seasonal,Eugene Field,94,23,10,0.24468085106382978,1,Eugene Field,1.0,1.0,23,23
+seasonal,Ezra Pound,97,20,5,0.20618556701030927,1,Ezra Pound,1.0,1.0,19,20
+seasonal,Felicia Hemans,678,415,204,0.612094395280236,1,Felicia Hemans,1.0,1.0,415,415
+seasonal,Frances Ellen Watkins Harper,42,21,1,0.5,1,Frances Ellen Watkins Harper,1.0,1.0,21,21
+seasonal,G. K. Chesterton,1,1,1,1.0,1,G. K. Chesterton,1.0,1.0,1,1
+seasonal,George Meredith,161,90,41,0.5590062111801242,1,George Meredith,1.0,1.0,90,90
+seasonal,Gerard Manley Hopkins,71,30,11,0.4225352112676056,1,Gerard Manley Hopkins,1.0,1.0,28,30
+seasonal,H. D. (Hilda Doolittle),27,5,3,0.18518518518518517,1,H. D. (Hilda Doolittle),1.0,1.0,5,5
+seasonal,Henry David Thoreau,49,28,21,0.5714285714285714,1,Henry David Thoreau,1.0,1.0,27,28
+seasonal,Henry Timrod,82,47,20,0.573170731707317,1,Henry Timrod,1.0,1.0,47,47
+seasonal,Henry Wadsworth Longfellow,446,190,108,0.4260089686098655,1,Henry Wadsworth Longfellow,1.0,1.0,190,190
+seasonal,Isaac Rosenberg,59,13,2,0.22033898305084745,1,Isaac Rosenberg,1.0,1.0,13,13
+seasonal,Isabella Valancy Crawford,43,26,9,0.6046511627906976,1,Isabella Valancy Crawford,1.0,1.0,26,26
+seasonal,James Joyce,36,7,2,0.19444444444444445,1,James Joyce,1.0,1.0,5,7
+seasonal,James Weldon Johnson,63,13,5,0.20634920634920634,1,James Weldon Johnson,1.0,1.0,11,13
+seasonal,John Greenleaf Whittier,231,144,80,0.6233766233766234,1,John Greenleaf Whittier,1.0,1.0,144,144
+seasonal,John Hay,75,33,20,0.44,1,John Hay,1.0,1.0,33,33
+seasonal,John Keats,33,25,16,0.7575757575757576,1,John Keats,1.0,1.0,25,25
+seasonal,John McCrae,29,6,2,0.20689655172413793,1,John McCrae,1.0,1.0,6,6
+seasonal,Joseph Rodman Drake,19,13,7,0.6842105263157895,1,Joseph Rodman Drake,1.0,1.0,13,13
+seasonal,Josephine Preston Peabody,16,10,5,0.625,1,Josephine Preston Peabody,1.0,1.0,10,10
+seasonal,Julia C. R. Dorr,210,123,64,0.5857142857142857,1,Julia C. R. Dorr,1.0,1.0,123,123
+seasonal,Langston Hughes,63,9,5,0.14285714285714285,1,Langston Hughes,1.0,1.0,4,9
+seasonal,Lewis Carroll,18,7,5,0.3888888888888889,1,Lewis Carroll,1.0,1.0,7,7
+seasonal,Lionel Johnson,87,37,18,0.42528735632183906,1,Lionel Johnson,1.0,1.0,36,37
+seasonal,Lola Ridge,42,6,1,0.14285714285714285,1,Lola Ridge,1.0,1.0,6,6
+seasonal,Lord Byron,2,2,2,1.0,1,Lord Byron,1.0,1.0,2,2
+seasonal,Marianne Moore,24,7,0,0.2916666666666667,1,Marianne Moore,1.0,1.0,7,7
+seasonal,Mary Robinson,22,18,15,0.8181818181818182,1,Mary Robinson,1.0,1.0,18,18
+seasonal,Matthew Arnold,34,17,11,0.5,1,Matthew Arnold,1.0,1.0,17,17
+seasonal,Oliver Wendell Holmes Sr.,4,4,2,1.0,1,Oliver Wendell Holmes Sr.,1.0,1.0,4,4
+seasonal,Oscar Wilde,80,29,23,0.3625,1,Oscar Wilde,1.0,1.0,28,29
+seasonal,Paul Laurence Dunbar,433,144,62,0.3325635103926097,1,Paul Laurence Dunbar,1.0,1.0,141,144
+seasonal,Percy Bysshe Shelley,301,126,72,0.4186046511627907,1,Percy Bysshe Shelley,1.0,1.0,121,126
+seasonal,Robert Browning,55,36,10,0.6545454545454545,1,Robert Browning,1.0,1.0,36,36
+seasonal,Robert Frost,124,64,39,0.5161290322580645,1,Robert Frost,1.0,1.0,64,64
+seasonal,Robert Louis Stevenson,333,112,52,0.33633633633633636,1,Robert Louis Stevenson,1.0,1.0,100,112
+seasonal,Robert W. Service,33,10,3,0.30303030303030304,1,Robert W. Service,1.0,1.0,10,10
+seasonal,Rudyard Kipling,400,147,28,0.3675,1,Rudyard Kipling,1.0,1.0,141,147
+seasonal,Rupert Brooke,32,11,5,0.34375,1,Rupert Brooke,1.0,1.0,11,11
+seasonal,Sara Teasdale,398,123,72,0.30904522613065327,1,Sara Teasdale,1.0,1.0,100,123
+seasonal,Siegfried Sassoon,41,9,6,0.21951219512195122,1,Siegfried Sassoon,1.0,1.0,9,9
+seasonal,Stephen Crane,96,3,0,0.03125,1,Stephen Crane,1.0,1.0,2,3
+seasonal,T. S. Eliot,41,16,8,0.3902439024390244,1,T. S. Eliot,1.0,1.0,16,16
+seasonal,Thomas Babington Macaulay,4,4,4,1.0,1,Thomas Babington Macaulay,1.0,1.0,4,4
+seasonal,Thomas Hardy,255,91,29,0.3568627450980392,1,Thomas Hardy,1.0,1.0,90,91
+seasonal,Thomas Hood,170,93,37,0.5470588235294118,1,Thomas Hood,1.0,1.0,93,93
+seasonal,Thomas Moore,1,1,1,1.0,1,Thomas Moore,1.0,1.0,1,1
+seasonal,Vachel Lindsay,79,21,2,0.26582278481012656,1,Vachel Lindsay,1.0,1.0,21,21
+seasonal,W. B. Yeats,244,71,20,0.29098360655737704,1,W. B. Yeats,1.0,1.0,67,71
+seasonal,Wallace Stevens,73,28,19,0.3835616438356164,1,Wallace Stevens,1.0,1.0,28,28
+seasonal,Walt Whitman,425,97,52,0.22823529411764706,1,Walt Whitman,1.0,1.0,94,97
+seasonal,Walter Scott,2,2,2,1.0,1,Walter Scott,1.0,1.0,2,2
+seasonal,Wilfred Owen,21,8,1,0.38095238095238093,1,Wilfred Owen,1.0,1.0,8,8
+seasonal,William Cullen Bryant,131,86,55,0.6564885496183206,1,William Cullen Bryant,1.0,1.0,86,86
+seasonal,William Ernest Henley,130,45,22,0.34615384615384615,1,William Ernest Henley,1.0,1.0,41,45
+seasonal,William Morris,31,23,12,0.7419354838709677,1,William Morris,1.0,1.0,23,23
+seasonal,William Wordsworth,105,49,13,0.4666666666666667,1,William Wordsworth,1.0,1.0,49,49
+seasonal,William Wordsworth & Samuel Taylor Coleridge,23,19,9,0.8260869565217391,1,William Wordsworth & Samuel Taylor Coleridge,1.0,1.0,19,19
+seasonal,Witter Bynner,34,5,0,0.14705882352941177,1,Witter Bynner,1.0,1.0,5,5

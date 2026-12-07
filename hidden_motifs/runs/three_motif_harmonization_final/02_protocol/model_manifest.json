@@ -1,0 +1,91 @@
+{
+  "model_tag": "qwen2.5:14b",
+  "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "provider": "Ollama",
+  "ollama_version": "0.40.20",
+  "format": "gguf",
+  "family": "qwen2",
+  "parameters": "14.8B",
+  "quantization": "Q4_K_M",
+  "model_size_bytes": 8988124069,
+  "native_context_length": 32768,
+  "embedding_length": 5120,
+  "hardware": "CPU only; Ollama reported 30.6 GiB total / 21.0 GiB available at startup; no GPU detected",
+  "checkpoint_equivalence_to_legacy_qwen_runs": "not established",
+  "smoke_test": {
+    "n": 3,
+    "cases_by_family": {
+      "bells": 1,
+      "flowers": 1,
+      "birds": 1
+    },
+    "schema_shape_valid_n": 3,
+    "prompt_eval_tokens_total": 716,
+    "eval_tokens_total": 277,
+    "mean_wall_seconds": 22.544,
+    "done_reasons": [
+      "stop"
+    ],
+    "status": "passed preliminary Stage A runtime/JSON-shape check only; superseded by schema_smoke"
+  },
+  "frozen_files": {
+    "schema_sha256": "418d409b58de6a76bb114254467a1d4fc7f8276211f11241d1cb60e45d2b075a",
+    "stage_a_prompt_sha256": "5192615a505c65194c6bb5b4513bc5229a1ead0921e0e4c3a8f75bfd913c642f",
+    "stage_b_prompt_sha256": "d0aad0471823997ac18c4e20a0a7e76be5c5943ed7d9fb3b224feea2e364caac",
+    "codebook_sha256": "929fd42547517667d60fd810ba9722efa91bcb9f6a02fab040e4c445ec511923",
+    "tags_sha256": "dd9b16cece8266d4b004897622b9281cd1e3b6ff81a42c73a08931a0d402c3c9",
+    "modelfile_sha256": "dc1f1075c64316def938bec35b40655f562ab7a291629736ffd23d6b1f671510"
+  },
+  "not_independently_validated": true,
+  "schema_smoke": {
+    "cases": 9,
+    "per_family": {
+      "bells": 3,
+      "flowers": 3,
+      "birds": 3
+    },
+    "stage_a_schema_valid": 9,
+    "stage_b_schema_valid": 9,
+    "context_limit_cases": 0,
+    "case_wall_seconds_mean": 135.36,
+    "case_wall_seconds_median": 130.91,
+    "case_wall_seconds_max": 224.85,
+    "source": "independent post-validation of immutable raw responses; original smoke CSV reports validator import errors",
+    "schema": "Stage A schema + full frozen Stage B schema",
+    "stage_a_prompt_sha256": "fb0414250cb6c80349cbde06b11aa86bda365c7cc66fa3aa0612538f0f119fb3",
+    "stage_b_prompt_sha256": "5a6ae17b455357b2c279d7a95722324d478887691561732d69a0067773158a06",
+    "schema_sha256": "418d409b58de6a76bb114254467a1d4fc7f8276211f11241d1cb60e45d2b075a",
+    "resource_estimate_140_short_cases_hours": 5.26,
+    "resource_estimate_scope": "naive scaling from exposed short-case smoke; excludes long-window overhead and retries; CPU only"
+  },
+  "protocol_version": "v2.2",
+  "consistency_smoke_v23": {
+    "cases": 3,
+    "families": {
+      "bells": 1,
+      "flowers": 1,
+      "birds": 1
+    },
+    "stage_a_schema_valid": "3/3",
+    "stage_a_present_has_verified_presence_evidence": "3/3",
+    "stage_b_schema_valid": "3/3",
+    "admitted_cross_field_valid": "3/3",
+    "bounded_repair_calls": 0,
+    "sanitization_edits_by_case": [
+      [],
+      [
+        "applied required Absent-field constraints"
+      ],
+      [
+        "applied required Absent-field constraints"
+      ]
+    ],
+    "result_file": "02_protocol/consistency_smoke_v23_results.json",
+    "raw_directory": "02_protocol/consistency_smoke_v23_raw"
+  },
+  "admission_policy": {
+    "raw_model_annotations_preserved": true,
+    "admitted_view": "Only canonical, verified evidence and role-compatible claims remain; unsupported claims are excluded with per-case sanitization_edits. Any cleaned annotation that still fails deterministic validation is quarantined.",
+    "bounded_cross_field_repair": "At most one repair request after a schema-valid Stage B response fails deterministic cross-field/evidence-ID checks."
+  }
+}

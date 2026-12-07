@@ -1,0 +1,170 @@
+{
+  "case_id": "009b2da40fe90089",
+  "family": "bells",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "7d50b09fdd29619b9fa069643655c1e6b7e89d4e07edd7684241eb33fd98dd07",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "1923a71dc2f05774c5a04208f9db7f80047e336d0dfb026624cdcd31d0418376",
+  "case_status": "quarantined",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": false,
+  "evidence_selection_complete": false,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_004475:s0000",
+        "legacy_004475:s0001",
+        "legacy_004475:s0002",
+        "legacy_004475:s0003"
+      ],
+      "window_presence": "Uncertain",
+      "coverage_status": "Partial",
+      "evidence_selection_incomplete": true,
+      "ambiguities": [
+        "The segment mentions 'shower' which could be figurative for rain or a figurative reference to a bell-like sound, but there is no clear bell imagery or context to support a bell presence."
+      ]
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_004475:s0002",
+      "model_quote": "“Gather as a flower\nLiving to your heart;\nLet the full shower\nRankle and smart;",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 2605,
+      "end_char": 2696,
+      "canonical_quote": "“Gather as a flower\n    Living to your heart;\n    Let the full shower\n    Rankle and smart;",
+      "parent_segment_id": "legacy_004475:s0002",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E149054CF8D45"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_004475:s0002",
+      "model_quote": "“Gather as a flower\nLiving to your heart;\nLet the full shower\nRankle and smart;",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 2605,
+      "end_char": 2696,
+      "canonical_quote": "“Gather as a flower\n    Living to your heart;\n    Let the full shower\n    Rankle and smart;",
+      "parent_segment_id": "legacy_004475:s0002",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E149054CF8D45"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Uncertain",
+    "presence_evidence_ids": [],
+    "occurrence_count": 0,
+    "subtypes": [
+      "Uncertain"
+    ],
+    "acoustic_statuses": [
+      "uncertain"
+    ],
+    "expression": "Uncertain",
+    "extent": "Uncertain",
+    "significance": "Uncertain",
+    "literary_themes": [
+      {
+        "theme_id": "T1",
+        "label": "Reflection on youth and beauty",
+        "evidence_ids": [
+          "E149054CF8D45"
+        ],
+        "rationale": "The poem reflects on the fleeting nature of youth and beauty, urging the reader to embrace these qualities before they fade."
+      }
+    ],
+    "symbolic_functions": [],
+    "motif_theme_links": [
+      {
+        "theme_id": "T1",
+        "relationship": "Incidental",
+        "evidence_ids": [
+          "E149054CF8D45"
+        ],
+        "rationale": "The mention of 'shower' in the context of gathering like a flower is figurative and does not directly relate to a bell motif. The theme of youth and beauty is present but not linked to the motif."
+      }
+    ],
+    "function_status": "None_supported",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The segment mentions 'shower' which could be figurative for rain or a figurative reference to a bell-like sound, but there is no clear bell imagery or context to support a bell presence."
+    ],
+    "confidence": "Low"
+  },
+  "annotation_admitted": null,
+  "schema_errors": [],
+  "semantic_validation_errors": [
+    "uncertain_presence_with_focal_interpretation",
+    "none_supported_without_complete_interpretive_assessment"
+  ],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Reflection on youth and beauty",
+      "evidence_ids": [
+        "E149054CF8D45"
+      ],
+      "disposition": "not_admitted_case_quarantined",
+      "reasons": [
+        "case_level:uncertain_presence_with_focal_interpretation",
+        "case_level:none_supported_without_complete_interpretive_assessment"
+      ]
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "T1",
+      "evidence_ids": [
+        "E149054CF8D45"
+      ],
+      "disposition": "not_admitted_case_quarantined",
+      "reasons": [
+        "case_level:uncertain_presence_with_focal_interpretation",
+        "case_level:none_supported_without_complete_interpretive_assessment"
+      ]
+    }
+  ],
+  "attempt_count": 3,
+  "wall_seconds": 24.957,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T10:00:11Z"
+}

@@ -1,0 +1,6 @@
+family,selected_n,model_calls_completed_n,context_limited_n,error_or_invalid_run_n,schema_valid_n,present_n,present_with_traceable_evidence_n,absent_n,uncertain_n,traceable_function_quotes_n,function_proposals_n,function_interpretation
+birds,20,20,0,0,20,19,9,1,0,12,25,not validated; human review pending
+celestial,20,20,0,0,20,20,13,0,0,14,32,not validated; human review pending
+ghosts,20,19,1,0,19,16,8,3,0,8,25,not validated; human review pending
+maritime,20,19,0,1,19,16,9,3,0,11,20,not validated; human review pending
+rivers,20,20,0,0,20,19,14,1,0,17,26,not validated; human review pending

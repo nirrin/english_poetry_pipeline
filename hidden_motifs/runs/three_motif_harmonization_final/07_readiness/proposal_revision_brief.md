@@ -1,0 +1,9 @@
+# Proposal revision brief — hold until review locks
+
+The proposal remains unchanged. The frozen common panel and paired avian bridge have now completed, but revise its feasibility section only after the researcher has reviewed the locked results.
+
+Use the new common panel as the sole cross-family feasibility comparison. Keep the 20-case Qwen avian bridge paired and separate from the 120 common cases. Report actual selected, attempted, valid, quarantined, context-limited and missing counts by family and sampling stratum; distinguish raw model proposals, traceable evidence, and independently reader-supported interpretations. Do not present the enriched sample as corpus prevalence, precision/recall, historical change, or proof of automated interpretive accuracy.
+
+The round-one reader packet is available, but no human responses are recorded. The model execution yielded 110/120 valid common proposals and 19/20 valid paired bridge proposals; the remaining 11 attempts are quarantined and remain in the denominators. The prespecified repeat packet must not be used before 18 December 2026. The 24-case date audit has source witnesses for all cases; several first-publication and text-version questions remain unresolved. Keats, Shelley, and Whitman examples reveal operational-year versus publication-date boundary discrepancies. An Amherst catalog record confirms one Dickinson manuscript is undated despite its operational year of 1873. Keep historical date claims restricted until the date variable and remaining discrepancies are adjudicated.
+
+Do not use the suggested plan wording as a completed-work claim. Replace each bracketed measure only with a source-linked observed value after all relevant gates pass. If human review remains incomplete, state that directly and describe the work as an executed model feasibility run with prepared, uncompleted reader assessment.

@@ -1,0 +1,17 @@
+work_package,gate,status,evidence_and_limit
+WP0,"Freeze inputs, environment and run metadata",pass,"Input hashes, library versions, git state and substitutions recorded in run manifest."
+WP1,"Reconcile poem population, assignments, dashboard and D-ETM",qualified_pass,"12,123 poems/89 labels; hierarchy and dashboard reconcile. D-ETM 9,543 current profiles reproduce; historical eligibility explanation and 8,064 snapshot remain unresolved."
+WP1,Define affinity metrics and separate historical metrics,pass,Affinity is final-facet centroid cosine; 86.5%/0.6723 and 60.82%/0.5474 are distinct units and both preserved.
+WP1,Reconcile historical residual outlier sets,blocked,"Current 1,785 verified; stale 1,742 description has no source ID set for setwise comparison."
+WP2,Characterize general affinity and compare representations,qualified_pass,"Correlation, degree concentration, threshold sensitivity and matched-coverage sensitivity are exported. No independent ground truth selects a winning representation."
+WP2,Author/period sensitivity for focal facet pairs,qualified_pass,Period tables and leave-largest-author-out diagnostics included; high concentration warrants author-balanced analysis.
+WP2,Centroid geometric audit,blocked,"Exact fitted output is reconstructed, but the 59-vector centroid artifact needed for independent geometry audit is not available."
+WP3,Canonical text and independent lexical retrieval,pass,"12,123 canonical poems, exact offsets for lexical spans; six regression examples pass."
+WP3,Candidate diversity and historical coverage,qualified_pass,"Each family has >100 candidates, >10 authors and candidates in five periods; early-period author concentration is substantial."
+WP3,Score-blind contextual annotation feasibility,qualified_pass,"Qwen 2.5 14B annotated all 160 sampled poems (80 per family); 108/147 evidence spans have exact or uniquely recovered offsets. Output is provisional, stratified/non-representative, and not human validated."
+WP4,Reconstruct model segments and poem scores,pass,"91,235 model chunks and all three poem aggregation matrices reproduce with zero observed error."
+WP4,Exact model-segment source localization,qualified_pass,"Offsets recover for 77,484/91,235; 13,751 remain unrecoverable due to upstream preprocessing."
+WP4,Date provenance for historical inference,qualified_pass,"Targeted 40-row date audit (20 per principal family) completed; corpus-wide composition/first-publication fields are empty, so historical claims require sourced subsets and version flags."
+WP5,Review precedent and formulate a narrow gap,qualified_pass,Focused abstract/metadata-level scan completed; not systematic and does not establish novelty priority.
+WP6,Prepare proposal v1.2 against intended question,qualified_pass,"Standalone proposal v1.2 draft prepared with the retained research question, bounded case studies, falsifiable hypotheses, and explicit limitations; original meta-poetics proposal untouched."
+WP3,Human annotation and interpretive reliability,blocked,24-poem blind review packet and codebook are prepared but unannotated; no human–LLM agreement or inter-reader reliability is available.

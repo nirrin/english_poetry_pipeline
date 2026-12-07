@@ -1,0 +1,230 @@
+{
+  "case_id": "4d8115231894443f",
+  "family": "bells",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "e0bd814f3cb5433c9e1eb037affe14c9d16470dc6721863583cb3420eeee7764",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "9dfd9f05c87551fcf31a329c15b581c1667ee5db5eef81d70b3458d988ba482d",
+  "case_status": "valid",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_006508:s0000",
+        "legacy_006508:s0001",
+        "legacy_006508:s0002",
+        "legacy_006508:s0003",
+        "legacy_006508:s0004"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": []
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_006508:s0001",
+      "model_quote": "Loud, clanging mouthings of a bell,\nThat through the silence peal and swell,\nAnd roll, and rush.",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 223,
+      "end_char": 329,
+      "canonical_quote": "Loud, clanging mouthings of a bell,\n    That through the silence peal and swell,\n      And roll, and rush.",
+      "parent_segment_id": "legacy_006508:s0001",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E0E72809BF0C9"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_006508:s0001",
+      "model_quote": "Loud, clanging mouthings of a bell,\nThat through the silence peal and swell,\nAnd roll, and rush.",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "ringing_sound"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 223,
+      "end_char": 329,
+      "canonical_quote": "Loud, clanging mouthings of a bell,\n    That through the silence peal and swell,\n      And roll, and rush.",
+      "parent_segment_id": "legacy_006508:s0001",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E0E72809BF0C9"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E0E72809BF0C9"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "ringing_sound"
+    ],
+    "acoustic_statuses": [
+      "actual"
+    ],
+    "expression": "Literal",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Reflection on the passage of time and missed opportunities",
+        "evidence_ids": [
+          "E0E72809BF0C9"
+        ],
+        "rationale": "The bell's sound breaks the silence and prompts reflection on the end of the old year and missed opportunities."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Symbolizes the transition and reflection on the passage of time and missed opportunities",
+        "evidence_ids": [
+          "E0E72809BF0C9"
+        ],
+        "rationale": "The bell's sound marks the end of the old year and prompts reflection on the past year's missed opportunities and unfulfilled ambitions.",
+        "alternative": "The bell could be seen as a neutral marker of time without deeper symbolic significance.",
+        "uncertainty": "The interpretation depends on the broader context of the poem."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E0E72809BF0C9"
+        ],
+        "rationale": "The bell's sound prompts reflection on the passage of time and missed opportunities."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "annotation_admitted": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E0E72809BF0C9"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "ringing_sound"
+    ],
+    "acoustic_statuses": [
+      "actual"
+    ],
+    "expression": "Literal",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Reflection on the passage of time and missed opportunities",
+        "evidence_ids": [
+          "E0E72809BF0C9"
+        ],
+        "rationale": "The bell's sound breaks the silence and prompts reflection on the end of the old year and missed opportunities."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Symbolizes the transition and reflection on the passage of time and missed opportunities",
+        "evidence_ids": [
+          "E0E72809BF0C9"
+        ],
+        "rationale": "The bell's sound marks the end of the old year and prompts reflection on the past year's missed opportunities and unfulfilled ambitions.",
+        "alternative": "The bell could be seen as a neutral marker of time without deeper symbolic significance.",
+        "uncertainty": "The interpretation depends on the broader context of the poem."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E0E72809BF0C9"
+        ],
+        "rationale": "The bell's sound prompts reflection on the passage of time and missed opportunities."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "schema_errors": [],
+  "semantic_validation_errors": [],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Reflection on the passage of time and missed opportunities",
+      "evidence_ids": [
+        "E0E72809BF0C9"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "symbolic_functions",
+      "claim_index": 0,
+      "label": "Symbolizes the transition and reflection on the passage of time and missed opportunities",
+      "evidence_ids": [
+        "E0E72809BF0C9"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "T001",
+      "evidence_ids": [
+        "E0E72809BF0C9"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    }
+  ],
+  "attempt_count": 2,
+  "wall_seconds": 14.0383,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T08:58:37Z"
+}

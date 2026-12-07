@@ -1,0 +1,747 @@
+{
+  "case_id": "dev-flowers-03",
+  "family": "flowers",
+  "phase": "smoke",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "7d50b09fdd29619b9fa069643655c1e6b7e89d4e07edd7684241eb33fd98dd07",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "32686268dca0c923c55510ef7e4deab11665b3087b6db0c8f5326b96f19d8ee6",
+  "case_status": "valid",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_005683:s0000",
+        "legacy_005683:s0001"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": []
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "She came with April blooms and showers;",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 24,
+      "end_char": 63,
+      "canonical_quote": "She came with April blooms and showers;",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "EE8777BF35905"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "We count her little life by flowers.",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 69,
+      "end_char": 105,
+      "canonical_quote": "We count her little life by flowers.",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "E53D6E6763694"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "As buds the rose upon her cheek,",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 111,
+      "end_char": 143,
+      "canonical_quote": "As buds the rose upon her cheek,",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 2,
+      "evidence_id": "E3F1688EE402D"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "A week of hyacinths, we say,",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 189,
+      "end_char": 217,
+      "canonical_quote": "A week of hyacinths, we say,",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 3,
+      "evidence_id": "E2AB044AC0ECE"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "And one of heart's-ease, ushered May;",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 223,
+      "end_char": 260,
+      "canonical_quote": "And one of heart's-ease, ushered May;",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 4,
+      "evidence_id": "E1FE91569E0D2"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "The violet and the rose count one.",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 376,
+      "end_char": 410,
+      "canonical_quote": "The violet and the rose count one.",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 5,
+      "evidence_id": "E63ED6999B1E0"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "A week the apple marked with white;",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 416,
+      "end_char": 451,
+      "canonical_quote": "A week the apple marked with white;",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 6,
+      "evidence_id": "EE99347CFEA84"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "A week the lily scored in light;",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 457,
+      "end_char": 489,
+      "canonical_quote": "A week the lily scored in light;",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 7,
+      "evidence_id": "E1F167D8CAB25"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "Red poppies closed May's happy moon,",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 495,
+      "end_char": 531,
+      "canonical_quote": "Red poppies closed May's happy moon,",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 8,
+      "evidence_id": "EADFD871B69B1"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "And tulips this blue week in June.",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 537,
+      "end_char": 571,
+      "canonical_quote": "And tulips this blue week in June.",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 9,
+      "evidence_id": "E7D6DAEA362C1"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "Here end as yet the flowery links;",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 577,
+      "end_char": 611,
+      "canonical_quote": "Here end as yet the flowery links;",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 10,
+      "evidence_id": "EDF82B37AD99C"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "To-day begins the week of pinks;",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 617,
+      "end_char": 649,
+      "canonical_quote": "To-day begins the week of pinks;",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 11,
+      "evidence_id": "EB2AACE46EB02"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "She came with April blooms and showers;",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 24,
+      "end_char": 63,
+      "canonical_quote": "She came with April blooms and showers;",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "EE8777BF35905"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "We count her little life by flowers.",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 69,
+      "end_char": 105,
+      "canonical_quote": "We count her little life by flowers.",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "E53D6E6763694"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "As buds the rose upon her cheek,",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 111,
+      "end_char": 143,
+      "canonical_quote": "As buds the rose upon her cheek,",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 2,
+      "evidence_id": "E3F1688EE402D"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "A week of hyacinths, we say,",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 189,
+      "end_char": 217,
+      "canonical_quote": "A week of hyacinths, we say,",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 3,
+      "evidence_id": "E2AB044AC0ECE"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "And one of heart's-ease, ushered May;",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 223,
+      "end_char": 260,
+      "canonical_quote": "And one of heart's-ease, ushered May;",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 4,
+      "evidence_id": "E1FE91569E0D2"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "The violet and the rose count one.",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 376,
+      "end_char": 410,
+      "canonical_quote": "The violet and the rose count one.",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 5,
+      "evidence_id": "E63ED6999B1E0"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "A week the apple marked with white;",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 416,
+      "end_char": 451,
+      "canonical_quote": "A week the apple marked with white;",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 6,
+      "evidence_id": "EE99347CFEA84"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "A week the lily scored in light;",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 457,
+      "end_char": 489,
+      "canonical_quote": "A week the lily scored in light;",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 7,
+      "evidence_id": "E1F167D8CAB25"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "Red poppies closed May's happy moon,",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 495,
+      "end_char": 531,
+      "canonical_quote": "Red poppies closed May's happy moon,",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 8,
+      "evidence_id": "EADFD871B69B1"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "And tulips this blue week in June.",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 537,
+      "end_char": 571,
+      "canonical_quote": "And tulips this blue week in June.",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 9,
+      "evidence_id": "E7D6DAEA362C1"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "Here end as yet the flowery links;",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 577,
+      "end_char": 611,
+      "canonical_quote": "Here end as yet the flowery links;",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 10,
+      "evidence_id": "EDF82B37AD99C"
+    },
+    {
+      "segment_id": "legacy_005683:s0001",
+      "model_quote": "To-day begins the week of pinks;",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 617,
+      "end_char": 649,
+      "canonical_quote": "To-day begins the week of pinks;",
+      "parent_segment_id": "legacy_005683:s0001",
+      "window_id": "w000",
+      "candidate_index": 11,
+      "evidence_id": "EB2AACE46EB02"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "EE8777BF35905",
+      "E53D6E6763694",
+      "E3F1688EE402D",
+      "E2AB044AC0ECE",
+      "E1FE91569E0D2",
+      "E63ED6999B1E0",
+      "EE99347CFEA84",
+      "E1F167D8CAB25",
+      "EADFD871B69B1",
+      "E7D6DAEA362C1",
+      "EDF82B37AD99C",
+      "EB2AACE46EB02"
+    ],
+    "occurrence_count": 12,
+    "subtypes": [
+      "botanical_flower"
+    ],
+    "acoustic_statuses": [
+      "not_applicable"
+    ],
+    "expression": "Literal",
+    "extent": "Pervasive",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "theme_life_counting",
+        "label": "Counting Life by Flowers",
+        "evidence_ids": [
+          "EE8777BF35905",
+          "E53D6E6763694",
+          "E3F1688EE402D",
+          "E2AB044AC0ECE",
+          "E1FE91569E0D2",
+          "E63ED6999B1E0",
+          "EE99347CFEA84",
+          "E1F167D8CAB25",
+          "EADFD871B69B1",
+          "E7D6DAEA362C1",
+          "EDF82B37AD99C",
+          "EB2AACE46EB02"
+        ],
+        "rationale": "The poem repeatedly uses flowers to mark the passage of time and the growth of the baby, establishing a theme of counting life through floral imagery."
+      }
+    ],
+    "symbolic_functions": [],
+    "motif_theme_links": [
+      {
+        "theme_id": "theme_life_counting",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "EE8777BF35905",
+          "E53D6E6763694",
+          "E3F1688EE402D",
+          "E2AB044AC0ECE",
+          "E1FE91569E0D2",
+          "E63ED6999B1E0",
+          "EE99347CFEA84",
+          "E1F167D8CAB25",
+          "EADFD871B69B1",
+          "E7D6DAEA362C1",
+          "EDF82B37AD99C",
+          "EB2AACE46EB02"
+        ],
+        "rationale": "The motif of flowers is closely tied to the theme of counting life, as flowers are used to mark the baby's growth and the passage of time."
+      }
+    ],
+    "function_status": "None_supported",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "annotation_admitted": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "EE8777BF35905",
+      "E53D6E6763694",
+      "E3F1688EE402D",
+      "E2AB044AC0ECE",
+      "E1FE91569E0D2",
+      "E63ED6999B1E0",
+      "EE99347CFEA84",
+      "E1F167D8CAB25",
+      "EADFD871B69B1",
+      "E7D6DAEA362C1",
+      "EDF82B37AD99C",
+      "EB2AACE46EB02"
+    ],
+    "occurrence_count": 12,
+    "subtypes": [
+      "botanical_flower"
+    ],
+    "acoustic_statuses": [
+      "not_applicable"
+    ],
+    "expression": "Literal",
+    "extent": "Pervasive",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "theme_life_counting",
+        "label": "Counting Life by Flowers",
+        "evidence_ids": [
+          "EE8777BF35905",
+          "E53D6E6763694",
+          "E3F1688EE402D",
+          "E2AB044AC0ECE",
+          "E1FE91569E0D2",
+          "E63ED6999B1E0",
+          "EE99347CFEA84",
+          "E1F167D8CAB25",
+          "EADFD871B69B1",
+          "E7D6DAEA362C1",
+          "EDF82B37AD99C",
+          "EB2AACE46EB02"
+        ],
+        "rationale": "The poem repeatedly uses flowers to mark the passage of time and the growth of the baby, establishing a theme of counting life through floral imagery."
+      }
+    ],
+    "symbolic_functions": [],
+    "motif_theme_links": [
+      {
+        "theme_id": "theme_life_counting",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "EE8777BF35905",
+          "E53D6E6763694",
+          "E3F1688EE402D",
+          "E2AB044AC0ECE",
+          "E1FE91569E0D2",
+          "E63ED6999B1E0",
+          "EE99347CFEA84",
+          "E1F167D8CAB25",
+          "EADFD871B69B1",
+          "E7D6DAEA362C1",
+          "EDF82B37AD99C",
+          "EB2AACE46EB02"
+        ],
+        "rationale": "The motif of flowers is closely tied to the theme of counting life, as flowers are used to mark the baby's growth and the passage of time."
+      }
+    ],
+    "function_status": "None_supported",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "schema_errors": [],
+  "semantic_validation_errors": [],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Counting Life by Flowers",
+      "evidence_ids": [
+        "E1F167D8CAB25",
+        "E1FE91569E0D2",
+        "E2AB044AC0ECE",
+        "E3F1688EE402D",
+        "E53D6E6763694",
+        "E63ED6999B1E0",
+        "E7D6DAEA362C1",
+        "EADFD871B69B1",
+        "EB2AACE46EB02",
+        "EDF82B37AD99C",
+        "EE8777BF35905",
+        "EE99347CFEA84"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "theme_life_counting",
+      "evidence_ids": [
+        "E1F167D8CAB25",
+        "E1FE91569E0D2",
+        "E2AB044AC0ECE",
+        "E3F1688EE402D",
+        "E53D6E6763694",
+        "E63ED6999B1E0",
+        "E7D6DAEA362C1",
+        "EADFD871B69B1",
+        "EB2AACE46EB02",
+        "EDF82B37AD99C",
+        "EE8777BF35905",
+        "EE99347CFEA84"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    }
+  ],
+  "attempt_count": 2,
+  "wall_seconds": 41.6556,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T09:35:04Z"
+}

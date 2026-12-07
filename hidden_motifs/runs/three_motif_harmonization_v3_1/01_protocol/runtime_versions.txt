@@ -1,0 +1,4 @@
+Python 3.15.2
+jsonschema 4.26.0
+Remote Docker image three-motif-v3-runner:locked (image id in 03_gpu_repair/run_environment.json)
+Remote Ollama pinned model digest recorded in 03_gpu_repair/run_environment.json

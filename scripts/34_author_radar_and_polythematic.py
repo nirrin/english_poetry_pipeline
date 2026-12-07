@@ -14,7 +14,6 @@ import html
 import json
 import logging
 from pathlib import Path
-import xml.etree.ElementTree as ET
 
 import matplotlib.pyplot as plt
 import numpy as np

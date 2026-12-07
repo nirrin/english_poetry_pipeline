@@ -1,6 +1,5 @@
 import json
 import math
-import os
 import pandas as pd
 import numpy as np
 from gensim.models import Word2Vec

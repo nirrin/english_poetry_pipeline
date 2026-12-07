@@ -1,0 +1,13 @@
+{
+  "model_date_author_disagreements": 0,
+  "model_date_year_disagreements": 0,
+  "canonical_author_vs_model_disagreements": 0,
+  "canonical_first_publication_year_present": 12123,
+  "operational_period_field_not_in_canonical_poems": true,
+  "segment_version_counts": {
+    "blankline-v1": 97140,
+    "line4-fallback-v1": 6690
+  },
+  "fallback_segment_count": 6690,
+  "fallback_poem_count": 1731
+}

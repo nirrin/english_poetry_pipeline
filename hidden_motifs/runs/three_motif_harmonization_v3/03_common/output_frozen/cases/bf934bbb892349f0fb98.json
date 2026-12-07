@@ -1,0 +1,646 @@
+{
+  "case_id": "462c7b1ce5b49416",
+  "family": "flowers",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "7d50b09fdd29619b9fa069643655c1e6b7e89d4e07edd7684241eb33fd98dd07",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "ab3154803abbac1a3f78e39fc311dad23546d7830401fd56131e9e227ac1cd9f",
+  "case_status": "valid",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 2,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_001829:s0000",
+        "legacy_001829:s0001",
+        "legacy_001829:s0002",
+        "legacy_001829:s0003",
+        "legacy_001829:s0004",
+        "legacy_001829:s0005",
+        "legacy_001829:s0006",
+        "legacy_001829:s0007",
+        "legacy_001829:s0008",
+        "legacy_001829:s0009",
+        "legacy_001829:s0010",
+        "legacy_001829:s0011",
+        "legacy_001829:s0012",
+        "legacy_001829:s0013",
+        "legacy_001829:s0014",
+        "legacy_001829:s0015",
+        "legacy_001829:s0016",
+        "legacy_001829:s0017",
+        "legacy_001829:s0018",
+        "legacy_001829:s0019",
+        "legacy_001829:s0020",
+        "legacy_001829:s0021",
+        "legacy_001829:s0022",
+        "legacy_001829:s0023",
+        "legacy_001829:s0024",
+        "legacy_001829:s0025",
+        "legacy_001829:s0026",
+        "legacy_001829:s0027",
+        "legacy_001829:s0028",
+        "legacy_001829:s0029",
+        "legacy_001829:s0030",
+        "legacy_001829:s0031",
+        "legacy_001829:s0032",
+        "legacy_001829:s0033",
+        "legacy_001829:s0034",
+        "legacy_001829:s0035",
+        "legacy_001829:s0036",
+        "legacy_001829:s0037",
+        "legacy_001829:s0038",
+        "legacy_001829:s0039",
+        "legacy_001829:s0040",
+        "legacy_001829:s0041",
+        "legacy_001829:s0042",
+        "legacy_001829:s0043",
+        "legacy_001829:s0044",
+        "legacy_001829:s0045",
+        "legacy_001829:s0046",
+        "legacy_001829:s0047",
+        "legacy_001829:s0048",
+        "legacy_001829:s0049",
+        "legacy_001829:s0050",
+        "legacy_001829:s0051",
+        "legacy_001829:s0052",
+        "legacy_001829:s0053",
+        "legacy_001829:s0054"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": []
+    },
+    {
+      "window_id": "w001",
+      "status": "complete",
+      "scope": [
+        "legacy_001829:s0054",
+        "legacy_001829:s0055",
+        "legacy_001829:s0056",
+        "legacy_001829:s0057",
+        "legacy_001829:s0058",
+        "legacy_001829:s0059",
+        "legacy_001829:s0060",
+        "legacy_001829:s0061",
+        "legacy_001829:s0062",
+        "legacy_001829:s0063",
+        "legacy_001829:s0064",
+        "legacy_001829:s0065",
+        "legacy_001829:s0066",
+        "legacy_001829:s0067",
+        "legacy_001829:s0068",
+        "legacy_001829:s0069",
+        "legacy_001829:s0070",
+        "legacy_001829:s0071",
+        "legacy_001829:s0072",
+        "legacy_001829:s0073"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": [
+        "The term 'flowering hawthorn branches' and 'sweet lily' are clear botanical references, while 'gentle haunts' could imply a garden setting."
+      ]
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_001829:s0009",
+      "model_quote": "Then up and down the field the sower goes,\nWhile close behind the laughing younker scares\nWith shrilly whoop the black and thievish crows,\nAnd then the chestnut-tree its glory wears,\nAnd on the grass the creamy blossom falls\nIn odorous excess, and faint half-whispered madrigals",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 2446,
+      "end_char": 2745,
+      "canonical_quote": "Then up and down the field the sower goes,\n      While close behind the laughing younker scares\n   With shrilly whoop the black and thievish crows,\n      And then the chestnut-tree its glory wears,\n   And on the grass the creamy blossom falls\n   In odorous excess, and faint half-whispered madrigals",
+      "parent_segment_id": "legacy_001829:s0009",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "EF6D33602921B"
+    },
+    {
+      "segment_id": "legacy_001829:s0010",
+      "model_quote": "Steal from the bluebells’ nodding carillons\nEach breezy morn, and then white jessamine,\nThat star of its own heaven, snap-dragons\nWith lolling crimson tongues, and eglantine\nIn dusty velvets clad usurp the bed\nAnd woodland empery",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 2750,
+      "end_char": 3000,
+      "canonical_quote": "Steal from the bluebells’ nodding carillons\n      Each breezy morn, and then white jessamine,\n   That star of its own heaven, snap-dragons\n      With lolling crimson tongues, and eglantine\n   In dusty velvets clad usurp the bed\n   And woodland empery",
+      "parent_segment_id": "legacy_001829:s0010",
+      "window_id": "w000",
+      "candidate_index": 2,
+      "evidence_id": "E9D243F467D4A"
+    },
+    {
+      "segment_id": "legacy_001829:s0011",
+      "model_quote": "Red leaf by leaf its folded panoply,\nAnd pansies closed their purple-lidded eyes,\nChrysanthemums from gilded argosy\nUnload their gaudy scentless merchandise,\nAnd violets getting overbold withdraw\nFrom their shy nooks, and scarlet berries dot the leafless haw",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 3044,
+      "end_char": 3323,
+      "canonical_quote": "Red leaf by leaf its folded panoply,\n      And pansies closed their purple-lidded eyes,\n   Chrysanthemums from gilded argosy\n      Unload their gaudy scentless merchandise,\n   And violets getting overbold withdraw\n   From their shy nooks, and scarlet berries dot the leafless haw",
+      "parent_segment_id": "legacy_001829:s0011",
+      "window_id": "w000",
+      "candidate_index": 3,
+      "evidence_id": "E9C1E517FAB6F"
+    },
+    {
+      "segment_id": "legacy_001829:s0012",
+      "model_quote": "O happy field! and O thrice happy tree!\nSoon will your queen in daisy-flowered smock\nAnd crown of flower-de-luce trip down the lea",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 3329,
+      "end_char": 3468,
+      "canonical_quote": "O happy field! and O thrice happy tree!\n      Soon will your queen in daisy-flowered smock\n   And crown of flower-de-luce trip down the lea",
+      "parent_segment_id": "legacy_001829:s0012",
+      "window_id": "w000",
+      "candidate_index": 4,
+      "evidence_id": "ED1299182CDEB"
+    },
+    {
+      "segment_id": "legacy_001829:s0013",
+      "model_quote": "Soon will the glade be bright with bellamour,\nThe flower which wantons love, and those sweet nuns\nVale-lilies in their snowy vestiture\nWill tell their beaded pearls, and carnations\nWith mitred dusky leaves will scent the wind,\nAnd straggling traveller’s-joy each hedge with yellow stars will bind",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 3646,
+      "end_char": 3963,
+      "canonical_quote": "Soon will the glade be bright with bellamour,\n      The flower which wantons love, and those sweet nuns\n   Vale-lilies in their snowy vestiture\n      Will tell their beaded pearls, and carnations\n   With mitred dusky leaves will scent the wind,\n   And straggling traveller’s-joy each hedge with yellow stars will bind",
+      "parent_segment_id": "legacy_001829:s0013",
+      "window_id": "w000",
+      "candidate_index": 5,
+      "evidence_id": "E0E02D988A490"
+    },
+    {
+      "segment_id": "legacy_001829:s0056",
+      "model_quote": "Where is that Art which bade the Angels sing\nThrough Lincoln’s lofty choir, till the air\nSeems from such marble harmonies to ring\nWith sweeter song than common lips can dare\nTo draw from actual reed? ah! where is now\nThe cunning hand which made the flowering hawthorn branches bow",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "unspecified"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 16171,
+      "end_char": 16472,
+      "canonical_quote": "Where is that Art which bade the Angels sing\n      Through Lincoln’s lofty choir, till the air\n   Seems from such marble harmonies to ring\n      With sweeter song than common lips can dare\n   To draw from actual reed? ah! where is now\n   The cunning hand which made the flowering hawthorn branches bow",
+      "parent_segment_id": "legacy_001829:s0056",
+      "window_id": "w001",
+      "candidate_index": 0,
+      "evidence_id": "E0CE61DF77EF9"
+    },
+    {
+      "segment_id": "legacy_001829:s0060",
+      "model_quote": "Or Titian’s little maiden on the stair\nWhite as her own sweet lily and as tall,\nOr Mona Lisa smiling through her hair,—\nAh! somehow life is bigger after all\nThan any painted angel, could we see\nThe God that is within us!  The old Greek serenity",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "unspecified"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 17351,
+      "end_char": 17616,
+      "canonical_quote": "Or Titian’s little maiden on the stair\n      White as her own sweet lily and as tall,\n   Or Mona Lisa smiling through her hair,—\n      Ah! somehow life is bigger after all\n   Than any painted angel, could we see\n   The God that is within us!  The old Greek serenity",
+      "parent_segment_id": "legacy_001829:s0060",
+      "window_id": "w001",
+      "candidate_index": 1,
+      "evidence_id": "E97F5A8A22037"
+    },
+    {
+      "segment_id": "legacy_001829:s0069",
+      "model_quote": "But we have left those gentle haunts to pass\nWith weary feet to the new Calvary,\nWhere we behold, as one who in a glass\nSees his own face, self-slain Humanity,\nAnd in the dumb reproach of that sad gaze\nLearn what an awful phantom the red hand of man can raise",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "garden_setting"
+      ],
+      "acoustic_statuses": [
+        "unspecified"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 19938,
+      "end_char": 20218,
+      "canonical_quote": "But we have left those gentle haunts to pass\n      With weary feet to the new Calvary,\n   Where we behold, as one who in a glass\n      Sees his own face, self-slain Humanity,\n   And in the dumb reproach of that sad gaze\n   Learn what an awful phantom the red hand of man can raise",
+      "parent_segment_id": "legacy_001829:s0069",
+      "window_id": "w001",
+      "candidate_index": 2,
+      "evidence_id": "E5FCEDB80C93E"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_001829:s0008",
+      "model_quote": "And soon yon blanchèd fields will bloom again\nWith nodding cowslips for some lad to mow",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "unmatched",
+      "window_id": "w000",
+      "candidate_index": 0
+    },
+    {
+      "segment_id": "legacy_001829:s0009",
+      "model_quote": "Then up and down the field the sower goes,\nWhile close behind the laughing younker scares\nWith shrilly whoop the black and thievish crows,\nAnd then the chestnut-tree its glory wears,\nAnd on the grass the creamy blossom falls\nIn odorous excess, and faint half-whispered madrigals",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 2446,
+      "end_char": 2745,
+      "canonical_quote": "Then up and down the field the sower goes,\n      While close behind the laughing younker scares\n   With shrilly whoop the black and thievish crows,\n      And then the chestnut-tree its glory wears,\n   And on the grass the creamy blossom falls\n   In odorous excess, and faint half-whispered madrigals",
+      "parent_segment_id": "legacy_001829:s0009",
+      "window_id": "w000",
+      "candidate_index": 1,
+      "evidence_id": "EF6D33602921B"
+    },
+    {
+      "segment_id": "legacy_001829:s0010",
+      "model_quote": "Steal from the bluebells’ nodding carillons\nEach breezy morn, and then white jessamine,\nThat star of its own heaven, snap-dragons\nWith lolling crimson tongues, and eglantine\nIn dusty velvets clad usurp the bed\nAnd woodland empery",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 2750,
+      "end_char": 3000,
+      "canonical_quote": "Steal from the bluebells’ nodding carillons\n      Each breezy morn, and then white jessamine,\n   That star of its own heaven, snap-dragons\n      With lolling crimson tongues, and eglantine\n   In dusty velvets clad usurp the bed\n   And woodland empery",
+      "parent_segment_id": "legacy_001829:s0010",
+      "window_id": "w000",
+      "candidate_index": 2,
+      "evidence_id": "E9D243F467D4A"
+    },
+    {
+      "segment_id": "legacy_001829:s0011",
+      "model_quote": "Red leaf by leaf its folded panoply,\nAnd pansies closed their purple-lidded eyes,\nChrysanthemums from gilded argosy\nUnload their gaudy scentless merchandise,\nAnd violets getting overbold withdraw\nFrom their shy nooks, and scarlet berries dot the leafless haw",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 3044,
+      "end_char": 3323,
+      "canonical_quote": "Red leaf by leaf its folded panoply,\n      And pansies closed their purple-lidded eyes,\n   Chrysanthemums from gilded argosy\n      Unload their gaudy scentless merchandise,\n   And violets getting overbold withdraw\n   From their shy nooks, and scarlet berries dot the leafless haw",
+      "parent_segment_id": "legacy_001829:s0011",
+      "window_id": "w000",
+      "candidate_index": 3,
+      "evidence_id": "E9C1E517FAB6F"
+    },
+    {
+      "segment_id": "legacy_001829:s0012",
+      "model_quote": "O happy field! and O thrice happy tree!\nSoon will your queen in daisy-flowered smock\nAnd crown of flower-de-luce trip down the lea",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 3329,
+      "end_char": 3468,
+      "canonical_quote": "O happy field! and O thrice happy tree!\n      Soon will your queen in daisy-flowered smock\n   And crown of flower-de-luce trip down the lea",
+      "parent_segment_id": "legacy_001829:s0012",
+      "window_id": "w000",
+      "candidate_index": 4,
+      "evidence_id": "ED1299182CDEB"
+    },
+    {
+      "segment_id": "legacy_001829:s0013",
+      "model_quote": "Soon will the glade be bright with bellamour,\nThe flower which wantons love, and those sweet nuns\nVale-lilies in their snowy vestiture\nWill tell their beaded pearls, and carnations\nWith mitred dusky leaves will scent the wind,\nAnd straggling traveller’s-joy each hedge with yellow stars will bind",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 3646,
+      "end_char": 3963,
+      "canonical_quote": "Soon will the glade be bright with bellamour,\n      The flower which wantons love, and those sweet nuns\n   Vale-lilies in their snowy vestiture\n      Will tell their beaded pearls, and carnations\n   With mitred dusky leaves will scent the wind,\n   And straggling traveller’s-joy each hedge with yellow stars will bind",
+      "parent_segment_id": "legacy_001829:s0013",
+      "window_id": "w000",
+      "candidate_index": 5,
+      "evidence_id": "E0E02D988A490"
+    },
+    {
+      "segment_id": "legacy_001829:s0056",
+      "model_quote": "Where is that Art which bade the Angels sing\nThrough Lincoln’s lofty choir, till the air\nSeems from such marble harmonies to ring\nWith sweeter song than common lips can dare\nTo draw from actual reed? ah! where is now\nThe cunning hand which made the flowering hawthorn branches bow",
+      "purpose_suggestions": [
+        "context",
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "unspecified"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 16171,
+      "end_char": 16472,
+      "canonical_quote": "Where is that Art which bade the Angels sing\n      Through Lincoln’s lofty choir, till the air\n   Seems from such marble harmonies to ring\n      With sweeter song than common lips can dare\n   To draw from actual reed? ah! where is now\n   The cunning hand which made the flowering hawthorn branches bow",
+      "parent_segment_id": "legacy_001829:s0056",
+      "window_id": "w001",
+      "candidate_index": 0,
+      "evidence_id": "E0CE61DF77EF9"
+    },
+    {
+      "segment_id": "legacy_001829:s0060",
+      "model_quote": "Or Titian’s little maiden on the stair\nWhite as her own sweet lily and as tall,\nOr Mona Lisa smiling through her hair,—\nAh! somehow life is bigger after all\nThan any painted angel, could we see\nThe God that is within us!  The old Greek serenity",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "unspecified"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 17351,
+      "end_char": 17616,
+      "canonical_quote": "Or Titian’s little maiden on the stair\n      White as her own sweet lily and as tall,\n   Or Mona Lisa smiling through her hair,—\n      Ah! somehow life is bigger after all\n   Than any painted angel, could we see\n   The God that is within us!  The old Greek serenity",
+      "parent_segment_id": "legacy_001829:s0060",
+      "window_id": "w001",
+      "candidate_index": 1,
+      "evidence_id": "E97F5A8A22037"
+    },
+    {
+      "segment_id": "legacy_001829:s0069",
+      "model_quote": "But we have left those gentle haunts to pass\nWith weary feet to the new Calvary,\nWhere we behold, as one who in a glass\nSees his own face, self-slain Humanity,\nAnd in the dumb reproach of that sad gaze\nLearn what an awful phantom the red hand of man can raise",
+      "purpose_suggestions": [
+        "theme"
+      ],
+      "subtypes": [
+        "garden_setting"
+      ],
+      "acoustic_statuses": [
+        "unspecified"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 19938,
+      "end_char": 20218,
+      "canonical_quote": "But we have left those gentle haunts to pass\n      With weary feet to the new Calvary,\n   Where we behold, as one who in a glass\n      Sees his own face, self-slain Humanity,\n   And in the dumb reproach of that sad gaze\n   Learn what an awful phantom the red hand of man can raise",
+      "parent_segment_id": "legacy_001829:s0069",
+      "window_id": "w001",
+      "candidate_index": 2,
+      "evidence_id": "E5FCEDB80C93E"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "EF6D33602921B",
+      "E9D243F467D4A",
+      "E9C1E517FAB6F",
+      "ED1299182CDEB",
+      "E0E02D988A490",
+      "E0CE61DF77EF9",
+      "E97F5A8A22037"
+    ],
+    "occurrence_count": 7,
+    "subtypes": [
+      "botanical_flower"
+    ],
+    "acoustic_statuses": [
+      "not_applicable"
+    ],
+    "expression": "Literal",
+    "extent": "Pervasive",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "legacy_001829:t0001",
+        "label": "Seasonal change and renewal",
+        "evidence_ids": [
+          "EF6D33602921B",
+          "E9D243F467D4A",
+          "E9C1E517FAB6F",
+          "ED1299182CDEB",
+          "E0E02D988A490",
+          "E0CE61DF77EF9",
+          "E97F5A8A22037"
+        ],
+        "rationale": "The poem describes the progression of seasons, particularly the transition from winter to spring, with flowers symbolizing renewal and growth."
+      }
+    ],
+    "symbolic_functions": [],
+    "motif_theme_links": [
+      {
+        "theme_id": "legacy_001829:t0001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "EF6D33602921B",
+          "E9D243F467D4A",
+          "E9C1E517FAB6F",
+          "ED1299182CDEB",
+          "E0E02D988A490",
+          "E0CE61DF77EF9",
+          "E97F5A8A22037"
+        ],
+        "rationale": "Flowers are used to illustrate the theme of seasonal change and renewal, emphasizing the cyclical nature of life and the hope of new beginnings."
+      }
+    ],
+    "function_status": "None_supported",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The term 'flowering hawthorn branches' and 'sweet lily' are clear botanical references, while 'gentle haunts' could imply a garden setting."
+    ],
+    "confidence": "High"
+  },
+  "annotation_admitted": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "EF6D33602921B",
+      "E9D243F467D4A",
+      "E9C1E517FAB6F",
+      "ED1299182CDEB",
+      "E0E02D988A490",
+      "E0CE61DF77EF9",
+      "E97F5A8A22037"
+    ],
+    "occurrence_count": 7,
+    "subtypes": [
+      "botanical_flower"
+    ],
+    "acoustic_statuses": [
+      "not_applicable"
+    ],
+    "expression": "Literal",
+    "extent": "Pervasive",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "legacy_001829:t0001",
+        "label": "Seasonal change and renewal",
+        "evidence_ids": [
+          "EF6D33602921B",
+          "E9D243F467D4A",
+          "E9C1E517FAB6F",
+          "ED1299182CDEB",
+          "E0E02D988A490",
+          "E0CE61DF77EF9",
+          "E97F5A8A22037"
+        ],
+        "rationale": "The poem describes the progression of seasons, particularly the transition from winter to spring, with flowers symbolizing renewal and growth."
+      }
+    ],
+    "symbolic_functions": [],
+    "motif_theme_links": [
+      {
+        "theme_id": "legacy_001829:t0001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "EF6D33602921B",
+          "E9D243F467D4A",
+          "E9C1E517FAB6F",
+          "ED1299182CDEB",
+          "E0E02D988A490",
+          "E0CE61DF77EF9",
+          "E97F5A8A22037"
+        ],
+        "rationale": "Flowers are used to illustrate the theme of seasonal change and renewal, emphasizing the cyclical nature of life and the hope of new beginnings."
+      }
+    ],
+    "function_status": "None_supported",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The term 'flowering hawthorn branches' and 'sweet lily' are clear botanical references, while 'gentle haunts' could imply a garden setting."
+    ],
+    "confidence": "High"
+  },
+  "schema_errors": [],
+  "semantic_validation_errors": [],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Seasonal change and renewal",
+      "evidence_ids": [
+        "E0CE61DF77EF9",
+        "E0E02D988A490",
+        "E97F5A8A22037",
+        "E9C1E517FAB6F",
+        "E9D243F467D4A",
+        "ED1299182CDEB",
+        "EF6D33602921B"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "legacy_001829:t0001",
+      "evidence_ids": [
+        "E0CE61DF77EF9",
+        "E0E02D988A490",
+        "E97F5A8A22037",
+        "E9C1E517FAB6F",
+        "E9D243F467D4A",
+        "ED1299182CDEB",
+        "EF6D33602921B"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    }
+  ],
+  "attempt_count": 3,
+  "wall_seconds": 61.562,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T10:09:01Z"
+}

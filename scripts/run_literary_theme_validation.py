@@ -10,9 +10,8 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import numpy as np
 import pandas as pd
@@ -26,15 +25,8 @@ from src.validation import (
     build_topic_evidence_profiles,
     classify_all_topics,
     compute_comprehensive_prevalence_trajectory,
-    compute_effective_author_diversity,
     compute_loao_sensitivity,
-    draw_stratified_audit_sample,
-    evaluate_human_audit,
     generate_manifest,
-    get_canonical_t,
-    get_topic_profile,
-    load_manifest,
-    prevalence_estimators,
     run_compositional_sensitivity_analysis,
     run_gated_hypothesis_testing,
     sample_two_stage_corpus,

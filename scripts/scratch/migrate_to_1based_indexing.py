@@ -16,7 +16,6 @@ import shutil
 import re
 from pathlib import Path
 import pandas as pd
-import numpy as np
 
 DATA_DIR = Path("data/topics")
 BACKUP_DIR = DATA_DIR / "backup_0based"

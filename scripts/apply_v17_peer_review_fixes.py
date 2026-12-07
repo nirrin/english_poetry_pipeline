@@ -10,14 +10,11 @@ Comprehensive Peer Review v17 Fix Script:
 5. Run cross-artifact regression verification, regenerate evidence_manifest.json, and repackage distribution zip.
 """
 
-import sys
-import os
 import json
 import math
 import hashlib
 import logging
 import zipfile
-import re
 from pathlib import Path
 import pandas as pd
 import numpy as np

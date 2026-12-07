@@ -1,0 +1,15 @@
+{
+  "cases": 9,
+  "per_family": {
+    "bells": 3,
+    "flowers": 3,
+    "birds": 3
+  },
+  "stage_a_schema_valid": 9,
+  "stage_b_schema_valid": 9,
+  "context_limit_cases": 0,
+  "case_wall_seconds_mean": 135.36,
+  "case_wall_seconds_median": 130.91,
+  "case_wall_seconds_max": 224.85,
+  "source": "independent post-validation of immutable raw responses; original smoke CSV reports validator import errors"
+}

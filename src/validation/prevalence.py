@@ -10,14 +10,13 @@ Implements:
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Tuple
 
 import numpy as np
 import pandas as pd
 
-from src.validation.manifest import get_canonical_t, get_slice_lookup, load_manifest
+from src.validation.manifest import get_slice_lookup, load_manifest
 
 logger = logging.getLogger(__name__)
 

@@ -1,0 +1,103 @@
+{
+  "case_fields": [
+    "case_id",
+    "family",
+    "case_disposition",
+    "literary_assessment_status"
+  ],
+  "presence": {
+    "values": [
+      "Present",
+      "Absent",
+      "Uncertain",
+      null
+    ],
+    "dispositions": [
+      "admitted",
+      "partial",
+      "unresolved",
+      "invalid",
+      "technical_failure"
+    ],
+    "requires_for_present": [
+      "one or more verified case-local evidence IDs"
+    ],
+    "requires_for_absent": [
+      "complete technical/source coverage",
+      "complete model coverage and selection",
+      "all windows Absent",
+      "no focal conflict or focal claim"
+    ]
+  },
+  "subtypes": {
+    "dispositions": [
+      "admitted",
+      "partial",
+      "unresolved",
+      "not_applicable"
+    ]
+  },
+  "expression": {
+    "values": [
+      "Literal",
+      "Figurative",
+      "Implicit",
+      "Mixed",
+      "Uncertain",
+      null
+    ]
+  },
+  "extent": {
+    "values": [
+      "Localized",
+      "Recurring",
+      "Pervasive",
+      "Uncertain",
+      null
+    ]
+  },
+  "significance": {
+    "values": [
+      "Incidental",
+      "Supporting",
+      "Central",
+      "Uncertain",
+      null
+    ]
+  },
+  "acoustic_status": {
+    "values": [
+      "actual",
+      "imagined_recalled",
+      "explicitly_silenced_absent",
+      "unspecified",
+      "not_applicable",
+      "uncertain"
+    ]
+  },
+  "claims": {
+    "evidence_ids_must_be_case_local_and_verified": true,
+    "symbolic_function_requires": [
+      "presence evidence intersection",
+      "rationale",
+      "alternative",
+      "uncertainty"
+    ],
+    "motif_theme_link_requires": [
+      "focal presence evidence",
+      "admitted unique theme ID"
+    ]
+  },
+  "function_assessment": {
+    "values": [
+      "Supported_proposal",
+      "None_supported",
+      "Uncertain",
+      "Not_assessed"
+    ],
+    "none_supported_requires": [
+      "complete adequate interpretive assessment",
+      "no rejected/lost function proposal"
+    ]
+  }
+}

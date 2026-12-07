@@ -1,0 +1,9 @@
+{
+  "canonical_parquet": "hidden_motifs/inputs/canonical_poems.parquet",
+  "canonical_rows": 12123,
+  "prompt_cases_rejoined_exactly": 160,
+  "recovery_candidates": 48,
+  "locatable_spans_rechecked_against_canonical_poem_text": 45,
+  "result": "all exact Unicode text and offset checks passed",
+  "note": "This verifies these sample prompts/spans against the local canonical Parquet; it is not a new audit of every corpus artifact."
+}

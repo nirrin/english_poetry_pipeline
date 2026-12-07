@@ -13,7 +13,6 @@ Produces:
 """
 
 from __future__ import annotations
-import math
 import html
 from pathlib import Path
 import numpy as np

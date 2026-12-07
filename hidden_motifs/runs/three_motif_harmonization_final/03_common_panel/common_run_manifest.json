@@ -1,0 +1,29 @@
+{
+  "model": "qwen2.5:14b",
+  "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "ollama_version": "0.40.20",
+  "temperature": 0,
+  "seed": 1798,
+  "num_ctx": 16384,
+  "num_predict": 2000,
+  "timeout_seconds": 900,
+  "sample_lock_sha256": "bea5a66610c33f8d2ce600bc9d0f573bc297783d84af1602ec0c59f3753e9be6",
+  "prompt_stage_a_sha256": "5192615a505c65194c6bb5b4513bc5229a1ead0921e0e4c3a8f75bfd913c642f",
+  "prompt_stage_b_sha256": "d0aad0471823997ac18c4e20a0a7e76be5c5943ed7d9fb3b224feea2e364caac",
+  "schema_sha256": "418d409b58de6a76bb114254467a1d4fc7f8276211f11241d1cb60e45d2b075a",
+  "common_case_count": 120,
+  "bird_bridge_case_count": 20,
+  "common_status_counts": {
+    "valid": 110,
+    "quarantined": 10
+  },
+  "bridge_status_counts": {
+    "valid": 19,
+    "quarantined": 1
+  },
+  "outputs_are_model_proposals_not_human_labels": true,
+  "total_wall_seconds": 41027.01,
+  "runner_sha256": "b552b0b646302280144c92c8bea53e35686b61ee431453496720a1f468695602",
+  "validator_sha256": "39834172663118c05054a1917e2346a1bd9f9c98b2d4490ca8c9bc3fbc5c57d2",
+  "finalizer_sha256": "3caf618c97015ec0c027e6faabfa1a6e31053fea6eea6f9cd446df0b53117662"
+}

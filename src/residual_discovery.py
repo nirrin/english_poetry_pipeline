@@ -6,10 +6,9 @@ multi-author support) before integrating candidate topics into a versioned taxon
 """
 
 from __future__ import annotations
-import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import List, Optional, Tuple
 import numpy as np
 import pandas as pd
 from hdbscan import HDBSCAN

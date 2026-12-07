@@ -1,0 +1,22 @@
+{
+  "theta_path": "data/detm/runs/detm_k30_delta0.005_seed42/theta_chunks.npy",
+  "theta_sha256": "e1246038b554425d065069bd203698b128f4603d24ca3ad054e0fd8dd12cd5e6",
+  "chunk_metadata_path": "data/detm/detm_chunk_metadata.parquet",
+  "chunk_metadata_sha256": "6d865f301df04aa1e4dd111021406a24bb206df20da0337141ff36fd6602e39e",
+  "theta_shape": [
+    16258,
+    30
+  ],
+  "chunk_rows": 16258,
+  "unique_chunk_ids": 16258,
+  "unique_poems": 9543,
+  "chunks_with_nonpositive_word_count": 0,
+  "reconstructed_poem_profiles": 9543,
+  "csv_profiles": 9543,
+  "csv_missing_profiles": 2580,
+  "extra_theta_poem_ids": 0,
+  "max_abs_error_vs_csv_rounded_probabilities": 4.999990463258608e-07,
+  "max_row_sum_error": 2.384185791015625e-07,
+  "pooling": "word_count-weighted arithmetic mean of per-chunk theta; equal weights only if a poem's chunk weights sum to zero",
+  "eligibility_explanation": "The checked-in cross-pipeline manifest describes an older 8,064-poem/13,871-chunk run; it does not identify this 9,543-poem/16,258-chunk snapshot. Current missing IDs are enumerated; reason not assigned without a run-matched eligibility artifact."
+}

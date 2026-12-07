@@ -16,7 +16,6 @@ from typing import Any, Dict, List, Optional
 import ollama
 from pydantic import BaseModel, Field
 
-from src.validation.evidence_profiles import get_topic_profile
 
 logger = logging.getLogger(__name__)
 

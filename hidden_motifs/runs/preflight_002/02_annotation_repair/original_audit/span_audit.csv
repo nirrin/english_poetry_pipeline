@@ -1,0 +1,155 @@
+poem_id,family,evidence_index,quote,role,status,start,end,match_count
+legacy_005408,bells,0,the ever-pealing seas,Motif,exact_offsets,252,273,
+json_900002_1008,bells,0,How still the Bells in Steeples stand,Introduction of motif,exact_offsets,0,37,
+json_900002_1008,bells,1,Till swollen with the Sky,Transition imagery,exact_offsets,38,63,
+json_900002_1008,bells,2,They leap upon their silver Feet,Personification and figurative expression,exact_offsets,64,96,
+json_900002_0912,bells,0,The Bells a Winter Night,Motif,exact_offsets,33,57,
+legacy_005372,bells,0,"Flower-cup, and bud, and bell,",Figurative bell imagery,exact_offsets,264,294,
+legacy_005466,bells,0,Whence the sweet chimes proclaim the hallow’d day!,Expression of the motif,exact_offsets,266,316,
+legacy_005954,bells,0,"Now, from the bells a myriad voices leap,",Expression of joy,exact_offsets,229,270,
+legacy_005954,bells,1,And all the brazen lilies are aglow,Visual imagery,exact_offsets,277,312,
+legacy_005954,bells,2,"With rapturous heart-beats, swinging to and fro",Movement and rhythm,exact_offsets,319,366,
+legacy_001554,bells,0,Hear the sledges with the bells— Silver bells!,Introduction of the motif,not_found,,,0
+legacy_001554,bells,1,"To the tintinnabulation that so musically wells From the bells, bells, bells, bells, Bells, bells, bells— From the jingling and the tinkling of the bells.",Repetition and emphasis of the motif,not_found,,,0
+legacy_001554,bells,2,"Oh, the bells, bells, bells! What a tale their terror tells Of Despair! How they clang, and crash, and roar!",Expression of emotional intensity,not_found,,,0
+legacy_005939,bells,0,Clearer and sweeter than the bells of morn,Supporting,exact_offsets,122,164,
+json_900030_0066,bells,0,Cheerily called the cock to the sleeping maids of the farm-house.,Announcement,exact_offsets,63,128,
+json_900030_0066,bells,1,Echoed far o'er the fields came the roll of drums from the churchyard.,Announcement,exact_offsets,908,978,
+json_900030_0066,bells,2,"Then, as the night descended, the herds returned from their pastures",Marking of time,exact_offsets,3934,4002,
+legacy_004254,bells,0,Death has set the golden bell,Announcement,exact_offsets,109,138,
+json_900030_0234,bells,0,Proclaim the elevation of the Host!,Announcement,exact_offsets,3027,3062,
+json_900030_0234,bells,1,And the melodious bells among the spires,Literal mention,exact_offsets,2933,2973,
+legacy_005672,bells,0,"When the bells rang in the Christmas morn,",Marking the passage of time,exact_offsets,933,975,
+legacy_005672,bells,1,"It scarcely seemed a sin to say
+That they rang because that babe was born,",Highlighting the contrast between joy and sorrow,not_found,,,0
+legacy_006726,bells,0,"Soon with hollow stroke and knell, Thou shalt count the palace bell, Calling that the hour is here.",Marking the passage of time,not_found,,,0
+legacy_006726,bells,1,But the tides of life roll on---- They remember now no more.,Signaling the approach of a significant moment,not_found,,,0
+legacy_006726,bells,2,"Then the truth, and left me blind, Hopeless now, and all astray.",Signaling the approach of a significant moment,not_found,,,0
+legacy_008218,bells,0,"The cannon's brazen lips are cold; No red shell blazes down the air; And street and tower, and temple old, Are silent as despair.",Literal,not_found,,,0
+legacy_008218,bells,1,"The cannon of St. Angelo, And chanting priest and clanging bell, And beat of drum and bugle blow, Shall greet thy coming well!",Mixed,not_found,,,0
+legacy_005889,bells,0,"Ring soft and low, ring loud and clear, Ye chiming bells that swing on high!",Celebration,not_found,,,0
+legacy_005889,bells,1,Hark! how the jubilant voices ring!,Celebration,exact_offsets,1236,1271,
+legacy_005889,bells,2,"While far above us the gay bells swing, I catch the gleam of a happy tear!",Celebration,not_found,,,0
+legacy_003247,bells,0,and their tinkling drowns the sputter of the burning sword.,Supporting,exact_offsets,750,809,
+legacy_003247,bells,1,and their tinkling drowns the sputter of the burning sword.,Symbolic,exact_offsets,750,809,
+legacy_006579,bells,0,What distant bells,Motif,exact_offsets,1063,1081,
+legacy_008247,bells,0,"And had cursed her while passing, With taper and bell;",Announcement of death,not_found,,,0
+legacy_008247,bells,1,"With the bound of a lion, La Tour sprang to land, On the throat of the Papist He fastened his hand.",Warning,not_found,,,0
+json_900030_0020,bells,0,You can hear his bellows blow;,Marking the passage of time,exact_offsets,428,458,
+json_900030_0020,bells,1,"Like a sexton ringing the village bell,",Symbolizing the cyclical nature of life,exact_offsets,531,570,
+json_900030_0020,bells,2,And catch the burning sparks that fly,Figurative bell imagery,exact_offsets,733,770,
+json_900031_0031,bells,0,And call to my beloved and me: ‘No longer fly,Annunciation,exact_offsets,316,361,
+legacy_006567,bells,0,"Thou art not dead, O sweet lost melody,",Introduction of motif,exact_offsets,149,188,
+legacy_006567,bells,1,"Sung in some past when wildernesses were,—",Figurative expression,exact_offsets,340,382,
+legacy_006567,bells,2,"Did not the warm gale clasp thee to his breast,",Connection to nature,exact_offsets,837,884,
+json_900031_0002,bells,0,"O sweet everlasting Voices, be still;",Invocation,exact_offsets,0,37,
+json_900031_0002,bells,1,"Have you not heard that our hearts are old,",Connection to natural elements,exact_offsets,155,198,
+json_900031_0002,bells,2,"That you call in birds, in wind on the hill,",Connection to natural elements,exact_offsets,199,243,
+legacy_005379,bells,0,"Come with the voice, the lyre,",Invocation,exact_offsets,424,454,
+legacy_006149,bells,0,"Of hollow warnings whisper'd round,",Announcement of change,exact_offsets,268,303,
+legacy_006339,bells,0,Still a voice divine can sing,Expression of divine communication,exact_offsets,974,1003,
+legacy_006339,bells,1,A whisper from the stars!,Figurative expression of divine communication,exact_offsets,1063,1088,
+legacy_006339,bells,2,How like a tree I tremble to the tones,Response to divine communication,exact_offsets,1141,1179,
+legacy_005308,bells,0,A lonely swan Warbled his death-chant;,Introduction of the death-chant motif,not_found,,,0
+legacy_005308,bells,1,Only to wake the sighs Of echo-voices from their sparry cell;,Figurative use of the death-chant to evoke sorrow,not_found,,,0
+legacy_005308,bells,2,Thus flow’d the death-chant on;,Continuation of the death-chant motif,exact_offsets,2293,2324,
+legacy_005356,bells,0,"Hark! how the flood
+Of the rich organ-harmony bears up
+Their voice on its high waves!--a mighty burst!
+A forest-sounding music! Every tone",Supporting,not_found,,,0
+legacy_005071,bells,0,From the deep chords his wandering hand brought out,Literal,exact_offsets,2504,2555,
+legacy_005071,bells,1,"A few short festive notes, an opening strain",Literal,exact_offsets,2556,2600,
+legacy_005071,bells,2,Soon dash’d with grief--As if some wailing spirit in the strings,Figurative,not_found,,,0
+legacy_003754,bells,0,"the churning blood, the long",Expression of intense emotion,exact_offsets,220,248,
+legacy_006674,bells,0,"O dear, small cloud, when all blue morn is ringing",Expression of longing,exact_offsets,438,488,
+legacy_006674,bells,1,"O fair, small cloud, unheeding o'er me straying",Expression of isolation,exact_offsets,1207,1254,
+legacy_006674,bells,2,"O fair, small cloud, float nearer yet and hear me!",Expression of longing,exact_offsets,1997,2047,
+legacy_005420,bells,0,To nature’s arms I flee;,Expression of seeking comfort,exact_offsets,1241,1265,
+legacy_005420,bells,1,The green woods take their wanderer home,Metaphorical expression of finding refuge,exact_offsets,1272,1312,
+legacy_005420,bells,2,"But Thou, O Father! may I turn to thee?",Direct appeal for forgiveness,exact_offsets,1318,1357,
+legacy_005921,bells,0,"Bid thy soul soar till, mounting high and higher, It feels the glow of pure celestial fire, Bathes in clear light, and hears the song that rings Through heaven's high arches when some angel brings Gifts to the Throne, on wings that never tire!",Supporting,not_found,,,0
+legacy_005921,bells,1,"It is the voice of hearts that strongly beat, The cry of souls that grandly love and pray, The trumpet-peal that thrills the battle-hour!",Supporting,not_found,,,0
+legacy_005921,bells,2,"And the trump call to battle? Since the stars First sang together, and the exulting skies Thrilled to their music, earth hath never heard, Above the tumult of her worldly jars, Or loftier songs or prayers than those that rise Where the high sonnet soareth like a bird!",Supporting,not_found,,,0
+legacy_005221,bells,0,waves its purple bell,Supporting,exact_offsets,125,146,
+legacy_005140,bells,0,"Come, come, come!",Call to Departure,ambiguous,,,5
+legacy_005140,bells,1,"Long thy fainting soul hath yearn’d
+For the step that ne’er return’d;",Guidance,not_found,,,0
+legacy_005140,bells,2,"From the quenchless thoughts that burn
+In the seal’d heart’s lonely urn;",Guidance,not_found,,,0
+legacy_002604,bells,0,The minster bells ringing—,Announcement,exact_offsets,273,299,
+legacy_006463,bells,0,Rain! O the glad refresher of the grain!,Refresher,not_found,,,0
+legacy_006463,bells,1,"And welcome waterspouts, had we sweet rain!",Wishing,ambiguous,,,3
+legacy_006463,bells,2,And down in deluges of blessed rain!,Wishing,exact_offsets,2307,2343,
+legacy_005435,flowers,0,nun-like violets,Supporting,exact_offsets,176,192,
+legacy_005435,flowers,1,veiling gloom,Supporting,exact_offsets,339,352,
+legacy_005435,flowers,2,native temple,Supporting,exact_offsets,531,544,
+legacy_001993,flowers,0,"A circle scarcely wider
+Than the trees around were tall;",Setting,not_found,,,0
+legacy_001993,flowers,1,A temple of the heat.,Imagery,exact_offsets,251,272,
+legacy_001993,flowers,2,A thousand orchises;,Motif,exact_offsets,389,409,
+legacy_001993,flowers,3,That tinged the atmosphere.,Imagery,exact_offsets,520,547,
+legacy_003177,flowers,0,"Here on my heart, but still the night is kind And leaves her warm sweet weight against my breast.",Supporting,not_found,,,0
+legacy_003177,flowers,1,"Ah never any more when spring like fire Will flicker in the newly opened leaves, Shall I steal forth to seek for solitude Beyond the lure of light Alcaeus' lyre, Beyond the sob that stilled Erinna's voice.",Supporting,not_found,,,0
+legacy_003177,flowers,2,"Ah, Love there is no fleeing from thy might, No lonely place where thou hast never trod, No desert thou hast left uncarpeted With flowers that spring beneath thy perfect feet.",Supporting,not_found,,,0
+legacy_000563,flowers,0,"Warble me now for joy of lilac-time,",Introduction of the motif,exact_offsets,25,61,
+legacy_000563,flowers,1,"the lilac-scent, the bushes with dark green heart-shaped leaves,",Literal description of lilac,not_found,,,0
+legacy_000563,flowers,2,"Wood-violets, the little delicate pale blossoms called innocence,",Associated flowers,exact_offsets,1519,1584,
+json_900031_0052,flowers,0,their blossoming dreams have never bent,Supporting,exact_offsets,322,361,
+json_900031_0053,flowers,0,Where daffodil and lily wave,Representing the beauty of nature and the past,exact_offsets,1529,1557,
+legacy_005968,flowers,0,Bring ye the royal roses blushing red,Symbol of joy and happiness,exact_offsets,298,335,
+legacy_005968,flowers,1,Bring mystic passion-flowers,Symbol of sacrifice and pain,exact_offsets,829,857,
+legacy_005968,flowers,2,Lay fragrant mignonette,Symbol of humility and kindness,exact_offsets,1080,1103,
+json_900006_0092,flowers,0,"Meanwhile, my Eve, with flower and grass",Supporting,exact_offsets,908,948,
+json_900006_0092,flowers,1,Our perishable days we pass;,Supporting,exact_offsets,949,977,
+json_900006_0092,flowers,2,"Nor less admire, beside the rose",Supporting,exact_offsets,1044,1076,
+legacy_002989,flowers,0,"Rose-crowned lady from heaven, give us thy grace",Direct invocation of divine protection,exact_offsets,470,518,
+legacy_002989,flowers,1,"Help us the intricate, desperate battle to face",Contextual support for the motif,exact_offsets,523,570,
+legacy_002989,flowers,2,Leave not life's fairest to perish--strangers to thee,Emphasizing the need for divine intervention,exact_offsets,940,993,
+legacy_005832,flowers,0,"For she whom you crowned with fresh roses, down yonder, five summers ago,",Supporting,not_found,,,0
+json_900015_0102,flowers,0,spring shall flower again,Supporting,exact_offsets,453,478,
+legacy_007946,flowers,0,Seize the breath of morn,figurative,exact_offsets,1511,1535,
+legacy_007946,flowers,1,"Or bind the perfume of the rose, as well.",figurative,exact_offsets,1543,1584,
+legacy_007497,flowers,0,Just where one scarlet lily flamed,Motif,exact_offsets,127,161,
+legacy_002669,flowers,0,The flowers are withered up with grief...,Supporting,exact_offsets,1583,1624,
+legacy_001102,flowers,0,A fire of flowers and glowing grass;,Expression of beauty and transience,exact_offsets,457,493,
+legacy_001102,flowers,1,The smell of flowers in all your hair,Eliciting emotions,exact_offsets,1419,1456,
+legacy_001102,flowers,2,"Like colours in the sea, like flowers,",Representing beauty and transience,exact_offsets,3266,3304,
+legacy_002506,flowers,0,"Blossoms and leaves, instead of mould?",Supporting,exact_offsets,120,158,
+legacy_002506,flowers,1,"Blossoms which were the joys that fell,",Supporting,exact_offsets,159,198,
+legacy_002506,flowers,2,"And leaves, the hopes that yet remain.",Supporting,exact_offsets,229,267,
+legacy_003909,flowers,0,The flake-blossoms thickly fall,Supporting,exact_offsets,173,204,
+legacy_003909,flowers,1,"The hid roots sigh, “How long will our flowers be marred?”",Supporting,not_found,,,0
+legacy_006798,flowers,0,Where winds come sweet from the wild-rose briers,Motif,exact_offsets,164,212,
+legacy_005494,flowers,0,And violets quite overtop my shoes.,Literal,exact_offsets,1166,1201,
+legacy_005494,flowers,1,"Some in the pool, some in the flower-bell.",Literal,exact_offsets,1361,1403,
+legacy_005494,flowers,2,"The wind alone it is makes every sound, Shaking down crystals on the leaves below.",Literal,not_found,,,0
+legacy_002950,flowers,0,red berries,motif,exact_offsets,205,216,
+legacy_002950,flowers,1,scarlet fruit,motif,exact_offsets,223,236,
+legacy_002950,flowers,2,Filmed over with moisture,motif,exact_offsets,241,266,
+legacy_005319,flowers,0,Midst the flowers my sister sings once more,Supporting,exact_offsets,144,187,
+legacy_006187,flowers,0,Only for roses that your chance may throw--,Expression,exact_offsets,202,245,
+legacy_006187,flowers,1,"Though withered--Twill wear them on my brow,",Expression,exact_offsets,246,290,
+legacy_006187,flowers,2,"To be a thoughtful fragrance to my brain,--",Expression,exact_offsets,291,334,
+json_900017_0186,flowers,0,Hanging between the rim of the hill And the twinkling boughs of the apple orchard.,Supporting,not_found,,,0
+legacy_005448,flowers,0,flowery sod,Supporting,exact_offsets,554,565,
+legacy_005281,flowers,0,"The Wind, the wandering Wind",Introduction of the motif,ambiguous,,,2
+legacy_005281,flowers,1,They touch the links of memory,Connection to memory,exact_offsets,722,752,
+legacy_005281,flowers,2,"And we start, and weep, and tremble",Emotional response,exact_offsets,790,825,
+legacy_003175,flowers,0,"Soft as the sound of fir-trees in the wind, Fleeting as phosphorescent stars in foam.",Supporting,not_found,,,0
+legacy_003175,flowers,1,Foretold you as a spark foretells a flame.,Supporting,exact_offsets,2416,2458,
+legacy_003175,flowers,2,Soft as the phosphorescence of the sea When night submerges in the vessel's wake A heaven of unborn evanescent stars.,Supporting,not_found,,,0
+legacy_003819,flowers,0,The sun a sheet of gold bequeathed the lawn,Supporting,exact_offsets,547,590,
+legacy_007392,flowers,0,Unopened lilacs are still as deep a purple,Supporting,exact_offsets,376,418,
+json_900017_0062,flowers,0,filling my life with healing fragrance,Supporting,exact_offsets,200,238,
+legacy_006867,flowers,0,The fountain sang alone;,Expression of the motif,exact_offsets,54,78,
+legacy_006867,flowers,1,"The fountain sang and sang,",Reiteration of the motif,exact_offsets,145,172,
+legacy_006867,flowers,2,The fountain sang and sang,Further iteration of the motif,ambiguous,,,3
+legacy_004909,flowers,0,"The summer air is more serene,",Supporting,exact_offsets,355,385,
+legacy_004909,flowers,1,"The deep woods wave in richer green,",Supporting,exact_offsets,390,426,
+legacy_004909,flowers,2,The wave more gently flows!,Supporting,exact_offsets,433,460,
+json_900018_0016,flowers,0,flowering fields,Supporting,exact_offsets,2572,2588,
+legacy_001285,flowers,0,One little heart-flame sheltered in his hand.,Supporting,exact_offsets,480,525,
+json_900001_0142,flowers,0,in white,Expression of motif,ambiguous,,,2
+legacy_008072,flowers,0,Over the way is a baby’s face;,Introduction of the motif,exact_offsets,65,95,
+legacy_008072,flowers,1,"That perfect vision of infant grace,",Description of the motif,exact_offsets,400,436,
+legacy_008072,flowers,2,That other baby shall beckon to me.,Future reunion with the motif,exact_offsets,313,348,

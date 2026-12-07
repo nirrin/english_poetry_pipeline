@@ -1,0 +1,75 @@
+{
+  "status": "frozen_after_consistency_smoke_v23",
+  "model_requested": "qwen2.5:14b",
+  "provider": "local Ollama",
+  "temperature": 0,
+  "seed": 1798,
+  "num_ctx_target": 16384,
+  "num_predict_target": 2000,
+  "timeout_seconds": 900,
+  "max_schema_repairs": 1,
+  "batch_order": "randomized across family and period after sample lock",
+  "stages": [
+    "A evidence selection",
+    "B interpretation using verified evidence IDs"
+  ],
+  "long_text_policy": "Full text when token budget permits; otherwise all ordered overlapping canonical segments in windows within measured prompt budget. Deduplicate occurrences by canonical offsets. Record context coverage; do not treat local negatives as whole-poem negatives.",
+  "evidence_matching": [
+    "exact unique",
+    "case- and punctuation-preserving whitespace unique",
+    "spaced slash only for a verified source line break"
+  ],
+  "evidence_policy_path": "01_corrections/evidence_policy.md",
+  "schema_path": "02_protocol/annotation_schema_v2.json",
+  "prompt_paths": [
+    "02_protocol/prompt_stage_a.txt",
+    "02_protocol/prompt_stage_b.txt"
+  ],
+  "immutability": "Persist exact request bytes, raw response bytes, prompt/schema hashes, model digest, status, token counts, duration and retries. Resume by case and prompt hash. Do not overwrite.",
+  "limitations": [
+    "Temperature zero does not guarantee bitwise deterministic responses.",
+    "Confidence is uncalibrated.",
+    "Model output is not human validation."
+  ],
+  "model_tag": "qwen2.5:14b",
+  "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "ollama_version": "0.40.20",
+  "quantization": "Q4_K_M",
+  "num_ctx": 16384,
+  "num_predict": 2000,
+  "smoke_test_valid_json_shape": "3/3 exposed cases; no context truncation; runtime approximately 19–29 seconds per case on the three short samples",
+  "smoke_test_schema_validation": {
+    "status": "passed",
+    "cases": 9,
+    "stage_a_schema_valid": "9/9",
+    "stage_b_full_schema_valid": "9/9",
+    "context_limit_cases": 0,
+    "raw_records": "02_protocol/schema_smoke_raw/",
+    "postvalidated_results": "02_protocol/schema_smoke_results_postvalidated.csv",
+    "summary": "02_protocol/schema_smoke_summary.json",
+    "note": "The first smoke reporter lacked jsonschema in .venv; all immutable raw responses were independently revalidated using the local frozen-schema validator."
+  },
+  "runtime_estimate": {
+    "mean_full_protocol_seconds_per_short_case": 135.36,
+    "median_seconds_per_short_case": 130.91,
+    "naive_140_case_hours": 5.26,
+    "limitations": "CPU-only smoke estimate from nine exposed short cases; long poems use multiple windows and some outputs may need bounded repair."
+  },
+  "protocol_version": "v2.2",
+  "prompt_hashes_sha256": {
+    "stage_a": "5192615a505c65194c6bb5b4513bc5229a1ead0921e0e4c3a8f75bfd913c642f",
+    "stage_b": "d0aad0471823997ac18c4e20a0a7e76be5c5943ed7d9fb3b224feea2e364caac",
+    "schema": "418d409b58de6a76bb114254467a1d4fc7f8276211f11241d1cb60e45d2b075a"
+  },
+  "max_bounded_crossfield_repairs": 1,
+  "evidence_admission": {
+    "raw_model_output_preserved": true,
+    "admitted_annotation": "Exact traceability and role-specific support required; unsupported spans/claims excluded and transformations logged; remaining validation failures quarantined."
+  },
+  "consistency_smoke": {
+    "cases": 3,
+    "stage_a_and_b_schema_valid": "3/3",
+    "cross_field_valid_after_admission": "3/3",
+    "results": "02_protocol/consistency_smoke_v23_results.json"
+  }
+}

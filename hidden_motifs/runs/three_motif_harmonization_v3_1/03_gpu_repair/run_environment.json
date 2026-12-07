@@ -1,0 +1,32 @@
+{
+  "remote_gpu": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "vram_mib": 16311,
+    "observed_gpu_memory_mib_during_repair": 11723,
+    "nvidia_container_runtime": "Docker --gpus all",
+    "model_offload_observation": "Ollama reported qwen2.5:14b at 100% GPU, 16,384 context while repair run active",
+    "model": "qwen2.5:14b",
+    "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "docker_runner_image_id": "sha256:158a31f9e4d2a97488b51a378e10248d2fa373046dc7df24ab04cb2f2a01988c",
+    "workers": 1,
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "technical_retries": 0
+  },
+  "targeted_schema_smoke": {
+    "fixtures": 3,
+    "all_dynamic_schemas_valid": true,
+    "smoke_output_sha256_manifest": "03_gpu_repair/targeted_smoke_output/output_checksums.sha256"
+  },
+  "bounded_repairs": {
+    "queued_cases": 5,
+    "completed_cases": 5,
+    "substantive_requests": 10,
+    "max_requests_per_case": 2,
+    "output_checksum": "03_gpu_repair/remote_output/output_checksums.sha256",
+    "completed_at_utc": "2026-12-05T12:35:16Z"
+  },
+  "note": "GPU measurements are execution observations, not a benchmark.",
+  "execution_notes": "03_gpu_repair/execution_notes.md"
+}

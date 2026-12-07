@@ -1,0 +1,301 @@
+{
+  "case_id": "synthetic-flowers-long",
+  "family": "flowers",
+  "phase": "smoke",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "e0bd814f3cb5433c9e1eb037affe14c9d16470dc6721863583cb3420eeee7764",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "43dbe036e47f9d0d858d16e50c6346601d706fbdd4aae026a6f27f5536d0542b",
+  "case_status": "valid",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": false,
+  "evidence_selection_complete": false,
+  "window_count": 3,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "synthetic_flowers_long:s0000.c000"
+      ],
+      "window_presence": "Uncertain",
+      "coverage_status": "Partial",
+      "evidence_selection_incomplete": true,
+      "ambiguities": [
+        "The phrase 'while rain crossed the open field and darkened the wheel tracks' suggests a setting that could be associated with a garden or open field, but it does not explicitly mention flowers or a garden."
+      ]
+    },
+    {
+      "window_id": "w001",
+      "status": "complete",
+      "scope": [
+        "synthetic_flowers_long:s0000.c000",
+        "synthetic_flowers_long:s0000.c001"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Partial",
+      "evidence_selection_incomplete": false,
+      "ambiguities": []
+    },
+    {
+      "window_id": "w002",
+      "status": "complete",
+      "scope": [
+        "synthetic_flowers_long:s0000.c001",
+        "synthetic_flowers_long:s0000.c002"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": []
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "synthetic_flowers_long:s0000.c001",
+      "model_quote": "Inside the account book, a pressed pansy marked one page and served only as a reminder of the day’s errands.",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 25015,
+      "end_char": 25123,
+      "canonical_quote": "Inside the account book, a pressed pansy marked one page and served only as a reminder of the day’s errands.",
+      "parent_segment_id": "synthetic_flowers_long:s0000",
+      "window_id": "w001",
+      "candidate_index": 0,
+      "evidence_id": "E671A7600297A",
+      "source_windows": [
+        "w001",
+        "w002"
+      ]
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "synthetic_flowers_long:s0000.c000",
+      "model_quote": "while rain crossed the open field and darkened the wheel tracks",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "garden_setting"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_ambiguous",
+      "window_id": "w000",
+      "candidate_index": 0
+    },
+    {
+      "segment_id": "synthetic_flowers_long:s0000.c001",
+      "model_quote": "Inside the account book, a pressed pansy marked one page and served only as a reminder of the day’s errands.",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 25015,
+      "end_char": 25123,
+      "canonical_quote": "Inside the account book, a pressed pansy marked one page and served only as a reminder of the day’s errands.",
+      "parent_segment_id": "synthetic_flowers_long:s0000",
+      "window_id": "w001",
+      "candidate_index": 0,
+      "evidence_id": "E671A7600297A",
+      "source_windows": [
+        "w001",
+        "w002"
+      ]
+    },
+    {
+      "segment_id": "synthetic_flowers_long:s0000.c001",
+      "model_quote": "Inside the account book, a pressed pansy marked one page and served only as a reminder of the day’s errands.",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "exact_unique",
+      "start_char": 25015,
+      "end_char": 25123,
+      "canonical_quote": "Inside the account book, a pressed pansy marked one page and served only as a reminder of the day’s errands.",
+      "parent_segment_id": "synthetic_flowers_long:s0000",
+      "window_id": "w002",
+      "candidate_index": 0,
+      "evidence_id": "E671A7600297A"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E671A7600297A"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "botanical_flower"
+    ],
+    "acoustic_statuses": [
+      "not_applicable"
+    ],
+    "expression": "Literal",
+    "extent": "Localized",
+    "significance": "Incidental",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Routine and repetition",
+        "evidence_ids": [
+          "E671A7600297A"
+        ],
+        "rationale": "The poem describes a repetitive daily routine of surveying and recording measurements, with the pressed pansy serving as a reminder of daily errands."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Symbolic function",
+        "evidence_ids": [
+          "E671A7600297A"
+        ],
+        "rationale": "The pressed pansy serves as a mundane reminder of daily tasks, highlighting the monotony and routine of the surveyor's work.",
+        "alternative": "The pressed pansy could also symbolize a break from routine, as it is an unexpected element in the account book.",
+        "uncertainty": "The interpretation is somewhat ambiguous due to the limited context provided."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E671A7600297A"
+        ],
+        "rationale": "The pressed pansy is mentioned in the context of the daily routine described in the poem."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The phrase 'while rain crossed the open field and darkened the wheel tracks' suggests a setting that could be associated with a garden or open field, but it does not explicitly mention flowers or a garden."
+    ],
+    "confidence": "High"
+  },
+  "annotation_admitted": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "E671A7600297A"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "botanical_flower"
+    ],
+    "acoustic_statuses": [
+      "not_applicable"
+    ],
+    "expression": "Literal",
+    "extent": "Localized",
+    "significance": "Incidental",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Routine and repetition",
+        "evidence_ids": [
+          "E671A7600297A"
+        ],
+        "rationale": "The poem describes a repetitive daily routine of surveying and recording measurements, with the pressed pansy serving as a reminder of daily errands."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Symbolic function",
+        "evidence_ids": [
+          "E671A7600297A"
+        ],
+        "rationale": "The pressed pansy serves as a mundane reminder of daily tasks, highlighting the monotony and routine of the surveyor's work.",
+        "alternative": "The pressed pansy could also symbolize a break from routine, as it is an unexpected element in the account book.",
+        "uncertainty": "The interpretation is somewhat ambiguous due to the limited context provided."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "E671A7600297A"
+        ],
+        "rationale": "The pressed pansy is mentioned in the context of the daily routine described in the poem."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "The phrase 'while rain crossed the open field and darkened the wheel tracks' suggests a setting that could be associated with a garden or open field, but it does not explicitly mention flowers or a garden."
+    ],
+    "confidence": "High"
+  },
+  "schema_errors": [],
+  "semantic_validation_errors": [],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Routine and repetition",
+      "evidence_ids": [
+        "E671A7600297A"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "symbolic_functions",
+      "claim_index": 0,
+      "label": "Symbolic function",
+      "evidence_ids": [
+        "E671A7600297A"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "T001",
+      "evidence_ids": [
+        "E671A7600297A"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    }
+  ],
+  "attempt_count": 4,
+  "wall_seconds": 39.2167,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T08:31:06Z"
+}

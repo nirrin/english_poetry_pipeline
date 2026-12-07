@@ -1,0 +1,21 @@
+case_id,allocation_case_id,poem_id,family,period,stratum,text_sha256,author,title,operational_year
+P-950900,MX002,legacy_008254,birds,1798–1839,direct_lexical,595b22390c9da19d513e79439f3073744de006462ed4e9fbc92311bba7efd387,John Greenleaf Whittier,I. The Merrimac,1831
+P-439272,MX008,json_900030_0140,birds,1840–1869,ambiguous_only,3324b8c150a6ee99317c32f1d094da5a64c2b77d88e8f664fbab11a874c7d30a,Henry Wadsworth Longfellow,The Ropewalk,1858
+P-543537,MX014,json_900008_0015,birds,1870–1899,model_only,5cf1a9189e9f0e62b51df0df9ede90d7dae0ea58f4e9266cead9282bd12db92c,Robert Louis Stevenson,TO ANDREW LANG,1887
+P-759863,MX020,legacy_007419,birds,1900–1929,negative_control_neither,f6c9e247e0431533d5a646c1f48ac4d9f4d91c71e5fb3b12df70b4a1be778dee,Robert W. Service,The Song of the Wage-Slave,1907
+P-584426,MX021,legacy_000153,ghosts,1798–1839,direct_lexical,96dd6453b949fa539c5397d75eaff687af4b3a9de0cc712182c63b2846b94186,John Keats,Lamia,1820
+P-317329,MX028,legacy_001001,ghosts,1840–1869,ambiguous_only,9dd21d8f1197aaf72a71062cb77120ddc97b6e44103fb09c5f8554ab876f2fc3,"Alfred, Lord Tennyson",The Voyage,1864
+P-781594,MX034,legacy_001472,ghosts,1870–1899,model_only,e1935bfc63e6090a4bdf97584fca5abf9aa74498f9dc9bbde9266b90a9bf4823,Thomas Hardy,The Burghers (17–),1898
+P-733962,MX040,legacy_004370,ghosts,1900–1929,negative_control_neither,aebc124e5850db2af5af699663c4bcb393b0c0e06ed9443ece7403ec8e5e8ca1,Langston Hughes,Songs To The Dark Virgin,1926
+P-720183,MX041,legacy_002621,rivers,1798–1839,direct_lexical,c4568596bc696a060ead3b3c32f5169ab24a6cddc1d3141118ce957a382423aa,Percy Bysshe Shelley,THE BOAT ON THE SERCHIO,1810
+P-707528,MX048,legacy_001056,rivers,1840–1869,ambiguous_only,645d96253a628d46d6de0ff27d9f78cef50a62d82f328f197760923d72ca7209,Walt Whitman,Spirit Whose Work Is Done,1865
+P-853550,MX054,legacy_001343,rivers,1870–1899,model_only,5d9d830ccbceb4b2b42a1f5d32a7a671eefcaf575b2869b32889979e68572714,Dante Gabriel Rossetti,He And I,1881
+P-571302,MX060,json_900017_0140,rivers,1900–1929,negative_control_neither,60021b519f538a665e8f38e0f933eb98f235c4e1734eebfdfe424b1605610125,Edgar Lee Masters,Bert Kessler,1915
+P-569944,MX062,legacy_004906,maritime,1798–1839,direct_lexical,fc4f46bf617124795bfce6d0227375c861f36405dfcfc23161e83bb6f5c1dc0c,Felicia Hemans,OWEN GLYNDWR’S WAR-SONG.,1808
+P-465745,MX068,legacy_006228,maritime,1840–1869,ambiguous_only,b88208a2ddedd3ea7b0e5012fb483bd9acaf9ea9f19d3519dd58f81a116fb38c,Thomas Hood,THE BRIDGE OF SIGHS,1844
+P-273723,MX074,legacy_005935,maritime,1870–1899,model_only,fae21b5af4b6e573c8dfe3b7473a03d898ed086edc2d8e1b8f1ebbb2974c60a6,Julia C. R. Dorr,Three Days,1871
+P-222285,MX080,legacy_003006,maritime,1900–1929,negative_control_neither,0b9a78196f486645e4f11df379c590ccb14981a4db9deacf241d4cd8c16d4fd6,Vachel Lindsay,I. The Lion,1914
+P-960542,MX082,legacy_002586,celestial,1798–1839,direct_lexical,7a99e351c9aa60273a2377ce5bc572313ddf7603f180b79e45e5169cde6ea98c,Percy Bysshe Shelley,FIORDISPINA,1810
+P-752662,MX088,legacy_005667,celestial,1840–1869,ambiguous_only,1f33e4378156a101cea752a6b48b31abbc92b96cff0c599d644466646ea173f7,Henry Timrod,Two Portraits,1860
+P-608811,MX094,legacy_001294,celestial,1870–1899,model_only,a110360ae5e339a84a1f5c4f0d7becc5e445b5bba6815808027713e4a2effda7,Dante Gabriel Rossetti,Love And Hope,1881
+P-287597,MX100,legacy_001855,celestial,1900–1929,negative_control_neither,31e33e281138fc2156e3b362f40651cca0f060d5a6cfa6674fe0fd9c86758c38,Ezra Pound,Sestina: Altaforte,1909

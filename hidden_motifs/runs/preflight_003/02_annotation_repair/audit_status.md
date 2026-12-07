@@ -1,0 +1,3 @@
+# Annotation audit status — preflight_003
+
+The plan calls for `final_annotation_repair_audit.py`, but that script is not present in the workspace or either preflight run directory. The active annotation revision is unchanged from 002, so no revised annotation JSONL was produced. The existing 002 repaired audit remains the applicable structural/traceability audit (158 schema-valid records and 97 traceable retained quotations). The 003 recovery audit separately verifies all 45 located Stage A quotations against canonical Parquet text and offsets. No new quote or interpretation has been admitted.

@@ -1,0 +1,231 @@
+{
+  "case_id": "64b1cb8ccd3889c9",
+  "family": "birds",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "e0bd814f3cb5433c9e1eb037affe14c9d16470dc6721863583cb3420eeee7764",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "f54603585421ad1a73d078652f004287e9dd0cf10c024f943172b9b0dd86cdb6",
+  "case_status": "valid",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_000619:s0000",
+        "legacy_000619:s0001"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": []
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_000619:s0001",
+      "model_quote": "The mocking-bird, the American mimic, singing all the forenoon, singing through the moon-lit night,",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "avian_creature",
+        "avian_vocalization"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 1877,
+      "end_char": 1982,
+      "canonical_quote": "The mocking-bird, the American mimic, singing all the forenoon,\n      singing through the moon-lit night,",
+      "parent_segment_id": "legacy_000619:s0001",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "EBC52A7AB2406"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_000619:s0001",
+      "model_quote": "The mocking-bird, the American mimic, singing all the forenoon, singing through the moon-lit night,",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "avian_creature",
+        "avian_vocalization"
+      ],
+      "acoustic_statuses": [
+        "actual"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 1877,
+      "end_char": 1982,
+      "canonical_quote": "The mocking-bird, the American mimic, singing all the forenoon,\n      singing through the moon-lit night,",
+      "parent_segment_id": "legacy_000619:s0001",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "EBC52A7AB2406"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "EBC52A7AB2406"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "avian_creature",
+      "avian_vocalization"
+    ],
+    "acoustic_statuses": [
+      "actual"
+    ],
+    "expression": "Literal",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Natural Sounds and Wildlife",
+        "evidence_ids": [
+          "EBC52A7AB2406"
+        ],
+        "rationale": "The poem describes various natural sounds and wildlife, including the mockingbird's singing, which contributes to the overall theme of the natural environment and its sounds."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Symbolizes the enduring presence of nature and its sounds",
+        "evidence_ids": [
+          "EBC52A7AB2406"
+        ],
+        "rationale": "The mockingbird's singing throughout the day and night symbolizes the enduring and constant presence of nature and its sounds, which are integral to the poem's setting and atmosphere.",
+        "alternative": "The mockingbird's singing could also be seen as a nostalgic reminder of the poet's past experiences and memories associated with the Southern landscape.",
+        "uncertainty": "The interpretation may vary based on the reader's personal connection to the Southern environment and its sounds."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Direct",
+        "evidence_ids": [
+          "EBC52A7AB2406"
+        ],
+        "rationale": "The mockingbird's singing directly supports the theme of natural sounds and wildlife, as it is a prominent example of the natural sounds described in the poem."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "annotation_admitted": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "EBC52A7AB2406"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "avian_creature",
+      "avian_vocalization"
+    ],
+    "acoustic_statuses": [
+      "actual"
+    ],
+    "expression": "Literal",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Natural Sounds and Wildlife",
+        "evidence_ids": [
+          "EBC52A7AB2406"
+        ],
+        "rationale": "The poem describes various natural sounds and wildlife, including the mockingbird's singing, which contributes to the overall theme of the natural environment and its sounds."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "Symbolizes the enduring presence of nature and its sounds",
+        "evidence_ids": [
+          "EBC52A7AB2406"
+        ],
+        "rationale": "The mockingbird's singing throughout the day and night symbolizes the enduring and constant presence of nature and its sounds, which are integral to the poem's setting and atmosphere.",
+        "alternative": "The mockingbird's singing could also be seen as a nostalgic reminder of the poet's past experiences and memories associated with the Southern landscape.",
+        "uncertainty": "The interpretation may vary based on the reader's personal connection to the Southern environment and its sounds."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Direct",
+        "evidence_ids": [
+          "EBC52A7AB2406"
+        ],
+        "rationale": "The mockingbird's singing directly supports the theme of natural sounds and wildlife, as it is a prominent example of the natural sounds described in the poem."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "schema_errors": [],
+  "semantic_validation_errors": [],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Natural Sounds and Wildlife",
+      "evidence_ids": [
+        "EBC52A7AB2406"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "symbolic_functions",
+      "claim_index": 0,
+      "label": "Symbolizes the enduring presence of nature and its sounds",
+      "evidence_ids": [
+        "EBC52A7AB2406"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "T001",
+      "evidence_ids": [
+        "EBC52A7AB2406"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    }
+  ],
+  "attempt_count": 2,
+  "wall_seconds": 15.6416,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T09:20:06Z"
+}

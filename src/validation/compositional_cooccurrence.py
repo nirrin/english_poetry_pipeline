@@ -17,10 +17,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
-import pandas as pd
 from scipy import stats
 
-from src.validation.manifest import get_canonical_t, get_slice_lookup, load_manifest
 
 logger = logging.getLogger(__name__)
 

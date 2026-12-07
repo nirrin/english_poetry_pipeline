@@ -1,0 +1,11 @@
+{
+  "status": "sample_frozen; separate LLM pilot may proceed; human labels remain pending",
+  "random_seed": 1798,
+  "target_cases": 100,
+  "actual_cases": 100,
+  "unique_poem_ids": 100,
+  "duplicate_case_across_families": 0,
+  "reviewer_subset_n": 20,
+  "reviewer_subset_design": "one case per family-period, rotating direct/ambiguous/model-only/neither strata; selected before joining predictions",
+  "pilot_key_separate": true
+}

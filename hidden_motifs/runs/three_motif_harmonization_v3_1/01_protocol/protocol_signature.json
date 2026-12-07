@@ -1,0 +1,20 @@
+{
+  "protocol": "three_motif_v3_1_offline_and_targeted",
+  "source_protocol": "three_motif_v3 frozen; codebook unchanged",
+  "model": "qwen2.5:14b",
+  "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "temperature": 0,
+  "seed": 1798,
+  "num_ctx": 16384,
+  "workers": 1,
+  "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+  "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+  "stage_a_schema_sha256": "2ccba17299fdcd9988e34a2fad286583163de472cbdaa16e5604ac44a046df2d",
+  "stage_b_prompt_sha256": "7d50b09fdd29619b9fa069643655c1e6b7e89d4e07edd7684241eb33fd98dd07",
+  "stage_b_schema_sha256": "358e7d037f888d9393bc1fb4e152d854385f608235e397aa437888cb1b231306",
+  "targeted_repair_prompt_sha256": "0cbb48c5eb4b7be58a0eae70945059834e5230ba5afb51e1ec71f0d9213883d5",
+  "offline_cases": 120,
+  "targeted_repair_cases": 5,
+  "substantive_requests_per_repair_case_max": 2,
+  "technical_retries": 0
+}

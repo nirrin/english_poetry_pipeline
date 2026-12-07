@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Three-motif v3 poem-level proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["motif_presence", "presence_evidence_ids", "occurrence_count", "subtypes", "acoustic_statuses", "expression", "extent", "significance", "literary_themes", "symbolic_functions", "motif_theme_links", "function_status", "interpretive_coverage", "ambiguities", "confidence"],
+  "properties": {
+    "motif_presence": {"enum": ["Present", "Absent", "Uncertain"]},
+    "presence_evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "occurrence_count": {"type": ["integer", "null"], "minimum": 0},
+    "subtypes": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "acoustic_statuses": {"type": "array", "uniqueItems": true, "items": {"enum": ["actual", "imagined_recalled", "explicitly_silenced_absent", "unspecified", "not_applicable", "uncertain"]}},
+    "expression": {"enum": ["Literal", "Figurative", "Implicit", "Mixed", "Not_applicable", "Uncertain"]},
+    "extent": {"enum": ["Localized", "Recurring", "Pervasive", "Not_applicable", "Uncertain"]},
+    "significance": {"enum": ["Incidental", "Supporting", "Central", "Not_applicable", "Uncertain"]},
+    "literary_themes": {"type": "array", "items": {"$ref": "#/$defs/theme"}},
+    "symbolic_functions": {"type": "array", "items": {"$ref": "#/$defs/function"}},
+    "motif_theme_links": {"type": "array", "items": {"$ref": "#/$defs/link"}},
+    "function_status": {"enum": ["Supported_proposal", "None_supported", "Uncertain", "Not_assessed"]},
+    "interpretive_coverage": {"enum": ["Complete", "Partial", "Unknown"]},
+    "ambiguities": {"type": "array", "items": {"type": "string"}},
+    "confidence": {"enum": ["High", "Medium", "Low"]}
+  },
+  "$defs": {
+    "theme": {"type": "object", "additionalProperties": false, "required": ["theme_id", "label", "evidence_ids", "rationale"], "properties": {"theme_id": {"type": "string", "minLength": 1}, "label": {"type": "string", "minLength": 1}, "evidence_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}, "rationale": {"type": "string", "minLength": 1}}},
+    "function": {"type": "object", "additionalProperties": false, "required": ["label", "evidence_ids", "rationale", "alternative", "uncertainty"], "properties": {"label": {"type": "string", "minLength": 1}, "evidence_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}, "rationale": {"type": "string", "minLength": 1}, "alternative": {"type": "string", "minLength": 1}, "uncertainty": {"type": "string", "minLength": 1}}},
+    "link": {"type": "object", "additionalProperties": false, "required": ["theme_id", "relationship", "evidence_ids", "rationale"], "properties": {"theme_id": {"type": "string", "minLength": 1}, "relationship": {"enum": ["Direct", "Contextual", "Incidental", "None", "Uncertain"]}, "evidence_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}, "rationale": {"type": "string", "minLength": 1}}}
+  }
+}

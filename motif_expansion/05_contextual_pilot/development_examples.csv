@@ -1,0 +1,158 @@
+family,dev_case,poem_id,author,title,operational_year,text_sha256,hit_start,hit_end,matched_text,exact_context_excerpt,excluded_from_pilot
+bells,1,json_900030_0041,Henry Wadsworth Longfellow,The Arsenal at Springfield,1845,9cb5831653034eb23954e6b5e3619152cd9de88306ed3b96e431ed30fc395924,129,136,pealing,"or to ceiling,
+  Like a huge organ, rise the burnished arms;
+But front their silent pipes no anthem pealing
+  Startles the villages with strange alarms.
+
+Ah! what a sound will rise, how wild and dreary,
+  When the death-angel touches tho",True
+bells,2,legacy_000465,Walt Whitman,As I Ebb’d with the Ocean of Life,1855,20ba7bfa476f9a898c48d4ff209c642d8d938e954f094ad8eb22d19b3e366845,1885,1890,peals,", altogether unreach’d,
+  Withdrawn far, mocking me with mock-congratulatory signs and bows,
+  With peals of distant ironical laughter at every word I have written,
+  Pointing in silence to these songs, and then to the sand beneath.
+
+ ",True
+bells,3,legacy_006961,Lola Ridge,The Star,1918,88416c25a1463393cad34b602104332db2b1c824ee37f48e7134a15e5d760721,311,315,bell,"ored lies that mimic truth...
+       Censored truth as pale as fear...
+  My heart is like a rousing bell--
+       And but the dead to hear...
+
+  My heart is like a mother bird,
+       Circling ever higher,
+  And the nest-tree rimmed a",True
+birds,1,legacy_003229,D. H. Lawrence,Blue,1916,1fdb15f220edd90aaba80075afbb34d0a91ac1ea626682859be4a7eac8f2e72f,1561,1566,crows,"arkness
+Which vibrates untouched and virile through the
+    grandeur of night,
+But which, when dawn crows challenge, assaulting
+    the vivid motes
+Of living darkness, bursts fretfully, and is bright:
+
+    Runs like a fretted arc-lamp ",True
+birds,2,legacy_005537,William Cullen Bryant,RIZPAH.,1821,a10b68f28d7ebb7415203d55ea23e32fb08c4e2a7547a510c1f9ade65f7bac78,447,452,birds," the beginning of harvest until the water
+dropped upon them out of heaven, and suffered neither the birds of the
+air to rest upon them by day, nor the beasts of the field by night.
+
+2 SAMUEL, xxi. 10.
+
+
+  Hear what the desolate Rizpah ",True
+birds,3,legacy_006864,Sara Teasdale,Debt,1917,c897bbd0092cb6223a5da06614c2ec446bc1a0dcfd3607bf7d57a750a9fc5f82,90,95,wings,"  Debt
+
+
+  What do I owe to you
+   Who loved me deep and long?
+  You never gave my spirit wings
+   Or gave my heart a song.
+
+  But oh, to him I loved,
+   Who loved me not at all,
+  I owe the open gate
+   That led through heav",True
+celestial,1,legacy_003024,Vachel Lindsay,IV. In Praise of Gloriana's Remarkable Golden Hair,1914,8d5f406a33d3a965513b1cc528e8160e124114063aaf0b260bced1bdab614cf0,167,173,Heaven,"leaming head of one fine friend
+   Is bent above my little song,
+   So through the treasure-pits of Heaven
+   In fancy's shoes, I march along.
+
+   I wander, seek and peer and ponder
+   In Splendor's last ensnaring lair--
+   'Mid burnish",True
+celestial,2,legacy_005549,William Cullen Bryant,AUTUMN WOODS.,1821,5f37239744eb2e047e1f44f5a87c8f31e6529bb5d04a122cb78442f3e34c46af,667,673,heaven,",
+Flies, rustling, where the painted leaves are strown
+     Along the winding way.
+
+     And far in heaven, the while,
+The sun, that sends that gale to wander here,
+Pours out on the fair earth his quiet smile,--
+     The sweetest of the",True
+celestial,3,legacy_005937,Julia C. R. Dorr,Silence,1871,cf4339280f9eebc231c3bcb83b078d8ec15c92bd387f80afe6c2b7c0e46945e2,181,187,heaven,"retting of our care
+      Lay thy soft touch of healing unaware!
+    Once, for a half hour, even in heaven the thrill
+    Of the clear harpings ceased the air to fill
+      With soft reverberations. Thou wert there,
+      And all the sh",True
+flowers,1,json_900002_0798,Emily Dickinson,She staked her Feathers - Gained an Arc—,1863,1a5770129ba8eb223ae8517418b18d40b1da9beb4ee1ef176cbe5599914b30d0,51,55,Rose,"She staked her Feathers - Gained an Arc—
+Debated — Rose again —
+This tme—beyond the estimate
+Of Envy, or of Men -
+
+And now, among Circumference -
+Her steady Boat be seen —
+At home-among",True
+flowers,2,legacy_000029,William Wordsworth,TO THE SMALL CELANDINE,1807,360a610c28981e88566c216939c962be72f5b918dede4de21c46fe09b6b4f7d1,79,85,Lilies,"_TO THE SMALL CELANDINE_
+
+       *       *       *       *       *
+
+  Pansies, Lilies, Kingcups, Daisies,
+  Let them live upon their praises;
+  Long as there's a sun that sets
+  Primroses will have their glory;
+  Lo",True
+flowers,3,legacy_005683,Henry Timrod,Baby's Age,1860,c1be3c3c339d79281288f3526ab501eb34bc4f53019252c8b5eee3a04e20ab2a,44,50,blooms,"     Baby's Age
+
+
+
+     She came with April blooms and showers;
+     We count her little life by flowers.
+     As buds the rose upon her cheek,
+     We choose a flower for every we",True
+ghosts,1,json_900017_0058,Edgar Lee Masters,Sam Hookey,1915,99154e143dff6ed9debfb1f7d0397e8bc65b01be4db5a004c336d34c38fb1663,306,312,shadow,"nd Leo and Gypsy.
+Whereupon Brutus sprang upon me,
+And killed me.
+On entering these regions
+I met a shadow who cursed me,
+And said it served me right. . . .
+It was Robespierre!",True
+ghosts,2,legacy_000450,Walt Whitman,Song of the Broad-Axe,1855,dc5ce7052a50b366c60ff457ba0e92928497ba6bfb3ec04573ca5927f2daedb5,5470,5477,shadows,"   if the fire smoulders under them,
+  The crowd with their lit faces watching, the glare and dense shadows;
+  The forger at his forge-furnace and the user of iron after him,
+  The maker of the axe large and small, and the welder and tem",True
+ghosts,3,legacy_005175,Felicia Hemans,HYMN BY THE SICKBED OF A MOTHER.,1808,e02965de0b7a6eec14d7d58dc8b1ed9156bdb6b653a191f9bfa3ecd09432ddd2,64,69,shade,"HYMN BY THE SICKBED OF A MOTHER.
+
+    Father! that in the olive-shade,
+      When the dark hour came on,
+    Didst, with a breath of heavenly aid,
+            Strengthen thy Son;
+
+    Oh! by the angu",True
+maritime,1,legacy_000168,Thomas Babington Macaulay,Virginia,1842,12ed919766189a221ee5d40dfae04a6d64f33560e66da9f8c96cb106ff56ad3a,604,611,sailors,"ay bear.
+   This is no Grecian fable, of fountains running wine,
+   Of maids with snaky tresses, or sailors turned to swine.
+   Here, in this very Forum, under the noonday sun,
+   In sight of all the people, the bloody deed was done.
+   ",True
+maritime,2,legacy_007177,Sara Teasdale,Sappho,1911,b64832339ac2021e2f92921e3d3a90bafc739cdeb928c336a349a21890fa4e17,91,94,sea,"Sappho
+
+
+The twilight's inner flame grows blue and deep,
+And in my Lesbos, over leagues of sea,
+The temples glimmer moonwise in the trees.
+Twilight has veiled the little flower face
+Here on my heart, but still the night is k",True
+maritime,3,legacy_008169,John Greenleaf Whittier,"ON A PRAYER-BOOK WITH ITS FRONTISPIECE, ARY SCHEFFER's ""CHRISTUS CONSOLATOR AMERICANIZED BY THE OMISSION OF THE BLACK MAN",1859,0c0af18cc5a1cc5e5e1b0e09d25678eebd1cb6202bfb8e0e392bdc719956ef34,1354,1357,sea,"o's temple-floor.
+     No falser idol man has bowed before,
+     In Indian groves or islands of the sea,
+     Than that which through the quaint-carved Gothic door
+     Looks forth,--a Church without humanity!
+     Patron of pride, a",True
+rivers,1,json_900002_0756,Emily Dickinson,One Blessing had I than the rest,1863,e5827dc483d5f4f60dc980d7600232fefe1eb4fa370939abda3e962d748e7eb2,533,539,Floods,"er — full —
+The Judgment perished — too —
+Why Bliss so scantily disburse —
+Why Paradise defer —
+Why Floods be served to Us — in Bowls —
+I speculate no more -",True
+rivers,2,legacy_000015,William Wordsworth & Samuel Taylor Coleridge,The Idiot Boy,1798,992d89f65ca7ce8ab5a40e5f825868369e0afdfdabfbe493752a7d5cedc4f2a7,8739,8744,brook,"thought torments her sore,
+    Johnny perhaps his horse forsook,
+    To hunt the moon that’s in the brook,
+    And never will be heard of more.
+
+    And now she’s high upon the down,
+    Alone amid a prospect wide;
+    There’s neither ",True
+rivers,3,legacy_000232,"Charlotte, Emily & Anne Brontë",Death,1846,afb340b620cac2b238347b72b599b49bb62111b7cd0f9ee8388002d8e3f483d5,822,828,Spring," Whispering, ""Winter will not linger long!""
+
+     And, behold! with tenfold increase blessing,
+     Spring adorned the beauty-burdened spray;
+     Wind and rain and fervent heat, caressing,
+     Lavished glory on that second May!
+
+     ",True

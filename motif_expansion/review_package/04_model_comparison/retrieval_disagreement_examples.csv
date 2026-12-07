@@ -1,0 +1,207 @@
+family,disagreement_type,poem_id,author,year_operational_proxy,poem_title,lexical_terms,primary,hard,weighted_mean_065,maximum_065
+bells,lexical_only_no_global_model,json_900001_0106,Edward Lear,1888,,bell; bell,False,False,False,False
+bells,lexical_only_no_global_model,json_900001_0161,Edward Lear,1888,,bell,False,False,False,False
+bells,lexical_only_no_global_model,json_900001_0166,Edward Lear,1888,,bell,False,False,False,False
+bells,lexical_only_no_global_model,json_900001_0228,Edward Lear,1888,,bell,False,False,False,False
+bells,lexical_only_no_global_model,json_900001_0231,Edward Lear,1888,,bells,False,False,False,False
+bells,primary_or_hard_only_model,json_900002_0065,Emily Dickinson,1859,,,True,False,False,False
+bells,primary_or_hard_only_model,json_900002_0083,Emily Dickinson,1859,,,True,False,True,True
+bells,primary_or_hard_only_model,json_900002_0431,Emily Dickinson,1862,,,True,False,False,False
+bells,primary_or_hard_only_model,json_900002_0635,Emily Dickinson,1862,,,True,False,False,False
+bells,primary_or_hard_only_model,json_900002_0850,Emily Dickinson,1864,,,True,False,False,False
+bells,maximum_only_model,json_900002_0001,Emily Dickinson,1850,,,False,False,False,True
+bells,maximum_only_model,json_900002_0513,Emily Dickinson,1862,,,False,False,False,True
+bells,maximum_only_model,json_900007_0034,Robert Louis Stevenson,1896,,,False,False,False,True
+bells,maximum_only_model,json_900019_0029,Edgar Lee Masters,1916,,,False,False,False,True
+bells,maximum_only_model,json_900030_0156,Henry Wadsworth Longfellow,1863,,,False,False,False,True
+bells,weighted_affinity_only_model,json_900030_0058,Henry Wadsworth Longfellow,1845,,,False,False,True,True
+bells,weighted_affinity_only_model,json_900030_0089,Henry Wadsworth Longfellow,1850,,,False,False,True,True
+bells,weighted_affinity_only_model,json_900031_0002,W. B. Yeats,1899,,,False,False,True,True
+bells,weighted_affinity_only_model,json_900031_0021,W. B. Yeats,1899,,,False,False,True,True
+bells,weighted_affinity_only_model,json_900031_0031,W. B. Yeats,1899,,,False,False,True,True
+bells,lexical_model_overlap,json_900002_0024,Emily Dickinson,1858,,bells,False,False,False,True
+bells,lexical_model_overlap,json_900002_0112,Emily Dickinson,1859,,bells; bells,True,True,False,False
+bells,lexical_model_overlap,json_900002_0324,Emily Dickinson,1860,,tolling; Bell,True,False,False,False
+bells,lexical_model_overlap,json_900002_0503,Emily Dickinson,1862,,Bells,False,False,False,True
+bells,lexical_model_overlap,json_900002_0510,Emily Dickinson,1862,,Bells,False,False,False,True
+bells,missed_by_all,json_900001_0001,Edward Lear,1888,,,False,False,False,False
+bells,missed_by_all,json_900001_0002,Edward Lear,1888,,,False,False,False,False
+bells,missed_by_all,json_900001_0003,Edward Lear,1888,,,False,False,False,False
+bells,missed_by_all,json_900001_0004,Edward Lear,1888,,,False,False,False,False
+bells,missed_by_all,json_900001_0005,Edward Lear,1888,,,False,False,False,False
+birds,lexical_only_no_global_model,json_900001_0058,Edward Lear,1888,,Crows,False,False,False,False
+birds,lexical_only_no_global_model,json_900001_0069,Edward Lear,1888,,bird,False,False,False,False
+birds,lexical_only_no_global_model,json_900001_0085,Edward Lear,1888,,Raven; bird,False,False,False,False
+birds,lexical_only_no_global_model,json_900001_0096,Edward Lear,1888,,birds,False,False,False,False
+birds,lexical_only_no_global_model,json_900001_0107,Edward Lear,1888,,Owl; Owl,False,False,False,False
+birds,primary_or_hard_only_model,json_900002_0755,Emily Dickinson,1863,,,False,True,False,False
+birds,primary_or_hard_only_model,json_900002_0923,Emily Dickinson,1864,,,False,True,False,False
+birds,primary_or_hard_only_model,json_900002_1008,Emily Dickinson,1865,,,False,True,False,False
+birds,primary_or_hard_only_model,json_900036_0029,W. B. Yeats,1927,,,False,True,False,False
+birds,primary_or_hard_only_model,legacy_002904,Thomas Hardy,1914,,,True,True,False,False
+birds,maximum_only_model,json_900006_0078,Robert Louis Stevenson,1918,,,False,False,False,True
+birds,maximum_only_model,json_900008_0015,Robert Louis Stevenson,1887,,,False,False,False,True
+birds,maximum_only_model,json_900019_0061,Edgar Lee Masters,1916,,,False,False,False,True
+birds,maximum_only_model,json_900030_0038,Henry Wadsworth Longfellow,1845,,,False,False,False,True
+birds,maximum_only_model,json_900030_0040,Henry Wadsworth Longfellow,1845,,,False,False,False,True
+birds,weighted_affinity_only_model,json_900017_0168,Edgar Lee Masters,1915,,,False,False,True,True
+birds,weighted_affinity_only_model,json_900030_0420,Henry Wadsworth Longfellow,1878,,,False,False,True,True
+birds,weighted_affinity_only_model,legacy_000042,William Wordsworth,1807,,,False,False,True,True
+birds,weighted_affinity_only_model,legacy_000145,John Keats,1817,,,False,False,True,True
+birds,weighted_affinity_only_model,legacy_000816,William Morris,1858,,,False,False,True,True
+birds,lexical_model_overlap,json_900001_0114,Edward Lear,1888,,birds; birds,False,True,False,False
+birds,lexical_model_overlap,json_900001_0226,Edward Lear,1888,,Birds; Birds; Wing; wing,False,False,False,True
+birds,lexical_model_overlap,json_900001_0271,Edward Lear,1888,,lark; lark,False,True,False,False
+birds,lexical_model_overlap,json_900001_0289,Edward Lear,1888,,dove; wings; Dove,False,True,False,False
+birds,lexical_model_overlap,json_900002_0001,Emily Dickinson,1850,,bird,False,False,False,True
+birds,missed_by_all,json_900001_0001,Edward Lear,1888,,,False,False,False,False
+birds,missed_by_all,json_900001_0002,Edward Lear,1888,,,False,False,False,False
+birds,missed_by_all,json_900001_0003,Edward Lear,1888,,,False,False,False,False
+birds,missed_by_all,json_900001_0004,Edward Lear,1888,,,False,False,False,False
+birds,missed_by_all,json_900001_0005,Edward Lear,1888,,,False,False,False,False
+celestial,lexical_only_no_global_model,json_900001_0042,Edward Lear,1888,,moon,False,False,False,False
+celestial,lexical_only_no_global_model,json_900001_0044,Edward Lear,1888,,moon,False,False,False,False
+celestial,lexical_only_no_global_model,json_900001_0104,Edward Lear,1888,,moon,False,False,False,False
+celestial,lexical_only_no_global_model,json_900001_0204,Edward Lear,1888,,moon,False,False,False,False
+celestial,lexical_only_no_global_model,json_900001_0215,Edward Lear,1888,,stars; moon; moon; moon,False,False,False,False
+celestial,primary_or_hard_only_model,json_900001_0245,Edward Lear,1888,,,False,True,False,False
+celestial,primary_or_hard_only_model,json_900001_0323,Edward Lear,1888,,,False,True,False,False
+celestial,primary_or_hard_only_model,json_900002_0231,Emily Dickinson,1861,,,True,False,False,False
+celestial,primary_or_hard_only_model,json_900002_0259,Emily Dickinson,1861,,,True,True,False,True
+celestial,primary_or_hard_only_model,json_900002_0572,Emily Dickinson,1862,,,True,False,False,False
+celestial,maximum_only_model,json_900002_0094,Emily Dickinson,1859,,,False,False,False,True
+celestial,maximum_only_model,json_900002_0106,Emily Dickinson,1859,,,False,False,False,True
+celestial,maximum_only_model,json_900002_0673,Emily Dickinson,1863,,,False,False,False,True
+celestial,maximum_only_model,json_900002_0757,Emily Dickinson,1863,,,False,False,False,True
+celestial,maximum_only_model,json_900003_0021,Robert Louis Stevenson,1885,,,False,False,False,True
+celestial,weighted_affinity_only_model,json_900002_0194,Emily Dickinson,1860,,,False,False,True,True
+celestial,weighted_affinity_only_model,json_900002_1540,Emily Dickinson,1865,,,False,False,True,True
+celestial,weighted_affinity_only_model,json_900030_0254,Henry Wadsworth Longfellow,1875,,,False,False,True,True
+celestial,weighted_affinity_only_model,json_900031_0015,W. B. Yeats,1899,,,False,False,True,True
+celestial,weighted_affinity_only_model,legacy_000204,"Charlotte, Emily & Anne Brontë",1846,,,False,False,True,True
+celestial,lexical_model_overlap,json_900001_0224,Edward Lear,1888,,moonlight,False,False,False,True
+celestial,lexical_model_overlap,json_900002_0078,Emily Dickinson,1859,,Constellation,True,True,False,True
+celestial,lexical_model_overlap,json_900002_0113,Emily Dickinson,1859,,star; star,True,True,False,True
+celestial,lexical_model_overlap,json_900002_0168,Emily Dickinson,1860,,Stars,True,False,False,False
+celestial,lexical_model_overlap,json_900002_0242,Emily Dickinson,1861,,Stars,True,True,False,False
+celestial,missed_by_all,json_900001_0001,Edward Lear,1888,,,False,False,False,False
+celestial,missed_by_all,json_900001_0002,Edward Lear,1888,,,False,False,False,False
+celestial,missed_by_all,json_900001_0003,Edward Lear,1888,,,False,False,False,False
+celestial,missed_by_all,json_900001_0004,Edward Lear,1888,,,False,False,False,False
+celestial,missed_by_all,json_900001_0005,Edward Lear,1888,,,False,False,False,False
+flowers,lexical_only_no_global_model,json_900001_0154,Edward Lear,1888,,Garden; garden,False,False,False,False
+flowers,lexical_only_no_global_model,json_900001_0169,Edward Lear,1888,,lilies,False,False,False,False
+flowers,lexical_only_no_global_model,json_900001_0225,Edward Lear,1888,,Gardens,False,False,False,False
+flowers,lexical_only_no_global_model,json_900001_0232,Edward Lear,1888,,Rose,False,False,False,False
+flowers,lexical_only_no_global_model,json_900001_0251,Edward Lear,1888,,flowers; gardens,False,False,False,False
+flowers,primary_or_hard_only_model,json_900002_0024,Emily Dickinson,1858,,,True,True,False,False
+flowers,primary_or_hard_only_model,json_900002_0026,Emily Dickinson,1858,,,False,True,False,False
+flowers,primary_or_hard_only_model,json_900002_0082,Emily Dickinson,1859,,,True,True,False,False
+flowers,primary_or_hard_only_model,json_900002_0304,Emily Dickinson,1862,,,False,True,False,False
+flowers,primary_or_hard_only_model,json_900002_0666,Emily Dickinson,1863,,,True,True,False,False
+flowers,maximum_only_model,json_900001_0224,Edward Lear,1888,,,False,False,False,True
+flowers,maximum_only_model,json_900002_0216,Emily Dickinson,1859,,,False,False,False,True
+flowers,maximum_only_model,json_900006_0043,Robert Louis Stevenson,1918,,,False,False,False,True
+flowers,maximum_only_model,json_900007_0034,Robert Louis Stevenson,1896,,,False,False,False,True
+flowers,maximum_only_model,json_900008_0015,Robert Louis Stevenson,1887,,,False,False,False,True
+flowers,weighted_affinity_only_model,json_900002_0083,Emily Dickinson,1859,,,False,False,True,True
+flowers,weighted_affinity_only_model,json_900002_0493,Emily Dickinson,1862,,,False,False,True,True
+flowers,weighted_affinity_only_model,json_900002_1420,Emily Dickinson,1863,,,False,False,True,True
+flowers,weighted_affinity_only_model,json_900006_0040,Robert Louis Stevenson,1918,,,False,False,True,True
+flowers,weighted_affinity_only_model,json_900006_0103,Robert Louis Stevenson,1918,,,False,False,True,True
+flowers,lexical_model_overlap,json_900001_0297,Edward Lear,1888,,lily; Lily,True,True,False,False
+flowers,lexical_model_overlap,json_900002_0001,Emily Dickinson,1850,,flower; flower; flower,False,False,True,True
+flowers,lexical_model_overlap,json_900002_0019,Emily Dickinson,1858,,petal; Rose,False,True,True,True
+flowers,lexical_model_overlap,json_900002_0028,Emily Dickinson,1858,,Daisy; Blooming,False,True,False,False
+flowers,lexical_model_overlap,json_900002_0031,Emily Dickinson,1858,,bloom; blossoms; flower,False,False,False,True
+flowers,missed_by_all,json_900001_0001,Edward Lear,1888,,,False,False,False,False
+flowers,missed_by_all,json_900001_0002,Edward Lear,1888,,,False,False,False,False
+flowers,missed_by_all,json_900001_0003,Edward Lear,1888,,,False,False,False,False
+flowers,missed_by_all,json_900001_0004,Edward Lear,1888,,,False,False,False,False
+flowers,missed_by_all,json_900001_0005,Edward Lear,1888,,,False,False,False,False
+ghosts,lexical_only_no_global_model,json_900001_0218,Edward Lear,1888,,shade; shade,False,False,False,False
+ghosts,lexical_only_no_global_model,json_900001_0224,Edward Lear,1888,,shade,False,False,False,False
+ghosts,lexical_only_no_global_model,json_900002_0001,Emily Dickinson,1850,,spirits,False,False,False,False
+ghosts,lexical_only_no_global_model,json_900002_0020,Emily Dickinson,1858,,phantom,False,False,False,False
+ghosts,lexical_only_no_global_model,json_900002_0075,Emily Dickinson,1859,,ghost,False,False,False,False
+ghosts,primary_or_hard_only_model,json_900002_0051,Emily Dickinson,1858,,,True,False,False,False
+ghosts,primary_or_hard_only_model,json_900002_0127,Emily Dickinson,1859,,,True,True,False,False
+ghosts,primary_or_hard_only_model,json_900002_0158,Emily Dickinson,1860,,,True,True,False,False
+ghosts,primary_or_hard_only_model,json_900002_0289,Emily Dickinson,1861,,,True,True,False,False
+ghosts,primary_or_hard_only_model,json_900002_0389,Emily Dickinson,1862,,,True,True,False,False
+ghosts,maximum_only_model,json_900007_0034,Robert Louis Stevenson,1896,,,False,False,False,True
+ghosts,maximum_only_model,json_900007_0035,Robert Louis Stevenson,1896,,,False,False,False,True
+ghosts,maximum_only_model,json_900007_0044,Robert Louis Stevenson,1896,,,False,False,False,True
+ghosts,maximum_only_model,json_900008_0013,Robert Louis Stevenson,1887,,,False,False,False,True
+ghosts,maximum_only_model,json_900008_0024,Robert Louis Stevenson,1887,,,False,False,False,True
+ghosts,weighted_affinity_only_model,json_900030_0056,Henry Wadsworth Longfellow,1845,,,False,False,True,True
+ghosts,weighted_affinity_only_model,json_900030_0349,Henry Wadsworth Longfellow,1886,,,False,False,True,True
+ghosts,weighted_affinity_only_model,json_900030_0356,Henry Wadsworth Longfellow,1833,,,False,False,True,True
+ghosts,weighted_affinity_only_model,legacy_000046,William Wordsworth,1807,,,False,False,True,True
+ghosts,weighted_affinity_only_model,legacy_000061,William Wordsworth,1807,,,False,False,True,True
+ghosts,lexical_model_overlap,json_900002_0274,Emily Dickinson,1861,,Ghost,True,True,False,False
+ghosts,lexical_model_overlap,json_900002_0670,Emily Dickinson,1863,,Haunted; Ghost; spectre,True,True,False,False
+ghosts,lexical_model_overlap,json_900002_0892,Emily Dickinson,1864,,Ghosts,True,True,False,False
+ghosts,lexical_model_overlap,json_900002_1225,Emily Dickinson,1872,,Spirit,True,False,False,False
+ghosts,lexical_model_overlap,json_900002_1767,Emily Dickinson,1863,,shadows,True,False,False,False
+ghosts,missed_by_all,json_900001_0001,Edward Lear,1888,,,False,False,False,False
+ghosts,missed_by_all,json_900001_0002,Edward Lear,1888,,,False,False,False,False
+ghosts,missed_by_all,json_900001_0003,Edward Lear,1888,,,False,False,False,False
+ghosts,missed_by_all,json_900001_0004,Edward Lear,1888,,,False,False,False,False
+ghosts,missed_by_all,json_900001_0005,Edward Lear,1888,,,False,False,False,False
+maritime,lexical_only_no_global_model,json_900001_0001,Edward Lear,1888,,ocean,False,False,False,False
+maritime,lexical_only_no_global_model,json_900001_0017,Edward Lear,1888,,boat; boat,False,False,False,False
+maritime,lexical_only_no_global_model,json_900001_0074,Edward Lear,1888,,Coast,False,False,False,False
+maritime,lexical_only_no_global_model,json_900001_0127,Edward Lear,1888,,sea,False,False,False,False
+maritime,lexical_only_no_global_model,json_900001_0149,Edward Lear,1888,,sea,False,False,False,False
+maritime,primary_or_hard_only_model,json_900002_0658,Emily Dickinson,1863,,,True,True,False,False
+maritime,primary_or_hard_only_model,json_900002_1086,Emily Dickinson,1866,,,False,True,False,False
+maritime,primary_or_hard_only_model,json_900002_1183,Emily Dickinson,1871,,,False,True,False,False
+maritime,primary_or_hard_only_model,json_900002_1291,Emily Dickinson,1873,,,False,True,False,False
+maritime,primary_or_hard_only_model,json_900002_1322,Emily Dickinson,1874,,,False,True,False,False
+maritime,maximum_only_model,json_900030_0429,Henry Wadsworth Longfellow,1839,,,False,False,False,True
+maritime,maximum_only_model,json_900031_0036,W. B. Yeats,1903,,,False,False,False,True
+maritime,maximum_only_model,legacy_000003,William Wordsworth & Samuel Taylor Coleridge,1798,,,False,False,False,True
+maritime,maximum_only_model,legacy_001628,Thomas Hardy,1901,,,False,False,False,True
+maritime,maximum_only_model,legacy_003064,Rupert Brooke,1915,,,False,False,False,True
+maritime,weighted_affinity_only_model,legacy_000204,"Charlotte, Emily & Anne Brontë",1846,,,False,False,True,True
+maritime,lexical_model_overlap,json_900001_0014,Edward Lear,1888,,sea,True,True,False,False
+maritime,lexical_model_overlap,json_900001_0124,Edward Lear,1888,,sea,True,True,False,False
+maritime,lexical_model_overlap,json_900001_0218,Edward Lear,1888,,sea; sea; sea; sea,True,True,False,False
+maritime,lexical_model_overlap,json_900002_0004,Emily Dickinson,1853,,sea; Sailing; shore; breakers,True,True,True,True
+maritime,lexical_model_overlap,json_900002_0030,Emily Dickinson,1858,,boat; boat; Sailors; boat,True,True,False,False
+maritime,missed_by_all,json_900001_0002,Edward Lear,1888,,,False,False,False,False
+maritime,missed_by_all,json_900001_0003,Edward Lear,1888,,,False,False,False,False
+maritime,missed_by_all,json_900001_0004,Edward Lear,1888,,,False,False,False,False
+maritime,missed_by_all,json_900001_0005,Edward Lear,1888,,,False,False,False,False
+maritime,missed_by_all,json_900001_0006,Edward Lear,1888,,,False,False,False,False
+rivers,lexical_only_no_global_model,json_900001_0004,Edward Lear,1888,,burn; burn,False,False,False,False
+rivers,lexical_only_no_global_model,json_900001_0046,Edward Lear,1888,,Nile,False,False,False,False
+rivers,lexical_only_no_global_model,json_900001_0090,Edward Lear,1888,,Thames,False,False,False,False
+rivers,lexical_only_no_global_model,json_900001_0192,Edward Lear,1888,,Thames; Thames,False,False,False,False
+rivers,lexical_only_no_global_model,json_900001_0226,Edward Lear,1888,,Nile; Nile; river; Nile,False,False,False,False
+rivers,primary_or_hard_only_model,json_900002_0209,Emily Dickinson,1860,,,True,True,False,False
+rivers,primary_or_hard_only_model,json_900002_0460,Emily Dickinson,1862,,,True,True,False,False
+rivers,primary_or_hard_only_model,json_900006_0058,Robert Louis Stevenson,1918,,,False,True,False,False
+rivers,primary_or_hard_only_model,json_900010_0122,Rudyard Kipling,1913,,,False,True,False,False
+rivers,primary_or_hard_only_model,json_900030_0243,Henry Wadsworth Longfellow,1873,,,True,True,False,False
+rivers,maximum_only_model,json_900001_0224,Edward Lear,1888,,,False,False,False,True
+rivers,maximum_only_model,json_900002_0001,Emily Dickinson,1850,,,False,False,False,True
+rivers,maximum_only_model,json_900006_0025,Robert Louis Stevenson,1918,,,False,False,False,True
+rivers,maximum_only_model,json_900006_0040,Robert Louis Stevenson,1918,,,False,False,False,True
+rivers,maximum_only_model,json_900007_0025,Robert Louis Stevenson,1896,,,False,False,False,True
+rivers,weighted_affinity_only_model,json_900006_0103,Robert Louis Stevenson,1918,,,False,False,True,True
+rivers,weighted_affinity_only_model,json_900010_0147,Rudyard Kipling,1913,,,False,False,True,True
+rivers,weighted_affinity_only_model,json_900017_0186,Edgar Lee Masters,1916,,,False,False,True,True
+rivers,weighted_affinity_only_model,json_900030_0058,Henry Wadsworth Longfellow,1845,,,False,False,True,True
+rivers,weighted_affinity_only_model,json_900031_0002,W. B. Yeats,1899,,,False,False,True,True
+rivers,lexical_model_overlap,json_900002_0136,Emily Dickinson,1859,,Brook; brook; brook; rivers,True,True,False,True
+rivers,lexical_model_overlap,json_900002_0212,Emily Dickinson,1860,,Rivers,True,False,False,False
+rivers,lexical_model_overlap,json_900002_0260,Emily Dickinson,1861,,River,False,False,False,True
+rivers,lexical_model_overlap,json_900002_0537,Emily Dickinson,1862,,River; River; River,False,False,False,True
+rivers,lexical_model_overlap,json_900002_1558,Emily Dickinson,1882,,Brook; Brook,True,False,False,True
+rivers,missed_by_all,json_900001_0001,Edward Lear,1888,,,False,False,False,False
+rivers,missed_by_all,json_900001_0002,Edward Lear,1888,,,False,False,False,False
+rivers,missed_by_all,json_900001_0003,Edward Lear,1888,,,False,False,False,False
+rivers,missed_by_all,json_900001_0005,Edward Lear,1888,,,False,False,False,False
+rivers,missed_by_all,json_900001_0006,Edward Lear,1888,,,False,False,False,False

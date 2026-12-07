@@ -1,0 +1,403 @@
+case_id,family,claim_type,claim_index,original_status,status,match_count,offset_candidates,start,end,canonical_excerpt,original_quote,admission,interpretive_support
+P-973516,ghosts,general_evidence,0,unmatched,linebreak_slash_unique,1,3172:3238,3172,3238,"In the third night-watch I heard,
+     Far and low, a spirit-bird;","In the third night-watch I heard, / Far and low, a spirit-bird;",traceable_only,not_assessed
+P-973516,ghosts,function_evidence,0,unmatched,linebreak_slash_unique,1,3172:3238,3172,3238,"In the third night-watch I heard,
+     Far and low, a spirit-bird;","In the third night-watch I heard, / Far and low, a spirit-bird;",traceable_only,not_assessed
+P-973516,ghosts,function_evidence,1,unmatched,linebreak_slash_unique,1,3896:4026,3896,4026,"Well I knew the dreadful signs
+     In the whispers of the pines,
+     In the river roaring loud,
+     In the mutter of the cloud.","Well I knew the dreadful signs / In the whispers of the pines, / In the river roaring loud, / In the mutter of the cloud.",traceable_only,not_assessed
+P-950900,birds,general_evidence,0,exact,exact_unique,1,2123:2147,2123,2147,The dip of the wild-fowl,The dip of the wild-fowl,traceable_only,not_assessed
+P-950900,birds,function_evidence,0,exact,exact_unique,1,2123:2147,2123,2147,The dip of the wild-fowl,The dip of the wild-fowl,traceable_only,not_assessed
+P-461223,maritime,general_evidence,0,exact,exact_unique,1,30:53,30,53,The Sea upon our place—,The Sea upon our place—,traceable_only,not_assessed
+P-461223,maritime,function_evidence,0,exact,exact_unique,1,30:53,30,53,The Sea upon our place—,The Sea upon our place—,traceable_only,not_assessed
+P-762539,celestial,general_evidence,0,whitespace_only_unique,unmatched,0,,,,,That strange light beyond our light,quarantined,not_assessed
+P-762539,celestial,general_evidence,1,exact,exact_unique,1,204:229,204,229,"Her face, to most unknown","Her face, to most unknown",traceable_only,not_assessed
+P-762539,celestial,function_evidence,0,whitespace_only_unique,unmatched,0,,,,,That strange light beyond our light,quarantined,not_assessed
+P-762539,celestial,function_evidence,1,exact,exact_unique,1,204:229,204,229,"Her face, to most unknown","Her face, to most unknown",traceable_only,not_assessed
+P-352387,rivers,general_evidence,0,exact,exact_unique,1,1349:1391,1349,1391,"Lo, where the grassy meadow runs in waves!","Lo, where the grassy meadow runs in waves!",traceable_only,not_assessed
+P-352387,rivers,function_evidence,0,whitespace_only_unique,whitespace_unique,1,1087:1150,1087,1150,"Oh, come and breathe upon the fainting earth
+Coolness and life.","Oh, come and breathe upon the fainting earth Coolness and life.",traceable_only,not_assessed
+P-352387,rivers,function_evidence,1,whitespace_only_unique,whitespace_unique,1,1392:1500,1392,1500,"The deep distressful silence of the scene
+Breaks up with mingling of unnumbered sounds
+And universal motion.",The deep distressful silence of the scene Breaks up with mingling of unnumbered sounds And universal motion.,traceable_only,not_assessed
+P-317329,ghosts,general_evidence,0,unmatched,linebreak_slash_unique,1,2387:2533,2387,2533,"For one fair Vision ever fled
+    Down the waste waters day and night,
+  And still we follow'd where she led,
+    In hope to gain upon her flight.","For one fair Vision ever fled / Down the waste waters day and night, / And still we follow'd where she led, / In hope to gain upon her flight.",traceable_only,not_assessed
+P-317329,ghosts,function_evidence,0,unmatched,linebreak_slash_unique,1,2387:2533,2387,2533,"For one fair Vision ever fled
+    Down the waste waters day and night,
+  And still we follow'd where she led,
+    In hope to gain upon her flight.","For one fair Vision ever fled / Down the waste waters day and night, / And still we follow'd where she led, / In hope to gain upon her flight.",traceable_only,not_assessed
+P-317329,ghosts,function_evidence,1,unmatched,linebreak_slash_unique,1,2536:2601,2536,2601,"Her face was evermore unseen,
+    And fixt upon the far sea-line;","Her face was evermore unseen, / And fixt upon the far sea-line;",traceable_only,not_assessed
+P-960542,celestial,general_evidence,0,exact,exact_unique,1,197:234,197,234,Like the long years of blest Eternity,Like the long years of blest Eternity,traceable_only,not_assessed
+P-960542,celestial,general_evidence,1,exact,exact_unique,1,1084:1116,1084,1116,The very idol of its portraiture,The very idol of its portraiture,traceable_only,not_assessed
+P-960542,celestial,general_evidence,2,exact,exact_unique,1,3768:3795,3768,3795,The violet dies not till it,The violet dies not till it,traceable_only,not_assessed
+P-960542,celestial,function_evidence,0,unmatched,unmatched,0,,,,,All gems that make the earth's dark bosom gay.,quarantined,not_assessed
+P-960542,celestial,function_evidence,1,whitespace_only_unique,whitespace_unique,1,2887:2939,2887,2939,"You are hastening to a marriage-bed;
+I to the grave!",You are hastening to a marriage-bed; I to the grave!,traceable_only,not_assessed
+P-576606,birds,general_evidence,0,whitespace_only_unique,whitespace_unique,1,891:988,891,988,"The bell is sounding and the children pass,
+    Frog-leaping, skipping, shouting, laughing shrill","The bell is sounding and the children pass, Frog-leaping, skipping, shouting, laughing shrill",traceable_only,not_assessed
+P-576606,birds,function_evidence,0,whitespace_only_unique,whitespace_unique,1,891:988,891,988,"The bell is sounding and the children pass,
+    Frog-leaping, skipping, shouting, laughing shrill","The bell is sounding and the children pass, Frog-leaping, skipping, shouting, laughing shrill",traceable_only,not_assessed
+P-707528,rivers,general_evidence,0,exact,exact_unique,1,1022:1081,1022,1081,Evenly lightly rising and falling while the steps keep time,Evenly lightly rising and falling while the steps keep time,traceable_only,not_assessed
+P-707528,rivers,function_evidence,0,whitespace_only_unique,whitespace_unique,1,1229:1322,1229,1322,"Leave me your pulses of rage-bequeath them to me-fill me with
+            currents convulsive",Leave me your pulses of rage-bequeath them to me-fill me with currents convulsive,traceable_only,not_assessed
+P-672888,birds,general_evidence,0,unmatched,linebreak_slash_unique,1,636:726,636,726,"I hear a whisper’d call
+    In every breeze that stirs the leaf and bids the blossom fall.",I hear a whisper’d call / In every breeze that stirs the leaf and bids the blossom fall.,traceable_only,not_assessed
+P-672888,birds,function_evidence,0,unmatched,linebreak_slash_unique,1,636:726,636,726,"I hear a whisper’d call
+    In every breeze that stirs the leaf and bids the blossom fall.",I hear a whisper’d call / In every breeze that stirs the leaf and bids the blossom fall.,traceable_only,not_assessed
+P-745528,birds,function_evidence,0,exact,exact_unique,1,95:152,95,152,"Nightingales hold the wood, and fragrance loads the dark.","Nightingales hold the wood, and fragrance loads the dark.",traceable_only,not_assessed
+P-622945,rivers,general_evidence,0,exact,exact_unique,1,782:817,782,817,"As dew beneath the wind of morning,","As dew beneath the wind of morning,",traceable_only,not_assessed
+P-622945,rivers,general_evidence,1,exact,exact_unique,1,818:852,818,852,"As the sea which whirlwinds waken,","As the sea which whirlwinds waken,",traceable_only,not_assessed
+P-622945,rivers,function_evidence,0,whitespace_only_unique,whitespace_unique,1,782:852,782,852,"As dew beneath the wind of morning,
+As the sea which whirlwinds waken,","As dew beneath the wind of morning, As the sea which whirlwinds waken,",traceable_only,not_assessed
+P-148211,maritime,general_evidence,0,unmatched,linebreak_slash_unique,1,2467:2540,2467,2540,"The sound of the hollow sea's release
+From stormy tumult to starry peace;",The sound of the hollow sea's release / From stormy tumult to starry peace;,traceable_only,not_assessed
+P-148211,maritime,function_evidence,0,unmatched,linebreak_slash_unique,1,2467:2540,2467,2540,"The sound of the hollow sea's release
+From stormy tumult to starry peace;",The sound of the hollow sea's release / From stormy tumult to starry peace;,traceable_only,not_assessed
+P-807355,ghosts,general_evidence,0,exact,exact_unique,1,485:511,485,511,We are two ghosts that go;,We are two ghosts that go;,traceable_only,not_assessed
+P-807355,ghosts,function_evidence,0,exact,exact_unique,1,485:511,485,511,We are two ghosts that go;,We are two ghosts that go;,traceable_only,not_assessed
+P-807355,ghosts,function_evidence,1,unmatched,unmatched,0,,,,,"We are two shades of a thing that died, Once in the long ago.",quarantined,not_assessed
+P-755860,maritime,general_evidence,0,unmatched,unmatched,0,,,,,"By sea and land, o'er many a rood:",quarantined,not_assessed
+P-755860,maritime,function_evidence,0,unmatched,unmatched,0,,,,,"By sea and land, o'er many a rood:",quarantined,not_assessed
+P-121992,ghosts,general_evidence,0,whitespace_only_unique,whitespace_unique,1,717:819,717,819,"“Dead in Samoa.” ... Cry your cries,
+    O city of the golden dome,
+    Under the gray Atlantic skies!","“Dead in Samoa.” ... Cry your cries, O city of the golden dome, Under the gray Atlantic skies!",traceable_only,not_assessed
+P-121992,ghosts,general_evidence,1,whitespace_only_unique,whitespace_unique,1,1150:1400,1150,1400,"And there where time will set no mark
+    For his irrevocable rest,
+    Under the spacious melting dark,
+
+    With all the nomad tented stars
+    About him, they have laid him down
+    Above the crumbling of the sea,
+    Beyond the turmoil of renown.","And there where time will set no mark For his irrevocable rest, Under the spacious melting dark, With all the nomad tented stars About him, they have laid him down Above the crumbling of the sea, Beyond the turmoil of renown.",traceable_only,not_assessed
+P-121992,ghosts,function_evidence,0,whitespace_only_unique,whitespace_unique,1,717:819,717,819,"“Dead in Samoa.” ... Cry your cries,
+    O city of the golden dome,
+    Under the gray Atlantic skies!","“Dead in Samoa.” ... Cry your cries, O city of the golden dome, Under the gray Atlantic skies!",traceable_only,not_assessed
+P-121992,ghosts,function_evidence,1,whitespace_only_unique,whitespace_unique,1,1150:1400,1150,1400,"And there where time will set no mark
+    For his irrevocable rest,
+    Under the spacious melting dark,
+
+    With all the nomad tented stars
+    About him, they have laid him down
+    Above the crumbling of the sea,
+    Beyond the turmoil of renown.","And there where time will set no mark For his irrevocable rest, Under the spacious melting dark, With all the nomad tented stars About him, they have laid him down Above the crumbling of the sea, Beyond the turmoil of renown.",traceable_only,not_assessed
+P-665140,rivers,general_evidence,0,exact,exact_unique,1,1527:1563,1527,1563,"And the slow river, quiet as a pool!","And the slow river, quiet as a pool!",traceable_only,not_assessed
+P-665140,rivers,function_evidence,0,whitespace_only_unique,whitespace_unique,1,566:661,566,661,"The ripples quiver at the prow,
+And all the long reflections shake
+Unsteadily beneath the lake.","The ripples quiver at the prow, And all the long reflections shake Unsteadily beneath the lake.",traceable_only,not_assessed
+P-665140,rivers,function_evidence,1,exact,exact_unique,1,1564:1596,1564,1596,And thou and I--and thou and I--,And thou and I--and thou and I--,traceable_only,not_assessed
+P-523586,ghosts,general_evidence,0,unmatched,linebreak_slash_unique,1,5402:5632,5402,5632,"One dreary night when Winter’s icy breath
+         Half petrified the scene, when not a star
+         Gleam’d o’er the black infinity of space,
+         Sudden, the HERMIT started from his couch
+         Fear-struck and trembling!","One dreary night when Winter’s icy breath / Half petrified the scene, when not a star / Gleam’d o’er the black infinity of space, / Sudden, the HERMIT started from his couch / Fear-struck and trembling!",traceable_only,not_assessed
+P-523586,ghosts,function_evidence,0,unmatched,linebreak_slash_unique,1,5402:5632,5402,5632,"One dreary night when Winter’s icy breath
+         Half petrified the scene, when not a star
+         Gleam’d o’er the black infinity of space,
+         Sudden, the HERMIT started from his couch
+         Fear-struck and trembling!","One dreary night when Winter’s icy breath / Half petrified the scene, when not a star / Gleam’d o’er the black infinity of space, / Sudden, the HERMIT started from his couch / Fear-struck and trembling!",traceable_only,not_assessed
+P-523586,ghosts,function_evidence,1,unmatched,linebreak_slash_unique,1,6494:6677,6494,6677,"Like the pale Image of Despair he sat,
+         The cold drops pacing down his hollow cheek,
+         When a deep groan assail’d his startled ear,
+         And rous’d him into action.","Like the pale Image of Despair he sat, / The cold drops pacing down his hollow cheek, / When a deep groan assail’d his startled ear, / And rous’d him into action.",traceable_only,not_assessed
+P-752662,celestial,general_evidence,0,unmatched,linebreak_slash_unique,1,779:860,779,860,"Though here and there a thread of gray
+     Steals through them like a lunar ray.",Though here and there a thread of gray / Steals through them like a lunar ray.,traceable_only,not_assessed
+P-752662,celestial,general_evidence,1,unmatched,linebreak_slash_unique,1,1198:1278,1198,1278,"In the white courts beyond the stars
+     The noblest brow is seamed with scars;",In the white courts beyond the stars / The noblest brow is seamed with scars;,traceable_only,not_assessed
+P-752662,celestial,function_evidence,0,unmatched,linebreak_slash_unique,1,779:860,779,860,"Though here and there a thread of gray
+     Steals through them like a lunar ray.",Though here and there a thread of gray / Steals through them like a lunar ray.,traceable_only,not_assessed
+P-752662,celestial,function_evidence,1,unmatched,linebreak_slash_unique,1,1198:1278,1198,1278,"In the white courts beyond the stars
+     The noblest brow is seamed with scars;",In the white courts beyond the stars / The noblest brow is seamed with scars;,traceable_only,not_assessed
+P-865934,birds,general_evidence,0,unmatched,linebreak_slash_unique,1,505:572,505,572,"The whispering waves were half asleep,
+The clouds were gone to play","The whispering waves were half asleep, / The clouds were gone to play",traceable_only,not_assessed
+P-865934,birds,general_evidence,1,unmatched,linebreak_slash_unique,1,1459:1550,1459,1550,"The breath of peace we drew
+With its soft motion made not less
+The calm that round us grew.",The breath of peace we drew / With its soft motion made not less / The calm that round us grew.,traceable_only,not_assessed
+P-865934,birds,function_evidence,0,unmatched,linebreak_slash_unique,1,1459:1550,1459,1550,"The breath of peace we drew
+With its soft motion made not less
+The calm that round us grew.",The breath of peace we drew / With its soft motion made not less / The calm that round us grew.,traceable_only,not_assessed
+P-865934,birds,function_evidence,1,unmatched,unmatched,0,,,,,"The lovely forests grew, / As in the upper air",quarantined,not_assessed
+P-636826,celestial,general_evidence,0,unmatched,linebreak_slash_unique,1,865:941,865,941,"What evil and infirm perversity
+Had been at work with him to bring him back?",What evil and infirm perversity / Had been at work with him to bring him back?,traceable_only,not_assessed
+P-636826,celestial,general_evidence,1,exact,exact_unique,1,2312:2356,2312,2356,"Though you are silent, what you say is true.","Though you are silent, what you say is true.",traceable_only,not_assessed
+P-636826,celestial,function_evidence,0,exact,exact_unique,1,2312:2356,2312,2356,"Though you are silent, what you say is true.","Though you are silent, what you say is true.",traceable_only,not_assessed
+P-636826,celestial,function_evidence,1,unmatched,linebreak_slash_unique,1,865:941,865,941,"What evil and infirm perversity
+Had been at work with him to bring him back?",What evil and infirm perversity / Had been at work with him to bring him back?,traceable_only,not_assessed
+P-590108,rivers,general_evidence,0,exact,exact_unique,1,256:299,256,299,"And voiceless as a rivulet frost-congealed,","And voiceless as a rivulet frost-congealed,",traceable_only,not_assessed
+P-590108,rivers,function_evidence,0,exact,exact_unique,1,302:337,302,337,My admiration for thy verse divine.,My admiration for thy verse divine.,traceable_only,not_assessed
+P-720183,rivers,general_evidence,0,unmatched,unmatched,0,,,,,"Our boat is asleep on Serchio's stream,",quarantined,not_assessed
+P-720183,rivers,general_evidence,1,unmatched,linebreak_slash_unique,1,4783:4895,4783,4895,"The Serchio, twisting forth                                          
+Between the marble barriers which it clove","The Serchio, twisting forth / Between the marble barriers which it clove",traceable_only,not_assessed
+P-720183,rivers,function_evidence,0,unmatched,linebreak_slash_unique,1,4549:4612,4549,4612,"Swift as fire, tempestuously
+It sweeps into the affrighted sea;","Swift as fire, tempestuously / It sweeps into the affrighted sea;",traceable_only,not_assessed
+P-720183,rivers,function_evidence,1,unmatched,linebreak_slash_unique,1,4941:5014,4941,5014,"The wave that died the death which lovers love,
+Living in what it sought;","The wave that died the death which lovers love, / Living in what it sought;",traceable_only,not_assessed
+P-555020,celestial,general_evidence,0,whitespace_only_unique,whitespace_unique,1,730:880,730,880,"Once again the night dropped round them—night so holy and so calm
+    That the moonbeams hushed the spirit, like the sound of prayer or
+        psalm.","Once again the night dropped round them—night so holy and so calm That the moonbeams hushed the spirit, like the sound of prayer or psalm.",traceable_only,not_assessed
+P-555020,celestial,general_evidence,1,whitespace_only_unique,whitespace_unique,1,1571:1691,1571,1691,"Midnight came with ebon garments and a diadem of stars,
+    While right upward in the zenith hung the fiery planet Mars.","Midnight came with ebon garments and a diadem of stars, While right upward in the zenith hung the fiery planet Mars.",traceable_only,not_assessed
+P-555020,celestial,function_evidence,0,unmatched,unmatched,0,,,,,"For their saintly hearts yearned o'er it in that hour of sorest need, And they felt that Death was holy and it sanctified the deed.",quarantined,not_assessed
+P-555020,celestial,function_evidence,1,unmatched,unmatched,0,,,,,"And the moonbeams hushed the spirit, like the sound of prayer or psalm.",quarantined,not_assessed
+P-465745,maritime,general_evidence,0,whitespace_only_unique,whitespace_unique,1,2048:2155,2048,2155,"Dreadfully staring
+Thro' muddy impurity,
+As when with the daring
+Last look of despairing
+Fix'd on futurity.","Dreadfully staring Thro' muddy impurity, As when with the daring Last look of despairing Fix'd on futurity.",traceable_only,not_assessed
+P-465745,maritime,general_evidence,1,whitespace_only_unique,whitespace_unique,1,2157:2250,2157,2250,"Perishing gloomily,
+Spurr'd by contumely,
+Cold inhumanity,
+Burning insanity,
+Into her rest.--","Perishing gloomily, Spurr'd by contumely, Cold inhumanity, Burning insanity, Into her rest.--",traceable_only,not_assessed
+P-465745,maritime,function_evidence,0,whitespace_only_unique,whitespace_unique,1,1540:1648,1540,1648,"Mad from life's history,
+Glad to death's mystery,
+Swit to be hurl'd--
+Any where, any where
+Out of the world!","Mad from life's history, Glad to death's mystery, Swit to be hurl'd-- Any where, any where Out of the world!",traceable_only,not_assessed
+P-465745,maritime,function_evidence,1,whitespace_only_unique,whitespace_unique,1,1650:1716,1650,1716,"In she plunged boldly,
+No matter how coldly
+The rough river ran,--","In she plunged boldly, No matter how coldly The rough river ran,--",traceable_only,not_assessed
+P-122053,maritime,general_evidence,0,exact,exact_unique,1,339:380,339,380,That your look may light a waste of years,That your look may light a waste of years,traceable_only,not_assessed
+P-122053,maritime,function_evidence,0,exact,exact_unique,1,339:380,339,380,That your look may light a waste of years,That your look may light a waste of years,traceable_only,not_assessed
+P-570812,ghosts,general_evidence,0,whitespace_only_unique,whitespace_unique,1,1855:1957,1855,1957,"Years prophetical! the space ahead as I walk, as I vainly try to
+      pierce it, is full of phantoms,","Years prophetical! the space ahead as I walk, as I vainly try to pierce it, is full of phantoms,",traceable_only,not_assessed
+P-570812,ghosts,function_evidence,0,whitespace_only_unique,whitespace_unique,1,1855:1957,1855,1957,"Years prophetical! the space ahead as I walk, as I vainly try to
+      pierce it, is full of phantoms,","Years prophetical! the space ahead as I walk, as I vainly try to pierce it, is full of phantoms,",traceable_only,not_assessed
+P-759863,birds,general_evidence,0,exact,exact_unique,1,299:358,299,358,"Look at my face, toil-furrowed; look at my calloused hands;","Look at my face, toil-furrowed; look at my calloused hands;",traceable_only,not_assessed
+P-759863,birds,function_evidence,0,exact,exact_unique,1,299:358,299,358,"Look at my face, toil-furrowed; look at my calloused hands;","Look at my face, toil-furrowed; look at my calloused hands;",traceable_only,not_assessed
+P-645112,celestial,general_evidence,0,unmatched,linebreak_slash_unique,1,330:441,330,441,"I sing one way like the west wind through thee,
+         With my whole heart, and hear thy sweet strings chime.","I sing one way like the west wind through thee, / With my whole heart, and hear thy sweet strings chime.",traceable_only,not_assessed
+P-645112,celestial,function_evidence,0,unmatched,linebreak_slash_unique,1,330:441,330,441,"I sing one way like the west wind through thee,
+         With my whole heart, and hear thy sweet strings chime.","I sing one way like the west wind through thee, / With my whole heart, and hear thy sweet strings chime.",traceable_only,not_assessed
+P-586491,ghosts,general_evidence,0,exact,exact_ambiguous,3,301:323;614:636;905:927,,,,He never smiled again!,quarantined,not_assessed
+P-586491,ghosts,function_evidence,0,exact,exact_ambiguous,3,301:323;614:636;905:927,,,,He never smiled again!,quarantined,not_assessed
+P-419138,maritime,general_evidence,0,exact,exact_unique,1,406:443,406,443,"Under the sea, her beams within abide","Under the sea, her beams within abide",traceable_only,not_assessed
+P-419138,maritime,general_evidence,1,unmatched,linebreak_slash_unique,1,561:682,561,682,"And having yoked to her immortal car
+The beam-invested steeds whose necks on high
+Curve back, she drives to a remoter sky","And having yoked to her immortal car / The beam-invested steeds whose necks on high / Curve back, she drives to a remoter sky",traceable_only,not_assessed
+P-419138,maritime,function_evidence,0,unmatched,linebreak_slash_unique,1,598:682,598,682,"The beam-invested steeds whose necks on high
+Curve back, she drives to a remoter sky","The beam-invested steeds whose necks on high / Curve back, she drives to a remoter sky",traceable_only,not_assessed
+P-419138,maritime,function_evidence,1,exact,exact_unique,1,1086:1125,1086,1125,"Among the Gods, whose lives eternal are","Among the Gods, whose lives eternal are",traceable_only,not_assessed
+P-327830,celestial,general_evidence,0,unmatched,linebreak_slash_unique,1,269:329,269,329,"From Sinai's cloud of darkness
+    The vivid lightnings play",From Sinai's cloud of darkness / The vivid lightnings play,traceable_only,not_assessed
+P-327830,celestial,general_evidence,1,unmatched,linebreak_slash_unique,1,786:843,786,843,"The boundless might of Heaven
+    Its law in mercy furled",The boundless might of Heaven / Its law in mercy furled,traceable_only,not_assessed
+P-327830,celestial,general_evidence,2,unmatched,linebreak_slash_unique,1,1216:1273,1216,1273,"And Calvary's light inspire us
+    The love of God to win",And Calvary's light inspire us / The love of God to win,traceable_only,not_assessed
+P-327830,celestial,function_evidence,0,unmatched,linebreak_slash_unique,1,786:843,786,843,"The boundless might of Heaven
+    Its law in mercy furled",The boundless might of Heaven / Its law in mercy furled,traceable_only,not_assessed
+P-327830,celestial,function_evidence,1,unmatched,unmatched,0,,,,,To ransom / The earth from utter loss,quarantined,not_assessed
+P-284158,birds,general_evidence,0,unmatched,linebreak_slash_unique,1,650:763,650,763,"He wrote for certain papers, which, as everybody knows,
+Is worse than serving in a shop or scaring off the crows.","He wrote for certain papers, which, as everybody knows, / Is worse than serving in a shop or scaring off the crows.",traceable_only,not_assessed
+P-284158,birds,function_evidence,0,unmatched,linebreak_slash_unique,1,765:890,765,890,"He praised her “queenly beauty” first; and, later on, he hinted
+At the “vastness of her intellect” with compliment unstinted.","He praised her “queenly beauty” first; and, later on, he hinted / At the “vastness of her intellect” with compliment unstinted.",traceable_only,not_assessed
+P-284158,birds,function_evidence,1,unmatched,linebreak_slash_unique,1,1466:1692,1466,1692,"Ulysses went a-riding, and they talked of love and flowers;
+Ulysses went a-calling, and he called for several hours;
+Ulysses went a-waltzing, and Delilah helped him dance—
+Ulysses let the waltzes go, and waited for his chance.","Ulysses went a-riding, and they talked of love and flowers; / Ulysses went a-calling, and he called for several hours; / Ulysses went a-waltzing, and Delilah helped him dance— / Ulysses let the waltzes go, and waited for his chance.",traceable_only,not_assessed
+P-569944,maritime,general_evidence,0,unmatched,linebreak_slash_unique,1,917:976,917,976,"A sound is on the breeze,
+    A murmur as of swelling seas!","A sound is on the breeze, / A murmur as of swelling seas!",traceable_only,not_assessed
+P-569944,maritime,function_evidence,0,unmatched,unmatched,0,,,,,The Saxon on his way! / A conqueror’s chain to bear?,quarantined,not_assessed
+P-905581,celestial,general_evidence,0,unmatched,linebreak_slash_unique,1,1425:1505,1425,1505,"Under the shade perpetual, that never
+  Ray of the sun lets in, nor of the moon.","Under the shade perpetual, that never / Ray of the sun lets in, nor of the moon.",traceable_only,not_assessed
+P-905581,celestial,function_evidence,0,unmatched,linebreak_slash_unique,1,1425:1505,1425,1505,"Under the shade perpetual, that never
+  Ray of the sun lets in, nor of the moon.","Under the shade perpetual, that never / Ray of the sun lets in, nor of the moon.",traceable_only,not_assessed
+P-734254,birds,general_evidence,0,unmatched,linebreak_slash_unique,1,81:145,81,145,"Like the sweetheart of the sun,
+Who many a glowing kiss had won.","Like the sweetheart of the sun, / Who many a glowing kiss had won.",traceable_only,not_assessed
+P-734254,birds,function_evidence,0,unmatched,linebreak_slash_unique,1,81:145,81,145,"Like the sweetheart of the sun,
+Who many a glowing kiss had won.","Like the sweetheart of the sun, / Who many a glowing kiss had won.",traceable_only,not_assessed
+P-273723,maritime,general_evidence,0,exact,exact_unique,1,1281:1334,1281,1334,"From the far heights a voice cries, “Come up higher!”","From the far heights a voice cries, “Come up higher!”",traceable_only,not_assessed
+P-273723,maritime,function_evidence,0,exact,exact_unique,1,1281:1334,1281,1334,"From the far heights a voice cries, “Come up higher!”","From the far heights a voice cries, “Come up higher!”",traceable_only,not_assessed
+P-594881,rivers,general_evidence,0,unmatched,unmatched,0,,,,,And the ears of the horse went sinking away in the hollow night...,quarantined,not_assessed
+P-594881,rivers,function_evidence,0,unmatched,unmatched,0,,,,,And the ears of the horse went sinking away in the hollow night...,quarantined,not_assessed
+P-594881,rivers,function_evidence,1,unmatched,unmatched,0,,,,,"And I rode away on the surges, where, high as the saddle bow, Fled foam underneath me, and round me, a wandering and milky smoke.",quarantined,not_assessed
+P-117738,birds,general_evidence,0,exact,exact_unique,1,121:153,121,153,Sitting a Bough like a Brigadier,Sitting a Bough like a Brigadier,traceable_only,not_assessed
+P-117738,birds,function_evidence,0,exact,exact_unique,1,121:153,121,153,Sitting a Bough like a Brigadier,Sitting a Bough like a Brigadier,traceable_only,not_assessed
+P-633594,rivers,general_evidence,0,exact,exact_unique,1,70:100,70,100,Lie the lands I'll never see--,Lie the lands I'll never see--,traceable_only,not_assessed
+P-633594,rivers,function_evidence,0,exact,exact_unique,1,70:100,70,100,Lie the lands I'll never see--,Lie the lands I'll never see--,traceable_only,not_assessed
+P-140916,maritime,general_evidence,0,unmatched,unmatched,0,,,,,"And I hear them in the driving storm,",quarantined,not_assessed
+P-140916,maritime,general_evidence,1,unmatched,linebreak_slash_unique,1,333:408,333,408,"And oh, to be with that ship
+      That I watch through the blinding brine!","And oh, to be with that ship / That I watch through the blinding brine!",traceable_only,not_assessed
+P-140916,maritime,function_evidence,0,unmatched,unmatched,0,,,,,"And I hear them in the driving storm,",quarantined,not_assessed
+P-140916,maritime,function_evidence,1,unmatched,linebreak_slash_unique,1,333:408,333,408,"And oh, to be with that ship
+      That I watch through the blinding brine!","And oh, to be with that ship / That I watch through the blinding brine!",traceable_only,not_assessed
+P-530306,ghosts,general_evidence,0,exact,exact_unique,1,482:524,482,524,Of the look of a room on returning thence.,Of the look of a room on returning thence.,traceable_only,not_assessed
+P-530306,ghosts,function_evidence,0,exact,exact_unique,1,482:524,482,524,Of the look of a room on returning thence.,Of the look of a room on returning thence.,traceable_only,not_assessed
+P-741611,birds,general_evidence,0,exact,exact_unique,1,1242:1262,1242,1262,Most like a sea-fowl,Most like a sea-fowl,traceable_only,not_assessed
+P-741611,birds,function_evidence,0,exact,exact_unique,1,1242:1262,1242,1262,Most like a sea-fowl,Most like a sea-fowl,traceable_only,not_assessed
+P-216551,maritime,general_evidence,0,unmatched,unmatched,0,,,,,Thou'rt gone as a dewdrop is swept from the bough:,quarantined,not_assessed
+P-216551,maritime,function_evidence,0,unmatched,unmatched,0,,,,,"Thou'rt gone from us, bright one!--that _thou_ shouldst die, / And life be left to the butterfly!",quarantined,not_assessed
+P-781594,ghosts,general_evidence,0,unmatched,linebreak_slash_unique,1,2909:3039,2909,3039,"And as I paused beneath the arch I saw
+   Their moonlit figures—slow, as in surprise—
+   Descend the slope, and vanish on the haw.","And as I paused beneath the arch I saw / Their moonlit figures—slow, as in surprise— / Descend the slope, and vanish on the haw.",traceable_only,not_assessed
+P-781594,ghosts,function_evidence,0,unmatched,linebreak_slash_unique,1,2909:3039,2909,3039,"And as I paused beneath the arch I saw
+   Their moonlit figures—slow, as in surprise—
+   Descend the slope, and vanish on the haw.","And as I paused beneath the arch I saw / Their moonlit figures—slow, as in surprise— / Descend the slope, and vanish on the haw.",traceable_only,not_assessed
+P-781594,ghosts,function_evidence,1,unmatched,linebreak_slash_unique,1,1466:1555,1466,1555,"At once she flung her faint form shieldingly
+   On his, against the vengeance of my vows;","At once she flung her faint form shieldingly / On his, against the vengeance of my vows;",traceable_only,not_assessed
+P-831302,ghosts,general_evidence,0,unmatched,unmatched,0,,,,,"Still their music wanders--till the dying / Hears them pass, as on a spirit's wing:",quarantined,not_assessed
+P-831302,ghosts,function_evidence,0,unmatched,unmatched,0,,,,,"Still their music wanders--till the dying / Hears them pass, as on a spirit's wing:",quarantined,not_assessed
+P-634792,ghosts,general_evidence,0,exact,exact_unique,1,95:138,95,138,Ethereal Guest at e’en an Outcast’s Pillow—,Ethereal Guest at e’en an Outcast’s Pillow—,traceable_only,not_assessed
+P-634792,ghosts,function_evidence,0,exact,exact_unique,1,95:138,95,138,Ethereal Guest at e’en an Outcast’s Pillow—,Ethereal Guest at e’en an Outcast’s Pillow—,traceable_only,not_assessed
+P-504177,rivers,general_evidence,0,unmatched,linebreak_slash_unique,1,5297:5482,5297,5482,"And there, close-pressed again within her own,
+Quivered his cold thin fingers. And, ah! yes,
+There were the words, those dying words again,
+And hers that answered when she promised him.","And there, close-pressed again within her own, / Quivered his cold thin fingers. And, ah! yes, / There were the words, those dying words again, / And hers that answered when she promised him.",traceable_only,not_assessed
+P-504177,rivers,function_evidence,0,unmatched,linebreak_slash_unique,1,5297:5482,5297,5482,"And there, close-pressed again within her own,
+Quivered his cold thin fingers. And, ah! yes,
+There were the words, those dying words again,
+And hers that answered when she promised him.","And there, close-pressed again within her own, / Quivered his cold thin fingers. And, ah! yes, / There were the words, those dying words again, / And hers that answered when she promised him.",traceable_only,not_assessed
+P-591020,rivers,general_evidence,0,unmatched,unmatched,0,,,,,"A mountain islet pointed and peak'd; Waves on a diamond shingle dash, Cataract brooks to the ocean run...",quarantined,not_assessed
+P-591020,rivers,function_evidence,0,unmatched,unmatched,0,,,,,"A mountain islet pointed and peak'd; Waves on a diamond shingle dash, Cataract brooks to the ocean run...",quarantined,not_assessed
+P-591020,rivers,function_evidence,1,unmatched,unmatched,0,,,,,"And a worm is there in the lonely wood, That pierces the liver and blackens the blood...",quarantined,not_assessed
+P-495391,maritime,general_evidence,0,unmatched,linebreak_slash_unique,1,925:1045,925,1045,"Even as the snow, among the living rafters
+  Upon the back of Italy, congeals,
+  Blown on and beaten by Sclavonian winds","Even as the snow, among the living rafters / Upon the back of Italy, congeals, / Blown on and beaten by Sclavonian winds",traceable_only,not_assessed
+P-495391,maritime,function_evidence,0,unmatched,linebreak_slash_unique,1,925:1045,925,1045,"Even as the snow, among the living rafters
+  Upon the back of Italy, congeals,
+  Blown on and beaten by Sclavonian winds","Even as the snow, among the living rafters / Upon the back of Italy, congeals, / Blown on and beaten by Sclavonian winds",traceable_only,not_assessed
+P-720710,maritime,general_evidence,0,exact,exact_unique,1,5483:5534,5483,5534,The breakers rolled on her beam with ruinous shock;,The breakers rolled on her beam with ruinous shock;,traceable_only,not_assessed
+P-720710,maritime,function_evidence,0,exact,exact_unique,1,5483:5534,5483,5534,The breakers rolled on her beam with ruinous shock;,The breakers rolled on her beam with ruinous shock;,traceable_only,not_assessed
+P-720710,maritime,function_evidence,1,exact,exact_unique,1,14046:14084,14046,14084,"Our King back, oh, upon English souls!","Our King back, oh, upon English souls!",traceable_only,not_assessed
+P-256061,ghosts,general_evidence,0,unmatched,unmatched,0,,,,,"And the Sensitive Plant was the earliest upgathered into the bosom of rest; A sweet child weary of its delight, The feeblest and yet the favourite, Cradled within the embrace of Night.",quarantined,not_assessed
+P-256061,ghosts,function_evidence,0,unmatched,unmatched,0,,,,,"And the Sensitive Plant was the earliest upgathered into the bosom of rest; A sweet child weary of its delight, The feeblest and yet the favourite, Cradled within the embrace of Night.",quarantined,not_assessed
+P-256061,ghosts,function_evidence,1,unmatched,unmatched,0,,,,,"And the unseen clouds of the dew, which lie Like fire in the flowers till the sun rides high, Then wander like spirits among the spheres, Each cloud faint with the fragrance it bears;",quarantined,not_assessed
+P-571302,rivers,general_evidence,0,exact,exact_ambiguous,2,265:274;816:825,,,,the grass,quarantined,not_assessed
+P-571302,rivers,function_evidence,0,exact,exact_unique,1,40:55,40,55,the setting sun,the setting sun,traceable_only,not_assessed
+P-535119,celestial,general_evidence,0,exact,exact_unique,1,99:120,99,120,"A harbour and a hold,","A harbour and a hold,",traceable_only,not_assessed
+P-535119,celestial,general_evidence,1,unmatched,unmatched,0,,,,,"""And lovely as a Lapland night,""",quarantined,not_assessed
+P-535119,celestial,function_evidence,0,unmatched,unmatched,0,,,,,"""A light to young and old.""",quarantined,not_assessed
+P-535119,celestial,function_evidence,1,unmatched,unmatched,0,,,,,"""And lovely as a Lapland night,""",quarantined,not_assessed
+P-605283,maritime,general_evidence,0,exact,exact_unique,1,330:368,330,368,It founds the Homes and decks the Days,It founds the Homes and decks the Days,traceable_only,not_assessed
+P-605283,maritime,function_evidence,0,exact,exact_unique,1,330:368,330,368,It founds the Homes and decks the Days,It founds the Homes and decks the Days,traceable_only,not_assessed
+P-921644,maritime,general_evidence,0,exact,exact_unique,1,144:161,144,161,even lovers drown,even lovers drown,traceable_only,not_assessed
+P-921644,maritime,function_evidence,0,exact,exact_unique,1,144:161,144,161,even lovers drown,even lovers drown,traceable_only,not_assessed
+P-761966,rivers,general_evidence,0,exact,exact_unique,1,343:401,343,401,"Fair was the crown to behold, and beauty its poorest part—","Fair was the crown to behold, and beauty its poorest part—",traceable_only,not_assessed
+P-761966,rivers,general_evidence,1,exact,exact_unique,1,532:602,532,602,And the queen that we call to mind sleeps with the brave and the just;,And the queen that we call to mind sleeps with the brave and the just;,traceable_only,not_assessed
+P-761966,rivers,function_evidence,0,exact,exact_unique,1,182:216,182,216,crowned her himself with the crown,crowned her himself with the crown,traceable_only,not_assessed
+P-761966,rivers,function_evidence,1,exact,exact_unique,1,410:431,410,431,the scar of the wound,the scar of the wound,traceable_only,not_assessed
+P-439272,birds,general_evidence,0,exact,exact_unique,1,62:91,62,91,Like the port-holes of a hulk,Like the port-holes of a hulk,traceable_only,not_assessed
+P-439272,birds,function_evidence,0,exact,exact_unique,1,62:91,62,91,Like the port-holes of a hulk,Like the port-holes of a hulk,traceable_only,not_assessed
+P-769569,celestial,general_evidence,0,exact,exact_unique,1,191:228,191,228,The moon is sinking into shadow-land.,The moon is sinking into shadow-land.,traceable_only,not_assessed
+P-769569,celestial,function_evidence,0,exact,exact_unique,1,118:139,118,139,The love of long ago;,The love of long ago;,traceable_only,not_assessed
+P-892606,rivers,general_evidence,0,exact,exact_unique,1,1976:2011,1976,2011,"I hear thee, O thou rushing stream!","I hear thee, O thou rushing stream!",traceable_only,not_assessed
+P-892606,rivers,function_evidence,0,exact,exact_unique,1,1976:2011,1976,2011,"I hear thee, O thou rushing stream!","I hear thee, O thou rushing stream!",traceable_only,not_assessed
+P-892606,rivers,function_evidence,1,unmatched,unmatched,0,,,,,"And fare thee well--flow on, my stream!--flow on, thou bright and free!",quarantined,not_assessed
+P-287597,celestial,general_evidence,0,exact,exact_unique,1,249:295,249,295,And the broad fields beneath them turn crimson,And the broad fields beneath them turn crimson,traceable_only,not_assessed
+P-287597,celestial,general_evidence,1,whitespace_only_unique,unmatched,0,,,,,And the swords clash,quarantined,not_assessed
+P-287597,celestial,function_evidence,0,exact,exact_unique,1,249:295,249,295,And the broad fields beneath them turn crimson,And the broad fields beneath them turn crimson,traceable_only,not_assessed
+P-287597,celestial,function_evidence,1,whitespace_only_unique,unmatched,0,,,,,And the swords clash,quarantined,not_assessed
+P-796996,celestial,general_evidence,0,exact,exact_unique,1,99:130,99,130,How long at that celestial wick,How long at that celestial wick,traceable_only,not_assessed
+P-796996,celestial,function_evidence,0,exact,exact_unique,1,99:130,99,130,How long at that celestial wick,How long at that celestial wick,traceable_only,not_assessed
+P-412008,rivers,general_evidence,0,exact,exact_unique,1,588:619,588,619,And sing of Spring's returning.,And sing of Spring's returning.,traceable_only,not_assessed
+P-412008,rivers,function_evidence,0,exact,exact_unique,1,588:619,588,619,And sing of Spring's returning.,And sing of Spring's returning.,traceable_only,not_assessed
+P-658743,maritime,general_evidence,0,unmatched,unmatched,0,,,,,When Life's swift River striven through,quarantined,not_assessed
+P-658743,maritime,function_evidence,0,unmatched,unmatched,0,,,,,When Life's swift River striven through,quarantined,not_assessed
+P-863501,rivers,general_evidence,0,exact,exact_unique,1,0:44,0,44,I know where Wells grow — Droughtless Wells—,I know where Wells grow — Droughtless Wells—,traceable_only,not_assessed
+P-863501,rivers,function_evidence,0,exact,exact_unique,1,0:44,0,44,I know where Wells grow — Droughtless Wells—,I know where Wells grow — Droughtless Wells—,traceable_only,not_assessed
+P-331870,rivers,general_evidence,0,unmatched,unmatched,0,,,,,O'er the spiral cypress hanging,quarantined,not_assessed
+P-331870,rivers,function_evidence,0,unmatched,unmatched,0,,,,,"It was once a Roman's chamber, / Where he kept his darkest revels",quarantined,not_assessed
+P-261617,celestial,general_evidence,0,unmatched,unmatched,0,,,,,"As when in heaven the stars about the moon / Look beautiful, when all the winds are laid...",quarantined,not_assessed
+P-261617,celestial,function_evidence,0,unmatched,unmatched,0,,,,,"As when in heaven the stars about the moon / Look beautiful, when all the winds are laid...",quarantined,not_assessed
+P-759537,celestial,general_evidence,0,exact,exact_unique,1,1942:1983,1942,1983,And on the clopping foot-ways of the moon,And on the clopping foot-ways of the moon,traceable_only,not_assessed
+P-759537,celestial,general_evidence,1,whitespace_only_unique,unmatched,0,,,,,The sea-stars,quarantined,not_assessed
+P-759537,celestial,function_evidence,0,whitespace_only_unique,unmatched,0,,,,,"A vocable thing, but with a speech belched out of hoary darks",quarantined,not_assessed
+P-759537,celestial,function_evidence,1,whitespace_only_unique,unmatched,0,,,,,The dead brine melted in him like a dew of winter,quarantined,not_assessed
+P-672094,birds,general_evidence,0,exact,exact_unique,1,199:227,199,227,I have winged it with desire,I have winged it with desire,traceable_only,not_assessed
+P-672094,birds,function_evidence,0,exact,exact_unique,1,199:227,199,227,I have winged it with desire,I have winged it with desire,traceable_only,not_assessed
+P-442192,celestial,general_evidence,0,exact,exact_unique,1,160:200,160,200,Thy million hues to every vapour lendest,Thy million hues to every vapour lendest,traceable_only,not_assessed
+P-442192,celestial,function_evidence,0,exact,exact_unique,1,160:200,160,200,Thy million hues to every vapour lendest,Thy million hues to every vapour lendest,traceable_only,not_assessed
+P-670424,celestial,general_evidence,0,unmatched,linebreak_slash_unique,1,758:845,758,845,"To where the future, greater than all the past,
+  Is swiftly, surely preparing for you.","To where the future, greater than all the past, / Is swiftly, surely preparing for you.",traceable_only,not_assessed
+P-670424,celestial,function_evidence,0,unmatched,linebreak_slash_unique,1,758:845,758,845,"To where the future, greater than all the past,
+  Is swiftly, surely preparing for you.","To where the future, greater than all the past, / Is swiftly, surely preparing for you.",traceable_only,not_assessed
+P-853550,rivers,general_evidence,0,exact,exact_unique,1,512:552,512,552,"o'er sweet waters of my life, that yield","o'er sweet waters of my life, that yield",traceable_only,not_assessed
+P-853550,rivers,function_evidence,0,exact,exact_unique,1,512:552,512,552,"o'er sweet waters of my life, that yield","o'er sweet waters of my life, that yield",traceable_only,not_assessed
+P-827738,celestial,general_evidence,0,exact,exact_unique,1,4743:4770,4743,4770,"Ah, the dead, the unforgot!","Ah, the dead, the unforgot!",traceable_only,not_assessed
+P-827738,celestial,function_evidence,0,unmatched,linebreak_slash_unique,1,4599:4657,4599,4657,"Unto whom her early grave
+     Was as freedom to the slave",Unto whom her early grave / Was as freedom to the slave,traceable_only,not_assessed
+P-507336,birds,general_evidence,0,unmatched,linebreak_slash_unique,1,358:521,358,521,"Ever the dim beginning,
+  Ever the growth, the rounding of the circle,
+  Ever the summit and the merge at last, (to surely start again,)
+       Eidolons! eidolons!","Ever the dim beginning, / Ever the growth, the rounding of the circle, / Ever the summit and the merge at last, (to surely start again,) / Eidolons! eidolons!",traceable_only,not_assessed
+P-507336,birds,function_evidence,0,unmatched,linebreak_slash_unique,1,358:521,358,521,"Ever the dim beginning,
+  Ever the growth, the rounding of the circle,
+  Ever the summit and the merge at last, (to surely start again,)
+       Eidolons! eidolons!","Ever the dim beginning, / Ever the growth, the rounding of the circle, / Ever the summit and the merge at last, (to surely start again,) / Eidolons! eidolons!",traceable_only,not_assessed
+P-828568,rivers,general_evidence,0,exact,exact_unique,1,1117:1148,1117,1148,And the wild rice of the river.,And the wild rice of the river.,traceable_only,not_assessed
+P-828568,rivers,function_evidence,0,exact,exact_unique,1,1117:1148,1117,1148,And the wild rice of the river.,And the wild rice of the river.,traceable_only,not_assessed
+P-729851,celestial,general_evidence,0,exact,exact_unique,1,103:145,103,145,"When even the deep blue heavens look glad,","When even the deep blue heavens look glad,",traceable_only,not_assessed
+P-729851,celestial,general_evidence,1,unmatched,unmatched,0,,,,,"And a smile on the fruit, and a smile on the flower,",quarantined,not_assessed
+P-729851,celestial,function_evidence,0,exact,exact_unique,1,103:145,103,145,"When even the deep blue heavens look glad,","When even the deep blue heavens look glad,",traceable_only,not_assessed
+P-729851,celestial,function_evidence,1,unmatched,unmatched,0,,,,,"And a smile on the fruit, and a smile on the flower,",quarantined,not_assessed
+P-739229,rivers,general_evidence,0,exact,exact_unique,1,157:176,157,176,Dream by her river.,Dream by her river.,traceable_only,not_assessed
+P-739229,rivers,function_evidence,0,exact,exact_unique,1,157:176,157,176,Dream by her river.,Dream by her river.,traceable_only,not_assessed
+P-327577,celestial,general_evidence,0,unmatched,linebreak_slash_unique,1,526:583,526,583,"The stars of midnight sifted
+    Above her sands of gold;",The stars of midnight sifted / Above her sands of gold;,traceable_only,not_assessed
+P-327577,celestial,general_evidence,1,unmatched,unmatched,0,,,,,"The mid-watch moonlight / Was shimmering through the grove,",quarantined,not_assessed
+P-327577,celestial,function_evidence,0,unmatched,linebreak_slash_unique,1,586:649,586,649,"She seemed a slumbering statue,
+    So fair and white and cold.","She seemed a slumbering statue, / So fair and white and cold.",traceable_only,not_assessed
+P-327577,celestial,function_evidence,1,unmatched,unmatched,0,,,,,"When the mid-watch moonlight / Was shimmering through the grove,",quarantined,not_assessed
+P-424996,birds,general_evidence,0,unmatched,linebreak_slash_unique,1,1487:1547,1487,1547,"Part of the sunshine of the scene
+  With thee did disappear.",Part of the sunshine of the scene / With thee did disappear.,traceable_only,not_assessed
+P-424996,birds,function_evidence,0,unmatched,linebreak_slash_unique,1,1487:1547,1487,1547,"Part of the sunshine of the scene
+  With thee did disappear.",Part of the sunshine of the scene / With thee did disappear.,traceable_only,not_assessed
+P-700179,ghosts,general_evidence,0,exact,exact_unique,1,1053:1086,1053,1086,By ghostly door and haunted stair,By ghostly door and haunted stair,traceable_only,not_assessed
+P-700179,ghosts,function_evidence,0,exact,exact_unique,1,1053:1086,1053,1086,By ghostly door and haunted stair,By ghostly door and haunted stair,traceable_only,not_assessed
+P-625835,maritime,general_evidence,0,exact,exact_unique,1,656:696,656,696,"And anchors, for those who never sailed.","And anchors, for those who never sailed.",traceable_only,not_assessed
+P-625835,maritime,function_evidence,0,exact,exact_unique,1,656:696,656,696,"And anchors, for those who never sailed.","And anchors, for those who never sailed.",traceable_only,not_assessed
+P-181618,birds,general_evidence,0,unmatched,linebreak_slash_unique,1,768:816,768,816,"The bluebird in the orchard
+  Is lyrical for her",The bluebird in the orchard / Is lyrical for her,traceable_only,not_assessed
+P-181618,birds,general_evidence,1,unmatched,linebreak_slash_unique,1,950:1003,950,1003,"The blue hepaticas are out
+  Under the chestnut trees",The blue hepaticas are out / Under the chestnut trees,traceable_only,not_assessed
+P-181618,birds,function_evidence,0,unmatched,linebreak_slash_unique,1,768:816,768,816,"The bluebird in the orchard
+  Is lyrical for her",The bluebird in the orchard / Is lyrical for her,traceable_only,not_assessed
+P-181618,birds,function_evidence,1,unmatched,linebreak_slash_unique,1,950:1003,950,1003,"The blue hepaticas are out
+  Under the chestnut trees",The blue hepaticas are out / Under the chestnut trees,traceable_only,not_assessed
+P-804428,birds,general_evidence,0,unmatched,linebreak_slash_unique,1,242:327,242,327,"His Speech was like the Push
+Of numerous Humming Birds at once
+From a superior Bush —",His Speech was like the Push / Of numerous Humming Birds at once / From a superior Bush —,traceable_only,not_assessed
+P-804428,birds,function_evidence,0,exact,exact_unique,1,119:144,119,144,A Rapid —footless Guest —,A Rapid —footless Guest —,traceable_only,not_assessed
+P-804428,birds,function_evidence,1,unmatched,linebreak_slash_unique,1,242:327,242,327,"His Speech was like the Push
+Of numerous Humming Birds at once
+From a superior Bush —",His Speech was like the Push / Of numerous Humming Birds at once / From a superior Bush —,traceable_only,not_assessed
+P-576572,birds,general_evidence,0,unmatched,linebreak_slash_unique,1,1016:1096,1016,1096,"Did the volley of a thrush-song
+                 Lodge among some leaves and dew",Did the volley of a thrush-song / Lodge among some leaves and dew,traceable_only,not_assessed
+P-576572,birds,general_evidence,1,unmatched,linebreak_slash_unique,1,1579:1655,1579,1655,"In the hush when Cleopatra
+                 Felt the darkness reel and cease",In the hush when Cleopatra / Felt the darkness reel and cease,traceable_only,not_assessed
+P-576572,birds,function_evidence,0,unmatched,linebreak_slash_unique,1,6207:6391,6207,6391,"For man walks the world in twilight,
+                 But the morn shall wipe all trace
+               Of the dust from off his forehead,
+                 And the shadow from his face.","For man walks the world in twilight, / But the morn shall wipe all trace / Of the dust from off his forehead, / And the shadow from his face.",traceable_only,not_assessed
+P-576572,birds,function_evidence,1,unmatched,linebreak_slash_unique,1,5689:5805,5689,5805,"I pursue the endless way
+               Of the dust and shadew kindred,
+                 Thou art perfect for a day.","I pursue the endless way / Of the dust and shadew kindred, / Thou art perfect for a day.",traceable_only,not_assessed
+P-543537,birds,general_evidence,0,exact,exact_unique,1,784:814,784,814,"Garrulous like a brook you go,","Garrulous like a brook you go,",traceable_only,not_assessed
+P-543537,birds,function_evidence,0,exact,exact_unique,1,645:677,645,677,And find you at the window pane;,And find you at the window pane;,traceable_only,not_assessed
+P-746619,ghosts,general_evidence,0,exact,exact_unique,1,479:505,479,505,They live through us again,They live through us again,traceable_only,not_assessed
+P-746619,ghosts,general_evidence,1,exact,exact_unique,1,888:919,888,919,I see a little green by Camolin,I see a little green by Camolin,traceable_only,not_assessed
+P-746619,ghosts,function_evidence,0,unmatched,linebreak_slash_unique,1,479:598,479,598,"They live through us again
+  And we through them, who wish for lips and eyes
+Wherewith to feel, not fancy, the old pain","They live through us again / And we through them, who wish for lips and eyes / Wherewith to feel, not fancy, the old pain",traceable_only,not_assessed
+P-746619,ghosts,function_evidence,1,unmatched,linebreak_slash_unique,1,888:963,888,963,"I see a little green by Camolin
+  And odorous orchards blooming in Provence",I see a little green by Camolin / And odorous orchards blooming in Provence,traceable_only,not_assessed
+P-608811,celestial,general_evidence,0,exact,exact_unique,1,40:65,40,65,Full many a withered year,Full many a withered year,traceable_only,not_assessed
+P-608811,celestial,general_evidence,1,exact,exact_unique,1,267:309,267,309,Flutes softly to us from some green byeway,Flutes softly to us from some green byeway,traceable_only,not_assessed
+P-608811,celestial,function_evidence,0,exact,exact_unique,1,267:309,267,309,Flutes softly to us from some green byeway,Flutes softly to us from some green byeway,traceable_only,not_assessed
+P-608811,celestial,function_evidence,1,exact,exact_unique,1,368:416,368,416,"Bless love and hope, true soul; for we are here.","Bless love and hope, true soul; for we are here.",traceable_only,not_assessed
+P-391707,ghosts,general_evidence,0,unmatched,unmatched,0,,,,,"There's a ghost at Yell'ham Bottom chiding loud at the fall of the night, / There's a ghost in Froom-side Vale, thin lipped and vague, in a shroud of white, / There is one in the railway-train whenever I do not want it near, / I see its profile against the pane, saying what I would not hear.",quarantined,not_assessed
+P-391707,ghosts,function_evidence,0,unmatched,unmatched,0,,,,,"There's a ghost at Yell'ham Bottom chiding loud at the fall of the night, / There's a ghost in Froom-side Vale, thin lipped and vague, in a shroud of white, / There is one in the railway-train whenever I do not want it near, / I see its profile against the pane, saying what I would not hear.",quarantined,not_assessed
+P-248267,birds,general_evidence,0,whitespace_only_unique,whitespace_unique,1,531:602,531,602,"As from their bowers of rain the birds
+Sing feebly, pining for the sun.","As from their bowers of rain the birds Sing feebly, pining for the sun.",traceable_only,not_assessed
+P-248267,birds,function_evidence,0,whitespace_only_unique,whitespace_unique,1,531:602,531,602,"As from their bowers of rain the birds
+Sing feebly, pining for the sun.","As from their bowers of rain the birds Sing feebly, pining for the sun.",traceable_only,not_assessed
+P-248267,birds,function_evidence,1,exact,exact_unique,1,570:602,570,602,"Sing feebly, pining for the sun.","Sing feebly, pining for the sun.",traceable_only,not_assessed
+P-533613,ghosts,general_evidence,0,unmatched,unmatched,0,,,,,"Like the charger cut in stone, / Rearing stiff, the warrior host, / Which had life from him alone, / Craved the trumpet's eager note, / As the bridled earth the Spring.",quarantined,not_assessed
+P-533613,ghosts,function_evidence,0,unmatched,unmatched,0,,,,,"Like the charger cut in stone, / Rearing stiff, the warrior host, / Which had life from him alone, / Craved the trumpet's eager note, / As the bridled earth the Spring.",quarantined,not_assessed
+P-533613,ghosts,function_evidence,1,unmatched,linebreak_slash_unique,1,5546:5686,5546,5686,"Who breathed on the king cold breath?
+   Said a voice amid the host,
+   He is Death that weds a ghost,
+   Else a ghost that weds with Death?","Who breathed on the king cold breath? / Said a voice amid the host, / He is Death that weds a ghost, / Else a ghost that weds with Death?",traceable_only,not_assessed

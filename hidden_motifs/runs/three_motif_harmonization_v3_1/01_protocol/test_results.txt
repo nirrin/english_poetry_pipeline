@@ -1,0 +1,50 @@
+test_absence_dependent_normalization_is_idempotent (__main__.V31PolicyTests.test_absence_dependent_normalization_is_idempotent) ... ok
+test_absence_gate_rejects_local_positive (__main__.V31PolicyTests.test_absence_gate_rejects_local_positive) ... ok
+test_absence_gate_rejects_local_uncertain (__main__.V31PolicyTests.test_absence_gate_rejects_local_uncertain) ... ok
+test_absence_gate_rejects_no_windows (__main__.V31PolicyTests.test_absence_gate_rejects_no_windows) ... ok
+test_absence_gate_rejects_synthesis_claim (__main__.V31PolicyTests.test_absence_gate_rejects_synthesis_claim) ... ok
+test_absence_gate_requires_evidence_verification (__main__.V31PolicyTests.test_absence_gate_requires_evidence_verification) ... ok
+test_absence_gate_requires_model_selection (__main__.V31PolicyTests.test_absence_gate_requires_model_selection) ... ok
+test_absence_gate_requires_reported_coverage (__main__.V31PolicyTests.test_absence_gate_requires_reported_coverage) ... ok
+test_absence_gate_requires_whole_poem_and_no_conflict (__main__.V31PolicyTests.test_absence_gate_requires_whole_poem_and_no_conflict) ... ok
+test_absent_dependent_field_requires_independent_gate (__main__.V31PolicyTests.test_absent_dependent_field_requires_independent_gate) ... ok
+test_absent_with_focal_claim_is_not_normalized (__main__.V31PolicyTests.test_absent_with_focal_claim_is_not_normalized) ... ok
+test_alias_maps_differ_by_case (__main__.V31PolicyTests.test_alias_maps_differ_by_case) ... ok
+test_alias_round_trip_and_stale_rejection (__main__.V31PolicyTests.test_alias_round_trip_and_stale_rejection) ... ok
+test_aliases_are_deterministic_and_case_local (__main__.V31PolicyTests.test_aliases_are_deterministic_and_case_local) ... ok
+test_all_rejected_functions_never_become_none_supported (__main__.V31PolicyTests.test_all_rejected_functions_never_become_none_supported) ... ok
+test_claim_requires_verified_and_focal_evidence (__main__.V31PolicyTests.test_claim_requires_verified_and_focal_evidence) ... ok
+test_claim_without_rationale_is_rejected (__main__.V31PolicyTests.test_claim_without_rationale_is_rejected) ... ok
+test_dedup_only_unordered_categorical_sets (__main__.V31PolicyTests.test_dedup_only_unordered_categorical_sets) ... ok
+test_empty_alias_schema_forbids_all_cited_claims (__main__.V31PolicyTests.test_empty_alias_schema_forbids_all_cited_claims) ... ok
+test_explicit_incidental_none_supported_can_be_retained (__main__.V31PolicyTests.test_explicit_incidental_none_supported_can_be_retained) ... ok
+test_family_subtypes_and_floral_acoustic_limits (__main__.V31PolicyTests.test_family_subtypes_and_floral_acoustic_limits) ... ok
+test_floral_acoustic_schema_rejects_actual_sound (__main__.V31PolicyTests.test_floral_acoustic_schema_rejects_actual_sound) ... ok
+test_function_requires_uncertainty (__main__.V31PolicyTests.test_function_requires_uncertainty) ... ok
+test_idempotent_set_normalization (__main__.V31PolicyTests.test_idempotent_set_normalization) ... ok
+test_identical_saved_responses_are_not_guessed (__main__.V31PolicyTests.test_identical_saved_responses_are_not_guessed) ... ok
+test_incomplete_claim_shape_is_rejected (__main__.V31PolicyTests.test_incomplete_claim_shape_is_rejected) ... ok
+test_incomplete_response_is_never_selected (__main__.V31PolicyTests.test_incomplete_response_is_never_selected) ... ok
+test_latest_parseable_set_duplicate_response_is_eligible (__main__.V31PolicyTests.test_latest_parseable_set_duplicate_response_is_eligible) ... ok
+test_local_positive_survives_partial_scope_without_global_scope_claim (__main__.V31PolicyTests.test_local_positive_survives_partial_scope_without_global_scope_claim) ... ok
+test_no_positive_claim_is_manufactured_for_empty_registry (__main__.V31PolicyTests.test_no_positive_claim_is_manufactured_for_empty_registry) ... ok
+test_none_supported_with_incomplete_scope_becomes_uncertain (__main__.V31PolicyTests.test_none_supported_with_incomplete_scope_becomes_uncertain) ... ok
+test_present_requires_cited_verified_motif_evidence (__main__.V31PolicyTests.test_present_requires_cited_verified_motif_evidence) ... ok
+test_present_with_unknown_extra_citation_is_not_silently_salvaged (__main__.V31PolicyTests.test_present_with_unknown_extra_citation_is_not_silently_salvaged) ... ok
+test_saved_response_selected_without_misattributing_retry_errors (__main__.V31PolicyTests.test_saved_response_selected_without_misattributing_retry_errors) ... ok
+test_source_canonical_location_must_be_unique (__main__.V31PolicyTests.test_source_canonical_location_must_be_unique) ... ok
+test_targeted_empty_registry_forbids_presence_citations (__main__.V31PolicyTests.test_targeted_empty_registry_forbids_presence_citations) ... ok
+test_targeted_function_schema_limits_references_to_current_aliases (__main__.V31PolicyTests.test_targeted_function_schema_limits_references_to_current_aliases) ... ok
+test_targeted_function_schema_with_no_aliases_forbids_functions (__main__.V31PolicyTests.test_targeted_function_schema_with_no_aliases_forbids_functions) ... ok
+test_targeted_presence_schema_has_only_requested_fields (__main__.V31PolicyTests.test_targeted_presence_schema_has_only_requested_fields) ... ok
+test_theme_link_requires_admitted_unique_target (__main__.V31PolicyTests.test_theme_link_requires_admitted_unique_target) ... ok
+test_two_supported_claims_survive_one_rejected_claim (__main__.V31PolicyTests.test_two_supported_claims_survive_one_rejected_claim) ... ok
+test_uncertain_presence_does_not_establish_function (__main__.V31PolicyTests.test_uncertain_presence_does_not_establish_function) ... ok
+test_valid_presence_survives_invalid_unrelated_claim (__main__.V31PolicyTests.test_valid_presence_survives_invalid_unrelated_claim) ... ok
+test_valid_supported_function_passes_reference_checks (__main__.V31PolicyTests.test_valid_supported_function_passes_reference_checks) ... ok
+test_valid_theme_link_passes_reference_checks (__main__.V31PolicyTests.test_valid_theme_link_passes_reference_checks) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.009s
+
+OK

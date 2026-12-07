@@ -1,0 +1,227 @@
+{
+  "case_id": "07bcd390ff1768dd",
+  "family": "flowers",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "e0bd814f3cb5433c9e1eb037affe14c9d16470dc6721863583cb3420eeee7764",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "bbb6c0941fbf13346e7c9f94daad3ac51b2770d262fa42e06b2300d25b24c055",
+  "case_status": "quarantined",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": false,
+  "evidence_selection_complete": false,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_002450:s0000",
+        "legacy_002450:s0001",
+        "legacy_002450:s0002",
+        "legacy_002450:s0003",
+        "legacy_002450:s0004",
+        "legacy_002450:s0005",
+        "legacy_002450:s0006",
+        "legacy_002450:s0007",
+        "legacy_002450:s0008",
+        "legacy_002450:s0009",
+        "legacy_002450:s0010",
+        "legacy_002450:s0011",
+        "legacy_002450:s0012",
+        "legacy_002450:s0013",
+        "legacy_002450:s0014",
+        "legacy_002450:s0015",
+        "legacy_002450:s0016",
+        "legacy_002450:s0017",
+        "legacy_002450:s0018",
+        "legacy_002450:s0019",
+        "legacy_002450:s0020",
+        "legacy_002450:s0021",
+        "legacy_002450:s0022",
+        "legacy_002450:s0023",
+        "legacy_002450:s0024",
+        "legacy_002450:s0025",
+        "legacy_002450:s0026",
+        "legacy_002450:s0027",
+        "legacy_002450:s0028",
+        "legacy_002450:s0029",
+        "legacy_002450:s0030",
+        "legacy_002450:s0031",
+        "legacy_002450:s0032",
+        "legacy_002450:s0033",
+        "legacy_002450:s0034",
+        "legacy_002450:s0035",
+        "legacy_002450:s0036",
+        "legacy_002450:s0037",
+        "legacy_002450:s0038",
+        "legacy_002450:s0039",
+        "legacy_002450:s0040",
+        "legacy_002450:s0041",
+        "legacy_002450:s0042",
+        "legacy_002450:s0043",
+        "legacy_002450:s0044"
+      ],
+      "window_presence": "Uncertain",
+      "coverage_status": "Partial",
+      "evidence_selection_incomplete": true,
+      "ambiguities": [
+        "No clear floral imagery or garden setting is present in the provided window."
+      ]
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_002450:s0044",
+      "model_quote": "And so his grief remained—let it remain—untold.",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [],
+      "acoustic_statuses": [],
+      "traceability_status": "exact_unique",
+      "start_char": 6932,
+      "end_char": 6979,
+      "canonical_quote": "And so his grief remained—let it remain—untold.",
+      "parent_segment_id": "legacy_002450:s0044",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E08BB45B1C515"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_002450:s0044",
+      "model_quote": "And so his grief remained—let it remain—untold.",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [],
+      "acoustic_statuses": [],
+      "traceability_status": "exact_unique",
+      "start_char": 6932,
+      "end_char": 6979,
+      "canonical_quote": "And so his grief remained—let it remain—untold.",
+      "parent_segment_id": "legacy_002450:s0044",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "E08BB45B1C515"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Uncertain",
+    "presence_evidence_ids": [],
+    "occurrence_count": 0,
+    "subtypes": [],
+    "acoustic_statuses": [],
+    "expression": "Not_applicable",
+    "extent": "Not_applicable",
+    "significance": "Not_applicable",
+    "literary_themes": [
+      {
+        "theme_id": "T001",
+        "label": "Unresolved grief and sorrow",
+        "evidence_ids": [
+          "E08BB45B1C515"
+        ],
+        "rationale": "The poem describes a youth who wanders in sorrow and grief, though the cause is unknown. The motif of flowers or gardens is not present to support this theme."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "None_supported",
+        "evidence_ids": [
+          "E08BB45B1C515"
+        ],
+        "rationale": "No floral imagery or garden setting is present to support a symbolic function.",
+        "alternative": "If a floral motif were present, it might symbolize the beauty and transience of life, but there is no such imagery in the poem.",
+        "uncertainty": "The absence of floral imagery makes it impossible to propose a symbolic function."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "T001",
+        "relationship": "Incidental",
+        "evidence_ids": [
+          "E08BB45B1C515"
+        ],
+        "rationale": "The theme of unresolved grief and sorrow is present in the poem, but it is not linked to any floral imagery."
+      }
+    ],
+    "function_status": "None_supported",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [
+      "No clear floral imagery or garden setting is present in the provided window."
+    ],
+    "confidence": "Low"
+  },
+  "annotation_admitted": null,
+  "schema_errors": [],
+  "semantic_validation_errors": [
+    "uncertain_presence_with_focal_interpretation",
+    "symbolic_functions[0]:no_presence_evidence_support",
+    "function_status_inconsistent_with_claims"
+  ],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "Unresolved grief and sorrow",
+      "evidence_ids": [
+        "E08BB45B1C515"
+      ],
+      "disposition": "not_admitted_case_quarantined",
+      "reasons": [
+        "case_level:uncertain_presence_with_focal_interpretation",
+        "case_level:symbolic_functions[0]:no_presence_evidence_support",
+        "case_level:function_status_inconsistent_with_claims"
+      ]
+    },
+    {
+      "claim_type": "symbolic_functions",
+      "claim_index": 0,
+      "label": "None_supported",
+      "evidence_ids": [
+        "E08BB45B1C515"
+      ],
+      "disposition": "not_admitted_case_quarantined",
+      "reasons": [
+        "no_presence_evidence_support",
+        "case_level:uncertain_presence_with_focal_interpretation",
+        "case_level:symbolic_functions[0]:no_presence_evidence_support",
+        "case_level:function_status_inconsistent_with_claims"
+      ]
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "T001",
+      "evidence_ids": [
+        "E08BB45B1C515"
+      ],
+      "disposition": "not_admitted_case_quarantined",
+      "reasons": [
+        "case_level:uncertain_presence_with_focal_interpretation",
+        "case_level:symbolic_functions[0]:no_presence_evidence_support",
+        "case_level:function_status_inconsistent_with_claims"
+      ]
+    }
+  ],
+  "attempt_count": 2,
+  "wall_seconds": 18.6579,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T09:02:34Z"
+}

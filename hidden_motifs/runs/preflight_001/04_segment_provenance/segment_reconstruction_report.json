@@ -1,0 +1,32 @@
+{
+  "source_script": "scripts/30_run_two_tier_discovery.py",
+  "source_script_sha256": "3e97ee084a4612a63e3ff1c688a46af0832b2d1407109d0d1c72db62fbbb1b6b",
+  "model_segment_count": 91235,
+  "embedding_cache": "data/cache/parsed_poem_stanza_embeddings_e8c184dd2758b192.npy",
+  "embedding_cache_sha256": "82cbc86ac8fc62bdf97c4748e8b16780052611ce04a1ca90d5d4e05b0d455e07",
+  "reproduced_cache_key": "e8c184dd2758b192",
+  "embedding_shape": [
+    91235,
+    384
+  ],
+  "exact_text_and_order_match_cache_key": true,
+  "model_segments_with_exact_source_offsets": 77484,
+  "model_segments_without_recoverable_exact_offsets": 13751,
+  "fitted_poem_matrix_max_abs_reconstruction_error": 0.0,
+  "stanza_aggregation_max_abs_reconstruction_error": {
+    "weighted_mean": 0.0,
+    "mean": 0.0,
+    "max": 0.0
+  },
+  "pooling_weight": "regex word count per model chunk (same stanza_units return value as upstream)",
+  "centroids": "normalized mean of cached normalized poem embeddings grouped by final hard facet id; outlier -1 excluded",
+  "analysis_segmentation": {
+    "poems": 12123,
+    "segments": 103830,
+    "median_segments_per_poem": 4.0,
+    "fallback_poems": 1731,
+    "offsets_exact": true,
+    "nonoverlap_and_full_nonwhitespace_coverage": true,
+    "version": "blankline-v1 with four-line fallback for single-block poems"
+  }
+}

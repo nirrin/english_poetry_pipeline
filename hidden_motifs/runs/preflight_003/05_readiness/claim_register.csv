@@ -1,0 +1,12 @@
+claim,status,evidence_file,denominator,limitation,proposal_section
+Corpus size and author labels,observed,preflight_002/00_manifest/manifest_002.json,"12,123 poems; 89 author labels",Corpus representativeness not implied,Corpus
+"D-ETM profiles cover 9,543 of 12,123 poems",observed,preflight_001/PRE_RESEARCH_SUMMARY.md,"12,123 canonical poems","2,580 missing profiles; no zero imputation",Corpus
+"Lexical candidates: bells 989; flowers 3,747; seasons 4,440",observed,preflight_001/03_retrieval/localization_summary.csv,per-family candidates,Candidates are not validated motifs,Preliminary results
+"Recurrence after exclusions: 27.8% bells (849); 51.36% flowers (2,765); 54.7% seasons (2,073)",preliminary,preflight_001/03_retrieval/LOCALIZATION_FINDINGS.md,eligible lexical candidates per family,Descriptive; direct-tier restriction does not remove all ambiguous spans,Preliminary results
+Stage A recovery: 14 exact + 31 whitespace-only; 3 unresolved,observed,01_recovery/audit/audit_summary.json;canonical_parquet_verification.json,48 candidate quotations,Not integrated into Stage B; not confirmed motifs,Evidence recovery
+Active annotations: 62/95/1/2 present/absent/uncertain/invalid,observed,02_annotation_repair/annotation_summary_by_stratum_003.csv,160 selected cases,Model predictions; 158 structurally valid,Validation
+Traceable and unsupported positives: 52 and 10,observed,02_annotation_repair/changes_and_exclusions_003.md,62 positive model labels,Traceability is not literary relevance,Validation
+Independent human review and agreement,deferred,03_validation/VALIDATION_STRATEGY.md,24-case packet,No synthetic labels; Path B exploratory,Validation
+Historical motif-function distributions change,hypothesis,04_proposal/research_proposal_v1_2_final.md,independently verified eligible cases needed,Conditional on human validation and sourced dates,H4
+Distant reading + close reading design,methodological framing,04_proposal/references/targeted_reference_verification.csv,Moretti 2000; Jockers 2013,No methodological-priority claim,Motivation / methods
+Computational motif analysis is wholly novel,unsupported,04_proposal/references/RESEARCH_GAP.md,focused review,Prior work exists; no priority asserted,Contribution

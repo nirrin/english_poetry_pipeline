@@ -1,0 +1,227 @@
+{
+  "case_id": "7f9db462a0e28879",
+  "family": "flowers",
+  "phase": "common",
+  "protocol_signature": {
+    "protocol": "three_motif_v3",
+    "model": "qwen2.5:14b",
+    "expected_model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 1798,
+    "num_ctx": 16384,
+    "max_repair_per_scope": 1,
+    "codebook_sha256": "c8242f3a7ccd4932b3f9b862b1fe65e63497ad8a411dcba4e5dd3f89ae706267",
+    "stage_a_prompt_sha256": "bd1b16aa1a2cce7922c8a6c6570896f264407e74c424beef2121d0960101df7d",
+    "stage_b_prompt_sha256": "7d50b09fdd29619b9fa069643655c1e6b7e89d4e07edd7684241eb33fd98dd07",
+    "stage_a_schema_sha256": "08db8df90e37adb2883fee7950fa029bf4bae261c29502fda12f4941c4031453",
+    "stage_b_schema_sha256": "d761768fc62f87c8d0c5a81459da12832ace6213600f38f46ae84a5c1dee4457",
+    "workers": 1
+  },
+  "case_input_sha256": "7b8e9a36857873225a5f1dca3ddaa132a7aca8eb8cbb4f0d3732c822008eceeb",
+  "case_status": "valid",
+  "technical_coverage_complete": true,
+  "model_reported_coverage_complete": true,
+  "evidence_selection_complete": true,
+  "window_count": 1,
+  "window_observations": [
+    {
+      "window_id": "w000",
+      "status": "complete",
+      "scope": [
+        "legacy_003926:s0000",
+        "legacy_003926:s0001"
+      ],
+      "window_presence": "Present",
+      "coverage_status": "Complete",
+      "evidence_selection_incomplete": false,
+      "ambiguities": []
+    }
+  ],
+  "stage_a_errors": [],
+  "evidence_registry": [
+    {
+      "segment_id": "legacy_003926:s0001",
+      "model_quote": "But from the mounds there spring up many flowers, Whose beauty well repays their cost of tears.",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 160,
+      "end_char": 266,
+      "canonical_quote": "But from the mounds there spring up many flowers,\n           Whose beauty well repays their cost of tears.",
+      "parent_segment_id": "legacy_003926:s0001",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "EA9675DB5D0B6"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "segment_id": "legacy_003926:s0001",
+      "model_quote": "But from the mounds there spring up many flowers, Whose beauty well repays their cost of tears.",
+      "purpose_suggestions": [
+        "context"
+      ],
+      "subtypes": [
+        "botanical_flower"
+      ],
+      "acoustic_statuses": [
+        "not_applicable"
+      ],
+      "traceability_status": "whitespace_unique",
+      "start_char": 160,
+      "end_char": 266,
+      "canonical_quote": "But from the mounds there spring up many flowers,\n           Whose beauty well repays their cost of tears.",
+      "parent_segment_id": "legacy_003926:s0001",
+      "window_id": "w000",
+      "candidate_index": 0,
+      "evidence_id": "EA9675DB5D0B6"
+    }
+  ],
+  "annotation_raw": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "EA9675DB5D0B6"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "botanical_flower"
+    ],
+    "acoustic_statuses": [
+      "not_applicable"
+    ],
+    "expression": "Literal",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "legacy_003926:s0001",
+        "label": "mourning and renewal",
+        "evidence_ids": [
+          "EA9675DB5D0B6"
+        ],
+        "rationale": "The flowers symbolize renewal and beauty emerging from mourning and loss."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "symbol of renewal and beauty emerging from loss",
+        "evidence_ids": [
+          "EA9675DB5D0B6"
+        ],
+        "rationale": "The flowers represent the beauty and renewal that can arise from mourning and loss, as seen in the line 'But from the mounds there spring up many flowers, Whose beauty well repays their cost of tears.'",
+        "alternative": "The flowers could be seen as a mere descriptive element without deeper symbolic meaning.",
+        "uncertainty": "The interpretation hinges on the context of mourning and loss preceding the emergence of beauty."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "legacy_003926:s0001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "EA9675DB5D0B6"
+        ],
+        "rationale": "The flowers are part of the broader theme of mourning and renewal, as they emerge from the mounds of loss."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "annotation_admitted": {
+    "motif_presence": "Present",
+    "presence_evidence_ids": [
+      "EA9675DB5D0B6"
+    ],
+    "occurrence_count": 1,
+    "subtypes": [
+      "botanical_flower"
+    ],
+    "acoustic_statuses": [
+      "not_applicable"
+    ],
+    "expression": "Literal",
+    "extent": "Localized",
+    "significance": "Supporting",
+    "literary_themes": [
+      {
+        "theme_id": "legacy_003926:s0001",
+        "label": "mourning and renewal",
+        "evidence_ids": [
+          "EA9675DB5D0B6"
+        ],
+        "rationale": "The flowers symbolize renewal and beauty emerging from mourning and loss."
+      }
+    ],
+    "symbolic_functions": [
+      {
+        "label": "symbol of renewal and beauty emerging from loss",
+        "evidence_ids": [
+          "EA9675DB5D0B6"
+        ],
+        "rationale": "The flowers represent the beauty and renewal that can arise from mourning and loss, as seen in the line 'But from the mounds there spring up many flowers, Whose beauty well repays their cost of tears.'",
+        "alternative": "The flowers could be seen as a mere descriptive element without deeper symbolic meaning.",
+        "uncertainty": "The interpretation hinges on the context of mourning and loss preceding the emergence of beauty."
+      }
+    ],
+    "motif_theme_links": [
+      {
+        "theme_id": "legacy_003926:s0001",
+        "relationship": "Contextual",
+        "evidence_ids": [
+          "EA9675DB5D0B6"
+        ],
+        "rationale": "The flowers are part of the broader theme of mourning and renewal, as they emerge from the mounds of loss."
+      }
+    ],
+    "function_status": "Supported_proposal",
+    "interpretive_coverage": "Complete",
+    "ambiguities": [],
+    "confidence": "High"
+  },
+  "schema_errors": [],
+  "semantic_validation_errors": [],
+  "claim_dispositions": [
+    {
+      "claim_type": "literary_themes",
+      "claim_index": 0,
+      "label": "mourning and renewal",
+      "evidence_ids": [
+        "EA9675DB5D0B6"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "symbolic_functions",
+      "claim_index": 0,
+      "label": "symbol of renewal and beauty emerging from loss",
+      "evidence_ids": [
+        "EA9675DB5D0B6"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    },
+    {
+      "claim_type": "motif_theme_links",
+      "claim_index": 0,
+      "label": "legacy_003926:s0001",
+      "evidence_ids": [
+        "EA9675DB5D0B6"
+      ],
+      "disposition": "admit",
+      "reasons": []
+    }
+  ],
+  "attempt_count": 3,
+  "wall_seconds": 24.6433,
+  "model_proposals_not_human_labels": true,
+  "completed_at_utc": "2026-12-05T10:12:50Z"
+}

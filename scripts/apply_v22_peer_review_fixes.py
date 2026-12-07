@@ -38,7 +38,6 @@ Comprehensive resolution of Topic Discovery Peer Review findings (v22):
 
 from __future__ import annotations
 
-import csv
 import hashlib
 import json
 import logging

@@ -1,0 +1,472 @@
+poem_id,author,year,period,mean_affinity,supported_facets,pair_occurrences,poem_title,book_title,poem_text,word_count,sample
+legacy_005462,Felicia Hemans,1808,1798–1836,0.678982872881356,42,861,REMEMBRANCE OF NATURE.,The Poems of Felicia Hemans,"REMEMBRANCE OF NATURE.
+
+    O Nature! thou didst rear me for thine own,
+    With thy free singing-birds and mountain-brooks;
+    Feeding my thoughts in primrose-haunted nooks,
+    With fairy fantasies and wood-dreams lone;
+    And thou didst teach me every wandering tone
+    Drawn from thy many-whispering trees and waves,
+    And guide my steps to founts and sparry caves,
+    And where bright mosses wove thee a rich throne
+    Midst the green hills: and now that, far estranged
+    From all sweet sounds and odours of thy breath,
+    Fading I lie, within my heart unchanged,
+    So glows the love of thee, that not for death
+    Seems that pure passion’s fervour--but ordain’d
+    To meet on brighter shores thy majesty unstain’d.",121,top_degree
+legacy_000204,"Charlotte, Emily & Anne Brontë",1846,1837–1880,0.6503541672881358,37,666,Life,"Poems by Currer, Ellis, and Acton Bell","LIFE.
+
+     Life, believe, is not a dream
+     So dark as sages say;
+     Oft a little morning rain
+     Foretells a pleasant day.
+     Sometimes there are clouds of gloom,
+     But these are transient all;
+     If the shower will make the roses bloom,
+     O why lament its fall?
+     Rapidly, merrily,
+     Life's sunny hours flit by,
+     Gratefully, cheerily
+     Enjoy them as they fly!
+     What though Death at times steps in,
+     And calls our Best away?
+     What though sorrow seems to win,
+     O'er hope, a heavy sway?
+     Yet Hope again elastic springs,
+     Unconquered, though she fell;
+     Still buoyant are her golden wings,
+     Still strong to bear us well.
+     Manfully, fearlessly,
+     The day of trial bear,
+     For gloriously, victoriously,
+     Can courage quell despair!",119,top_degree
+legacy_005929,Julia C. R. Dorr,1871,1837–1880,0.6618717823728816,35,595,To-Day,Poems,"TO-DAY
+
+      What dost thou bring to me, O fair To-day,
+    That comest o’er the mountains with swift feet?
+    All the young birds make haste thy steps to greet,
+      And all the dewy roses of the May
+      Turn red and white with joy. The breezes play
+    On their soft harps a welcome low and sweet;
+    All nature hails thee, glad thy face to meet,
+      And owns thy presence in a brighter ray.
+    But my poor soul distrusts thee! One as fair
+      As thou art, O To-day, drew near to me,
+    Serene and smiling, yet she bade me wear
+    The sudden sackcloth of a great despair!
+    O, pitiless! that through the wandering air
+      Sent no kind warning of the ill to be!",124,top_degree
+json_900006_0103,Robert Louis Stevenson,1918,1914–1929,0.6551959222033896,29,406,"SINCE THOU HAST GIVEN ME THIS GOOD HOPE, O GOD","New Poems, and Variant Readings","Since thou hast given me this good hope, O God,
+That while my footsteps tread the flowery sod
+And the great woods embower me, and white dawn
+And purple even sweetly lead me on
+From day to day, and night to night, O God,
+My life shall no wise miss the light of love;
+But ever climbing, climb above
+Man’s one poor star, man’s supine lands,
+Into the azure steadfastness of death,
+My life shall no wise lack the light of love,
+My hands not lack the loving touch of hands;
+But day by day, while yet I draw my breath,
+And day by day, unto my last of years,
+I shall be one that has a perfect friend.
+Her heart shall taste my laughter and my tears,
+And her kind eyes shall lead me to the end.",140,top_degree
+legacy_005943,Julia C. R. Dorr,1871,1837–1880,0.6400816408474574,29,406,A Thought ( Suggested By Reading “A Miracle In Stone” ),Poems,"  A THOUGHT
+  (SUGGESTED BY READING “A MIRACLE IN STONE”)
+
+
+    Oh, thou supreme, all-wise, eternal One,
+      Thou who art Lord of lords, and King of kings,
+      In whose high praise each flaming seraph sings;
+    Thou at whose word the morning stars begun
+    With song and shout their glorious course to run;
+      Thou unto whom the great sea lifts its wings,
+      And earth, with laden hands, rich tribute brings
+    From every shore that smiles beneath the sun;
+      Thou who didst write thy name upon the hills
+    And bid the mountains speak for thee alway,
+      Yet gave sweet messages to murmuring rills,
+    And to each flower that breathes its life away—
+      Oh! dost thou smile, or frown, when man’s conceit
+      Seeks in this pile of stone the impress of thy feet?",130,top_degree
+json_900031_0015,W. B. Yeats,1899,1881–1900,0.6417004562711863,28,378,HE REMEMBERS FORGOTTEN BEAUTY,Poems Lyrical and Narrative,"When my arms wrap you round I press
+My heart upon the loveliness
+That has long faded from the world;
+The jewelled crowns that kings have hurled
+In shadowy pools, when armies fled;
+The love-tales wrought with silken thread
+By dreaming ladies upon cloth
+That has made fat the murderous moth;
+The roses that of old time were
+Woven by ladies in their hair,
+The dew-cold lilies ladies bore
+Through many a sacred corridor
+Where such gray clouds of incense rose
+That only the gods’ eyes did not close:
+For that pale breast and lingering hand
+Come from a more dream-heavy land,
+A more dream-heavy hour than this;
+And when you sigh from kiss to kiss
+I hear white Beauty sighing, too,
+For hours when all must fade like dew,
+All but the flames, and deep on deep,
+Throne over throne where in half sleep,
+Their swords upon their iron knees,
+Brood her high lonely mysteries.",160,top_degree
+json_900031_0021,W. B. Yeats,1899,1881–1900,0.6375110544067795,28,378,THE LOVER ASKS FORGIVENESS BECAUSE OF HIS MANY MOODS,Poems Lyrical and Narrative,"If this importunate heart trouble your peace
+With words lighter than air,
+Or hopes that in mere hoping flicker and cease;
+Crumple the rose in your hair;
+And cover your lips with odorous twilight and say,
+‘O Hearts of wind-blown flame!
+O Winds, elder than changing of night and day,
+That murmuring and longing came,
+From marble cities loud with tabors of old
+In dove-gray faery lands;
+From battle banners, fold upon purple fold,
+Queens wrought with glimmering hands;
+That saw young Niamh hover with love-lorn face
+Above the wandering tide;
+And lingered in the hidden desolate place,
+Where the last Phœnix died
+And wrapped the flames above his holy head;
+And still murmur and long:
+O Piteous Hearts, changing till change be dead
+In a tumultuous song’:
+And cover the pale blossoms of your breast
+With your dim heavy hair,
+And trouble with a sigh for all things longing for rest
+The odorous twilight there.",159,top_degree
+legacy_000145,John Keats,1817,1798–1836,0.6387918206779662,27,351,Viii. To My Brothers,Poems (1817),"VIII. TO MY BROTHERS.
+
+
+Small, busy flames play through the fresh laid coals,
+  And their faint cracklings o'er our silence creep
+  Like whispers of the household gods that keep
+A gentle empire o'er fraternal souls.
+And while, for rhymes, I search around the poles,
+  Your eyes are fix'd, as in poetic sleep,
+  Upon the lore so voluble and deep,
+That aye at fall of night our care condoles.
+This is your birth-day Tom, and I rejoice
+  That thus it passes smoothly, quietly.
+Many such eves of gently whisp'ring noise
+  May we together pass, and calmly try
+What are this world's true joys,--ere the great voice,
+  From its fair face, shall bid our spirits fly.",121,top_degree
+legacy_002728,Percy Bysshe Shelley,1810,1798–1836,0.6249313106779658,27,351,TO A STAR,The Complete Poetical Works of Percy Bysshe Shelley — Complete,"TO A STAR.
+
+
+Sweet star, which gleaming o’er the darksome scene
+Through fleecy clouds of silvery radiance fliest,
+Spanglet of light on evening’s shadowy veil,
+Which shrouds the day-beam from the waveless lake,
+Lighting the hour of sacred love; more sweet                         
+Than the expiring morn-star’s paly fires:—
+Sweet star! When wearied Nature sinks to sleep,
+And all is hushed,—all, save the voice of Love,
+Whose broken murmurings swell the balmy blast
+Of soft Favonius, which at intervals                                 
+Sighs in the ear of stillness, art thou aught but
+Lulling the slaves of interest to repose
+With that mild, pitying gaze? Oh, I would look
+In thy dear beam till every bond of sense
+Became enamoured—                                                   ",120,top_degree
+legacy_005379,Felicia Hemans,1808,1798–1836,0.6317008506779662,27,351,INVOCATION.,The Poems of Felicia Hemans,"INVOCATION.
+
+    As the tired voyager on stormy seas
+      Invokes the coming of bright birds from shore,
+    To waft him tidings, with the gentler breeze,
+      Of dim, sweet woods that hear no billows roar;
+      So, from the depth of days, when earth yet wore
+    Her solemn beauty and primeval dew,
+      I call you, gracious Forms! Oh, come! restore
+    Awhile that holy freshness, and renew
+    Life’s morning dreams. Come with the voice, the lyre,
+      Daughters of Judah! with the timbrel rise!
+      Ye of the dark, prophetic, Eastern eyes,
+    Imperial in their visionary fire;
+    Oh! steep my soul in that old, glorious time,
+    When God’s own whisper shook the cedars of your clime!",112,top_degree
+legacy_005401,Felicia Hemans,1808,1798–1836,0.6393063384745763,27,351,THE LILIES OF THE FIELD.,The Poems of Felicia Hemans,"THE LILIES OF THE FIELD.
+
+ “Consider the lilies of the field.”
+
+    Flowers! when the Saviour’s calm, benignant eye
+      Fell on your gentle beauty--when from you
+      That heavenly lesson for all hearts he drew,
+    Eternal, universal, as the sky--
+    Then, in the bosom of your purity,
+      A voice He set, as in a temple-shrine,
+    That life’s quick travellers ne’er might pass you by
+      Unwarn’d of that sweet oracle divine.
+    And though, too oft its low, celestial sound
+    By the harsh notes of work-day Care is drown’d,
+    And the loud steps of vain, unlistening Haste,
+      Yet, the great ocean hath no tone of power
+      Mightier to reach the soul, in thought’s hush’d hour,
+    Than yours, ye Lilies! chosen thus and graced!",129,top_degree
+legacy_005428,Felicia Hemans,1808,1798–1836,0.6261389791525424,27,351,A THOUGHT OF THE SEA.,The Poems of Felicia Hemans,"A THOUGHT OF THE SEA.
+
+    My earliest memories to thy shores are bound,
+    Thy solemn shores, thou ever-chanting main!
+    The first rich sunsets, kindling thought profound
+    In my lone being, made thy restless plain
+    As the vast, shining floor of some dread fane,
+    All paved with glass and fire. Yet, O blue deep!
+    Thou that no trace of human hearts dost keep,
+    Never to thee did love with silvery chain
+    Draw my soul’s dream, which through all nature
+    sought
+    What waves deny,--some bower of _steadfast_ bliss,
+    A _home_ to twine with fancy, feeling, thought,
+    As with sweet flowers. But chasten’d hope for this
+    Now turns from earth’s green valleys, as from thee,
+    To that sole changeless world, where “there is no more sea.”",128,top_degree
+legacy_005429,Felicia Hemans,1808,1798–1836,0.6264743096610167,27,351,DISTANT SOUND OF THE SEA AT EVENING.,The Poems of Felicia Hemans,"DISTANT SOUND OF THE SEA AT EVENING.
+
+    Yet, rolling far up some green mountain-dale,
+    Oft let me hear, as ofttimes I have heard,
+    Thy swell, thou deep! when evening calls the bird
+    And bee to rest; when summer-tints grow pale,
+    Seen through the gathering of a dewy veil;
+    And peasant-steps are hastening to repose,
+    And gleaming flocks lie down, and flower-cups close
+    To the last whisper of the falling gale.
+    Then midst the dying of all other sound,
+    When the soul hears thy distant voice profound,
+    Lone worshipping, and knows that through the night
+    ’Twill worship still, then most its anthem-tone
+    Speaks to our being of the Eternal One,
+    Who girds tired nature with unslumbering might.",121,top_degree
+legacy_005424,Felicia Hemans,1808,1798–1836,0.6331257713559324,26,325,A VERNAL THOUGHT.,The Poems of Felicia Hemans,"A VERNAL THOUGHT.
+
+    O festal Spring! midst thy victorious glow,
+    Far-spreading o’er the kindled woods and plains,
+    And streams, that bound to meet thee from their chains,
+    Well might there lurk the shadow of a woe
+    For human hearts, and in the exulting flow
+    Of thy rich songs a melancholy tone,
+    Were we of mould all earthly--_we_ alone,
+    Sever’d from thy great spell, and doom’d to go
+    Farther, still farther, from our sunny time,
+    Never to feel the breathings of our prime,
+    Never to flower again! But we, O Spring!
+    Cheer’d by deep spirit-whispers not of earth,
+    Press to the regions of thy heavenly birth,
+    As here thy flowers and birds press on to bloom and sing.",124,top_degree
+legacy_005437,Felicia Hemans,1808,1798–1836,0.6306881884745763,26,325,A THOUGHT AT SUNSET.,The Poems of Felicia Hemans,"A THOUGHT AT SUNSET.
+
+    Still that last look is solemn! though thy rays,
+    O sun! to-morrow will give back, we know,
+    The joy to nature’s heart. Yet through the glow
+    Of clouds that mantle thy decline, our gaze
+    Tracks thee with love half-fearful: and in days
+    When earth too much adored thee, what a swell
+    Of mournful passion, deepening mighty lays,
+    Told how the dying bade thy light farewell,
+    O sun of Greece! O glorious, festal sun!
+    Lost, lost!--for them thy golden hours were done,
+    And darkness lay before them! Happier far
+    Are we, not thus to thy bright wheels enchain’d,
+    Not thus for thy last parting unsustain’d--
+    Heirs of a purer day, with its unsetting star.",123,top_degree
+legacy_000042,William Wordsworth,1807,1798–1836,0.6195977371186441,25,300,"Tour poem 3 — With how sad Steps, O Moon, thou climb'st the Sky","Poems, in Two Volumes — Vol. I","3. _With how sad Steps, O Moon, thou climb'st the Sky_
+
+
+  ""With how sad steps, O Moon thou climb'st the sky.
+  How silently, and with how wan a face!"" 
+  Where art thou? Thou whom I have seen on high
+  Running among the clouds a Wood-nymph's race?
+  Unhappy Nuns, whose common breath's a sigh
+  Which they would stifle, move at such a pace!
+  The Northern Wind, to call thee to the chace,
+  Must blow tonight his bugle horn. Had I
+  The power of Merlin, Goddess! this should be
+  And all the Stars, now shrouded up in heaven,
+  Should sally forth to keep thee company.
+  What strife would then be yours, fair Creatures, driv'n
+  Now up, now down, and sparkling in your glee!
+  But, Cynthia, should to Thee the palm be giv'n,
+  Queen both for beauty and for majesty.",144,top_degree
+legacy_005386,Felicia Hemans,1808,1798–1836,0.6309435654237288,25,300,THE SONG OF THE VIRGIN.,The Poems of Felicia Hemans,"THE SONG OF THE VIRGIN.
+
+    Yet as a sunburst flushing mountain-snow,
+      Fell the celestial touch of fire ere long
+    On the pale stillness of thy thoughtful brow,
+      And thy calm spirit lighten’d into song.
+      Unconsciously, perchance, yet free and strong
+    Flow’d the majestic joy of tuneful words,
+      Which living harps the choirs of heaven among
+    Might well have link’d with their divinest chords.
+    Full many a strain, borne far on glory’s blast,
+    Shall leave, where once its haughty music pass’d,
+      No more to memory than a reed’s faint sigh;
+    While thine, O childlike Virgin! through all time
+    Shall send its fervent breath o’er every clime,
+      Being of God, and therefore not to die.",121,top_degree
+legacy_005443,Felicia Hemans,1808,1798–1836,0.6294771991525423,25,300,A PRAYER.,The Poems of Felicia Hemans,"A PRAYER.
+
+    Father in heaven! from whom the simplest flower,
+    On the high Alps or fiery desert thrown,
+    Draws not sweet odour or young life alone,
+    But the deep virtue of an inborn power,
+    To cheer the wanderer in his fainting hour
+    With thoughts of Thee--to strengthen, to infuse
+    Faith, love, and courage, by the tender hues
+    That speak thy presence! oh, with such a dower
+    Grace thou my song!--the precious gift bestow
+    From thy pure Spirit’s treasury divine,
+    To wake one tear of purifying flow,
+    To soften one wrung heart for thee and thine;
+    So shall the life breathed through the lowly strain
+    Be as the meek wild-flower’s--if transient, yet not vain.",119,top_degree
+legacy_000288,Elizabeth Barrett Browning,1850,1837–1880,0.6209108786440679,24,276,5,Sonnets from the Portuguese,"V
+
+
+   I lift my heavy heart up solemnly,
+   As once Electra her sepulchral urn,
+   And, looking in thine eyes, I over-turn
+   The ashes at thy feet.  Behold and see
+   What a great heap of grief lay hid in me,
+   And how the red wild sparkles dimly burn
+   Through the ashen greyness.  If thy foot in scorn
+   Could tread them out to darkness utterly,
+   It might be well perhaps.  But if instead
+   Thou wait beside me for the wind to blow
+   The grey dust up, . . . those laurels on thine head,
+   O my Belovëd, will not shield thee so,
+   That none of all the fires shall scorch and shred
+   The hair beneath.  Stand further off then! go!",116,top_degree
+legacy_005432,Felicia Hemans,1808,1798–1836,0.6264928820338982,24,276,TO A DISTANT SCENE.,The Poems of Felicia Hemans,"TO A DISTANT SCENE.
+
+    Still are the cowslips from thy bosom springing,
+    O far-off, grassy dell?--and dost thou see,
+    When southern winds first wake their vernal singing,
+    The star-gleam of the wood anemone?
+    Doth the shy ringdove haunt thee yet? the bee
+    Hang on thy flowers as when I breathed farewell
+    To their wild blooms? and, round my beechen tree,
+    Still, in green softness, doth the moss-bank swell?
+      Oh, strange illusion! by the fond heart wrought,
+    Whose own warm life suffuses nature’s face!
+      _My_ being’s tide of many-colour’d thought
+    Hath pass’d from thee; and now, rich, leafy place!
+    I paint thee oft, scarce consciously, a scene,
+    Silent, forsaken, dim, shadow’d by what hath been.",124,top_degree
+json_900001_0001,Edward Lear,1888,1881–1900,0.2609688676271186,0,0,How Pleasant to Know Mr. Lear!,Nonsense Books,"""How pleasant to know Mr. Lear!""
+Who has written such volumes of stuff!
+Some think him ill-tempered and queer,
+But a few think him pleasant enough.
+
+His mind is concrete and fastidious,
+His nose is remarkably big;
+His visage is more or less hideous,
+His beard it resembles a wig.
+
+He has ears, and two eyes, and ten fingers,
+Leastways if you reckon two thumbs;
+Long ago he was one of the singers,
+But now he is one of the dumbs.
+
+He sits in a beautiful parlor,
+With hundreds of books on the wall;
+He drinks a great deal of Marsala,
+But never gets tipsy at all.
+
+He has many friends, lay men and clerical,
+Old Foss is the name of his cat;
+His body is perfectly spherical,
+He weareth a runcible hat.
+
+When he walks in waterproof white,
+The children run after him so!
+Calling out, ""He's come out in his night-
+Gown, that crazy old Englishman, oh!""
+
+He weeps by the side of the ocean,
+He weeps on the top of the hill;
+He purchases pancakes and lotion,
+And chocolate shrimps from the mill.
+
+He reads, but he cannot speak, Spanish,
+He cannot abide ginger beer:
+Ere the days of his pilgrimage vanish,
+How pleasant to know Mr. Lear!",213,zero_or_low_degree
+json_900001_0002,Edward Lear,1888,1881–1900,0.3448596154237288,0,0,"There was an Old Derry down Derry, who loved to see little folks merry;",Nonsense Books,"There was an Old Derry down Derry, who loved to see little folks merry;
+So he made them a Book, and with laughter they shook
+At the fun of that Derry down Derry.",33,zero_or_low_degree
+json_900001_0004,Edward Lear,1888,1881–1900,0.3191755140677966,0,0,"There was a Young Person of Smyrna,",Nonsense Books,"There was a Young Person of Smyrna,
+Whose Grandmother threatened to burn her;
+But she seized on the Cat, and said, ""Granny, burn that!
+You incongruous Old Woman of Smyrna!""",30,zero_or_low_degree
+json_900001_0005,Edward Lear,1888,1881–1900,0.3042085025423729,0,0,"There was an Old Man on a hill,",Nonsense Books,"There was an Old Man on a hill,
+Who seldom, if ever, stood still;
+He ran up and down in his Grandmother's gown,
+Which adorned that Old Man on a hill.",32,zero_or_low_degree
+json_900001_0008,Edward Lear,1888,1881–1900,0.3214280706779661,0,0,"There was an Old Man of Kilkenny,",Nonsense Books,"There was an Old Man of Kilkenny,
+Who never had more than a penny;
+He spent all that money in onions and honey,
+That wayward Old Man of Kilkenny.",29,zero_or_low_degree
+json_900001_0009,Edward Lear,1888,1881–1900,0.2553289927118644,0,0,"There was an Old Man of Columbia,",Nonsense Books,"There was an Old Man of Columbia,
+Who was thirsty, and called out for some beer;
+But they brought it quite hot, in a small copper pot,
+Which disgusted that man of Columbia.",33,zero_or_low_degree
+json_900001_0010,Edward Lear,1888,1881–1900,0.2726978806779661,0,0,"There was an Old Man in a tree,",Nonsense Books,"There was an Old Man in a tree,
+Who was horribly bored by a Bee;
+When they said, ""Does it buzz?"" he replied, ""Yes, it does!
+It's a regular brute of a Bee.""",34,zero_or_low_degree
+json_900001_0011,Edward Lear,1888,1881–1900,0.3007327722033899,0,0,"There was an Old Lady of Chertsey,",Nonsense Books,"There was an Old Lady of Chertsey,
+Who made a remarkable curtsey;
+She twirled round and round, till she sank underground,
+Which distressed all the people of Chertsey.",28,zero_or_low_degree
+json_900001_0012,Edward Lear,1888,1881–1900,0.2578090730508475,0,0,There was a Young Lady whose chin,Nonsense Books,"There was a Young Lady whose chin
+Resembled the point of a pin;
+So she had it made sharp, and purchased a harp,
+And played several tunes with her chin.",30,zero_or_low_degree
+json_900001_0013,Edward Lear,1888,1881–1900,0.3153829062711865,0,0,"There was an Old Man with a flute,—",Nonsense Books,"There was an Old Man with a flute,—
+A ""sarpint"" ran into his boot!
+But he played day and night, till the ""sarpint"" took flight,
+And avoided that Man with a flute.",32,zero_or_low_degree
+json_900001_0014,Edward Lear,1888,1881–1900,0.2578379518644068,0,0,"There was a Young Lady of Portugal,",Nonsense Books,"There was a Young Lady of Portugal,
+Whose ideas were excessively nautical;
+She climbed up a tree to examine the sea,
+But declared she would never leave Portugal.",28,zero_or_low_degree
+json_900001_0015,Edward Lear,1888,1881–1900,0.305190616779661,0,0,"There was an Old Person of Ischia,",Nonsense Books,"There was an Old Person of Ischia,
+Whose conduct grew friskier and friskier;
+He danced hornpipes and jigs, and ate thousands of figs,
+That lively Old Person of Ischia",29,zero_or_low_degree
+json_900001_0016,Edward Lear,1888,1881–1900,0.2069986789830508,0,0,"There was an Old Man of Vienna,",Nonsense Books,"There was an Old Man of Vienna,
+Who lived upon Tincture of Senna;
+When that did not agree, he took Camomile Tea,
+That nasty Old Man of Vienna.",28,zero_or_low_degree
+json_900001_0018,Edward Lear,1888,1881–1900,0.2832403586440677,0,0,"There was an Old Person of Buda,",Nonsense Books,"There was an Old Person of Buda,
+Whose conduct grew ruder and ruder,
+Till at last with a hammer they silenced his clamor.
+By smashing that Person of Buda.",29,zero_or_low_degree
+json_900001_0019,Edward Lear,1888,1881–1900,0.2424061110169492,0,0,"There was an Old Man of Moldavia,",Nonsense Books,"There was an Old Man of Moldavia,
+Who had the most curious behavior;
+For while he was able, he slept on a table,
+That funny Old Man of Moldavia.",29,zero_or_low_degree
+json_900001_0020,Edward Lear,1888,1881–1900,0.3008999250847458,0,0,"There was an Old Person of Hurst,",Nonsense Books,"There was an Old Person of Hurst,
+Who drank when he was not athirst;
+When they said, ""You'll grow fatter!"" he answered ""What matter?""
+That globular Person of Hurst.",30,zero_or_low_degree
+json_900001_0021,Edward Lear,1888,1881–1900,0.2630820530508474,0,0,"There was an Old Man of Madras,",Nonsense Books,"There was an Old Man of Madras,
+Who rode on a cream-colored Ass;
+But the length of its ears so promoted his fears,
+That it killed that Old Man of Madras.",32,zero_or_low_degree
+json_900001_0022,Edward Lear,1888,1881–1900,0.3112468542372881,0,0,"There was an Old Person of Dover,",Nonsense Books,"There was an Old Person of Dover,
+Who rushed through a field of blue clover;
+But some very large Bees stung his nose and his knees,
+So he very soon went back to Dover.",34,zero_or_low_degree
+json_900001_0023,Edward Lear,1888,1881–1900,0.3083796061016949,0,0,"There was an Old Person of Leeds,",Nonsense Books,"There was an Old Person of Leeds,
+Whose head was infested with beads;
+She sat on a stool and ate gooseberry-fool,
+Which agreed with that Person of Leeds.",29,zero_or_low_degree
+json_900001_0024,Edward Lear,1888,1881–1900,0.3179728849152542,0,0,"There was an Old Person of Cadiz,",Nonsense Books,"There was an Old Person of Cadiz,
+Who was always polite to all ladies;
+But in handing his daughter, he fell into the water,
+Which drowned that Old Person of Cadiz.",31,zero_or_low_degree

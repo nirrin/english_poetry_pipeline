@@ -1,0 +1,6 @@
+field,mismatch_n
+soft_hdbscan_multi_topic,0
+soft_hdbscan_abstained,0
+soft_hdbscan_ambiguous,0
+soft_hdbscan_residual_outlier,0
+two_tier_is_outlier,0

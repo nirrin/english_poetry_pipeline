@@ -9,8 +9,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import re
-from typing import Any, Dict, List, Optional, Set
-import numpy as np
+from typing import Dict, List, Optional, Set
 import pandas as pd
 from openai import OpenAI
 

@@ -1,0 +1,3 @@
+family,new_candidate_poems,reference_candidate_poems,same_candidate_poem_ids,new_only_poems,reference_only_poems,candidate_id_jaccard,new_hit_spans,reference_hit_spans,exact_hit_span_intersection,new_only_spans,reference_only_spans,reconciliation
+bells,989,989,989,0,0,1.0,2085,2085,2085,0,0,Compared without changing archived reference; differences retained for manual inspection
+flowers,3747,3747,3747,0,0,1.0,12678,12678,12678,0,0,Compared without changing archived reference; differences retained for manual inspection

@@ -7,11 +7,10 @@ text, and book. Writing year is copied to both publication-year fields.
 from __future__ import annotations
 
 import argparse
-import csv
 import hashlib
 import json
 import re
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd

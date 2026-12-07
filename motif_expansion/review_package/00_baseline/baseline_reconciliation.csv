@@ -1,0 +1,11 @@
+family,period,candidate_count_expected,candidate_count_observed,count_match,total_reference_candidate_poems,candidate_id_set_source
+bells,1798–1839,264,264,True,989,preflight_001 lexical_hits.csv; dates from frozen model export
+bells,1840–1869,245,245,True,989,preflight_001 lexical_hits.csv; dates from frozen model export
+bells,1870–1899,253,253,True,989,preflight_001 lexical_hits.csv; dates from frozen model export
+bells,1900–1929,227,227,True,989,preflight_001 lexical_hits.csv; dates from frozen model export
+bells,All,989,989,True,989,preflight_001 lexical_hits.csv; dates from frozen model export
+flowers,1798–1839,829,829,True,3747,preflight_001 lexical_hits.csv; dates from frozen model export
+flowers,1840–1869,835,835,True,3747,preflight_001 lexical_hits.csv; dates from frozen model export
+flowers,1870–1899,916,916,True,3747,preflight_001 lexical_hits.csv; dates from frozen model export
+flowers,1900–1929,1167,1167,True,3747,preflight_001 lexical_hits.csv; dates from frozen model export
+flowers,All,3747,3747,True,3747,preflight_001 lexical_hits.csv; dates from frozen model export

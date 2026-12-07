@@ -1,0 +1,6 @@
+family,expected_candidate_poems,observed_candidate_poems,delta,status
+bells,989,989,0,unchanged
+flowers,3747,3747,0,unchanged
+birds,3273,3273,0,unchanged
+three_family_union,5581,5581,0,unchanged
+three_family_poem_family_pairs,8009,8009,0,unchanged

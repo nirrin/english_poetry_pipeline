@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Three-motif v3 Stage A window observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["window_presence", "evidence_candidates", "ambiguities", "coverage_status", "evidence_selection_incomplete"],
+  "properties": {
+    "window_presence": {"enum": ["Present", "Absent", "Uncertain"]},
+    "evidence_candidates": {"type": "array", "items": {"$ref": "#/$defs/candidate"}},
+    "ambiguities": {"type": "array", "items": {"type": "string"}},
+    "coverage_status": {"enum": ["Complete", "Partial", "Unknown"]},
+    "evidence_selection_incomplete": {"type": "boolean"}
+  },
+  "$defs": {
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["segment_id", "quote", "purpose_suggestions", "subtypes", "acoustic_statuses"],
+      "properties": {
+        "segment_id": {"type": "string", "minLength": 1},
+        "quote": {"type": "string", "minLength": 1},
+        "purpose_suggestions": {"type": "array", "items": {"enum": ["presence", "context", "theme", "possible_function"]}},
+        "subtypes": {"type": "array", "items": {"type": "string"}},
+        "acoustic_statuses": {"type": "array", "items": {"enum": ["actual", "imagined_recalled", "explicitly_silenced_absent", "unspecified", "not_applicable", "uncertain"]}}
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Exposed 12-case smoke review — frozen prompt
+
+The first inference outputs had a protocol hash mismatch and are retained under `superseded_old_prompt_hash/` for audit only. The checksum-verified run used Stage B prompt SHA-256 `7d50b09fdd29619b9fa069643655c1e6b7e89d4e07edd7684241eb33fd98dd07`. It completed 11/12 as valid and quarantined one ambiguous negative case after its single semantic repair; no invalid span or evidence ID was admitted. Long synthetic cases used three windows each. The report builder verified all 12 input hashes and 33 selected evidence spans.
+
+All three synthetic controls marked Incidental returned empty `symbolic_functions`; this corrects the previously observed forced-function behavior. One flower case whose presence was Absent remained quarantined because `function_status` conflicted with the required absent state after repair. Preserve the quarantine rather than guessing a default. Smoke meets the 10/12 engineering target, including bounded long-context handling and incidental controls. It supports candidate retrieval and structured interpretation proposals; human review is still required for literary support.

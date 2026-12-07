@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional
 import pandas as pd
 from tqdm import tqdm
 
-from src.validation.manifest import get_canonical_t, get_slice_lookup, load_manifest
+from src.validation.manifest import get_slice_lookup, load_manifest
 from src.validation.quote_verifier import QuoteVerifier
 
 logger = logging.getLogger(__name__)

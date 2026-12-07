@@ -1,0 +1,13 @@
+family,period,selected,valid,valid_partial_coverage,quarantined,present,absent,uncertain,missing_or_quarantined,technical_complete,model_coverage_complete,cases_with_function_proposal,function_proposals,function_status_supported_proposal,function_status_none_supported,function_status_uncertain,function_status_not_assessed
+bells,1798–1839,10,6,0,4,6,0,0,0,10,9,3,4,3,3,0,0
+bells,1840–1869,10,6,0,4,4,0,2,0,10,6,1,1,1,5,0,0
+bells,1870–1899,10,6,0,4,6,0,0,0,10,9,3,3,3,3,0,0
+bells,1900–1929,10,5,0,5,3,0,2,0,10,6,2,2,2,3,0,0
+birds,1798–1839,10,5,1,4,5,0,1,0,9,9,2,2,2,3,0,1
+birds,1840–1869,10,9,0,1,9,0,0,0,10,9,5,5,5,4,0,0
+birds,1870–1899,10,7,0,3,5,2,0,0,10,7,2,2,2,3,0,2
+birds,1900–1929,10,6,0,4,6,0,0,0,10,8,3,5,3,3,0,0
+flowers,1798–1839,10,7,0,3,7,0,0,0,10,8,1,1,1,6,0,0
+flowers,1840–1869,10,5,0,5,5,0,0,0,10,7,0,0,0,5,0,0
+flowers,1870–1899,10,5,0,5,5,0,0,0,10,8,0,0,0,5,0,0
+flowers,1900–1929,10,7,0,3,7,0,0,0,10,8,1,1,1,6,0,0

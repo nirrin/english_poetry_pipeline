@@ -10,14 +10,13 @@ import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, Optional
 import numpy as np
 import pandas as pd
 from scipy.optimize import linear_sum_assignment
 from scipy.stats import spearmanr, pearsonr
 from sklearn.metrics.pairwise import cosine_similarity
 from datetime import date
-from src.embedding import affinities
 
 
 @dataclass

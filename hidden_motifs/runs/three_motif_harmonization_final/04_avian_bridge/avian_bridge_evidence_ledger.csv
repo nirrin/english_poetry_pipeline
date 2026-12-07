@@ -1,0 +1,302 @@
+case_id,family,run,evidence_id,segment_id,start,end,quote,canonical_excerpt,traceability_status,motif_relevance,interpretive_support,reader_support
+P-117738,birds,bird_bridge,E001,json_900002_1177:s0000,0,119,"A prompt — executive Bird is the Jay -
+Bold as a Bailiff’s Hymn -
+Brittle and Brief in quality —
+Warrant in every line-","A prompt — executive Bird is the Jay -
+Bold as a Bailiff’s Hymn -
+Brittle and Brief in quality —
+Warrant in every line-",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-117738,birds,bird_bridge,E002,json_900002_1177:s0001,121,228,"Sitting a Bough like a Brigadier
+Confident and straight—
+Much is the mien of him in March
+As a Magistrate -","Sitting a Bough like a Brigadier
+Confident and straight—
+Much is the mien of him in March
+As a Magistrate -",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-181618,birds,bird_bridge,E001,legacy_007527:s0004,768,881,"The bluebird in the orchard
+Is lyrical for her,
+The blackbird with his meadow pipe
+Sets all the wood astir,","The bluebird in the orchard
+  Is lyrical for her,
+  The blackbird with his meadow pipe
+  Sets all the wood astir,",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-181618,birds,bird_bridge,E002,legacy_007527:s0003,512,573,"Quick lifts the marshy chorus
+To transport, trill on trill;","Quick lifts the marshy chorus
+  To transport, trill on trill;",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-248267,birds,bird_bridge,E001,json_900021_0026:s0001,531,602,"As from their bowers of rain the birds
+Sing feebly, pining for the sun.","As from their bowers of rain the birds
+Sing feebly, pining for the sun.",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-248267,birds,bird_bridge,E002,json_900021_0026:s0001,766,1126,"Yes, dear, the secret of me lies
+Where words scarce come to analyze.
+Yet who knows why he is this or that?
+What moves, defeats him, works him ill?
+What blood ancestral of the bat
+Narrows his music to the shrill
+Squeak of a flitting thing that hunts
+For gnats, which never singing, fronts
+The full moon flooding down the vale,
+The perfect soul, the nightingale!","Yes, dear, the secret of me lies
+Where words scarce come to analyze.
+Yet who knows why he is this or that?
+What moves, defeats him, works him ill?
+What blood ancestral of the bat
+Narrows his music to the shrill
+Squeak of a flitting thing that hunts
+For gnats, which never singing, fronts
+The full moon flooding down the vale,
+The perfect soul, the nightingale!",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-284158,birds,bird_bridge,E001,json_900009_0009:s0003,650,763,"He wrote for certain papers, which, as everybody knows, Is worse than serving in a shop or scaring off the crows.","He wrote for certain papers, which, as everybody knows,
+Is worse than serving in a shop or scaring off the crows.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-424996,birds,bird_bridge,E001,json_900030_0040:s0008,1030,1159,"And ever and anon, the wind, Sweet-scented with the hay, Turned o'er the hymn-book's fluttering leaves That on the window lay.","And ever and anon, the wind,
+  Sweet-scented with the hay,
+Turned o'er the hymn-book's fluttering leaves
+ That on the window lay.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-439272,birds,bird_bridge,E001,json_900030_0140:s0008,1493,1582,"Then a school-boy, with his kite
+Gleaming in a sky of light,
+  And an eager, upward look;","Then a school-boy, with his kite
+Gleaming in a sky of light,
+  And an eager, upward look;",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-439272,birds,bird_bridge,E002,json_900030_0140:s0008,1622,1658,Fowlers with their snares concealed;,Fowlers with their snares concealed;,exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-507336,birds,bird_bridge,E001,legacy_000369:s0015,2341,2486,"Not this the world,
+Nor these the universes, they the universes,
+Purport and end, ever the permanent life of life,
+Eidolons, eidolons.","Not this the world,
+  Nor these the universes, they the universes,
+  Purport and end, ever the permanent life of life,
+       Eidolons, eidolons.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-507336,birds,bird_bridge,E002,legacy_000369:s0016,2495,2733,"Beyond thy lectures learn’d professor,
+Beyond thy telescope or spectroscope observer keen, beyond all mathematics,
+Beyond the doctor’s surgery, anatomy, beyond the chemist with his chemistry,
+The entities of entities, eidolons.","Beyond thy lectures learn’d professor,
+  Beyond thy telescope or spectroscope observer keen, beyond all mathematics,
+  Beyond the doctor’s surgery, anatomy, beyond the chemist with his chemistry,
+       The entities of entities, eidolons.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-507336,birds,bird_bridge,E003,legacy_000369:s0017,2742,2885,"Unfix’d yet fix’d,
+Ever shall be, ever have been and are,
+Sweeping the present to the infinite future,
+Eidolons, eidolons, eidolons.","Unfix’d yet fix’d,
+  Ever shall be, ever have been and are,
+  Sweeping the present to the infinite future,
+       Eidolons, eidolons, eidolons.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-507336,birds,bird_bridge,E004,legacy_000369:s0018,2894,3067,"The prophet and the bard,
+Shall yet maintain themselves, in higher stages yet,
+Shall mediate to the Modern, to Democracy, interpret yet to them,
+God and eidolons.","The prophet and the bard,
+  Shall yet maintain themselves, in higher stages yet,
+  Shall mediate to the Modern, to Democracy, interpret yet to them,
+       God and eidolons.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-507336,birds,bird_bridge,E005,legacy_000369:s0019,3076,3215,"And thee my soul,
+Joys, ceaseless exercises, exaltations,
+Thy yearning amply fed at last, prepared to meet,
+Thy mates, eidolons.","And thee my soul,
+  Joys, ceaseless exercises, exaltations,
+  Thy yearning amply fed at last, prepared to meet,
+       Thy mates, eidolons.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-507336,birds,bird_bridge,E006,legacy_000369:s0020,3224,3374,"Thy body permanent,
+The body lurking there within thy body,
+The only purport of the form thou art, the real I myself,
+An image, an eidolon.","Thy body permanent,
+  The body lurking there within thy body,
+  The only purport of the form thou art, the real I myself,
+       An image, an eidolon.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-507336,birds,bird_bridge,E007,legacy_000369:s0021,3383,3558,"Thy very songs not in thy songs,
+No special strains to sing, none for itself,
+But from the whole resulting, rising at last and floating,
+A round full-orb’d eidolon.","Thy very songs not in thy songs,
+  No special strains to sing, none for itself,
+  But from the whole resulting, rising at last and floating,
+       A round full-orb’d eidolon.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-543537,birds,bird_bridge,E001,json_900008_0015:s0004,547,677,"The plovery Forest and the seas
+That break about the Hebrides,
+Should follow over field and plain
+And find you at the window pane;","The plovery Forest and the seas
+That break about the Hebrides,
+Should follow over field and plain
+And find you at the window pane;",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-543537,birds,bird_bridge,E002,json_900008_0015:s0007,1017,1087,"Still like a brook your page has shone,
+And your ink sings of Helicon.","Still like a brook your page has shone,
+And your ink sings of Helicon.",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-555171,birds,bird_bridge,E001,json_900001_0156:s0000,0,165,"There was an old person of Florence, Who held mutton chops in abhorrence; He purchased a Bustard, and fried him in Mustard, Which choked that old person of Florence.","There was an old person of Florence,
+Who held mutton chops in abhorrence;
+He purchased a Bustard, and fried him in Mustard,
+Which choked that old person of Florence.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-576572,birds,bird_bridge,E001,legacy_007618:s0006,1015,1196,"""Did the volley of a thrush-song
+Lodge among some leaves and dew
+Hillward, then across the gloaming
+This dark mottled thing was you?","""Did the volley of a thrush-song
+                 Lodge among some leaves and dew
+               Hillward, then across the gloaming
+                 This dark mottled thing was you?",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-576572,birds,bird_bridge,,legacy_007618:s0013,,,"""Then the lonely mountain wood-wind,
+Straying up from dale to dale,
+Gave thee spirit, free forever,
+Thou immortal and so frail!""",,unmatched,not_independently_assessed,model_proposal_only,not_assessed
+P-576572,birds,bird_bridge,E002,legacy_007618:s0015,2772,2898,"Are the yester-years all done?
+Have the oars of Charon ferried
+All thy playmates from the sun?","Are the yester-years all done?
+               Have the oars of Charon ferried
+                 All thy playmates from the sun?",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-576572,birds,bird_bridge,E003,legacy_007618:s0017,3118,3307,"Did they once make sail and wander
+Through the trembling harvest sky,
+Where the silent Northern streamers
+Change and rest not till they die?","Did they once make sail and wander
+                 Through the trembling harvest sky,
+               Where the silent Northern streamers
+                 Change and rest not till they die?",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-576572,birds,bird_bridge,E004,legacy_007618:s0019,3514,3683,"Where learned they to rove and loiter,
+By the margin of what sea?
+Was it with outworn Demeter,
+Searching for Persephone?","Where learned they to rove and loiter,
+                 By the margin of what sea?
+               Was it with outworn Demeter,
+                 Searching for Persephone?",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-576572,birds,bird_bridge,E005,legacy_007618:s0021,3903,4079,"Is it thence they wear the pulvil—
+Ash of ruined days and sleep,
+And the two great orbs of splendid
+Melting sable deep on deep!","Is it thence they wear the pulvil—
+                 Ash of ruined days and sleep,
+               And the two great orbs of splendid
+                 Melting sable deep on deep!",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-576572,birds,bird_bridge,E006,legacy_007618:s0030,5643,5805,"Comrade of the dusk, forever
+I pursue the endless way
+Of the dust and shadew kindred,
+Thou art perfect for a day.","Comrade of the dusk, forever
+                 I pursue the endless way
+               Of the dust and shadew kindred,
+                 Thou art perfect for a day.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-576572,birds,bird_bridge,E007,legacy_007618:s0034,6409,6593,"Cheer thee on, my tidings-bearer!
+All the valor of the North
+Mounts as soul from flesh escaping
+Through the night, and bids thee forth.","Cheer thee on, my tidings-bearer!
+                 All the valor of the North
+               Mounts as soul from flesh escaping
+                 Through the night, and bids thee forth.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-576572,birds,bird_bridge,E008,legacy_007618:s0036,6813,6991,"Then I leaned far out and lifted
+My light guest up, and bade speed
+On the trail where no one tarries
+That wayfarer few will heed.","Then I leaned far out and lifted
+                 My light guest up, and bade speed
+               On the trail where no one tarries
+                 That wayfarer few will heed.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-576572,birds,bird_bridge,E009,legacy_007618:s0037,7008,7179,"Pale gray dust upon my fingers;
+And from this my cabined room
+The white soul of eager message
+Racing seaward in the gloom.","Pale gray dust upon my fingers;
+                 And from this my cabined room
+               The white soul of eager message
+                 Racing seaward in the gloom.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-576606,birds,bird_bridge,E001,legacy_003786:s0002,212,343,"Her hand she slowly lifted from her lap
+And, smiling sadly in the old sweet way,
+She pointed to the nail where hung my cap.","Her hand she slowly lifted from her lap
+    And, smiling sadly in the old sweet way,
+    She pointed to the nail where hung my cap.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-576606,birds,bird_bridge,E002,legacy_003786:s0004,891,1086,"The bell is sounding and the children pass,
+Frog-leaping, skipping, shouting, laughing shrill,
+Down the red road, over the pasture-grass,
+Up to the school-house crumbling on the hill.","The bell is sounding and the children pass,
+    Frog-leaping, skipping, shouting, laughing shrill,
+    Down the red road, over the pasture-grass,
+    Up to the school-house crumbling on the hill.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-672094,birds,bird_bridge,E001,legacy_003121:s0002,161,299,"I set my shadow in his sight
+And I have winged it with desire,
+That it may be a cloud by day
+And in the night a shaft of fire.","I set my shadow in his sight
+     And I have winged it with desire,
+  That it may be a cloud by day
+     And in the night a shaft of fire.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-672888,birds,bird_bridge,E001,legacy_005300:s0005,465,530,"O sister! hush that thrilling lute!--oh, cease that haunting lay!","O sister! hush that thrilling lute!--oh, cease that haunting lay!",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-672888,birds,bird_bridge,E002,legacy_005300:s0005,535,601,"Too deeply pierce those wild, sweet notes--yet, yet I cannot stay:","Too deeply pierce those wild, sweet notes--yet, yet I cannot stay:",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-672888,birds,bird_bridge,E003,legacy_005300:s0005,636,726,"I hear a whisper’d call
+In every breeze that stirs the leaf and bids the blossom fall.","I hear a whisper’d call
+    In every breeze that stirs the leaf and bids the blossom fall.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-734254,birds,bird_bridge,E001,legacy_006190:s0001,8,111,"She stood breast high amid the corn
+Clasp'd by the golden light of morn,
+Like the sweetheart of the sun","She stood breast high amid the corn
+Clasp'd by the golden light of morn,
+Like the sweetheart of the sun",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-734254,birds,bird_bridge,E002,legacy_006190:s0002,147,237,"On her cheek an autumn flush,
+Deeply ripen'd;--such a blush
+In the midst of brown was born","On her cheek an autumn flush,
+Deeply ripen'd;--such a blush
+In the midst of brown was born",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-734254,birds,bird_bridge,E003,legacy_006190:s0004,412,504,"And her hat, with shady brim,
+Made her tressy forehead dim;--
+Thus she stood amid the stooks","And her hat, with shady brim,
+Made her tressy forehead dim;--
+Thus she stood amid the stooks",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-741611,birds,bird_bridge,E001,json_900030_0404:s0014,1165,1263,"Then went over the sea-waves, Hurried by the wind, The ship with foamy neck, Most like a sea-fowl,","Then went over the sea-waves,
+Hurried by the wind,
+The ship with foamy neck,
+Most like a sea-fowl,",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-741611,birds,bird_bridge,E002,json_900030_0404:s0015,1264,1335,"Till about one hour
+Of the second day
+The curved prow
+Had passed onward","Till about one hour
+Of the second day
+The curved prow
+Had passed onward",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-741611,birds,bird_bridge,,json_900030_0404:s0016,,,"So that the sailors
+The land saw,
+The shore-cliffs shining,
+Mountains steep,
+And broad sea-noses.",,unmatched,not_independently_assessed,model_proposal_only,not_assessed
+P-741611,birds,bird_bridge,,json_900030_0404:s0017,,,"Then was the sea-sailing
+Of the Earl at an end.
+  Then up speedily
+The Weather people
+On the land went",,unmatched,not_independently_assessed,model_proposal_only,not_assessed
+P-741611,birds,bird_bridge,E003,json_900030_0404:s0030,2543,2625,"As false spies
+Into the Land of the Danes
+Farther fare.
+Now, ye dwellers afar-off!","As false spies
+Into the Land of the Danes
+Farther fare.
+Now, ye dwellers afar-off!",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-741611,birds,bird_bridge,E004,json_900030_0404:s0031,2626,2696,"Ye sailors of the sea!
+Listen to my
+One-fold thought.
+Quickest is best","Ye sailors of the sea!
+Listen to my
+One-fold thought.
+Quickest is best",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-741611,birds,bird_bridge,E005,json_900030_0404:s0032,2697,2737,"To make known
+Whence your coming may be.","To make known
+Whence your coming may be.",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-745528,birds,bird_bridge,E001,legacy_007875:s0002,95,152,"Nightingales hold the wood, and fragrance loads the dark.","Nightingales hold the wood, and fragrance loads the dark.",exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-745528,birds,bird_bridge,E002,legacy_007875:s0003,725,850,"Then were we all divine, and then were ours by right These stars, these nightingales, these scents: then shame would cease.","Then were we all divine, and then were ours by right
+  These stars, these nightingales, these scents: then shame would cease.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-759863,birds,bird_bridge,E001,legacy_007419:s0001,33,295,"When the long, long day is over, and the Big Boss gives me my pay, I hope that it won't be hell-fire, as some of the parsons say. And I hope that it won't be heaven, with some of the parsons I've met -- All I want is just quiet, just to rest and forget.","When the long, long day is over, and the Big Boss gives me my pay,
+   I hope that it won't be hell-fire, as some of the parsons say.
+   And I hope that it won't be heaven, with some of the parsons I've met --
+   All I want is just quiet, just to rest and forget.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-759863,birds,bird_bridge,E002,legacy_007419:s0001,299,564,"Look at my face, toil-furrowed; look at my calloused hands; Master, I've done Thy bidding, wrought in Thy many lands -- Wrought for the little masters, big-bellied they be, and rich; I've done their desire for a daily hire, and I die like a dog in a ditch.","Look at my face, toil-furrowed; look at my calloused hands;
+   Master, I've done Thy bidding, wrought in Thy many lands --
+   Wrought for the little masters, big-bellied they be, and rich;
+   I've done their desire for a daily hire, and I die like a dog in a ditch.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-759863,birds,bird_bridge,E003,legacy_007419:s0001,568,846,"I have used the strength Thou hast given, Thou knowest I did not shirk; Threescore years of labor -- Thine be the long day's work. And now, Big Master, I'm broken and bent and twisted and scarred, But I've held my job, and Thou knowest, and Thou will not judge me hard.","I have used the strength Thou hast given, Thou knowest I did not shirk;
+   Threescore years of labor -- Thine be the long day's work.
+   And now, Big Master, I'm broken and bent and twisted and scarred,
+   But I've held my job, and Thou knowest, and Thou will not judge me hard.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-759863,birds,bird_bridge,E004,legacy_007419:s0001,1756,2296,"Well, 'tis Thy world, and Thou knowest. I blaspheme and my ways be rude; But I've lived my life as I found it, and I've done my best to be good; I, the primitive toiler, half naked and grimed to the eyes, Sweating it deep in their ditches, swining it stark in their styes; Hurling down forests before me, spanning tumultuous streams; Down in the ditch building o'er me palaces fairer than dreams; Boring the rock to the ore-bed, driving the road through the fen, Resolute, dumb, uncomplaining, a man in a world of men.","Well, 'tis Thy world, and Thou knowest.  I blaspheme and my ways be rude;
+   But I've lived my life as I found it, and I've done my best to be good;
+   I, the primitive toiler, half naked and grimed to the eyes,
+   Sweating it deep in their ditches, swining it stark in their styes;
+   Hurling down forests before me, spanning tumultuous streams;
+   Down in the ditch building o'er me palaces fairer than dreams;
+   Boring the rock to the ore-bed, driving the road through the fen,
+   Resolute, dumb, uncomplaining, a man in a world of men.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-804428,birds,bird_bridge,,json_900002_0436:s0002,,,His Speech was like the Push of numerous Humming Birds at once From a superior Bush —,,unmatched,not_independently_assessed,model_proposal_only,not_assessed
+P-804428,birds,bird_bridge,E001,json_900002_0436:s0003,355,436,"His Fingers, as He passed Let go a music — as of tunes Blown tremulous in Glass —","His Fingers, as He passed
+Let go a music — as of tunes
+Blown tremulous in Glass —",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-865934,birds,bird_bridge,E001,legacy_002647:s0002,505,542,The whispering waves were half asleep,The whispering waves were half asleep,exact_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-865934,birds,bird_bridge,E002,legacy_002647:s0003,1113,1271,"Now all the tree-tops lay asleep, Like green waves on the sea, As still as in the silent deep The ocean woods may be.","Now all the tree-tops lay asleep,
+Like green waves on the sea,                                         
+As still as in the silent deep
+The ocean woods may be.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-865934,birds,bird_bridge,E003,legacy_002647:s0005,2644,2809,"Sweet views which in our world above Can never well be seen, Were imaged by the water’s love Of that fair forest green.","Sweet views which in our world above
+Can never well be seen,                                              
+Were imaged by the water’s love
+Of that fair forest green.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed
+P-950900,birds,bird_bridge,E001,legacy_008254:s0007,2065,2171,"But that old voice of waters, of bird and of breeze, The dip of the wild-fowl, the rustling of trees.","But that old voice of waters, of bird and of breeze,
+     The dip of the wild-fowl, the rustling of trees.",whitespace_unique,not_independently_assessed,model_proposal_only,not_assessed

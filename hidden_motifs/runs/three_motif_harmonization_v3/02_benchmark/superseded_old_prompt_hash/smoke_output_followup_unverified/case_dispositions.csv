@@ -1,0 +1,13 @@
+case_id,family,period,stratum,case_input_sha256,case_status,motif_presence,window_count,technical_coverage_complete,model_reported_coverage_complete,evidence_selection_complete,schema_errors,semantic_validation_errors,attempt_count
+synthetic-bells-long,bells,,,fae4a3a25cff2a72ddb5b2221a8d674f5e764c3dc538e4edf25bfcab3b586625,valid,Present,3,True,False,True,[],[],4
+dev-bells-02,bells,,,e9a9a95fd03abba157b5b60faaa1a74d557533f482795b24157b79f995afc3da,valid,Present,1,True,True,True,[],[],2
+dev-bells-03,bells,,,ab601f2705e7914ca5945ce34d73eeb03df61a536fb6f533a6a490352405d984,valid,Present,1,True,True,True,[],[],2
+dev-flowers-02,flowers,,,cc858f522815add3adc2d440fe3acca747bc8cc79da4ce0feb221b34e07b87ad,valid,Present,1,True,True,True,[],[],2
+dev-birds-03,birds,,,716b6309b0f3542980523db020146107f902391db3776814ab319a0ea801aeda,valid,Present,1,True,True,True,[],[],2
+dev-birds-02,birds,,,22bf9981ea9070d184d28ca40095b49dc6a5accecc50198e8fb856b24b2fa783,valid,Present,1,True,True,True,[],[],2
+synthetic-birds-long,birds,,,d135902b2c11147ade995e117d2238dfca627cf61137217c446e03068cd9cb5b,valid,Present,3,True,False,True,[],[],4
+dev-flowers-01,flowers,,,29b5e8df089d2cd83697f8ef6e134841ce7ffbb63794d89f37a63e5db5470d2d,valid,Absent,1,True,True,True,[],[],2
+synthetic-flowers-long,flowers,,,43dbe036e47f9d0d858d16e50c6346601d706fbdd4aae026a6f27f5536d0542b,valid,Present,3,True,False,False,[],[],4
+dev-flowers-03,flowers,,,32686268dca0c923c55510ef7e4deab11665b3087b6db0c8f5326b96f19d8ee6,valid,Present,1,True,True,True,[],[],2
+dev-bells-01,bells,,,91849e648bd228666af7e8e5a772b5dc1e5a56d59451a029f85799f5b0958a95,valid,Present,1,True,True,True,[],[],2
+dev-birds-01,birds,,,d8d69386d323f316a4abd8dd6669fb4259f067dcfb967d715506b9ea5a07fd24,valid,Present,1,True,True,True,[],[],2

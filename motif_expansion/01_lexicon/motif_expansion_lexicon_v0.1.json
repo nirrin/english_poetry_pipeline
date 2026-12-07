@@ -1,0 +1,162 @@
+{
+  "version": "expansion-v0.1-provisional",
+  "families": {
+    "bells": {
+      "facets": [
+        "F56"
+      ],
+      "rules": [
+        {
+          "subtype": "bell_chime",
+          "tier": "direct",
+          "pattern": "bells?|belfr(?:y|ies)|carillons?|knells?|chimes?|chimed|chiming"
+        },
+        {
+          "subtype": "bell_chime",
+          "tier": "ambiguous",
+          "pattern": "tolls?|tolled|tolling|peals?|pealed|pealing|curfew"
+        }
+      ]
+    },
+    "flowers": {
+      "facets": [
+        "F04",
+        "F46",
+        "F53"
+      ],
+      "rules": [
+        {
+          "subtype": "flower_garden_legacy",
+          "tier": "direct",
+          "pattern": "flowers?|petals?|lil(?:y|ies)|violets?|blossoms?|blossomed|blossoming|gardens?|dais(?:y|ies)|daffodils?"
+        },
+        {
+          "subtype": "flower_garden_legacy",
+          "tier": "ambiguous",
+          "pattern": "roses?|blooms?|bloomed|blooming|buds?|budded|budding|wither(?:s|ed|ing)?"
+        }
+      ]
+    },
+    "birds": {
+      "facets": [
+        "F06"
+      ],
+      "rules": [
+        {
+          "subtype": "avian_creature",
+          "tier": "direct",
+          "pattern": "birds?|nightingales?|skylarks?|thrush(?:es)?|robins?|cuckoos?|ravens?|swans?|eagles?|sparrows?|owls?|finch(?:es)?|blackbirds?|wrens?|gulls?|pigeons?|falcons?|hawks?|herons?|kingfishers?|songbirds?"
+        },
+        {
+          "subtype": "avian_sound",
+          "tier": "direct",
+          "pattern": "bird[ -]?song|bird[ -]?songs|bird[’']s\\s+song|birds[’']\\s+song"
+        },
+        {
+          "subtype": "avian_association",
+          "tier": "ambiguous",
+          "pattern": "nests?|nesting|feathers?|wings?|winged|plumes?|chirps?|chirped|chirping|twitter(?:s|ed|ing)?|warbl(?:e|es|ed|ing)|caw(?:s|ed|ing)?|coo(?:s|ed|ing)?|trills?|larks?|swallows?|crows?|doves?"
+        }
+      ]
+    },
+    "ghosts": {
+      "facets": [
+        "F55"
+      ],
+      "rules": [
+        {
+          "subtype": "spectral_figure",
+          "tier": "direct",
+          "pattern": "ghosts?|ghostly|spectr(?:e|es|al|er|ers)|phantoms?|apparitions?|wraiths?"
+        },
+        {
+          "subtype": "haunting",
+          "tier": "ambiguous",
+          "pattern": "haunt(?:s|ed|ing)?"
+        },
+        {
+          "subtype": "spectral_association",
+          "tier": "ambiguous",
+          "pattern": "shades?|spirits?|spiritual|shadows?|visitants?"
+        }
+      ]
+    },
+    "rivers": {
+      "facets": [
+        "F48"
+      ],
+      "rules": [
+        {
+          "subtype": "watercourse",
+          "tier": "direct",
+          "pattern": "river[ -]?banks?|rivers?|brooks?|rivulets?|waterfalls?|tributar(?:y|ies)"
+        },
+        {
+          "subtype": "named_watercourse",
+          "tier": "ambiguous",
+          "pattern": "Thames|Rhine|Mississippi|Severn|Avon|Tweed|Danube|Ganges|Nile|Arve"
+        },
+        {
+          "subtype": "flowing_water_association",
+          "tier": "ambiguous",
+          "pattern": "streams?|streaming|torrents?|currents?|floods?|fountains?|springs?|banks?|rills?|burns?|creeks?"
+        }
+      ]
+    },
+    "maritime": {
+      "facets": [
+        "F00"
+      ],
+      "rules": [
+        {
+          "subtype": "sea_environment",
+          "tier": "direct",
+          "pattern": "sea[ -]?shore|sea[ -]?coast|sea[ -]?foam|sea[ -]?weed|seas?|oceans?|breakers?|surf"
+        },
+        {
+          "subtype": "vessel_voyage",
+          "tier": "direct",
+          "pattern": "ships?|shipwrecks?|shipwrecked|schooners?|frigates?|galleons?|barques?|seafarers?|seamen|seaman|mariners?|sailors?"
+        },
+        {
+          "subtype": "sea_environment",
+          "tier": "ambiguous",
+          "pattern": "waves?|tides?|shores?|beach(?:es)?|coasts?|harbou?rs?|ports?"
+        },
+        {
+          "subtype": "vessel_voyage",
+          "tier": "ambiguous",
+          "pattern": "sails?|sailed|sailing|boats?|anchors?|masts?|decks?|voyages?|wrecks?|wrecked|oars?|helm|barks?"
+        }
+      ]
+    },
+    "celestial": {
+      "facets": [
+        "F43",
+        "F47"
+      ],
+      "rules": [
+        {
+          "subtype": "moon",
+          "tier": "direct",
+          "pattern": "moon[ -]?rise|moonlight|moonbeams?|moonlit|moons?"
+        },
+        {
+          "subtype": "stars",
+          "tier": "direct",
+          "pattern": "stars?|starlight|star[ -]?lit|starry|constellations?|comets?|planets?"
+        },
+        {
+          "subtype": "moon",
+          "tier": "ambiguous",
+          "pattern": "lunar|crescent(?:s)?|luna"
+        },
+        {
+          "subtype": "stars",
+          "tier": "ambiguous",
+          "pattern": "heavens?|firmament|Orion|Pleiades|Venus|Sirius|astral"
+        }
+      ]
+    }
+  }
+}

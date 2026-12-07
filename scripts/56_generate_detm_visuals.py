@@ -16,20 +16,17 @@ import json
 import logging
 from collections import Counter
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import List
 
 import numpy as np
 import pandas as pd
 
-from src.author_audit import DECADE_SLICES
 from src.detm import (
     DETM_TOPIC_NAMES,
-    compute_detm_author_macro_prevalence,
     compute_detm_dual_perspective_prevalence,
     generate_decadal_prevalence_svg,
     generate_intra_topic_lexical_drift_heatmap_svg,
     generate_topic_inspection_card,
-    load_detm_bundle,
     render_topic_inspection_cards_html,
 )
 

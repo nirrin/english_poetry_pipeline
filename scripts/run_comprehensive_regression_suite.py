@@ -31,10 +31,8 @@ Verifies all 7 review suites:
    - 100% of all local href and src links in index.html resolve within the distribution ZIP package.
 """
 
-import sys
 import re
 import json
-import math
 import hashlib
 import zipfile
 from pathlib import Path
