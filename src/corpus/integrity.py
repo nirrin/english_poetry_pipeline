@@ -25,7 +25,10 @@ def _rules_at_revision(path, mtime):
 def load_rules() -> dict:
     return _rules_at_revision(str(RULES), RULES.stat().st_mtime_ns) if RULES.exists() else {}
 
-@lru_cache(maxsize=160)
+# Keep source bodies and their line-offset tables bounded in memory. Reviewed
+# spans are ordinarily grouped by Gutenberg ID, so a small working set preserves
+# reuse while avoiding a 150-book cache that can consume hundreds of megabytes.
+@lru_cache(maxsize=16)
 def _source_at_revision(path,mtime,size):
     data=Path(path).read_bytes()
     text=data.decode('utf-8')
@@ -175,6 +178,10 @@ def source_model_mapping(source_text: str, model_text: str) -> list[dict]:
     spanning a rewrite must be checked in the frozen source; it cannot be cited as
     one unchanged source quote.
     """
+    if source_text == model_text:
+        return [dict(operation='equal', source_start=0, source_end=len(source_text),
+                     model_start=0, model_end=len(model_text))]
+
     from difflib import SequenceMatcher
     return [dict(operation=tag,source_start=a,source_end=b,model_start=c,model_end=d)
             for tag,a,b,c,d in SequenceMatcher(None,source_text,model_text,autojunk=False).get_opcodes()]

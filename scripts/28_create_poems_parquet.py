@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Write one parsed poem per Parquet row for Corpus B's downloaded books."""
+"""Write an unverified parser-proposal Parquet file for Corpus B.
+
+Heuristic spans and inferred years are proposals, not source review. The output
+is kept under data/runs by default and never overwrites an existing file unless
+the caller explicitly opts in.
+"""
 from __future__ import annotations
 
 import argparse
@@ -56,7 +61,14 @@ def remove_author_credit_lines(text: str, pg_id: str, poem_title: str, author: s
         if not is_author_credit_line(line, author):
             kept.append(line)
         i += 1
-    return "\n".join(kept).strip("\r\n")
+    return remove_sidenote_annotations("\n".join(kept).strip("\r\n"))
+
+
+def remove_sidenote_annotations(text: str) -> str:
+    """Remove explicit bracketed editor sidenotes while preserving poem verse."""
+    import re
+
+    return re.sub(r"\[\s*Sidenote\s*:[^\]]*\]", "", text, flags=re.I).strip("\r\n")
 
 
 def build_book_rows(book: dict, bodies_dir: Path) -> tuple[list[dict], int, int]:
@@ -93,6 +105,8 @@ def build_book_rows(book: dict, bodies_dir: Path) -> tuple[list[dict], int, int]
                 unmatched_profile_spans += 1
         poem_text = remove_author_credit_lines(poem_text, pg_id, poem_title, book.get("author", ""))
         rows.append({
+            # Stable proposal identity; this is not a canonical poem identity.
+            "poem_id": f"proposal_pg{pg_id}_{start:06d}_{end:06d}",
             "gutenberg_id": pg_id,
             "title": book.get("title", "").strip(),
             "author": book.get("author", "").strip(),
@@ -126,8 +140,21 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=ROOT / "manifests/corpus_B_broad_150.csv")
     parser.add_argument("--bodies", type=Path, default=ROOT / "data/prepared/bodies")
-    parser.add_argument("--out", type=Path, default=ROOT / "data/corpus/parsed_poems.parquet")
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=ROOT / "data/runs/parsed_poem_proposals/parsed_poem_proposals.parquet",
+        help="New output path; proposals do not replace the canonical corpus by default",
+    )
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Allow replacing an existing output file",
+    )
     args = parser.parse_args()
+
+    if args.out.exists() and not args.overwrite:
+        parser.error(f"Output already exists: {args.out}; choose a new path or pass --overwrite")
 
     rows, profiled_transforms, unmatched_profile_spans = build_rows(args.manifest, args.bodies)
     import pandas as pd
@@ -136,6 +163,7 @@ def main() -> None:
     df_verified = pipeline.process_dataframe(df_raw)
 
     schema = pa.schema([
+        ("poem_id", pa.string()),
         ("gutenberg_id", pa.string()),
         ("title", pa.string()),
         ("author", pa.string()),
@@ -147,8 +175,11 @@ def main() -> None:
     ])
     table = pa.Table.from_pandas(df_verified, schema=schema, preserve_index=False)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    pq.write_table(table, args.out, compression="zstd")
-    print(f"Wrote {len(df_verified):,} verified parsed poems to {args.out}")
+    temporary = args.out.with_name(args.out.name + ".tmp")
+    pq.write_table(table, temporary, compression="zstd")
+    temporary.replace(args.out)
+    print(f"Wrote {len(df_verified):,} unverified parser proposals to {args.out}")
+    print("Poem boundaries and inferred dates still require independent review.")
     print(f"Applied exact source-profile transforms to {profiled_transforms:,} poems")
     if unmatched_profile_spans:
         print(f"Preserved {unmatched_profile_spans:,} spans without an exact source-profile match")

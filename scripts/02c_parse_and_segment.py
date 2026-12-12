@@ -200,6 +200,9 @@ EMBEDDED_LONG_POEMS: Dict[str, List[Tuple[int, int, str]]] = {
     '18242': [(745, 804, 'The Cruise of the Galleon')],
     '16950': [(1447, 1533, 'The Hour and the Ghost')],
     '5625': [(3629, 3724, "Autumn's Orchestra")],
+    # Source contents confirm these long numbered sequences are single works.
+    '76716': [(152, 3144, 'The Palace of Fantasy')],
+    '71008': [(10089, 10312, 'Charades')],
     '12413': [
         (847, 883, "Ballade of Summer's Sleep"),
         (1548, 1584, "A Ballade of Waiting"),
@@ -340,6 +343,17 @@ def is_heading_style(raw_s: str) -> bool:
         return any(ch.isalpha() for ch in clean)
     return False
 
+
+def is_date_or_editorial_subtitle(raw_s: str) -> bool:
+    """Date lines and parenthetical subtitles are metadata following a title."""
+    clean = clean_heading_text(raw_s).strip("() ")
+    clean = clean.strip("_* ")
+    if re.fullmatch(r'(?:17|18|19|20)\d{2}[.]?', clean):
+        return True
+    return bool(re.fullmatch(
+        r'(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+'
+        r'\d{1,2}(?:st|nd|rd|th)?(?:,?\s+(?:17|18|19|20)\d{2})?[.]?', clean, re.I))
+
 def is_verse_line(s: str) -> bool:
     if not s or s.isupper():
         return False
@@ -365,6 +379,9 @@ def skip_prose_or_blank(idx: int, lines: List[str], max_idx: int) -> int:
         if s.startswith('['):
             while idx < max_idx and ']' not in lines[idx]:
                 idx += 1
+            idx += 1
+            continue
+        if (s.startswith('(') and s.endswith(')')) or is_date_or_editorial_subtitle(s):
             idx += 1
             continue
         # Dedication lines following a title: e.g. "TO ELLEN TERRY", "(To my mother)", "Inscribed to..."
@@ -430,7 +447,133 @@ def numbered_poem_sequence_headings(lines: List[str], start_idx: int, end_idx: i
                 title = candidate
         headings.append((position, title))
     return headings
-    return idx
+
+
+def _numbered_heading_is_contents_entry(lines: List[str], idx: int, end_idx: int) -> bool:
+    """A run of numbered title-only lines before verse is a contents list."""
+    if not re.match(r'^\s*\d{1,4}[.)]\s+\S', lines[idx]):
+        return False
+    previous = idx - 1
+    while previous >= 0 and not lines[previous].strip():
+        previous -= 1
+    if previous >= 0 and re.match(r'^\s*\d{1,4}[.)]\s+\S', lines[previous]):
+        return True
+    nxt = idx + 1
+    while nxt < end_idx and not lines[nxt].strip():
+        nxt += 1
+    return nxt < end_idx and bool(re.match(r'^\s*\d{1,4}[.)]\s+\S', lines[nxt]))
+
+
+def _is_contents_listing_span(lines: List[str]) -> bool:
+    """Recognize heading lists that were mistaken for verse by short-line heuristics."""
+    items = [line.strip() for line in lines if line.strip()]
+    if len(items) < 6:
+        return False
+    # Indentation alone is common in verse stanzas and must not count as a
+    # contents signal; require actual heading typography for most lines.
+    title_like = sum(is_heading_style(line.strip()) for line in lines if line.strip())
+    no_sentence_ends = sum(not re.search(r'[.!?][\]”\"\']?$', line) for line in items)
+    return title_like / len(items) >= 0.7 and no_sentence_ends / len(items) >= 0.8
+
+
+def _is_unmistakable_paratext(title: str, span_lines: List[str]) -> bool:
+    """Reject high-confidence editor, contents, and publisher matter, not topical poems."""
+    clean_title = clean_heading_text(title).casefold()
+    title_patterns = (
+        r'^prefatory memoir\b', r'^preface\b', r'^notes? to page\b', r'^notes? to [\w\d]+\b',
+        r'^introductory notice\b', r'^volumes already issued\b',
+        r'^historical record of\b', r'^extracts from opinions of the press\b',
+        r'\bprospectus\b',
+        r'^biography and comment\b', r'^criticism,? etc\.?$', r'^end of the poems\b',
+        r'^analysis of part\s+(?:[ivxlcdm]+|\d+)\b',
+        r'^the sheldonian series of reprints and renderings\b',
+        r'^archibald constable\s*&\s*co\b', r'^a word to the world\b',
+        r'^\d+\. lecture on the english renaissance\b',
+        r'^quid,? ingens nicotianum\b',
+        r'^to the editor of (?:the )?(?:courier|times|morning chronicle)\b',
+        r'^(?:[ivxlcdm]+[.)]?\s+)?introduction to (?:the )?(?:second series|biglow papers)\b',
+        r'^children[’\']s books published\b', r'^works with illuminated titles\b',
+        r'^the european library\b', r'^books reduced in price\b',
+        r'^now publishing in\b', r'^just published\b',
+        r'^with the approval of\b', r'^january,?\s+\d{4}.*\bcatalogue\b',
+        r'\bedited with an introduction,? notes,? glossary\b',
+    )
+    if any(re.search(pattern, clean_title, re.I) for pattern in title_patterns):
+        return True
+    # "The Catalogue" is a genuine satirical poem in one source; only treat
+    # catalogue headings as paratext when the span itself advertises books.
+    text = '\n'.join(span_lines)
+    if re.search(r'(?i)\bsidenote\s*:', text):
+        without_sidenotes = re.sub(r'(?is)\[\s*sidenote\s*:.*?\]', '', text)
+        without_sidenotes = re.sub(
+            r'(?is)(?<=\n)\s*sidenote\s*:.*?(?=\n\s*\n|$)', '', without_sidenotes
+        )
+        if sum(is_verse_line(line.strip()) for line in without_sidenotes.splitlines()) < 3:
+            return True
+    if re.match(r'(?is)^\s*end of the poems\b', text):
+        return True
+    preface_match = re.search(
+        r'(?i)\bpreface\s+to\s+(?:the\s+)?(?:first|second|third|fourth|\d+)(?:\s+edition)?\b',
+        text[:500],
+    )
+    if preface_match:
+        before_preface = text[:preface_match.start()].splitlines()
+        if sum(is_verse_line(line.strip()) for line in before_preface) < 3:
+            return True
+    nonempty = [line.strip() for line in text.splitlines() if line.strip()]
+    if clean_title == 'the argument' and nonempty and re.match(r'(?i)^the argument\b', nonempty[0]):
+        return True
+    if re.search(r'(?is)\bnotices of an independent press\b', text[:500]):
+        return True
+    if clean_title == 'the biglow papers' and len(text.split()) < 40:
+        return True
+    if re.match(r'(?is)^\s*to the reader\b', text) and re.match(
+        r'(?is)^\s*to the reader\b.{0,300}\n\s*\n\s*(?:this|the|in presenting|a trifle)\b', text
+    ):
+        return True
+    if re.match(r'(?is)^\s*(?:\[\d+:\d+\]\s*)?.{0,100}LINENOTES\s*:', text):
+        return True
+    if re.search(r'(?i)\b(?:catalogue|catalog)\b', clean_title) and re.search(
+        r'(?i)\b(?:price\s+\d|new edition|published by|books? (?:published|reduced)|illustrated with|cloth\b|morocco\b)', text
+    ):
+        return True
+    if re.search(r'(?i)\b(?:transcriber[’\']s note|editor[’\']s note)\b', text[:700]):
+        return True
+    if re.search(r'(?i)\b(?:volumes already issued|price\s+\d+[sd]|published by|printed for|books published by|(?:new|revised|second|third) edition|advertisement)\b', text[:1_000]):
+        return True
+    if (re.search(r'(?i)\bedition\b', text[:1_000])
+            and re.search(r'(?i)\bby\s+(?:sir|the|mr\.?|mrs\.?|rev\.?|dr\.?)\b', text[:1_000])
+            and re.search(r'(?i)\b\d+\s*[sd]\b|\bprice\b', text[:1_000])):
+        return True
+    if (re.search(r'(?i)\b12mo\b', text[:1_000])
+            and re.search(r'(?i)\b(?:pp\.|pages?)\s*\d+|\bprinted\s+in\b', text[:1_000])
+            and re.search(r'(?i)\b(?:cloth|vellum|wrappers|paper)\b', text[:1_000])):
+        return True
+    if (re.search(r'(?i)\b12mo\b', text[:1_000])
+            and re.search(r'(?i)\$\s*\d|\bprice\b', text[:1_000])
+            and re.search(r'(?i)\b(?:cloth|leather|vellum|wrappers)\b', text[:1_000])):
+        return True
+    return False
+
+
+def _publisher_backmatter_start(lines: List[str], start_idx: int, end_idx: int) -> int | None:
+    """Find a clustered publisher catalogue after the poetry, not one stray phrase."""
+    marker = re.compile(
+        r'(?i)^\s*(?:.*\bprinted by\b|(?:annual )?catalogue\b|just published\b|'
+        r'books? (?:published by|reduced in price)\b|children[’\']s books\b|'
+        r'the canterbury poets\b|extracts from opinions of the press\b|'
+        r'plan of publication\b|prospectus\b|new edition\b|price\s+\d)'
+    )
+    scan_from = max(start_idx + 20, int(len(lines) * 0.4))
+    for idx in range(scan_from, min(end_idx, len(lines))):
+        normalized = re.sub(r'[_*]', '', lines[idx])
+        if not marker.search(normalized):
+            continue
+        nearby = sum(bool(marker.search(re.sub(r'[_*]', '', line)))
+                           for line in lines[idx:min(end_idx, idx + 1_000)])
+        if nearby >= 3:
+            return idx
+    return None
 
 def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int, int, str]]:
     """Returns list of (start_line_1idx, end_line_1idx, poem_title)."""
@@ -441,6 +584,13 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
     end_body_idx = len(body_lines)
     if pg_id in END_LINE_OVERRIDES:
         end_body_idx = min(end_body_idx, END_LINE_OVERRIDES[pg_id])
+
+    # Several collected poetry ebooks append a publisher's catalogue after
+    # the final poem without a single "ADVERTISEMENTS" heading. Cut only when
+    # multiple publication/price markers cluster together in the late source.
+    publisher_start = _publisher_backmatter_start(body_lines, 0, end_body_idx)
+    if publisher_start is not None:
+        end_body_idx = min(end_body_idx, publisher_start)
 
     # 1. Front matter cutoff: identify where real poems start
     if pg_id in START_LINE_OVERRIDES:
@@ -605,6 +755,27 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
         c = clean_heading_text(s).upper()
         prev_b = (i == 0 or not body_lines[i-1].strip() or bool(ROMAN_RE.match(clean_heading_text(body_lines[i-1]))))
 
+        # Printed years and dates beneath titles are subtitles, not poem titles.
+        if is_date_or_editorial_subtitle(s):
+            i += 1
+            continue
+
+        # Skip a dedication block rather than joining its centered lines to
+        # the first poem heading that follows it.
+        if re.fullmatch(r'(?:DEDICATED|DEDICATION)', c):
+            while i < end_body_idx and body_lines[i].strip():
+                i += 1
+            continue
+        # A title-only run such as "109. The Daisy / 110. The Wallflower"
+        # is a contents list when another numbered entry immediately follows.
+        if _numbered_heading_is_contents_entry(body_lines, i, end_body_idx):
+            i += 1
+            continue
+        # Repeated book titles inside the text are section dividers.
+        if title_norm and len(c) >= 10 and title_norm.startswith(c.casefold()):
+            i += 1
+            continue
+
         # Special case: Edward Lear (pg13646) limericks preceded by [Illustration]
         if pg_id == '13646' and re.search(r'\[Illustration\]', s, re.I):
             v_start = i + 1
@@ -714,6 +885,12 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
                         raw_nxt = body_lines[nxt]
                         s_nxt = raw_nxt.strip()
                         c_nxt = clean_heading_text(s_nxt).upper()
+                        # A short all-caps line immediately before dialogue is
+                        # a speaker cue, not a continuation of the poem title.
+                        if (c_nxt.isupper() and len(c_nxt.split()) <= 3
+                                and nxt + 1 < end_body_idx and body_lines[nxt + 1].strip()
+                                and is_verse_line(body_lines[nxt + 1].strip())):
+                            break
                         if is_heading_style(raw_nxt) and not ROMAN_RE.match(c_nxt) and not is_discard_heading(c_nxt):
                             v_chk = skip_prose_or_blank(nxt + 1, body_lines, end_body_idx)
                             verses = [body_lines[k].strip() for k in range(v_chk, min(end_body_idx, v_chk + 8)) if body_lines[k].strip()]
@@ -751,7 +928,9 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
 
     if pg_id in EMBEDDED_LONG_POEMS:
         for el_start, el_end, el_title in EMBEDDED_LONG_POEMS[pg_id]:
-            headings = [h for h in headings if not (el_start <= h[0] <= el_end)]
+            # ``el_start``/``el_end`` are one-indexed source lines; heading
+            # positions are zero-indexed line offsets.
+            headings = [h for h in headings if not (el_start - 1 <= h[0] < el_end)]
             headings.append((el_start - 1, el_title))
         headings.sort(key=lambda x: x[0])
 
@@ -822,6 +1001,10 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
 
             clean_t = raw_t.title() if (raw_t.isupper() or any(w.isupper() for w in raw_t.split())) and len(raw_t.split()) <= 8 else raw_t
             clean_t = re.sub(r"(['’])S\b", r"\1s", clean_t)
+            if pg_id == '20504' and p_start == 5453:
+                # This memorial poem has a short biographical notice before
+                # the verse; start the extracted text at the poem itself.
+                p_start = 5461
             results.append((p_start, p_end, clean_t))
 
         filtered_results = []
@@ -858,6 +1041,9 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
             if re.search(r'\b(enter|exit|exeunt|pupil|boar|dramatis|personae|personæ|act\s+[ivxlcdm\d]+|scene\s+[ivxlcdm\d]+|iona\s+taurina|purganax|swellfoot|wise\s+man)\b', t_clean_lower):
                 continue
             # Publisher paratext
+            span_lines = body_lines[p_start - 1:p_end]
+            if _is_contents_listing_span(span_lines) or _is_unmistakable_paratext(clean_t, span_lines):
+                continue
             span_text = " ".join([body_lines[j].strip() for j in range(p_start - 1, p_end) if body_lines[j].strip()])
             if re.search(r'\b(?:printed\s+(?:in\s+england\s+at|at\s+the\s+complete\s+press|by\s+chatto\s+&\s+windus)|frederick\s+a\.\s+stokes)\b', span_text, re.I):
                 continue
@@ -866,6 +1052,46 @@ def _parse_book_lines(body_lines: List[str], book_meta: dict) -> List[Tuple[int,
 
             if pg_id == '70543' and t_clean_lower == 'color':
                 continue
+
+            if pg_id == '8639':
+                # Southey's prose legend precedes the verse poem of the same
+                # title; the source citation otherwise contaminates its title.
+                if p_start == 1378:
+                    continue
+                if p_start == 1395:
+                    clean_t = 'The Rose'
+
+            # Wilde's prefatory prose essay is headed by a bibliographical
+            # note and L'Envoi; it is not a poem in Rose Leaf and Apple Leaf.
+            if pg_id == '35903' and p_start == 62:
+                continue
+
+            if pg_id == '8187' and p_start in {10645, 45241}:
+                # Dedication/preface matter for Poems Relating to America and
+                # the later Corruption and Intolerance section precede the
+                # actual verse spans and were mistaken for short-line poetry.
+                continue
+
+            if pg_id == '13586' and p_start in {3053, 3136}:
+                # A preface fragment and prose argument for The Voyage of Columbus.
+                continue
+
+            if pg_id == '304' and p_start == 3628 and p_end == 3677:
+                # The 1909 advertisement-source note follows the final stanza.
+                p_end = 3672
+
+            if pg_id == '55032' and p_start == 166:
+                # A prose declaration of faith precedes the poems in this book.
+                continue
+
+            if pg_id == '55032' and p_start in {336, 357}:
+                # Quotations cited as evidence in the preceding prose essay.
+                continue
+            if pg_id == '55032' and p_start == 368:
+                # The closing Galileo quotation and section heading precede
+                # the first actual poem, The Chemistry of Character.
+                p_start = 380
+                clean_t = 'The Chemistry of Character'
 
             if pg_id == '4800':
                 if 'revolt of islam' in t_clean_lower and p_end <= 2765:

@@ -55,3 +55,12 @@ dist/
 # GitHub Actions workflow requires separate 'workflow' OAuth scope
 .github/workflows/
 outputs/topic_discovery/*.png
+
+# Large auxiliary edition not needed by the reproducible Gutenberg source pipeline
+The Complete Poems of Emily Dickinson -- Dickinson, Emily & Johnson, Thomas Herbert, 1976 -- Amereon Limited.epub
+
+# Intentionally retained local Corpus B build snapshots and watcher scratch output
+data/corpus_b_separate/corpus_b_poems.pre_*.parquet
+data/corpus_b_separate/manifest_available.csv
+# Rebuildable line-numbered and prepared Corpus B text copies
+data/corpus_b_separate/prepared/
