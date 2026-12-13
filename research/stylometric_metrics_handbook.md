@@ -72,7 +72,7 @@ Mr. Bennet replied that he had not.
 
 # Topic 1: Structural & Typographical Organization
 **Implementation Module:** `src/poetry_prose_metrics/structural.py`  
-**Theoretical Orientation:** Russian Formalism (Boris Tomashevsky, 1925), New Criticism (John Crowe Ransom, 1941), Cognitive Reading Mechanics (Blohm et al., 2021), and Computational Typology (Tizhoosh et al., 2008; Janicki et al., 2022; De la Rosa et al., 2020).
+**Theoretical Orientation:** Russian Formalism (Boris Tomashevsky, 1925), New Criticism (John Crowe Ransom, 1941), Cognitive Reading Mechanics (Blohm et al., 2021), and Computational Typology (Tizhoosh et al., 2008; Janicki, Kallio, and Sarv, 2023; Pérez Pozo et al., 2022).
 
 ### Family Summary & Comparative Empirical Benchmark
 
@@ -292,7 +292,7 @@ $$MGTP = \frac{1}{L_{non\_empty}} \sum_{i=1}^{L_{non\_empty}} w_{pause}(i)$$
 Oral-formulaic poetry, ballads, hymns, and lyric verse make extensive use of refrains, anaphora, parallel syntactic frames, and lexical echoes across lines. Because poetic refrains frequently undergo minor morphological alterations, inflectional shifts, or typographic variations, exact string matching fails to detect them.
 
 #### 2. Theoretical Background
-Janicki et al. (2022) established that representing each text line as an $L_2$-normalized vector of **character bigram counts** provides a robust, noise-tolerant representation for detecting parallel lines and formulaic repetition in verse. Pairwise cosine distance ($d_{cos} < 0.30$) isolates lines with substantial formulaic or verbatim overlap while ignoring minor word-ending variations.
+Janicki, Kallio, and Sarv (2023) use character-bigram cosine similarity to compare lines in Finnic oral poetry. This is a cross-linguistic methodological precedent, not direct validation for historical English verse. The project-specific cosine-distance threshold of 0.30 (similarity > 0.70) is a development parameter requiring R1 validation.
 
 #### 3. Mathematical Formulation
 Let $\vec{b}_i \in \mathbb{R}^{|\Sigma^2|}$ represent the character bigram frequency vector of line $l_i$. The cosine distance between lines $i$ and $j$ is:
@@ -317,9 +317,11 @@ $$PLR = \left( \frac{|\{i \in \{1, \dots, N\} : \exists j \neq i \text{ with } d
 #### 6. Comparative Literary Evidence
 - **Tennyson (*Claribel*):** Line 1 (*"Where Claribel low-lieth"*) and Line 8 (*"Where Claribel low-lieth"*) are verbatim identical refrains ($d_{cos} = 0.00$). Both lines are flagged $\implies PLR = (2 / 14) \times 100 = \mathbf{14.29\%}$.
 - **Austen (*Pride & Prejudice*):** No two paragraphs share formulaic repetition ($d_{cos} \ge 0.58$ across all pairs) $\implies PLR = \mathbf{0.00\%}$.
-- **Scholarly Citation:** Janicki, M., et al. (2022). *Proceedings of the Computational Humanities Research Conference (CHR 2022)*.
+- **Scholarly Citation:** Janicki, Maciej, Kati Kallio, and Mari Sarv. 2023. “Exploring Finnic Written Oral Folk Poetry through String Similarity.” *Digital Scholarship in the Humanities* 38 (1): 180–194. https://doi.org/10.1093/llc/fqac034
 
 ---
+
+**Where Motifs Gather adaptation (H2).** Preserve the PLR formula and original benchmarks; report exact repeats separately from approximate parallels, whole-poem and motif-bearing parallelism, raw occupied segments and repetition-adjusted textual recurrence (group counts). A line group is not a distinct literary context. An identical refrain may change function as a poem develops. Validate normalization, empty/short lines, missing anchors, motif-bearing membership and cosine distances 0.20/0.30/0.40 on development cases. Freeze deterministic complete-link or representative-checked grouping (avoid unchecked transitive chaining), and record restricted comparison coverage for long poems. Missing anchors are missing, not zero; never delete repeated lines from canonical texts.
 
 ### 1.8 Strophic Form Classification (`strophic_architecture`)
 
@@ -327,7 +329,7 @@ $$PLR = \left( \frac{|\{i \in \{1, \dots, N\} : \exists j \neq i \text{ with } d
 Strophic architecture categorizes the macro-formal organization of verse according to stanzaic grouping patterns (e.g. Couplets, Tercets, Quatrains, Sonnets, Regular $N$-line stanzas, or Stichic continuous lines).
 
 #### 2. Theoretical Background
-De la Rosa et al. (*Rantanplan*, 2020) and Hernández-Lorenzo et al. (2021) demonstrated that classifying strophic signatures across historical corpora reveals profound diachronic and authorial style profiles (e.g., separating Spanish Golden Age *tercetos* from *silvas*).
+Pérez Pozo et al. (2022) investigate automated stanza classification in Spanish poetry. Their work provides a methodological precedent rather than empirical validation of the present English-language structural classifier.
 
 #### 3. Mathematical & Algorithmic Formulation
 Passage text is segmented into stanzas by splitting on blank line boundaries: `re.split(r'\n\s*\n', text.strip())`. The count of non-empty lines in each stanza yields a signature tuple: $S = (l_1, l_2, \dots, l_K)$.
@@ -342,9 +344,11 @@ Passage text is segmented into stanzas by splitting on blank line boundaries: `r
 #### 4. Comparative Literary Evidence
 - **Tennyson (*Claribel*):** Octave followed by sestet: $S = (8, 6) \implies \mathbf{Heterostrophic\;(8-6)}$.
 - **Austen (*Pride & Prejudice*):** 4 paragraph blocks: $S = (1, 1, 1, 1) \implies \mathbf{Prose\;Paragraph\;Blocks}$.
-- **Scholarly Citation:** De la Rosa, J., et al. (2020). *SoftwareX*, 12, 100537.
+- **Scholarly Citation:** Pérez Pozo, Álvaro, Javier de la Rosa, Salvador Ros, Elena González-Blanco, Laura Hernández, and Mirella de Sisto. 2022. “A Bridge Too Far for Artificial Intelligence? Automatic Classification of Stanzas in Spanish Poetry.” *Journal of the Association for Information Science and Technology* 73 (2): 258–267. https://doi.org/10.1002/asi.24532
 
 ---
+
+**Where Motifs Gather adaptation (H2/H4).** Word, line and segment counts are essential size/opportunity controls; original stanza count and stanza-length sequence are principal structural controls, regularity supporting, mean line length supplementary and line-length variation optional. Use original stanza boundaries; four-line fallback blocks are not stanzas. Flag uncertain layout and distinguish short undivided lyrics from long continuous verse. Architecture labels do not establish genre or sonnet identity. Mean words per line = word count / line count; inspect redundancy and collinearity before modeling rather than automatically including all three. All other handbook metrics remain available but are not compulsory for this research.
 
 # Topic 2: Rhythm, Sound & Prosody
 **Implementation Module:** `src/poetry_prose_metrics/rhythm_sound.py`  
@@ -1232,7 +1236,7 @@ To ensure that all downstream extraction, parsing, and classification algorithms
 7. **Covington, M. A., & McFall, J. D. (2010).** Cutting the Gordian knot: The Moving-Average Type-Token Ratio (MATTR). *Journal of Quantitative Linguistics*, 17(2), 94–100.
 8. **de Arruda, H. F., Marinho, V. Q., Costa, L. da F., & Amancio, D. R. (2021).** Representation of texts as complex networks and phoneme sequences: A study on poetry and prose. *Journal of Informetrics*, 15(4), 101194.
 9. **de Cornulier, B. (1982).** *Théorie du vers: Rimbaud, Verlaine, Mallarmé*. Paris: Éditions du Seuil.
-10. **De la Rosa, J., Pérez, Á., & Hernández, M. (2020).** Rantanplan: Fast and flexible syllabification and scansion of Spanish poetry. *SoftwareX*, 12, 100537.
+10. Pérez Pozo, Álvaro, Javier de la Rosa, Salvador Ros, Elena González-Blanco, Laura Hernández, and Mirella de Sisto. 2022. “A Bridge Too Far for Artificial Intelligence? Automatic Classification of Stanzas in Spanish Poetry.” *Journal of the Association for Information Science and Technology* 73 (2): 258–267. https://doi.org/10.1002/asi.24532
 11. **Eagleton, T. (2007).** *How to Read a Poem*. Oxford: Blackwell Publishing.
 12. **Forstall, C., Jacobson, S. L., & Coffee, N. (2014).** Modeling the stars: Quantifying intertextuality using Tesserae. *Literary and Linguistic Computing*, 29(3), 395–404.
 13. **Fleischman, S. (1990).** *Tense and Narrativity: From Medieval Performance to Modern Fiction*. Austin: University of Texas Press.
@@ -1244,7 +1248,7 @@ To ensure that all downstream extraction, parsing, and classification algorithms
 19. **Houston, N. M. (2023).** “Rhyme Frequency in Nineteenth-Century English Poetry.” In *Computational Stylistics in Poetry, Prose, and Drama*, edited by Anne-Sophie Bories, Petr Plecháč, and Pablo Ruiz Fabo, 117–132. Berlin and Boston: De Gruyter. https://doi.org/10.1515/9783110781502-007
 20. **Jacobs, A. M. (2015).** Neurocognitive poetics: Methods and models for investigating the neuronal and cognitive-affective bases of literature reading. *Frontiers in Human Neuroscience*, 9, 186.
 21. **Jakobson, R. (1960).** Linguistics and poetics. In T. A. Sebeok (Ed.), *Style in Language* (pp. 350–377). Cambridge, MA: MIT Press.
-22. **Janicki, M., Berez, A. L., & Holton, G. (2022).** Character n-gram embeddings for parallel text and refrain detection. *Proceedings of the Computational Humanities Research Conference (CHR 2022)*, CEUR-WS, 3290, 112–124.
+22. Janicki, Maciej, Kati Kallio, and Mari Sarv. 2023. “Exploring Finnic Written Oral Folk Poetry through String Similarity.” *Digital Scholarship in the Humanities* 38 (1): 180–194. https://doi.org/10.1093/llc/fqac034
 23. **Kintsch, W. (1974).** *The Representation of Meaning in Memory*. Hillsdale, NJ: Lawrence Erlbaum Associates.
 24. **Lakoff, G., & Johnson, M. (1980).** *Metaphors We Live By*. Chicago: University of Chicago Press.
 25. **Leech, G. N. (1969).** *A Linguistic Guide to English Poetry*. London: Longman.
