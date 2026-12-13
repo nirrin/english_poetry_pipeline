@@ -1,0 +1,146 @@
+[
+  {
+    "term": "Motif family",
+    "short": "The focal recurring image being investigated.",
+    "long": "Each case has exactly one focal family. Read the whole poem; a different family may appear but is not the focal assessment.",
+    "example": "A bell, floral image or avian creature can be present without being central."
+  },
+  {
+    "term": "Presence",
+    "short": "Is the focal image contextually supported?",
+    "long": "Present: at least one relevant instance. Absent: no relevant instance after adequate whole-poem reading. Uncertain: ambiguous or inadequate coverage. A word match alone is insufficient.",
+    "example": "A toll paid to enter a road is not a bell sound."
+  },
+  {
+    "term": "Evidence origin",
+    "short": "Where the focal image is established in the text.",
+    "long": "Explicit body: named or recognizable in the body. Implicit body: not directly named, but context establishes it. Uncertain: ambiguity remains. This run hides title metadata, so title-only and title-supported categories cannot be resolved here.",
+    "example": "Context can support an image without its conventional name."
+  },
+  {
+    "term": "Expression",
+    "short": "How the image is represented: literal, figurative, implicit, mixed or uncertain.",
+    "long": "Literal: represented as an object or event. Figurative: image used metaphorically or similarly. Implicit: established without explicit naming. Mixed: several modes supported. Uncertain: ambiguous.",
+    "example": "An actual flower in a garden differs from a flower used as a metaphor."
+  },
+  {
+    "term": "Subtype",
+    "short": "Which form of the focal motif occurs? Multiple choices allowed.",
+    "long": "Bells: bell object, ringing sound, bell-associated setting. Flowers: botanical flower, cultivated garden setting. Birds: avian creature, vocalization, flight, nesting, plumage. Use uncertainty if subtype is unclear. Do not infer a bird from wings alone.",
+    "example": "An avian creature may be present without singing."
+  },
+  {
+    "term": "Acoustic status",
+    "short": "How bell or avian sound is represented.",
+    "long": "Actual: sound occurs in the poem's scene. Imagined/recalled: remembered or imagined sound. Explicitly silenced/absent: focal sound deliberately absent. Unspecified: presence but no acoustic information. Not applicable: no relevant acoustic claim. Uncertain: unresolved. Several can apply to different occurrences.",
+    "example": "A remembered bell and a present ringing bell may occur in one poem."
+  },
+  {
+    "term": "Extent",
+    "short": "Distribution across the poem, not importance.",
+    "long": "Localized: confined to one bounded passage. Recurring: separated supported instances. Pervasive: sustained through substantial parts. Uncertain: unclear or incomplete. Do not equate repeated words with separate literary contexts.",
+    "example": "An image appearing in one decisive final line is localized."
+  },
+  {
+    "term": "Significance",
+    "short": "How much the motif contributes to literary development.",
+    "long": "Incidental: background or descriptive. Supporting: contributes meaningfully to a broader concern. Central: essential to a principal development. Uncertain: ambiguous. Independent of extent.",
+    "example": "A localized image may still be central to the poem."
+  },
+  {
+    "term": "Coverage",
+    "short": "Did you read enough of the entire frozen poem to assess it?",
+    "long": "Complete: full text read with adequate context. Partial: part unread or unavailable. Uncertain: inadequate assurance. Record limitations. Absence and completed no-function judgments require complete coverage.",
+    "example": "A local passage without a motif cannot establish poem-level absence."
+  },
+  {
+    "term": "Familiarity",
+    "short": "Whether you recognize or suspect the poem or its context.",
+    "long": "No, suspected, recognized or uncertain. Record recognition without external lookup. Masking reduces exposure to metadata but cannot erase knowledge or recognizable wording.",
+    "example": "You recognize a famous opening; mark recognized, then continue."
+  },
+  {
+    "term": "Literary theme",
+    "short": "An independently supported concern of the whole poem.",
+    "long": "Describe the concern in your own short words, then select textual evidence. Do not use computational topic labels or infer a theme merely from a motif. Themes can be identified even when the focal motif is absent.",
+    "example": "A poem may concern parting or uncertainty without any focal image."
+  },
+  {
+    "term": "Motif–theme relation",
+    "short": "How the focal image relates to an independently supported theme.",
+    "long": "Direct: explicitly or closely articulates the concern. Contextual: contributes through broader context. Incidental: present but only weakly related. None: no supported relationship. Uncertain: competing or insufficient readings. Explain supported relations and select evidence.",
+    "example": "A repeated image may help develop a theme or simply describe the setting."
+  },
+  {
+    "term": "Symbolic function",
+    "short": "What the motif accomplishes in the poem's particular context.",
+    "long": "State a defensible role in your own words, evidence, rationale, alternative and uncertainty. Do not force a function. A motif, a theme and a rhetorical device are not automatically functions.",
+    "example": "Rather than 'flower = love', explain how the particular image develops a relationship in the poem."
+  },
+  {
+    "term": "Function assessment status",
+    "short": "Whether a supported function was found, not found, unresolved or not assessed.",
+    "long": "Supported proposal: at least one supported contextual role. None supported: complete assessment found no defensible function. Uncertain: unresolved or inadequate evidence/coverage. Not assessed: no applicable assessment, especially absence. An empty list does not mean none supported.",
+    "example": "A garden mentioned only as a location may be present but have no supported symbolic function."
+  },
+  {
+    "term": "Disposition",
+    "short": "Supported, uncertain or rejected individual function proposal.",
+    "long": "Keep uncertainty and rejected readings visible in your record. Supported means you judge that the text supports the proposal, not that it is objectively proven.",
+    "example": "A familiar convention may be rejected if the actual wording does not support it."
+  },
+  {
+    "term": "Rationale",
+    "short": "One or two sentences explaining how the selected text supports the judgment.",
+    "long": "A quotation is not itself proof. Explain the textual relationship rather than merely restating the label.",
+    "example": "Explain what changes when the image returns in a different passage."
+  },
+  {
+    "term": "Alternative reading",
+    "short": "A plausible competing interpretation, or state why none is defensible.",
+    "long": "Do not manufacture ambiguity. Record a genuine alternative or briefly explain that you found none. This helps distinguish textual support from assumptions.",
+    "example": "The address may be literal or metaphorical; record why the distinction remains unresolved."
+  },
+  {
+    "term": "Uncertainty",
+    "short": "What remains unresolved and why; confidence is not a probability.",
+    "long": "Distinguish uncertainty about presence, extent, identity, relation or function. Do not force agreement or negative labels when support is inadequate.",
+    "example": "A role is supported, but the identity of the addressee remains uncertain."
+  },
+  {
+    "term": "Evidence anchor",
+    "short": "Exact selected body text with character offsets and segment mapping.",
+    "long": "Select a relevant phrase or line range. The backend validates the exact quote against the frozen body and associates it with original segments. A valid quote does not automatically validate interpretation.",
+    "example": "One evidence anchor may support a theme and a function if each relationship is explained."
+  },
+  {
+    "term": "Historical semantic projection",
+    "short": "Avoid unsupported claims about historical meanings or authorial intentions.",
+    "long": "Contemporary interpretations can be legitimate with textual grounding; claims about historical conventions require appropriate evidence. During masked review, keep contextual conjectures uncertain rather than importing biography.",
+    "example": "Do not infer a historical political position from an image alone."
+  },
+  {
+    "term": "Lock / delayed reassessment",
+    "short": "Seal the case so it cannot be edited or re-opened during blind review.",
+    "long": "Once every first-round case is locked, the server starts a 14-day interval. The same cases are presented under new aliases and in a new order; no previous answers or model results are displayed. Repeatability measures intra-reader consistency, not independent inter-rater agreement.",
+    "example": "Saving a draft is reversible; locking a case is not."
+  },
+  {
+    "term": "Active time",
+    "short": "Approximate focused assessment time, excluding paused and idle intervals.",
+    "long": "Timer increments while the case is open and the browser has focus; it pauses on inactivity, hidden tab, or manual pause. It is not a direct measurement of all thinking time. Save timing notes if an interruption matters.",
+    "example": "Taking a break without closing the page should not count as reading."
+  },
+  {
+    "term": "Interpretive mechanism",
+    "short": "How the image produces its effect, rather than the effect itself.",
+    "long": "Optional observation in the initial frozen-codebook review. Distinguish a device such as metaphor or personification from a contextual function; formal category refinement belongs after both locks and title ablation.",
+    "example": "Addressing a non-human object as a person may be a mechanism, not a symbolic function."
+  },
+  {
+    "term": "Confidence",
+    "short": "Optional qualitative judgment of your own certainty.",
+    "long": "Low, moderate, high or uncertain. This is not a probability and does not override explicit unresolved states.",
+    "example": "Presence can be secure while a proposed function remains uncertain."
+  }
+]

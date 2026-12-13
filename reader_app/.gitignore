@@ -1,0 +1,10 @@
+# Local research data, backups, and exports
+data/
+backups/
+exports/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+__pycache__/
+*.py[cod]
