@@ -14,11 +14,11 @@ Open http://127.0.0.1:8765. The practice database contains three synthetic poems
 
 ## Initialize the research panel
 
-Install PyArrow in the trusted workstation's Python environment, then import the local Parquet file after the reader, release, source verification, and protocol handoff have been completed:
+Install PyArrow in the trusted workstation's Python environment, then import the local Parquet file only after the reader, release, source verification, independent R0 private crosswalk/membership verification, and protocol handoff have been completed. The confirmation flag is required and does not perform that verification:
 
 ```bash
 python3 -m pip install pyarrow
-python3 app.py import-parquet ../research/Where_Motifs_Gather_R0_Panel_48.parquet
+python3 app.py import-parquet ../research/Where_Motifs_Gather_R0_Panel_48.parquet --confirm-private-key
 python3 app.py serve --db data/research.sqlite
 ```
 
@@ -36,6 +36,12 @@ python3 app.py backup --db data/research.sqlite backups/research_round1.sqlite
 
 Backups and exports must remain outside Git and protected as restricted research data. The local app is not a multi-user security boundary: anyone with local account or filesystem access can inspect its database.
 
+## Reader Workbench v1.1
+
+The v1.1 form uses structured coverage, recognition, motif-presence uncertainty, function alternative, and function uncertainty choices. Theme and function labels remain reader-authored. Direct/Contextual theme links require a concise explanation; Incidental links require evidence with an optional explanation. `assessment_spec.json` identifies the frozen choices and applicability rules. The app hashes a sorted, compact JSON mapping of each listed release artifact to its SHA-256; the database stores the artifact hashes, aggregate hash and form version. Serving or saving research work stops if they do not match. Historical codebooks remain unchanged.
+
+The pane width and reading position are presentation state scoped by round alias and display-text hash. They do not include judgments. Browser spellcheck uses local browser support. No remote assets or proofing services are used.
+
 ## Application structure
 
 - `app.py`: local server, importer, validation, SQLite workflow, lock/seal logic, export.
@@ -43,4 +49,4 @@ Backups and exports must remain outside Git and protected as restricted research
 - `protocol/`: frozen codebook materials used by the reader.
 - `data/`, `backups/`: created at runtime and ignored by Git.
 
-The supplied synthetic backend tests are retained as development artifacts. They have not been run as part of this implementation turn. No research database was initialized and no poem judgments were created.
+Backend tests use only the synthetic demo poems. At v1.1 implementation, five backend tests pass; the HTTP/resume test cannot bind a socket in this restricted execution environment. No research database is present in this checkout and no poem judgments were created. Complete the practice workflow and workload measurement described in the protocol before research initialization.

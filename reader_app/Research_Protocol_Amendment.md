@@ -13,6 +13,12 @@
 | Codebook refinement after both locks and title experiment | Retained. UI terminology and optional mechanism notes are prospective presentation choices, not retroactive changes to historical model labels. C1–C6 remain development refinements. |
 | Held-out R3 validation involving independent reader evidence | Use disjoint held-out sample, independent of development/exposure, read by same researcher before model reveal. A held-out case is not an independent reader. Restrict or withhold assistance as required; principal estimates researcher-adjudicated. |
 
+## Prospective form v1.1
+
+Before collection of any research judgment, Reader Workbench v1.1 replaces redundant administrative prose with structured coverage, recognition, uncertainty, and alternative-reading choices and short conditional notes. Independent theme and function descriptions, evidence anchoring, and supported-function rationales remain researcher-authored. Direct and Contextual motif–theme links require a concise explanation; Incidental links require evidence and may omit the explanation. An explicit inability-to-evaluate alternative is distinct from finding no plausible alternative. The same frozen assessment specification, body-only masking, timing gate, and validation rules govern both rounds; no historical codebook or model label is revised. Practice assessments are excluded from the research sample. Structured statuses and generated compatibility descriptions are recorded separately from the reader's prose.
+
+The v1.1 form schema is `reader-form-v1.1`, protocol ID `R1-self-review-v1.1-title-blind`. Database metadata binds each release to an assessment specification hash separately from the unchanged historical codebook hash. The assessment hash is SHA-256 over canonical JSON containing the artifact paths and their individual SHA-256 hashes; the exact paths are listed in the frozen specification. A hash mismatch blocks research serving and writes. The app package does not itself certify that a reader practice run or final release review has passed.
+
 ## Evidence and statistical interpretation
 
 1. Preserve original Round 1 and Round 2 judgments, their evidence and lock timestamps. Minimum 14 days from completion of all first-round judgments; no earlier answers, model proposals, external identities, retrieval strata or other labels disclosed. Use different aliases and order. The interval is a minimum, not proof that memory has disappeared; record recognition and familiarity.
@@ -24,4 +30,4 @@
 
 ## App scope
 
-Implements the two-round reader workflow, masking of separate metadata, optional verified extrinsic spans, structured choices, independent claim text, exact evidence, save/resume, locking, timing and export. It does not run the four LLMs, calculate historical estimates, verify the private selection key automatically, or perform semantic claim adjudication. The source research proposal and all historical codebooks remain unchanged. No research judgments are bundled.
+Implements the two-round reader workflow, masking of separate metadata, optional verified extrinsic spans, v1.1 structured choices, independent claim text, exact evidence, scoped presentation-state recovery, locking, timing and versioned export. It does not run the four LLMs, calculate historical estimates, verify the private selection key automatically, or perform semantic claim adjudication. The source research proposal and all historical codebooks remain unchanged. No research judgments are bundled.

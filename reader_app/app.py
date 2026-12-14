@@ -11,9 +11,20 @@ FAMILIES={'bells':['bell_object','ringing_sound','bell_setting','Uncertain'],'fl
 TOPICS={'bells':'Bells and chimes','flowers':'Flowers and gardens','birds':'Birds and birdsong'}
 ACOUSTIC=['actual','imagined_recalled','explicitly_silenced_absent','unspecified','not_applicable','uncertain']
 PRESENCE=['Present','Absent','Uncertain']; EXP=['Literal','Figurative','Implicit','Mixed','Uncertain','Not_applicable']; EXT=['Localized','Recurring','Pervasive','Uncertain','Not_applicable']; SIG=['Incidental','Supporting','Central','Uncertain','Not_applicable']; REL=['Direct','Contextual','Incidental','None','Uncertain','Not_applicable']; STATUS=['Supported_proposal','None_supported','Uncertain','Not_assessed']; COVERAGE=['Complete','Partial','Uncertain']; FAMILIAR=['No','Suspected','Recognized','Uncertain']
+FORM_VERSION='reader-form-v1.1'
+PROTOCOL_ID='R1-self-review-v1.1-title-blind'
+COVERAGE_REASONS=['truncated_or_garbled','fragment_missing_context','obscure_or_unreadable_wording','did_not_finish','other']
+RECOGNITION_REASONS=['known_poem_or_author','familiar_lines','suspected_author_or_period','uncertain_source','remember_prior_round']
+PRESENCE_REASONS=['ambiguous_wording','figurative_vs_literal','implicit_context_weak','incomplete_coverage','title_blind_limitation','other']
+ALTERNATIVE_KINDS=['none_plausible','literal_descriptive','incidental_conventional','specific_competing','unable_to_evaluate']
+FUNCTION_UNCERTAINTY=['none_identified','ambiguous_wording','literal_vs_figurative','context_or_addressee','title_blind_limitation','historical_context_unclear','other']
 def now():return dt.datetime.now(UTC).isoformat()
 def h(x):return hashlib.sha256(x if isinstance(x,bytes) else x.encode('utf-8')).hexdigest()
 def canonical(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'))
+def assessment_spec_artifacts():
+ files=['assessment_spec.json','app.py','static/app.js','static/glossary.json','static/style.css']
+ return {name:h((ROOT/name).read_bytes()) for name in files}
+def assessment_spec_hash():return h(canonical(assessment_spec_artifacts()))
 class ClosingConnection(sqlite3.Connection):
  def __exit__(self,kind,value,tb):
   try:return super().__exit__(kind,value,tb)
@@ -124,7 +135,7 @@ def create_db(path,cases,mode,source,delay):
  Path(path).parent.mkdir(parents=True,exist_ok=True);os.chmod(Path(path).parent,0o700)
  c=conn(path);c.executescript(SCHEMA);c.execute('PRAGMA journal_mode=WAL');c.execute('PRAGMA synchronous=FULL')
  with c:
-  for k,v in {'mode':mode,'source_hash':source,'protocol_hash':h(b''.join((ROOT/'protocol'/n).read_bytes() for n in ('common_codebook_v2.md','codebook_v3_addendum.md'))),'created_at':now(),'delay_seconds':str(delay),'protocol_id':'R1-self-review-v1-title-blind'}.items():c.execute('INSERT INTO meta VALUES (?,?)',(k,v))
+  for k,v in {'mode':mode,'source_hash':source,'protocol_hash':h(b''.join((ROOT/'protocol'/n).read_bytes() for n in ('common_codebook_v2.md','codebook_v3_addendum.md'))),'created_at':now(),'delay_seconds':str(delay),'protocol_id':PROTOCOL_ID,'form_version':FORM_VERSION,'assessment_spec_hash':assessment_spec_hash(),'assessment_spec_artifacts':canonical(assessment_spec_artifacts()),'schema_version':'reader-db-v1.1'}.items():c.execute('INSERT INTO meta VALUES (?,?)',(k,v))
   ids=[]
   for r in cases:
    id=uuid.uuid4().hex;ids.append(id);c.execute('INSERT INTO cases VALUES (?,?,?,?,?,?,?,?,?,?,?)',(id,r.get('common_id'),r['family'],r.get('display_body',r['body']),r['body'],h(r['body']),h(r.get('display_body',r['body'])),canonical(r.get('masks',[])),canonical(r['segments']),r.get('source_r1'),r.get('source_r2')))
@@ -166,12 +177,12 @@ def review(c,alias,write=False,clock=None):
 def bounded_string(x,maxlen=1200):return isinstance(x,str) and len(x)<=maxlen
 
 def validate(d,r,full=False):
- """Drafts may be incomplete. Locks require structured evidence and applicable fields."""
+ """Validate v1.1 drafts and lock completeness without inferring blank answers."""
  if not isinstance(d,dict):raise ValueError('Invalid form')
- allowed={'step','coverage','coverage_note','familiarity','recognition_note','presence','origin','expression','subtypes','acoustic','extent','significance','presence_note','presence_evidence','acoustic_evidence','confidence','themes','theme_state','function_status','functions','uncertainty','notes','evidence'}
+ allowed={'step','coverage','coverage_note','coverage_reasons','interpretation_difficulty','familiarity','recognition_reasons','recognition_note','presence','origin','expression','subtypes','acoustic','extent','significance','presence_note','presence_uncertainty_reasons','presence_evidence','acoustic_evidence','confidence','themes','theme_state','function_status','functions','uncertainty','notes','evidence'}
  if set(d)-allowed:raise ValueError('Unknown form field')
  if len(canonical(d).encode())>250000:raise ValueError('Form too large')
- errors=[];body=r['body'];segs=json.loads(r['segments']);masks=json.loads(r['masks']) if 'masks' in r.keys() else [];evidence=d.get('evidence',[]);ids=set()
+ errors=[];body=r['body'];segs=json.loads(r['segments']);masks=json.loads(r['masks']) if 'masks' in r.keys() else [];evidence=d.get('evidence',[]);ids=set();spans=set()
  if not isinstance(evidence,list) or len(evidence)>150:raise ValueError('Invalid evidence list')
  for e in evidence:
   if not isinstance(e,dict) or set(e)!={'id','start','end','quote'}:raise ValueError('Invalid evidence shape')
@@ -179,38 +190,54 @@ def validate(d,r,full=False):
   if not isinstance(id,str) or not re.fullmatch(r'[a-f0-9-]{8,64}',id) or id in ids or type(a)!=int or type(b)!=int or not 0<=a<b<=len(body) or body[a:b]!=q or not q.strip():raise ValueError('Evidence does not match frozen text')
   if not any(a<s['end'] and b>s['start'] for s in segs):raise ValueError('Evidence outside mapped segments')
   if any(a<m['end'] and b>m['start'] for m in masks):raise ValueError('Evidence crosses masked metadata; choose body only')
-  ids.add(id)
+  span=(a,b)
+  if span in spans:raise ValueError('Duplicate evidence span; reuse the existing evidence ID')
+  spans.add(span);ids.add(id)
  def refs(x,required=False,label='Evidence'):
   if not isinstance(x,list) or any(not isinstance(v,str) or v not in ids for v in x) or len(x)!=len(set(x)):raise ValueError('Unknown or duplicate evidence reference')
-  if required and not x:errors.append(label+': select supporting text')
+  if full and required and not x:errors.append(label+': select supporting text')
  def choice(k,opts,required=True):
-  v=d.get(k,'');
+  v=d.get(k,'')
   if v!='' and v not in opts:raise ValueError('Invalid '+k)
   if full and required and v=='':errors.append('Choose '+k.replace('_',' '))
   return v
  def text(k,required=False):
-  v=d.get(k,'');
+  v=d.get(k,'')
   if not bounded_string(v,2000):raise ValueError('Invalid '+k)
   if full and required and not v.strip():errors.append('Enter '+k.replace('_',' '))
   return v
+ def reasons(k,opts,required=False):
+  v=d.get(k,[])
+  if not isinstance(v,list) or any(not isinstance(x,str) or x not in opts for x in v) or len(v)!=len(set(v)):raise ValueError('Invalid '+k)
+  if full and required and not v:errors.append(k.replace('_',' ')+': choose at least one reason')
+  return v
  if type(d.get('step',0))!=int or not 0<=d.get('step',0)<=4:raise ValueError('Invalid step')
  cov=choice('coverage',COVERAGE);fam=choice('familiarity',FAMILIAR);p=choice('presence',PRESENCE);present=p=='Present';absent=p=='Absent'
- for k in ['coverage_note','recognition_note','presence_note','uncertainty','notes']:text(k,full and ((k=='coverage_note' and cov in ('Partial','Uncertain')) or (k=='uncertainty' and p=='Uncertain')))
+ cr=reasons('coverage_reasons',COVERAGE_REASONS,cov in ('Partial','Uncertain'))
+ rr=reasons('recognition_reasons',RECOGNITION_REASONS)
+ pr=reasons('presence_uncertainty_reasons',PRESENCE_REASONS,p=='Uncertain')
+ if type(d.get('interpretation_difficulty',False)) is not bool:raise ValueError('Invalid interpretation_difficulty')
+ for k in ['coverage_note','recognition_note','presence_note','uncertainty','notes']:text(k)
+ if full and cov in ('Partial','Uncertain') and 'other' in cr and not d.get('coverage_note','').strip():errors.append('coverage_note: enter a short explanation for Other')
+ if full and p=='Uncertain' and 'other' in pr and not d.get('presence_note','').strip():errors.append('presence_note: enter a short explanation for Other')
+ if r['round']==1 and 'remember_prior_round' in rr:raise ValueError('Round 1 cannot record prior-round recognition')
+ if fam=='No' and rr:raise ValueError('Recognition reasons require a non-No familiarity choice')
+ if cov=='Complete' and cr:raise ValueError('Coverage reasons require Partial or Uncertain coverage')
+ if p!='Uncertain' and pr:raise ValueError('Presence uncertainty reasons require Uncertain presence')
  if full and absent and cov!='Complete':errors.append('Absent requires complete whole-poem reading')
- if full and p=='Uncertain' and not d.get('presence_note','').strip():errors.append('Explain uncertain presence briefly')
  origin=choice('origin',['Explicit_body','Implicit_body','Uncertain','Not_applicable'],present)
  expr=choice('expression',EXP,present);ext=choice('extent',EXT,present);sig=choice('significance',SIG,present)
  if full and present and any(v=='Not_applicable' for v in [origin,expr,ext,sig]):errors.append('Present motif requires applicable classifications')
  if full and present and cov in ('Partial','Uncertain') and ext!='Uncertain':errors.append('Incomplete reading requires uncertain global extent')
  for k,opts,req in [('subtypes',FAMILIES[r['family']],present),('acoustic',ACOUSTIC,present and r['family']!='flowers')]:
   v=d.get(k,[])
-  if not isinstance(v,list) or any(x not in opts for x in v) or len(v)!=len(set(v)):raise ValueError('Invalid '+k)
+  if not isinstance(v,list) or any(not isinstance(x,str) or x not in opts for x in v) or len(v)!=len(set(v)):raise ValueError('Invalid '+k)
   if full and req and not v:errors.append('Choose '+k)
  refs(d.get('presence_evidence',[]),full and present,'Presence')
  choice('confidence',['Low','Moderate','High','Uncertain'],False)
  ae=d.get('acoustic_evidence',{})
  if not isinstance(ae,dict) or any(k not in ACOUSTIC for k in ae):raise ValueError('Invalid acoustic evidence mapping')
- for status,evs in ae.items():refs(evs,False,'Acoustic evidence')
+ for evs in ae.values():refs(evs)
  if full and present and r['family']!='flowers' and len(d.get('acoustic',[]))>1:
   for status in d.get('acoustic',[]):refs(ae.get(status,[]),True,'Acoustic status '+status)
  theme_state=choice('theme_state',['Supported','None_supported','Uncertain']);themes=d.get('themes',[]);funcs=d.get('functions',[])
@@ -218,24 +245,35 @@ def validate(d,r,full=False):
  for kind,items in [('theme',themes),('function',funcs)]:
   for i,item in enumerate(items,1):
    if not isinstance(item,dict):raise ValueError('Invalid claim')
-   label=f'{kind.title()} {i}';fields=['label','rationale','alternative','uncertainty','mechanism'] if kind=='function' else ['label','link_note'];
-   if set(item)-set(fields+(['evidence','link','link_evidence'] if kind=='theme' else ['evidence','disposition'])):raise ValueError('Unknown claim field')
+   label=f'{kind.title()} {i}';fields=['label','rationale','alternative','uncertainty','mechanism','alternative_kind','uncertainty_reasons'] if kind=='function' else ['label','link_note']
+   optional=['evidence','disposition'] if kind=='function' else ['evidence','link','link_evidence']
+   if set(item)-set(fields+optional):raise ValueError('Unknown claim field')
    for k in fields:
+    if k=='uncertainty_reasons':continue
     if not bounded_string(item.get(k,''),2000):raise ValueError('Invalid claim text')
    if full and not item.get('label','').strip():errors.append(label+': write a short description')
    refs(item.get('evidence',[]),full,label)
    if kind=='theme':
-    link=item.get('link','');
+    link=item.get('link','')
     if link and link not in REL:raise ValueError('Invalid relation')
     if full and present and not link:errors.append(label+': select motif relation')
-    if full and present and link in ['Direct','Contextual','Incidental'] and not item.get('link_note','').strip():errors.append(label+': explain relation briefly')
+    if full and present and link in ['Direct','Contextual'] and not item.get('link_note','').strip():errors.append(label+': explain relation briefly')
+    if full and present and link=='Uncertain' and not item.get('link_note','').strip():errors.append(label+': explain relationship uncertainty')
     refs(item.get('link_evidence',[]),full and present and link in ['Direct','Contextual','Incidental'],label+' relation')
    else:
-    if item.get('disposition','') not in ('','Supported','Uncertain','Rejected'):raise ValueError('Invalid function disposition')
-    if full and not item.get('disposition'):errors.append(label+': choose disposition')
-    if full and item.get('disposition')=='Supported':
-     for k in ['rationale','alternative','uncertainty']:
-      if not item.get(k,'').strip():errors.append(label+': enter '+k)
+    disp=item.get('disposition','')
+    if disp not in ('','Supported','Uncertain','Rejected'):raise ValueError('Invalid function disposition')
+    if full and not disp:errors.append(label+': choose disposition')
+    ak=item.get('alternative_kind','')
+    if ak and ak not in ALTERNATIVE_KINDS:raise ValueError('Invalid alternative_kind')
+    ur=reasons_for_claim(item.get('uncertainty_reasons',[]))
+    if disp=='Supported':
+     for k in ['rationale']:
+      if full and not item.get(k,'').strip():errors.append(label+': enter '+k)
+     if full and not ak:errors.append(label+': choose an alternative assessment')
+     if full and not ur:errors.append(label+': choose at least one uncertainty assessment')
+    if full and disp=='Supported' and ak=='specific_competing' and not item.get('alternative','').strip():errors.append(label+': describe the competing interpretation')
+    if full and 'other' in ur and not item.get('uncertainty','').strip():errors.append(label+': explain what remains unresolved')
  if full and theme_state=='Supported' and not themes:errors.append('Add at least one supported theme')
  if full and theme_state=='None_supported' and themes:errors.append('Remove theme claims or change theme status')
  if full and cov!='Complete' and theme_state=='None_supported':errors.append('Incomplete coverage cannot establish no supported theme')
@@ -249,12 +287,17 @@ def validate(d,r,full=False):
  if full and fs=='None_supported' and any(f.get('disposition')=='Uncertain' for f in funcs):errors.append('Unresolved function claims require Uncertain status')
  return errors
 
+def reasons_for_claim(value):
+ if not isinstance(value,list) or any(not isinstance(x,str) or x not in FUNCTION_UNCERTAINTY for x in value) or len(value)!=len(set(value)):raise ValueError('Invalid uncertainty_reasons')
+ if 'none_identified' in value and len(value)>1:raise ValueError('none_identified cannot be combined with another uncertainty reason')
+ return value
+
 def finalize(c,r,d,revision,seconds=0):
  errors=validate(d,r,True)
  if errors:return errors
  if r['revision']!=revision:raise RuntimeError('Stale draft; reload before locking')
  # Preserve raw choices but normalize applicability at export. Remove contradictory hidden inputs only on explicit UI state changes.
- timestamp=now();total=r['active_seconds']+seconds;lock=h(canonical(dict(alias=r['alias'],round=r['round'],text_hash=r['text_hash'],display_hash=r['display_hash'] if 'display_hash' in r.keys() else r['text_hash'],protocol_hash=meta(c,'protocol_hash'),form=d,locked_at=timestamp,active_seconds=total)))
+ timestamp=now();total=r['active_seconds']+seconds;lock=h(canonical(dict(alias=r['alias'],round=r['round'],text_hash=r['text_hash'],display_hash=r['display_hash'] if 'display_hash' in r.keys() else r['text_hash'],protocol_hash=meta(c,'protocol_hash'),protocol_id=meta(c,'protocol_id'),form_version=meta(c,'form_version'),assessment_spec_hash=meta(c,'assessment_spec_hash'),schema_version=meta(c,'schema_version'),form=d,locked_at=timestamp,active_seconds=total)))
  c.execute('UPDATE reviews SET draft=?,revision=revision+1,locked_at=?,lock_hash=?,active_seconds=?,updated_at=? WHERE alias=?',(canonical(d),timestamp,lock,total,timestamp,r['alias']))
  c.execute('INSERT INTO events(alias,at,kind,seconds,step) VALUES (?,?,?,?,?)',(r['alias'],timestamp,'lock',seconds,d.get('step',4)))
  if c.execute('SELECT count(*) FROM reviews WHERE round=? AND locked_at IS NULL',(r['round'],)).fetchone()[0]==0:
@@ -265,20 +308,32 @@ def export(c,include_linkage=False):
  if state(c)['stage']!='complete':raise PermissionError('Exports are sealed until both rounds are locked')
  data=[];evidence=[];claims=[];links=[]
  for r in c.execute('SELECT r.*,c.family,c.body,c.source_body,c.text_hash,c.display_hash,c.masks,c.segments,c.common_id,c.source_r1,c.source_r2 FROM reviews r JOIN cases c ON c.id=r.pair_id ORDER BY pair_id,round'):
-  d=json.loads(r['draft']);p=d.get('presence');row=dict(pair_id=r['pair_id'],assessor_id='primary_self',round=r['round'],alias=r['alias'],family=r['family'],text_sha256=r['text_hash'],display_text_sha256=r['display_hash'],protocol_id=meta(c,'protocol_id'),protocol_hash=meta(c,'protocol_hash'),locked_at=r['locked_at'],lock_hash=r['lock_hash'],active_seconds=r['active_seconds'],active_minutes=round(r['active_seconds']/60,3),**{k:v for k,v in d.items() if k not in ['themes','functions','evidence','step']})
+  d=json.loads(r['draft']);p=d.get('presence');row=dict(pair_id=r['pair_id'],assessor_id='primary_self',round=r['round'],alias=r['alias'],family=r['family'],text_sha256=r['text_hash'],display_text_sha256=r['display_hash'],protocol_id=meta(c,'protocol_id'),protocol_hash=meta(c,'protocol_hash'),form_version=meta(c,'form_version') if 'form_version' in [x['key'] for x in c.execute('SELECT key FROM meta')] else 'legacy',assessment_spec_hash=meta(c,'assessment_spec_hash') if 'assessment_spec_hash' in [x['key'] for x in c.execute('SELECT key FROM meta')] else '',locked_at=r['locked_at'],lock_hash=r['lock_hash'],active_seconds=r['active_seconds'],active_minutes=round(r['active_seconds']/60,3),**{k:v for k,v in d.items() if k not in ['themes','functions','evidence','step']})
   if p!='Present':
    for k in ['expression','extent','significance','origin']:row[k]='Not_applicable' if p=='Absent' else 'Uncertain'
    row['subtypes']=[];row['acoustic']=[]
   if r['family']=='flowers':row['acoustic']=['not_applicable']
   if p!='Present' or r['family']=='flowers':row['acoustic_evidence']={}
   else:row['acoustic_evidence']={k:v for k,v in d.get('acoustic_evidence',{}).items() if k in row.get('acoustic',[])}
+  row['presence_note_raw']=row.get('presence_note','');row['presence_note_text_source']='reader_and_codes' if row.get('presence_note','').strip() and d.get('presence_uncertainty_reasons') else 'reader' if row.get('presence_note','').strip() else ('derived_from_codes' if d.get('presence_uncertainty_reasons') else 'not_recorded')
+  if not row.get('presence_note','').strip() and d.get('presence_uncertainty_reasons'):row['presence_note']='; '.join(' '.join(x.split('_')) for x in d['presence_uncertainty_reasons'])
+  row['coverage_note_raw']=row.get('coverage_note','');row['coverage_note_text_source']='reader_and_codes' if row.get('coverage_note','').strip() and d.get('coverage_reasons') else 'reader' if row.get('coverage_note','').strip() else ('derived_from_codes' if d.get('coverage_reasons') else 'not_recorded')
+  if not row.get('coverage_note','').strip() and d.get('coverage_reasons'):row['coverage_note']='; '.join(' '.join(x.split('_')) for x in d['coverage_reasons'])
   data.append(row)
   for e in d.get('evidence',[]):
    ss=[s for s in json.loads(r['segments']) if e['start']<s['end'] and e['end']>s['start']];evidence.append(dict(pair_id=r['pair_id'],round=r['round'],anchor_type='body',text_sha256=r['text_hash'],display_text_sha256=r['display_hash'],**e,line_start=r['body'].count('\n',0,e['start'])+1,line_end=r['body'].count('\n',0,e['end']-1)+1,segments=[s['source_id'] for s in ss],exact_verified=True,contextual_support='researcher_claim_not_automatic'))
   for kind in ('themes','functions'):
    for i,cl in enumerate(d.get(kind,[]),1):
     cl=cl.copy()
+    if kind=='functions':
+     cl['alternative_raw']=cl.get('alternative','');ak=cl.get('alternative_kind','');code_text=dict(none_plausible='No defensible alternative identified',literal_descriptive='Possibly descriptive rather than symbolic',incidental_conventional='Possibly incidental or conventional',unable_to_evaluate='Unable to evaluate alternatives').get(ak,'')
+     cl['alternative_text_source']='reader' if ak=='specific_competing' and cl['alternative_raw'].strip() else ('reader_and_codes' if code_text and cl['alternative_raw'].strip() else 'derived_from_codes' if code_text else 'not_recorded')
+     if ak!='specific_competing' and code_text:cl['alternative']=code_text+(' — reader qualification: '+cl['alternative_raw'] if cl['alternative_raw'].strip() else '')
+     cl['uncertainty_raw']=cl.get('uncertainty','');cl['uncertainty_text_source']='reader_and_codes' if cl.get('uncertainty','').strip() and cl.get('uncertainty_reasons') else 'reader' if cl.get('uncertainty','').strip() else ('derived_from_codes' if cl.get('uncertainty_reasons') else 'not_recorded')
+     if not cl.get('uncertainty','').strip() and cl.get('uncertainty_reasons'):
+      cl['uncertainty']='; '.join(' '.join(x.split('_')) for x in cl['uncertainty_reasons'])
     if kind=='themes' and p!='Present':cl.update(link='Not_applicable' if p=='Absent' else 'Uncertain',link_note='',link_evidence=[])
+    if kind=='themes' and cl.get('link')=='None':cl.update(link_note='',link_evidence=[])
     claims.append(dict(pair_id=r['pair_id'],round=r['round'],claim_id=f'{r["alias"]}:{kind}:{i}',kind=kind,**cl))
   if r['round']==1:links.append(dict(pair_id=r['pair_id'],common_case_id=r['common_id'],source_round1_id=r['source_r1'],source_round2_id=r['source_r2'],text_sha256=r['text_hash'],display_text_sha256=r['display_hash'],metadata_masks=json.loads(r['masks']),family=r['family']))
  pairs={}
@@ -289,17 +344,18 @@ def export(c,include_linkage=False):
   for k in ['presence','expression','extent','significance','function_status','theme_state']:
    x,y=a.get(k),b.get(k);cmp.update({k+'_r1':x,k+'_r2':y,k+'_exact_agreement':(x==y if x and y and x!='Not_applicable' and y!='Not_applicable' else None)})
   comparisons.append(cmp)
- manifest=dict(meta={x['key']:x['value'] for x in c.execute('SELECT * FROM meta')},seals=[dict(x) for x in c.execute('SELECT * FROM seals')],limitations='Single-reader repeated assessment. Exact categorical agreement only; semantic claim equivalence requires separate post-lock adjudication. No inter-rater validation. Separate title metadata hidden; verified metadata masks, when supplied, preserve original character offsets and record display hash. Timing is focus/idle estimate.')
+ manifest=dict(meta={x['key']:x['value'] for x in c.execute('SELECT * FROM meta')},assessment_spec_artifacts=assessment_spec_artifacts(),protocol_id=meta(c,'protocol_id'),protocol_hash=meta(c,'protocol_hash'),form_version=meta(c,'form_version') if 'form_version' in [x['key'] for x in c.execute('SELECT key FROM meta')] else 'legacy',assessment_spec_hash=meta(c,'assessment_spec_hash') if 'assessment_spec_hash' in [x['key'] for x in c.execute('SELECT key FROM meta')] else '',export_semantics='Raw authored strings remain in raw_locked_reviews.json. Structured reason arrays are lossless; CSV arrays are JSON strings.',seals=[dict(x) for x in c.execute('SELECT * FROM seals')],limitations='Single-reader repeated assessment. Exact categorical agreement only; semantic claim equivalence requires separate post-lock adjudication. No inter-rater validation. Separate title metadata hidden; verified metadata masks, when supplied, preserve original character offsets and record display hash. Timing is focus/idle estimate.')
  raw=[dict(x) for x in c.execute('SELECT alias,pair_id,round,position,draft,revision,locked_at,lock_hash,active_seconds FROM reviews')];events=[dict(x) for x in c.execute('SELECT * FROM events')]
- def csvbytes(rows):
-  cols=list(dict.fromkeys(k for r in rows for k in r));f=io.StringIO();w=csv.DictWriter(f,cols);w.writeheader();
+ def csvbytes(rows,expected=()):
+  cols=list(dict.fromkeys([*expected,*(k for r in rows for k in r)]));f=io.StringIO();w=csv.DictWriter(f,cols);w.writeheader();
   for row in rows:w.writerow({k:canonical(v) if isinstance(v,(dict,list)) else ("'"+v if isinstance(v,str) and v.startswith(('=','+','-','@','\t','\r')) else v) for k,v in row.items()})
   return f.getvalue().encode('utf-8-sig')
  buf=io.BytesIO()
  with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
   files=[('judgments',data),('evidence',evidence),('claims',claims),('paired_comparison',comparisons),('time_events',events)]
   if include_linkage:files=[('restricted_linkage',links)]
-  for name,rows in files:z.writestr(name+'.csv',csvbytes(rows));z.writestr(name+'.json',json.dumps(rows,ensure_ascii=False,indent=2))
+  columns={'judgments':['pair_id','assessor_id','round','alias','family','text_sha256','display_text_sha256','protocol_id','protocol_hash','form_version','assessment_spec_hash','locked_at','lock_hash','coverage','coverage_reasons','coverage_note_raw','coverage_note','coverage_note_text_source','interpretation_difficulty','familiarity','recognition_reasons','presence','presence_uncertainty_reasons','presence_note_raw','presence_note','presence_note_text_source','origin','expression','subtypes','acoustic','acoustic_evidence','extent','significance','presence_evidence','confidence','theme_state','function_status','uncertainty','notes','active_seconds','active_minutes'],'evidence':['pair_id','round','anchor_type','text_sha256','display_text_sha256','id','start','end','quote','line_start','line_end','segments','exact_verified','contextual_support'],'claims':['pair_id','round','claim_id','kind','label','link','link_note','link_evidence','evidence','disposition','rationale','alternative_kind','alternative_raw','alternative','alternative_text_source','uncertainty_reasons','uncertainty_raw','uncertainty','uncertainty_text_source','mechanism'],'paired_comparison':['pair_id','family','presence_r1','presence_r2','presence_exact_agreement','expression_r1','expression_r2','expression_exact_agreement','extent_r1','extent_r2','extent_exact_agreement','significance_r1','significance_r2','significance_exact_agreement','function_status_r1','function_status_r2','function_status_exact_agreement','theme_state_r1','theme_state_r2','theme_state_exact_agreement'],'time_events':['id','alias','at','kind','seconds','step','detail'],'restricted_linkage':['pair_id','common_case_id','source_round1_id','source_round2_id','text_sha256','display_text_sha256','metadata_masks','family']}
+  for name,rows in files:z.writestr(name+'.csv',csvbytes(rows,columns.get(name,())));z.writestr(name+'.json',json.dumps(rows,ensure_ascii=False,indent=2))
   z.writestr('manifest.json',json.dumps(manifest,indent=2))
   if not include_linkage:z.writestr('raw_locked_reviews.json',json.dumps(raw,ensure_ascii=False,indent=2))
  return buf.getvalue()
@@ -324,6 +380,7 @@ class Handler(BaseHTTPRequestHandler):
    if n>300000:return self.reply({'error':'Request too large'},413)
    payload=json.loads(self.rfile.read(n))
   with conn(self.server.db) as c:
+   if meta(c,'mode')=='research' and (meta(c,'form_version')!=FORM_VERSION or meta(c,'assessment_spec_hash')!=assessment_spec_hash() or meta(c,'assessment_spec_artifacts')!=canonical(assessment_spec_artifacts())):return self.reply({'error':'Running assessment specification does not match the frozen research database'},409)
    if not post:
     if path=='/api/state':
      s=state(c);s['cases']=[]
@@ -332,7 +389,7 @@ class Handler(BaseHTTPRequestHandler):
       s['cases']=[dict(alias=r['alias'],position=r['position'],status='locked' if r['locked_at'] else 'draft' if r['revision'] else 'new') for r in c.execute('SELECT alias,position,revision,locked_at FROM reviews WHERE round=? ORDER BY position',(s['round'],))]
      return self.reply(s)
     if path.startswith('/api/case/'):
-     r=review(c,path.rsplit('/',1)[-1]);return self.reply(dict(alias=r['alias'],position=r['position'],topic=TOPICS[r['family']],body=r['body'],segments=[{k:s[k] for k in ['id','start','end']} for s in json.loads(r['segments'])],draft=json.loads(r['draft']),revision=r['revision'],active_seconds=r['active_seconds']))
+     r=review(c,path.rsplit('/',1)[-1]);return self.reply(dict(alias=r['alias'],position=r['position'],round=r['round'],display_hash=r['display_hash'],family=r['family'],topic=TOPICS[r['family']],body=r['body'],segments=[{k:s[k] for k in ['id','start','end']} for s in json.loads(r['segments'])],draft=json.loads(r['draft']),revision=r['revision'],active_seconds=r['active_seconds']))
     if path=='/api/export':return self.reply(export(c),ctype='application/zip',headers={'Content-Disposition':'attachment; filename="wmg_analysis_export.zip"'})
     if path=='/api/export-linkage':return self.reply(export(c,include_linkage=True),ctype='application/zip',headers={'Content-Disposition':'attachment; filename="wmg_restricted_linkage.zip"'})
     if path in ('/','/app.js','/style.css','/glossary.json'):
@@ -343,7 +400,9 @@ class Handler(BaseHTTPRequestHandler):
    if type(revision)!=int or revision!=r['revision']:return self.reply({'error':'Draft changed in another tab; reload before continuing'},409)
    if type(seconds)!=int or not 0<=seconds<=90:raise ValueError('Invalid active time increment')
    if path=='/api/save':
+    if meta(c,'mode')=='research' and (meta(c,'form_version')!=FORM_VERSION or meta(c,'assessment_spec_hash')!=assessment_spec_hash() or meta(c,'assessment_spec_artifacts')!=canonical(assessment_spec_artifacts())):raise PermissionError('Running assessment specification does not match the frozen research database')
     validate(d,r);c.execute('UPDATE reviews SET draft=?,revision=revision+1,active_seconds=active_seconds+?,updated_at=? WHERE alias=?',(canonical(d),seconds,now(),r['alias']));c.execute('INSERT INTO events(alias,at,kind,seconds,step) VALUES (?,?,?,?,?)',(r['alias'],now(),'save',seconds,d.get('step',0)));c.commit();return self.reply(dict(revision=revision+1,active_seconds=r['active_seconds']+seconds))
+   if meta(c,'mode')=='research' and (meta(c,'form_version')!=FORM_VERSION or meta(c,'assessment_spec_hash')!=assessment_spec_hash() or meta(c,'assessment_spec_artifacts')!=canonical(assessment_spec_artifacts())):raise PermissionError('Running assessment specification does not match the frozen research database')
    errs=finalize(c,r,d,revision,seconds)
    if errs:return self.reply({'error':'Review the missing fields','errors':errs},422)
    c.commit();return self.reply({'locked':True,'state':state(c)})
@@ -360,13 +419,14 @@ def main():
  p=argparse.ArgumentParser();sub=p.add_subparsers(dest='cmd',required=True)
  a=sub.add_parser('demo');a.add_argument('--db',default='data/practice.sqlite')
  a=sub.add_parser('import-panel');a.add_argument('archive');a.add_argument('--db',default='data/research.sqlite');a.add_argument('--mask-spans',help='Optional verified metadata spans CSV (see README)');a.add_argument('--confirm-private-key',action='store_true',help='Attest R0 private membership/crosswalk independently verified; required for research use')
- q=sub.add_parser('import-parquet');q.add_argument('panel');q.add_argument('--db',default='data/research.sqlite');q.add_argument('--mask-spans',help='Optional verified metadata spans CSV (see README)')
+ q=sub.add_parser('import-parquet');q.add_argument('panel');q.add_argument('--db',default='data/research.sqlite');q.add_argument('--mask-spans',help='Optional verified metadata spans CSV (see README)');q.add_argument('--confirm-private-key',action='store_true',help='Attest R0 private crosswalk and membership independently verified; required for research use')
  a=sub.add_parser('serve');a.add_argument('--db',default='data/practice.sqlite');a.add_argument('--port',type=int,default=8765)
  a=sub.add_parser('backup');a.add_argument('--db',required=True);a.add_argument('destination')
  a=sub.add_parser('verify-archive');a.add_argument('archive')
  args=p.parse_args()
  if args.cmd=='demo':create_db(args.db,demo_cases(),'practice','synthetic-practice',10);print('Practice DB created. Ten-second practice delay; no research data.')
  elif args.cmd=='import-parquet':
+  if not args.confirm_private_key:raise SystemExit('Complete private crosswalk verification in R0, then supply --confirm-private-key. No research DB created.')
   cases,source=load_panel_parquet(args.panel)
   if args.mask_spans:
    affected,count=apply_masks(cases,args.mask_spans);print(f'Applied {count} verified metadata masks in {affected} cases; source offsets preserved.')
@@ -386,5 +446,7 @@ def main():
   os.chmod(args.destination,0o600);print('Private consistent SQLite backup saved. Do not inspect while blind.')
  else:
   if not Path(args.db).exists():raise SystemExit('Initialize database first')
+  with conn(args.db) as c:
+   if meta(c,'form_version')!=FORM_VERSION or meta(c,'assessment_spec_hash')!=assessment_spec_hash() or meta(c,'assessment_spec_artifacts')!=canonical(assessment_spec_artifacts()):raise SystemExit('Database instrument version does not match this release; do not serve or relabel active assessments.')
   server=Server(('127.0.0.1',args.port),Handler);server.db=args.db;print(f'Open http://127.0.0.1:{args.port} — local only. Ctrl+C to stop.');server.serve_forever()
 if __name__=='__main__':main()

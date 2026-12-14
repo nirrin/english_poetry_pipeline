@@ -1,7 +1,8 @@
-# Validation record
+# Validation record — Reader Workbench v1.1 implementation
 
-- Original public archive verification executed against `three_motif_harmonization_v3_outputs.zip`: 48/48 matched by exact family, body and segment mapping, 16 per family; 96 unique source round aliases; exact linkage to common-model input, source body hashes and original offsets; frozen codebook files identical. No poem content printed in final answer. Private crosswalk and independent historical metadata checks remain local prerequisites.
-- Python backend tests passed: panel alias separation, immutable case locks, blocked round access, exact 14-day boundary with synthetic timestamps, draft validation, quote offset rejection, partial-coverage absence rejection, supported function status validation, completed paired export, revision conflicts, draft recovery and API allowlist.
-- Node syntax check and Python compilation passed.
-- Chromium front-end walkthrough on synthetic practice cases passed using an isolated browser with an injected test bridge to the local HTTP server (direct browser navigation to localhost is blocked by the execution environment). Tested all five steps, evidence selection, save/exit/resume, required form entry and lock. The ordinary HTTP API separately passed Python tests. No claims are made about your deployed machine's browser settings, dictionary availability or network configuration.
-- Actual 14-day waiting period has not elapsed; gate checked with deterministic simulated times in test databases. No production research records created and no model output exposed. Optional verified metadata masking is an additional prospective condition, never automatic title inference.
+- Local application state checked before edits: `reader_app/data/` did not exist, so there was no database to migrate or back up and no local locked assessment. No production panel was imported or opened.
+- Frozen codebooks remain byte-identical: `common_codebook_v2.md` SHA-256 `929fd42547517667d60fd810ba9722efa91bcb9f6a02fab040e4c445ec511923`; `codebook_v3_addendum.md` SHA-256 `72cac9674197b710c934c764e3fd5d3c9b8afc33c5fd2cbac703f6a0a13c5d1d`.
+- `python3 -m py_compile app.py` passed. `node --check static/app.js` passed.
+- `python3 -m unittest test_app.py`: five tests passed; `test_http_and_resume` was blocked because the execution environment denies local socket creation (`PermissionError: Operation not permitted`). This is an environment limitation, not a passing HTTP test.
+- No visual browser, keyboard-only, spellcheck, network-failure recovery, or two-round practice workflow was run. No practice workload observations were collected. These remain required before freezing the release and initializing a research database.
+- The production-mode Parquet import now requires `--confirm-private-key`; the flag is an attestation only. It does not inspect or verify the restricted crosswalk.

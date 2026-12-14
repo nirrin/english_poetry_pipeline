@@ -1,0 +1,67 @@
+{
+  "protocol_id": "R1-self-review-v1.1-title-blind",
+  "form_version": "reader-form-v1.1",
+  "codebook_files": [
+    "protocol/common_codebook_v2.md",
+    "protocol/codebook_v3_addendum.md"
+  ],
+  "rounds": 2,
+  "round2_min_delay_days": 14,
+  "single_reader": true,
+  "structured_choices": {
+    "coverage_reasons": [
+      "truncated_or_garbled",
+      "fragment_missing_context",
+      "obscure_or_unreadable_wording",
+      "did_not_finish",
+      "other"
+    ],
+    "recognition_reasons": [
+      "known_poem_or_author",
+      "familiar_lines",
+      "suspected_author_or_period",
+      "uncertain_source",
+      "remember_prior_round"
+    ],
+    "presence_uncertainty_reasons": [
+      "ambiguous_wording",
+      "figurative_vs_literal",
+      "implicit_context_weak",
+      "incomplete_coverage",
+      "title_blind_limitation",
+      "other"
+    ],
+    "alternative_kind": [
+      "none_plausible",
+      "literal_descriptive",
+      "incidental_conventional",
+      "specific_competing",
+      "unable_to_evaluate"
+    ],
+    "function_uncertainty_reasons": [
+      "none_identified",
+      "ambiguous_wording",
+      "literal_vs_figurative",
+      "context_or_addressee",
+      "title_blind_limitation",
+      "historical_context_unclear",
+      "other"
+    ]
+  },
+  "constraints": [
+    "Round 1 cannot select remember_prior_round",
+    "none_identified is exclusive",
+    "Direct and Contextual motif-theme relationships require an explanation",
+    "Incidental relationship explanation is optional",
+    "specific_competing requires reader text",
+    "no mechanism checklist"
+  ],
+  "hash_scheme": "SHA-256 of UTF-8 canonical JSON (sorted keys, compact separators) mapping each listed release artifact path to its SHA-256; the resulting digest is stored in database metadata and lock payloads.",
+  "hashed_release_artifacts": [
+    "assessment_spec.json",
+    "app.py",
+    "static/app.js",
+    "static/glossary.json",
+    "static/style.css"
+  ]
+}

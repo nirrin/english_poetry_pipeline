@@ -142,5 +142,47 @@
     "short": "Optional qualitative judgment of your own certainty.",
     "long": "Low, moderate, high or uncertain. This is not a probability and does not override explicit unresolved states.",
     "example": "Presence can be secure while a proposed function remains uncertain."
+  },
+  {
+    "term": "Coverage reasons",
+    "short": "Choose one or more limitations only when coverage is Partial or Uncertain.",
+    "long": "Truncated or damaged source means missing or corrupted text; incomplete fragment means relevant context is missing; unreadable text cannot be read reliably; reading not completed means available text remains unread. Other requires a brief note.",
+    "example": "Practice-only example: a synthetic passage may support a decision even when another feature remains unclear."
+  },
+  {
+    "term": "Recognition reasons",
+    "short": "Select any applicable reason; do not search for the source.",
+    "long": "In Round 2, remembering the earlier masked assessment is recorded separately from familiarity that existed before the study.",
+    "example": "Practice-only example: a synthetic passage may support a decision even when another feature remains unclear."
+  },
+  {
+    "term": "Presence uncertainty reasons",
+    "short": "Choose one or more reasons when motif presence cannot be established.",
+    "long": "If presence is clear but expression mode is ambiguous, select Present and record the expression uncertainty instead.",
+    "example": "Practice-only example: a synthetic passage may support a decision even when another feature remains unclear."
+  },
+  {
+    "term": "Alternative assessment",
+    "short": "Choose one deliberate assessment for each supported function.",
+    "long": "No defensible alternative identified is an affirmative considered response. Unable to evaluate alternatives records a limitation and does not mean none exists.",
+    "example": "Practice-only example: a synthetic passage may support a decision even when another feature remains unclear."
+  },
+  {
+    "term": "Function uncertainty reasons",
+    "short": "Select at least one remaining uncertainty assessment for a supported function.",
+    "long": "None identified is an affirmative response and cannot be selected with another reason. Other requires a short explanation.",
+    "example": "Practice-only example: a synthetic passage may support a decision even when another feature remains unclear."
+  },
+  {
+    "term": "Motif–theme relationship",
+    "short": "Select supporting text and confirm it supports this particular relationship.",
+    "long": "Direct and Contextual relationships need a short explanation. Incidental relationships need evidence, while their explanation is optional.",
+    "example": "Practice-only example: a synthetic passage may support a decision even when another feature remains unclear."
+  },
+  {
+    "term": "Interpretation difficulty",
+    "short": "Optional flag for difficult wording or passages.",
+    "long": "This flag does not determine coverage and does not force motif-presence uncertainty.",
+    "example": "Practice-only example: a synthetic passage may support a decision even when another feature remains unclear."
   }
 ]
