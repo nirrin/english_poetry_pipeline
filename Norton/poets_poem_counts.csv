@@ -1,0 +1,337 @@
+poet,poem_count,book_page
+Geoffrey Chaucer,7,19
+William Langland,1,71
+Charles d'Orleans,2,77
+William Dunbar,2,86
+John Skelton,4,90
+Thomas Wyatt,13,126
+"Henry Howard, Earl of Surrey",4,137
+Anne Askew,1,140
+Queen Elizabeth I,3,142
+George Gascoigne,3,144
+Isabella Whitney,2,146
+Chidiock Tichborne,1,151
+Sir Walter Ralegh,7,151
+Edmund Spenser,17,159
+"Fulke Greville, Lord Brooke",2,206
+John Lyly,2,207
+Sir Philip Sidney,21,208
+George Peele,2,221
+Thomas Lodge,1,222
+Robert Southwell,2,223
+Mary Sidney,3,225
+Samuel Daniel,10,230
+Michael Drayton,5,235
+Christopher Marlowe,2,238
+William Shakespeare,43,257
+Thomas Campion,8,278
+Thomas Nashe,2,282
+Aemilia Lanyer,2,284
+John Donne,31,293
+Ben Jonson,28,323
+John Fletcher,1,345
+Edward Herbert,2,346
+Mary Wroth,13,347
+Robert Herrick,19,354
+Henry King,2,363
+George Herbert,23,367
+Thomas Carew,5,385
+James Shirley,1,390
+Edmund Waller,2,393
+John Milton,20,394
+Sir John Suckling,5,452
+Anne Bradstreet,7,458
+Richard Crashaw,4,468
+Abraham Cowley,2,470
+Richard Lovelace,4,472
+Andrew Marvell,11,475
+Henry Vaughan,6,490
+Margaret Cavendish,3,499
+John Dryden,6,500
+Katherine Philips,4,526
+Thomas Traherne,4,531
+Edward Taylor,4,536
+Aphra Behn,6,540
+"John Wilmot, Earl of Rochester",4,549
+Anne Killigrew,1,554
+"Anne Finch, Countess of Winchilsea",8,556
+Matthew Prior,3,566
+Jonathan Swift,6,568
+Isaac Watts,5,589
+John Gay,6,594
+Alexander Pope,8,596
+Lady Mary Wortley Montagu,4,639
+Matthew Green,1,645
+James Thomson,1,649
+Charles Wesley,2,652
+Samuel Johnson,3,655
+Thomas Gray,4,666
+William Collins,3,673
+Jean Elliot,1,677
+Christopher Smart,4,678
+Oliver Goldsmith,2,686
+William Cowper,6,695
+Anna Laetitia Barbauld,3,705
+Hannah More,2,707
+Charlotte Smith,8,711
+Philip Freneau,2,716
+Phillis Wheatley,4,719
+George Crabbe,2,723
+William Blake,27,732
+Robert Burns,10,747
+Joanna Baillie,2,760
+William Wordsworth,23,763
+Samuel Taylor Coleridge,6,805
+Walter Savage Landor,5,831
+"George Gordon, Lord Byron",9,833
+Percy Bysshe Shelley,12,863
+John Clare,6,893
+Felicia Dorothea Hemans,4,897
+William Cullen Bryant,2,902
+John Keats,15,905
+Ralph Waldo Emerson,8,941
+Elizabeth Barrett Browning,4,947
+Henry Wadsworth Longfellow,5,951
+John Greenleaf Whittier,2,957
+Edward Fitzgerald,1,961
+Oliver Wendell Holmes,1,974
+Edgar Allan Poe,6,975
+"Alfred, Lord Tennyson",29,982
+Robert Browning,11,1009
+Edward Lear,5,1041
+Jones Very,2,1044
+Henry David Thoreau,2,1045
+Emily Bronte,5,1046
+Arthur Hugh Clough,3,1051
+Julia Ward Howe,1,1054
+Herman Melville,5,1054
+Walt Whitman,18,1060
+Frederick Goddard Tuckerman,3,1086
+Matthew Arnold,5,1087
+Dante Gabriel Rossetti,6,1102
+George Meredith,7,1107
+Emily Dickinson,41,1110
+Christina Rossetti,8,1128
+Lewis Carroll (Charles Lutwidge Dodgson),3,1135
+William Morris,2,1139
+W. S. Gilbert,2,1144
+Algernon Charles Swinburne,3,1146
+Thomas Hardy,14,1152
+Sidney Lanier,2,1162
+Gerard Manley Hopkins,12,1166
+Emma Lazarus,1,1172
+A. E. Housman,13,1173
+Rudyard Kipling,3,1181
+William Butler Yeats,21,1188
+Ernest Dowson,2,1211
+Edwin Arlington Robinson,6,1212
+Charlotte Mew,2,1216
+Stephen Crane,6,1220
+Paul Laurence Dunbar,4,1222
+John McCrae,1,1225
+Walter de la Mare,2,1225
+Robert Frost,20,1227
+Amy Lowell,2,1245
+Gertrude Stein,5,1248
+Trumbull Stickney,3,1250
+Carl Sandburg,2,1252
+Edward Thomas,5,1253
+Wallace Stevens,13,1256
+Witter Bynner,4,1269
+E. J. Pratt,2,1270
+William Carlos Williams,10,1272
+D. H. Lawrence,10,1284
+Ezra Pound,10,1295
+Elinor Wylie,2,1310
+H. D. (Hilda Doolittle),5,1311
+Siegfried Sassoon,6,1317
+Robinson Jeffers,5,1320
+Rupert Brooke,3,1324
+Marianne Moore,10,1328
+Edwin Muir,3,1336
+T. S. Eliot,5,1340
+John Crowe Ransom,5,1367
+Conrad Aiken,1,1370
+Ivor Gurney,3,1371
+Isaac Rosenberg,3,1373
+Hugh MacDiarmid (Christopher Murray Grieve),3,1376
+Archibald MacLeish,2,1381
+Edna St. Vincent Millay,9,1382
+Wilfred Owen,5,1386
+Dorothy Parker,3,1391
+E. E. Cummings,9,1392
+Jean Toomer,5,1398
+Robert Graves,6,1400
+Edmund Blunden,2,1404
+Louise Bogan,6,1406
+Hart Crane,5,1410
+Allen Tate,2,1417
+Basil Bunting,1,1421
+Laura (Riding) Jackson,2,1425
+Sterling A. Brown,4,1426
+Langston Hughes,10,1429
+Roy Campbell,2,1436
+Ogden Nash,5,1437
+Stevie Smith,6,1439
+Countee Cullen,3,1443
+Earle Birney,2,1447
+C. Day Lewis,3,1448
+Richard Eberhart,1,1450
+Patrick Kavanagh,4,1450
+Stanley Kunitz,3,1454
+Robert Penn Warren,4,1456
+John Betjeman,4,1460
+William Empson,2,1463
+W. H. Auden,11,1465
+A. D. Hope,4,1481
+Louis MacNeice,5,1485
+Josephine Jacobsen,3,1491
+Theodore Roethke,9,1493
+Richard Wright,6,1502
+Malcolm Lowry,4,1503
+Stephen Spender,3,1505
+Robert Fitzgerald,1,1507
+Norman MacCaig,3,1508
+Charles Olson,2,1511
+Elizabeth Bishop,9,1515
+Allen Curnow,1,1528
+Irving Layton,3,1530
+Robert Hayden,5,1533
+Muriel Rukeyser,4,1537
+May Swenson,4,1540
+R. S. Thomas,4,1544
+John Berryman,10,1546
+Randall Jarrell,7,1552
+Weldon Kees,4,1559
+Norman Nicholson,2,1561
+Henry Reed,3,1563
+Dylan Thomas,9,1566
+Alun Lewis,3,1573
+Margaret Walker,2,1576
+Judith Wright,4,1577
+David Gascoyne,2,1580
+P. K. Page,2,1583
+Gwendolyn Brooks,8,1586
+Charles Causley,3,1590
+Robert Lowell,8,1592
+Lawrence Ferlinghetti,1,1606
+William Meredith,2,1608
+Amy Clampitt,5,1609
+Barbara Guest,2,1616
+Edwin Morgan,3,1618
+Keith Douglas,4,1620
+Howard Nemerov,6,1623
+George Mackay Brown,3,1627
+Mona Van Duyn,2,1629
+Richard Wilbur,9,1632
+Donald Davie,3,1641
+Sidney Keyes,3,1644
+Philip Larkin,13,1648
+Howard Moss,2,1659
+James Dickey,3,1661
+Peter Kane Dufault,3,1665
+Anthony Hecht,6,1667
+Richard Hugo,2,1674
+Denise Levertov,5,1677
+John Ormond,2,1681
+James Schuyler,2,1683
+Donald Justice,4,1684
+Carolyn Kizer,1,1688
+Kenneth Koch,5,1691
+A. R. Ammons,5,1695
+James K. Baxter,3,1701
+Robert Bly,2,1704
+Robert Creeley,4,1705
+Allen Ginsberg,3,1708
+James Merrill,5,1716
+Frank O'Hara,4,1728
+W. D. Snodgrass,5,1731
+Elizabeth Jennings,2,1735
+John Ashbery,5,1736
+Galway Kinnell,3,1740
+W. S. Merwin,5,1743
+Charles Tomlinson,4,1746
+James Wright,3,1749
+Peter Davison,2,1751
+Donald Hall,3,1753
+Thomas Kinsella,3,1757
+Philip Levine,3,1761
+Anne Sexton,2,1764
+L. E. Sissman,3,1766
+Thom Gunn,7,1768
+John Hollander,4,1775
+Richard Howard,1,1778
+John Montague,4,1783
+Peter Porter,3,1786
+Adrienne Rich,8,1791
+A. K. Ramanujan,3,1801
+Edward Kamau Brathwaite,5,1803
+Gregory Corso,1,1807
+Ted Hughes,7,1810
+Gary Snyder,3,1816
+Derek Walcott,7,1820
+Alan Brownjohn,1,1829
+Jay MacPherson,2,1830
+Geoffrey Hill,9,1831
+Sylvia Plath,7,1836
+John Updike,2,1846
+Anne Stevenson,2,1847
+Fleur Adcock,3,1849
+Amiri Baraka (Leroi Jones),2,1856
+Audre Lorde,3,1858
+N. Scott Momaday,4,1861
+Wole Soyinka,1,1862
+Mark Strand,4,1863
+Charles Wright,4,1865
+Daryl Hine,2,1868
+C. K. Williams,3,1869
+Tony Harrison,5,1872
+Eleanor Wilner,2,1879
+Dom Moraes,3,1883
+Les Murray,4,1885
+Charles Simic,4,1891
+Margaret Atwood,5,1894
+Seamus Heaney,14,1899
+Michael Longley,3,1910
+Robert Pinsky,5,1913
+Billy Collins,2,1917
+Robert Hass,2,1919
+Derek Mahon,4,1921
+Eric Ormsby,3,1925
+Douglas Dunn,3,1927
+Alfred Corn,2,1929
+Louise Gluck,3,1931
+Michael Ondaatje,3,1933
+Michael Palmer,2,1936
+Eavan Boland,3,1938
+Craig Raine,3,1942
+Kit Wright,3,1946
+Wendy Cope,4,1947
+Yusef Komunyakaa,4,1949
+Jane Shore,1,1952
+Richard Kenney,3,1954
+Robyn Sarah,2,1956
+Agha Shahid Ali,2,1958
+James Fenton,4,1961
+Charles Bernstein,4,1967
+Anne Carson,3,1969
+Dana Gioia,2,1972
+Nicholas Christopher,2,1973
+Jorie Graham,3,1975
+Paul Muldoon,4,1979
+Rita Dove,3,1985
+Daniel Hall,2,1990
+Sean O'Brien,2,1992
+Vikram Seth,1,1994
+Gary Soto,2,1996
+Brad Leithauser,3,1998
+Gjertrud Schnackenberg,2,2000
+Louise Erdrich,3,2005
+Carol Ann Duffy,4,2007
+Dionisio D. Martinez,2,2009
+Li-Young Lee,2,2011
+Cynthia Zarin,2,2013
+Lavinia Greenlaw,3,2015
+Glyn Maxwell,1,2016
+Simon Armitage,2,2021
+Greg Williamson,4,2023

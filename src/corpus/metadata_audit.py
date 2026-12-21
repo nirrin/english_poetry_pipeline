@@ -18,48 +18,50 @@ import pandas as pd
 class AuthorResolver:
     """Resolves author vital dates and nationality via local authority records and optional Wikidata."""
 
+    # norton_5th_poems: poem count in The Norton Anthology of Poetry, Fifth Edition (Norton/poets_poem_counts.csv)
+    # book_count: distinct book count in Core corpus (data/corpus/all_poems.parquet, 166 books)
     LOCAL_AUTHOR_DB: Dict[str, Dict[str, Any]] = {
-        "Robert Browning": {"birth": 1812, "death": 1889, "nationality": "England"},
-        "Matthew Arnold": {"birth": 1822, "death": 1888, "nationality": "England"},
-        "Edgar Allan Poe": {"birth": 1809, "death": 1849, "nationality": "United States"},
-        "Percy Bysshe Shelley": {"birth": 1792, "death": 1822, "nationality": "England"},
-        "Thomas Hood": {"birth": 1799, "death": 1845, "nationality": "England"},
-        "George Meredith": {"birth": 1828, "death": 1909, "nationality": "England"},
-        "Henry Timrod": {"birth": 1828, "death": 1867, "nationality": "United States"},
-        "Eugene Field": {"birth": 1850, "death": 1895, "nationality": "United States"},
-        "Paul Laurence Dunbar": {"birth": 1872, "death": 1906, "nationality": "United States"},
-        "John Greenleaf Whittier": {"birth": 1807, "death": 1892, "nationality": "United States"},
-        "Oscar Wilde": {"birth": 1854, "death": 1900, "nationality": "Ireland"},
-        "Robert Frost": {"birth": 1874, "death": 1963, "nationality": "United States"},
-        "T. S. Eliot": {"birth": 1888, "death": 1965, "nationality": "United States / England"},
-        "W. B. Yeats": {"birth": 1865, "death": 1939, "nationality": "Ireland"},
-        "Walt Whitman": {"birth": 1819, "death": 1892, "nationality": "United States"},
-        "Alfred, Lord Tennyson": {"birth": 1809, "death": 1892, "nationality": "England"},
-        "Christina Rossetti": {"birth": 1830, "death": 1894, "nationality": "England"},
-        "Bliss Carman": {"birth": 1861, "death": 1929, "nationality": "Canada"},
-        "Claude McKay": {"birth": 1889, "death": 1948, "nationality": "Jamaica / United States"},
-        "Lola Ridge": {"birth": 1873, "death": 1941, "nationality": "Ireland / United States"},
-        "Robert W. Service": {"birth": 1874, "death": 1958, "nationality": "Scotland / Canada"},
-        "Bliss Carman & Richard Hovey": {"birth": None, "death": None, "nationality": "Canada / United States"},
-        "William Wordsworth": {"birth": 1770, "death": 1850, "nationality": "England"},
-        "Samuel Taylor Coleridge": {"birth": 1772, "death": 1834, "nationality": "England"},
-        "William Wordsworth & Samuel Taylor Coleridge": {"birth": None, "death": None, "nationality": "England"},
-        "Walter Scott": {"birth": 1771, "death": 1832, "nationality": "Scotland"},
-        "Lord Byron": {"birth": 1788, "death": 1824, "nationality": "England"},
-        "Thomas Moore": {"birth": 1779, "death": 1852, "nationality": "Ireland"},
-        "John Keats": {"birth": 1795, "death": 1821, "nationality": "England"},
-        "William Cullen Bryant": {"birth": 1794, "death": 1878, "nationality": "United States"},
-        "Felicia Hemans": {"birth": 1793, "death": 1835, "nationality": "England"},
-        "Henry Wadsworth Longfellow": {"birth": 1807, "death": 1882, "nationality": "United States"},
-        "Emily Dickinson": {"birth": 1830, "death": 1886, "nationality": "United States"},
-        "Edward Lear": {"birth": 1812, "death": 1888, "nationality": "England"},
-        "William Ernest Henley": {"birth": 1849, "death": 1903, "nationality": "England"},
-        "Ezra Pound": {"birth": 1885, "death": 1972, "nationality": "United States"},
-        "Wallace Stevens": {"birth": 1879, "death": 1955, "nationality": "United States"},
-        "Langston Hughes": {"birth": 1901, "death": 1967, "nationality": "United States"},
-        "Countee Cullen": {"birth": 1903, "death": 1946, "nationality": "United States"},
-        "Edna St. Vincent Millay": {"birth": 1892, "death": 1950, "nationality": "United States"},
-        "John McCrae": {"birth": 1872, "death": 1918, "nationality": "Canada"},
+        "Robert Browning": {"birth": 1812, "death": 1889, "nationality": "England", "sex": "male", "norton_5th_poems": 11, "book_count": 3},
+        "Matthew Arnold": {"birth": 1822, "death": 1888, "nationality": "England", "sex": "male", "norton_5th_poems": 5, "book_count": 1},
+        "Edgar Allan Poe": {"birth": 1809, "death": 1849, "nationality": "United States", "sex": "male", "norton_5th_poems": 6, "book_count": 1},
+        "Percy Bysshe Shelley": {"birth": 1792, "death": 1822, "nationality": "England", "sex": "male", "norton_5th_poems": 12, "book_count": 1},
+        "Thomas Hood": {"birth": 1799, "death": 1845, "nationality": "England", "sex": "male", "norton_5th_poems": 0, "book_count": 1},
+        "George Meredith": {"birth": 1828, "death": 1909, "nationality": "England", "sex": "male", "norton_5th_poems": 7, "book_count": 2},
+        "Henry Timrod": {"birth": 1828, "death": 1867, "nationality": "United States", "sex": "male", "norton_5th_poems": 0, "book_count": 1},
+        "Eugene Field": {"birth": 1850, "death": 1895, "nationality": "United States", "sex": "male", "norton_5th_poems": 0, "book_count": 1},
+        "Paul Laurence Dunbar": {"birth": 1872, "death": 1906, "nationality": "United States", "sex": "male", "norton_5th_poems": 4, "book_count": 1},
+        "John Greenleaf Whittier": {"birth": 1807, "death": 1892, "nationality": "United States", "sex": "male", "norton_5th_poems": 2, "book_count": 2},
+        "Oscar Wilde": {"birth": 1854, "death": 1900, "nationality": "Ireland", "sex": "male", "norton_5th_poems": 0, "book_count": 1},
+        "Robert Frost": {"birth": 1874, "death": 1963, "nationality": "United States", "sex": "male", "norton_5th_poems": 20, "book_count": 4},
+        "T. S. Eliot": {"birth": 1888, "death": 1965, "nationality": "United States / England", "sex": "male", "norton_5th_poems": 5, "book_count": 3},
+        "W. B. Yeats": {"birth": 1865, "death": 1939, "nationality": "Ireland", "sex": "male", "norton_5th_poems": 21, "book_count": 6},
+        "Walt Whitman": {"birth": 1819, "death": 1892, "nationality": "United States", "sex": "male", "norton_5th_poems": 18, "book_count": 2},
+        "Alfred, Lord Tennyson": {"birth": 1809, "death": 1892, "nationality": "England", "sex": "male", "norton_5th_poems": 29, "book_count": 5},
+        "Christina Rossetti": {"birth": 1830, "death": 1894, "nationality": "England", "sex": "female", "norton_5th_poems": 8, "book_count": 2},
+        "Bliss Carman": {"birth": 1861, "death": 1929, "nationality": "Canada", "sex": "male", "norton_5th_poems": 0, "book_count": 5},
+        "Claude McKay": {"birth": 1889, "death": 1948, "nationality": "Jamaica / United States", "sex": "male", "norton_5th_poems": 0, "book_count": 1},
+        "Lola Ridge": {"birth": 1873, "death": 1941, "nationality": "Ireland / United States", "sex": "female", "norton_5th_poems": 0, "book_count": 1},
+        "Robert W. Service": {"birth": 1874, "death": 1958, "nationality": "Scotland / Canada", "sex": "male", "norton_5th_poems": 0, "book_count": 1},
+        "Bliss Carman & Richard Hovey": {"birth": None, "death": None, "nationality": "Canada / United States", "sex": "male", "norton_5th_poems": 0, "book_count": 2},
+        "William Wordsworth": {"birth": 1770, "death": 1850, "nationality": "England", "sex": "male", "norton_5th_poems": 23, "book_count": 2},  # 2 in Core (+1 co-authored in Core; +1 in Corpus B)
+        "Samuel Taylor Coleridge": {"birth": 1772, "death": 1834, "nationality": "England", "sex": "male", "norton_5th_poems": 6, "book_count": 0},  # 0 solo in Core (1 co-authored in Core; 1 solo in Corpus B)
+        "William Wordsworth & Samuel Taylor Coleridge": {"birth": None, "death": None, "nationality": "England", "sex": "male", "norton_5th_poems": 29, "book_count": 1},  # William Wordsworth: 23 + Samuel Taylor Coleridge: 6
+        "Walter Scott": {"birth": 1771, "death": 1832, "nationality": "Scotland", "sex": "male", "norton_5th_poems": 0, "book_count": 2},
+        "Lord Byron": {"birth": 1788, "death": 1824, "nationality": "England", "sex": "male", "norton_5th_poems": 9, "book_count": 2},
+        "Thomas Moore": {"birth": 1779, "death": 1852, "nationality": "Ireland", "sex": "male", "norton_5th_poems": 0, "book_count": 1},  # 1 in Core (+1 in Corpus B)
+        "John Keats": {"birth": 1795, "death": 1821, "nationality": "England", "sex": "male", "norton_5th_poems": 15, "book_count": 3},
+        "William Cullen Bryant": {"birth": 1794, "death": 1878, "nationality": "United States", "sex": "male", "norton_5th_poems": 2, "book_count": 1},
+        "Felicia Hemans": {"birth": 1793, "death": 1835, "nationality": "England", "sex": "female", "norton_5th_poems": 4, "book_count": 1},
+        "Henry Wadsworth Longfellow": {"birth": 1807, "death": 1882, "nationality": "United States", "sex": "male", "norton_5th_poems": 5, "book_count": 1},
+        "Emily Dickinson": {"birth": 1830, "death": 1886, "nationality": "United States", "sex": "female", "norton_5th_poems": 41, "book_count": 1},
+        "Edward Lear": {"birth": 1812, "death": 1888, "nationality": "England", "sex": "male", "norton_5th_poems": 5, "book_count": 1},
+        "William Ernest Henley": {"birth": 1849, "death": 1903, "nationality": "England", "sex": "male", "norton_5th_poems": 0, "book_count": 1},
+        "Ezra Pound": {"birth": 1885, "death": 1972, "nationality": "United States", "sex": "male", "norton_5th_poems": 10, "book_count": 4},
+        "Wallace Stevens": {"birth": 1879, "death": 1955, "nationality": "United States", "sex": "male", "norton_5th_poems": 13, "book_count": 1},
+        "Langston Hughes": {"birth": 1901, "death": 1967, "nationality": "United States", "sex": "male", "norton_5th_poems": 10, "book_count": 1},
+        "Countee Cullen": {"birth": 1903, "death": 1946, "nationality": "United States", "sex": "male", "norton_5th_poems": 3, "book_count": 2},
+        "Edna St. Vincent Millay": {"birth": 1892, "death": 1950, "nationality": "United States", "sex": "female", "norton_5th_poems": 9, "book_count": 4},
+        "John McCrae": {"birth": 1872, "death": 1918, "nationality": "Canada", "sex": "male", "norton_5th_poems": 1, "book_count": 1},
     }
 
     def __init__(self, use_online_wikidata: bool = False):
@@ -67,7 +69,7 @@ class AuthorResolver:
         self.cache: Dict[str, Dict[str, Any]] = dict(self.LOCAL_AUTHOR_DB)
 
     def resolve(self, author_name: str) -> Dict[str, Any]:
-        """Resolves birth, death, and nationality for an author."""
+        """Resolves birth, death, nationality, sex, Norton 5th ed. poem count, and Core book count."""
         clean_name = author_name.strip()
         if clean_name in self.cache:
             return self.cache[clean_name]
@@ -78,7 +80,14 @@ class AuthorResolver:
                 self.cache[clean_name] = online_data
                 return online_data
 
-        return {"birth": None, "death": None, "nationality": "Unknown"}
+        return {
+            "birth": None,
+            "death": None,
+            "nationality": "Unknown",
+            "sex": "Unknown",
+            "norton_5th_poems": None,
+            "book_count": None,
+        }
 
     def _query_wikidata(self, author_name: str) -> Optional[Dict[str, Any]]:
         """Queries Wikidata SPARQL endpoint for author metadata."""
