@@ -24,6 +24,7 @@ from typing import Any, Dict, Optional
 
 import pandas as pd
 
+from src.author_audit import AUTHOR_VITAL_DATES
 from src.detm_tab import (
     compute_detm_payload,
     get_detm_tab_nav_button_html,
@@ -695,6 +696,7 @@ def generate_consolidated_hub() -> None:
             retrospective_ids = {66785, 4800, 9580, 9567, 18338, 76996, 15652, 1381, 1382, 33417, 5625, 442, 45280}
 
             raw_counts = corpus_df.groupby("gutenberg_id")["poem_title"].count().to_dict()
+            author_book_counts = corpus_df.groupby("author")["gutenberg_id"].nunique().to_dict()
 
             for gid, grp in corpus_df.groupby("gutenberg_id"):
                 se_row = se_df[se_df["gutenberg_id"] == gid] if not se_df.empty else pd.DataFrame()
@@ -728,12 +730,26 @@ def generate_consolidated_hub() -> None:
                 mod_cnt = int(modeled_counts.get(gid, raw_cnt))
 
                 note = collab_details.get(gid, retrospective_notes.get(gid, ""))
+                author_name = str(grp["author"].iloc[0]).strip()
+                author_meta = AUTHOR_VITAL_DATES.get(author_name, {})
+                raw_sex = str(author_meta.get("sex", "unknown")).strip().lower()
+                poet_sex = "Male" if raw_sex == "male" else ("Female" if raw_sex == "female" else "Unknown")
+                norton_poems = int(author_meta.get("norton_5th_poems", 0) or 0)
+                author_book_count = int(
+                    author_meta["book_count"]
+                    if author_meta.get("book_count") is not None
+                    else author_book_counts.get(author_name, 1)
+                )
 
                 books_data.append({
                     "id": str(gid),
                     "title": str(grp["title"].iloc[0]).strip(),
-                    "author": str(grp["author"].iloc[0]).strip(),
-                    "source_authors": se_info.get("source_authors", str(grp["author"].iloc[0])).strip(),
+                    "author": author_name,
+                    "source_authors": se_info.get("source_authors", author_name).strip(),
+                    "sex": poet_sex,
+                    "norton_poems": norton_poems,
+                    "author_book_count": author_book_count,
+                    "is_canon": norton_poems >= 3,
                     "year": str(pub_year).strip(),
                     "first_pub_year": str(pub_year).strip(),
                     "author_debut_year": str(first_pub).strip(),
@@ -4797,7 +4813,7 @@ def generate_consolidated_hub() -> None:
     }}
 
     .books-wrapper {{
-      max-width: 1400px;
+      max-width: 1560px;
       width: 100%;
       display: flex;
       flex-direction: column;
@@ -4904,6 +4920,31 @@ def generate_consolidated_hub() -> None:
       flex-wrap: wrap;
     }}
 
+    .books-quick-filters-row {{
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(31, 46, 74, 0.7);
+    }}
+
+    .books-filter-group {{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }}
+
+    .books-filter-label {{
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }}
+
     .loc-chip {{
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -4922,6 +4963,11 @@ def generate_consolidated_hub() -> None:
       border-color: var(--border-light);
     }}
 
+    .loc-chip:focus-visible {{
+      outline: 2px solid var(--text-accent);
+      outline-offset: 2px;
+    }}
+
     .loc-chip.active {{
       background: var(--accent-blue);
       border-color: var(--accent-blue);
@@ -4933,26 +4979,78 @@ def generate_consolidated_hub() -> None:
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      overflow: hidden;
+      overflow-x: auto;
       box-shadow: var(--shadow-sm);
+    }}
+
+    .books-table-wrapper:focus-visible {{
+      outline: 2px solid var(--text-accent);
+      outline-offset: 2px;
     }}
 
     .books-table {{
       width: 100%;
+      min-width: 1080px;
       border-collapse: collapse;
       text-align: left;
-      font-size: 13px;
+      font-size: 12.5px;
     }}
 
     .books-table th {{
       background: var(--bg-card);
       color: var(--text-muted);
       font-weight: 600;
-      padding: 12px 16px;
+      font-size: 12px;
+      padding: 9px 7px;
       border-bottom: 1px solid var(--border-subtle);
       user-select: none;
       white-space: nowrap;
       transition: color 0.15s ease;
+    }}
+
+    .books-table th:has(> button.sort-btn) {{
+      padding: 0;
+    }}
+
+    .books-table th button.sort-btn {{
+      width: 100%;
+      min-height: 36px;
+      padding: 8px 6px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font: inherit;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      text-align: left;
+      white-space: normal;
+      transition: color 0.15s ease, background 0.15s ease;
+    }}
+
+    .books-table th button.sort-btn.sort-center {{
+      justify-content: center;
+    }}
+
+    .books-table th button.sort-btn.sort-right {{
+      justify-content: flex-end;
+    }}
+
+    .books-table th button.sort-btn:hover {{
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+    }}
+
+    .books-table th button.sort-btn:focus-visible {{
+      outline: 2px solid var(--text-accent);
+      outline-offset: -2px;
+    }}
+
+    .books-table th[aria-sort] button.sort-btn {{
+      color: var(--text-main);
     }}
 
     .books-table th:hover {{
@@ -4962,14 +5060,105 @@ def generate_consolidated_hub() -> None:
     .books-table th .sort-indicator {{
       font-size: 11px;
       color: var(--text-dim);
-      margin-left: 4px;
+      margin-left: 2px;
+    }}
+
+    .books-table th[aria-sort] .sort-indicator {{
+      color: var(--text-accent);
     }}
 
     .books-table td {{
-      padding: 12px 16px;
+      padding: 9px 7px;
       border-bottom: 1px solid rgba(31, 46, 74, 0.6);
       color: #CBD5E1;
       vertical-align: middle;
+    }}
+
+    .book-sex-pill {{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }}
+
+    .book-sex-pill.sex-male {{
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }}
+
+    .book-sex-pill.sex-female {{
+      background: rgba(236, 72, 153, 0.12);
+      color: #f9a8d4;
+      border: 1px solid rgba(236, 72, 153, 0.32);
+    }}
+
+    .book-sex-pill.sex-unknown {{
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }}
+
+    .norton-count-pill {{
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }}
+
+    .norton-count-pill.is-canon {{
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }}
+
+    .norton-count-pill.out-canon {{
+      background: rgba(148, 163, 184, 0.1);
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }}
+
+    .norton-tag {{
+      font-family: var(--font-sans, inherit);
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.9;
+    }}
+
+    .corpus-books-pill {{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.12);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.28);
+    }}
+
+    .sr-only {{
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
     }}
 
     .books-table tr:hover td {{
@@ -5055,7 +5244,7 @@ def generate_consolidated_hub() -> None:
     }}
 
     .poem-count-bar-bg {{
-      width: 50px;
+      width: 36px;
       height: 6px;
       background: rgba(255, 255, 255, 0.08);
       border-radius: 999px;
@@ -5629,7 +5818,7 @@ def generate_consolidated_hub() -> None:
           <div class="books-hero">
             <div>
               <h2>Historical Poetry Books &amp; Volumes Catalog</h2>
-              <p>Complete census of all <strong>{len(books_data):,} volumes</strong> containing <strong>{corpus_poem_count:,} poems by {corpus_author_count:,} authors</strong>, ingested from Project Gutenberg and the parsed poetry collections. Filter by author, title, publication year, volume typology, or geographic location.</p>
+              <p>Complete census of all <strong>{len(books_data):,} volumes</strong> containing <strong>{corpus_poem_count:,} poems by {corpus_author_count:,} authors</strong>, ingested from Project Gutenberg and the parsed poetry collections. Filter by author, poet sex, Norton Anthology canon status, title, publication year, volume typology, or geographic location.</p>
             </div>
             <div class="books-hero-stats">
               <div class="stat-mini">
@@ -5901,10 +6090,24 @@ def generate_consolidated_hub() -> None:
             </div>
             <div class="books-search-box">
               <span class="search-icon">🔍</span>
-              <input type="text" id="booksSearchInput" class="books-search-input" placeholder="Search by book title, author, Gutenberg ID, year, or typology (collaborative, retrospective)..." oninput="handleBooksFilter()">
+              <input type="text" id="booksSearchInput" class="books-search-input" placeholder="Search by book title, author, sex, canon, Gutenberg ID, year, or typology (collaborative, retrospective)..." oninput="handleBooksFilter()">
               <button class="clear-search-btn" onclick="clearBooksSearch()" title="Clear search">✕</button>
             </div>
-            <div class="books-filter-groups" style="display: flex; flex-direction: column; gap: 8px;">
+            <div class="books-filter-groups" style="display: flex; flex-direction: column; gap: 8px; width: 100%;">
+              <div class="books-quick-filters-row" aria-label="Quick filters">
+                <div class="books-filter-group" role="group" aria-label="Filter by poet sex">
+                  <span class="books-filter-label">Sex:</span>
+                  <div class="books-sex-filters" id="booksSexFilters" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <!-- Sex Filter Chips generated dynamically -->
+                  </div>
+                </div>
+                <div class="books-filter-group" role="group" aria-label="Filter by Norton Anthology canon status">
+                  <span class="books-filter-label" title="Canon defined as 3 or more poems in The Norton Anthology of Poetry (5th ed.)">Canon (Norton &ge; 3):</span>
+                  <div class="books-canon-filters" id="booksCanonFilters" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <!-- Canon Filter Chips generated dynamically -->
+                  </div>
+                </div>
+              </div>
               <div class="books-typology-filters" id="booksTypologyFilters" style="display: flex; gap: 6px; flex-wrap: wrap;">
                 <!-- Typology Filter Chips generated dynamically -->
               </div>
@@ -5914,19 +6117,22 @@ def generate_consolidated_hub() -> None:
             </div>
           </div>
 
-          <div class="books-table-wrapper">
+          <div class="books-table-wrapper" tabindex="0" role="region" aria-label="Poetry Books Catalog table">
             <table class="books-table" id="booksTable">
               <thead>
                 <tr>
-                  <th onclick="sortBooksTable('index')" style="width: 45px; cursor: pointer;"># <span class="sort-indicator" id="sort-index">↕</span></th>
-                  <th onclick="sortBooksTable('title')" style="cursor: pointer;">Book Title &amp; Provenance <span class="sort-indicator" id="sort-title">↕</span></th>
-                  <th onclick="sortBooksTable('author')" style="width: 220px; cursor: pointer;">Author(s) &amp; Attribution <span class="sort-indicator" id="sort-author">↕</span></th>
-                  <th onclick="sortBooksTable('first_pub_year')" style="width: 90px; cursor: pointer; text-align: center;">Collection <span class="sort-indicator" id="sort-first_pub_year">↕</span></th>
-                  <th onclick="sortBooksTable('edition_year')" style="width: 140px; cursor: pointer; text-align: center;">Edition &amp; Span <span class="sort-indicator" id="sort-edition_year">↕</span></th>
-                  <th onclick="sortBooksTable('location')" style="width: 110px; cursor: pointer;">Location <span class="sort-indicator" id="sort-location">↕</span></th>
-                  <th onclick="sortBooksTable('poem_count')" style="width: 125px; cursor: pointer; text-align: right;">Modeled (Raw) <span class="sort-indicator" id="sort-poem_count">↕</span></th>
-                  <th onclick="sortBooksTable('typology')" style="width: 150px; cursor: pointer; text-align: center;">Typology <span class="sort-indicator" id="sort-typology">↕</span></th>
-                  <th style="width: 110px; text-align: center;">Gutenberg</th>
+                  <th scope="col" data-sort-col="index" style="width: 34px;"><button type="button" class="sort-btn" aria-description="Sortable" onclick="sortBooksTable('index')"># <span class="sort-indicator" id="sort-index" aria-hidden="true">↕</span></button></th>
+                  <th scope="col" data-sort-col="title"><button type="button" class="sort-btn" aria-description="Sortable" onclick="sortBooksTable('title')">Book Title &amp; Provenance <span class="sort-indicator" id="sort-title" aria-hidden="true">↕</span></button></th>
+                  <th scope="col" data-sort-col="author" style="width: 185px;"><button type="button" class="sort-btn" aria-description="Sortable" onclick="sortBooksTable('author')">Author(s) &amp; Attribution <span class="sort-indicator" id="sort-author" aria-hidden="true">↕</span></button></th>
+                  <th scope="col" data-sort-col="sex" style="width: 68px;"><button type="button" class="sort-btn sort-center" aria-description="Sortable" onclick="sortBooksTable('sex')">Sex <span class="sort-indicator" id="sort-sex" aria-hidden="true">↕</span></button></th>
+                  <th scope="col" data-sort-col="norton_poems" style="width: 92px;" title="Number of poems in The Norton Anthology of Poetry (5th ed.); Canon >= 3"><button type="button" class="sort-btn sort-center" aria-description="Sortable" onclick="sortBooksTable('norton_poems')">Norton Poems <span class="sort-indicator" id="sort-norton_poems" aria-hidden="true">↕</span></button></th>
+                  <th scope="col" data-sort-col="author_book_count" style="width: 82px;" title="Number of books by this poet in the corpus"><button type="button" class="sort-btn sort-center" aria-description="Sortable" onclick="sortBooksTable('author_book_count')">Books in Corpus <span class="sort-indicator" id="sort-author_book_count" aria-hidden="true">↕</span></button></th>
+                  <th scope="col" data-sort-col="first_pub_year" aria-sort="ascending" style="width: 80px;"><button type="button" class="sort-btn sort-center" aria-description="Sortable" onclick="sortBooksTable('first_pub_year')">Collection <span class="sort-indicator" id="sort-first_pub_year" aria-hidden="true">▲</span></button></th>
+                  <th scope="col" data-sort-col="edition_year" style="width: 108px;"><button type="button" class="sort-btn sort-center" aria-description="Sortable" onclick="sortBooksTable('edition_year')">Edition &amp; Span <span class="sort-indicator" id="sort-edition_year" aria-hidden="true">↕</span></button></th>
+                  <th scope="col" data-sort-col="location" style="width: 96px;"><button type="button" class="sort-btn" aria-description="Sortable" onclick="sortBooksTable('location')">Location <span class="sort-indicator" id="sort-location" aria-hidden="true">↕</span></button></th>
+                  <th scope="col" data-sort-col="poem_count" style="width: 108px;"><button type="button" class="sort-btn sort-right" aria-description="Sortable" onclick="sortBooksTable('poem_count')">Modeled (Raw) <span class="sort-indicator" id="sort-poem_count" aria-hidden="true">↕</span></button></th>
+                  <th scope="col" data-sort-col="typology" style="width: 138px;"><button type="button" class="sort-btn sort-center" aria-description="Sortable" onclick="sortBooksTable('typology')">Typology <span class="sort-indicator" id="sort-typology" aria-hidden="true">↕</span></button></th>
+                  <th scope="col" style="width: 84px; text-align: center;">Gutenberg</th>
                 </tr>
               </thead>
               <tbody id="booksTableBody">
@@ -5934,6 +6140,7 @@ def generate_consolidated_hub() -> None:
               </tbody>
             </table>
           </div>
+          <div id="booksTableStatus" class="sr-only" role="status" aria-live="polite"></div>
           <div class="books-table-footer" id="booksTableFooter">
             <span id="books-footer-showing">Showing {len(books_data)} of {len(books_data)} volumes</span>
             <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);">data/corpus/source_editions.csv &amp; parsed_poems.parquet</span>
@@ -6371,9 +6578,12 @@ def generate_consolidated_hub() -> None:
     const BOOKS_DATA = {books_data_json};
     let activeLocFilter = 'All';
     let activeTypologyFilter = 'All';
+    let activeSexFilter = 'All';
+    let activeCanonFilter = 'All';
     let currentSortCol = 'first_pub_year';
     let currentSortAsc = true;
     let filteredBooks = [...BOOKS_DATA];
+    const booksCollator = new Intl.Collator(undefined, {{ numeric: true, sensitivity: 'base' }});
 
     function getCountryClass(loc) {{
       const l = (loc || '').toLowerCase();
@@ -6395,18 +6605,52 @@ def generate_consolidated_hub() -> None:
     }}
 
     function initBooksCatalog() {{
+      // Setup Sex quick filter chips
+      const sexContainer = document.getElementById('booksSexFilters');
+      if (sexContainer) {{
+        const maleCount = BOOKS_DATA.filter(b => b.sex === 'Male').length;
+        const femaleCount = BOOKS_DATA.filter(b => b.sex === 'Female').length;
+        const sexOptions = [
+          {{ value: 'All', label: `All (${{BOOKS_DATA.length}})` }},
+          {{ value: 'Male', label: `Male (${{maleCount}})` }},
+          {{ value: 'Female', label: `Female (${{femaleCount}})` }},
+        ];
+        sexContainer.innerHTML = sexOptions.map(opt => `
+          <button type="button" class="loc-chip ${{opt.value === activeSexFilter ? 'active' : ''}}" aria-pressed="${{opt.value === activeSexFilter}}" onclick="filterBooksBySex('${{opt.value}}', this)">
+            ${{opt.label}}
+          </button>
+        `).join('');
+      }}
+
+      // Setup Canon (Norton Anthology >= 3) quick filter chips
+      const canonContainer = document.getElementById('booksCanonFilters');
+      if (canonContainer) {{
+        const canonCount = BOOKS_DATA.filter(b => (b.norton_poems || 0) >= 3).length;
+        const outCanonCount = BOOKS_DATA.filter(b => (b.norton_poems || 0) < 3).length;
+        const canonOptions = [
+          {{ value: 'All', label: `All (${{BOOKS_DATA.length}})` }},
+          {{ value: 'Canon', label: `Canon (≥ 3) (${{canonCount}})` }},
+          {{ value: 'Out of Canon', label: `Out of Canon (< 3) (${{outCanonCount}})` }},
+        ];
+        canonContainer.innerHTML = canonOptions.map(opt => `
+          <button type="button" class="loc-chip ${{opt.value === activeCanonFilter ? 'active' : ''}}" aria-pressed="${{opt.value === activeCanonFilter}}" onclick="filterBooksByCanon('${{opt.value}}', this)">
+            ${{opt.label}}
+          </button>
+        `).join('');
+      }}
+
       // Setup Typology filter chips
       const typologies = ['All', 'Collaborative Collection', 'Retrospective / Collected Edition', 'Single-Author Lifetime Edition', 'Book-Length Narrative / Sequence'];
       const typContainer = document.getElementById('booksTypologyFilters');
       if (typContainer) {{
         typContainer.innerHTML = typologies.map(t => {{
           const count = t === 'All' ? BOOKS_DATA.length : BOOKS_DATA.filter(b => b.typology === t).length;
-          const label = t === 'Collaborative Collection' ? 'Collaborative (4)' :
-                        t === 'Retrospective / Collected Edition' ? 'Retrospective Editions (14)' :
-                        t === 'Single-Author Lifetime Edition' ? 'Single-Author (105)' :
-                        t === 'Book-Length Narrative / Sequence' ? 'Long Sequences (22)' : `All (${{count}})`;
+          const label = t === 'Collaborative Collection' ? `Collaborative (${{count}})` :
+                        t === 'Retrospective / Collected Edition' ? `Retrospective Editions (${{count}})` :
+                        t === 'Single-Author Lifetime Edition' ? `Single-Author (${{count}})` :
+                        t === 'Book-Length Narrative / Sequence' ? `Long Sequences (${{count}})` : `All (${{count}})`;
           return `
-            <button class="loc-chip ${{t === activeTypologyFilter ? 'active' : ''}}" onclick="filterBooksByTypology('${{t}}', this)">
+            <button type="button" class="loc-chip ${{t === activeTypologyFilter ? 'active' : ''}}" aria-pressed="${{t === activeTypologyFilter}}" onclick="filterBooksByTypology('${{t}}', this)">
               ${{label}}
             </button>
           `;
@@ -6422,7 +6666,7 @@ def generate_consolidated_hub() -> None:
       const locFilterContainer = document.getElementById('booksLocFilters');
       if (locFilterContainer) {{
         locFilterContainer.innerHTML = locs.map(loc => `
-          <button class="loc-chip ${{loc === activeLocFilter ? 'active' : ''}}" onclick="filterBooksByLocation('${{loc}}', this)">
+          <button type="button" class="loc-chip ${{loc === activeLocFilter ? 'active' : ''}}" aria-pressed="${{loc === activeLocFilter}}" onclick="filterBooksByLocation('${{loc}}', this)">
             ${{loc}}
           </button>
         `).join('');
@@ -6430,17 +6674,55 @@ def generate_consolidated_hub() -> None:
       applyBooksFiltersAndSort();
     }}
 
+    function filterBooksBySex(sex, btnElement) {{
+      activeSexFilter = sex;
+      document.querySelectorAll('#booksSexFilters .loc-chip').forEach(c => {{
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed', 'false');
+      }});
+      if (btnElement) {{
+        btnElement.classList.add('active');
+        btnElement.setAttribute('aria-pressed', 'true');
+      }}
+      applyBooksFiltersAndSort();
+    }}
+
+    function filterBooksByCanon(canon, btnElement) {{
+      activeCanonFilter = canon;
+      document.querySelectorAll('#booksCanonFilters .loc-chip').forEach(c => {{
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed', 'false');
+      }});
+      if (btnElement) {{
+        btnElement.classList.add('active');
+        btnElement.setAttribute('aria-pressed', 'true');
+      }}
+      applyBooksFiltersAndSort();
+    }}
+
     function filterBooksByTypology(typ, btnElement) {{
       activeTypologyFilter = typ;
-      document.querySelectorAll('#booksTypologyFilters .loc-chip').forEach(c => c.classList.remove('active'));
-      if (btnElement) btnElement.classList.add('active');
+      document.querySelectorAll('#booksTypologyFilters .loc-chip').forEach(c => {{
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed', 'false');
+      }});
+      if (btnElement) {{
+        btnElement.classList.add('active');
+        btnElement.setAttribute('aria-pressed', 'true');
+      }}
       applyBooksFiltersAndSort();
     }}
 
     function filterBooksByLocation(loc, btnElement) {{
       activeLocFilter = loc;
-      document.querySelectorAll('#booksLocFilters .loc-chip').forEach(c => c.classList.remove('active'));
-      if (btnElement) btnElement.classList.add('active');
+      document.querySelectorAll('#booksLocFilters .loc-chip').forEach(c => {{
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed', 'false');
+      }});
+      if (btnElement) {{
+        btnElement.classList.add('active');
+        btnElement.setAttribute('aria-pressed', 'true');
+      }}
       applyBooksFiltersAndSort();
     }}
 
@@ -6463,10 +6745,18 @@ def generate_consolidated_hub() -> None:
         currentSortCol = col;
         currentSortAsc = true;
       }}
-      document.querySelectorAll('.sort-indicator').forEach(ind => ind.textContent = '↕');
+      const direction = currentSortAsc ? 'ascending' : 'descending';
+      document.querySelectorAll('#booksTable thead th').forEach(th => th.removeAttribute('aria-sort'));
+      const activeTh = document.querySelector(`#booksTable thead th[data-sort-col="${{col}}"]`);
+      if (activeTh) activeTh.setAttribute('aria-sort', direction);
+      document.querySelectorAll('#booksTable .sort-indicator').forEach(ind => ind.textContent = '↕');
       const activeInd = document.getElementById('sort-' + col);
       if (activeInd) activeInd.textContent = currentSortAsc ? '▲' : '▼';
       applyBooksFiltersAndSort();
+      const statusEl = document.getElementById('booksTableStatus');
+      if (statusEl) {{
+        statusEl.textContent = `Sorted by ${{col}}, ${{direction}}, ${{filteredBooks.length}} volumes`;
+      }}
     }}
 
     function applyBooksFiltersAndSort() {{
@@ -6474,12 +6764,21 @@ def generate_consolidated_hub() -> None:
       filteredBooks = BOOKS_DATA.filter(b => {{
         const matchesLoc = (activeLocFilter === 'All') || (b.location === activeLocFilter);
         const matchesTyp = (activeTypologyFilter === 'All') || (b.typology === activeTypologyFilter);
-        if (!matchesLoc || !matchesTyp) return false;
+        const matchesSex = (activeSexFilter === 'All') || ((b.sex || 'Unknown') === activeSexFilter);
+        const nortonCount = Number(b.norton_poems || 0);
+        const isCanon = nortonCount >= 3;
+        const matchesCanon = (activeCanonFilter === 'All') ||
+                             (activeCanonFilter === 'Canon' && isCanon) ||
+                             (activeCanonFilter === 'Out of Canon' && !isCanon);
+        if (!matchesLoc || !matchesTyp || !matchesSex || !matchesCanon) return false;
         if (!query) return true;
+        const canonText = isCanon ? 'canon' : 'out of canon';
         return (
           b.title.toLowerCase().includes(query) ||
           b.author.toLowerCase().includes(query) ||
           (b.source_authors && b.source_authors.toLowerCase().includes(query)) ||
+          (b.sex && b.sex.toLowerCase().includes(query)) ||
+          canonText.includes(query) ||
           (b.attribution_note && b.attribution_note.toLowerCase().includes(query)) ||
           b.year.toLowerCase().includes(query) ||
           (b.edition_year && b.edition_year.toLowerCase().includes(query)) ||
@@ -6490,24 +6789,21 @@ def generate_consolidated_hub() -> None:
         );
       }});
 
+      const factor = currentSortAsc ? 1 : -1;
       filteredBooks.sort((a, b) => {{
-        let valA, valB;
         if (currentSortCol === 'index') {{
-          valA = BOOKS_DATA.indexOf(a);
-          valB = BOOKS_DATA.indexOf(b);
+          return factor * (BOOKS_DATA.indexOf(a) - BOOKS_DATA.indexOf(b));
         }} else if (currentSortCol === 'poem_count') {{
-          valA = a.modeled_poem_count;
-          valB = b.modeled_poem_count;
+          return factor * ((a.modeled_poem_count || 0) - (b.modeled_poem_count || 0));
+        }} else if (currentSortCol === 'norton_poems') {{
+          return factor * (Number(a.norton_poems || 0) - Number(b.norton_poems || 0));
+        }} else if (currentSortCol === 'author_book_count') {{
+          return factor * (Number(a.author_book_count || 0) - Number(b.author_book_count || 0));
         }} else if (currentSortCol === 'first_pub_year') {{
-          valA = parseInt(a.first_pub_year) || 9999;
-          valB = parseInt(b.first_pub_year) || 9999;
+          return factor * ((parseInt(a.first_pub_year, 10) || 9999) - (parseInt(b.first_pub_year, 10) || 9999));
         }} else {{
-          valA = (a[currentSortCol] || '').toString().toLowerCase();
-          valB = (b[currentSortCol] || '').toString().toLowerCase();
+          return factor * booksCollator.compare((a[currentSortCol] || '').toString(), (b[currentSortCol] || '').toString());
         }}
-        if (valA < valB) return currentSortAsc ? -1 : 1;
-        if (valA > valB) return currentSortAsc ? 1 : -1;
-        return 0;
       }});
 
       renderBooksTableBody();
@@ -6536,7 +6832,7 @@ def generate_consolidated_hub() -> None:
       if (filteredBooks.length === 0) {{
         tbody.innerHTML = `
           <tr>
-            <td colspan="9" style="text-align: center; padding: 40px; color: var(--text-dim);">
+            <td colspan="12" style="text-align: center; padding: 40px; color: var(--text-dim);">
               No poetry volumes matched the current search and filter criteria.
             </td>
           </tr>
@@ -6550,6 +6846,11 @@ def generate_consolidated_hub() -> None:
         const locClass = getCountryClass(b.location);
         const typClass = getTypologyClass(b.typology);
         const barPct = Math.round(((b.modeled_poem_count || 0) / maxPoems) * 100);
+        const sexLabel = b.sex || 'Unknown';
+        const sexClass = sexLabel === 'Male' ? 'sex-male' : (sexLabel === 'Female' ? 'sex-female' : 'sex-unknown');
+        const nortonPoems = Number(b.norton_poems || 0);
+        const isCanon = nortonPoems >= 3;
+        const authorBooks = Number(b.author_book_count || 1);
         return `
           <tr>
             <td style="color: var(--text-dim); font-family: var(--font-mono); font-size: 11px;">${{idx + 1}}</td>
@@ -6567,6 +6868,18 @@ def generate_consolidated_hub() -> None:
                 <strong style="color: var(--text-main); font-size: 13px;">${{b.author}}</strong>
                 ${{b.attribution_note ? `<div style="font-size: 11px; color: #94a3b8; margin-top: 3px; line-height: 1.3;">${{b.attribution_note}}</div>` : ''}}
               </div>
+            </td>
+            <td style="text-align: center;">
+              <span class="book-sex-pill ${{sexClass}}">${{sexLabel}}</span>
+            </td>
+            <td style="text-align: center;">
+              <span class="norton-count-pill ${{isCanon ? 'is-canon' : 'out-canon'}}" title="${{nortonPoems}} poem${{nortonPoems === 1 ? '' : 's'}} in The Norton Anthology of Poetry (5th ed.) — ${{isCanon ? 'Canon (≥ 3)' : 'Out of Canon (< 3)'}}">
+                <span>${{nortonPoems}}</span>
+                <span class="norton-tag">${{isCanon ? 'Canon' : 'Out'}}</span>
+              </span>
+            </td>
+            <td style="text-align: center;">
+              <span class="corpus-books-pill" title="${{authorBooks}} book${{authorBooks === 1 ? '' : 's'}} by ${{b.author}} in the corpus">${{authorBooks}}</span>
             </td>
             <td style="text-align: center; font-family: var(--font-mono); font-weight: 600; color: #e2e8f0;">${{b.first_pub_year}}</td>
             <td style="text-align: center;">
