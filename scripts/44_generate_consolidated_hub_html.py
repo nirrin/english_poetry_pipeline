@@ -2186,6 +2186,141 @@ def generate_consolidated_hub() -> None:
           </div>
             """)
 
+    # 4.3b. Insert Interactive Poets by Sex, Canon & Historical Period Plot (Corpus Diagnostics)
+    poet_demo_info = {
+        "title": "Poets by Sex, Canon & Historical Period",
+        "desc": "Interactive multi-dimensional breakdown of corpus poets (N = 89) across Sex (Male / Female), Norton Anthology Canon status (≥ 3 poems vs. Out of Canon < 3), and the 4 canonical historical periods (1798–1929). Toggle grouped/stacked bars or poet timeline scatter, switch metrics, and click any slice to inspect matching poets.",
+        "pipeline_key": "diagnostics",
+        "pipeline_badge": "📊 Corpus Diagnostics",
+        "derivation": "Author Biographical Authority (src/author_audit.py) × Norton Anthology 5th Ed. Counts × Historical Periodization",
+        "pipeline_link": "diagnostics",
+    }
+    poet_demo_pill_html = f"""
+          <button class="gallery-pill" data-key="poet_demographics" data-pipeline="diagnostics" onclick="switchGalleryTab('poet_demographics', this)">
+            <span class="gallery-pill-pipeline-badge diagnostics">{poet_demo_info['pipeline_badge']}</span>
+            <span class="gallery-pill-title">{poet_demo_info['title']}</span>
+          </button>
+        """
+    # Place alongside the other Corpus Diagnostics pills right after era_outliers
+    insert_nav_idx = next(
+        (i + 1 for i, item in enumerate(gallery_nav_html) if 'data-key="era_outliers"' in item),
+        len(gallery_nav_html),
+    )
+    gallery_nav_html.insert(insert_nav_idx, poet_demo_pill_html)
+
+    poet_demo_panel_html = f"""
+          <div id="panel-poet_demographics" class="gallery-svg-panel" data-pipeline="diagnostics" style="display: none;">
+            <div class="panel-header">
+              <div>
+                {make_panel_header_provenance(poet_demo_info)}
+                <h3>{poet_demo_info['title']}</h3>
+                <p>{poet_demo_info['desc']}</p>
+              </div>
+              <div class="panel-actions">
+                <div class="zoom-toolbar">
+                  <button type="button" class="zoom-btn" onclick="resetPoetDemoFilters()" title="Reset all filters and selections">↺ Reset</button>
+                  <button type="button" class="zoom-btn" onclick="downloadPoetDemoSvg()" title="Download current interactive chart as SVG">💾 SVG</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="poet-demo-controls" aria-label="Chart controls">
+              <div class="poet-demo-ctrl-row">
+                <div class="poet-demo-ctrl-group" role="group" aria-label="Chart mode">
+                  <span class="poet-demo-ctrl-lbl">View:</span>
+                  <button type="button" class="poet-demo-seg active" data-pd-mode="bars" aria-pressed="true" onclick="setPoetDemoMode('bars', this)">Grouped Bars</button>
+                  <button type="button" class="poet-demo-seg" data-pd-mode="scatter" aria-pressed="false" onclick="setPoetDemoMode('scatter', this)">Poet Timeline Scatter</button>
+                </div>
+                <div class="poet-demo-ctrl-group" id="poetDemoMetricGroup" role="group" aria-label="Metric">
+                  <span class="poet-demo-ctrl-lbl">Metric:</span>
+                  <button type="button" class="poet-demo-seg active" data-pd-metric="poets_primary" aria-pressed="true" onclick="setPoetDemoMetric('poets_primary', this)" title="Each of the 89 poets counted once in their primary corpus period">Poets (Primary)</button>
+                  <button type="button" class="poet-demo-seg" data-pd-metric="poets_active" aria-pressed="false" onclick="setPoetDemoMetric('poets_active', this)" title="Poets with at least one volume in each period (10 multi-period poets appear in 2 periods)">Poets (Active)</button>
+                  <button type="button" class="poet-demo-seg" data-pd-metric="volumes" aria-pressed="false" onclick="setPoetDemoMetric('volumes', this)">Volumes</button>
+                  <button type="button" class="poet-demo-seg" data-pd-metric="poems" aria-pressed="false" onclick="setPoetDemoMetric('poems', this)">Poems</button>
+                </div>
+                <div class="poet-demo-ctrl-group" id="poetDemoScaleGroup" role="group" aria-label="Y-axis scale">
+                  <span class="poet-demo-ctrl-lbl">Scale:</span>
+                  <button type="button" class="poet-demo-seg active" data-pd-scale="count" aria-pressed="true" onclick="setPoetDemoScale('count', this)">Counts</button>
+                  <button type="button" class="poet-demo-seg" data-pd-scale="share" aria-pressed="false" onclick="setPoetDemoScale('share', this)">% of Period</button>
+                </div>
+              </div>
+
+              <div class="poet-demo-ctrl-row poet-demo-filters-row">
+                <div class="poet-demo-ctrl-group" role="group" aria-label="Filter by Sex">
+                  <span class="poet-demo-ctrl-lbl">Sex:</span>
+                  <button type="button" class="poet-demo-chip active" data-pd-sex="All" aria-pressed="true" onclick="setPoetDemoSex('All', this)">All</button>
+                  <button type="button" class="poet-demo-chip chip-male" data-pd-sex="Male" aria-pressed="false" onclick="setPoetDemoSex('Male', this)">Male</button>
+                  <button type="button" class="poet-demo-chip chip-female" data-pd-sex="Female" aria-pressed="false" onclick="setPoetDemoSex('Female', this)">Female</button>
+                </div>
+                <div class="poet-demo-ctrl-group" role="group" aria-label="Filter by Canon status">
+                  <span class="poet-demo-ctrl-lbl">Canon:</span>
+                  <button type="button" class="poet-demo-chip active" data-pd-canon="All" aria-pressed="true" onclick="setPoetDemoCanon('All', this)">All</button>
+                  <button type="button" class="poet-demo-chip chip-canon" data-pd-canon="Canon" aria-pressed="false" onclick="setPoetDemoCanon('Canon', this)">Canon (&ge; 3)</button>
+                  <button type="button" class="poet-demo-chip chip-out" data-pd-canon="Out of Canon" aria-pressed="false" onclick="setPoetDemoCanon('Out of Canon', this)">Out of Canon (&lt; 3)</button>
+                </div>
+                <div class="poet-demo-ctrl-group" role="group" aria-label="Filter by Historical Period">
+                  <span class="poet-demo-ctrl-lbl">Period:</span>
+                  <button type="button" class="poet-demo-chip active" data-pd-period="All" aria-pressed="true" onclick="setPoetDemoPeriod('All', this)">All Periods</button>
+                  <button type="button" class="poet-demo-chip" data-pd-period="1798–1839" aria-pressed="false" onclick="setPoetDemoPeriod('1798–1839', this)">1798–1839</button>
+                  <button type="button" class="poet-demo-chip" data-pd-period="1840–1869" aria-pressed="false" onclick="setPoetDemoPeriod('1840–1869', this)">1840–1869</button>
+                  <button type="button" class="poet-demo-chip" data-pd-period="1870–1899" aria-pressed="false" onclick="setPoetDemoPeriod('1870–1899', this)">1870–1899</button>
+                  <button type="button" class="poet-demo-chip" data-pd-period="1900–1929" aria-pressed="false" onclick="setPoetDemoPeriod('1900–1929', this)">1900–1929</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="poet-demo-kpi-strip" id="poetDemoKpiStrip"></div>
+
+            <div class="poet-demo-layout">
+              <div class="poet-demo-chart-card">
+                <div class="poet-demo-legend" id="poetDemoLegend" aria-label="Interactive category legend">
+                  <button type="button" class="poet-demo-leg-item" data-leg-sex="Male" data-leg-canon="Canon" onclick="togglePoetDemoSlice('Male', 'Canon')" title="Click to filter to Male Canon poets (Norton ≥ 3)">
+                    <span class="leg-swatch sw-male-canon"></span> Male &middot; Canon (&ge; 3)
+                  </button>
+                  <button type="button" class="poet-demo-leg-item" data-leg-sex="Male" data-leg-canon="Out of Canon" onclick="togglePoetDemoSlice('Male', 'Out of Canon')" title="Click to filter to Male Out of Canon poets (Norton < 3)">
+                    <span class="leg-swatch sw-male-out"></span> Male &middot; Out of Canon (&lt; 3)
+                  </button>
+                  <button type="button" class="poet-demo-leg-item" data-leg-sex="Female" data-leg-canon="Canon" onclick="togglePoetDemoSlice('Female', 'Canon')" title="Click to filter to Female Canon poets (Norton ≥ 3)">
+                    <span class="leg-swatch sw-female-canon"></span> Female &middot; Canon (&ge; 3)
+                  </button>
+                  <button type="button" class="poet-demo-leg-item" data-leg-sex="Female" data-leg-canon="Out of Canon" onclick="togglePoetDemoSlice('Female', 'Out of Canon')" title="Click to filter to Female Out of Canon poets (Norton < 3)">
+                    <span class="leg-swatch sw-female-out"></span> Female &middot; Out of Canon (&lt; 3)
+                  </button>
+                </div>
+                <div class="poet-demo-chart-stage" id="poetDemoChartStage">
+                  <svg id="poetDemoSvg" viewBox="0 0 860 460" role="img" aria-labelledby="poetDemoSvgTitle poetDemoSvgDesc">
+                    <title id="poetDemoSvgTitle">Poets by Sex, Norton Anthology Canon Status, and Historical Period</title>
+                    <desc id="poetDemoSvgDesc">Interactive visualization of English-language poets in the corpus grouped by Sex, Canon status (3 or more poems in The Norton Anthology of Poetry), and historical period from 1798 to 1929.</desc>
+                  </svg>
+                  <div id="poetDemoTooltip" class="poet-demo-tooltip" role="tooltip" hidden></div>
+                </div>
+                <div class="poet-demo-chart-footnote" id="poetDemoFootnote">
+                  Click any bar segment or scatter point to filter and inspect matching poets in the roster. Solid fills denote Norton Canon (&ge; 3 poems); hatched/ringed fills denote Out of Canon (&lt; 3 poems).
+                </div>
+              </div>
+
+              <aside class="poet-demo-roster-sidebar" aria-label="Matching poets roster">
+                <div class="poet-demo-roster-header">
+                  <div>
+                    <div class="poet-demo-roster-title" id="poetDemoRosterTitle">All Corpus Poets</div>
+                    <div class="poet-demo-roster-sub" id="poetDemoRosterSub">89 poets &bull; 166 volumes</div>
+                  </div>
+                  <select id="poetDemoRosterSort" class="poet-demo-sort-select" aria-label="Sort poet roster" onchange="renderPoetDemoRoster()">
+                    <option value="norton_desc">Norton Poems ↓</option>
+                    <option value="year_asc">Period / Year ↑</option>
+                    <option value="books_desc">Books in Corpus ↓</option>
+                    <option value="poems_desc">Corpus Poems ↓</option>
+                    <option value="name_asc">Author A–Z</option>
+                  </select>
+                </div>
+                <div class="poet-demo-roster-list" id="poetDemoRosterList"></div>
+              </aside>
+            </div>
+            <div id="poetDemoStatus" class="sr-only" role="status" aria-live="polite"></div>
+          </div>
+    """
+    gallery_panels_html.append(poet_demo_panel_html)
+
     # 4.4. Append Interactive Application Views to Visual Analytics Gallery (Two-Tier Engine)
     interactive_gallery_items = {
         "temporal": {
@@ -2246,10 +2381,10 @@ def generate_consolidated_hub() -> None:
           </div>
         """)
 
-    total_gallery_count = len(embedded_svgs) + len(interactive_gallery_items)
+    total_gallery_count = len(embedded_svgs) + len(interactive_gallery_items) + 1
     twotier_gallery_count = sum(1 for info in embedded_svgs.values() if info.get('pipeline_key') == 'twotier') + len(interactive_gallery_items)
     detm_gallery_count = sum(1 for info in embedded_svgs.values() if info.get('pipeline_key') == 'detm')
-    diag_gallery_count = sum(1 for info in embedded_svgs.values() if info.get('pipeline_key') == 'diagnostics')
+    diag_gallery_count = sum(1 for info in embedded_svgs.values() if info.get('pipeline_key') == 'diagnostics') + 1
 
     h2_status_path = TOPICS_DIR / "artifacts/gate_h2_automated_status.json"
     h2_status = json.loads(h2_status_path.read_text(encoding="utf-8")) if h2_status_path.exists() else {}
@@ -3434,6 +3569,450 @@ def generate_consolidated_hub() -> None:
     }}
     .gallery-svg-panel[data-pipeline="diagnostics"]:fullscreen {{
       background: #0E0902 !important;
+    }}
+
+    /* INTERACTIVE POETS BY SEX, CANON & PERIOD GALLERY PANEL */
+    .poet-demo-controls {{
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      background: rgba(18, 13, 6, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      border-radius: var(--radius-md);
+    }}
+
+    .poet-demo-ctrl-row {{
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }}
+
+    .poet-demo-filters-row {{
+      padding-top: 8px;
+      border-top: 1px solid rgba(245, 158, 11, 0.14);
+    }}
+
+    .poet-demo-ctrl-group {{
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }}
+
+    .poet-demo-ctrl-lbl {{
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #D6B77C;
+      margin-right: 3px;
+      white-space: nowrap;
+    }}
+
+    .poet-demo-seg,
+    .poet-demo-chip {{
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #CBD5E1;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }}
+
+    .poet-demo-seg {{
+      border-radius: 6px;
+    }}
+
+    .poet-demo-seg:hover,
+    .poet-demo-chip:hover {{
+      color: #FFFFFF;
+      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(51, 65, 85, 0.9);
+    }}
+
+    .poet-demo-seg:focus-visible,
+    .poet-demo-chip:focus-visible,
+    .poet-demo-leg-item:focus-visible,
+    .poet-demo-catalog-btn:focus-visible {{
+      outline: 2px solid #38BDF8;
+      outline-offset: 2px;
+    }}
+
+    .poet-demo-seg.active {{
+      background: rgba(245, 158, 11, 0.24);
+      border-color: #F59E0B;
+      color: #FEF3C7;
+      font-weight: 600;
+    }}
+
+    .poet-demo-chip.active {{
+      background: #2563EB;
+      border-color: #38BDF8;
+      color: #FFFFFF;
+      font-weight: 600;
+    }}
+
+    .poet-demo-chip.chip-male.active {{
+      background: rgba(56, 189, 248, 0.25);
+      border-color: #38BDF8;
+      color: #E0F2FE;
+    }}
+
+    .poet-demo-chip.chip-female.active {{
+      background: rgba(244, 114, 182, 0.25);
+      border-color: #F472B6;
+      color: #FCE7F3;
+    }}
+
+    .poet-demo-chip.chip-canon.active {{
+      background: rgba(16, 185, 129, 0.25);
+      border-color: #34D399;
+      color: #D1FAE5;
+    }}
+
+    .poet-demo-chip.chip-out.active {{
+      background: rgba(148, 163, 184, 0.26);
+      border-color: #CBD5E1;
+      color: #F8FAFC;
+    }}
+
+    .poet-demo-kpi-strip {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }}
+
+    .poet-demo-kpi-card {{
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }}
+
+    .poet-demo-kpi-lbl {{
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94A3B8;
+      font-weight: 600;
+    }}
+
+    .poet-demo-kpi-val {{
+      font-size: 17px;
+      font-weight: 700;
+      color: #F8FAFC;
+      font-family: var(--font-mono);
+    }}
+
+    .poet-demo-kpi-sub {{
+      font-size: 11px;
+      color: #CBD5E1;
+    }}
+
+    .poet-demo-layout {{
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 16px;
+      align-items: start;
+    }}
+
+    @media (max-width: 1100px) {{
+      .poet-demo-layout {{
+        grid-template-columns: 1fr;
+      }}
+    }}
+
+    .poet-demo-chart-card {{
+      background: #0A0E17;
+      border: 1px solid rgba(245, 158, 11, 0.26);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }}
+
+    .poet-demo-legend {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }}
+
+    .poet-demo-leg-item {{
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #E2E8F0;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }}
+
+    .poet-demo-leg-item:hover {{
+      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(30, 41, 59, 0.9);
+    }}
+
+    .poet-demo-leg-item.active-slice {{
+      border-color: #FBBF24;
+      background: rgba(245, 158, 11, 0.2);
+      color: #FFFFFF;
+      font-weight: 600;
+    }}
+
+    .poet-demo-leg-item.dimmed {{
+      opacity: 0.45;
+    }}
+
+    .leg-swatch {{
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }}
+
+    .sw-male-canon {{
+      background: #38BDF8;
+      border: 1px solid #BAE6FD;
+    }}
+
+    .sw-male-out {{
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(56, 189, 248, 0.45),
+        rgba(56, 189, 248, 0.45) 2.5px,
+        rgba(15, 35, 66, 0.9) 2.5px,
+        rgba(15, 35, 66, 0.9) 5px
+      );
+      border: 1px solid #60A5FA;
+    }}
+
+    .sw-female-canon {{
+      background: #F472B6;
+      border: 1px solid #FBCFE8;
+    }}
+
+    .sw-female-out {{
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(244, 114, 182, 0.45),
+        rgba(244, 114, 182, 0.45) 2.5px,
+        rgba(74, 21, 52, 0.9) 2.5px,
+        rgba(74, 21, 52, 0.9) 5px
+      );
+      border: 1px solid #F472B6;
+    }}
+
+    .poet-demo-chart-stage {{
+      position: relative;
+      width: 100%;
+    }}
+
+    #poetDemoSvg {{
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }}
+
+    .pd-bar-seg,
+    .pd-scatter-dot {{
+      cursor: pointer;
+      transition: opacity 0.16s ease, filter 0.16s ease;
+    }}
+
+    .pd-bar-seg:hover,
+    .pd-bar-seg:focus-visible,
+    .pd-scatter-dot:hover,
+    .pd-scatter-dot:focus-visible {{
+      filter: brightness(1.18) drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+      outline: none;
+    }}
+
+    .poet-demo-tooltip {{
+      position: absolute;
+      z-index: 25;
+      pointer-events: none;
+      max-width: 290px;
+      background: rgba(9, 13, 24, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 8px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      color: #E2E8F0;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }}
+
+    .poet-demo-tooltip-title {{
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }}
+
+    .poet-demo-tooltip-meta {{
+      color: #94A3B8;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }}
+
+    .poet-demo-tooltip-poets {{
+      font-size: 11px;
+      color: #CBD5E1;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 5px;
+      margin-top: 5px;
+    }}
+
+    .poet-demo-chart-footnote {{
+      font-size: 11px;
+      color: #94A3B8;
+      text-align: center;
+      padding-top: 2px;
+    }}
+
+    .poet-demo-roster-sidebar {{
+      background: #140E04;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      max-height: 580px;
+      overflow: hidden;
+    }}
+
+    .poet-demo-roster-header {{
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(24, 17, 5, 0.9);
+    }}
+
+    .poet-demo-roster-title {{
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFBEB;
+    }}
+
+    .poet-demo-roster-sub {{
+      font-size: 11px;
+      color: #D6B77C;
+      margin-top: 2px;
+    }}
+
+    .poet-demo-sort-select {{
+      background: #0F172A;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #E2E8F0;
+      font-size: 11px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }}
+
+    .poet-demo-roster-list {{
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }}
+
+    .poet-demo-roster-card {{
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }}
+
+    .poet-demo-roster-card:hover {{
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(30, 41, 59, 0.78);
+    }}
+
+    .poet-demo-roster-card.selected {{
+      border-color: #FBBF24;
+      background: rgba(245, 158, 11, 0.14);
+    }}
+
+    .poet-demo-card-top {{
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }}
+
+    .poet-demo-card-name {{
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #F8FAFC;
+      line-height: 1.25;
+    }}
+
+    .poet-demo-card-era {{
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #94A3B8;
+      white-space: nowrap;
+    }}
+
+    .poet-demo-card-badges {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }}
+
+    .poet-demo-card-foot {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: #94A3B8;
+    }}
+
+    .poet-demo-catalog-btn {{
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7DD3FC;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }}
+
+    .poet-demo-catalog-btn:hover {{
+      background: rgba(56, 189, 248, 0.25);
+      color: #FFFFFF;
     }}
 
     .gallery-svg-panel::-webkit-scrollbar {{
@@ -6916,6 +7495,838 @@ def generate_consolidated_hub() -> None:
       }}).join('');
     }}
 
+    // =========================================================================
+    // INTERACTIVE POETS BY SEX, CANON & HISTORICAL PERIOD PLOT (GALLERY)
+    // =========================================================================
+    const POET_DEMO_PERIODS = [
+      {{ id: '1798–1839', era: 'Romanticism & Transition', shortEra: 'Romantic', start: 1798, end: 1839 }},
+      {{ id: '1840–1869', era: 'Early & Mid-Victorian', shortEra: 'Early/Mid-Victorian', start: 1840, end: 1869 }},
+      {{ id: '1870–1899', era: 'Late Victorian & Decadence', shortEra: 'Late Victorian', start: 1870, end: 1899 }},
+      {{ id: '1900–1929', era: 'Early 20th-Century & Modernism', shortEra: 'Early 20th-C / Mod.', start: 1900, end: 1929 }},
+    ];
+
+    let poetDemoInitialized = false;
+    let POET_DEMO_DATA = [];
+    const poetDemoState = {{
+      mode: 'bars',             // 'bars' | 'scatter'
+      metric: 'poets_primary',  // 'poets_primary' | 'poets_active' | 'volumes' | 'poems'
+      scale: 'count',           // 'count' | 'share'
+      sex: 'All',               // 'All' | 'Male' | 'Female'
+      canon: 'All',             // 'All' | 'Canon' | 'Out of Canon'
+      period: 'All',            // 'All' | period id
+      selectedAuthor: null,
+    }};
+
+    function getPoetPeriodId(yearVal) {{
+      const y = parseInt(yearVal, 10) || 1900;
+      if (y <= 1839) return '1798–1839';
+      if (y <= 1869) return '1840–1869';
+      if (y <= 1899) return '1870–1899';
+      return '1900–1929';
+    }}
+
+    function buildPoetDemographicsData() {{
+      const map = new Map();
+      (BOOKS_DATA || []).forEach(b => {{
+        const author = b.author;
+        const yr = parseInt(b.first_pub_year, 10) || 1900;
+        const pid = getPoetPeriodId(yr);
+        const poems = Number(b.modeled_poem_count || 0);
+        if (!map.has(author)) {{
+          const norton = Number(b.norton_poems || 0);
+          map.set(author, {{
+            author,
+            sex: b.sex || 'Unknown',
+            nortonPoems: norton,
+            isCanon: norton >= 3,
+            canonLabel: norton >= 3 ? 'Canon' : 'Out of Canon',
+            bookCount: Number(b.author_book_count || 1),
+            location: b.location || 'Unknown',
+            years: [],
+            yearsByPeriod: {{}},
+            booksByPeriod: {{}},
+            poemsByPeriod: {{}},
+            totalPoems: 0,
+            books: [],
+          }});
+        }}
+        const rec = map.get(author);
+        rec.years.push(yr);
+        if (!rec.yearsByPeriod[pid]) rec.yearsByPeriod[pid] = [];
+        rec.yearsByPeriod[pid].push(yr);
+        rec.booksByPeriod[pid] = (rec.booksByPeriod[pid] || 0) + 1;
+        rec.poemsByPeriod[pid] = (rec.poemsByPeriod[pid] || 0) + poems;
+        rec.totalPoems += poems;
+        rec.books.push(b);
+      }});
+
+      const list = [];
+      map.forEach(rec => {{
+        rec.years.sort((a, b) => a - b);
+        rec.minYear = rec.years[0];
+        rec.maxYear = rec.years[rec.years.length - 1];
+        rec.activePeriods = POET_DEMO_PERIODS.map(p => p.id).filter(pid => (rec.booksByPeriod[pid] || 0) > 0);
+        let bestPid = rec.activePeriods[0] || '1900–1929';
+        let bestScore = [-1, -1, -99];
+        POET_DEMO_PERIODS.forEach((p, pIdx) => {{
+          const sc = [rec.booksByPeriod[p.id] || 0, rec.poemsByPeriod[p.id] || 0, -pIdx];
+          if (
+            sc[0] > bestScore[0] ||
+            (sc[0] === bestScore[0] && sc[1] > bestScore[1]) ||
+            (sc[0] === bestScore[0] && sc[1] === bestScore[1] && sc[2] > bestScore[2])
+          ) {{
+            bestScore = sc;
+            bestPid = p.id;
+          }}
+        }});
+        rec.primaryPeriod = bestPid;
+        const pYears = rec.yearsByPeriod[bestPid] || rec.years;
+        rec.repYear = pYears.reduce((s, v) => s + v, 0) / pYears.length;
+        list.push(rec);
+      }});
+      return list;
+    }}
+
+    function initPoetDemographicsPlot() {{
+      if (!poetDemoInitialized) {{
+        POET_DEMO_DATA = buildPoetDemographicsData();
+        poetDemoInitialized = true;
+        document.addEventListener('keydown', (e) => {{
+          if (e.key === 'Escape') hidePoetDemoTooltip();
+        }});
+      }}
+      renderPoetDemographicsAll();
+    }}
+
+    function setPoetDemoMode(mode, btn) {{
+      poetDemoState.mode = mode;
+      document.querySelectorAll('#panel-poet_demographics [data-pd-mode]').forEach(b => {{
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      }});
+      if (btn) {{
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+      }}
+      const metricGrp = document.getElementById('poetDemoMetricGroup');
+      const scaleGrp = document.getElementById('poetDemoScaleGroup');
+      if (metricGrp) metricGrp.style.display = mode === 'bars' ? 'inline-flex' : 'none';
+      if (scaleGrp) scaleGrp.style.display = mode === 'bars' ? 'inline-flex' : 'none';
+      renderPoetDemographicsAll();
+    }}
+
+    function setPoetDemoMetric(metric, btn) {{
+      poetDemoState.metric = metric;
+      document.querySelectorAll('#panel-poet_demographics [data-pd-metric]').forEach(b => {{
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      }});
+      if (btn) {{
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+      }}
+      renderPoetDemographicsAll();
+    }}
+
+    function setPoetDemoScale(scale, btn) {{
+      poetDemoState.scale = scale;
+      document.querySelectorAll('#panel-poet_demographics [data-pd-scale]').forEach(b => {{
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      }});
+      if (btn) {{
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+      }}
+      renderPoetDemographicsAll();
+    }}
+
+    function syncPoetDemoFilterChips() {{
+      document.querySelectorAll('#panel-poet_demographics [data-pd-sex]').forEach(b => {{
+        const active = b.dataset.pdSex === poetDemoState.sex;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      }});
+      document.querySelectorAll('#panel-poet_demographics [data-pd-canon]').forEach(b => {{
+        const active = b.dataset.pdCanon === poetDemoState.canon;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      }});
+      document.querySelectorAll('#panel-poet_demographics [data-pd-period]').forEach(b => {{
+        const active = b.dataset.pdPeriod === poetDemoState.period;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      }});
+      document.querySelectorAll('#poetDemoLegend .poet-demo-leg-item').forEach(b => {{
+        const sMatch = poetDemoState.sex === 'All' || b.dataset.legSex === poetDemoState.sex;
+        const cMatch = poetDemoState.canon === 'All' || b.dataset.legCanon === poetDemoState.canon;
+        const exact = poetDemoState.sex === b.dataset.legSex && poetDemoState.canon === b.dataset.legCanon;
+        b.classList.toggle('active-slice', exact);
+        b.classList.toggle('dimmed', !(sMatch && cMatch));
+      }});
+    }}
+
+    function setPoetDemoSex(sex) {{
+      poetDemoState.sex = sex;
+      poetDemoState.selectedAuthor = null;
+      renderPoetDemographicsAll();
+    }}
+
+    function setPoetDemoCanon(canon) {{
+      poetDemoState.canon = canon;
+      poetDemoState.selectedAuthor = null;
+      renderPoetDemographicsAll();
+    }}
+
+    function setPoetDemoPeriod(period) {{
+      poetDemoState.period = period;
+      poetDemoState.selectedAuthor = null;
+      renderPoetDemographicsAll();
+    }}
+
+    function togglePoetDemoSlice(sex, canon, period) {{
+      const targetPeriod = period !== undefined ? period : poetDemoState.period;
+      if (
+        poetDemoState.sex === sex &&
+        poetDemoState.canon === canon &&
+        poetDemoState.period === targetPeriod
+      ) {{
+        poetDemoState.sex = 'All';
+        poetDemoState.canon = 'All';
+        if (period !== undefined) poetDemoState.period = 'All';
+      }} else {{
+        poetDemoState.sex = sex;
+        poetDemoState.canon = canon;
+        if (period !== undefined) poetDemoState.period = period;
+      }}
+      poetDemoState.selectedAuthor = null;
+      renderPoetDemographicsAll();
+    }}
+
+    function resetPoetDemoFilters() {{
+      poetDemoState.sex = 'All';
+      poetDemoState.canon = 'All';
+      poetDemoState.period = 'All';
+      poetDemoState.selectedAuthor = null;
+      hidePoetDemoTooltip();
+      renderPoetDemographicsAll();
+    }}
+
+    function poetMatchesPeriod(poet, periodId) {{
+      if (periodId === 'All') return true;
+      if (poetDemoState.mode === 'bars' && poetDemoState.metric === 'poets_active') {{
+        return poet.activePeriods.includes(periodId);
+      }}
+      return poet.primaryPeriod === periodId;
+    }}
+
+    function getFilteredPoetDemoList() {{
+      return POET_DEMO_DATA.filter(p => {{
+        if (poetDemoState.sex !== 'All' && p.sex !== poetDemoState.sex) return false;
+        if (poetDemoState.canon !== 'All' && p.canonLabel !== poetDemoState.canon) return false;
+        if (!poetMatchesPeriod(p, poetDemoState.period)) return false;
+        return true;
+      }});
+    }}
+
+    function showPoetDemoTooltip(evt, htmlContent) {{
+      const tt = document.getElementById('poetDemoTooltip');
+      const stage = document.getElementById('poetDemoChartStage');
+      if (!tt || !stage) return;
+      tt.innerHTML = htmlContent;
+      tt.hidden = false;
+      const stageRect = stage.getBoundingClientRect();
+      let relX, relY;
+      if (evt && typeof evt.clientX === 'number' && evt.clientX > 0) {{
+        relX = evt.clientX - stageRect.left + 14;
+        relY = evt.clientY - stageRect.top - 12;
+      }} else if (evt && evt.target && evt.target.getBoundingClientRect) {{
+        const r = evt.target.getBoundingClientRect();
+        relX = r.left - stageRect.left + r.width / 2 + 12;
+        relY = r.top - stageRect.top - 12;
+      }} else {{
+        relX = 24;
+        relY = 24;
+      }}
+      const ttW = tt.offsetWidth || 240;
+      const ttH = tt.offsetHeight || 110;
+      if (relX + ttW > stageRect.width - 8) relX = Math.max(8, relX - ttW - 28);
+      if (relY + ttH > stageRect.height - 8) relY = Math.max(8, stageRect.height - ttH - 8);
+      if (relY < 8) relY = 8;
+      tt.style.left = `${{Math.round(relX)}}px`;
+      tt.style.top = `${{Math.round(relY)}}px`;
+    }}
+
+    function hidePoetDemoTooltip() {{
+      const tt = document.getElementById('poetDemoTooltip');
+      if (tt) tt.hidden = true;
+    }}
+
+    function renderPoetDemoKpis(filtered) {{
+      const strip = document.getElementById('poetDemoKpiStrip');
+      if (!strip) return;
+      const totalAll = POET_DEMO_DATA.length;
+      const nPoets = filtered.length;
+      const nMale = filtered.filter(p => p.sex === 'Male').length;
+      const nFemale = filtered.filter(p => p.sex === 'Female').length;
+      const nCanon = filtered.filter(p => p.isCanon).length;
+      const nOut = nPoets - nCanon;
+      const maleCanon = filtered.filter(p => p.sex === 'Male' && p.isCanon).length;
+      const femaleCanon = filtered.filter(p => p.sex === 'Female' && p.isCanon).length;
+      const totalBooks = filtered.reduce((s, p) => s + (poetDemoState.period === 'All' ? p.bookCount : (p.booksByPeriod[poetDemoState.period] || p.bookCount)), 0);
+      const totalPoems = filtered.reduce((s, p) => s + (poetDemoState.period === 'All' ? p.totalPoems : (p.poemsByPeriod[poetDemoState.period] || p.totalPoems)), 0);
+
+      const femalePct = nPoets ? ((nFemale / nPoets) * 100).toFixed(1) : '0.0';
+      const canonPct = nPoets ? ((nCanon / nPoets) * 100).toFixed(1) : '0.0';
+      const maleCanonPct = nMale ? ((maleCanon / nMale) * 100).toFixed(1) : '—';
+      const femaleCanonPct = nFemale ? ((femaleCanon / nFemale) * 100).toFixed(1) : '—';
+
+      strip.innerHTML = `
+        <div class="poet-demo-kpi-card">
+          <span class="poet-demo-kpi-lbl">Poets in View</span>
+          <span class="poet-demo-kpi-val">${{nPoets}} <span style="font-size:12px; color:#94A3B8; font-weight:500;">/ ${{totalAll}}</span></span>
+          <span class="poet-demo-kpi-sub">${{totalBooks.toLocaleString()}} volumes &bull; ${{totalPoems.toLocaleString()}} poems</span>
+        </div>
+        <div class="poet-demo-kpi-card">
+          <span class="poet-demo-kpi-lbl">Sex Breakdown</span>
+          <span class="poet-demo-kpi-val"><span style="color:#7DD3FC;">${{nMale}} M</span> &middot; <span style="color:#F9A8D4;">${{nFemale}} F</span></span>
+          <span class="poet-demo-kpi-sub">${{femalePct}}% Female &bull; ${{(100 - Number(femalePct)).toFixed(1)}}% Male</span>
+        </div>
+        <div class="poet-demo-kpi-card">
+          <span class="poet-demo-kpi-lbl">Norton Canon (&ge; 3)</span>
+          <span class="poet-demo-kpi-val"><span style="color:#6EE7B7;">${{nCanon}}</span> <span style="font-size:12px; color:#94A3B8;">vs</span> ${{nOut}} Out</span>
+          <span class="poet-demo-kpi-sub">${{canonPct}}% Canon rate in selection</span>
+        </div>
+        <div class="poet-demo-kpi-card">
+          <span class="poet-demo-kpi-lbl">Canon Rate by Sex</span>
+          <span class="poet-demo-kpi-val" style="font-size:15px;"><span style="color:#7DD3FC;">M: ${{maleCanonPct}}%</span> &middot; <span style="color:#F9A8D4;">F: ${{femaleCanonPct}}%</span></span>
+          <span class="poet-demo-kpi-sub">Male ${{maleCanon}}/${{nMale}} &bull; Female ${{femaleCanon}}/${{nFemale}}</span>
+        </div>
+      `;
+    }}
+
+    function computePeriodCellValue(periodId, sex, isCanon) {{
+      const metric = poetDemoState.metric;
+      const canonStr = isCanon ? 'Canon' : 'Out of Canon';
+      const matchingPoets = POET_DEMO_DATA.filter(p => {{
+        if (p.sex !== sex || p.canonLabel !== canonStr) return false;
+        if (metric === 'poets_primary') return p.primaryPeriod === periodId;
+        if (metric === 'poets_active') return p.activePeriods.includes(periodId);
+        return (p.booksByPeriod[periodId] || 0) > 0;
+      }});
+      if (metric === 'poets_primary' || metric === 'poets_active') {{
+        return {{ value: matchingPoets.length, poets: matchingPoets }};
+      }}
+      if (metric === 'volumes') {{
+        const val = matchingPoets.reduce((s, p) => s + (p.booksByPeriod[periodId] || 0), 0);
+        return {{ value: val, poets: matchingPoets }};
+      }}
+      const val = matchingPoets.reduce((s, p) => s + (p.poemsByPeriod[periodId] || 0), 0);
+      return {{ value: val, poets: matchingPoets }};
+    }}
+
+    function renderPoetDemoBarsSvg() {{
+      const svg = document.getElementById('poetDemoSvg');
+      if (!svg) return;
+      const W = 860, H = 460;
+      const pad = {{ top: 34, right: 26, bottom: 78, left: 58 }};
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const metricLabels = {{
+        poets_primary: 'Poets (Primary Period)',
+        poets_active: 'Poets (Active in Period)',
+        volumes: 'Volumes (Books)',
+        poems: 'Poems',
+      }};
+      const unitShort = poetDemoState.metric === 'volumes' ? 'books' : (poetDemoState.metric === 'poems' ? 'poems' : 'poets');
+
+      const periodStats = POET_DEMO_PERIODS.map(p => {{
+        const mc = computePeriodCellValue(p.id, 'Male', true);
+        const mo = computePeriodCellValue(p.id, 'Male', false);
+        const fc = computePeriodCellValue(p.id, 'Female', true);
+        const fo = computePeriodCellValue(p.id, 'Female', false);
+        const maleTotal = mc.value + mo.value;
+        const femaleTotal = fc.value + fo.value;
+        const periodTotal = maleTotal + femaleTotal;
+        return {{ period: p, mc, mo, fc, fo, maleTotal, femaleTotal, periodTotal }};
+      }});
+
+      const isShare = poetDemoState.scale === 'share';
+      const maxVal = isShare
+        ? 100
+        : Math.max(
+            4,
+            ...periodStats.map(s => Math.max(s.maleTotal, s.femaleTotal))
+          );
+
+      // Compute clean Y-axis ticks
+      const tickCount = 5;
+      let niceMax = maxVal;
+      if (!isShare) {{
+        const stepRaw = maxVal / tickCount;
+        const mag = Math.pow(10, Math.floor(Math.log10(stepRaw)));
+        const norm = stepRaw / mag;
+        const niceStep = norm <= 1 ? 1 * mag : norm <= 2 ? 2 * mag : norm <= 5 ? 5 * mag : 10 * mag;
+        niceMax = Math.ceil(maxVal / niceStep) * niceStep;
+      }}
+      const yScale = (v) => pad.top + plotH - (v / niceMax) * plotH;
+
+      let out = `
+        <defs>
+          <pattern id="pd-hatch-male" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+            <rect width="7" height="7" fill="#172B4D"/>
+            <line x1="0" y1="0" x2="0" y2="7" stroke="#60A5FA" stroke-width="2.6" stroke-opacity="0.72"/>
+          </pattern>
+          <pattern id="pd-hatch-female" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+            <rect width="7" height="7" fill="#461634"/>
+            <line x1="0" y1="0" x2="0" y2="7" stroke="#F472B6" stroke-width="2.6" stroke-opacity="0.72"/>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="${{W}}" height="${{H}}" fill="#0A0E17" rx="8"/>
+      `;
+
+      // Alternating period vertical bands
+      const groupW = plotW / POET_DEMO_PERIODS.length;
+      periodStats.forEach((st, i) => {{
+        const gx = pad.left + i * groupW;
+        const isSelPeriod = poetDemoState.period === st.period.id;
+        const bandFill = isSelPeriod
+          ? 'rgba(245, 158, 11, 0.08)'
+          : (i % 2 === 0 ? 'rgba(255, 255, 255, 0.018)' : 'rgba(255, 255, 255, 0.0)');
+        out += `<rect x="${{gx + 4}}" y="${{pad.top}}" width="${{groupW - 8}}" height="${{plotH}}" fill="${{bandFill}}" rx="6"/>`;
+      }});
+
+      // Horizontal gridlines & Y ticks
+      for (let t = 0; t <= tickCount; t++) {{
+        const tv = (niceMax / tickCount) * t;
+        const ty = yScale(tv);
+        out += `<line x1="${{pad.left}}" y1="${{ty}}" x2="${{W - pad.right}}" y2="${{ty}}" stroke="rgba(148,163,184,${{t === 0 ? 0.35 : 0.14}})" stroke-dasharray="${{t === 0 ? '' : '3,4'}}"/>`;
+        const lbl = isShare ? `${{Math.round(tv)}}%` : Math.round(tv).toLocaleString();
+        out += `<text x="${{pad.left - 10}}" y="${{ty + 4}}" text-anchor="end" fill="#94A3B8" font-size="11" font-family="ui-monospace, monospace">${{lbl}}</text>`;
+      }}
+
+      // Y-axis title
+      const yTitle = isShare ? `% of Period ${{metricLabels[poetDemoState.metric]}}` : metricLabels[poetDemoState.metric];
+      out += `<text transform="translate(17, ${{pad.top + plotH / 2}}) rotate(-90)" text-anchor="middle" fill="#CBD5E1" font-size="11.5" font-weight="600">${{escapeHtml(yTitle)}}</text>`;
+
+      // Bars for each period
+      const barW = Math.min(54, groupW * 0.29);
+      const barGap = 12;
+
+      periodStats.forEach((st, i) => {{
+        const centerX = pad.left + (i + 0.5) * groupW;
+        const maleX = centerX - barW - barGap / 2;
+        const femaleX = centerX + barGap / 2;
+        const baseVal = (v) => (isShare ? (st.periodTotal > 0 ? (v / st.periodTotal) * 100 : 0) : v);
+
+        const barsSpec = [
+          {{
+            sex: 'Male',
+            x: maleX,
+            total: st.maleTotal,
+            segs: [
+              {{ canon: 'Canon', data: st.mc, fill: '#38BDF8', stroke: '#BAE6FD', textCol: '#082F49' }},
+              {{ canon: 'Out of Canon', data: st.mo, fill: 'url(#pd-hatch-male)', stroke: '#60A5FA', textCol: '#E0F2FE' }},
+            ],
+          }},
+          {{
+            sex: 'Female',
+            x: femaleX,
+            total: st.femaleTotal,
+            segs: [
+              {{ canon: 'Canon', data: st.fc, fill: '#F472B6', stroke: '#FBCFE8', textCol: '#500724' }},
+              {{ canon: 'Out of Canon', data: st.fo, fill: 'url(#pd-hatch-female)', stroke: '#F472B6', textCol: '#FCE7F3' }},
+            ],
+          }},
+        ];
+
+        barsSpec.forEach(bs => {{
+          let cumY = 0;
+          bs.segs.forEach(seg => {{
+            const rawVal = seg.data.value;
+            if (rawVal <= 0) return;
+            const plotVal = baseVal(rawVal);
+            const yTop = yScale(cumY + plotVal);
+            const yBot = yScale(cumY);
+            const segH = Math.max(2, yBot - yTop);
+            cumY += plotVal;
+
+            const matchesSex = poetDemoState.sex === 'All' || poetDemoState.sex === bs.sex;
+            const matchesCanon = poetDemoState.canon === 'All' || poetDemoState.canon === seg.canon;
+            const matchesPeriod = poetDemoState.period === 'All' || poetDemoState.period === st.period.id;
+            const isHighlighted = matchesSex && matchesCanon && matchesPeriod;
+            const isExactSel =
+              poetDemoState.sex === bs.sex &&
+              poetDemoState.canon === seg.canon &&
+              poetDemoState.period === st.period.id;
+
+            const opacity = isHighlighted ? 1 : 0.18;
+            const strokeW = isExactSel ? 2.4 : 1.1;
+            const strokeCol = isExactSel ? '#FBBF24' : seg.stroke;
+            const pctOfPeriod = st.periodTotal > 0 ? ((rawVal / st.periodTotal) * 100).toFixed(1) : '0.0';
+            const aria = `${{st.period.id}} ${{bs.sex}} ${{seg.canon}}: ${{rawVal}} ${{unitShort}} (${{pctOfPeriod}}% of period)`;
+
+            out += `
+              <rect class="pd-bar-seg"
+                x="${{bs.x}}" y="${{yTop}}" width="${{barW}}" height="${{segH}}" rx="3"
+                fill="${{seg.fill}}" stroke="${{strokeCol}}" stroke-width="${{strokeW}}" opacity="${{opacity}}"
+                tabindex="0" role="button" aria-label="${{escapeHtml(aria)}}"
+                data-pd-seg-period="${{st.period.id}}" data-pd-seg-sex="${{bs.sex}}" data-pd-seg-canon="${{seg.canon}}"
+              />
+            `;
+            if (segH >= 18) {{
+              const segTxt = isShare ? `${{Math.round(plotVal)}}%` : (rawVal >= 1000 ? `${{(rawVal / 1000).toFixed(1)}}k` : String(rawVal));
+              out += `<text x="${{bs.x + barW / 2}}" y="${{yTop + segH / 2 + 4}}" text-anchor="middle" fill="${{seg.textCol}}" font-size="11" font-weight="700" font-family="ui-monospace, monospace" pointer-events="none" opacity="${{opacity}}">${{segTxt}}</text>`;
+            }}
+          }});
+
+          // Bar total label on top + M/F micro-label below axis
+          const topPlotVal = baseVal(bs.total);
+          const topY = yScale(topPlotVal) - 6;
+          const barDim =
+            (poetDemoState.sex !== 'All' && poetDemoState.sex !== bs.sex) ||
+            (poetDemoState.period !== 'All' && poetDemoState.period !== st.period.id);
+          const totTxt = isShare
+            ? `${{topPlotVal.toFixed(0)}}%`
+            : (bs.total >= 1000 ? `${{(bs.total / 1000).toFixed(1)}}k` : String(bs.total));
+          out += `<text x="${{bs.x + barW / 2}}" y="${{Math.max(pad.top + 10, topY)}}" text-anchor="middle" fill="${{bs.sex === 'Male' ? '#7DD3FC' : '#F9A8D4'}}" font-size="11" font-weight="700" font-family="ui-monospace, monospace" opacity="${{barDim ? 0.3 : 1}}">${{totTxt}}</text>`;
+          out += `<text x="${{bs.x + barW / 2}}" y="${{pad.top + plotH + 16}}" text-anchor="middle" fill="${{bs.sex === 'Male' ? '#7DD3FC' : '#F9A8D4'}}" font-size="10.5" font-weight="600" opacity="${{barDim ? 0.35 : 0.95}}">${{bs.sex === 'Male' ? 'Male' : 'Female'}}</text>`;
+        }});
+
+        // Period axis label & sub-label
+        out += `<text x="${{centerX}}" y="${{pad.top + plotH + 38}}" text-anchor="middle" fill="#F8FAFC" font-size="12.5" font-weight="700">${{st.period.id}}</text>`;
+        out += `<text x="${{centerX}}" y="${{pad.top + plotH + 53}}" text-anchor="middle" fill="#94A3B8" font-size="10.5">${{st.period.shortEra}}</text>`;
+        const pTotStr = st.periodTotal >= 1000 ? `${{(st.periodTotal / 1000).toFixed(1)}}k ${{unitShort}}` : `${{st.periodTotal}} ${{unitShort}}`;
+        out += `<text x="${{centerX}}" y="${{pad.top + plotH + 67}}" text-anchor="middle" fill="#64748B" font-size="10" font-family="ui-monospace, monospace">Total: ${{pTotStr}}</text>`;
+      }});
+
+      svg.innerHTML = out;
+
+      // Wire interactive events for bar segments
+      svg.querySelectorAll('.pd-bar-seg').forEach(el => {{
+        const pid = el.dataset.pdSegPeriod;
+        const sex = el.dataset.pdSegSex;
+        const canon = el.dataset.pdSegCanon;
+        const cell = computePeriodCellValue(pid, sex, canon === 'Canon');
+        const pInfo = POET_DEMO_PERIODS.find(p => p.id === pid);
+        const pTotal =
+          computePeriodCellValue(pid, 'Male', true).value +
+          computePeriodCellValue(pid, 'Male', false).value +
+          computePeriodCellValue(pid, 'Female', true).value +
+          computePeriodCellValue(pid, 'Female', false).value;
+        const sexTotal =
+          computePeriodCellValue(pid, sex, true).value +
+          computePeriodCellValue(pid, sex, false).value;
+        const pctPeriod = pTotal ? ((cell.value / pTotal) * 100).toFixed(1) : '0.0';
+        const pctSex = sexTotal ? ((cell.value / sexTotal) * 100).toFixed(1) : '0.0';
+        const sortedPoets = [...cell.poets].sort((a, b) => b.nortonPoems - a.nortonPoems || a.author.localeCompare(b.author));
+        const previewNames = sortedPoets.slice(0, 6).map(p => `${{escapeHtml(p.author)}} (${{p.nortonPoems}})`).join(', ');
+        const moreCount = sortedPoets.length - 6;
+
+        const ttHtml = `
+          <div class="poet-demo-tooltip-title">${{pid}} &bull; ${{sex}} &middot; ${{canon}}</div>
+          <div class="poet-demo-tooltip-meta">${{pInfo ? pInfo.era : ''}}</div>
+          <div><strong>${{cell.value.toLocaleString()}} ${{unitShort}}</strong> (${{pctPeriod}}% of period &bull; ${{pctSex}}% of ${{sex}} in period)</div>
+          <div class="poet-demo-tooltip-poets">
+            <strong>Poets (${{sortedPoets.length}}):</strong> ${{previewNames}}${{moreCount > 0 ? `, +${{moreCount}} more` : ''}}
+          </div>
+          <div style="margin-top:5px; font-size:10px; color:#38BDF8;">Click bar to filter &amp; inspect roster</div>
+        `;
+
+        el.addEventListener('mouseenter', (e) => showPoetDemoTooltip(e, ttHtml));
+        el.addEventListener('mousemove', (e) => showPoetDemoTooltip(e, ttHtml));
+        el.addEventListener('mouseleave', hidePoetDemoTooltip);
+        el.addEventListener('focus', (e) => showPoetDemoTooltip(e, ttHtml));
+        el.addEventListener('blur', hidePoetDemoTooltip);
+        el.addEventListener('click', () => togglePoetDemoSlice(sex, canon, pid));
+        el.addEventListener('keydown', (e) => {{
+          if (e.key === 'Enter' || e.key === ' ') {{
+            e.preventDefault();
+            togglePoetDemoSlice(sex, canon, pid);
+          }}
+        }});
+      }});
+    }}
+
+    function renderPoetDemoScatterSvg() {{
+      const svg = document.getElementById('poetDemoSvg');
+      if (!svg) return;
+      const W = 860, H = 460;
+      const pad = {{ top: 38, right: 28, bottom: 58, left: 62 }};
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const minYear = 1795, maxYear = 1932;
+      const maxNorton = Math.max(41, ...POET_DEMO_DATA.map(p => p.nortonPoems));
+      const xScale = (yr) => pad.left + ((yr - minYear) / (maxYear - minYear)) * plotW;
+      const yScale = (n) => pad.top + plotH - (Math.sqrt(Math.max(0, n)) / Math.sqrt(maxNorton)) * plotH;
+
+      let out = `<rect x="0" y="0" width="${{W}}" height="${{H}}" fill="#0A0E17" rx="8"/>`;
+
+      // Shaded vertical era bands
+      POET_DEMO_PERIODS.forEach((p, idx) => {{
+        const x0 = xScale(idx === 0 ? minYear : p.start);
+        const x1 = xScale(idx === POET_DEMO_PERIODS.length - 1 ? maxYear : p.end + 1);
+        const isSel = poetDemoState.period === p.id;
+        const fill = isSel
+          ? 'rgba(245, 158, 11, 0.09)'
+          : (idx % 2 === 0 ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.0)');
+        out += `<rect x="${{x0}}" y="${{pad.top}}" width="${{x1 - x0}}" height="${{plotH}}" fill="${{fill}}"/>`;
+        if (idx > 0) {{
+          out += `<line x1="${{x0}}" y1="${{pad.top}}" x2="${{x0}}" y2="${{pad.top + plotH}}" stroke="rgba(148,163,184,0.22)" stroke-dasharray="4,4"/>`;
+        }}
+        out += `<text x="${{(x0 + x1) / 2}}" y="${{pad.top - 16}}" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="700">${{p.id}}</text>`;
+        out += `<text x="${{(x0 + x1) / 2}}" y="${{pad.top - 4}}" text-anchor="middle" fill="#64748B" font-size="9.5">${{p.shortEra}}</text>`;
+      }});
+
+      // Horizontal Y-axis ticks (sqrt scale)
+      const yTicks = [0, 1, 2, 3, 5, 10, 15, 20, 30, 41];
+      yTicks.forEach(tv => {{
+        const ty = yScale(tv);
+        const isThresh = tv === 3;
+        out += `<line x1="${{pad.left}}" y1="${{ty}}" x2="${{W - pad.right}}" y2="${{ty}}" stroke="${{isThresh ? '#34D399' : 'rgba(148,163,184,0.14)'}}" stroke-width="${{isThresh ? 1.6 : 1}}" stroke-dasharray="${{isThresh ? '6,4' : (tv === 0 ? '' : '2,4')}}"/>`;
+        out += `<text x="${{pad.left - 10}}" y="${{ty + 4}}" text-anchor="end" fill="${{isThresh ? '#34D399' : '#94A3B8'}}" font-size="10.5" font-weight="${{isThresh ? '700' : '500'}}" font-family="ui-monospace, monospace">${{tv}}</text>`;
+      }});
+
+      // Canon threshold zone callout (placed on left in open Romantic-era space)
+      const threshY = yScale(3);
+      out += `<rect x="${{pad.left + 8}}" y="${{threshY - 21}}" width="174" height="17" rx="4" fill="rgba(16, 185, 129, 0.16)" stroke="rgba(52, 211, 153, 0.45)"/>`;
+      out += `<text x="${{pad.left + 95}}" y="${{threshY - 9}}" text-anchor="middle" fill="#6EE7B7" font-size="10" font-weight="700">▲ CANON THRESHOLD (Norton ≥ 3)</text>`;
+
+      // X-axis year ticks
+      for (let yr = 1800; yr <= 1930; yr += 10) {{
+        const tx = xScale(yr);
+        out += `<line x1="${{tx}}" y1="${{pad.top + plotH}}" x2="${{tx}}" y2="${{pad.top + plotH + 5}}" stroke="#475569"/>`;
+        out += `<text x="${{tx}}" y="${{pad.top + plotH + 19}}" text-anchor="middle" fill="#94A3B8" font-size="10.5" font-family="ui-monospace, monospace">${{yr}}</text>`;
+      }}
+      out += `<text x="${{pad.left + plotW / 2}}" y="${{H - 12}}" text-anchor="middle" fill="#CBD5E1" font-size="11.5" font-weight="600">Representative Publication Year (Primary Period) &bull; Bubble Size = Books in Corpus (1–7)</text>`;
+      out += `<text transform="translate(17, ${{pad.top + plotH / 2}}) rotate(-90)" text-anchor="middle" fill="#CBD5E1" font-size="11.5" font-weight="600">Norton Anthology Poems (√ scale)</text>`;
+
+      // Deterministic slight de-overlapping for poets with same rounded year & norton count
+      const cellSeen = {{}};
+      const plotted = POET_DEMO_DATA.map(p => {{
+        const key = `${{Math.round(p.repYear / 2)}}_${{p.nortonPoems}}`;
+        const kIdx = cellSeen[key] || 0;
+        cellSeen[key] = kIdx + 1;
+        const angle = kIdx * 2.399;
+        const jitterR = kIdx === 0 ? 0 : Math.min(11, 4.5 + kIdx * 2.2);
+        const cx = Math.max(pad.left + 8, Math.min(W - pad.right - 8, xScale(p.repYear) + Math.cos(angle) * jitterR));
+        const cy = Math.max(pad.top + 8, Math.min(pad.top + plotH - 6, yScale(p.nortonPoems) + Math.sin(angle) * (p.nortonPoems === 0 ? 0 : jitterR * 0.6)));
+        const r = 4.6 + Math.sqrt(p.bookCount) * 3.1;
+        const matchesSex = poetDemoState.sex === 'All' || poetDemoState.sex === p.sex;
+        const matchesCanon = poetDemoState.canon === 'All' || poetDemoState.canon === p.canonLabel;
+        const matchesPeriod = poetDemoState.period === 'All' || p.primaryPeriod === poetDemoState.period;
+        const visible = matchesSex && matchesCanon && matchesPeriod;
+        return {{ p, cx, cy, r, visible }};
+      }});
+
+      // Draw dimmed dots first, then highlighted dots on top
+      const ordered = [...plotted].sort((a, b) => Number(a.visible) - Number(b.visible) || b.r - a.r);
+      ordered.forEach(({{ p, cx, cy, r, visible }}) => {{
+        const isSel = poetDemoState.selectedAuthor === p.author;
+        const fill = p.sex === 'Male'
+          ? (p.isCanon ? '#38BDF8' : 'rgba(56, 189, 248, 0.22)')
+          : (p.isCanon ? '#F472B6' : 'rgba(244, 114, 182, 0.22)');
+        const stroke = isSel
+          ? '#FBBF24'
+          : (p.sex === 'Male' ? (p.isCanon ? '#E0F2FE' : '#60A5FA') : (p.isCanon ? '#FCE7F3' : '#F472B6'));
+        const strokeW = isSel ? 2.8 : (p.isCanon ? 1.2 : 1.8);
+        const opacity = visible ? (isSel ? 1 : 0.92) : 0.14;
+        const aria = `${{p.author}} (${{p.sex}}, ${{p.canonLabel}}, ${{p.nortonPoems}} Norton poems, ${{p.bookCount}} books, ${{p.primaryPeriod}})`;
+        out += `
+          <circle class="pd-scatter-dot" cx="${{cx.toFixed(1)}}" cy="${{cy.toFixed(1)}}" r="${{r.toFixed(1)}}"
+            fill="${{fill}}" stroke="${{stroke}}" stroke-width="${{strokeW}}" opacity="${{opacity}}"
+            tabindex="0" role="button" aria-label="${{escapeHtml(aria)}}"
+            data-pd-author="${{escapeHtml(p.author)}}"
+          />
+        `;
+      }});
+
+      // Smart non-overlapping labels for visible prominent or selected poets
+      const visibleDots = plotted.filter(d => d.visible);
+      const labelCandidates = visibleDots
+        .sort((a, b) => {{
+          const selA = poetDemoState.selectedAuthor === a.p.author ? 1000 : 0;
+          const selB = poetDemoState.selectedAuthor === b.p.author ? 1000 : 0;
+          const scoreA = selA + a.p.nortonPoems * 2 + a.p.bookCount * 3 + (a.p.sex === 'Female' ? 4 : 0);
+          const scoreB = selB + b.p.nortonPoems * 2 + b.p.bookCount * 3 + (b.p.sex === 'Female' ? 4 : 0);
+          return scoreB - scoreA;
+        }})
+        .slice(0, visibleDots.length <= 16 ? visibleDots.length : 14);
+
+      const placedBoxes = [];
+      labelCandidates.forEach(({{ p, cx, cy, r }}) => {{
+        const shortName = p.author.includes('&') ? p.author.split(' ').slice(0, 2).join(' ') + ' & …' : p.author.split(' ').slice(-1)[0];
+        const label = p.author === 'Emily Dickinson' || p.author === 'Christina Rossetti' || p.author === 'Elizabeth Barrett Browning'
+          ? p.author.split(' ').slice(-1)[0]
+          : shortName;
+        const txt = `${{label}} (${{p.nortonPoems}})`;
+        const boxW = txt.length * 5.8 + 6;
+        const boxH = 13;
+        let lx = cx + r + 4;
+        let anchor = 'start';
+        if (lx + boxW > W - pad.right) {{
+          lx = cx - r - 4;
+          anchor = 'end';
+        }}
+        const ly = cy + 3.5;
+        const xLeft = anchor === 'start' ? lx : lx - boxW;
+        const box = {{ x1: xLeft, x2: xLeft + boxW, y1: ly - boxH, y2: ly + 2 }};
+        const overlaps = placedBoxes.some(b => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2));
+        if (!overlaps || poetDemoState.selectedAuthor === p.author) {{
+          placedBoxes.push(box);
+          out += `<text x="${{lx.toFixed(1)}}" y="${{ly.toFixed(1)}}" text-anchor="${{anchor}}" fill="${{poetDemoState.selectedAuthor === p.author ? '#FDE68A' : '#E2E8F0'}}" font-size="10" font-weight="600" pointer-events="none" style="text-shadow: 0 1px 3px #000;">${{escapeHtml(txt)}}</text>`;
+        }}
+      }});
+
+      svg.innerHTML = out;
+
+      // Wire interactive events for scatter dots
+      const poetByName = new Map(POET_DEMO_DATA.map(p => [p.author, p]));
+      svg.querySelectorAll('.pd-scatter-dot').forEach(el => {{
+        const authorName = el.dataset.pdAuthor;
+        const p = poetByName.get(authorName);
+        if (!p) return;
+        const yearSpan = p.minYear === p.maxYear ? String(p.minYear) : `${{p.minYear}}–${{p.maxYear}}`;
+        const ttHtml = `
+          <div class="poet-demo-tooltip-title">${{escapeHtml(p.author)}}</div>
+          <div class="poet-demo-tooltip-meta">${{p.sex}} &bull; ${{p.location}} &bull; ${{p.primaryPeriod}} (${{yearSpan}})</div>
+          <div>Norton Anthology: <strong>${{p.nortonPoems}} poems</strong> (${{p.canonLabel}})</div>
+          <div>Corpus: <strong>${{p.bookCount}} book${{p.bookCount === 1 ? '' : 's'}}</strong> &bull; ${{p.totalPoems.toLocaleString()}} modeled poems</div>
+          <div style="margin-top:5px; font-size:10px; color:#38BDF8;">Click dot to highlight poet in roster</div>
+        `;
+        el.addEventListener('mouseenter', (e) => showPoetDemoTooltip(e, ttHtml));
+        el.addEventListener('mousemove', (e) => showPoetDemoTooltip(e, ttHtml));
+        el.addEventListener('mouseleave', hidePoetDemoTooltip);
+        el.addEventListener('focus', (e) => showPoetDemoTooltip(e, ttHtml));
+        el.addEventListener('blur', hidePoetDemoTooltip);
+        el.addEventListener('click', () => {{
+          poetDemoState.selectedAuthor = poetDemoState.selectedAuthor === p.author ? null : p.author;
+          renderPoetDemographicsAll();
+        }});
+        el.addEventListener('keydown', (e) => {{
+          if (e.key === 'Enter' || e.key === ' ') {{
+            e.preventDefault();
+            poetDemoState.selectedAuthor = poetDemoState.selectedAuthor === p.author ? null : p.author;
+            renderPoetDemographicsAll();
+          }}
+        }});
+      }});
+    }}
+
+    function renderPoetDemoRoster() {{
+      const listEl = document.getElementById('poetDemoRosterList');
+      const titleEl = document.getElementById('poetDemoRosterTitle');
+      const subEl = document.getElementById('poetDemoRosterSub');
+      if (!listEl) return;
+
+      const filtered = getFilteredPoetDemoList();
+      const sortMode = document.getElementById('poetDemoRosterSort')?.value || 'norton_desc';
+      const sorted = [...filtered].sort((a, b) => {{
+        if (poetDemoState.selectedAuthor === a.author) return -1;
+        if (poetDemoState.selectedAuthor === b.author) return 1;
+        if (sortMode === 'norton_desc') return b.nortonPoems - a.nortonPoems || b.bookCount - a.bookCount || a.author.localeCompare(b.author);
+        if (sortMode === 'year_asc') return a.repYear - b.repYear || b.nortonPoems - a.nortonPoems;
+        if (sortMode === 'books_desc') return b.bookCount - a.bookCount || b.nortonPoems - a.nortonPoems;
+        if (sortMode === 'poems_desc') return b.totalPoems - a.totalPoems;
+        return a.author.localeCompare(b.author);
+      }});
+
+      const parts = [];
+      if (poetDemoState.period !== 'All') parts.push(poetDemoState.period);
+      if (poetDemoState.sex !== 'All') parts.push(poetDemoState.sex);
+      if (poetDemoState.canon !== 'All') parts.push(poetDemoState.canon);
+      if (titleEl) titleEl.textContent = parts.length ? parts.join(' · ') : 'All Corpus Poets';
+      const totalBooks = sorted.reduce((s, p) => s + p.bookCount, 0);
+      if (subEl) subEl.textContent = `${{sorted.length}} poet${{sorted.length === 1 ? '' : 's'}} • ${{totalBooks}} volume${{totalBooks === 1 ? '' : 's'}}`;
+
+      if (sorted.length === 0) {{
+        listEl.innerHTML = `<div style="padding: 24px 12px; text-align: center; color: #94A3B8; font-size: 12px;">No poets match this combination of filters.</div>`;
+        return;
+      }}
+
+      listEl.innerHTML = sorted.map(p => {{
+        const sexCls = p.sex === 'Male' ? 'sex-male' : 'sex-female';
+        const yrSpan = p.minYear === p.maxYear ? String(p.minYear) : `${{p.minYear}}–${{p.maxYear}}`;
+        const isSel = poetDemoState.selectedAuthor === p.author;
+        return `
+          <div class="poet-demo-roster-card ${{isSel ? 'selected' : ''}}" data-roster-author="${{escapeHtml(p.author)}}">
+            <div class="poet-demo-card-top">
+              <span class="poet-demo-card-name">${{escapeHtml(p.author)}}</span>
+              <span class="poet-demo-card-era">${{p.primaryPeriod}}</span>
+            </div>
+            <div class="poet-demo-card-badges">
+              <span class="book-sex-pill ${{sexCls}}">${{p.sex}}</span>
+              <span class="norton-count-pill ${{p.isCanon ? 'is-canon' : 'out-canon'}}">${{p.nortonPoems}} <span class="norton-tag">${{p.isCanon ? 'Canon' : 'Out'}}</span></span>
+              <span class="corpus-books-pill" title="${{p.bookCount}} book(s) in corpus">${{p.bookCount}} bk${{p.bookCount === 1 ? '' : 's'}}</span>
+            </div>
+            <div class="poet-demo-card-foot">
+              <span>${{escapeHtml(p.location)}} &bull; ${{yrSpan}} &bull; ${{p.totalPoems.toLocaleString()}} poems</span>
+              <button type="button" class="poet-demo-catalog-btn" onclick="jumpToPoetInCatalog(this.dataset.author)" data-author="${{escapeHtml(p.author)}}" title="Filter Poetry Books Catalog to this poet">Catalog ↗</button>
+            </div>
+          </div>
+        `;
+      }}).join('');
+    }}
+
+    function jumpToPoetInCatalog(authorName) {{
+      const booksBtn = document.querySelector('#mainTabNav .tab-btn[onclick*="books"]');
+      if (typeof switchMainTab === 'function') {{
+        switchMainTab('books', booksBtn);
+      }}
+      // Reset catalog chip filters so the poet's books are guaranteed visible
+      activeSexFilter = 'All';
+      activeCanonFilter = 'All';
+      activeTypologyFilter = 'All';
+      activeLocFilter = 'All';
+      ['#booksSexFilters', '#booksCanonFilters', '#booksTypologyFilters', '#booksLocFilters'].forEach(sel => {{
+        const chips = document.querySelectorAll(sel + ' .loc-chip');
+        chips.forEach((c, idx) => {{
+          c.classList.toggle('active', idx === 0);
+          c.setAttribute('aria-pressed', String(idx === 0));
+        }});
+      }});
+      const input = document.getElementById('booksSearchInput');
+      if (input) {{
+        input.value = authorName;
+        applyBooksFiltersAndSort();
+        input.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+      }}
+    }}
+
+    function downloadPoetDemoSvg() {{
+      const svg = document.getElementById('poetDemoSvg');
+      if (!svg) return;
+      const serializer = new XMLSerializer();
+      const src = serializer.serializeToString(svg);
+      const blob = new Blob([src], {{ type: 'image/svg+xml;charset=utf-8' }});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `poets_sex_canon_period_${{poetDemoState.mode}}.svg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }}
+
+    function renderPoetDemographicsAll() {{
+      syncPoetDemoFilterChips();
+      const filtered = getFilteredPoetDemoList();
+      renderPoetDemoKpis(filtered);
+      if (poetDemoState.mode === 'scatter') {{
+        renderPoetDemoScatterSvg();
+      }} else {{
+        renderPoetDemoBarsSvg();
+      }}
+      renderPoetDemoRoster();
+      const statusEl = document.getElementById('poetDemoStatus');
+      if (statusEl) {{
+        statusEl.textContent = `Showing ${{filtered.length}} poets in ${{poetDemoState.mode}} view`;
+      }}
+    }}
+
     // Fullscreen toggle for any active iframe view
 
     function openAlternativesInFrame(tabKey) {{
@@ -7262,6 +8673,8 @@ def generate_consolidated_hub() -> None:
             }}
           }} else if (panelKey === 'detm_arcs') {{
             initGalleryMultiPoemExplorer();
+          }} else if (panelKey === 'poet_demographics') {{
+            initPoetDemographicsPlot();
           }}
         }}, 20);
       }}
@@ -8603,6 +10016,8 @@ def generate_consolidated_hub() -> None:
       initLyricPoetsList();
       // Initialize gallery multi-poem explorer
       initGalleryMultiPoemExplorer();
+      // Initialize interactive poets by sex, canon & period gallery plot
+      initPoetDemographicsPlot();
     }});
 
     // Auto-fit active visualization on viewport resize and update tab arrows
