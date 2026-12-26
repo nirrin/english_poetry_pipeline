@@ -4689,6 +4689,7 @@ def get_detm_tab_js() -> str:
 
       const toggleBtn = document.getElementById('detmToggleAllPhasesBtn');
       if (toggleBtn) toggleBtn.innerText = 'View All 14 Phases';
+      if (typeof scheduleUrlRouteSync === 'function') scheduleUrlRouteSync();
     }
 
     function switchDetmFlowView(viewKey, btn) {
@@ -4789,6 +4790,7 @@ def get_detm_tab_js() -> str:
       } else if (viewKey === 'poem-profiles') {
         filterDetmPoemProfiles(true);
       }
+      if (typeof scheduleUrlRouteSync === 'function') scheduleUrlRouteSync();
     }
     const switchDetmView = switchDetmSubView;
 

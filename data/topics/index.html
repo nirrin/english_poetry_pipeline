@@ -5543,6 +5543,7 @@
         </button>
       </nav>
       <button class="tab-nav-arrow tab-arrow-right" id="tabArrowRight" onclick="scrollTabs('right')" title="Scroll tabs right (or use Mouse Wheel)">▶</button>
+      <button class="tab-wrap-toggle-btn" id="copyPageLinkBtn" type="button" onclick="copyCurrentPageLink(this)" title="Copy direct link to the current page/view">🔗 Copy Link</button>
       <button class="tab-wrap-toggle-btn" id="tabWrapToggle" onclick="toggleTabWrap()" title="Toggle between single-row scroll and multi-row wrap">⊞ Wrap</button>
     </div>
   </header>
@@ -76396,6 +76397,7 @@ Entropy: 3.53 bits</title>
           if (typeof renderDynamicPoemArc === 'function') renderDynamicPoemArc();
         }, 50);
       }
+      scheduleUrlRouteSync();
     }
 
     let softMembershipReviewCache = null;
@@ -76579,6 +76581,7 @@ Entropy: 3.53 bits</title>
         }
         filterSoftMembershipReview(true);
       }
+      scheduleUrlRouteSync();
     }
 
     // Lazy load and switch tabs
@@ -76608,7 +76611,10 @@ Entropy: 3.53 bits</title>
 
       // Update tab buttons
       document.querySelectorAll('#mainTabNav .tab-btn').forEach(btn => btn.classList.remove('active'));
-      if (btnElement) btnElement.classList.add('active');
+      const resolvedBtn = (btnElement && btnElement.closest && btnElement.closest('#mainTabNav'))
+        ? btnElement
+        : document.querySelector(`#mainTabNav .tab-btn[onclick*="'${tabKey}'"]`);
+      if (resolvedBtn) resolvedBtn.classList.add('active');
 
       // Update panes
       document.querySelectorAll('.main-viewport > .view-pane').forEach(pane => pane.classList.remove('active'));
@@ -76616,8 +76622,8 @@ Entropy: 3.53 bits</title>
       if (activePane) activePane.classList.add('active');
 
       // Center active tab smoothly in navigation bar
-      if (btnElement && btnElement.scrollIntoView) {
-        btnElement.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      if (resolvedBtn && resolvedBtn.scrollIntoView) {
+        resolvedBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       }
       setTimeout(updateTabScrollArrows, 350);
 
@@ -76643,6 +76649,7 @@ Entropy: 3.53 bits</title>
       if (tabKey === 'books') {
         applyBooksFiltersAndSort();
       }
+      scheduleUrlRouteSync();
     }
 
     // Books Catalog Data & Interactive Handlers
@@ -78131,7 +78138,21 @@ Entropy: 3.53 bits</title>
     // Switch between SVGs in the Visual Analytics Gallery
     function switchGalleryTab(panelKey, btnElement) {
       document.querySelectorAll('.gallery-pill').forEach(p => p.classList.remove('active'));
-      if (btnElement) btnElement.classList.add('active');
+      const resolvedBtn = btnElement || document.querySelector(`.gallery-pill[data-key="${panelKey}"]`);
+      if (resolvedBtn) {
+        if (resolvedBtn.style.display === 'none') {
+          document.querySelectorAll('.gallery-pipeline-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.pipeline === 'all');
+          });
+          document.querySelectorAll('.gallery-pill').forEach(p => {
+            p.style.display = 'inline-flex';
+          });
+        }
+        resolvedBtn.classList.add('active');
+        if (resolvedBtn.scrollIntoView) {
+          resolvedBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      }
 
       document.querySelectorAll('.gallery-svg-panel').forEach(p => {
         p.style.display = 'none';
@@ -78171,6 +78192,7 @@ Entropy: 3.53 bits</title>
           }
         }, 20);
       }
+      scheduleUrlRouteSync();
     }
 
     function escapeHtml(str) {
@@ -79533,6 +79555,7 @@ Entropy: 3.53 bits</title>
 
       const toggleBtn = document.getElementById('detmToggleAllPhasesBtn');
       if (toggleBtn) toggleBtn.innerText = 'View All 14 Phases';
+      if (typeof scheduleUrlRouteSync === 'function') scheduleUrlRouteSync();
     }
 
     function switchDetmFlowView(viewKey, btn) {
@@ -79633,6 +79656,7 @@ Entropy: 3.53 bits</title>
       } else if (viewKey === 'poem-profiles') {
         filterDetmPoemProfiles(true);
       }
+      if (typeof scheduleUrlRouteSync === 'function') scheduleUrlRouteSync();
     }
     const switchDetmView = switchDetmSubView;
 
@@ -80387,7 +80411,401 @@ Entropy: 3.53 bits</title>
       initGalleryMultiPoemExplorer();
       // Initialize interactive poets by sex, canon & period gallery plot
       initPoetDemographicsPlot();
+      // Apply direct-link hash or query route on initial load
+      applyRouteFromUrl(true);
     });
+
+    // =========================================================================
+    // DIRECT LINK / DEEP-LINK URL ROUTING (HASH + QUERY PARAMETERS)
+    // =========================================================================
+    let isApplyingUrlRoute = false;
+    let urlRouteSyncScheduled = false;
+
+    function getCurrentRoutePath() {
+      const activePane = document.querySelector('.main-viewport > .view-pane.active');
+      if (!activePane) return 'process/twotier/pipeline';
+
+      const paneId = activePane.id || '';
+      if (paneId === 'pane-process') {
+        const pDetm = document.getElementById('pane-detm');
+        const pCompare = document.getElementById('proc-subpane-compare');
+        if (pDetm && pDetm.classList.contains('active')) {
+          const activeDetmBtn = document.querySelector('.detm-view-btn.active');
+          const detmView = activeDetmBtn?.id
+            ? activeDetmBtn.id.replace(/^detm-btn-/, '')
+            : 'pipeline';
+          if (detmView === 'pipeline') {
+            const phaseNum = typeof currentDetmPhase === 'number' ? currentDetmPhase : 1;
+            return phaseNum > 1
+              ? `process/detm/pipeline/phase-${phaseNum}`
+              : 'process/detm/pipeline';
+          }
+          return `process/detm/${detmView}`;
+        }
+        if (pCompare && pCompare.classList.contains('active')) {
+          const activeCompareBtn = document.querySelector('.compare-view-btn.active');
+          const compareView = activeCompareBtn?.id
+            ? activeCompareBtn.id.replace(/^compare-btn-/, '')
+            : 'outliers';
+          return `process/compare/${compareView}`;
+        }
+        const vHierarchy = document.getElementById('twotier-view-hierarchy');
+        return (vHierarchy && vHierarchy.classList.contains('active'))
+          ? 'process/twotier/hierarchy'
+          : 'process/twotier/pipeline';
+      }
+
+      if (paneId === 'pane-gallery') {
+        const activePill = document.querySelector('.gallery-pill.active');
+        const activePanel = document.querySelector('.gallery-svg-panel.active');
+        const panelKey = activePill?.dataset?.key
+          || (activePanel ? activePanel.id.replace(/^panel-/, '') : 'dendrogram');
+        return `gallery/${panelKey}`;
+      }
+
+      if (paneId === 'pane-motifs') {
+        const rawHash = (window.location.hash || '').replace(/^#\/?/, '').trim();
+        if (/^wmg-[a-z0-9_-]+$/i.test(rawHash)) {
+          return `motifs/${rawHash.replace(/^wmg-/i, '')}`;
+        }
+        if (/^motifs\/[a-z0-9_-]+$/i.test(rawHash)) {
+          return rawHash;
+        }
+        return 'motifs';
+      }
+
+      return paneId.replace(/^pane-/, '') || 'process/twotier/pipeline';
+    }
+
+    function getDirectLinkForCurrentView() {
+      const routePath = getCurrentRoutePath();
+      const baseUrl = window.location.href.split('#')[0].split('?')[0];
+      return `${baseUrl}#${routePath}`;
+    }
+
+    function updateCopyLinkButtonTitle() {
+      const btn = document.getElementById('copyPageLinkBtn');
+      if (!btn) return;
+      btn.title = `Copy direct link to this view (#${getCurrentRoutePath()})`;
+    }
+
+    function syncUrlRoute(replace = false) {
+      if (isApplyingUrlRoute) return;
+      const routePath = getCurrentRoutePath();
+      const nextHash = `#${routePath}`;
+      updateCopyLinkButtonTitle();
+      if (window.location.hash === nextHash) return;
+      try {
+        if (replace) {
+          window.history.replaceState(null, '', nextHash);
+        } else {
+          window.history.pushState(null, '', nextHash);
+        }
+      } catch (err) {
+        window.location.hash = nextHash;
+      }
+    }
+
+    function scheduleUrlRouteSync(replace = false) {
+      if (isApplyingUrlRoute || urlRouteSyncScheduled) return;
+      urlRouteSyncScheduled = true;
+      const run = () => {
+        urlRouteSyncScheduled = false;
+        syncUrlRoute(replace);
+      };
+      if (typeof queueMicrotask === 'function') {
+        queueMicrotask(run);
+      } else {
+        Promise.resolve().then(run);
+      }
+    }
+
+    function parseRequestedRoute() {
+      const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+      if (rawHash) {
+        try {
+          return decodeURIComponent(rawHash).replace(/^\/+|\/+$/g, '');
+        } catch (err) {
+          return rawHash.replace(/^\/+|\/+$/g, '');
+        }
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const pageParam = (params.get('page') || params.get('route') || '').trim();
+      if (pageParam) {
+        return pageParam.replace(/^#?\/+|\/+$/g, '');
+      }
+
+      const tabParam = (params.get('tab') || '').trim();
+      const subParam = (params.get('sub') || params.get('subtab') || '').trim();
+      const viewParam = (params.get('view') || '').trim();
+      const panelParam = (params.get('panel') || params.get('viz') || '').trim();
+      const phaseParam = (params.get('phase') || '').trim();
+      const sectionParam = (params.get('section') || '').trim();
+
+      if (panelParam) return `gallery/${panelParam}`;
+      if (!tabParam) return '';
+
+      const parts = [tabParam];
+      if (subParam) parts.push(subParam);
+      if (viewParam) parts.push(viewParam);
+      if (phaseParam) parts.push(phaseParam.startsWith('phase-') ? phaseParam : `phase-${phaseParam}`);
+      if (sectionParam) parts.push(sectionParam);
+      return parts.join('/');
+    }
+
+    function scrollElementIntoActiveView(el) {
+      if (!el) return;
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    function activateElementAncestors(targetEl) {
+      if (!targetEl) return false;
+      const viewPane = targetEl.closest('.main-viewport > .view-pane');
+      if (!viewPane || !viewPane.id) return false;
+      const mainKey = viewPane.id.replace(/^pane-/, '');
+      switchMainTab(mainKey);
+
+      if (mainKey === 'gallery') {
+        const panel = targetEl.closest('.gallery-svg-panel');
+        if (panel && panel.id.startsWith('panel-')) {
+          switchGalleryTab(panel.id.replace(/^panel-/, ''));
+        }
+      } else if (mainKey === 'process') {
+        const detmPane = targetEl.closest('#pane-detm');
+        const comparePane = targetEl.closest('#proc-subpane-compare');
+        if (detmPane) {
+          switchProcessSubTab('detm');
+          const detmView = targetEl.closest('[id^="detm-view-"]');
+          if (detmView && typeof switchDetmSubView === 'function') {
+            switchDetmSubView(detmView.id.replace(/^detm-view-/, ''));
+          }
+        } else if (comparePane) {
+          switchProcessSubTab('compare');
+          const compareView = targetEl.closest('[id^="compare-view-"]');
+          if (compareView && typeof switchCompareView === 'function') {
+            switchCompareView(compareView.id.replace(/^compare-view-/, ''));
+          }
+        } else {
+          switchProcessSubTab('twotier');
+          const hierarchyView = targetEl.closest('#twotier-view-hierarchy');
+          switchTwoTierView(hierarchyView ? 'hierarchy' : 'pipeline');
+        }
+      }
+      return true;
+    }
+
+    function applyRouteFromUrl(fromInit = false) {
+      const rawRoute = parseRequestedRoute();
+      if (!rawRoute) {
+        if (!fromInit) {
+          isApplyingUrlRoute = true;
+          try {
+            switchMainTab('process');
+            switchProcessSubTab('twotier');
+            switchTwoTierView('pipeline');
+          } finally {
+            urlRouteSyncScheduled = false;
+            isApplyingUrlRoute = false;
+            updateCopyLinkButtonTitle();
+          }
+        } else {
+          updateCopyLinkButtonTitle();
+        }
+        return false;
+      }
+
+      isApplyingUrlRoute = true;
+      try {
+        const segments = rawRoute.split('/').filter(Boolean);
+        const first = (segments[0] || '').toLowerCase();
+        const second = (segments[1] || '').toLowerCase();
+        const third = (segments[2] || '').toLowerCase();
+        const fourth = (segments[3] || '').toLowerCase();
+
+        // 1. Glossary modal links: #glossary or #glossary/<term>
+        if (first === 'glossary') {
+          const term = segments.slice(1).join('/');
+          if (typeof openGlobalGlossary === 'function') {
+            openGlobalGlossary(term || undefined);
+          }
+          return true;
+        }
+
+        // 2. Where Motifs Gather tab & section anchors: #motifs, #motifs/<section>, #wmg-<section>, #pane-motifs
+        if (first === 'motifs' || first === 'pane-motifs' || first === 'wmg' || first.startsWith('wmg-')) {
+          if (document.getElementById('pane-motifs')) {
+            switchMainTab('motifs');
+            const secId = first.startsWith('wmg-')
+              ? rawRoute
+              : (second ? (second.startsWith('wmg-') ? second : `wmg-${second}`) : '');
+            if (secId) {
+              scrollElementIntoActiveView(document.getElementById(secId));
+            }
+            return true;
+          }
+        }
+
+        // 3. Books Catalog: #books, #pane-books, #catalog
+        if (first === 'books' || first === 'pane-books' || first === 'catalog') {
+          switchMainTab('books');
+          return true;
+        }
+
+        // 4. LLM Evaluation & Validation: #eval, #pane-eval, #evaluation, #validation
+        if (first === 'eval' || first === 'pane-eval' || first === 'evaluation' || first === 'validation') {
+          switchMainTab('eval');
+          return true;
+        }
+
+        // 5. Visual Analytics Gallery: #gallery, #gallery/<panelKey>, #panel-<panelKey>, or #<panelKey>
+        const directPanelKey = (first === 'gallery' || first === 'pane-gallery')
+          ? (segments[1] || '')
+          : (rawRoute.startsWith('panel-') ? rawRoute.replace(/^panel-/, '') : rawRoute);
+        if (first === 'gallery' || first === 'pane-gallery' || document.getElementById(`panel-${directPanelKey}`)) {
+          switchMainTab('gallery');
+          if (directPanelKey && document.getElementById(`panel-${directPanelKey}`)) {
+            switchGalleryTab(directPanelKey);
+          }
+          return true;
+        }
+
+        // 6. Process / Methodology & sub-views
+        if (first === 'hierarchy' || first === 'twotier-view-hierarchy') {
+          switchMainTab('process');
+          switchProcessSubTab('twotier');
+          switchTwoTierView('hierarchy');
+          return true;
+        }
+
+        if (first === 'compare' || first === 'proc-subpane-compare' || first === 'outliers' || first === 'poem-profiles' || first === 'compare-view-outliers' || first === 'compare-view-poem-profiles') {
+          const targetCompareView = (first.includes('poem-profiles') || second === 'poem-profiles')
+            ? 'poem-profiles'
+            : 'outliers';
+          switchMainTab('process');
+          if (document.getElementById('proc-subpane-compare') && typeof switchCompareView === 'function') {
+            switchProcessSubTab('compare');
+            switchCompareView(targetCompareView);
+          } else {
+            switchProcessSubTab('detm');
+            if (typeof switchDetmSubView === 'function') switchDetmSubView(targetCompareView);
+          }
+          return true;
+        }
+
+        if (first === 'detm' || first === 'pane-detm' || first === 'detm-topics' || first === 'detm-epics') {
+          switchMainTab('process');
+          switchProcessSubTab('detm');
+          const detmSub = first === 'detm-topics' ? 'topics' : (first === 'detm-epics' ? 'epics' : second);
+          const phaseMatch = [second, third].map(s => /^phase-?(\d+)$/.exec(s)).find(Boolean);
+          if (detmSub === 'topics' || detmSub === 'epics' || detmSub === 'outliers' || detmSub === 'poem-profiles') {
+            if (typeof switchDetmSubView === 'function') switchDetmSubView(detmSub);
+          } else {
+            if (typeof switchDetmSubView === 'function') switchDetmSubView('pipeline');
+            if (phaseMatch && typeof switchDetmPhase === 'function') {
+              const phaseNum = Number(phaseMatch[1]);
+              if (phaseNum >= 1 && phaseNum <= 14) switchDetmPhase(phaseNum);
+            }
+          }
+          return true;
+        }
+
+        if (first === 'process' || first === 'pane-process' || first === 'twotier' || first === 'proc-subpane-twotier' || first === 'twotier-view-pipeline') {
+          switchMainTab('process');
+          const sub = (first === 'twotier' || first === 'proc-subpane-twotier' || first === 'twotier-view-pipeline') ? 'twotier' : (second || 'twotier');
+          const view = (first === 'twotier') ? second : third;
+          const extra = (first === 'twotier') ? third : fourth;
+
+          if (sub === 'detm') {
+            switchProcessSubTab('detm');
+            const phaseMatch = [view, extra].map(s => /^phase-?(\d+)$/.exec(s)).find(Boolean);
+            if (view === 'topics' || view === 'epics' || view === 'outliers' || view === 'poem-profiles') {
+              if (typeof switchDetmSubView === 'function') switchDetmSubView(view);
+            } else {
+              if (typeof switchDetmSubView === 'function') switchDetmSubView('pipeline');
+              if (phaseMatch && typeof switchDetmPhase === 'function') {
+                const phaseNum = Number(phaseMatch[1]);
+                if (phaseNum >= 1 && phaseNum <= 14) switchDetmPhase(phaseNum);
+              }
+            }
+          } else if (sub === 'compare') {
+            const targetCompareView = view === 'poem-profiles' ? 'poem-profiles' : 'outliers';
+            if (document.getElementById('proc-subpane-compare') && typeof switchCompareView === 'function') {
+              switchProcessSubTab('compare');
+              switchCompareView(targetCompareView);
+            } else {
+              switchProcessSubTab('detm');
+              if (typeof switchDetmSubView === 'function') switchDetmSubView(targetCompareView);
+            }
+          } else {
+            switchProcessSubTab('twotier');
+            switchTwoTierView(view === 'hierarchy' ? 'hierarchy' : 'pipeline');
+          }
+          return true;
+        }
+
+        // 7. Generic DOM element ID fallback: reveal ancestor tab/sub-view & scroll to element
+        const targetEl = document.getElementById(rawRoute);
+        if (targetEl && activateElementAncestors(targetEl)) {
+          scrollElementIntoActiveView(targetEl);
+          return true;
+        }
+
+        return false;
+      } finally {
+        urlRouteSyncScheduled = false;
+        isApplyingUrlRoute = false;
+        updateCopyLinkButtonTitle();
+      }
+    }
+
+    async function copyCurrentPageLink(btnElement) {
+      syncUrlRoute(true);
+      const url = getDirectLinkForCurrentView();
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(url);
+          copied = true;
+        } catch (err) {
+          copied = false;
+        }
+      }
+      if (!copied) {
+        const helper = document.createElement('textarea');
+        helper.value = url;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        helper.remove();
+      }
+
+      const btn = btnElement || document.getElementById('copyPageLinkBtn');
+      if (btn) {
+        if (!btn.dataset.defaultLabel) btn.dataset.defaultLabel = btn.textContent;
+        btn.textContent = copied ? '✓ Link Copied' : '🔗 Link in URL';
+        btn.classList.add('active');
+        btn.title = `Direct link: ${url}`;
+        clearTimeout(btn._copyResetTimer);
+        btn._copyResetTimer = setTimeout(() => {
+          btn.textContent = btn.dataset.defaultLabel || '🔗 Copy Link';
+          btn.classList.remove('active');
+          updateCopyLinkButtonTitle();
+        }, 1800);
+      }
+    }
+
+    window.addEventListener('hashchange', () => applyRouteFromUrl(false));
+    window.addEventListener('popstate', () => applyRouteFromUrl(false));
 
     // Auto-fit active visualization on viewport resize and update tab arrows
     window.addEventListener('resize', () => {
