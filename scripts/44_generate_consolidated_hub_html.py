@@ -413,6 +413,16 @@ def generate_consolidated_hub() -> None:
             "derivation": f"Corpus Boundary Diagnostics & HDBSCAN Density Margins across {corpus_poem_count:,} Poems and {corpus_author_count:,} Poets",
             "pipeline_link": "detm",
         },
+        "avian_dominance": {
+            "title": "Avian Author Dominance (Hemans & Dickinson)",
+            "desc": "100% stacked share per period showing early-period concentration (Felicia Hemans in 1798–1839; Emily Dickinson in 1840–1869) and Inverse Simpson Effective Number of Authors (N_eff).",
+            "path": TOPICS_DIR / "avian_author_dominance.svg",
+            "pipeline": "Historical Corpus Diagnostics",
+            "pipeline_key": "diagnostics",
+            "pipeline_badge": "📊 Corpus Diagnostics",
+            "derivation": "Core A (3,273 Avian Candidates across 89 Authors, 1798–1929)",
+            "pipeline_link": "diagnostics",
+        },
         "network": {
             "title": "Two-Tier Topic Hierarchy Network Graph",
             "desc": "13 Macro Thematic Hubs, 50 Orbiting Facets, and Inter-Macro Semantic Affinity Bridges (cos sim ≥ 0.855).",
@@ -1846,6 +1856,34 @@ def generate_consolidated_hub() -> None:
               {posthumous_sidebar_html}
             </div>
             {posthumous_table_card_html}
+          </div>
+            """)
+        elif k == "avian_dominance":
+            gallery_panels_html.append(f"""
+          <div id="panel-{k}" class="gallery-svg-panel" data-pipeline="{info.get('pipeline_key', 'diagnostics')}" style="display: {display_style};">
+            <div class="panel-header">
+              <div>
+                {make_panel_header_provenance(info)}
+                <h3>Author Dominance in Avian Motif Candidates (1798–1929)</h3>
+                <p>100% stacked share per period showing early-period concentration (Felicia Hemans in 1798–1839; Emily Dickinson in 1840–1869) and Effective Number of Authors (N<sub>eff</sub>).</p>
+              </div>
+              <div class="panel-actions">
+                <div class="zoom-toolbar">
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomOut()" title="Zoom Out (Scroll Down)">−</button>
+                  <span id="zoom-badge-{k}" class="zoom-badge">100%</span>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').zoomIn()" title="Zoom In (Scroll Up)">+</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').reset()" title="Reset to Fit View">↺ Reset</button>
+                  <button class="zoom-btn" onclick="getPanZoom('{k}').toggleFullscreen()" title="Fullscreen">⛶</button>
+                </div>
+                <a class="download-link" href="{info['filename']}" download title="Download raw SVG">⬇ Download SVG</a>
+              </div>
+            </div>
+            <div class="svg-viewport" id="viewport-{k}" style="padding: 16px; box-sizing: border-box; height: clamp(500px, calc(100vh - 420px), 740px);">
+              <div class="svg-stage" id="stage-{k}">
+                {info['svg']}
+              </div>
+              <div class="zoom-hint">💡 Scroll to zoom • Drag to pan • Double-click to toggle 200%</div>
+            </div>
           </div>
             """)
         elif k == "detm_prevalence":
