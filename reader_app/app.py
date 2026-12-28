@@ -7,8 +7,8 @@ from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 from urllib.parse import urlsplit,parse_qs
 ROOT=Path(__file__).resolve().parent
 UTC=dt.timezone.utc
-FAMILIES={'bells':['bell_object','ringing_sound','bell_setting','Uncertain'],'flowers':['botanical_flower','garden_setting','Uncertain'],'birds':['avian_creature','avian_vocalization','flight','nesting','plumage','Uncertain']}
-TOPICS={'bells':'Bells and chimes','flowers':'Flowers and gardens','birds':'Birds and birdsong'}
+FAMILIES={'birds':['avian_creature','avian_vocalization','flight','nesting','plumage','Uncertain']}
+TOPICS={'birds':'Birds and birdsong'}
 ACOUSTIC=['actual','imagined_recalled','explicitly_silenced_absent','unspecified','not_applicable','uncertain']
 PRESENCE=['Present','Absent','Uncertain']; EXP=['Literal','Figurative','Implicit','Mixed','Uncertain','Not_applicable']; EXT=['Localized','Recurring','Pervasive','Uncertain','Not_applicable']; SIG=['Incidental','Supporting','Central','Uncertain','Not_applicable']; REL=['Direct','Contextual','Incidental','None','Uncertain','Not_applicable']; STATUS=['Supported_proposal','None_supported','Uncertain','Not_assessed']; COVERAGE=['Complete','Partial','Uncertain']; FAMILIAR=['No','Suspected','Recognized','Uncertain']
 FORM_VERSION='reader-form-v1.1'
@@ -68,12 +68,12 @@ def load_panel_parquet(path):
  schema=pq.read_schema(path)
  missing=required-set(schema.names)
  if missing:raise ValueError('Parquet is missing required columns: '+', '.join(sorted(missing)))
- rows=pq.read_table(path,columns=sorted(required)).to_pylist()
- if len(rows)!=48:raise ValueError('Panel must contain exactly 48 poems')
- if Counter(r['family'] for r in rows)!=Counter({k:16 for k in FAMILIES}):raise ValueError('Panel must contain exactly 16 poems per family')
- if len({r['canonical_poem_id'] for r in rows})!=48:raise ValueError('Canonical poem IDs must be unique')
- if len({r['round1_case_id'] for r in rows})!=48:raise ValueError('Source Round 1 aliases must be unique')
- if len({(r['family'],r['operational_period'],r['sampling_stratum']) for r in rows})!=48:raise ValueError('Expected one poem in each locked family × period × stratum panel cell')
+ rows=[r for r in pq.read_table(path,columns=sorted(required)).to_pylist() if r['family'] in FAMILIES]
+ if len(rows)!=16:raise ValueError('Panel must contain exactly 16 Birds & Birdsong poems')
+ if Counter(r['family'] for r in rows)!=Counter({k:16 for k in FAMILIES}):raise ValueError('Panel must contain exactly 16 Birds & Birdsong poems')
+ if len({r['canonical_poem_id'] for r in rows})!=16:raise ValueError('Canonical poem IDs must be unique')
+ if len({r['round1_case_id'] for r in rows})!=16:raise ValueError('Source Round 1 aliases must be unique')
+ if len({(r['family'],r['operational_period'],r['sampling_stratum']) for r in rows})!=16:raise ValueError('Expected one poem in each locked Birds & Birdsong × period × stratum panel cell')
  out=[]
  for row in rows:
   family=row['family']; body=row['poem_text']
@@ -103,16 +103,16 @@ def load_archive(path):
    names=[n for n in z.namelist() if n.endswith('/'+s)];
    if len(names)!=1:raise ValueError('Expected unique member: '+s)
    return z.read(names[0])
-  a,b=[list(csv.DictReader(io.StringIO(get(f'05_literary_review/round{i}_form.csv').decode('utf-8-sig')))) for i in (1,2)]
-  common=[json.loads(x) for x in get('03_common/inputs/cases.jsonl').decode().splitlines() if x.strip()]
+  a,b=[[r for r in csv.DictReader(io.StringIO(get(f'05_literary_review/round{i}_form.csv').decode('utf-8-sig'))) if r['family'] in FAMILIES] for i in (1,2)]
+  common=[x for x in (json.loads(x) for x in get('03_common/inputs/cases.jsonl').decode().splitlines() if x.strip()) if x.get('family') in FAMILIES]
   codebooks=[get('01_protocol/'+n) for n in ('common_codebook_v2.md','codebook_v3_addendum.md')]
   for n,data in zip(('common_codebook_v2.md','codebook_v3_addendum.md'),codebooks):
    if data!=(ROOT/'protocol'/n).read_bytes():raise ValueError('Different frozen codebook; review compatibility')
  def key(r):return (r['family'],r['poem_text'],canonical(json.loads(r['analysis_segments_json'])))
- if len(a)!=48 or len(b)!=48 or Counter(r['family'] for r in a)!=Counter({k:16 for k in FAMILIES}):raise ValueError('Wrong locked panel size/balance')
- if len({r['case_id'] for r in a+b})!=96:raise ValueError('Aliases not unique')
+ if len(a)!=16 or len(b)!=16 or Counter(r['family'] for r in a)!=Counter({k:16 for k in FAMILIES}):raise ValueError('Wrong locked panel size/balance')
+ if len({r['case_id'] for r in a+b})!=32:raise ValueError('Aliases not unique')
  bb={key(r):r for r in b};
- if len(bb)!=48 or set(map(key,a))!=set(bb):raise ValueError('Round membership/text/segment mismatch')
+ if len(bb)!=16 or set(map(key,a))!=set(bb):raise ValueError('Round membership/text/segment mismatch')
  bybody={}
  for r in common:bybody.setdefault((r['family'],r['poem_text']),[]).append(r)
  out=[]
@@ -165,7 +165,11 @@ def apply_masks(cases,path):
  return len(bycase),sum(map(len,bycase.values()))
 
 def demo_cases():
- texts=[('flowers','The garden lay behind the wall.\nA single flower leaned toward rain.\nI folded up the letter there,\nAnd left the gate unlatched again.'),('bells','Across the square the evening bell\nWas sounding through the falling snow.\nThe baker closed his wooden door;\nI watched the last pale window glow.'),('birds','A sparrow waited on the sill.\nNo song disturbed the empty room.\nThe light went slowly down the wall,\nAnd shadows crossed the woven loom.')]
+ texts=[
+  ('birds','A sparrow waited on the sill.\nNo song disturbed the empty room.\nThe light went slowly down the wall,\nAnd shadows crossed the woven loom.'),
+  ('birds','High above the marsh a curlew cried,\nTurning twice against the rising wind.\nWe listened from the quiet ridge\nUntil its silver note grew thinned.'),
+  ('birds','The harbour fog hung low and still\nAbove the pier and iron rail.\nNo lantern burned along the quay,\nNo footsteps echoed on the shale.')
+ ]
  return [dict(family=f,body=t,segments=[dict(id='S001',source_id='practice',start=0,end=len(t))]) for f,t in texts]
 
 def review(c,alias,write=False,clock=None):
@@ -229,7 +233,7 @@ def validate(d,r,full=False):
  expr=choice('expression',EXP,present);ext=choice('extent',EXT,present);sig=choice('significance',SIG,present)
  if full and present and any(v=='Not_applicable' for v in [origin,expr,ext,sig]):errors.append('Present motif requires applicable classifications')
  if full and present and cov in ('Partial','Uncertain') and ext!='Uncertain':errors.append('Incomplete reading requires uncertain global extent')
- for k,opts,req in [('subtypes',FAMILIES[r['family']],present),('acoustic',ACOUSTIC,present and r['family']!='flowers')]:
+ for k,opts,req in [('subtypes',FAMILIES[r['family']],present),('acoustic',ACOUSTIC,present)]:
   v=d.get(k,[])
   if not isinstance(v,list) or any(not isinstance(x,str) or x not in opts for x in v) or len(v)!=len(set(v)):raise ValueError('Invalid '+k)
   if full and req and not v:errors.append('Choose '+k)
@@ -238,7 +242,7 @@ def validate(d,r,full=False):
  ae=d.get('acoustic_evidence',{})
  if not isinstance(ae,dict) or any(k not in ACOUSTIC for k in ae):raise ValueError('Invalid acoustic evidence mapping')
  for evs in ae.values():refs(evs)
- if full and present and r['family']!='flowers' and len(d.get('acoustic',[]))>1:
+ if full and present and len(d.get('acoustic',[]))>1:
   for status in d.get('acoustic',[]):refs(ae.get(status,[]),True,'Acoustic status '+status)
  theme_state=choice('theme_state',['Supported','None_supported','Uncertain']);themes=d.get('themes',[]);funcs=d.get('functions',[])
  if not isinstance(themes,list) or not isinstance(funcs,list) or len(themes)>40 or len(funcs)>40:raise ValueError('Invalid claims')
@@ -312,8 +316,7 @@ def export(c,include_linkage=False):
   if p!='Present':
    for k in ['expression','extent','significance','origin']:row[k]='Not_applicable' if p=='Absent' else 'Uncertain'
    row['subtypes']=[];row['acoustic']=[]
-  if r['family']=='flowers':row['acoustic']=['not_applicable']
-  if p!='Present' or r['family']=='flowers':row['acoustic_evidence']={}
+   row['acoustic_evidence']={}
   else:row['acoustic_evidence']={k:v for k,v in d.get('acoustic_evidence',{}).items() if k in row.get('acoustic',[])}
   row['presence_note_raw']=row.get('presence_note','');row['presence_note_text_source']='reader_and_codes' if row.get('presence_note','').strip() and d.get('presence_uncertainty_reasons') else 'reader' if row.get('presence_note','').strip() else ('derived_from_codes' if d.get('presence_uncertainty_reasons') else 'not_recorded')
   if not row.get('presence_note','').strip() and d.get('presence_uncertainty_reasons'):row['presence_note']='; '.join(' '.join(x.split('_')) for x in d['presence_uncertainty_reasons'])
@@ -431,9 +434,9 @@ def main():
   if args.mask_spans:
    affected,count=apply_masks(cases,args.mask_spans);print(f'Applied {count} verified metadata masks in {affected} cases; source offsets preserved.')
   create_db(args.db,cases,'research',source,14*86400)
-  print('Research panel imported: 48 cases, 16 per topic. The database includes restricted linkage; keep it outside Git.')
+  print('Research panel imported: 16 Birds & Birdsong cases. The database includes restricted linkage; keep it outside Git.')
  elif args.cmd in ['import-panel','verify-archive']:
-  cases=load_archive(args.archive);print('Verified 48 matched cases, 16/family, common input text/segments/hashes. No private key verification performed by this command.')
+  cases=load_archive(args.archive);print('Verified 16 matched Birds & Birdsong cases, common input text/segments/hashes. No private key verification performed by this command.')
   if args.cmd=='import-panel':
    if not args.confirm_private_key:raise SystemExit('Complete private crosswalk verification in R0, then supply --confirm-private-key. No research DB created.')
    if args.mask_spans:

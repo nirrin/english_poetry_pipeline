@@ -1,6 +1,6 @@
 # Where Motifs Gather — Reader
 
-Standalone, local single-reader application for the 48-poem panel. Its code, protocol assets, static UI, and private runtime data live under this folder; it does not import project modules. The app uses Python 3.10+, its standard library, SQLite, and static HTML/CSS/JavaScript. PyArrow is needed only for the one-time Parquet import. It makes no network calls and binds to loopback only.
+Standalone, local single-reader application for the 16-poem **Birds & Birdsong** panel. Its code, protocol assets, static UI, and private runtime data live under this folder; it does not import project modules. The app uses Python 3.10+, its standard library, SQLite, and static HTML/CSS/JavaScript. PyArrow is needed only for the one-time Parquet import. It makes no network calls and binds to loopback only.
 
 ## Practice first
 
@@ -10,7 +10,7 @@ python3 app.py demo
 python3 app.py serve
 ```
 
-Open http://127.0.0.1:8765. The practice database contains three synthetic poems and is separate from research data. Stop with Ctrl+C. Do not use a public server, LAN address, tunnel, or reverse proxy.
+Open http://127.0.0.1:8765. The practice database contains three synthetic Birds & Birdsong poems and is separate from research data. Stop with Ctrl+C. Do not use a public server, LAN address, tunnel, or reverse proxy.
 
 ## Initialize the research panel
 
@@ -22,7 +22,7 @@ python3 app.py import-parquet ../research/Where_Motifs_Gather_R0_Panel_48.parque
 python3 app.py serve --db data/research.sqlite
 ```
 
-The importer refuses an existing database and checks for 48 unique canonical IDs, 16 cases per family, the exact topic mapping, valid body hashes, and ordered segment mapping. The browser receives an opaque case alias, focal topic, poem body, safe segment coordinates, and the current round's draft. Other Parquet columns remain in the local source file and are never sent to the browser. Optional exact metadata masks can be supplied with `--mask-spans path.csv`; see `metadata_masks_template.csv`.
+The importer refuses an existing database, filters to the `birds` family (`Birds and birdsong`), and checks for 16 unique canonical IDs (one per period × retrieval-stratum cell), the exact topic mapping, valid body hashes, and ordered segment mapping. The browser receives an opaque case alias, focal topic, poem body, safe segment coordinates, and the current round's draft. Other Parquet columns remain in the local source file and are never sent to the browser. Optional exact metadata masks can be supplied with `--mask-spans path.csv`; see `metadata_masks_template.csv`.
 
 Runtime databases and backups are private research data. `data/` is excluded from Git; keep the source panel and any crosswalk access restricted according to the project handoff. Each round is locked case by case. Round 2 opens only 14 full days after the final Round 1 lock. The same reader completes both rounds, with new aliases and a shuffled order. The app does not expose prior answers between rounds.
 

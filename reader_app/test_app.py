@@ -8,7 +8,16 @@ class ReviewTest(unittest.TestCase):
  def tearDown(self):self.tmp.cleanup()
  def records(self,c,r):return list(c.execute('SELECT r.*,c.family,c.body,c.segments,c.text_hash FROM reviews r JOIN cases c ON c.id=r.pair_id WHERE round=?',(r,)))
  def valid(self,r):
-  ev={'id':'123456789abcdef0','start':0,'end':len(r['body'].split('\n')[0]),'quote':r['body'].split('\n')[0]};return dict(step=4,coverage='Complete',coverage_reasons=[],interpretation_difficulty=False,familiarity='No',recognition_reasons=[],presence_uncertainty_reasons=[],presence='Present',origin='Explicit_body',expression='Literal',extent='Localized',significance='Supporting',subtypes=[app.FAMILIES[r['family']][0]],acoustic=['unspecified'] if r['family']!='flowers' else [],presence_evidence=[ev['id']],theme_state='Supported',themes=[dict(label='Practice theme',link='Direct',link_note='Practice link',evidence=[ev['id']],link_evidence=[ev['id']])],function_status='Supported_proposal',functions=[dict(label='Practice role',disposition='Supported',evidence=[ev['id']],rationale='Practice rationale',alternative='Practice alternative',alternative_kind='specific_competing',uncertainty='Practice uncertainty',uncertainty_reasons=['ambiguous_wording'])],evidence=[ev])
+  ev={'id':'123456789abcdef0','start':0,'end':len(r['body'].split('\n')[0]),'quote':r['body'].split('\n')[0]};return dict(step=4,coverage='Complete',coverage_reasons=[],interpretation_difficulty=False,familiarity='No',recognition_reasons=[],presence_uncertainty_reasons=[],presence='Present',origin='Explicit_body',expression='Literal',extent='Localized',significance='Supporting',subtypes=[app.FAMILIES[r['family']][0]],acoustic=['unspecified'],presence_evidence=[ev['id']],theme_state='Supported',themes=[dict(label='Practice theme',link='Direct',link_note='Practice link',evidence=[ev['id']],link_evidence=[ev['id']])],function_status='Supported_proposal',functions=[dict(label='Practice role',disposition='Supported',evidence=[ev['id']],rationale='Practice rationale',alternative='Practice alternative',alternative_kind='specific_competing',uncertainty='Practice uncertainty',uncertainty_reasons=['ambiguous_wording'])],evidence=[ev])
+ def test_birds_only_scope(self):
+  self.assertEqual(set(app.FAMILIES),{'birds'})
+  self.assertEqual(set(app.TOPICS),{'birds'})
+  self.assertTrue(all(c['family']=='birds' for c in app.demo_cases()))
+  panel=app.ROOT.parent/'research/Where_Motifs_Gather_R0_Panel_48.parquet'
+  if panel.exists():
+   cases,_=app.load_panel_parquet(panel)
+   self.assertEqual(len(cases),16)
+   self.assertTrue(all(c['family']=='birds' for c in cases))
  def test_panel_masking_and_delay(self):
   with app.conn(self.path) as c:
    a,b=self.records(c,1),self.records(c,2);self.assertEqual({x['pair_id'] for x in a},{x['pair_id'] for x in b});self.assertFalse({x['alias'] for x in a}&{x['alias'] for x in b});self.assertRaises(PermissionError,app.review,c,b[0]['alias']);self.assertRaises(PermissionError,app.export,c)

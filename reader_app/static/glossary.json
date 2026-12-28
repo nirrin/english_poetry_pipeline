@@ -1,15 +1,15 @@
 [
   {
     "term": "Motif family",
-    "short": "The focal recurring image being investigated.",
-    "long": "Each case has exactly one focal family. Read the whole poem; a different family may appear but is not the focal assessment.",
-    "example": "A bell, floral image or avian creature can be present without being central."
+    "short": "The focal recurring avian image (Birds & Birdsong) being investigated.",
+    "long": "Each case focuses on Birds & Birdsong. Read the whole poem; other recurring images may appear but are not the focal assessment.",
+    "example": "An avian creature, birdsong, or flight image can be present without being central."
   },
   {
     "term": "Presence",
     "short": "Is the focal image contextually supported?",
     "long": "Present: at least one relevant instance. Absent: no relevant instance after adequate whole-poem reading. Uncertain: ambiguous or inadequate coverage. A word match alone is insufficient.",
-    "example": "A toll paid to enter a road is not a bell sound."
+    "example": "A metaphorical 'wing' of a building is not an avian motif."
   },
   {
     "term": "Evidence origin",
@@ -21,19 +21,19 @@
     "term": "Expression",
     "short": "How the image is represented: literal, figurative, implicit, mixed or uncertain.",
     "long": "Literal: represented as an object or event. Figurative: image used metaphorically or similarly. Implicit: established without explicit naming. Mixed: several modes supported. Uncertain: ambiguous.",
-    "example": "An actual flower in a garden differs from a flower used as a metaphor."
+    "example": "An actual sparrow on a sill differs from a bird used as a metaphor for the soul."
   },
   {
     "term": "Subtype",
-    "short": "Which form of the focal motif occurs? Multiple choices allowed.",
-    "long": "Bells: bell object, ringing sound, bell-associated setting. Flowers: botanical flower, cultivated garden setting. Birds: avian creature, vocalization, flight, nesting, plumage. Use uncertainty if subtype is unclear. Do not infer a bird from wings alone.",
+    "short": "Which form of Birds & Birdsong occurs? Multiple choices allowed.",
+    "long": "Birds & Birdsong subtypes: avian creature, avian vocalization, flight, nesting, plumage. Use uncertainty if subtype is unclear. Do not infer a bird from wings alone.",
     "example": "An avian creature may be present without singing."
   },
   {
     "term": "Acoustic status",
-    "short": "How bell or avian sound is represented.",
+    "short": "How avian sound or birdsong is represented.",
     "long": "Actual: sound occurs in the poem's scene. Imagined/recalled: remembered or imagined sound. Explicitly silenced/absent: focal sound deliberately absent. Unspecified: presence but no acoustic information. Not applicable: no relevant acoustic claim. Uncertain: unresolved. Several can apply to different occurrences.",
-    "example": "A remembered bell and a present ringing bell may occur in one poem."
+    "example": "A remembered nightingale's song and a silent sparrow may occur in one poem."
   },
   {
     "term": "Extent",
@@ -75,13 +75,13 @@
     "term": "Symbolic function",
     "short": "What the motif accomplishes in the poem's particular context.",
     "long": "State a defensible role in your own words, evidence, rationale, alternative and uncertainty. Do not force a function. A motif, a theme and a rhetorical device are not automatically functions.",
-    "example": "Rather than 'flower = love', explain how the particular image develops a relationship in the poem."
+    "example": "Rather than 'bird = freedom', explain how the particular avian image develops a relationship in the poem."
   },
   {
     "term": "Function assessment status",
     "short": "Whether a supported function was found, not found, unresolved or not assessed.",
     "long": "Supported proposal: at least one supported contextual role. None supported: complete assessment found no defensible function. Uncertain: unresolved or inadequate evidence/coverage. Not assessed: no applicable assessment, especially absence. An empty list does not mean none supported.",
-    "example": "A garden mentioned only as a location may be present but have no supported symbolic function."
+    "example": "A bird mentioned only as background scenery may be present but have no supported symbolic function."
   },
   {
     "term": "Disposition",
