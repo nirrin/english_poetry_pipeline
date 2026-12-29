@@ -1467,6 +1467,8 @@
     .cab-chip.chip-mixed.active { background: rgba(167, 139, 250, 0.25); border-color: #A78BFA; }
     .cab-chip.chip-canon.active { background: rgba(16, 185, 129, 0.24); border-color: #34D399; }
     .cab-chip.chip-out.active { background: rgba(148, 163, 184, 0.26); border-color: #CBD5E1; }
+    .cab-chip.chip-country.active { background: rgba(245, 158, 11, 0.24); border-color: #FBBF24; color: #FEF3C7; }
+    .cab-country-count { font-weight: 600; color: #38BDF8; text-transform: none; letter-spacing: 0; }
     .cab-select, .cab-search {
       background: rgba(15, 23, 42, 0.92);
       color: #F8FAFC;
@@ -1596,6 +1598,256 @@
     .cab-badge-out { background: rgba(148, 163, 184, 0.14); color: #CBD5E1; border: 1px solid rgba(148, 163, 184, 0.3); }
     .cab-poet-meta { font-size: 11px; color: #94A3B8; margin-top: 3px; display: flex; flex-wrap: wrap; gap: 4px 8px; }
     /* END CORPUS_AB_POETS STYLES */
+
+    /* BEGIN CORPUS_AB_NEFF STYLES */
+    .neff-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      border-radius: 10px;
+    }
+    .neff-ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+    .neff-ctrl-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .neff-ctrl-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #94A3B8;
+      margin-right: 3px;
+    }
+    .neff-seg, .neff-chip {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.75);
+      color: #CBD5E1;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .neff-chip { border-radius: 999px; }
+    .neff-seg:hover, .neff-chip:hover {
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #FFFFFF;
+    }
+    .neff-seg:focus-visible, .neff-chip:focus-visible {
+      outline: 2px solid #38BDF8;
+      outline-offset: 2px;
+    }
+    .neff-seg.active, .neff-chip.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: #38BDF8;
+      color: #FFFFFF;
+      font-weight: 650;
+    }
+    .neff-chip.chip-a.active { background: rgba(56, 189, 248, 0.25); border-color: #38BDF8; color: #E0F2FE; }
+    .neff-chip.chip-b.active { background: rgba(245, 158, 11, 0.25); border-color: #F59E0B; color: #FEF3C7; }
+    .neff-chip.chip-comb.active { background: rgba(16, 185, 129, 0.25); border-color: #10B981; color: #D1FAE5; }
+    .neff-chip.chip-gate.active { background: rgba(244, 114, 182, 0.2); border-color: #F472B6; color: #FCE7F3; }
+    .neff-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      margin: 0 0 14px;
+    }
+    .neff-kpi {
+      background: rgba(19, 30, 51, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .neff-kpi-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: #94A3B8; font-weight: 600; }
+    .neff-kpi-val { font-size: 19px; font-weight: 750; color: #F8FAFC; margin-top: 2px; line-height: 1.2; }
+    .neff-kpi-sub { font-size: 11px; color: #94A3B8; margin-top: 2px; }
+    .neff-pass { color: #34D399; font-weight: 700; }
+    .neff-warn { color: #FBBF24; font-weight: 700; }
+    .neff-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 1060px) {
+      .neff-layout { grid-template-columns: 1fr; }
+    }
+    .neff-chart-card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 14px;
+      min-width: 0;
+    }
+    .neff-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .neff-leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.65);
+      color: #CBD5E1;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .neff-leg-item:hover { border-color: #38BDF8; color: #FFFFFF; }
+    .neff-leg-item.dimmed { opacity: 0.38; }
+    .neff-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+    .neff-stage { position: relative; width: 100%; }
+    #neffChartSvg { width: 100%; height: auto; display: block; user-select: none; }
+    .neff-bar { cursor: pointer; transition: opacity 0.15s ease, filter 0.15s ease; }
+    .neff-bar:hover, .neff-bar:focus-visible { filter: brightness(1.16) drop-shadow(0 0 6px rgba(255,255,255,0.3)); outline: none; }
+    .neff-tooltip {
+      position: absolute;
+      z-index: 30;
+      pointer-events: none;
+      max-width: 310px;
+      background: rgba(9, 13, 24, 0.97);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      border-radius: 8px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+      color: #E2E8F0;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    .neff-table-wrap {
+      margin-top: 14px;
+      overflow-x: auto;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 8px;
+    }
+    .neff-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      color: #E2E8F0;
+    }
+    .neff-table th {
+      text-align: left;
+      padding: 8px 10px;
+      background: rgba(30, 41, 59, 0.85);
+      color: #94A3B8;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      white-space: nowrap;
+    }
+    .neff-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      white-space: nowrap;
+    }
+    .neff-table tr:last-child td { border-bottom: none; }
+    .neff-table tr.neff-row-overall td {
+      background: rgba(16, 185, 129, 0.06);
+      font-weight: 650;
+    }
+    .neff-cell-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      padding: 2px 6px;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+      color: inherit;
+    }
+    .neff-cell-btn:hover { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.4); }
+    .neff-cell-btn.active { background: rgba(245, 158, 11, 0.18); border-color: #FBBF24; }
+    .neff-inspector {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .neff-insp-hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .neff-insp-title { font-size: 13.5px; font-weight: 700; color: #F8FAFC; }
+    .neff-insp-sub { font-size: 11px; color: #94A3B8; margin-top: 2px; }
+    .neff-insp-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .neff-mini-stat {
+      background: rgba(30, 41, 59, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+    .neff-mini-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: #94A3B8; }
+    .neff-mini-val { font-size: 14.5px; font-weight: 750; color: #F8FAFC; margin-top: 1px; }
+    .neff-contrib-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+    .neff-contrib-row {
+      background: rgba(30, 41, 59, 0.52);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+    .neff-contrib-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .neff-contrib-name { font-weight: 650; color: #F8FAFC; }
+    .neff-contrib-share { font-weight: 700; color: #CBD5E1; white-space: nowrap; }
+    .neff-contrib-bar-bg {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      margin: 5px 0 4px;
+      overflow: hidden;
+    }
+    .neff-contrib-bar-fill { height: 100%; border-radius: 999px; }
+    .neff-contrib-meta { font-size: 10.5px; color: #94A3B8; display: flex; justify-content: space-between; gap: 6px; }
+    .neff-src-pill {
+      display: inline-block;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #CBD5E1;
+    }
+    .neff-footnote { font-size: 11.5px; color: #94A3B8; margin-top: 10px; line-height: 1.5; }
+    /* END CORPUS_AB_NEFF STYLES */
 
     #poetDemoSvg {
       width: 100%;
@@ -5807,7 +6059,7 @@
           <span>📖</span> Methodology &amp; Process <span class="badge">Two Algorithmic Engines</span>
         </button>
         <button class="tab-btn" onclick="switchMainTab('gallery', this)">
-          <span>🎨</span> Visual Analytics Gallery <span class="badge">20 Visualizations</span>
+          <span>🎨</span> Visual Analytics Gallery <span class="badge">21 Visualizations</span>
         </button>
         <button class="tab-btn" onclick="switchMainTab('eval', this)">
           <span>🤖</span> LLM-Assisted Scholarly Interpretation &amp; Validation <span class="badge">Qwen2.5-14B</span>
@@ -19126,7 +19378,7 @@ At the close of day,
         <div class="gallery-pipeline-filter-bar">
           <span class="gallery-filter-label">Filter Pipeline:</span>
           <button class="gallery-pipeline-btn active" data-pipeline="all" onclick="filterGalleryByPipeline('all', this)">
-            All Visualizations (20)
+            All Visualizations (21)
           </button>
           <button class="gallery-pipeline-btn" data-pipeline="twotier" onclick="filterGalleryByPipeline('twotier', this)">
             ⚙️ Two-Tier Engine (9)
@@ -19135,7 +19387,7 @@ At the close of day,
             ⏱️ Intrinsic Diachronic D-ETM (3)
           </button>
           <button class="gallery-pipeline-btn" data-pipeline="diagnostics" onclick="filterGalleryByPipeline('diagnostics', this)">
-            📊 Corpus Diagnostics (8)
+            📊 Corpus Diagnostics (9)
           </button>
         </div>
         <div class="gallery-nav-bar">
@@ -19181,6 +19433,13 @@ At the close of day,
             <span class="gallery-pill-title">Corpus A &amp; B Poets (Period, Sex, Canon &amp; Country)</span>
           </button>
           <!-- END CORPUS_AB_POETS PILL -->
+
+          <!-- BEGIN CORPUS_AB_NEFF PILL -->
+          <button class="gallery-pill" data-key="corpus_ab_neff" data-pipeline="diagnostics" onclick="switchGalleryTab('corpus_ab_neff', this)">
+            <span class="gallery-pill-pipeline-badge diagnostics">📊 Corpus Diagnostics</span>
+            <span class="gallery-pill-title">Effective Authors N_eff (Period &times; Corpus A, B &amp; Combined)</span>
+          </button>
+          <!-- END CORPUS_AB_NEFF PILL -->
 
           <button class="gallery-pill " data-key="avian_dominance" data-pipeline="diagnostics" onclick="switchGalleryTab('avian_dominance', this)">
             <span class="gallery-pill-pipeline-badge diagnostics">📊 Corpus Diagnostics</span>
@@ -75954,7 +76213,7 @@ Entropy: 3.53 bits</title>
                   </button>
                 </div>
                 <h3>Corpus A &amp; Corpus B Poets Explorer (Period, Sex, Canon &amp; Country)</h3>
-                <p>Interactive cross-corpus comparison of <strong>Corpus A</strong> (89 poets, 166 books, 12,123 poems) and <strong>Corpus B</strong> (121 poets, 134 books, 9,983 poems). Filter by Corpus, Historical Period, Sex, Canon vs. Outside Canon (Norton &ge; 3 vs. &lt; 3), and Country, and switch between Period Comparison, Country Breakdown, and Poet Timeline Scatter views.</p>
+                <p>Interactive cross-corpus comparison of <strong>Corpus A</strong> (89 poets, 166 books, 12,123 poems) and <strong>Corpus B</strong> (121 poets, 134 books, 9,983 poems). Filter by Corpus, Historical Period, Sex, Canon vs. Outside Canon (Norton &ge; 3 vs. &lt; 3), and multi-select Countries, and switch between Period Comparison, Country Breakdown, and Poet Timeline Scatter views.</p>
               </div>
               <div class="panel-actions">
                 <div class="zoom-toolbar">
@@ -76016,20 +76275,21 @@ Entropy: 3.53 bits</title>
                   <button type="button" class="cab-chip chip-canon" data-cab-canon="Canon" aria-pressed="false" onclick="setCabFilter('canon', 'Canon', this)">Canon (&ge; 3)</button>
                   <button type="button" class="cab-chip chip-out" data-cab-canon="Outside Canon" aria-pressed="false" onclick="setCabFilter('canon', 'Outside Canon', this)">Outside Canon (&lt; 3)</button>
                 </div>
-                <div class="cab-ctrl-group">
-                  <label class="cab-ctrl-lbl" for="cabCountrySelect">Country:</label>
-                  <select id="cabCountrySelect" class="cab-select" onchange="setCabCountry(this.value)">
-                    <option value="All">All Countries</option>
-                    <option value="England">England (84)</option>
-                    <option value="United States">United States (73)</option>
-                    <option value="Canada">Canada (26)</option>
-                    <option value="Ireland">Ireland (17)</option>
-                    <option value="Scotland">Scotland (7)</option>
-                    <option value="Australia">Australia (6)</option>
-                    <option value="India">India (1)</option>
-                    <option value="Jamaica">Jamaica (1)</option>
-                    <option value="Wales">Wales (1)</option>
-                  </select>
+              </div>
+
+              <div class="cab-ctrl-row">
+                <div class="cab-ctrl-group" role="group" aria-label="Filter by Country (multi-select)">
+                  <span class="cab-ctrl-lbl">Country <span id="cabCountryCount" class="cab-country-count">(multi-select)</span>:</span>
+                  <button type="button" class="cab-chip active" data-cab-country="All" aria-pressed="true" onclick="clearCabCountries()">All Countries</button>
+                  <button type="button" class="cab-chip chip-country" data-cab-country="England" aria-pressed="false" onclick="toggleCabCountry('England')">England (84)</button>
+                  <button type="button" class="cab-chip chip-country" data-cab-country="United States" aria-pressed="false" onclick="toggleCabCountry('United States')">United States (73)</button>
+                  <button type="button" class="cab-chip chip-country" data-cab-country="Canada" aria-pressed="false" onclick="toggleCabCountry('Canada')">Canada (26)</button>
+                  <button type="button" class="cab-chip chip-country" data-cab-country="Ireland" aria-pressed="false" onclick="toggleCabCountry('Ireland')">Ireland (17)</button>
+                  <button type="button" class="cab-chip chip-country" data-cab-country="Scotland" aria-pressed="false" onclick="toggleCabCountry('Scotland')">Scotland (7)</button>
+                  <button type="button" class="cab-chip chip-country" data-cab-country="Australia" aria-pressed="false" onclick="toggleCabCountry('Australia')">Australia (6)</button>
+                  <button type="button" class="cab-chip chip-country" data-cab-country="India" aria-pressed="false" onclick="toggleCabCountry('India')">India (1)</button>
+                  <button type="button" class="cab-chip chip-country" data-cab-country="Jamaica" aria-pressed="false" onclick="toggleCabCountry('Jamaica')">Jamaica (1)</button>
+                  <button type="button" class="cab-chip chip-country" data-cab-country="Wales" aria-pressed="false" onclick="toggleCabCountry('Wales')">Wales (1)</button>
                 </div>
               </div>
             </div>
@@ -76042,12 +76302,12 @@ Entropy: 3.53 bits</title>
                 <div class="cab-stage" id="cabChartStage">
                   <svg id="cabPoetsSvg" viewBox="0 0 880 470" role="img" aria-labelledby="cabSvgTitle cabSvgDesc">
                     <title id="cabSvgTitle">Corpus A and Corpus B Poets by Period, Sex, Canon Status, and Country</title>
-                    <desc id="cabSvgDesc">Interactive chart comparing Corpus A (89 poets) and Corpus B (121 poets) filterable by historical period, sex, Norton Anthology canon status, and country.</desc>
+                    <desc id="cabSvgDesc">Interactive chart comparing Corpus A (89 poets) and Corpus B (121 poets) filterable by historical period, sex, Norton Anthology canon status, and multi-select country.</desc>
                   </svg>
                   <div id="cabTooltip" class="cab-tooltip" role="tooltip" hidden></div>
                 </div>
                 <div class="cab-footnote" id="cabFootnote">
-                  Click any bar segment, country bar, or scatter point to filter and inspect matching poets. Solid fills denote Canon (&ge; 3 poems in Norton 5th ed.); hatched/ringed fills denote Outside Canon (&lt; 3 poems). Dual-country poets match either constituent country when filtering.
+                  Click any bar segment, country bar, or scatter point to filter and inspect matching poets. Select multiple country chips (or click multiple bars in Country view) to combine countries. Solid fills denote Canon (&ge; 3 poems in Norton 5th ed.); hatched/ringed fills denote Outside Canon (&lt; 3 poems). Dual-country poets match any selected constituent country.
                 </div>
               </div>
 
@@ -76075,6 +76335,92 @@ Entropy: 3.53 bits</title>
             <div id="cabStatus" class="sr-only" role="status" aria-live="polite"></div>
           </div>
           <!-- END CORPUS_AB_POETS PANEL -->
+
+          <!-- BEGIN CORPUS_AB_NEFF PANEL -->
+          <div id="panel-corpus_ab_neff" class="gallery-svg-panel" data-pipeline="diagnostics" style="display: none;">
+            <div class="panel-header">
+              <div>
+                <div class="gallery-pipeline-provenance diagnostics">
+                  <span class="provenance-pill">📊 Corpus Diagnostics</span>
+                  <span class="provenance-text"><strong>Pipeline Derivation:</strong> All-poem inverse Simpson effective authors N<sub>eff</sub> = 1 / &Sigma; p<sub>i</sub><sup>2</sup> across Corpus A (12,123 poems), Corpus B (9,983 poems), and Combined A+B (22,106 poems).</span>
+                  <button class="provenance-jump-btn" onclick="navigateToPipeline('diagnostics')" title="Inspect pipeline architecture &amp; mathematical derivations">
+                    View Methodology &amp; Derivations &rarr;
+                  </button>
+                </div>
+                <h3>Effective Number of Authors (N<sub>eff</sub>) by Period &amp; Corpus (A, B &amp; Combined)</h3>
+                <p>Compares author diversity <strong>N<sub>eff</sub> = 1 / HHI = 1 / &Sigma; p<sub>i</sub><sup>2</sup></strong> across all four historical periods and the full corpus (1798&ndash;1929) for <strong>Corpus A</strong>, <strong>Corpus B</strong>, and the <strong>Combined (A + B)</strong> corpus. Adding Corpus B lifts both early periods past the R2.3 Diversity Gate (<strong>N<sub>eff</sub> &ge; 8.0</strong>, top author share &le; 30%), rising from <strong>4.40 &rarr; 8.18</strong> in 1798&ndash;1839 and <strong>4.11 &rarr; 13.15</strong> in 1840&ndash;1869.</p>
+              </div>
+              <div class="panel-actions">
+                <div class="zoom-toolbar">
+                  <button type="button" class="zoom-btn" onclick="resetNeffControls()" title="Reset controls and selection">↺ Reset</button>
+                  <button type="button" class="zoom-btn" onclick="downloadNeffSvg()" title="Download current interactive chart as SVG">💾 SVG</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="neff-controls" aria-label="Effective authors N_eff chart controls">
+              <div class="neff-ctrl-row">
+                <div class="neff-ctrl-group" role="group" aria-label="Diversity metric">
+                  <span class="neff-ctrl-lbl">Metric:</span>
+                  <button type="button" class="neff-seg active" data-neff-metric="neff" aria-pressed="true" onclick="setNeffMetric('neff')">N<sub>eff</sub> (1/HHI)</button>
+                  <button type="button" class="neff-seg" data-neff-metric="neffShannon" aria-pressed="false" onclick="setNeffMetric('neffShannon')">N<sub>eff</sub> (exp H)</button>
+                  <button type="button" class="neff-seg" data-neff-metric="topSharePct" aria-pressed="false" onclick="setNeffMetric('topSharePct')">Top Author Share (%)</button>
+                  <button type="button" class="neff-seg" data-neff-metric="evennessPct" aria-pressed="false" onclick="setNeffMetric('evennessPct')">Evenness (N<sub>eff</sub> / Authors)</button>
+                </div>
+                <div class="neff-ctrl-group" role="group" aria-label="Period scope">
+                  <span class="neff-ctrl-lbl">Scope:</span>
+                  <button type="button" class="neff-seg active" data-neff-scope="with_overall" aria-pressed="true" onclick="setNeffScope('with_overall')">4 Periods + Overall</button>
+                  <button type="button" class="neff-seg" data-neff-scope="periods_only" aria-pressed="false" onclick="setNeffScope('periods_only')">4 Periods Only</button>
+                </div>
+              </div>
+
+              <div class="neff-ctrl-row">
+                <div class="neff-ctrl-group" role="group" aria-label="Visible corpora">
+                  <span class="neff-ctrl-lbl">Corpora:</span>
+                  <button type="button" class="neff-chip chip-a active" data-neff-corpus="A" aria-pressed="true" onclick="toggleNeffCorpus('A')">Corpus A</button>
+                  <button type="button" class="neff-chip chip-b active" data-neff-corpus="B" aria-pressed="true" onclick="toggleNeffCorpus('B')">Corpus B</button>
+                  <button type="button" class="neff-chip chip-comb active" data-neff-corpus="Combined" aria-pressed="true" onclick="toggleNeffCorpus('Combined')">Combined (A + B)</button>
+                </div>
+                <div class="neff-ctrl-group" role="group" aria-label="Reference threshold">
+                  <span class="neff-ctrl-lbl">Threshold:</span>
+                  <button type="button" class="neff-chip chip-gate active" id="neffGateBtn" aria-pressed="true" onclick="toggleNeffGate()">R2.3 Diversity Gate</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="neff-kpi-strip" id="neffKpiStrip"></div>
+
+            <div class="neff-layout">
+              <div class="neff-chart-card">
+                <div class="neff-legend" id="neffLegend" aria-label="Chart legend"></div>
+                <div class="neff-stage" id="neffChartStage">
+                  <svg id="neffChartSvg" viewBox="0 0 880 460" role="img" aria-labelledby="neffSvgTitle neffSvgDesc">
+                    <title id="neffSvgTitle">Effective Number of Authors (N_eff) by Period for Corpus A, Corpus B, and Combined Corpus</title>
+                    <desc id="neffSvgDesc">Grouped bar chart comparing inverse Simpson effective authors (N_eff = 1/HHI) across four historical periods and the overall corpus for Corpus A, Corpus B, and Combined A+B.</desc>
+                  </svg>
+                  <div id="neffTooltip" class="neff-tooltip" role="tooltip" hidden></div>
+                </div>
+                <div class="neff-table-wrap" id="neffSummaryTable"></div>
+                <div class="neff-footnote">
+                  <strong>Formula:</strong> N<sub>eff</sub> = 1 / &Sigma;<sub>i</sub> p<sub>i</sub><sup>2</sup> (Inverse Simpson / 1/HHI), where p<sub>i</sub> is poet <em>i</em>&rsquo;s share of poems within the selected period and corpus. Click any bar or table value to inspect the top contributing poets driving concentration in that cell.
+                </div>
+              </div>
+
+              <aside class="neff-inspector" aria-label="Selected period and corpus author concentration breakdown">
+                <div class="neff-insp-hdr">
+                  <div>
+                    <div class="neff-insp-title" id="neffInspTitle">Combined (A + B) &middot; 1798&ndash;1839</div>
+                    <div class="neff-insp-sub" id="neffInspSub">Click any bar or table cell to inspect top authors</div>
+                  </div>
+                </div>
+                <div class="neff-insp-stats" id="neffInspStats"></div>
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#94A3B8;">Top Contributing Authors (Poem Share)</div>
+                <div class="neff-contrib-list" id="neffContribList"></div>
+              </aside>
+            </div>
+            <div id="neffStatus" class="sr-only" role="status" aria-live="polite"></div>
+          </div>
+          <!-- END CORPUS_AB_NEFF PANEL -->
 
           <div id="panel-avian_dominance" class="gallery-svg-panel" data-pipeline="diagnostics" style="display: none;">
             <div class="panel-header">
@@ -81496,7 +81842,7 @@ window.WMG=(()=>{
       period: 'All',       // 'All' | period id
       sex: 'All',          // 'All' | 'Male' | 'Female' | 'Mixed'
       canon: 'All',        // 'All' | 'Canon' | 'Outside Canon'
-      country: 'All',      // 'All' | country name
+      countries: new Set(), // empty = All Countries; otherwise multi-selected country names
       selectedKey: null,   // 'A::Author' | 'B::Author'
     };
 
@@ -81524,7 +81870,10 @@ window.WMG=(()=>{
       if (!ig.period && cabState.period !== 'All' && p.primaryPeriod !== cabState.period) return false;
       if (!ig.sex && cabState.sex !== 'All' && p.sex !== cabState.sex) return false;
       if (!ig.canon && cabState.canon !== 'All' && p.canonLabel !== cabState.canon) return false;
-      if (!ig.country && cabState.country !== 'All' && !(p.countries || []).includes(cabState.country)) return false;
+      if (!ig.country && cabState.countries.size > 0) {
+        const pc = p.countries || [];
+        if (!pc.some(c => cabState.countries.has(c))) return false;
+      }
       return true;
     }
 
@@ -81581,11 +81930,28 @@ window.WMG=(()=>{
       renderCabAll();
     }
 
-    function setCabCountry(val) {
-      cabState.country = val || 'All';
+    function toggleCabCountry(val) {
+      if (!val || val === 'All') {
+        cabState.countries.clear();
+      } else if (cabState.countries.has(val)) {
+        cabState.countries.delete(val);
+      } else {
+        cabState.countries.add(val);
+      }
       cabState.selectedKey = null;
       syncCabFilterUI();
       renderCabAll();
+    }
+
+    function clearCabCountries() {
+      cabState.countries.clear();
+      cabState.selectedKey = null;
+      syncCabFilterUI();
+      renderCabAll();
+    }
+
+    function setCabCountry(val) {
+      toggleCabCountry(val);
     }
 
     function toggleCabSlice(sex, canon) {
@@ -81606,7 +81972,7 @@ window.WMG=(()=>{
       cabState.period = 'All';
       cabState.sex = 'All';
       cabState.canon = 'All';
-      cabState.country = 'All';
+      cabState.countries.clear();
       cabState.selectedKey = null;
       const searchEl = document.getElementById('cabRosterSearch');
       if (searchEl) searchEl.value = '';
@@ -81623,8 +81989,17 @@ window.WMG=(()=>{
           b.setAttribute('aria-pressed', String(active));
         });
       });
-      const sel = document.getElementById('cabCountrySelect');
-      if (sel && sel.value !== cabState.country) sel.value = cabState.country;
+      const anyCountry = cabState.countries.size > 0;
+      document.querySelectorAll('#panel-corpus_ab_poets [data-cab-country]').forEach(b => {
+        const cVal = b.dataset.cabCountry;
+        const active = cVal === 'All' ? !anyCountry : cabState.countries.has(cVal);
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      const cntEl = document.getElementById('cabCountryCount');
+      if (cntEl) {
+        cntEl.textContent = anyCountry ? `(${cabState.countries.size} selected)` : '(multi-select)';
+      }
     }
 
     function showCabTooltip(evt, htmlContent) {
@@ -81690,6 +82065,12 @@ window.WMG=(()=>{
       const nCan = filtered.filter(p => p.isCanon).length;
       const cSet = new Set();
       filtered.forEach(p => (p.countries || []).forEach(c => cSet.add(c)));
+      const selCountries = Array.from(cabState.countries);
+      const countrySub = selCountries.length === 0
+        ? 'All represented'
+        : (selCountries.length <= 2
+            ? escapeHtml(selCountries.join(', '))
+            : `${selCountries.length} selected: ${escapeHtml(selCountries.slice(0, 2).join(', '))}…`);
       const tot = filtered.length || 1;
       strip.innerHTML = `
         <div class="cab-kpi"><div class="cab-kpi-lbl">Matching Poets</div><div class="cab-kpi-val">${filtered.length.toLocaleString()}</div><div class="cab-kpi-sub">Core A: ${nA} &bull; Corpus B: ${nB}</div></div>
@@ -81697,7 +82078,7 @@ window.WMG=(()=>{
         <div class="cab-kpi"><div class="cab-kpi-lbl">Poems</div><div class="cab-kpi-val">${(poemsA + poemsB).toLocaleString()}</div><div class="cab-kpi-sub">Core A: ${poemsA.toLocaleString()} &bull; B: ${poemsB.toLocaleString()}</div></div>
         <div class="cab-kpi"><div class="cab-kpi-lbl">Female Poets</div><div class="cab-kpi-val">${filtered.length ? (100 * nFem / tot).toFixed(1) + '%' : '0%'}</div><div class="cab-kpi-sub">${nFem} of ${filtered.length} records</div></div>
         <div class="cab-kpi"><div class="cab-kpi-lbl">Canon (Norton ≥3)</div><div class="cab-kpi-val">${filtered.length ? (100 * nCan / tot).toFixed(1) + '%' : '0%'}</div><div class="cab-kpi-sub">${nCan} canon &bull; ${filtered.length - nCan} outside</div></div>
-        <div class="cab-kpi"><div class="cab-kpi-lbl">Countries</div><div class="cab-kpi-val">${cSet.size}</div><div class="cab-kpi-sub">${cabState.country === 'All' ? 'All represented' : escapeHtml(cabState.country)}</div></div>
+        <div class="cab-kpi"><div class="cab-kpi-lbl">Countries</div><div class="cab-kpi-val">${cSet.size}</div><div class="cab-kpi-sub">${countrySub}</div></div>
       `;
     }
 
@@ -81822,13 +82203,16 @@ window.WMG=(()=>{
       const countries = CORPUS_AB_POETS_DATA.countries.map(c => c.name);
       const unit = cabMetricUnit();
       const corpora = cabState.corpus === 'All' ? ['A', 'B'] : [cabState.corpus];
+      // Show all countries matching non-country filters so users can click multiple bars to multi-select
+      const basePool = CORPUS_AB_POETS_DATA.poets.filter(p => cabMatchesFilters(p, { country: true }));
+      const hasSel = cabState.countries.size > 0;
       const rows = countries.map(cname => {
-        const subA = filtered.filter(p => p.corpus === 'A' && (p.countries || []).includes(cname));
-        const subB = filtered.filter(p => p.corpus === 'B' && (p.countries || []).includes(cname));
+        const subA = basePool.filter(p => p.corpus === 'A' && (p.countries || []).includes(cname));
+        const subB = basePool.filter(p => p.corpus === 'B' && (p.countries || []).includes(cname));
         const valA = subA.reduce((s, p) => s + cabMetricValue(p), 0);
         const valB = subB.reduce((s, p) => s + cabMetricValue(p), 0);
         return { cname, valA, valB, nA: subA.length, nB: subB.length, total: valA + valB };
-      }).filter(r => r.total > 0 || cabState.country === r.cname).sort((a, b) => b.total - a.total || a.cname.localeCompare(b.cname));
+      }).filter(r => r.total > 0 || cabState.countries.has(r.cname)).sort((a, b) => b.total - a.total || a.cname.localeCompare(b.cname));
 
       const rowH = corpora.length === 2 ? 44 : 34;
       const padL = 130, padR = 64, padT = 30, padB = 34;
@@ -81836,8 +82220,8 @@ window.WMG=(()=>{
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
       const plotW = W - padL - padR;
 
-      const sumAllA = Math.max(1, filtered.filter(p => p.corpus === 'A').reduce((s, p) => s + cabMetricValue(p), 0));
-      const sumAllB = Math.max(1, filtered.filter(p => p.corpus === 'B').reduce((s, p) => s + cabMetricValue(p), 0));
+      const sumAllA = Math.max(1, basePool.filter(p => p.corpus === 'A').reduce((s, p) => s + cabMetricValue(p), 0));
+      const sumAllB = Math.max(1, basePool.filter(p => p.corpus === 'B').reduce((s, p) => s + cabMetricValue(p), 0));
       const isShare = cabState.scale === 'share';
 
       let maxVal = 1;
@@ -81849,7 +82233,7 @@ window.WMG=(()=>{
       const xMax = isShare ? Math.min(100, Math.ceil(maxVal / 10) * 10 || 100) : Math.max(5, Math.ceil(maxVal * 1.15 / 5) * 5);
 
       let out = `<title id="cabSvgTitle">Corpus A and B Poets by Country</title>
-        <desc id="cabSvgDesc">Horizontal grouped bar chart comparing Corpus A and Corpus B across countries.</desc>`;
+        <desc id="cabSvgDesc">Horizontal grouped bar chart comparing Corpus A and Corpus B across countries. Click bars to multi-select countries.</desc>`;
 
       for (let i = 0; i <= 5; i++) {
         const v = (xMax / 5) * i;
@@ -81860,8 +82244,10 @@ window.WMG=(()=>{
 
       rows.forEach((r, idx) => {
         const yTop = padT + idx * rowH;
-        const isSel = cabState.country === r.cname;
-        out += `<text x="${padL - 10}" y="${(yTop + rowH / 2 + 4).toFixed(1)}" text-anchor="end" fill="${isSel ? '#FBBF24' : '#F8FAFC'}" font-size="12" font-weight="${isSel ? '750' : '600'}">${escapeHtml(r.cname)}</text>`;
+        const isSel = cabState.countries.has(r.cname);
+        const dim = hasSel && !isSel;
+        const rowOpacity = dim ? '0.32' : '1';
+        out += `<text x="${padL - 10}" y="${(yTop + rowH / 2 + 4).toFixed(1)}" text-anchor="end" fill="${isSel ? '#FBBF24' : (dim ? '#64748B' : '#F8FAFC')}" font-size="12" font-weight="${isSel ? '750' : '600'}">${isSel ? '✓ ' : ''}${escapeHtml(r.cname)}</text>`;
         const bh = corpora.length === 2 ? 15 : 20;
         corpora.forEach((c, ci) => {
           const rawV = c === 'A' ? r.valA : r.valB;
@@ -81870,13 +82256,14 @@ window.WMG=(()=>{
           const bw = Math.max(0, (dispV / xMax) * plotW);
           const by = corpora.length === 2 ? (yTop + 5 + ci * (bh + 4)) : (yTop + 7);
           const fill = c === 'A' ? '#38BDF8' : '#F59E0B';
-          const tipHtml = `<strong>${escapeHtml(r.cname)} &bull; Corpus ${c}</strong><br/><strong>${rawV.toLocaleString()}</strong> ${unit} (${pctV.toFixed(1)}% of matching Corpus ${c})<br/><span style="color:#94A3B8">Click to filter to ${escapeHtml(r.cname)}</span>`;
-          out += `<rect class="cab-mark" tabindex="0" role="button" x="${padL}" y="${by.toFixed(1)}" width="${Math.max(rawV > 0 ? 3 : 0, bw).toFixed(1)}" height="${bh}" rx="3" fill="${fill}"
-            aria-label="${r.cname} Corpus ${c}: ${rawV} ${unit}"
+          const clickHint = isSel ? `Click to remove ${escapeHtml(r.cname)} from selection` : `Click to add ${escapeHtml(r.cname)} to multi-select`;
+          const tipHtml = `<strong>${escapeHtml(r.cname)} &bull; Corpus ${c}</strong><br/><strong>${rawV.toLocaleString()}</strong> ${unit} (${pctV.toFixed(1)}% of matching Corpus ${c})<br/><span style="color:#94A3B8">${clickHint}</span>`;
+          out += `<rect class="cab-mark" tabindex="0" role="button" x="${padL}" y="${by.toFixed(1)}" width="${Math.max(rawV > 0 ? 3 : 0, bw).toFixed(1)}" height="${bh}" rx="3" fill="${fill}" fill-opacity="${rowOpacity}" stroke="${isSel ? '#FEF08A' : 'none'}" stroke-width="${isSel ? '1.2' : '0'}"
+            aria-label="${r.cname} Corpus ${c}: ${rawV} ${unit}${isSel ? ' (selected)' : ''}"
             data-tip="${escapeHtml(tipHtml)}" data-click-country="${escapeHtml(r.cname)}"/>`;
           if (rawV > 0) {
             const txt = isShare ? `${pctV.toFixed(1)}% (${rawV.toLocaleString()})` : rawV.toLocaleString();
-            out += `<text x="${(padL + bw + 6).toFixed(1)}" y="${(by + bh - 3).toFixed(1)}" fill="${fill}" font-size="10.5" font-weight="650">${txt}</text>`;
+            out += `<text x="${(padL + bw + 6).toFixed(1)}" y="${(by + bh - 3).toFixed(1)}" fill="${fill}" fill-opacity="${rowOpacity}" font-size="10.5" font-weight="650">${txt}</text>`;
           }
         });
       });
@@ -81981,7 +82368,7 @@ window.WMG=(()=>{
             cabState.selectedKey = cabState.selectedKey === selKey ? null : selKey;
             renderCabAll();
           } else if (cCountry) {
-            setCabCountry(cabState.country === cCountry ? 'All' : cCountry);
+            toggleCabCountry(cCountry);
           } else if (cCorpus) {
             const cPeriod = node.getAttribute('data-click-period');
             const cSex = node.getAttribute('data-click-sex');
@@ -82044,7 +82431,10 @@ window.WMG=(()=>{
         if (cabState.period !== 'All') parts.push(cabState.period);
         if (cabState.sex !== 'All') parts.push(cabState.sex);
         if (cabState.canon !== 'All') parts.push(cabState.canon);
-        if (cabState.country !== 'All') parts.push(cabState.country);
+        if (cabState.countries.size > 0) {
+          const cs = Array.from(cabState.countries);
+          parts.push(cs.length <= 3 ? cs.join(' + ') : `${cs.slice(0, 2).join(' + ')} +${cs.length - 2}`);
+        }
         titleEl.textContent = parts.length ? parts.join(' · ') : 'All Corpus A & B Poets';
       }
       if (subEl) {
@@ -82110,6 +82500,496 @@ window.WMG=(()=>{
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
     /* END CORPUS_AB_POETS SCRIPT */
+
+    /* BEGIN CORPUS_AB_NEFF SCRIPT */
+    const CORPUS_AB_NEFF_DATA = {"periods":["1798–1839","1840–1869","1870–1899","1900–1929"],"overallKey":"Overall","corpora":[{"key":"A","label":"Corpus A","short":"Corpus A","color":"#38BDF8","stroke":"#BAE6FD"},{"key":"B","label":"Corpus B","short":"Corpus B","color":"#F59E0B","stroke":"#FDE68A"},{"key":"Combined","label":"Combined (A + B)","short":"Combined","color":"#10B981","stroke":"#A7F3D0"}],"gateNeff":8.0,"gateMaxSharePct":30.0,"cells":{"A":{"1798–1839":{"corpus":"A","period":"1798–1839","poems":1650,"authors":15,"books":21,"hhi":0.22724,"neff":4.4,"neffShannon":6.6,"evennessPct":29.3,"topAuthor":"Felicia Hemans","topPoems":678,"topSharePct":41.1,"gatePass":false,"topContributors":[{"author":"Felicia Hemans","poems":678,"sharePct":41.1,"cumSharePct":41.1,"books":1,"source":"A"},{"author":"Percy Bysshe Shelley","poems":300,"sharePct":18.2,"cumSharePct":59.3,"books":1,"source":"A"},{"author":"Thomas Hood","poems":166,"sharePct":10.1,"cumSharePct":69.3,"books":1,"source":"A"},{"author":"William Cullen Bryant","poems":131,"sharePct":7.9,"cumSharePct":77.3,"books":1,"source":"A"},{"author":"William Wordsworth","poems":105,"sharePct":6.4,"cumSharePct":83.6,"books":2,"source":"A"},{"author":"John Greenleaf Whittier","poems":81,"sharePct":4.9,"cumSharePct":88.5,"books":2,"source":"A"},{"author":"Henry Wadsworth Longfellow","poems":58,"sharePct":3.5,"cumSharePct":92.1,"books":1,"source":"A"},{"author":"John Keats","poems":33,"sharePct":2.0,"cumSharePct":94.1,"books":3,"source":"A"},{"author":"Edgar Allan Poe","poems":29,"sharePct":1.8,"cumSharePct":95.8,"books":1,"source":"A"},{"author":"William Wordsworth & Samuel Taylor Coleridge","poems":23,"sharePct":1.4,"cumSharePct":97.2,"books":1,"source":"A"},{"author":"Mary Robinson","poems":22,"sharePct":1.3,"cumSharePct":98.5,"books":1,"source":"A"},{"author":"Joseph Rodman Drake","poems":19,"sharePct":1.2,"cumSharePct":99.7,"books":1,"source":"A"}]},"1840–1869":{"corpus":"A","period":"1840–1869","poems":2783,"authors":21,"books":31,"hhi":0.24332,"neff":4.11,"neffShannon":7.6,"evennessPct":19.6,"topAuthor":"Emily Dickinson","topPoems":1276,"topSharePct":45.8,"gatePass":false,"topContributors":[{"author":"Emily Dickinson","poems":1276,"sharePct":45.8,"cumSharePct":45.8,"books":1,"source":"A"},{"author":"Walt Whitman","poems":353,"sharePct":12.7,"cumSharePct":58.5,"books":2,"source":"A"},{"author":"Henry Wadsworth Longfellow","poems":210,"sharePct":7.5,"cumSharePct":66.1,"books":1,"source":"A"},{"author":"George Meredith","poems":158,"sharePct":5.7,"cumSharePct":71.8,"books":2,"source":"A"},{"author":"Christina Rossetti","poems":137,"sharePct":4.9,"cumSharePct":76.7,"books":1,"source":"A"},{"author":"John Greenleaf Whittier","poems":120,"sharePct":4.3,"cumSharePct":81.0,"books":2,"source":"A"},{"author":"Charlotte, Emily & Anne Brontë","poems":85,"sharePct":3.1,"cumSharePct":84.0,"books":1,"source":"A"},{"author":"Henry Timrod","poems":82,"sharePct":2.9,"cumSharePct":87.0,"books":1,"source":"A"},{"author":"Algernon Charles Swinburne","poems":62,"sharePct":2.2,"cumSharePct":89.2,"books":1,"source":"A"},{"author":"Robert Browning","poems":55,"sharePct":2.0,"cumSharePct":91.2,"books":3,"source":"A"},{"author":"Henry David Thoreau","poems":49,"sharePct":1.8,"cumSharePct":93.0,"books":1,"source":"A"},{"author":"Elizabeth Barrett Browning","poems":45,"sharePct":1.6,"cumSharePct":94.6,"books":2,"source":"A"}]},"1870–1899":{"corpus":"A","period":"1870–1899","poems":3666,"authors":36,"books":51,"hhi":0.05763,"neff":17.35,"neffShannon":22.98,"evennessPct":48.2,"topAuthor":"Emily Dickinson","topPoems":499,"topSharePct":13.6,"gatePass":true,"topContributors":[{"author":"Emily Dickinson","poems":499,"sharePct":13.6,"cumSharePct":13.6,"books":1,"source":"A"},{"author":"Edward Lear","poems":338,"sharePct":9.2,"cumSharePct":22.8,"books":1,"source":"A"},{"author":"Robert Louis Stevenson","poems":332,"sharePct":9.1,"cumSharePct":31.9,"books":6,"source":"A"},{"author":"Paul Laurence Dunbar","poems":241,"sharePct":6.6,"cumSharePct":38.5,"books":1,"source":"A"},{"author":"Julia C. R. Dorr","poems":210,"sharePct":5.7,"cumSharePct":44.2,"books":1,"source":"A"},{"author":"Henry Wadsworth Longfellow","poems":178,"sharePct":4.9,"cumSharePct":49.0,"books":1,"source":"A"},{"author":"Ella Wheeler Wilcox","poems":162,"sharePct":4.4,"cumSharePct":53.5,"books":2,"source":"A"},{"author":"William Ernest Henley","poems":130,"sharePct":3.5,"cumSharePct":57.0,"books":1,"source":"A"},{"author":"Christina Rossetti","poems":126,"sharePct":3.4,"cumSharePct":60.4,"books":1,"source":"A"},{"author":"Rudyard Kipling","poems":102,"sharePct":2.8,"cumSharePct":63.2,"books":4,"source":"A"},{"author":"Dante Gabriel Rossetti","poems":96,"sharePct":2.6,"cumSharePct":65.8,"books":1,"source":"A"},{"author":"Stephen Crane","poems":96,"sharePct":2.6,"cumSharePct":68.5,"books":2,"source":"A"}]},"1900–1929":{"corpus":"A","period":"1900–1929","poems":4024,"authors":41,"books":83,"hhi":0.05153,"neff":19.41,"neffShannon":27.0,"evennessPct":47.3,"topAuthor":"Edgar Lee Masters","topPoems":521,"topSharePct":12.9,"gatePass":true,"topContributors":[{"author":"Edgar Lee Masters","poems":521,"sharePct":12.9,"cumSharePct":12.9,"books":7,"source":"A"},{"author":"Sara Teasdale","poems":398,"sharePct":9.9,"cumSharePct":22.8,"books":5,"source":"A"},{"author":"Rudyard Kipling","poems":298,"sharePct":7.4,"cumSharePct":30.2,"books":4,"source":"A"},{"author":"Thomas Hardy","poems":204,"sharePct":5.1,"cumSharePct":35.3,"books":2,"source":"A"},{"author":"Paul Laurence Dunbar","poems":192,"sharePct":4.8,"cumSharePct":40.1,"books":1,"source":"A"},{"author":"D. H. Lawrence","poems":168,"sharePct":4.2,"cumSharePct":44.3,"books":3,"source":"A"},{"author":"W. B. Yeats","poems":165,"sharePct":4.1,"cumSharePct":48.4,"books":6,"source":"A"},{"author":"Edna St. Vincent Millay","poems":161,"sharePct":4.0,"cumSharePct":52.4,"books":4,"source":"A"},{"author":"Amy Lowell","poems":153,"sharePct":3.8,"cumSharePct":56.2,"books":3,"source":"A"},{"author":"Robert Frost","poems":124,"sharePct":3.1,"cumSharePct":59.2,"books":4,"source":"A"},{"author":"Countee Cullen","poems":120,"sharePct":3.0,"cumSharePct":62.2,"books":2,"source":"A"},{"author":"Edwin Arlington Robinson","poems":115,"sharePct":2.9,"cumSharePct":65.1,"books":5,"source":"A"}]},"Overall":{"corpus":"A","period":"Overall","poems":12123,"authors":89,"books":166,"hhi":0.03987,"neff":25.08,"neffShannon":46.05,"evennessPct":28.2,"topAuthor":"Emily Dickinson","topPoems":1775,"topSharePct":14.6,"gatePass":true,"topContributors":[{"author":"Emily Dickinson","poems":1775,"sharePct":14.6,"cumSharePct":14.6,"books":1,"source":"A"},{"author":"Felicia Hemans","poems":678,"sharePct":5.6,"cumSharePct":20.2,"books":1,"source":"A"},{"author":"Edgar Lee Masters","poems":521,"sharePct":4.3,"cumSharePct":24.5,"books":7,"source":"A"},{"author":"Henry Wadsworth Longfellow","poems":446,"sharePct":3.7,"cumSharePct":28.2,"books":1,"source":"A"},{"author":"Paul Laurence Dunbar","poems":433,"sharePct":3.6,"cumSharePct":31.8,"books":1,"source":"A"},{"author":"Walt Whitman","poems":425,"sharePct":3.5,"cumSharePct":35.3,"books":2,"source":"A"},{"author":"Rudyard Kipling","poems":400,"sharePct":3.3,"cumSharePct":38.6,"books":6,"source":"A"},{"author":"Sara Teasdale","poems":398,"sharePct":3.3,"cumSharePct":41.9,"books":5,"source":"A"},{"author":"Edward Lear","poems":338,"sharePct":2.8,"cumSharePct":44.7,"books":1,"source":"A"},{"author":"Robert Louis Stevenson","poems":333,"sharePct":2.7,"cumSharePct":47.4,"books":6,"source":"A"},{"author":"Percy Bysshe Shelley","poems":301,"sharePct":2.5,"cumSharePct":49.9,"books":1,"source":"A"},{"author":"Christina Rossetti","poems":263,"sharePct":2.2,"cumSharePct":52.1,"books":2,"source":"A"}]}},"B":{"1798–1839":{"corpus":"B","period":"1798–1839","poems":2063,"authors":21,"books":25,"hhi":0.23605,"neff":4.24,"neffShannon":8.21,"evennessPct":20.2,"topAuthor":"Thomas Moore","topPoems":933,"topSharePct":45.2,"gatePass":false,"topContributors":[{"author":"Thomas Moore","poems":933,"sharePct":45.2,"cumSharePct":45.2,"books":1,"source":"B"},{"author":"William Wordsworth","poems":282,"sharePct":13.7,"cumSharePct":58.9,"books":1,"source":"B"},{"author":"Winthrop Mackworth Praed","poems":93,"sharePct":4.5,"cumSharePct":63.4,"books":1,"source":"B"},{"author":"Robert Bloomfield","poems":92,"sharePct":4.5,"cumSharePct":67.9,"books":3,"source":"B"},{"author":"George Crabbe","poems":89,"sharePct":4.3,"cumSharePct":72.2,"books":3,"source":"B"},{"author":"Thomas Campbell","poems":86,"sharePct":4.2,"cumSharePct":76.3,"books":1,"source":"B"},{"author":"Samuel Taylor Coleridge","poems":70,"sharePct":3.4,"cumSharePct":79.7,"books":1,"source":"B"},{"author":"John Keble","poems":67,"sharePct":3.2,"cumSharePct":83.0,"books":1,"source":"B"},{"author":"John Clare","poems":50,"sharePct":2.4,"cumSharePct":85.4,"books":1,"source":"B"},{"author":"Samuel Rogers","poems":49,"sharePct":2.4,"cumSharePct":87.8,"books":1,"source":"B"},{"author":"Ann Taylor and Jane Taylor","poems":42,"sharePct":2.0,"cumSharePct":89.8,"books":1,"source":"B"},{"author":"Nathaniel Parker Willis","poems":40,"sharePct":1.9,"cumSharePct":91.8,"books":1,"source":"B"}]},"1840–1869":{"corpus":"B","period":"1840–1869","poems":2887,"authors":29,"books":32,"hhi":0.0672,"neff":14.88,"neffShannon":19.81,"evennessPct":51.3,"topAuthor":"William Barnes","topPoems":428,"topSharePct":14.8,"gatePass":true,"topContributors":[{"author":"William Barnes","poems":428,"sharePct":14.8,"cumSharePct":14.8,"books":1,"source":"B"},{"author":"James Russell Lowell","poems":360,"sharePct":12.5,"cumSharePct":27.3,"books":1,"source":"B"},{"author":"Ralph Waldo Emerson","poems":218,"sharePct":7.6,"cumSharePct":34.8,"books":1,"source":"B"},{"author":"Arthur Hugh Clough","poems":177,"sharePct":6.1,"cumSharePct":41.0,"books":1,"source":"B"},{"author":"Jean Ingelow","poems":171,"sharePct":5.9,"cumSharePct":46.9,"books":2,"source":"B"},{"author":"Alexander Smith","poems":151,"sharePct":5.2,"cumSharePct":52.1,"books":1,"source":"B"},{"author":"James Avis Bartley","poems":143,"sharePct":5.0,"cumSharePct":57.1,"books":1,"source":"B"},{"author":"Hannah Flagg Gould","poems":129,"sharePct":4.5,"cumSharePct":61.6,"books":2,"source":"B"},{"author":"Adelaide Anne Procter","poems":115,"sharePct":4.0,"cumSharePct":65.5,"books":2,"source":"B"},{"author":"Henry S. Leigh","poems":114,"sharePct":3.9,"cumSharePct":69.5,"books":1,"source":"B"},{"author":"William Makepeace Thackeray","poems":92,"sharePct":3.2,"cumSharePct":72.7,"books":1,"source":"B"},{"author":"Lady Wilde (Jane Francesca Wilde)","poems":86,"sharePct":3.0,"cumSharePct":75.6,"books":1,"source":"B"}]},"1870–1899":{"corpus":"B","period":"1870–1899","poems":3475,"authors":47,"books":52,"hhi":0.03114,"neff":32.12,"neffShannon":37.66,"evennessPct":68.3,"topAuthor":"Henry Kendall","topPoems":241,"topSharePct":6.9,"gatePass":true,"topContributors":[{"author":"Henry Kendall","poems":241,"sharePct":6.9,"cumSharePct":6.9,"books":1,"source":"B"},{"author":"James McIntyre","poems":195,"sharePct":5.6,"cumSharePct":12.5,"books":1,"source":"B"},{"author":"Edward Dowden","poems":174,"sharePct":5.0,"cumSharePct":17.6,"books":1,"source":"B"},{"author":"E. Nesbit","poems":149,"sharePct":4.3,"cumSharePct":21.8,"books":2,"source":"B"},{"author":"Denis Florence MacCarthy","poems":140,"sharePct":4.0,"cumSharePct":25.9,"books":1,"source":"B"},{"author":"Charlotte Perkins Gilman","poems":137,"sharePct":3.9,"cumSharePct":29.8,"books":1,"source":"B"},{"author":"Jean Blewett","poems":133,"sharePct":3.8,"cumSharePct":33.6,"books":1,"source":"B"},{"author":"Mrs. J. C. Yule (Pamela S. Vining Yule)","poems":128,"sharePct":3.7,"cumSharePct":37.3,"books":1,"source":"B"},{"author":"William Watson","poems":119,"sharePct":3.4,"cumSharePct":40.7,"books":1,"source":"B"},{"author":"Madison Cawein","poems":114,"sharePct":3.3,"cumSharePct":44.0,"books":2,"source":"B"},{"author":"Susan Coolidge (Sarah Chauncey Woolsey)","poems":104,"sharePct":3.0,"cumSharePct":47.0,"books":1,"source":"B"},{"author":"Amy Levy","poems":97,"sharePct":2.8,"cumSharePct":49.8,"books":2,"source":"B"}]},"1900–1929":{"corpus":"B","period":"1900–1929","poems":1558,"authors":29,"books":29,"hhi":0.04939,"neff":20.25,"neffShannon":24.04,"evennessPct":69.8,"topAuthor":"Perry Honce McGee","topPoems":152,"topSharePct":9.8,"gatePass":true,"topContributors":[{"author":"Perry Honce McGee","poems":152,"sharePct":9.8,"cumSharePct":9.8,"books":1,"source":"B"},{"author":"Walter de la Mare","poems":145,"sharePct":9.3,"cumSharePct":19.1,"books":1,"source":"B"},{"author":"Francis Ledwidge","poems":126,"sharePct":8.1,"cumSharePct":27.2,"books":1,"source":"B"},{"author":"Henry Newbolt","poems":79,"sharePct":5.1,"cumSharePct":32.2,"books":1,"source":"B"},{"author":"Edith Matilda Thomas","poems":79,"sharePct":5.1,"cumSharePct":37.3,"books":1,"source":"B"},{"author":"Helen Hay Whitney","poems":78,"sharePct":5.0,"cumSharePct":42.3,"books":1,"source":"B"},{"author":"Norah M. Holland","poems":75,"sharePct":4.8,"cumSharePct":47.1,"books":1,"source":"B"},{"author":"Don Marquis","poems":72,"sharePct":4.6,"cumSharePct":51.7,"books":1,"source":"B"},{"author":"James Elroy Flecker","poems":61,"sharePct":3.9,"cumSharePct":55.6,"books":1,"source":"B"},{"author":"Louis Untermeyer","poems":55,"sharePct":3.5,"cumSharePct":59.2,"books":1,"source":"B"},{"author":"Frank Oliver Call","poems":51,"sharePct":3.3,"cumSharePct":62.5,"books":1,"source":"B"},{"author":"Elliott Blaine Henderson","poems":51,"sharePct":3.3,"cumSharePct":65.7,"books":1,"source":"B"}]},"Overall":{"corpus":"B","period":"Overall","poems":9983,"authors":121,"books":134,"hhi":0.02084,"neff":47.99,"neffShannon":79.93,"evennessPct":39.7,"topAuthor":"Thomas Moore","topPoems":933,"topSharePct":9.3,"gatePass":true,"topContributors":[{"author":"Thomas Moore","poems":933,"sharePct":9.3,"cumSharePct":9.3,"books":1,"source":"B"},{"author":"William Barnes","poems":428,"sharePct":4.3,"cumSharePct":13.6,"books":1,"source":"B"},{"author":"James Russell Lowell","poems":360,"sharePct":3.6,"cumSharePct":17.2,"books":1,"source":"B"},{"author":"William Wordsworth","poems":299,"sharePct":3.0,"cumSharePct":20.2,"books":1,"source":"B"},{"author":"Henry Kendall","poems":241,"sharePct":2.4,"cumSharePct":22.6,"books":1,"source":"B"},{"author":"Ralph Waldo Emerson","poems":219,"sharePct":2.2,"cumSharePct":24.8,"books":1,"source":"B"},{"author":"James McIntyre","poems":195,"sharePct":2.0,"cumSharePct":26.8,"books":1,"source":"B"},{"author":"Arthur Hugh Clough","poems":177,"sharePct":1.8,"cumSharePct":28.6,"books":1,"source":"B"},{"author":"Edward Dowden","poems":174,"sharePct":1.7,"cumSharePct":30.3,"books":1,"source":"B"},{"author":"Jean Ingelow","poems":171,"sharePct":1.7,"cumSharePct":32.0,"books":2,"source":"B"},{"author":"Perry Honce McGee","poems":152,"sharePct":1.5,"cumSharePct":33.5,"books":1,"source":"B"},{"author":"Alexander Smith","poems":151,"sharePct":1.5,"cumSharePct":35.1,"books":1,"source":"B"}]}},"Combined":{"1798–1839":{"corpus":"Combined","period":"1798–1839","poems":3713,"authors":34,"books":46,"hhi":0.12218,"neff":8.18,"neffShannon":13.91,"evennessPct":24.1,"topAuthor":"Thomas Moore","topPoems":934,"topSharePct":25.2,"gatePass":true,"topContributors":[{"author":"Thomas Moore","poems":934,"sharePct":25.2,"cumSharePct":25.2,"books":2,"source":"A+B"},{"author":"Felicia Hemans","poems":678,"sharePct":18.3,"cumSharePct":43.4,"books":1,"source":"A"},{"author":"William Wordsworth","poems":387,"sharePct":10.4,"cumSharePct":53.8,"books":3,"source":"A+B"},{"author":"Percy Bysshe Shelley","poems":300,"sharePct":8.1,"cumSharePct":61.9,"books":1,"source":"A"},{"author":"Thomas Hood","poems":166,"sharePct":4.5,"cumSharePct":66.4,"books":1,"source":"A"},{"author":"William Cullen Bryant","poems":131,"sharePct":3.5,"cumSharePct":69.9,"books":1,"source":"A"},{"author":"Winthrop Mackworth Praed","poems":93,"sharePct":2.5,"cumSharePct":72.4,"books":1,"source":"B"},{"author":"Robert Bloomfield","poems":92,"sharePct":2.5,"cumSharePct":74.9,"books":3,"source":"B"},{"author":"George Crabbe","poems":89,"sharePct":2.4,"cumSharePct":77.3,"books":3,"source":"B"},{"author":"Thomas Campbell","poems":86,"sharePct":2.3,"cumSharePct":79.6,"books":1,"source":"B"},{"author":"John Greenleaf Whittier","poems":81,"sharePct":2.2,"cumSharePct":81.8,"books":2,"source":"A"},{"author":"Samuel Taylor Coleridge","poems":70,"sharePct":1.9,"cumSharePct":83.7,"books":1,"source":"B"}]},"1840–1869":{"corpus":"Combined","period":"1840–1869","poems":5670,"authors":50,"books":63,"hhi":0.07604,"neff":13.15,"neffShannon":24.76,"evennessPct":26.3,"topAuthor":"Emily Dickinson","topPoems":1276,"topSharePct":22.5,"gatePass":true,"topContributors":[{"author":"Emily Dickinson","poems":1276,"sharePct":22.5,"cumSharePct":22.5,"books":1,"source":"A"},{"author":"William Barnes","poems":428,"sharePct":7.5,"cumSharePct":30.1,"books":1,"source":"B"},{"author":"James Russell Lowell","poems":360,"sharePct":6.3,"cumSharePct":36.4,"books":1,"source":"B"},{"author":"Walt Whitman","poems":353,"sharePct":6.2,"cumSharePct":42.6,"books":2,"source":"A"},{"author":"Ralph Waldo Emerson","poems":218,"sharePct":3.8,"cumSharePct":46.5,"books":1,"source":"B"},{"author":"Henry Wadsworth Longfellow","poems":210,"sharePct":3.7,"cumSharePct":50.2,"books":1,"source":"A"},{"author":"Arthur Hugh Clough","poems":177,"sharePct":3.1,"cumSharePct":53.3,"books":1,"source":"B"},{"author":"Jean Ingelow","poems":171,"sharePct":3.0,"cumSharePct":56.3,"books":2,"source":"B"},{"author":"George Meredith","poems":158,"sharePct":2.8,"cumSharePct":59.1,"books":2,"source":"A"},{"author":"Alexander Smith","poems":151,"sharePct":2.7,"cumSharePct":61.8,"books":1,"source":"B"},{"author":"James Avis Bartley","poems":143,"sharePct":2.5,"cumSharePct":64.3,"books":1,"source":"B"},{"author":"Christina Rossetti","poems":137,"sharePct":2.4,"cumSharePct":66.7,"books":1,"source":"A"}]},"1870–1899":{"corpus":"Combined","period":"1870–1899","poems":7141,"authors":83,"books":103,"hhi":0.02256,"neff":44.32,"neffShannon":58.43,"evennessPct":53.4,"topAuthor":"Emily Dickinson","topPoems":499,"topSharePct":7.0,"gatePass":true,"topContributors":[{"author":"Emily Dickinson","poems":499,"sharePct":7.0,"cumSharePct":7.0,"books":1,"source":"A"},{"author":"Edward Lear","poems":338,"sharePct":4.7,"cumSharePct":11.7,"books":1,"source":"A"},{"author":"Robert Louis Stevenson","poems":332,"sharePct":4.6,"cumSharePct":16.4,"books":6,"source":"A"},{"author":"Henry Kendall","poems":241,"sharePct":3.4,"cumSharePct":19.7,"books":1,"source":"B"},{"author":"Paul Laurence Dunbar","poems":241,"sharePct":3.4,"cumSharePct":23.1,"books":1,"source":"A"},{"author":"Julia C. R. Dorr","poems":210,"sharePct":2.9,"cumSharePct":26.1,"books":1,"source":"A"},{"author":"James McIntyre","poems":195,"sharePct":2.7,"cumSharePct":28.8,"books":1,"source":"B"},{"author":"Henry Wadsworth Longfellow","poems":178,"sharePct":2.5,"cumSharePct":31.3,"books":1,"source":"A"},{"author":"Edward Dowden","poems":174,"sharePct":2.4,"cumSharePct":33.7,"books":1,"source":"B"},{"author":"Ella Wheeler Wilcox","poems":162,"sharePct":2.3,"cumSharePct":36.0,"books":2,"source":"A"},{"author":"E. Nesbit","poems":149,"sharePct":2.1,"cumSharePct":38.1,"books":2,"source":"B"},{"author":"Denis Florence MacCarthy","poems":140,"sharePct":2.0,"cumSharePct":40.0,"books":1,"source":"B"}]},"1900–1929":{"corpus":"Combined","period":"1900–1929","poems":5582,"authors":70,"books":112,"hhi":0.03063,"neff":32.65,"neffShannon":47.25,"evennessPct":46.6,"topAuthor":"Edgar Lee Masters","topPoems":521,"topSharePct":9.3,"gatePass":true,"topContributors":[{"author":"Edgar Lee Masters","poems":521,"sharePct":9.3,"cumSharePct":9.3,"books":7,"source":"A"},{"author":"Sara Teasdale","poems":398,"sharePct":7.1,"cumSharePct":16.5,"books":5,"source":"A"},{"author":"Rudyard Kipling","poems":298,"sharePct":5.3,"cumSharePct":21.8,"books":4,"source":"A"},{"author":"Thomas Hardy","poems":204,"sharePct":3.7,"cumSharePct":25.5,"books":2,"source":"A"},{"author":"Paul Laurence Dunbar","poems":192,"sharePct":3.4,"cumSharePct":28.9,"books":1,"source":"A"},{"author":"D. H. Lawrence","poems":168,"sharePct":3.0,"cumSharePct":31.9,"books":3,"source":"A"},{"author":"W. B. Yeats","poems":165,"sharePct":3.0,"cumSharePct":34.9,"books":6,"source":"A"},{"author":"Edna St. Vincent Millay","poems":161,"sharePct":2.9,"cumSharePct":37.7,"books":4,"source":"A"},{"author":"Amy Lowell","poems":153,"sharePct":2.7,"cumSharePct":40.5,"books":3,"source":"A"},{"author":"Perry Honce McGee","poems":152,"sharePct":2.7,"cumSharePct":43.2,"books":1,"source":"B"},{"author":"Walter de la Mare","poems":145,"sharePct":2.6,"cumSharePct":45.8,"books":1,"source":"B"},{"author":"Francis Ledwidge","poems":126,"sharePct":2.3,"cumSharePct":48.1,"books":1,"source":"B"}]},"Overall":{"corpus":"Combined","period":"Overall","poems":22106,"authors":208,"books":300,"hhi":0.01637,"neff":61.08,"neffShannon":116.32,"evennessPct":29.4,"topAuthor":"Emily Dickinson","topPoems":1775,"topSharePct":8.0,"gatePass":true,"topContributors":[{"author":"Emily Dickinson","poems":1775,"sharePct":8.0,"cumSharePct":8.0,"books":1,"source":"A"},{"author":"Thomas Moore","poems":934,"sharePct":4.2,"cumSharePct":12.3,"books":2,"source":"A+B"},{"author":"Felicia Hemans","poems":678,"sharePct":3.1,"cumSharePct":15.3,"books":1,"source":"A"},{"author":"Edgar Lee Masters","poems":521,"sharePct":2.4,"cumSharePct":17.7,"books":7,"source":"A"},{"author":"Henry Wadsworth Longfellow","poems":446,"sharePct":2.0,"cumSharePct":19.7,"books":1,"source":"A"},{"author":"Paul Laurence Dunbar","poems":433,"sharePct":2.0,"cumSharePct":21.7,"books":1,"source":"A"},{"author":"William Barnes","poems":428,"sharePct":1.9,"cumSharePct":23.6,"books":1,"source":"B"},{"author":"Walt Whitman","poems":425,"sharePct":1.9,"cumSharePct":25.5,"books":2,"source":"A"},{"author":"William Wordsworth","poems":404,"sharePct":1.8,"cumSharePct":27.3,"books":3,"source":"A+B"},{"author":"Rudyard Kipling","poems":400,"sharePct":1.8,"cumSharePct":29.2,"books":6,"source":"A"},{"author":"Sara Teasdale","poems":398,"sharePct":1.8,"cumSharePct":31.0,"books":5,"source":"A"},{"author":"James Russell Lowell","poems":360,"sharePct":1.6,"cumSharePct":32.6,"books":1,"source":"B"}]}}}};
+    let neffInitialized = false;
+    const neffState = {
+      metric: 'neff',          // 'neff' | 'neffShannon' | 'topSharePct' | 'evennessPct'
+      scope: 'with_overall',   // 'with_overall' | 'periods_only'
+      corpora: new Set(['A', 'B', 'Combined']),
+      showGate: true,
+      selectedCorpus: 'Combined',
+      selectedPeriod: '1798–1839',
+    };
+
+    const NEFF_METRIC_META = {
+      neff: {
+        label: 'Effective Authors N_eff (1/HHI)',
+        short: 'N_eff (1/HHI)',
+        unit: '',
+        fmt: (v) => v.toFixed(2),
+        gateVal: 8.0,
+        gateLabel: 'R2.3 Gate: N_eff ≥ 8.0',
+      },
+      neffShannon: {
+        label: 'Shannon Effective Authors exp(H)',
+        short: 'N_eff (exp H)',
+        unit: '',
+        fmt: (v) => v.toFixed(2),
+        gateVal: null,
+        gateLabel: '',
+      },
+      topSharePct: {
+        label: 'Leading Author Poem Share (%)',
+        short: 'Top Author %',
+        unit: '%',
+        fmt: (v) => v.toFixed(1) + '%',
+        gateVal: 30.0,
+        gateLabel: 'R2.3 Ceiling: Top Share ≤ 30%',
+      },
+      evennessPct: {
+        label: 'Author Evenness (N_eff / Authors %)',
+        short: 'Evenness %',
+        unit: '%',
+        fmt: (v) => v.toFixed(1) + '%',
+        gateVal: null,
+        gateLabel: '',
+      },
+    };
+
+    function initCorpusAbNeffPlot() {
+      if (!neffInitialized) {
+        neffInitialized = true;
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') hideNeffTooltip();
+        });
+      }
+      renderNeffAll();
+    }
+
+    function setNeffMetric(metric) {
+      neffState.metric = metric;
+      syncNeffControls();
+      renderNeffAll();
+    }
+
+    function setNeffScope(scope) {
+      neffState.scope = scope;
+      if (scope === 'periods_only' && neffState.selectedPeriod === CORPUS_AB_NEFF_DATA.overallKey) {
+        neffState.selectedPeriod = CORPUS_AB_NEFF_DATA.periods[0];
+      }
+      syncNeffControls();
+      renderNeffAll();
+    }
+
+    function toggleNeffCorpus(cKey) {
+      if (neffState.corpora.has(cKey)) {
+        if (neffState.corpora.size === 1) return; // keep at least one corpus visible
+        neffState.corpora.delete(cKey);
+      } else {
+        neffState.corpora.add(cKey);
+      }
+      if (!neffState.corpora.has(neffState.selectedCorpus)) {
+        neffState.selectedCorpus = Array.from(neffState.corpora)[0];
+      }
+      syncNeffControls();
+      renderNeffAll();
+    }
+
+    function toggleNeffGate() {
+      neffState.showGate = !neffState.showGate;
+      syncNeffControls();
+      renderNeffAll();
+    }
+
+    function selectNeffCell(cKey, pKey) {
+      neffState.selectedCorpus = cKey;
+      neffState.selectedPeriod = pKey;
+      if (!neffState.corpora.has(cKey)) {
+        neffState.corpora.add(cKey);
+        syncNeffControls();
+      }
+      if (pKey === CORPUS_AB_NEFF_DATA.overallKey && neffState.scope === 'periods_only') {
+        neffState.scope = 'with_overall';
+        syncNeffControls();
+      }
+      renderNeffAll();
+    }
+
+    function resetNeffControls() {
+      neffState.metric = 'neff';
+      neffState.scope = 'with_overall';
+      neffState.corpora = new Set(['A', 'B', 'Combined']);
+      neffState.showGate = true;
+      neffState.selectedCorpus = 'Combined';
+      neffState.selectedPeriod = '1798–1839';
+      syncNeffControls();
+      renderNeffAll();
+    }
+
+    function syncNeffControls() {
+      document.querySelectorAll('#panel-corpus_ab_neff [data-neff-metric]').forEach(b => {
+        const active = b.dataset.neffMetric === neffState.metric;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      document.querySelectorAll('#panel-corpus_ab_neff [data-neff-scope]').forEach(b => {
+        const active = b.dataset.neffScope === neffState.scope;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      document.querySelectorAll('#panel-corpus_ab_neff [data-neff-corpus]').forEach(b => {
+        const active = neffState.corpora.has(b.dataset.neffCorpus);
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      const gateBtn = document.getElementById('neffGateBtn');
+      if (gateBtn) {
+        gateBtn.classList.toggle('active', neffState.showGate);
+        gateBtn.setAttribute('aria-pressed', String(neffState.showGate));
+      }
+    }
+
+    function showNeffTooltip(evt, htmlContent) {
+      const tip = document.getElementById('neffTooltip');
+      const stage = document.getElementById('neffChartStage');
+      if (!tip || !stage) return;
+      tip.innerHTML = htmlContent;
+      tip.hidden = false;
+      const rect = stage.getBoundingClientRect();
+      const x = (evt && evt.clientX ? evt.clientX - rect.left : rect.width * 0.5) + 14;
+      const y = (evt && evt.clientY ? evt.clientY - rect.top : rect.height * 0.35) - 10;
+      const maxX = Math.max(8, rect.width - 320);
+      const maxY = Math.max(8, rect.height - 165);
+      tip.style.left = Math.min(Math.max(8, x), maxX) + 'px';
+      tip.style.top = Math.min(Math.max(8, y), maxY) + 'px';
+    }
+
+    function hideNeffTooltip() {
+      const tip = document.getElementById('neffTooltip');
+      if (tip) tip.hidden = true;
+    }
+
+    function renderNeffKpis() {
+      const el = document.getElementById('neffKpiStrip');
+      if (!el) return;
+      const cells = CORPUS_AB_NEFF_DATA.cells;
+      const ovA = cells.A.Overall;
+      const ovB = cells.B.Overall;
+      const ovC = cells.Combined.Overall;
+      const liftOv = ovA.neff > 0 ? (ovC.neff / ovA.neff) : 0;
+
+      const cards = [
+        {
+          lbl: 'Combined Overall N_eff',
+          val: `${ovC.neff.toFixed(2)}`,
+          sub: `A: ${ovA.neff.toFixed(2)} &bull; B: ${ovB.neff.toFixed(2)} (<span class="neff-pass">${liftOv.toFixed(2)}&times; vs A</span>)`,
+        },
+      ];
+
+      CORPUS_AB_NEFF_DATA.periods.forEach(pid => {
+        const cA = cells.A[pid];
+        const cC = cells.Combined[pid];
+        const pctGain = cA.neff > 0 ? ((cC.neff - cA.neff) / cA.neff * 100) : 0;
+        const gateHtml = cC.gatePass
+          ? '<span class="neff-pass">Gate PASS</span>'
+          : '<span class="neff-warn">Below gate</span>';
+        cards.push({
+          lbl: `${pid} (A &rarr; A+B)`,
+          val: `${cA.neff.toFixed(2)} &rarr; ${cC.neff.toFixed(2)}`,
+          sub: `+${pctGain.toFixed(0)}% &bull; Top: ${cC.topSharePct.toFixed(1)}% &bull; ${gateHtml}`,
+        });
+      });
+
+      el.innerHTML = cards.map(c => `
+        <div class="neff-kpi">
+          <div class="neff-kpi-lbl">${c.lbl}</div>
+          <div class="neff-kpi-val">${c.val}</div>
+          <div class="neff-kpi-sub">${c.sub}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderNeffLegend() {
+      const el = document.getElementById('neffLegend');
+      if (!el) return;
+      const meta = NEFF_METRIC_META[neffState.metric];
+      const items = CORPUS_AB_NEFF_DATA.corpora.map(c => {
+        const on = neffState.corpora.has(c.key);
+        const ov = CORPUS_AB_NEFF_DATA.cells[c.key].Overall;
+        return `<button type="button" class="neff-leg-item${on ? '' : ' dimmed'}" onclick="toggleNeffCorpus('${c.key}')">
+          <span class="neff-swatch" style="background:${c.color};border:1px solid ${c.stroke};"></span>
+          ${c.label} (${ov.authors} poets, ${ov.poems.toLocaleString()} poems)
+        </button>`;
+      }).join('');
+      const gateNote = (neffState.showGate && meta.gateVal !== null)
+        ? `<span style="font-size:11px;color:#F472B6;margin-left:auto;font-weight:600;">--- ${meta.gateLabel}</span>`
+        : '';
+      el.innerHTML = items + gateNote;
+    }
+
+    function renderNeffSvg() {
+      const svg = document.getElementById('neffChartSvg');
+      if (!svg) return;
+      hideNeffTooltip();
+
+      const W = 880, H = 455;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const padL = 62, padR = 62, padT = 34, padB = 72;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+
+      const meta = NEFF_METRIC_META[neffState.metric];
+      const groups = neffState.scope === 'with_overall'
+        ? [...CORPUS_AB_NEFF_DATA.periods, CORPUS_AB_NEFF_DATA.overallKey]
+        : [...CORPUS_AB_NEFF_DATA.periods];
+      const activeCorpora = CORPUS_AB_NEFF_DATA.corpora.filter(c => neffState.corpora.has(c.key));
+
+      let maxVal = meta.gateVal !== null && neffState.showGate ? meta.gateVal * 1.15 : 1;
+      groups.forEach(gKey => {
+        activeCorpora.forEach(c => {
+          const v = CORPUS_AB_NEFF_DATA.cells[c.key][gKey][neffState.metric] || 0;
+          if (v > maxVal) maxVal = v;
+        });
+      });
+      let yMax;
+      if (neffState.metric === 'evennessPct') {
+        yMax = 100;
+      } else if (neffState.metric === 'topSharePct') {
+        yMax = Math.min(100, Math.max(40, Math.ceil(maxVal * 1.15 / 10) * 10));
+      } else {
+        const step = maxVal > 40 ? 10 : 5;
+        yMax = Math.max(10, Math.ceil(maxVal * 1.14 / step) * step);
+      }
+
+      let out = `<title id="neffSvgTitle">${meta.label} by Period and Corpus</title>
+        <desc id="neffSvgDesc">Grouped bar chart comparing ${meta.label} across Corpus A, Corpus B, and Combined A+B.</desc>`;
+
+      // Horizontal gridlines
+      const ticks = 5;
+      for (let i = 0; i <= ticks; i++) {
+        const val = (yMax / ticks) * i;
+        const y = padT + plotH - (val / yMax) * plotH;
+        out += `<line x1="${padL}" x2="${W - padR}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>`;
+        const lbl = meta.unit === '%' ? Math.round(val) + '%' : (Number.isInteger(val) ? String(val) : val.toFixed(1));
+        out += `<text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#94A3B8" font-size="11">${lbl}</text>`;
+      }
+      out += `<text x="17" y="${padT + plotH / 2}" transform="rotate(-90 17 ${padT + plotH / 2})" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="600">${meta.label}</text>`;
+
+      // Group geometry (extra subtle visual separation before Overall if shown)
+      const hasOverall = neffState.scope === 'with_overall';
+      const sepGap = hasOverall ? 18 : 0;
+      const grpW = (plotW - sepGap) / groups.length;
+
+      if (hasOverall) {
+        const sepX = padL + grpW * CORPUS_AB_NEFF_DATA.periods.length + sepGap / 2;
+        out += `<rect x="${(sepX + 4).toFixed(1)}" y="${padT}" width="${(W - padR - sepX - 4).toFixed(1)}" height="${plotH}" rx="6" fill="rgba(16, 185, 129, 0.05)"/>`;
+        out += `<line x1="${sepX.toFixed(1)}" x2="${sepX.toFixed(1)}" y1="${padT}" y2="${padT + plotH + 26}" stroke="rgba(148, 163, 184, 0.35)" stroke-width="1" stroke-dasharray="4 4"/>`;
+      }
+
+      // Reference Gate Line (draw dashed line behind bar labels, pill tag cleanly in right margin)
+      if (neffState.showGate && meta.gateVal !== null && meta.gateVal <= yMax) {
+        const gy = padT + plotH - (meta.gateVal / yMax) * plotH;
+        const shortGate = neffState.metric === 'topSharePct' ? '≤ 30%' : '≥ 8.0';
+        out += `<line x1="${padL}" x2="${W - padR}" y1="${gy.toFixed(1)}" y2="${gy.toFixed(1)}" stroke="#F472B6" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+        out += `<rect x="${(W - padR + 5).toFixed(1)}" y="${(gy - 9).toFixed(1)}" width="50" height="18" rx="4" fill="rgba(15, 23, 42, 0.95)" stroke="#F472B6" stroke-width="1"/>`;
+        out += `<text x="${(W - padR + 30).toFixed(1)}" y="${(gy + 3.5).toFixed(1)}" text-anchor="middle" fill="#FBCFE8" font-size="10" font-weight="700">${shortGate}</text>`;
+      }
+
+      // Bars
+      const nSeries = activeCorpora.length;
+      const barGap = nSeries === 3 ? 6 : (nSeries === 2 ? 10 : 0);
+      const maxGroupInner = Math.min(grpW * 0.78, 146);
+      const barW = Math.min(48, (maxGroupInner - barGap * (nSeries - 1)) / nSeries);
+
+      let labelsLayer = '';
+      groups.forEach((gKey, gi) => {
+        const offset = (hasOverall && gKey === CORPUS_AB_NEFF_DATA.overallKey) ? sepGap : 0;
+        const gx = padL + offset + grpW * (gi + 0.5);
+        const totalBarsW = nSeries * barW + (nSeries - 1) * barGap;
+        const startX = gx - totalBarsW / 2;
+
+        // X-axis group label
+        const isOv = gKey === CORPUS_AB_NEFF_DATA.overallKey;
+        const isSelPeriod = neffState.selectedPeriod === gKey;
+        out += `<text x="${gx.toFixed(1)}" y="${padT + plotH + 24}" text-anchor="middle" fill="${isSelPeriod ? '#FBBF24' : (isOv ? '#6EE7B7' : '#F8FAFC')}" font-size="12.5" font-weight="700">${isOv ? 'Overall' : gKey}</text>`;
+        const combCell = CORPUS_AB_NEFF_DATA.cells.Combined[gKey];
+        out += `<text x="${gx.toFixed(1)}" y="${padT + plotH + 40}" text-anchor="middle" fill="#64748B" font-size="10">${isOv ? '1798–1929' : (combCell.authors + ' poets · ' + combCell.poems.toLocaleString() + ' poems')}</text>`;
+        if (isOv) {
+          out += `<text x="${gx.toFixed(1)}" y="${padT + plotH + 53}" text-anchor="middle" fill="#64748B" font-size="9.5">${combCell.authors} poets · ${combCell.poems.toLocaleString()} poems</text>`;
+        }
+
+        activeCorpora.forEach((c, ci) => {
+          const cell = CORPUS_AB_NEFF_DATA.cells[c.key][gKey];
+          const val = cell[neffState.metric] || 0;
+          const bh = Math.max(2, (val / yMax) * plotH);
+          const bx = startX + ci * (barW + barGap);
+          const by = padT + plotH - bh;
+          const isSel = neffState.selectedCorpus === c.key && neffState.selectedPeriod === gKey;
+          const stroke = isSel ? '#FBBF24' : c.stroke;
+          const sw = isSel ? 2.4 : 1;
+
+          const gateStatus = cell.gatePass
+            ? '<span style="color:#34D399;font-weight:700">PASS (N_eff ≥ 8 &amp; Top ≤ 30%)</span>'
+            : '<span style="color:#FBBF24;font-weight:700">BELOW GATE</span>';
+          const tipHtml = `<strong>${c.label} &bull; ${isOv ? 'Overall (1798–1929)' : gKey}</strong><br/>`
+            + `N<sub>eff</sub> (1/HHI): <strong>${cell.neff.toFixed(2)}</strong> &bull; exp(H): <strong>${cell.neffShannon.toFixed(2)}</strong><br/>`
+            + `HHI: ${cell.hhi.toFixed(4)} &bull; Evenness: ${cell.evennessPct.toFixed(1)}%<br/>`
+            + `Poems: <strong>${cell.poems.toLocaleString()}</strong> &bull; Poets: <strong>${cell.authors}</strong> &bull; Books: <strong>${cell.books}</strong><br/>`
+            + `Top Author: <strong>${escapeHtml(cell.topAuthor)}</strong> (${cell.topSharePct.toFixed(1)}%)<br/>`
+            + `Diversity Gate: ${gateStatus}<br/>`
+            + `<span style="color:#94A3B8">Click bar to inspect top authors</span>`;
+
+          out += `<rect class="neff-bar" tabindex="0" role="button" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${c.color}" fill-opacity="${isSel ? '1' : '0.88'}" stroke="${stroke}" stroke-width="${sw}"
+            aria-label="${c.label} ${gKey}: ${meta.short} ${meta.fmt(val)}"
+            data-tip="${escapeHtml(tipHtml)}" data-corpus="${c.key}" data-period="${gKey}"/>`;
+
+          // Value label on top of bar (rendered above gate line)
+          const valLbl = meta.fmt(val);
+          const lblY = Math.max(padT - 5, by - 6);
+          labelsLayer += `<text x="${(bx + barW / 2).toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" fill="${isSel ? '#FEF08A' : c.stroke}" font-size="${nSeries === 3 ? '10' : '11'}" font-weight="700" paint-order="stroke" stroke="rgba(15,23,42,0.85)" stroke-width="3">${valLbl}</text>`;
+        });
+      });
+
+      out += labelsLayer;
+
+      svg.innerHTML = out;
+      svg.querySelectorAll('.neff-bar').forEach(node => {
+        const tip = node.getAttribute('data-tip');
+        if (tip) {
+          node.addEventListener('mouseenter', (e) => showNeffTooltip(e, tip));
+          node.addEventListener('mousemove', (e) => showNeffTooltip(e, tip));
+          node.addEventListener('mouseleave', hideNeffTooltip);
+          node.addEventListener('focus', (e) => showNeffTooltip(e, tip));
+          node.addEventListener('blur', hideNeffTooltip);
+        }
+        const activate = () => selectNeffCell(node.getAttribute('data-corpus'), node.getAttribute('data-period'));
+        node.addEventListener('click', activate);
+        node.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate();
+          }
+        });
+      });
+    }
+
+    function renderNeffSummaryTable() {
+      const wrap = document.getElementById('neffSummaryTable');
+      if (!wrap) return;
+      const meta = NEFF_METRIC_META[neffState.metric];
+      const rows = [...CORPUS_AB_NEFF_DATA.periods, CORPUS_AB_NEFF_DATA.overallKey];
+      const cells = CORPUS_AB_NEFF_DATA.cells;
+
+      const body = rows.map(pKey => {
+        const cA = cells.A[pKey];
+        const cB = cells.B[pKey];
+        const cC = cells.Combined[pKey];
+        const isOv = pKey === CORPUS_AB_NEFF_DATA.overallKey;
+        const lift = cA.neff > 0 ? (cC.neff / cA.neff) : 0;
+        const mkBtn = (cKey, cell, color) => {
+          const active = neffState.selectedCorpus === cKey && neffState.selectedPeriod === pKey;
+          return `<button type="button" class="neff-cell-btn${active ? ' active' : ''}" style="color:${color};" onclick="selectNeffCell('${cKey}', '${pKey}')" title="Inspect ${cKey} · ${pKey}">${meta.fmt(cell[neffState.metric])}</button>`;
+        };
+        const gateCell = cC.gatePass
+          ? '<span class="neff-pass">PASS</span>'
+          : '<span class="neff-warn">BELOW</span>';
+        return `<tr class="${isOv ? 'neff-row-overall' : ''}">
+          <td><strong>${isOv ? 'Overall (1798–1929)' : pKey}</strong></td>
+          <td>${mkBtn('A', cA, '#7DD3FC')}</td>
+          <td>${mkBtn('B', cB, '#FCD34D')}</td>
+          <td>${mkBtn('Combined', cC, '#6EE7B7')}</td>
+          <td>${lift.toFixed(2)}&times;</td>
+          <td>${escapeHtml(cC.topAuthor)} (${cC.topSharePct.toFixed(1)}%)</td>
+          <td>${gateCell}</td>
+        </tr>`;
+      }).join('');
+
+      wrap.innerHTML = `<table class="neff-table" aria-label="N_eff summary comparison table">
+        <thead>
+          <tr>
+            <th>Period</th>
+            <th>Corpus A</th>
+            <th>Corpus B</th>
+            <th>Combined (A+B)</th>
+            <th>N_eff Lift (vs A)</th>
+            <th>Combined Top Author</th>
+            <th>Gate</th>
+          </tr>
+        </thead>
+        <tbody>${body}</tbody>
+      </table>`;
+    }
+
+    function renderNeffInspector() {
+      const cKey = neffState.selectedCorpus;
+      const pKey = neffState.selectedPeriod;
+      const cell = CORPUS_AB_NEFF_DATA.cells[cKey][pKey];
+      const corpusMeta = CORPUS_AB_NEFF_DATA.corpora.find(c => c.key === cKey);
+      const isOv = pKey === CORPUS_AB_NEFF_DATA.overallKey;
+
+      const titleEl = document.getElementById('neffInspTitle');
+      const subEl = document.getElementById('neffInspSub');
+      const statsEl = document.getElementById('neffInspStats');
+      const listEl = document.getElementById('neffContribList');
+      if (!titleEl || !statsEl || !listEl) return;
+
+      titleEl.innerHTML = `<span style="color:${corpusMeta.color};">${corpusMeta.label}</span> &middot; ${isOv ? 'Overall (1798–1929)' : pKey}`;
+      subEl.textContent = `${cell.poems.toLocaleString()} poems • ${cell.authors} distinct authors • ${cell.books} books`;
+
+      const gateBadge = cell.gatePass
+        ? '<span class="neff-pass">PASS (≥8 &amp; ≤30%)</span>'
+        : '<span class="neff-warn">BELOW GATE</span>';
+
+      statsEl.innerHTML = `
+        <div class="neff-mini-stat"><div class="neff-mini-lbl">N_eff (1/HHI)</div><div class="neff-mini-val" style="color:${corpusMeta.color};">${cell.neff.toFixed(2)}</div></div>
+        <div class="neff-mini-stat"><div class="neff-mini-lbl">Shannon exp(H)</div><div class="neff-mini-val">${cell.neffShannon.toFixed(2)}</div></div>
+        <div class="neff-mini-stat"><div class="neff-mini-lbl">HHI / Evenness</div><div class="neff-mini-val">${cell.hhi.toFixed(4)} <span style="font-size:11px;color:#94A3B8;font-weight:500;">(${cell.evennessPct.toFixed(0)}%)</span></div></div>
+        <div class="neff-mini-stat"><div class="neff-mini-lbl">R2.3 Gate</div><div class="neff-mini-val" style="font-size:12px;">${gateBadge}</div></div>
+      `;
+
+      const maxShare = Math.max(1, ...(cell.topContributors.map(x => x.sharePct)));
+      listEl.innerHTML = cell.topContributors.map((item, idx) => {
+        const wPct = Math.max(3, (item.sharePct / maxShare) * 100);
+        const srcPill = cKey === 'Combined' ? `<span class="neff-src-pill">${item.source}</span>` : '';
+        return `<div class="neff-contrib-row">
+          <div class="neff-contrib-top">
+            <span class="neff-contrib-name">${idx + 1}. ${escapeHtml(item.author)} ${srcPill}</span>
+            <span class="neff-contrib-share">${item.sharePct.toFixed(1)}%</span>
+          </div>
+          <div class="neff-contrib-bar-bg"><div class="neff-contrib-bar-fill" style="width:${wPct.toFixed(1)}%;background:${corpusMeta.color};"></div></div>
+          <div class="neff-contrib-meta">
+            <span>${item.poems.toLocaleString()} poems &bull; ${item.books} bk</span>
+            <span>Cum: ${item.cumSharePct.toFixed(1)}%</span>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderNeffAll() {
+      renderNeffKpis();
+      renderNeffLegend();
+      renderNeffSvg();
+      renderNeffSummaryTable();
+      renderNeffInspector();
+      const status = document.getElementById('neffStatus');
+      if (status) {
+        const cell = CORPUS_AB_NEFF_DATA.cells[neffState.selectedCorpus][neffState.selectedPeriod];
+        status.textContent = `Showing ${NEFF_METRIC_META[neffState.metric].short}; inspecting ${neffState.selectedCorpus} ${neffState.selectedPeriod} (N_eff ${cell.neff.toFixed(2)}).`;
+      }
+    }
+
+    function downloadNeffSvg() {
+      const svg = document.getElementById('neffChartSvg');
+      if (!svg) return;
+      const clone = svg.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      bg.setAttribute('width', '100%');
+      bg.setAttribute('height', '100%');
+      bg.setAttribute('fill', '#0B1220');
+      clone.insertBefore(bg, clone.firstChild);
+      const blob = new Blob([clone.outerHTML], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `corpus_ab_neff_${neffState.metric}.svg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    /* END CORPUS_AB_NEFF SCRIPT */
 
     function initPoetDemographicsPlot() {
       if (!poetDemoInitialized) {
@@ -83216,6 +84096,8 @@ window.WMG=(()=>{
             initPoetDemographicsPlot();
           } else if (panelKey === 'corpus_ab_poets') {
             initCorpusAbPoetsPlot();
+          } else if (panelKey === 'corpus_ab_neff') {
+            initCorpusAbNeffPlot();
           }
         }, 20);
       }

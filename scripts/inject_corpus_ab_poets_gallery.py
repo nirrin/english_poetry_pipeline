@@ -175,6 +175,8 @@ CSS_BLOCK = """    /* BEGIN CORPUS_AB_POETS STYLES */
     .cab-chip.chip-mixed.active { background: rgba(167, 139, 250, 0.25); border-color: #A78BFA; }
     .cab-chip.chip-canon.active { background: rgba(16, 185, 129, 0.24); border-color: #34D399; }
     .cab-chip.chip-out.active { background: rgba(148, 163, 184, 0.26); border-color: #CBD5E1; }
+    .cab-chip.chip-country.active { background: rgba(245, 158, 11, 0.24); border-color: #FBBF24; color: #FEF3C7; }
+    .cab-country-count { font-weight: 600; color: #38BDF8; text-transform: none; letter-spacing: 0; }
     .cab-select, .cab-search {
       background: rgba(15, 23, 42, 0.92);
       color: #F8FAFC;
@@ -316,12 +318,17 @@ PILL_HTML = """          <!-- BEGIN CORPUS_AB_POETS PILL -->
 
 
 def build_panel_html(data: dict) -> str:
-    country_opts = ['<option value="All">All Countries</option>']
+    country_chips = [
+        '<button type="button" class="cab-chip active" data-cab-country="All" aria-pressed="true" onclick="clearCabCountries()">All Countries</button>'
+    ]
     for item in data["countries"]:
         name = item["name"]
         cnt = item["count"]
-        country_opts.append(f'<option value="{name}">{name} ({cnt})</option>')
-    country_options_html = "\n                    ".join(country_opts)
+        safe_js = name.replace("\\", "\\\\").replace("'", "\\'")
+        country_chips.append(
+            f'<button type="button" class="cab-chip chip-country" data-cab-country="{name}" aria-pressed="false" onclick="toggleCabCountry(\'{safe_js}\')">{name} ({cnt})</button>'
+        )
+    country_chips_html = "\n                  ".join(country_chips)
 
     return f"""          <!-- BEGIN CORPUS_AB_POETS PANEL -->
           <div id="panel-corpus_ab_poets" class="gallery-svg-panel" data-pipeline="diagnostics" style="display: none;">
@@ -335,7 +342,7 @@ def build_panel_html(data: dict) -> str:
                   </button>
                 </div>
                 <h3>Corpus A &amp; Corpus B Poets Explorer (Period, Sex, Canon &amp; Country)</h3>
-                <p>Interactive cross-corpus comparison of <strong>Corpus A</strong> (89 poets, 166 books, 12,123 poems) and <strong>Corpus B</strong> (121 poets, 134 books, 9,983 poems). Filter by Corpus, Historical Period, Sex, Canon vs. Outside Canon (Norton &ge; 3 vs. &lt; 3), and Country, and switch between Period Comparison, Country Breakdown, and Poet Timeline Scatter views.</p>
+                <p>Interactive cross-corpus comparison of <strong>Corpus A</strong> (89 poets, 166 books, 12,123 poems) and <strong>Corpus B</strong> (121 poets, 134 books, 9,983 poems). Filter by Corpus, Historical Period, Sex, Canon vs. Outside Canon (Norton &ge; 3 vs. &lt; 3), and multi-select Countries, and switch between Period Comparison, Country Breakdown, and Poet Timeline Scatter views.</p>
               </div>
               <div class="panel-actions">
                 <div class="zoom-toolbar">
@@ -397,11 +404,12 @@ def build_panel_html(data: dict) -> str:
                   <button type="button" class="cab-chip chip-canon" data-cab-canon="Canon" aria-pressed="false" onclick="setCabFilter('canon', 'Canon', this)">Canon (&ge; 3)</button>
                   <button type="button" class="cab-chip chip-out" data-cab-canon="Outside Canon" aria-pressed="false" onclick="setCabFilter('canon', 'Outside Canon', this)">Outside Canon (&lt; 3)</button>
                 </div>
-                <div class="cab-ctrl-group">
-                  <label class="cab-ctrl-lbl" for="cabCountrySelect">Country:</label>
-                  <select id="cabCountrySelect" class="cab-select" onchange="setCabCountry(this.value)">
-                    {country_options_html}
-                  </select>
+              </div>
+
+              <div class="cab-ctrl-row">
+                <div class="cab-ctrl-group" role="group" aria-label="Filter by Country (multi-select)">
+                  <span class="cab-ctrl-lbl">Country <span id="cabCountryCount" class="cab-country-count">(multi-select)</span>:</span>
+                  {country_chips_html}
                 </div>
               </div>
             </div>
@@ -414,12 +422,12 @@ def build_panel_html(data: dict) -> str:
                 <div class="cab-stage" id="cabChartStage">
                   <svg id="cabPoetsSvg" viewBox="0 0 880 470" role="img" aria-labelledby="cabSvgTitle cabSvgDesc">
                     <title id="cabSvgTitle">Corpus A and Corpus B Poets by Period, Sex, Canon Status, and Country</title>
-                    <desc id="cabSvgDesc">Interactive chart comparing Corpus A (89 poets) and Corpus B (121 poets) filterable by historical period, sex, Norton Anthology canon status, and country.</desc>
+                    <desc id="cabSvgDesc">Interactive chart comparing Corpus A (89 poets) and Corpus B (121 poets) filterable by historical period, sex, Norton Anthology canon status, and multi-select country.</desc>
                   </svg>
                   <div id="cabTooltip" class="cab-tooltip" role="tooltip" hidden></div>
                 </div>
                 <div class="cab-footnote" id="cabFootnote">
-                  Click any bar segment, country bar, or scatter point to filter and inspect matching poets. Solid fills denote Canon (&ge; 3 poems in Norton 5th ed.); hatched/ringed fills denote Outside Canon (&lt; 3 poems). Dual-country poets match either constituent country when filtering.
+                  Click any bar segment, country bar, or scatter point to filter and inspect matching poets. Select multiple country chips (or click multiple bars in Country view) to combine countries. Solid fills denote Canon (&ge; 3 poems in Norton 5th ed.); hatched/ringed fills denote Outside Canon (&lt; 3 poems). Dual-country poets match any selected constituent country.
                 </div>
               </div>
 
@@ -464,7 +472,7 @@ def build_js_block(data: dict) -> str:
       period: 'All',       // 'All' | period id
       sex: 'All',          // 'All' | 'Male' | 'Female' | 'Mixed'
       canon: 'All',        // 'All' | 'Canon' | 'Outside Canon'
-      country: 'All',      // 'All' | country name
+      countries: new Set(), // empty = All Countries; otherwise multi-selected country names
       selectedKey: null,   // 'A::Author' | 'B::Author'
     }};
 
@@ -492,7 +500,10 @@ def build_js_block(data: dict) -> str:
       if (!ig.period && cabState.period !== 'All' && p.primaryPeriod !== cabState.period) return false;
       if (!ig.sex && cabState.sex !== 'All' && p.sex !== cabState.sex) return false;
       if (!ig.canon && cabState.canon !== 'All' && p.canonLabel !== cabState.canon) return false;
-      if (!ig.country && cabState.country !== 'All' && !(p.countries || []).includes(cabState.country)) return false;
+      if (!ig.country && cabState.countries.size > 0) {{
+        const pc = p.countries || [];
+        if (!pc.some(c => cabState.countries.has(c))) return false;
+      }}
       return true;
     }}
 
@@ -549,11 +560,28 @@ def build_js_block(data: dict) -> str:
       renderCabAll();
     }}
 
-    function setCabCountry(val) {{
-      cabState.country = val || 'All';
+    function toggleCabCountry(val) {{
+      if (!val || val === 'All') {{
+        cabState.countries.clear();
+      }} else if (cabState.countries.has(val)) {{
+        cabState.countries.delete(val);
+      }} else {{
+        cabState.countries.add(val);
+      }}
       cabState.selectedKey = null;
       syncCabFilterUI();
       renderCabAll();
+    }}
+
+    function clearCabCountries() {{
+      cabState.countries.clear();
+      cabState.selectedKey = null;
+      syncCabFilterUI();
+      renderCabAll();
+    }}
+
+    function setCabCountry(val) {{
+      toggleCabCountry(val);
     }}
 
     function toggleCabSlice(sex, canon) {{
@@ -574,7 +602,7 @@ def build_js_block(data: dict) -> str:
       cabState.period = 'All';
       cabState.sex = 'All';
       cabState.canon = 'All';
-      cabState.country = 'All';
+      cabState.countries.clear();
       cabState.selectedKey = null;
       const searchEl = document.getElementById('cabRosterSearch');
       if (searchEl) searchEl.value = '';
@@ -591,8 +619,17 @@ def build_js_block(data: dict) -> str:
           b.setAttribute('aria-pressed', String(active));
         }});
       }});
-      const sel = document.getElementById('cabCountrySelect');
-      if (sel && sel.value !== cabState.country) sel.value = cabState.country;
+      const anyCountry = cabState.countries.size > 0;
+      document.querySelectorAll('#panel-corpus_ab_poets [data-cab-country]').forEach(b => {{
+        const cVal = b.dataset.cabCountry;
+        const active = cVal === 'All' ? !anyCountry : cabState.countries.has(cVal);
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      }});
+      const cntEl = document.getElementById('cabCountryCount');
+      if (cntEl) {{
+        cntEl.textContent = anyCountry ? `(${{cabState.countries.size}} selected)` : '(multi-select)';
+      }}
     }}
 
     function showCabTooltip(evt, htmlContent) {{
@@ -658,6 +695,12 @@ def build_js_block(data: dict) -> str:
       const nCan = filtered.filter(p => p.isCanon).length;
       const cSet = new Set();
       filtered.forEach(p => (p.countries || []).forEach(c => cSet.add(c)));
+      const selCountries = Array.from(cabState.countries);
+      const countrySub = selCountries.length === 0
+        ? 'All represented'
+        : (selCountries.length <= 2
+            ? escapeHtml(selCountries.join(', '))
+            : `${{selCountries.length}} selected: ${{escapeHtml(selCountries.slice(0, 2).join(', '))}}…`);
       const tot = filtered.length || 1;
       strip.innerHTML = `
         <div class="cab-kpi"><div class="cab-kpi-lbl">Matching Poets</div><div class="cab-kpi-val">${{filtered.length.toLocaleString()}}</div><div class="cab-kpi-sub">Core A: ${{nA}} &bull; Corpus B: ${{nB}}</div></div>
@@ -665,7 +708,7 @@ def build_js_block(data: dict) -> str:
         <div class="cab-kpi"><div class="cab-kpi-lbl">Poems</div><div class="cab-kpi-val">${{(poemsA + poemsB).toLocaleString()}}</div><div class="cab-kpi-sub">Core A: ${{poemsA.toLocaleString()}} &bull; B: ${{poemsB.toLocaleString()}}</div></div>
         <div class="cab-kpi"><div class="cab-kpi-lbl">Female Poets</div><div class="cab-kpi-val">${{filtered.length ? (100 * nFem / tot).toFixed(1) + '%' : '0%'}}</div><div class="cab-kpi-sub">${{nFem}} of ${{filtered.length}} records</div></div>
         <div class="cab-kpi"><div class="cab-kpi-lbl">Canon (Norton ≥3)</div><div class="cab-kpi-val">${{filtered.length ? (100 * nCan / tot).toFixed(1) + '%' : '0%'}}</div><div class="cab-kpi-sub">${{nCan}} canon &bull; ${{filtered.length - nCan}} outside</div></div>
-        <div class="cab-kpi"><div class="cab-kpi-lbl">Countries</div><div class="cab-kpi-val">${{cSet.size}}</div><div class="cab-kpi-sub">${{cabState.country === 'All' ? 'All represented' : escapeHtml(cabState.country)}}</div></div>
+        <div class="cab-kpi"><div class="cab-kpi-lbl">Countries</div><div class="cab-kpi-val">${{cSet.size}}</div><div class="cab-kpi-sub">${{countrySub}}</div></div>
       `;
     }}
 
@@ -790,13 +833,16 @@ def build_js_block(data: dict) -> str:
       const countries = CORPUS_AB_POETS_DATA.countries.map(c => c.name);
       const unit = cabMetricUnit();
       const corpora = cabState.corpus === 'All' ? ['A', 'B'] : [cabState.corpus];
+      // Show all countries matching non-country filters so users can click multiple bars to multi-select
+      const basePool = CORPUS_AB_POETS_DATA.poets.filter(p => cabMatchesFilters(p, {{ country: true }}));
+      const hasSel = cabState.countries.size > 0;
       const rows = countries.map(cname => {{
-        const subA = filtered.filter(p => p.corpus === 'A' && (p.countries || []).includes(cname));
-        const subB = filtered.filter(p => p.corpus === 'B' && (p.countries || []).includes(cname));
+        const subA = basePool.filter(p => p.corpus === 'A' && (p.countries || []).includes(cname));
+        const subB = basePool.filter(p => p.corpus === 'B' && (p.countries || []).includes(cname));
         const valA = subA.reduce((s, p) => s + cabMetricValue(p), 0);
         const valB = subB.reduce((s, p) => s + cabMetricValue(p), 0);
         return {{ cname, valA, valB, nA: subA.length, nB: subB.length, total: valA + valB }};
-      }}).filter(r => r.total > 0 || cabState.country === r.cname).sort((a, b) => b.total - a.total || a.cname.localeCompare(b.cname));
+      }}).filter(r => r.total > 0 || cabState.countries.has(r.cname)).sort((a, b) => b.total - a.total || a.cname.localeCompare(b.cname));
 
       const rowH = corpora.length === 2 ? 44 : 34;
       const padL = 130, padR = 64, padT = 30, padB = 34;
@@ -804,8 +850,8 @@ def build_js_block(data: dict) -> str:
       svg.setAttribute('viewBox', `0 0 ${{W}} ${{H}}`);
       const plotW = W - padL - padR;
 
-      const sumAllA = Math.max(1, filtered.filter(p => p.corpus === 'A').reduce((s, p) => s + cabMetricValue(p), 0));
-      const sumAllB = Math.max(1, filtered.filter(p => p.corpus === 'B').reduce((s, p) => s + cabMetricValue(p), 0));
+      const sumAllA = Math.max(1, basePool.filter(p => p.corpus === 'A').reduce((s, p) => s + cabMetricValue(p), 0));
+      const sumAllB = Math.max(1, basePool.filter(p => p.corpus === 'B').reduce((s, p) => s + cabMetricValue(p), 0));
       const isShare = cabState.scale === 'share';
 
       let maxVal = 1;
@@ -817,7 +863,7 @@ def build_js_block(data: dict) -> str:
       const xMax = isShare ? Math.min(100, Math.ceil(maxVal / 10) * 10 || 100) : Math.max(5, Math.ceil(maxVal * 1.15 / 5) * 5);
 
       let out = `<title id="cabSvgTitle">Corpus A and B Poets by Country</title>
-        <desc id="cabSvgDesc">Horizontal grouped bar chart comparing Corpus A and Corpus B across countries.</desc>`;
+        <desc id="cabSvgDesc">Horizontal grouped bar chart comparing Corpus A and Corpus B across countries. Click bars to multi-select countries.</desc>`;
 
       for (let i = 0; i <= 5; i++) {{
         const v = (xMax / 5) * i;
@@ -828,8 +874,10 @@ def build_js_block(data: dict) -> str:
 
       rows.forEach((r, idx) => {{
         const yTop = padT + idx * rowH;
-        const isSel = cabState.country === r.cname;
-        out += `<text x="${{padL - 10}}" y="${{(yTop + rowH / 2 + 4).toFixed(1)}}" text-anchor="end" fill="${{isSel ? '#FBBF24' : '#F8FAFC'}}" font-size="12" font-weight="${{isSel ? '750' : '600'}}">${{escapeHtml(r.cname)}}</text>`;
+        const isSel = cabState.countries.has(r.cname);
+        const dim = hasSel && !isSel;
+        const rowOpacity = dim ? '0.32' : '1';
+        out += `<text x="${{padL - 10}}" y="${{(yTop + rowH / 2 + 4).toFixed(1)}}" text-anchor="end" fill="${{isSel ? '#FBBF24' : (dim ? '#64748B' : '#F8FAFC')}}" font-size="12" font-weight="${{isSel ? '750' : '600'}}">${{isSel ? '✓ ' : ''}}${{escapeHtml(r.cname)}}</text>`;
         const bh = corpora.length === 2 ? 15 : 20;
         corpora.forEach((c, ci) => {{
           const rawV = c === 'A' ? r.valA : r.valB;
@@ -838,13 +886,14 @@ def build_js_block(data: dict) -> str:
           const bw = Math.max(0, (dispV / xMax) * plotW);
           const by = corpora.length === 2 ? (yTop + 5 + ci * (bh + 4)) : (yTop + 7);
           const fill = c === 'A' ? '#38BDF8' : '#F59E0B';
-          const tipHtml = `<strong>${{escapeHtml(r.cname)}} &bull; Corpus ${{c}}</strong><br/><strong>${{rawV.toLocaleString()}}</strong> ${{unit}} (${{pctV.toFixed(1)}}% of matching Corpus ${{c}})<br/><span style="color:#94A3B8">Click to filter to ${{escapeHtml(r.cname)}}</span>`;
-          out += `<rect class="cab-mark" tabindex="0" role="button" x="${{padL}}" y="${{by.toFixed(1)}}" width="${{Math.max(rawV > 0 ? 3 : 0, bw).toFixed(1)}}" height="${{bh}}" rx="3" fill="${{fill}}"
-            aria-label="${{r.cname}} Corpus ${{c}}: ${{rawV}} ${{unit}}"
+          const clickHint = isSel ? `Click to remove ${{escapeHtml(r.cname)}} from selection` : `Click to add ${{escapeHtml(r.cname)}} to multi-select`;
+          const tipHtml = `<strong>${{escapeHtml(r.cname)}} &bull; Corpus ${{c}}</strong><br/><strong>${{rawV.toLocaleString()}}</strong> ${{unit}} (${{pctV.toFixed(1)}}% of matching Corpus ${{c}})<br/><span style="color:#94A3B8">${{clickHint}}</span>`;
+          out += `<rect class="cab-mark" tabindex="0" role="button" x="${{padL}}" y="${{by.toFixed(1)}}" width="${{Math.max(rawV > 0 ? 3 : 0, bw).toFixed(1)}}" height="${{bh}}" rx="3" fill="${{fill}}" fill-opacity="${{rowOpacity}}" stroke="${{isSel ? '#FEF08A' : 'none'}}" stroke-width="${{isSel ? '1.2' : '0'}}"
+            aria-label="${{r.cname}} Corpus ${{c}}: ${{rawV}} ${{unit}}${{isSel ? ' (selected)' : ''}}"
             data-tip="${{escapeHtml(tipHtml)}}" data-click-country="${{escapeHtml(r.cname)}}"/>`;
           if (rawV > 0) {{
             const txt = isShare ? `${{pctV.toFixed(1)}}% (${{rawV.toLocaleString()}})` : rawV.toLocaleString();
-            out += `<text x="${{(padL + bw + 6).toFixed(1)}}" y="${{(by + bh - 3).toFixed(1)}}" fill="${{fill}}" font-size="10.5" font-weight="650">${{txt}}</text>`;
+            out += `<text x="${{(padL + bw + 6).toFixed(1)}}" y="${{(by + bh - 3).toFixed(1)}}" fill="${{fill}}" fill-opacity="${{rowOpacity}}" font-size="10.5" font-weight="650">${{txt}}</text>`;
           }}
         }});
       }});
@@ -949,7 +998,7 @@ def build_js_block(data: dict) -> str:
             cabState.selectedKey = cabState.selectedKey === selKey ? null : selKey;
             renderCabAll();
           }} else if (cCountry) {{
-            setCabCountry(cabState.country === cCountry ? 'All' : cCountry);
+            toggleCabCountry(cCountry);
           }} else if (cCorpus) {{
             const cPeriod = node.getAttribute('data-click-period');
             const cSex = node.getAttribute('data-click-sex');
@@ -1012,7 +1061,10 @@ def build_js_block(data: dict) -> str:
         if (cabState.period !== 'All') parts.push(cabState.period);
         if (cabState.sex !== 'All') parts.push(cabState.sex);
         if (cabState.canon !== 'All') parts.push(cabState.canon);
-        if (cabState.country !== 'All') parts.push(cabState.country);
+        if (cabState.countries.size > 0) {{
+          const cs = Array.from(cabState.countries);
+          parts.push(cs.length <= 3 ? cs.join(' + ') : `${{cs.slice(0, 2).join(' + ')}} +${{cs.length - 2}}`);
+        }}
         titleEl.textContent = parts.length ? parts.join(' · ') : 'All Corpus A & B Poets';
       }}
       if (subEl) {{
@@ -1081,19 +1133,25 @@ def build_js_block(data: dict) -> str:
 """
 
 
+def sync_gallery_counts(html: str) -> str:
+    pills = re.findall(r'<button class="gallery-pill[^"]*"[^>]*data-pipeline="([^"]+)"', html)
+    total = len(pills)
+    diag = sum(1 for p in pills if p == "diagnostics")
+    html = re.sub(
+        r'Visual Analytics Gallery <span class="badge">\d+ Visualizations</span>',
+        f'Visual Analytics Gallery <span class="badge">{total} Visualizations</span>',
+        html,
+        count=1,
+    )
+    html = re.sub(r"All Visualizations \(\d+\)", f"All Visualizations ({total})", html, count=1)
+    html = re.sub(r"📊 Corpus Diagnostics \(\d+\)", f"📊 Corpus Diagnostics ({diag})", html, count=1)
+    return html
+
+
 def inject_into_html(path: Path, data: dict) -> None:
     html = path.read_text(encoding="utf-8")
 
-    # 1. Update visualization counts (19 -> 20, Diagnostics 7 -> 8) idempotently
-    html = html.replace(
-        'Visual Analytics Gallery <span class="badge">19 Visualizations</span>',
-        'Visual Analytics Gallery <span class="badge">20 Visualizations</span>',
-        1,
-    )
-    html = html.replace("All Visualizations (19)", "All Visualizations (20)", 1)
-    html = html.replace("📊 Corpus Diagnostics (7)", "📊 Corpus Diagnostics (8)", 1)
-
-    # 2. CSS block (idempotent)
+    # 1. CSS block (idempotent)
     css_start, css_end = "    /* BEGIN CORPUS_AB_POETS STYLES */", "    /* END CORPUS_AB_POETS STYLES */"
     if css_start in html and css_end in html:
         s = html.index(css_start)
@@ -1152,6 +1210,7 @@ def inject_into_html(path: Path, data: dict) -> None:
         assert html.count(anchor) == 1, f"switchGalleryTab anchor not unique in {path}"
         html = html.replace(anchor, replacement, 1)
 
+    html = sync_gallery_counts(html)
     path.write_text(html, encoding="utf-8")
     print(f"Updated {path.relative_to(ROOT)} with Corpus A & B Poets Explorer ({len(data['poets'])} records).")
 
