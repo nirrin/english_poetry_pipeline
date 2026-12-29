@@ -42,12 +42,16 @@ def update_html(path: Path, total_poems: int, book_stats: dict[str, dict[str, ob
         assert gid in book_stats, f"Book {gid} missing from parquet"
         new_cnt = book_stats[gid]["count"]
         new_span = book_stats[gid]["span"]
+        changed = False
         if b.get("poem_count") != new_cnt or b.get("modeled_poem_count") != new_cnt or b.get("raw_poem_count") != new_cnt:
             b["poem_count"] = new_cnt
             b["modeled_poem_count"] = new_cnt
             b["raw_poem_count"] = new_cnt
-            if gid in {"1322", "8801", "1459", "1567", "400", "596", "442", "23538", "51992"}:
-                b["poem_span"] = new_span
+            changed = True
+        if b.get("poem_span") != new_span:
+            b["poem_span"] = new_span
+            changed = True
+        if changed:
             updated_books += 1
     assert sum(b["poem_count"] for b in books) == total_poems
     new_books_json = json.dumps(books, ensure_ascii=False)
