@@ -318,6 +318,14 @@ PILL_HTML = """          <!-- BEGIN CORPUS_AB_POETS PILL -->
 
 
 def build_panel_html(data: dict) -> str:
+    poets_a = [p for p in data["poets"] if p["corpus"] == "A"]
+    poets_b = [p for p in data["poets"] if p["corpus"] == "B"]
+    n_poets_a, n_books_a, n_poems_a = len(poets_a), sum(p["bookCount"] for p in poets_a), sum(p["poemCount"] for p in poets_a)
+    n_poets_b, n_books_b, n_poems_b = len(poets_b), sum(p["bookCount"] for p in poets_b), sum(p["poemCount"] for p in poets_b)
+    n_poets_tot = n_poets_a + n_poets_b
+    n_books_tot = n_books_a + n_books_b
+    n_poems_tot = n_poems_a + n_poems_b
+
     country_chips = [
         '<button type="button" class="cab-chip active" data-cab-country="All" aria-pressed="true" onclick="clearCabCountries()">All Countries</button>'
     ]
@@ -342,7 +350,7 @@ def build_panel_html(data: dict) -> str:
                   </button>
                 </div>
                 <h3>Corpus A &amp; Corpus B Poets Explorer (Period, Sex, Canon &amp; Country)</h3>
-                <p>Interactive cross-corpus comparison of <strong>Corpus A</strong> (89 poets, 166 books, 12,123 poems) and <strong>Corpus B</strong> (121 poets, 134 books, 9,983 poems). Filter by Corpus, Historical Period, Sex, Canon vs. Outside Canon (Norton &ge; 3 vs. &lt; 3), and multi-select Countries, and switch between Period Comparison, Country Breakdown, and Poet Timeline Scatter views.</p>
+                <p>Interactive cross-corpus comparison of <strong>Corpus A</strong> ({n_poets_a} poets, {n_books_a} books, {n_poems_a:,} poems) and <strong>Corpus B</strong> ({n_poets_b} poets, {n_books_b} books, {n_poems_b:,} poems). Filter by Corpus, Historical Period, Sex, Canon vs. Outside Canon (Norton &ge; 3 vs. &lt; 3), and multi-select Countries, and switch between Period Comparison, Country Breakdown, and Poet Timeline Scatter views.</p>
               </div>
               <div class="panel-actions">
                 <div class="zoom-toolbar">
@@ -435,7 +443,7 @@ def build_panel_html(data: dict) -> str:
                 <div class="cab-roster-hdr">
                   <div>
                     <div class="cab-roster-title" id="cabRosterTitle">All Corpus A &amp; B Poets</div>
-                    <div class="cab-roster-sub" id="cabRosterSub">210 poet records &bull; 300 books &bull; 22,106 poems</div>
+                    <div class="cab-roster-sub" id="cabRosterSub">{n_poets_tot} poet records &bull; {n_books_tot} books &bull; {n_poems_tot:,} poems</div>
                   </div>
                 </div>
                 <div class="cab-roster-tools">

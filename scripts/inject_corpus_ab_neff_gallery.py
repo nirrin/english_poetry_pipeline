@@ -403,20 +403,26 @@ PILL_HTML = """          <!-- BEGIN CORPUS_AB_NEFF PILL -->
 """
 
 
-def build_panel_html() -> str:
-    return """          <!-- BEGIN CORPUS_AB_NEFF PANEL -->
+def build_panel_html(data: dict) -> str:
+    cells = data["cells"]
+    poems_a = cells["A"]["Overall"]["poems"]
+    poems_b = cells["B"]["Overall"]["poems"]
+    poems_c = cells["Combined"]["Overall"]["poems"]
+    a1, c1 = cells["A"]["1798–1839"]["neff"], cells["Combined"]["1798–1839"]["neff"]
+    a2, c2 = cells["A"]["1840–1869"]["neff"], cells["Combined"]["1840–1869"]["neff"]
+    return f"""          <!-- BEGIN CORPUS_AB_NEFF PANEL -->
           <div id="panel-corpus_ab_neff" class="gallery-svg-panel" data-pipeline="diagnostics" style="display: none;">
             <div class="panel-header">
               <div>
                 <div class="gallery-pipeline-provenance diagnostics">
                   <span class="provenance-pill">📊 Corpus Diagnostics</span>
-                  <span class="provenance-text"><strong>Pipeline Derivation:</strong> All-poem inverse Simpson effective authors N<sub>eff</sub> = 1 / &Sigma; p<sub>i</sub><sup>2</sup> across Corpus A (12,123 poems), Corpus B (9,983 poems), and Combined A+B (22,106 poems).</span>
+                  <span class="provenance-text"><strong>Pipeline Derivation:</strong> All-poem inverse Simpson effective authors N<sub>eff</sub> = 1 / &Sigma; p<sub>i</sub><sup>2</sup> across Corpus A ({poems_a:,} poems), Corpus B ({poems_b:,} poems), and Combined A+B ({poems_c:,} poems).</span>
                   <button class="provenance-jump-btn" onclick="navigateToPipeline('diagnostics')" title="Inspect pipeline architecture &amp; mathematical derivations">
                     View Methodology &amp; Derivations &rarr;
                   </button>
                 </div>
                 <h3>Effective Number of Authors (N<sub>eff</sub>) by Period &amp; Corpus (A, B &amp; Combined)</h3>
-                <p>Compares author diversity <strong>N<sub>eff</sub> = 1 / HHI = 1 / &Sigma; p<sub>i</sub><sup>2</sup></strong> across all four historical periods and the full corpus (1798&ndash;1929) for <strong>Corpus A</strong>, <strong>Corpus B</strong>, and the <strong>Combined (A + B)</strong> corpus. Adding Corpus B lifts both early periods past the R2.3 Diversity Gate (<strong>N<sub>eff</sub> &ge; 8.0</strong>, top author share &le; 30%), rising from <strong>4.40 &rarr; 8.18</strong> in 1798&ndash;1839 and <strong>4.11 &rarr; 13.15</strong> in 1840&ndash;1869.</p>
+                <p>Compares author diversity <strong>N<sub>eff</sub> = 1 / HHI = 1 / &Sigma; p<sub>i</sub><sup>2</sup></strong> across all four historical periods and the full corpus (1798&ndash;1929) for <strong>Corpus A</strong>, <strong>Corpus B</strong>, and the <strong>Combined (A + B)</strong> corpus. Adding Corpus B lifts both early periods past the R2.3 Diversity Gate (<strong>N<sub>eff</sub> &ge; 8.0</strong>, top author share &le; 30%), rising from <strong>{a1:.2f} &rarr; {c1:.2f}</strong> in 1798&ndash;1839 and <strong>{a2:.2f} &rarr; {c2:.2f}</strong> in 1840&ndash;1869.</p>
               </div>
               <div class="panel-actions">
                 <div class="zoom-toolbar">
@@ -1028,7 +1034,7 @@ def inject_into_html(path: Path, data: dict) -> None:
         html = html.replace(anchor, anchor + "\n\n" + PILL_HTML.rstrip("\n"), 1)
 
     # 3. Panel HTML (idempotent)
-    panel_html = build_panel_html()
+    panel_html = build_panel_html(data)
     pan_start, pan_end = "          <!-- BEGIN CORPUS_AB_NEFF PANEL -->", "          <!-- END CORPUS_AB_NEFF PANEL -->"
     if pan_start in html and pan_end in html:
         s = html.index(pan_start)
