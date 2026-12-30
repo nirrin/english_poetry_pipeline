@@ -465,15 +465,22 @@ def _numbered_heading_is_contents_entry(lines: List[str], idx: int, end_idx: int
 
 
 def _is_contents_listing_span(lines: List[str]) -> bool:
-    """Recognize heading lists that were mistaken for verse by short-line heuristics."""
+    """Recognize heading lists / TOCs / alphabetical indexes mistaken for verse."""
     items = [line.strip() for line in lines if line.strip()]
-    if len(items) < 6:
+    if len(items) < 5:
         return False
+    # Right-aligned or dot-leader page numbers (e.g. "THE FARMER'S BRIDE   11")
+    page_num_lines = sum(
+        bool(re.search(r'(?:\.{3,}\s*\d+|\s{3,}\d{1,4})\s*$', line))
+        for line in lines if line.strip()
+    )
+    if page_num_lines / len(items) >= 0.35:
+        return True
     # Indentation alone is common in verse stanzas and must not count as a
     # contents signal; require actual heading typography for most lines.
-    title_like = sum(is_heading_style(line.strip()) for line in lines if line.strip())
-    no_sentence_ends = sum(not re.search(r'[.!?][\]”\"\']?$', line) for line in items)
-    return title_like / len(items) >= 0.7 and no_sentence_ends / len(items) >= 0.8
+    title_like = sum(is_heading_style(line.strip()) and len(line.split()) <= 7 for line in lines if line.strip())
+    no_sentence_ends = sum(not re.search(r'[.!?;:][\]”\"\'_]*$', line) for line in items)
+    return len(items) >= 6 and title_like / len(items) >= 0.7 and no_sentence_ends / len(items) >= 0.8
 
 
 def _is_unmistakable_paratext(title: str, span_lines: List[str]) -> bool:
@@ -497,6 +504,17 @@ def _is_unmistakable_paratext(title: str, span_lines: List[str]) -> bool:
         r'^now publishing in\b', r'^just published\b',
         r'^with the approval of\b', r'^january,?\s+\d{4}.*\bcatalogue\b',
         r'\bedited with an introduction,? notes,? glossary\b',
+        # Session audit additions: indexes, abbreviations, errata, biographical sketches,
+        # back-matter page notes, classical translation headers, 5-act tragedies
+        r'^(?:[ivxlcdm]+\.?\s+)?index\s+(?:of|to)\b',
+        r'^abbreviations$',
+        r'^errat(?:a|um)\b',
+        r'^biographical\s+sketch\b',
+        r'^page\s+\d+\.?$',
+        r'^final\s+address\s+to\s+our\s+patrons\b',
+        r'^translations?\s+from\s+(?:horace|homer|virgil|ovid|theocritus|lucretius|sophocles|catullus)\b',
+        r'\b(?:a\s+)?tragedy\.?\s+in\s+five\s+acts\b',
+        r'^preliminary\s+(?:note|mote)\b',
     )
     if any(re.search(pattern, clean_title, re.I) for pattern in title_patterns):
         return True
@@ -551,8 +569,37 @@ def _is_unmistakable_paratext(title: str, span_lines: List[str]) -> bool:
         return True
     if (re.search(r'(?i)\b12mo\b', text[:1_000])
             and re.search(r'(?i)\$\s*\d|\bprice\b', text[:1_000])
-            and re.search(r'(?i)\b(?:cloth|leather|vellum|wrappers)\b', text[:1_000])):
+            and re.search(r'(?i)\b(?:cloth|leather|vellum|wrappers|muslin)\b', text[:1_000])):
         return True
+    # Bookseller / publisher advertisements (8vo/12mo + muslin/boards/offers for sale)
+    if (re.search(r'(?i)\b(?:12mo|8vo|fcap|crown\s+8vo)\b', text[:1_200])
+            and re.search(r'(?i)\b(?:muslin|cloth|boards|calf|morocco|offers for sale|assortment of|books? can be had)\b', text[:1_200])):
+        return True
+    # Back-matter indexes (Index of First Lines / Index of Titles / Index to Biglow Papers)
+    if re.search(r'(?im)^\s*(?:[ivxlcdm]+\.?\s+)?index\s+(?:of\s+(?:first\s+lines|titles)|to\s+)', text[:600]):
+        return True
+    # Editorial manuscript abbreviations & errata keys
+    if (re.search(r'(?im)^\s*MS\.\s+[A-Z]', text[:600])
+            and re.search(r'(?i)\b(?:preserved in the british museum|handwriting of|transcript)\b', text[:1_000])):
+        return True
+    # Prose endorsement / testimonial letters (Dear Sir:-- ... Yours truly / sincerely yours)
+    if (re.search(r'(?i)\b(?:my\s+)?dear\s+sir\s*:?-+', text[:400])
+            and re.search(r'(?i)\b(?:yours\s+truly|sincerely\s+yours|your\s+obedient\s+servant|with\s+esteem\s+and\s+respect)\b', text)):
+        return True
+    # Prose editorial note only (e.g. Poe NOTE (1845), or Page 425 note with <4 verse lines)
+    if re.search(r'(?im)^\s*NOTE\s*\(\d{4}\)', text[:250]):
+        return True
+    # Orphaned illustration caption mis-parsed as a poem heading (ends with "] )
+    if re.search(r'["”]\s*\]\s*$', title.strip()):
+        return True
+    # Copyright-only notice (e.g. "Entered according to Act of Congress...")
+    if re.search(r'(?i)\bentered according to act of congress\b', text[:500]) and len(nonempty) <= 10:
+        return True
+    # Prose-only Argument / headnote (contains "Argument." heading and predominantly wrapped prose)
+    if re.search(r'(?im)^\s*argument\.?\s*$', text[:500]):
+        after_arg = text[re.search(r'(?im)^\s*argument\.?\s*$', text[:500]).end():].splitlines()
+        if sum(is_verse_line(l.strip()) for l in after_arg) < 4:
+            return True
     return False
 
 

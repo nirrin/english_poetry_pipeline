@@ -226,3 +226,139 @@ def test_dates_under_titles_are_metadata_not_poem_titles():
     assert PARSER.is_date_or_editorial_subtitle("(_July 7th, 1836._)")
     assert PARSER.is_date_or_editorial_subtitle("February 12th, 1838")
     assert not PARSER.is_date_or_editorial_subtitle("The Fourteenth of February")
+
+
+# ---------------------------------------------------------------------------
+# Session audit regressions (2026-12-30): non-poem material discovered across
+# Corpus A, Corpus B, and the 111-book 1798–1869 non-canonical expansion
+# ---------------------------------------------------------------------------
+
+def test_page_numbered_toc_is_detected_as_contents_listing():
+    toc = [
+        "  THE FARMER'S BRIDE                                                11",
+        "  FAME                                                              13",
+        "  THE NARROW DOOR                                                   14",
+        "  THE FETE                                                          15",
+        "  BESIDE THE BED                                                    20",
+        "  IN NUNHEAD CEMETERY                                               21",
+    ]
+    assert PARSER._is_contents_listing_span(toc)
+
+
+def test_session_non_poem_paratext_patterns_are_rejected():
+    # Back-matter indexes (Lowell gid=13310)
+    assert PARSER._is_unmistakable_paratext(
+        "Iii. Index To Biglow Papers A",
+        ["III. INDEX TO BIGLOW PAPERS", "A.", "A. wants his axe ground."],
+    )
+    assert PARSER._is_unmistakable_paratext(
+        "Zack, Old",
+        ["Zack, Old.", "", "INDEX OF FIRST LINES", "A beggar through the world am I,"],
+    )
+    # Manuscript abbreviations & errata key (Coleridge gid=29091)
+    assert PARSER._is_unmistakable_paratext(
+        "Abbreviations",
+        ["ABBREVIATIONS", "MS. B. M. = MS. preserved in the British Museum."],
+    )
+    # Bookseller / publisher advertisements with 8vo/12mo muslin (Bartley gid=16735)
+    assert PARSER._is_unmistakable_paratext(
+        "J.W. Randolph 121 Main Street, Richmond, Va",
+        [
+            "J.W. RANDOLPH, 121 MAIN STREET, RICHMOND, VA.",
+            "offers for sale the following works on Masonry:",
+            "THE KNIGHT TEMPLARS' MANUAL, with plates. 12mo. muslin, $1 25",
+        ],
+    )
+    # Prose endorsement / testimonial letters (McGirt gid=53385)
+    assert PARSER._is_unmistakable_paratext(
+        "Thomas Nelson Page",
+        [
+            "Mr. James E. McGirt, Philadelphia,",
+            "My Dear Sir:--I have given some spare hours to the reading of your poems.",
+            "Yours truly, (Col.) A. K. McCLURE.",
+        ],
+    )
+    # Prose-only editorial note (Poe gid=76996) & page endnote (Ingelow gid=13224)
+    assert PARSER._is_unmistakable_paratext(
+        "Poems Written In Youth",
+        [
+            "POEMS WRITTEN IN YOUTH",
+            "NOTE (1845)",
+            "Private reasons have induced me to republish these compositions.—E. A. P.",
+        ],
+    )
+    assert PARSER._is_unmistakable_paratext(
+        "Page 425",
+        ["PAGE 425.", "This beautiful comparison is taken from The Naturalist on the River Amazons."],
+    )
+    # Prose-only Argument headnote (Kendall gid=962)
+    assert PARSER._is_unmistakable_paratext(
+        "Euterpe",
+        [
+            "Euterpe",
+            "Argument.",
+            "Hail to thee, Sound! The power of Euterpe in all the scenes of life—ending with an allegorical chorus.",
+        ],
+    )
+    # Orphaned illustration caption mis-parsed as title (Carleton gid=54003)
+    assert PARSER._is_unmistakable_paratext(
+        'A CLASS IN THE FRONT, WITH THEIR READERS, WERE TELLING..."]',
+        ['"A CLASS IN THE FRONT..."]', "Some trailing verse line."],
+    )
+    # 5-act tragedy & classical translations (Miller gid=79089, Calverley gid=4096)
+    assert PARSER._is_unmistakable_paratext(
+        "THE SIEGE OF BERWICK OR, THE MURDERED HOSTAGE A Tragedy. IN FIVE ACTS",
+        ["THE SIEGE OF BERWICK", "A Tragedy. IN FIVE ACTS"],
+    )
+    assert PARSER._is_unmistakable_paratext(
+        "Translations From Horace",
+        ["TRANSLATIONS FROM HORACE", "O fons Bandusiae..."],
+    )
+    # Biographical sketch & subscriber address (Emerson gid=12843, McIntyre gid=36068)
+    assert PARSER._is_unmistakable_paratext(
+        "Biographical Sketch",
+        ["BIOGRAPHICAL SKETCH.", "Ralph Waldo Emerson was born in Boston in 1803."],
+    )
+    assert PARSER._is_unmistakable_paratext(
+        "Final Address To Our Patrons",
+        ["FINAL ADDRESS TO OUR PATRONS.", "To those who have subscribed for our poetic works..."],
+    )
+
+
+def test_real_poems_are_not_falsely_flagged_as_paratext():
+    # Genuine verse poems with words like "Postscript", "Catalogue", "Introduction", or "Note"
+    assert not PARSER._is_unmistakable_paratext(
+        "Postscript, 1887",
+        [
+            "POSTSCRIPT, 1887.",
+            "Curtis, so wrote I thirteen years ago,",
+            "Tost it unfinished by, and left it so;",
+            "Found lately, I have pieced it out, or tried,",
+        ],
+    )
+    assert not PARSER._is_unmistakable_paratext(
+        "The Parted Family",
+        [
+            "THE PARTED FAMILY.",
+            "We are all here!",
+            "Father, mother,",
+            "Sister, brother,",
+            "All who hold each other dear.",
+        ],
+    )
+
+
+@pytest.mark.parametrize(
+    ("pg_id", "book_title", "forbidden"),
+    [
+        ("16735", "Lays of Ancient Virginia", ("j.w. randolph", "ancient craft masonry")),
+        ("29091", "The Complete Poetical Works of Samuel Taylor Coleridge", ("abbreviations",)),
+        ("53385", "Avenging the Maine", ("thomas nelson page", "mr. james e. mcgirt")),
+        ("13310", "The Complete Poetical Works of James Russell Lowell", ("index to biglow papers",)),
+        ("13224", "Poems by Jean Ingelow, Volume II", ("page 425",)),
+    ],
+)
+def test_session_non_poem_spans_are_excluded_from_real_books(pg_id, book_title, forbidden):
+    _, segments = _corpus_b_segments(pg_id, book_title)
+    titles = [title.casefold() for _, _, title in segments]
+    assert not any(term in title for title in titles for term in forbidden)
