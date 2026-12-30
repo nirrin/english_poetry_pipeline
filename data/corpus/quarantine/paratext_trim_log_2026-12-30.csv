@@ -1,0 +1,9 @@
+corpus,poem_id,gutenberg_id,poem_title,action,chars_removed,lines_removed,detail
+A,legacy_000787,56621,Aurora Leigh,trimmed_leading_paratext,1971,65,"Removed leading Chapman & Hall ads, 1857 title page, imprint & prose dedication"
+A,legacy_000151,24280,Endymion: A Poetic Romance,trimmed_leading_paratext,109,14,"Removed leading preface dateline (_Teignmouth, April 10, 1818._) and ERRATUM block"
+B,proposal_pg32146_002390_002446,32146,A Portrait,trimmed_trailing_paratext,342,8,Removed trailing 5-line book ERRATA block
+B,proposal_pg56448_000860_000907,56448,Winter Nightfall,trimmed_trailing_paratext,182,11,Removed trailing book ERRATA block
+B,proposal_pg51592_002606_002628,51592,A Last Word,trimmed_trailing_paratext,102,4,Removed trailing printer colophon
+B,proposal_pg75538_001772_001954,75538,A Curlew’s Call,trimmed_trailing_paratext,121,4,Removed trailing Edinburgh University Press printer colophon
+B,proposal_pg70763_010115_010210,70763,The Heart Of New England,trimmed_trailing_paratext,63,3,Removed trailing printer colophon
+B,proposal_pg42668_001950_001975,42668,Te Deum Laudamus,trimmed_trailing_paratext,204,10,Removed trailing Rockwell & Churchill edition colophon
