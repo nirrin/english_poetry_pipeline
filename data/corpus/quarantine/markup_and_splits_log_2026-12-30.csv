@@ -1,0 +1,75 @@
+corpus,gutenberg_id,original_poem_id,action,target_or_new_id,detail
+B,54003,proposal_pg54003_000260_000335,consolidated_into_complete_poem,proposal_pg54003_000260_000479_consolidated,Re-merged illustration-split poem 'The School-Master's Guests' from prepared body lines 260-479
+B,54003,proposal_pg54003_000337_000479,consolidated_into_complete_poem,proposal_pg54003_000260_000479_consolidated,Re-merged illustration-split poem 'The School-Master's Guests' from prepared body lines 260-479
+B,54003,proposal_pg54003_000484_000524,consolidated_into_complete_poem,proposal_pg54003_000484_000838_consolidated,Re-merged illustration-split poem 'Three Links Of A Life' from prepared body lines 484-838
+B,54003,proposal_pg54003_000526_000821,consolidated_into_complete_poem,proposal_pg54003_000484_000838_consolidated,Re-merged illustration-split poem 'Three Links Of A Life' from prepared body lines 484-838
+B,54003,proposal_pg54003_000823_000838,consolidated_into_complete_poem,proposal_pg54003_000484_000838_consolidated,Re-merged illustration-split poem 'Three Links Of A Life' from prepared body lines 484-838
+B,54003,proposal_pg54003_000845_000883,consolidated_into_complete_poem,proposal_pg54003_000845_001107_consolidated,"Re-merged illustration-split poem 'Rob, The Pauper' from prepared body lines 845-1107"
+B,54003,proposal_pg54003_000885_000966,consolidated_into_complete_poem,proposal_pg54003_000845_001107_consolidated,"Re-merged illustration-split poem 'Rob, The Pauper' from prepared body lines 845-1107"
+B,54003,proposal_pg54003_000968_001107,consolidated_into_complete_poem,proposal_pg54003_000845_001107_consolidated,"Re-merged illustration-split poem 'Rob, The Pauper' from prepared body lines 845-1107"
+B,54003,proposal_pg54003_001114_001275,consolidated_into_complete_poem,proposal_pg54003_001114_001430_consolidated,Re-merged illustration-split poem 'The Three Lovers' from prepared body lines 1114-1430
+B,54003,proposal_pg54003_001277_001330,consolidated_into_complete_poem,proposal_pg54003_001114_001430_consolidated,Re-merged illustration-split poem 'The Three Lovers' from prepared body lines 1114-1430
+B,54003,proposal_pg54003_001332_001430,consolidated_into_complete_poem,proposal_pg54003_001114_001430_consolidated,Re-merged illustration-split poem 'The Three Lovers' from prepared body lines 1114-1430
+B,54003,proposal_pg54003_001437_001513,consolidated_into_complete_poem,proposal_pg54003_001437_001585_consolidated,Re-merged illustration-split poem 'The Song Of Home' from prepared body lines 1437-1585
+B,54003,proposal_pg54003_001515_001585,consolidated_into_complete_poem,proposal_pg54003_001437_001585_consolidated,Re-merged illustration-split poem 'The Song Of Home' from prepared body lines 1437-1585
+B,54003,proposal_pg54003_001989_002099,consolidated_into_complete_poem,proposal_pg54003_001994_002126_consolidated,Re-merged illustration-split poem 'Cover Them Over' from prepared body lines 1994-2126
+B,54003,proposal_pg54003_002101_002126,consolidated_into_complete_poem,proposal_pg54003_001994_002126_consolidated,Re-merged illustration-split poem 'Cover Them Over' from prepared body lines 1994-2126
+B,75596,proposal_pg75596_000150_000193,consolidated_into_complete_poem,proposal_pg75596_000059_002363_consolidated,Re-merged illustration-split poem 'The Belle of a Season' from prepared body lines 59-2363
+B,75596,proposal_pg75596_000196_000452,consolidated_into_complete_poem,proposal_pg75596_000059_002363_consolidated,Re-merged illustration-split poem 'The Belle of a Season' from prepared body lines 59-2363
+B,75596,proposal_pg75596_000454_000651,consolidated_into_complete_poem,proposal_pg75596_000059_002363_consolidated,Re-merged illustration-split poem 'The Belle of a Season' from prepared body lines 59-2363
+B,75596,proposal_pg75596_000653_000905,consolidated_into_complete_poem,proposal_pg75596_000059_002363_consolidated,Re-merged illustration-split poem 'The Belle of a Season' from prepared body lines 59-2363
+B,75596,proposal_pg75596_000907_001269,consolidated_into_complete_poem,proposal_pg75596_000059_002363_consolidated,Re-merged illustration-split poem 'The Belle of a Season' from prepared body lines 59-2363
+B,75596,proposal_pg75596_001272_001557,consolidated_into_complete_poem,proposal_pg75596_000059_002363_consolidated,Re-merged illustration-split poem 'The Belle of a Season' from prepared body lines 59-2363
+B,75596,proposal_pg75596_001559_001598,consolidated_into_complete_poem,proposal_pg75596_000059_002363_consolidated,Re-merged illustration-split poem 'The Belle of a Season' from prepared body lines 59-2363
+B,75596,proposal_pg75596_001600_002050,consolidated_into_complete_poem,proposal_pg75596_000059_002363_consolidated,Re-merged illustration-split poem 'The Belle of a Season' from prepared body lines 59-2363
+B,75596,proposal_pg75596_002052_002287,consolidated_into_complete_poem,proposal_pg75596_000059_002363_consolidated,Re-merged illustration-split poem 'The Belle of a Season' from prepared body lines 59-2363
+B,75596,proposal_pg75596_002289_002363,consolidated_into_complete_poem,proposal_pg75596_000059_002363_consolidated,Re-merged illustration-split poem 'The Belle of a Season' from prepared body lines 59-2363
+B,54003,proposal_pg54003_002579_002807,cleaned_title,proposal_pg54003_002579_002807,Cleaned mangled bracketed subtitle from title -> 'Brothers And Friends'
+B,21785,proposal_pg21785_015250_015289,trimmed_trailing_header,proposal_pg21785_015250_015289,Removed leaked '[Gothic: Eclogue.] / RACKETEN JOE.' header of following poem from tail
+A,8824,legacy_000100,stripped_pg_markup,legacy_000100,footnote=1
+A,4800,legacy_002722,stripped_pg_markup,legacy_002722,end_of=1
+B,9093,proposal_pg9093_000840_001310_consolidated,stripped_pg_markup,proposal_pg9093_000840_001310_consolidated,footnote=2
+B,9093,proposal_pg9093_001461_001574,stripped_pg_markup,proposal_pg9093_001461_001574,footnote=1
+B,9094,proposal_pg9094_000659_000916,stripped_pg_markup,proposal_pg9094_000659_000916,footnote=14
+B,9094,proposal_pg9094_001346_001471,stripped_pg_markup,proposal_pg9094_001346_001471,footnote=1
+B,9043,proposal_pg9043_000149_000441,stripped_pg_markup,proposal_pg9043_000149_000441,footnote=1
+B,32146,proposal_pg32146_000190_000370,stripped_pg_markup,proposal_pg32146_000190_000370,footnote=1
+B,41077,proposal_pg41077_001763_001793,stripped_pg_markup,proposal_pg41077_001763_001793,footnote=1
+B,41077,proposal_pg41077_002432_002455,stripped_pg_markup,proposal_pg41077_002432_002455,footnote=2
+B,41077,proposal_pg41077_002599_002607,stripped_pg_markup,proposal_pg41077_002599_002607,footnote=1
+B,41077,proposal_pg41077_002892_002905,stripped_pg_markup,proposal_pg41077_002892_002905,footnote=1
+B,41077,proposal_pg41077_003143_003151,stripped_pg_markup,proposal_pg41077_003143_003151,footnote=1
+B,41077,proposal_pg41077_003400_003444,stripped_pg_markup,proposal_pg41077_003400_003444,footnote=1
+B,21785,proposal_pg21785_000994_001034,stripped_pg_markup,proposal_pg21785_000994_001034,footnote=1
+B,21785,proposal_pg21785_001360_001402,stripped_pg_markup,proposal_pg21785_001360_001402,gothic=1
+B,21785,proposal_pg21785_001431_001670_consolidated,stripped_pg_markup,proposal_pg21785_001431_001670_consolidated,gothic=1
+B,21785,proposal_pg21785_002367_002425,stripped_pg_markup,proposal_pg21785_002367_002425,gothic=1
+B,21785,proposal_pg21785_003127_003158,stripped_pg_markup,proposal_pg21785_003127_003158,gothic=1
+B,21785,proposal_pg21785_004186_004227,stripped_pg_markup,proposal_pg21785_004186_004227,gothic=1
+B,21785,proposal_pg21785_004256_004476_consolidated,stripped_pg_markup,proposal_pg21785_004256_004476_consolidated,gothic=1
+B,21785,proposal_pg21785_005253_005301,stripped_pg_markup,proposal_pg21785_005253_005301,gothic=1
+B,21785,proposal_pg21785_005330_005581_consolidated,stripped_pg_markup,proposal_pg21785_005330_005581_consolidated,gothic=1
+B,21785,proposal_pg21785_005925_005961,stripped_pg_markup,proposal_pg21785_005925_005961,footnote=1
+B,21785,proposal_pg21785_007142_007199,stripped_pg_markup,proposal_pg21785_007142_007199,gothic=1
+B,21785,proposal_pg21785_012195_012237,stripped_pg_markup,proposal_pg21785_012195_012237,gothic=1
+B,21785,proposal_pg21785_013908_013963,stripped_pg_markup,proposal_pg21785_013908_013963,gothic=1
+B,21785,proposal_pg21785_014749_014788,stripped_pg_markup,proposal_pg21785_014749_014788,gothic=1
+B,21785,proposal_pg21785_015045_015093,stripped_pg_markup,proposal_pg21785_015045_015093,footnote=1
+B,21785,proposal_pg21785_017144_017205,stripped_pg_markup,proposal_pg21785_017144_017205,footnote=2
+B,21785,proposal_pg21785_017942_018566,stripped_pg_markup,proposal_pg21785_017942_018566,footnote=2
+B,16735,proposal_pg16735_000073_000364,stripped_pg_markup,proposal_pg16735_000073_000364,footnote=2
+B,16735,proposal_pg16735_002014_002116,stripped_pg_markup,proposal_pg16735_002014_002116,footnote=2
+B,16735,proposal_pg16735_004635_004740,stripped_pg_markup,proposal_pg16735_004635_004740,footnote=1
+B,16735,proposal_pg16735_005138_005216,stripped_pg_markup,proposal_pg16735_005138_005216,footnote=1
+B,962,proposal_pg962_003010_003057,stripped_pg_markup,proposal_pg962_003010_003057,end_of=1
+B,962,proposal_pg962_006541_006609,stripped_pg_markup,proposal_pg962_006541_006609,end_of=1
+B,962,proposal_pg962_010213_010308,stripped_pg_markup,proposal_pg962_010213_010308,end_of=1
+B,962,proposal_pg962_012927_013022,stripped_pg_markup,proposal_pg962_012927_013022,note_dash=1
+B,962,proposal_pg962_013767_013787,stripped_pg_markup,proposal_pg962_013767_013787,end_of=1
+B,962,proposal_pg962_016178_016242,stripped_pg_markup,proposal_pg962_016178_016242,end_of=1
+B,6623,proposal_pg6623_003318_003412,stripped_pg_markup,proposal_pg6623_003318_003412,footnote=1
+B,6621,proposal_pg6621_001299_001351,stripped_pg_markup,proposal_pg6621_001299_001351,footnote=1
+B,6621,proposal_pg6621_004242_004284,stripped_pg_markup,proposal_pg6621_004242_004284,footnote=1
+B,6621,proposal_pg6621_007992_008378,stripped_pg_markup,proposal_pg6621_007992_008378,footnote=1
+B,14616,proposal_pg14616_000098_000154,stripped_pg_markup,proposal_pg14616_000098_000154,footnote=1
+B,14616,proposal_pg14616_000499_000548,stripped_pg_markup,proposal_pg14616_000499_000548,footnote=1

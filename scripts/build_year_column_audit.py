@@ -32,6 +32,8 @@ CORR_B_CSV = AUDIT_DIR / "corpus_b_poems_corrected.csv"
 PROVENANCE_CSV = ROOT / "data/corpus/poem_year_provenance_audit.csv"
 PUB_LOG_CSV = ROOT / "data/corpus/publication_year_resolution_log.csv"
 REVISED_EXT_CSV = ROOT / "instructions/need_verification_revised.csv"
+PHASE13_LOG_CSV = ROOT / "data/corpus/quarantine/integrity_cleaning_phase1_to_3_log_2026-12-30.csv"
+MARKUP_SPLITS_LOG_CSV = ROOT / "data/corpus/quarantine/markup_and_splits_log_2026-12-30.csv"
 OUT_CSV = ROOT / "data/corpus/year_column_audit.csv"
 
 REPAIR_ID_MAP = {
@@ -39,6 +41,20 @@ REPAIR_ID_MAP = {
     "proposal_pg77682_000546_000579": "proposal_pg77682_000574_000607",
     "proposal_pg77682_002628_002657": "proposal_pg77682_002656_002685",
 }
+
+
+def load_id_remap() -> dict[str, str]:
+    """Build old_poem_id -> new_poem_id remap across repair passes so provenance
+    and external verification records attach seamlessly to repaired/consolidated IDs."""
+    remap = dict(REPAIR_ID_MAP)
+    for log_path in (PHASE13_LOG_CSV, MARKUP_SPLITS_LOG_CSV):
+        if log_path.exists():
+            ldf = pd.read_csv(log_path)
+            rep = ldf[ldf["action"].isin(["repaired_truncated_poem", "consolidated_into_complete_poem"])]
+            for old_id, new_id in zip(rep["original_poem_id"].astype(str), rep["target_or_new_id"].astype(str)):
+                if new_id and new_id != "nan":
+                    remap[old_id] = new_id
+    return remap
 
 
 def map_external_verification(row: dict) -> tuple[str, int, str, str]:
@@ -448,21 +464,23 @@ def main() -> None:
     ba["id"] = ba["id"].astype(str)
     ba_map = ba.set_index("id").to_dict("index")
 
+    id_remap = load_id_remap()
+
     prov = pd.read_csv(PROVENANCE_CSV, low_memory=False)
-    prov["poem_id"] = prov["poem_id"].astype(str)
-    prov_map = prov.set_index("poem_id").to_dict("index")
+    prov["poem_id"] = prov["poem_id"].astype(str).replace(id_remap)
+    prov_map = prov.drop_duplicates("poem_id", keep="first").set_index("poem_id").to_dict("index")
 
     pub_log = pd.read_csv(PUB_LOG_CSV) if PUB_LOG_CSV.exists() else pd.DataFrame()
     pub_log_map: dict[str, dict] = {}
     if not pub_log.empty:
-        pub_log["poem_id"] = pub_log["poem_id"].astype(str)
-        pub_log_map = pub_log.set_index("poem_id").to_dict("index")
+        pub_log["poem_id"] = pub_log["poem_id"].astype(str).replace(id_remap)
+        pub_log_map = pub_log.drop_duplicates("poem_id", keep="first").set_index("poem_id").to_dict("index")
 
     # Load external verification table (`instructions/need_verification_revised.csv`)
     ext_rev_map: dict[str, dict] = {}
     if REVISED_EXT_CSV.exists():
         ext_df = pd.read_csv(REVISED_EXT_CSV, low_memory=False)
-        ext_df["mapped_poem_id"] = ext_df["poem_id"].astype(str).replace(REPAIR_ID_MAP)
+        ext_df["mapped_poem_id"] = ext_df["poem_id"].astype(str).replace(id_remap)
         for _, r in ext_df.iterrows():
             ext_rev_map[r["mapped_poem_id"]] = r.to_dict()
 
