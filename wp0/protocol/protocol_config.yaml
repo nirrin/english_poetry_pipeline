@@ -1,0 +1,114 @@
+# WP0 — Master Research Protocol Configuration (reconciled with wp1_v1)
+protocol_version: "1.0"
+protocol_date: "2026-12-30"
+wp1_release_id: "wp1_v1"
+wp1_git_commit: "59e249c"
+wp1_corpus_index: "wp1/output/wp1_v1/corpus_index.parquet"
+
+research_period:
+  start_year: 1798
+  end_year: 1929
+  periods:
+    P1: [1798, 1839]
+    P2: [1840, 1869]
+    P3: [1870, 1899]
+    P4: [1900, 1929]
+
+chronology:
+  primary: C2_creation_extended
+  primary_decision_ref: "D01 / DEV-001"
+  supervisor_amendment_status: "pending_supervisor_confirmation"
+  sensitivity:
+    - C1_creation_working
+    - C3_composition_only
+    - P1_pub_working
+    - P2_pub_verified
+    - L1_audited_baseline
+    - L0_legacy_baseline
+  death_cap_as_verified_year: false
+  exclude_cross_period_ranges_from_primary: true
+
+scope:
+  original_english_only: true
+  main_unit: canonical_poem
+  main_text_versions_per_poem: 1
+  discovery_corpus: A
+  transfer_partitions: [B1, B2]
+  topic_profiles_corpus: A
+  rerun_topic_modeling: false
+  expose_b_for_discovery: false
+
+topic_anchor_rq1c:
+  model_artifact: "data/topics/two_tier_assignments_all.parquet"
+  detm_artifact: "data/detm/detm_chunk_metadata.parquet"
+  primary_avian_macro_id: 11
+  primary_avian_macro_title: "Birds, Nests & Avian Life"
+  secondary_lyric_macro_id: 6
+  secondary_lyric_macro_title: "Song, Music & Lament"
+  secondary_avian_facet_id: 6
+  secondary_avian_facet_label: "Birds & Avian Song"
+
+frames:
+  ids:
+    - F1_poetic_voice
+    - F2_freedom_confinement
+    - F3_mourning_memory_transience
+    - F4_living_being
+  multi_label: true
+  allow_other_or_unresolved: true
+
+lexical_axis:
+  separate_from_frames: true
+  history_cutoff_year: 1929
+  require_independent_sense_evidence: true
+  supervisor_candidates_to_audit:
+    - "night owl"
+    - "morning lark"
+
+canon:
+  anthology_edition: 5
+  source_register: "Norton/poets_poem_counts.csv"
+  register_granularity: "poet_level_with_page_locators"
+  verified_anthology_median: 3.0
+  threshold: 3
+  sensitivity_thresholds: [2, 4]
+  unknown_is_zero: false
+
+comparisons:
+  equal_author_weighted: true
+  dominant_author_share_candidate: 0.10
+  pre_outcome_flagged_dominant_authors:
+    P1: ["Thomas Moore"]
+    P2: ["Emily Dickinson"]
+  additional_continuity_sensitivity_authors: ["Felicia Hemans", "Edgar Lee Masters"]
+  sparse_cell_min_authors: 5
+  sparse_cell_min_covered_poems: 20
+
+sampling:
+  random_seed: 17981929
+  wp1_source_audit_seed: 20261230
+  development_n: 20
+  audit_n: 96
+  audit_per_period:
+    clear: 16
+    ambiguous: 4
+    no_hit: 4
+  delayed_reread_n_range: [12, 16]
+  delayed_reread_min_days: 14
+  post_wp3_a_audit_n_range: [16, 24]
+  corpus_b_transfer_audit_n_range: [16, 24]
+  final_close_reading_n_range: [40, 48]
+  final_poems_per_period_range: [10, 12]
+  final_author_cap_target: 2
+
+wp2_provisional_targets:
+  scanner_lexical_precision: 0.90
+  presence_precision: 0.85
+  presence_recall: 0.85
+  literary_tag_precision: 0.80
+  min_reviewed_positives_for_stable_estimate: 15
+  candidate_local_models:
+    - "Qwen2.5 14B Q4_K_M"
+    - "Gemma 3 12B"
+    - "Phi-4 14B"
+    - "Mistral NeMo 12B"
