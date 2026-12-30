@@ -1,0 +1,80 @@
+# WP2.11 — Pre-Outcome Dimension Admission Rules (Gate G2)
+# Frozen prior to drawing or viewing the 96-poem independent Corpus A audit.
+# Planning thresholds — do NOT silently lower after inspecting audit results.
+
+version: "wp2_admission_v0.1"
+effective_date: "2026-12-30"
+input_condition_baseline: "body_only"
+reconciled_protocol_version: "wp0_v1.0"
+reconciled_wp1_release: "wp1_v1"
+
+admission_classes:
+  - id: admitted_automated
+    description: "Validated output may support automated corpus-wide quantitative analysis under documented input, population, coverage, and uncertainty conditions."
+  - id: admitted_with_human_verification
+    description: "Automated candidates usable only with specified human verification of positives, ambiguous cases, or sampled outputs."
+  - id: descriptive_qualitative_only
+    description: "Evidence too rare, unstable, or context-dependent for automated prevalence claims; retain for qualitative close reading (WP6) or documented case counts."
+  - id: deferred
+    description: "Requires external WP3 historical evidence, WP4 expanded-scanner audit (16-24 A poems), title-aware audit, or Corpus B transfer audit (16-24 B poems)."
+  - id: rejected_blocked
+    description: "Current method fails core validity requirements; blocked from downstream use until fixed and revalidated on fresh held-out A reserve."
+
+provisional_targets:
+  accepted_span_integrity:
+    metric: exact_source_alignment_rate
+    target: 1.00
+    failure_action: "Repair deterministic offset mapping or require human reconciliation; never admit unanchored spans."
+  intended_run_accounting:
+    metric: accounted_jobs_rate
+    target: 1.00
+    failure_action: "Fix attempt ledger and missing records before G2 release."
+  lexical_candidate_precision:
+    metric: reviewed_rule_target_precision
+    target: 0.90
+    notes: "Report clear and ambiguous scanner strata separately; distinguish lexical rule validity from literary presence."
+    failure_action: "Revise scanner rules or demote to ambiguous stratum and repeat independent audit after material change."
+  presence:
+    metrics:
+      precision_paired: 0.85
+      recall_paired: 0.85
+    additional_required_diagnostics:
+      - effective_positive_capture
+      - paired_coverage_given_reference
+      - design_weighted_stratum_estimates
+      - no_hit_false_negative_upper_bound
+    failure_action: "Improve scanner/model on fresh reserve or restrict quantitative claims to human-verified / screened populations; never coerce scanner no-hits to confirmed literary absence."
+  centrality:
+    metric: exact_paired_determinate_agreement
+    target: 0.80
+    additional_required_diagnostics:
+      - ordinal_confusion_matrix
+      - severe_secondary_vs_organizing_reversal_rate
+      - weighted_cohens_kappa_descriptive
+      - delayed_reread_ordinal_stability
+    failure_action: "Restrict automated centrality to human-checked subset or qualitative WP6 analysis."
+  interpretive_frames_and_labels:
+    applies_to: [F1_poetic_voice, F2_freedom_confinement, F3_mourning_memory_transience, F4_living_being, representation, literary_roles, voice]
+    metric: precision_paired
+    target: 0.80
+    min_reviewed_reference_positives: 15
+    additional_required_diagnostics:
+      - recall_paired
+      - f1_paired
+      - effective_positive_capture
+      - evidence_relevance_audit
+      - delayed_reread_stability
+    failure_action: "Admit only individually qualifying labels; keep under-supported (<15 positives) or low-precision labels as descriptive_qualitative_only or admitted_with_human_verification."
+  human_stability:
+    subset_target_n: 16
+    min_delay_days: 14
+    requirement: "Report paired denominators, raw agreement, category confusion, and ordinal reversals honestly as single-researcher intra-reader stability (never inter-rater reliability)."
+  historical_conventionality:
+    wp2_status: deferred
+    required_upstream: "WP3 independent sense-level <=1929 attestation + WP4 context/chronology join."
+
+revalidation_triggers:
+  - "Any material change to presence rules, F1-F4 definitions, prompt semantics, scanner rules, or primary model after opening the 96-poem audit invalidates untouched audit claims and requires a fresh sample from the unseen Corpus A reserve."
+  - "WP3 lexicon expansion requires a separate 16-24 poem Corpus A expanded-scanner audit before freezing for Corpus B transfer."
+  - "Corpus B transfer requires a separate 16-24 poem B transfer audit distinguishing B1 and B2."
+  - "Any title-visible production mode requires separate title-aware validation (T1-T4)."

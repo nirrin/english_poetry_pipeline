@@ -67,3 +67,8 @@ data/corpus_b_separate/prepared/
 
 # Reproducible WP1 intermediate work caches (rebuilt by wp1/scripts/01..09)
 wp1/work/
+
+# Confidential WP2 private mappings, sealed model outputs, and local SQLite reader DBs
+wp2/work/
+wp2/reader_app/data/
+wp2/reader_app/backups/
