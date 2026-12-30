@@ -31,7 +31,74 @@ CORR_A_CSV = AUDIT_DIR / "corpus_a_poems_corrected.csv"
 CORR_B_CSV = AUDIT_DIR / "corpus_b_poems_corrected.csv"
 PROVENANCE_CSV = ROOT / "data/corpus/poem_year_provenance_audit.csv"
 PUB_LOG_CSV = ROOT / "data/corpus/publication_year_resolution_log.csv"
+REVISED_EXT_CSV = ROOT / "instructions/need_verification_revised.csv"
 OUT_CSV = ROOT / "data/corpus/year_column_audit.csv"
+
+REPAIR_ID_MAP = {
+    "proposal_pg52601_000910_000953": "proposal_pg52601_000949_000988",
+    "proposal_pg77682_000546_000579": "proposal_pg77682_000574_000607",
+    "proposal_pg77682_002628_002657": "proposal_pg77682_002656_002685",
+}
+
+
+def map_external_verification(row: dict) -> tuple[str, int, str, str]:
+    """Map an external verification record from `need_verification_revised.csv` to
+    (year_relates_to, probability_pct, source, audit_note)."""
+    basis = str(row.get("date_basis", "")).strip()
+    conf = str(row.get("confidence", "")).strip()
+    raw_src = "" if pd.isna(row.get("source")) else str(row.get("source")).strip()
+    # Keep primary source concise (before verbose '| Previous audit evidence:' trail if very long)
+    primary_src = raw_src.split("| Previous audit evidence:")[0].strip() if "| Previous audit evidence:" in raw_src else raw_src
+    if not primary_src:
+        primary_src = f"External verification ({basis}, {conf})"
+
+    if basis == "composition":
+        rel = "writing"
+        prob = {"High": 95, "Medium": 82, "Low": 65}.get(conf, 80)
+        note = f"Externally verified composition year (date_basis={basis}, confidence={conf})."
+    elif basis == "composition_estimated":
+        rel = "writing"
+        prob = {"High": 85, "Medium": 72, "Low": 55}.get(conf, 65)
+        note = f"Externally estimated composition year (date_basis={basis}, confidence={conf})."
+    elif basis == "editorial_date_unspecified":
+        rel = "writing"
+        prob = {"High": 90, "Medium": 80, "Low": 65}.get(conf, 80)
+        note = f"Dated poem from scholarly edition (date_basis={basis}, confidence={conf}; composition/publication date printed with poem)."
+    elif basis == "first_publication":
+        rel = "publication"
+        prob = {"High": 95, "Medium": 85, "Low": 70}.get(conf, 85)
+        note = f"Externally verified poem first publication year (date_basis={basis}, confidence={conf})."
+    elif basis == "earliest_publication_located":
+        rel = "publication"
+        prob = {"High": 90, "Medium": 82, "Low": 65}.get(conf, 82)
+        note = f"Earliest periodical/print publication located in external audit (date_basis={basis}, confidence={conf})."
+    elif basis == "first_book_located":
+        rel = "book"
+        prob = {"High": 95, "Medium": 85, "Low": 68}.get(conf, 85)
+        note = f"Externally verified earliest book publication containing poem (date_basis={basis}, confidence={conf})."
+    elif basis == "related_work_publication_proxy":
+        rel = "book"
+        prob = {"High": 90, "Medium": 85, "Low": 65}.get(conf, 85)
+        note = f"Matched to original 1820 volume after re-extraction repair (date_basis={basis}, confidence={conf})."
+    elif basis == "lifetime_publication_attestation":
+        rel = "unverified"
+        prob = {"High": 55, "Medium": 45, "Low": 35}.get(conf, 40)
+        note = f"Confirmed lifetime publication attestation, not verified as first publication or first book (date_basis={basis}, confidence={conf})."
+    elif basis == "lifetime_collection_proxy":
+        rel = "unverified"
+        prob = {"High": 45, "Medium": 35, "Low": 30}.get(conf, 30)
+        note = f"Lifetime collected-edition proxy; first publication/first book unverified (date_basis={basis}, confidence={conf})."
+    elif basis == "work_period_proxy":
+        rel = "unverified"
+        prob = {"High": 55, "Medium": 45, "Low": 30}.get(conf, 40)
+        note = f"Scholarly composition-period proxy; exact year unverified (date_basis={basis}, confidence={conf})."
+    else:
+        # author_work_publication_proxy / death_year_proxy / fallback
+        rel = "unverified"
+        prob = {"High": 40, "Medium": 30, "Low": 20, "Very low": 15}.get(conf, 15)
+        note = f"Proxy year only; writing, first publication, and first book year remain unverified (date_basis={basis}, confidence={conf})."
+
+    return rel, prob, primary_src, note
 
 # Import section tables and helpers from existing scripts for exact offset verification
 import sys
@@ -391,6 +458,14 @@ def main() -> None:
         pub_log["poem_id"] = pub_log["poem_id"].astype(str)
         pub_log_map = pub_log.set_index("poem_id").to_dict("index")
 
+    # Load external verification table (`instructions/need_verification_revised.csv`)
+    ext_rev_map: dict[str, dict] = {}
+    if REVISED_EXT_CSV.exists():
+        ext_df = pd.read_csv(REVISED_EXT_CSV, low_memory=False)
+        ext_df["mapped_poem_id"] = ext_df["poem_id"].astype(str).replace(REPAIR_ID_MAP)
+        for _, r in ext_df.iterrows():
+            ext_rev_map[r["mapped_poem_id"]] = r.to_dict()
+
     # Load Dec 28 individual poem audit metadata (sources, notes, verification statuses)
     dec28_map: dict[str, dict] = {}
     for p in (CORR_A_CSV, CORR_B_CSV):
@@ -455,6 +530,7 @@ def main() -> None:
         d28_py_raw = d28.get("poem_first_publication_year")
         d28_py = int(float(d28_py_raw)) if pd.notna(d28_py_raw) else None
         plog = pub_log_map.get(pid)
+        ext_row = ext_rev_map.get(pid)
 
         relates_to = ""
         source = ""
@@ -462,9 +538,15 @@ def main() -> None:
         note = ""
 
         # ===================================================================
+        # PRIORITY 0: AUTHORITATIVE EXTERNAL VERIFICATION (`need_verification_revised.csv`)
+        # ===================================================================
+        if ext_row is not None and int(ext_row["year"]) == yr:
+            relates_to, prob, source, note = map_external_verification(ext_row)
+
+        # ===================================================================
         # PRIORITY 1: WRITING (COMPOSITION) YEAR
         # ===================================================================
-        if gid == "900002":
+        elif gid == "900002":
             # Emily Dickinson: Johnson/Franklin manuscript composition chronology
             relates_to = "writing"
             prob = 85
