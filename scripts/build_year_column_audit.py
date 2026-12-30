@@ -34,6 +34,7 @@ PUB_LOG_CSV = ROOT / "data/corpus/publication_year_resolution_log.csv"
 REVISED_EXT_CSV = ROOT / "instructions/need_verification_revised.csv"
 PHASE13_LOG_CSV = ROOT / "data/corpus/quarantine/integrity_cleaning_phase1_to_3_log_2026-12-30.csv"
 MARKUP_SPLITS_LOG_CSV = ROOT / "data/corpus/quarantine/markup_and_splits_log_2026-12-30.csv"
+EXPANSION_MANIFEST_CSV = ROOT / "data/corpus_b_separate/manifest_expansion_100.csv"
 OUT_CSV = ROOT / "data/corpus/year_column_audit.csv"
 
 REPAIR_ID_MAP = {
@@ -503,6 +504,16 @@ def main() -> None:
         cdf["poem_id"] = cdf["poem_id"].astype(str)
         for _, r in cdf.iterrows():
             dec28_map[r["poem_id"]] = r.to_dict()
+
+    # Load verified Corpus B expansion manifest (108 non-canonical 1798-1869 books)
+    expansion_books: dict[str, tuple[int, str]] = {}
+    if EXPANSION_MANIFEST_CSV.exists():
+        edf = pd.read_csv(EXPANSION_MANIFEST_CSV)
+        for _, er in edf.iterrows():
+            expansion_books[str(er["pg_id"]).strip()] = (
+                int(er["first_year_listed"]),
+                str(er["verification_source"]).strip(),
+            )
 
     # Precompute exact section matches & verified cross-book reprints
     section_map = build_section_lookup(both)
@@ -1147,6 +1158,17 @@ def main() -> None:
             prob = 85
             source = "Henry David Thoreau: Poems of Nature, ed. H. S. Salt & F. B. Sanborn (London: John Lane / Boston: Houghton, Mifflin, 1895)"
             note = "First book collection (posthumous 1895); poems written 1837–1862, with 11 earlier Dial/Week/Commonwealth debuts separately dated."
+
+        elif gid in expansion_books and (
+            expansion_books[gid][0] == yr
+            or (gid == "39909" and yr in (1809, 1815))
+            or (gid == "32145" and yr in (1801, 1822, 1826, 1828, 1832, 1837))
+        ):
+            _, exp_src = expansion_books[gid]
+            relates_to = "book"
+            prob = 90
+            source = exp_src
+            note = "Verified first-edition book publication year (Corpus B 1798–1869 non-canonical expansion; imprint/copyright and bibliographic verification)."
 
         elif b_status in ("supported_existing", "verified_book_date") and b_ver == yr:
             # Standard bibliographically verified original first-edition volume!
