@@ -1,0 +1,93 @@
+# WP1 — Corpus, Chronology, Author Metadata and Canonical Representation
+# Frozen configuration for release wp1_v1
+
+release_id: wp1_v1
+protocol_version: "WP1_Execution_Plan_2026-12-30"
+primary_scenario_id: "C2_creation_extended"
+primary_scenario_decision: >
+  User protocol decision (2026-12-30): promote C2_creation_extended to primary
+  analysis chronology for corpus_index.parquet convenience fields while
+  retaining and reporting C1_creation_working and all 7 chronology scenarios
+  side-by-side in date_assignments.parquet and date_sensitivity_report.md.
+
+norton_register_policy: >
+  User protocol decision (2026-12-30): poet-level Norton/poets_poem_counts.csv
+  (Norton Anthology of Poetry, 5th ed., 336 poets with exact book_page locators
+  and verified median=3.0) is accepted as the authoritative source for G1 PASS;
+  poet-level scope is documented transparently in metadata_audit.md.
+
+joint_author_policy: >
+  User protocol decision (2026-12-30): tag joint/co-authored entities with
+  authorship_status='joint', assign gender_group='mixed_joint' for mixed-sex
+  co-authors (Charles Lamb and Mary Lamb), use norton_status='composite_joint'
+  documenting component author counts, and propagate author_exposed_in_a to all
+  component authors of Corpus A joint entries.
+
+random_seed: 20261230
+
+study_window:
+  min_year: 1798
+  max_year: 1929
+
+periods:
+  - id: P1
+    start: 1798
+    end: 1839
+  - id: P2
+    start: 1840
+    end: 1869
+  - id: P3
+    start: 1870
+    end: 1899
+  - id: P4
+    start: 1900
+    end: 1929
+
+sparse_cell_thresholds:
+  min_authors: 5
+  min_poems: 20
+
+wp6_sampling_target:
+  poems_per_period_min: 10
+  poems_per_period_max: 12
+  max_poems_per_author: 2
+
+dedup:
+  minhash_num_perm: 128
+  minhash_lsh_threshold: 0.50
+  word_shingle_size: 3
+  candidate_jaccard_threshold: 0.55
+  candidate_containment_threshold: 0.80
+  short_poem_max_words: 40
+
+targeted_source_audit:
+  sample_size: 32
+  targeted_high_risk: 20
+  random_controls: 12
+  seed: 20261230
+
+paths:
+  active_corpus_a: data/corpus/all_poems.parquet
+  active_corpus_b: data/corpus_b_separate/corpus_b_poems.parquet
+  dec28_corpus_a: instructions/Where_Motifs_Gather_Publication_Year_Audit/corpus_a_poems_corrected.csv
+  dec28_corpus_b: instructions/Where_Motifs_Gather_Publication_Year_Audit/corpus_b_poems_corrected.csv
+  dec28_book_audit: instructions/Where_Motifs_Gather_Publication_Year_Audit/book_publication_year_audit.csv
+  dec28_pub_changes: instructions/Where_Motifs_Gather_Publication_Year_Audit/publication_year_changes.csv
+  need_verification_revised: instructions/need_verification_revised.csv
+  dickinson_audit: data/corpus/dickinson_first_publication_audit.csv
+  book_date_registry: data/corpus/book_level_date_registry.csv
+  year_column_audit: data/corpus/year_column_audit.csv
+  pub_year_resolution_log: data/corpus/publication_year_resolution_log.csv
+  source_editions: data/corpus/source_editions.csv
+  json_import_manifest: data/corpus/json_import_manifest.json
+  canonical_works_legacy: data/corpus/canonical_works.csv
+  corpus_b_manifest: data/corpus_b_separate/manifest.csv
+  corpus_b_expansion_manifest: data/corpus_b_separate/manifest_expansion_100.csv
+  quarantine_dir: data/corpus/quarantine
+  norton_counts: Norton/poets_poem_counts.csv
+  topics_two_tier: data/topics/two_tier_assignments_all.parquet
+  topics_upgraded: data/topics/upgraded_poem_topic_assignments.parquet
+  detm_chunks: data/detm/detm_chunk_metadata.parquet
+  detm_run_metrics: data/detm/runs/detm_k30_delta0.005_seed42/metrics.json
+  work_dir: wp1/work
+  output_dir: wp1/output/wp1_v1

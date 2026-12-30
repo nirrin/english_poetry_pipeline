@@ -1,0 +1,156 @@
+{
+  "release_id": "wp1_v1",
+  "validated_utc": "2026-12-30T13:25:04.475177+00:00",
+  "protocol_version": "WP1_Execution_Plan_2026-12-30",
+  "primary_scenario_id": "C2_creation_extended",
+  "gate_g1_verdict": "PASS",
+  "checks_total": 23,
+  "checks_passed": 23,
+  "checks_failed": 0,
+  "warnings_count": 3,
+  "warnings": [
+    "date_provenance has 3 conflict_flag=True rows (documented for scholarly transparency; never silently altered).",
+    "4 Corpus B authors have genuinely undocumented vital dates (kept as null per WP1.3).",
+    "5 Period x Gender x Norton cells in Combined C2 fall below sparse threshold (<5 authors or <20 poems) and are flagged."
+  ],
+  "checks": [
+    {
+      "check": "input_provenance_hashes",
+      "passed": true,
+      "severity": "error",
+      "detail": "38 inputs hashed with SHA-256"
+    },
+    {
+      "check": "required_deliverables_present",
+      "passed": true,
+      "severity": "error",
+      "detail": "All 17 pre-validation deliverables present"
+    },
+    {
+      "check": "source_ids_unique_in_crosswalk",
+      "passed": true,
+      "severity": "error",
+      "detail": "24,972 unique (corpus, poem_id) rows"
+    },
+    {
+      "check": "dec28_100pct_reconciled",
+      "passed": true,
+      "severity": "error",
+      "detail": "22,106/22,106 Dec 28 source records accounted for"
+    },
+    {
+      "check": "active_100pct_reconciled",
+      "passed": true,
+      "severity": "error",
+      "detail": "24,075/24,075 active source records accounted for"
+    },
+    {
+      "check": "deletion_manifest_44_reconciled",
+      "passed": true,
+      "severity": "error",
+      "detail": "44-ID manifest: total=44, A=10, B=34"
+    },
+    {
+      "check": "maccarthy_ferdiah_59_reconciled",
+      "passed": true,
+      "severity": "error",
+      "detail": "MacCarthy Ferdiah exclusion rows=59"
+    },
+    {
+      "check": "targeted_source_audit_complete",
+      "passed": true,
+      "severity": "error",
+      "detail": "32 sampled poems audited ({'retain': 32})"
+    },
+    {
+      "check": "canonical_ids_unique",
+      "passed": true,
+      "severity": "error",
+      "detail": "23,942 unique canonical works"
+    },
+    {
+      "check": "text_nonempty_and_hashed",
+      "passed": true,
+      "severity": "error",
+      "detail": "All canonical texts nonempty with 64-char SHA-256"
+    },
+    {
+      "check": "one_representative_per_canonical_work",
+      "passed": true,
+      "severity": "error",
+      "detail": "23,942 representatives == 23,942 canonical works"
+    },
+    {
+      "check": "zero_cross_corpus_ab_leakage",
+      "passed": true,
+      "severity": "error",
+      "detail": "Cross-corpus A&B works=0; B1/B2 rows with A source=0"
+    },
+    {
+      "check": "authors_100pct_resolved",
+      "passed": true,
+      "severity": "error",
+      "detail": "All 23,942 works resolve to 300 author entities"
+    },
+    {
+      "check": "gender_valid_categories",
+      "passed": true,
+      "severity": "error",
+      "detail": "Observed gender_group values: ['man', 'mixed_joint', 'woman']"
+    },
+    {
+      "check": "norton_thresholds_consistent",
+      "passed": true,
+      "severity": "error",
+      "detail": "Norton 5th ed. median=3.0 (336 poets); canon_group_{2,3,4} strictly consistent"
+    },
+    {
+      "check": "date_assignments_unique_pairs",
+      "passed": true,
+      "severity": "error",
+      "detail": "167,594 unique (canonical_poem_id, scenario_id) rows across 7 scenarios"
+    },
+    {
+      "check": "date_assignments_fk_valid",
+      "passed": true,
+      "severity": "error",
+      "detail": "100% foreign-key match to corpus_index"
+    },
+    {
+      "check": "pub_verified_no_proxies_or_composition",
+      "passed": true,
+      "severity": "error",
+      "detail": "P2_pub_verified strictly excludes composition, death caps, and author-work proxies"
+    },
+    {
+      "check": "pub_working_no_death_caps_or_composition",
+      "passed": true,
+      "severity": "error",
+      "detail": "P1_pub_working strictly excludes composition and death caps"
+    },
+    {
+      "check": "period_boundaries_inclusive_exact",
+      "passed": true,
+      "severity": "error",
+      "detail": "C2 eligible=23,942/23,942; all 4 period bins strictly within inclusive bounds"
+    },
+    {
+      "check": "partitions_disjoint_and_b2_unexposed",
+      "passed": true,
+      "severity": "error",
+      "detail": "Partitions={'A': 11983, 'B2': 10735, 'B1': 1224}; B2 authors 0% exposed in A"
+    },
+    {
+      "check": "corpus_a_topic_reconciled",
+      "passed": true,
+      "severity": "error",
+      "detail": "Corpus A topic status={'valid_assigned': 7741, 'valid_abstained_or_outlier': 4238, 'text_mismatch_invalidated': 4}"
+    },
+    {
+      "check": "structural_metrics_complete",
+      "passed": true,
+      "severity": "error",
+      "detail": "100% of canonical works have non-null positive word/line/stanza counts"
+    }
+  ]
+}

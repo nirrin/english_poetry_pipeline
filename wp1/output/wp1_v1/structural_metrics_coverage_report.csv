@@ -1,0 +1,9 @@
+representative_corpus,analysis_period,n_canonical_poems,word_count_nonnull,line_count_nonnull,stanza_count_nonnull,median_word_count,median_line_count,median_stanza_count,mean_line_length_words,pct_stanza_refrain,pct_regular_stanzaic,structural_algo_version
+A,P1,1497,1497,1497,1497,228.0,34.0,6.0,6.99,13.56,27.45,wp1_v1_structural_2026-12-30
+A,P2,2795,2795,2795,2795,98.0,16.0,3.0,6.08,6.94,39.32,wp1_v1_structural_2026-12-30
+A,P3,3540,3540,3540,3540,120.0,16.0,3.0,6.54,10.96,35.45,wp1_v1_structural_2026-12-30
+A,P4,4151,4151,4151,4151,133.0,21.0,4.0,6.73,12.94,37.75,wp1_v1_structural_2026-12-30
+B,P1,2905,2905,2905,2905,207.0,30.0,5.0,6.9,9.33,17.62,wp1_v1_structural_2026-12-30
+B,P2,4382,4382,4382,4382,228.0,34.0,6.0,6.72,15.08,30.83,wp1_v1_structural_2026-12-30
+B,P3,3191,3191,3191,3191,196.0,29.0,6.0,6.85,13.57,34.72,wp1_v1_structural_2026-12-30
+B,P4,1481,1481,1481,1481,133.0,21.0,5.0,6.7,14.85,46.19,wp1_v1_structural_2026-12-30

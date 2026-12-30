@@ -1,0 +1,324 @@
+raw_author_name,normalized_key,author_id,canonical_author_name,alias_source
+A. A. Milne,a a milne,auth_0001,A. A. Milne,canonical_exact
+A.A. Milne,a a milne,auth_0001,A. A. Milne,curated_alias_map
+A. E. Housman,a e housman,auth_0002,A. E. Housman,canonical_exact
+A.E. Housman,a e housman,auth_0002,A. E. Housman,curated_alias_map
+A. L. O. E. (Charlotte Maria Tucker),a l o e charlotte maria tucker,auth_0003,A. L. O. E. (Charlotte Maria Tucker),canonical_exact
+A. Mary F. Robinson,a mary f robinson,auth_0004,A. Mary F. Robinson,canonical_exact
+Agnes Mary Frances Robinson,agnes mary frances robinson,auth_0004,A. Mary F. Robinson,curated_alias_map
+Abel Charles Thomas,abel charles thomas,auth_0005,Abel Charles Thomas,canonical_exact
+Adelaide Anne Procter,adelaide anne procter,auth_0006,Adelaide Anne Procter,canonical_exact
+Adelaide Crapsey,adelaide crapsey,auth_0007,Adelaide Crapsey,canonical_exact
+Alan Sullivan,alan sullivan,auth_0008,Alan Sullivan,canonical_exact
+Aldous Huxley,aldous huxley,auth_0009,Aldous Huxley,canonical_exact
+Alexander Smith,alexander smith,auth_0010,Alexander Smith,canonical_exact
+Alfred Billings Street,alfred billings street,auth_0011,Alfred Billings Street,canonical_exact
+Alfred Noyes,alfred noyes,auth_0012,Alfred Noyes,canonical_exact
+Alfred Tennyson,alfred tennyson,auth_0013,"Alfred, Lord Tennyson",curated_alias_map
+"Alfred, Lord Tennyson",alfred lord tennyson,auth_0013,"Alfred, Lord Tennyson",canonical_exact
+Algernon Charles Swinburne,algernon charles swinburne,auth_0014,Algernon Charles Swinburne,canonical_exact
+Alice Meynell,alice meynell,auth_0015,Alice Meynell,canonical_exact
+Amy Levy,amy levy,auth_0016,Amy Levy,canonical_exact
+Amy Lowell,amy lowell,auth_0017,Amy Lowell,canonical_exact
+Ann Taylor and Jane Taylor,ann taylor and jane taylor,auth_0018,Ann Taylor and Jane Taylor,canonical_exact
+Anna Harriet Drury,anna harriet drury,auth_0019,Anna Harriet Drury,canonical_exact
+Archibald Lampman,archibald lampman,auth_0020,Archibald Lampman,canonical_exact
+Arthur Cleveland Coxe,arthur cleveland coxe,auth_0021,Arthur Cleveland Coxe,canonical_exact
+Arthur Hugh Clough,arthur hugh clough,auth_0022,Arthur Hugh Clough,canonical_exact
+Arthur O'Shaughnessy,arthur o shaughnessy,auth_0023,Arthur O'Shaughnessy,canonical_exact
+Arthur Weir,arthur weir,auth_0024,Arthur Weir,canonical_exact
+Aubrey de Vere,aubrey de vere,auth_0025,Aubrey de Vere,canonical_exact
+Banjo Paterson,banjo paterson,auth_0026,Banjo Paterson,canonical_exact
+Barbara Hofland,barbara hofland,auth_0027,Barbara Hofland,canonical_exact
+Benjamin West Ball,benjamin west ball,auth_0028,Benjamin West Ball,canonical_exact
+Bliss Carman,bliss carman,auth_0029,Bliss Carman,canonical_exact
+Bliss Carman & Richard Hovey,bliss carman richard hovey,auth_0030,Bliss Carman & Richard Hovey,canonical_exact
+Bret Harte,bret harte,auth_0031,Bret Harte,canonical_exact
+C. J. Dennis,c j dennis,auth_0032,C. J. Dennis,canonical_exact
+Catherine Ann Turner Dorset,catherine ann turner dorset,auth_0033,Catherine Ann Turner Dorset,canonical_exact
+Charles Dickens and William Makepeace Thackeray,charles dickens and william makepeace thackeray,auth_0034,Charles Dickens and William Makepeace Thackeray,canonical_exact
+Charles G. D. Roberts,charles g d roberts,auth_0035,Charles G. D. Roberts,canonical_exact
+Charles Henry Bennett,charles henry bennett,auth_0036,Charles Henry Bennett,canonical_exact
+Charles Kingsley,charles kingsley,auth_0037,Charles Kingsley,canonical_exact
+Charles Lamb and Mary Lamb,charles lamb and mary lamb,auth_0038,Charles Lamb and Mary Lamb,canonical_exact
+Charles Morris,charles morris,auth_0039,Charles Morris,canonical_exact
+Charles Sangster,charles sangster,auth_0040,Charles Sangster,canonical_exact
+Charles Sprague,charles sprague,auth_0041,Charles Sprague,canonical_exact
+Charles Stuart Calverley,charles stuart calverley,auth_0042,Charles Stuart Calverley,canonical_exact
+Charlotte Elliott,charlotte elliott,auth_0043,Charlotte Elliott,canonical_exact
+Charlotte Mew,charlotte mew,auth_0044,Charlotte Mew,canonical_exact
+Charlotte Perkins Gilman,charlotte perkins gilman,auth_0045,Charlotte Perkins Gilman,canonical_exact
+"Charlotte, Emily & Anne Brontë",charlotte emily anne bronte,auth_0046,"Charlotte, Emily & Anne Brontë",canonical_exact
+Christian Gray,christian gray,auth_0047,Christian Gray,canonical_exact
+Christina Rossetti,christina rossetti,auth_0048,Christina Rossetti,canonical_exact
+Claude McKay,claude mckay,auth_0049,Claude McKay,canonical_exact
+Clement Clarke Moore,clement clarke moore,auth_0050,Clement Clarke Moore,canonical_exact
+Countee Cullen,countee cullen,auth_0051,Countee Cullen,canonical_exact
+Coventry Patmore,coventry patmore,auth_0052,Coventry Patmore,canonical_exact
+D. H. Lawrence,d h lawrence,auth_0053,D. H. Lawrence,canonical_exact
+D.H. Lawrence,d h lawrence,auth_0053,D. H. Lawrence,curated_alias_map
+Dante Gabriel Rossetti,dante gabriel rossetti,auth_0054,Dante Gabriel Rossetti,canonical_exact
+David Gray,david gray,auth_0055,David Gray,canonical_exact
+David Roberts,david roberts,auth_0056,David Roberts,canonical_exact
+Denis Florence MacCarthy,denis florence maccarthy,auth_0057,Denis Florence MacCarthy,canonical_exact
+Don Marquis,don marquis,auth_0058,Don Marquis,canonical_exact
+Dorothea Mackellar,dorothea mackellar,auth_0059,Dorothea Mackellar,canonical_exact
+Dorothy Parker,dorothy parker,auth_0060,Dorothy Parker,canonical_exact
+Duncan Campbell Scott,duncan campbell scott,auth_0061,Duncan Campbell Scott,canonical_exact
+E. Nesbit,e nesbit,auth_0062,E. Nesbit,canonical_exact
+E. Pauline Johnson,e pauline johnson,auth_0063,E. Pauline Johnson,canonical_exact
+Edgar Allan Poe,edgar allan poe,auth_0064,Edgar Allan Poe,canonical_exact
+Edgar Lee Masters,edgar lee masters,auth_0065,Edgar Lee Masters,canonical_exact
+Edith Matilda Thomas,edith matilda thomas,auth_0066,Edith Matilda Thomas,canonical_exact
+Edmund Clarence Stedman,edmund clarence stedman,auth_0067,Edmund Clarence Stedman,canonical_exact
+Edna St. Vincent Millay,edna st vincent millay,auth_0068,Edna St. Vincent Millay,canonical_exact
+Edward Bulwer-Lytton,edward bulwer lytton,auth_0069,Edward Bulwer-Lytton,canonical_exact
+Edward Dowden,edward dowden,auth_0070,Edward Dowden,canonical_exact
+Edward Edwin Foot,edward edwin foot,auth_0071,Edward Edwin Foot,canonical_exact
+Edward Lear,edward lear,auth_0072,Edward Lear,canonical_exact
+Edwin Arlington Robinson,edwin arlington robinson,auth_0073,Edwin Arlington Robinson,canonical_exact
+Edwin Markham,edwin markham,auth_0074,Edwin Markham,canonical_exact
+Edwin Waugh,edwin waugh,auth_0075,Edwin Waugh,canonical_exact
+Effie Waller Smith,effie waller smith,auth_0076,Effie Waller Smith,canonical_exact
+Eliza Lee Cabot Follen,eliza lee cabot follen,auth_0077,Eliza Lee Cabot Follen,canonical_exact
+Eliza Paul Gurney,eliza paul gurney,auth_0078,Eliza Paul Gurney,canonical_exact
+Elizabeth Barrett Browning,elizabeth barrett browning,auth_0079,Elizabeth Barrett Browning,canonical_exact
+Elizabeth Dimond,elizabeth dimond,auth_0080,Elizabeth Dimond,canonical_exact
+Elizabeth H. Jocelyn Cleaveland,elizabeth h jocelyn cleaveland,auth_0081,Elizabeth H. Jocelyn Cleaveland,canonical_exact
+Ella Wheeler Wilcox,ella wheeler wilcox,auth_0082,Ella Wheeler Wilcox,canonical_exact
+Ellen Glasgow,ellen glasgow,auth_0083,Ellen Glasgow,canonical_exact
+Elliott Blaine Henderson,elliott blaine henderson,auth_0084,Elliott Blaine Henderson,canonical_exact
+Emily Dickinson,emily dickinson,auth_0085,Emily Dickinson,canonical_exact
+Emily Lawless,emily lawless,auth_0086,Emily Lawless,canonical_exact
+Epes Sargent,epes sargent,auth_0087,Epes Sargent,canonical_exact
+Eugene Field,eugene field,auth_0088,Eugene Field,canonical_exact
+Eugene Lee-Hamilton,eugene lee hamilton,auth_0089,Eugene Lee-Hamilton,canonical_exact
+Ezra Pound,ezra pound,auth_0090,Ezra Pound,canonical_exact
+Fanny Kemble,fanny kemble,auth_0091,Fanny Kemble,canonical_exact
+Felicia Dorothea Hemans,felicia dorothea hemans,auth_0092,Felicia Hemans,curated_alias_map
+Felicia Hemans,felicia hemans,auth_0092,Felicia Hemans,canonical_exact
+Fitz-Greene Halleck,fitz greene halleck,auth_0093,Fitz-Greene Halleck,canonical_exact
+Frances Ellen Watkins Harper,frances ellen watkins harper,auth_0094,Frances Ellen Watkins Harper,canonical_exact
+Francis Ledwidge,francis ledwidge,auth_0095,Francis Ledwidge,canonical_exact
+Francis Sherman,francis sherman,auth_0096,Francis Sherman,canonical_exact
+Frank E. Smedley and Edmund Yates,frank e smedley and edmund yates,auth_0097,Frank E. Smedley and Edmund Yates,canonical_exact
+Frank Oliver Call,frank oliver call,auth_0098,Frank Oliver Call,canonical_exact
+Frederick George Scott,frederick george scott,auth_0099,Frederick George Scott,canonical_exact
+Frederick Locker-Lampson,frederick locker lampson,auth_0100,Frederick Locker-Lampson,canonical_exact
+Frederick William Thomas,frederick william thomas,auth_0101,Frederick William Thomas,canonical_exact
+G. K. Chesterton,g k chesterton,auth_0102,G. K. Chesterton,canonical_exact
+George Colman the Younger,george colman the younger,auth_0103,George Colman the Younger,canonical_exact
+George Crabbe,george crabbe,auth_0104,George Crabbe,canonical_exact
+George MacDonald,george macdonald,auth_0105,George MacDonald,canonical_exact
+George Martin,george martin,auth_0106,George Martin,canonical_exact
+George Melville Baker,george melville baker,auth_0107,George Melville Baker,canonical_exact
+George Meredith,george meredith,auth_0108,George Meredith,canonical_exact
+George Mogridge (Old Humphrey),george mogridge old humphrey,auth_0109,George Mogridge (Old Humphrey),canonical_exact
+George Parsons Lathrop,george parsons lathrop,auth_0110,George Parsons Lathrop,canonical_exact
+George Pope Morris,george pope morris,auth_0111,George Pope Morris,canonical_exact
+George R. Sims,george r sims,auth_0112,George R. Sims,canonical_exact
+George W. Sands,george w sands,auth_0113,George W. Sands,canonical_exact
+Gerard Manley Hopkins,gerard manley hopkins,auth_0114,Gerard Manley Hopkins,canonical_exact
+H. Cholmondeley-Pennell,h cholmondeley pennell,auth_0115,H. Cholmondeley-Pennell,canonical_exact
+H. D.,h d,auth_0116,H. D. (Hilda Doolittle),curated_alias_map
+H. D. (Hilda Doolittle),h d hilda doolittle,auth_0116,H. D. (Hilda Doolittle),canonical_exact
+H.D.,h d,auth_0116,H. D. (Hilda Doolittle),curated_alias_map
+H.D. (Hilda Doolittle),h d hilda doolittle,auth_0116,H. D. (Hilda Doolittle),curated_alias_map
+Hilda Doolittle,hilda doolittle,auth_0116,H. D. (Hilda Doolittle),curated_alias_map
+Hannah Flagg Gould,hannah flagg gould,auth_0117,Hannah Flagg Gould,canonical_exact
+Hannah Townsend and Mary Townsend,hannah townsend and mary townsend,auth_0118,Hannah Townsend and Mary Townsend,canonical_exact
+Harriet Beecher Stowe,harriet beecher stowe,auth_0119,Harriet Beecher Stowe,canonical_exact
+Helen Gray Cone,helen gray cone,auth_0120,Helen Gray Cone,canonical_exact
+Helen Hay Whitney,helen hay whitney,auth_0121,Helen Hay Whitney,canonical_exact
+Henry David Thoreau,henry david thoreau,auth_0122,Henry David Thoreau,canonical_exact
+Henry Kendall,henry kendall,auth_0123,Henry Kendall,canonical_exact
+Henry Kirke White,henry kirke white,auth_0124,Henry Kirke White,canonical_exact
+Henry Lawson,henry lawson,auth_0125,Henry Lawson,canonical_exact
+Henry Newbolt,henry newbolt,auth_0126,Henry Newbolt,canonical_exact
+Henry Rowe Schoolcraft,henry rowe schoolcraft,auth_0127,Henry Rowe Schoolcraft,canonical_exact
+Henry S. Leigh,henry s leigh,auth_0128,Henry S. Leigh,canonical_exact
+Henry Timrod,henry timrod,auth_0129,Henry Timrod,canonical_exact
+Henry Wadsworth Longfellow,henry wadsworth longfellow,auth_0130,Henry Wadsworth Longfellow,canonical_exact
+Herbert Trench,herbert trench,auth_0131,Herbert Trench,canonical_exact
+"Horatio Alger, Jr.",horatio alger jr,auth_0132,"Horatio Alger, Jr.",canonical_exact
+Isaac Rosenberg,isaac rosenberg,auth_0133,Isaac Rosenberg,canonical_exact
+Isabella Valancy Crawford,isabella valancy crawford,auth_0134,Isabella Valancy Crawford,canonical_exact
+James Avis Bartley,james avis bartley,auth_0135,James Avis Bartley,canonical_exact
+James E. McGirt,james e mcgirt,auth_0136,James E. McGirt,canonical_exact
+James Elroy Flecker,james elroy flecker,auth_0137,James Elroy Flecker,canonical_exact
+James Ewing Cooley,james ewing cooley,auth_0138,James Ewing Cooley,canonical_exact
+James Fairfax McLaughlin,james fairfax mclaughlin,auth_0139,James Fairfax McLaughlin,canonical_exact
+James Joyce,james joyce,auth_0140,James Joyce,canonical_exact
+James McIntyre,james mcintyre,auth_0141,James McIntyre,canonical_exact
+James Miller,james miller,auth_0142,James Miller,canonical_exact
+James Parkerson,james parkerson,auth_0143,James Parkerson,canonical_exact
+James Russell Lowell,james russell lowell,auth_0144,James Russell Lowell,canonical_exact
+James Smith and Horace Smith,james smith and horace smith,auth_0145,James Smith and Horace Smith,canonical_exact
+James Weldon Johnson,james weldon johnson,auth_0146,James Weldon Johnson,canonical_exact
+James Whitcomb Riley,james whitcomb riley,auth_0147,James Whitcomb Riley,canonical_exact
+Jane Barlow,jane barlow,auth_0148,Jane Barlow,canonical_exact
+Jean Blewett,jean blewett,auth_0149,Jean Blewett,canonical_exact
+Jean Ingelow,jean ingelow,auth_0150,Jean Ingelow,canonical_exact
+Job Durfee,job durfee,auth_0151,Job Durfee,canonical_exact
+Joel Barlow,joel barlow,auth_0152,Joel Barlow,canonical_exact
+John Castillo,john castillo,auth_0153,John Castillo,canonical_exact
+John Clare,john clare,auth_0154,John Clare,canonical_exact
+John Clutton,john clutton,auth_0155,John Clutton,canonical_exact
+John Greenleaf Whittier,john greenleaf whittier,auth_0156,John Greenleaf Whittier,canonical_exact
+John Hay,john hay,auth_0157,John Hay,canonical_exact
+John Jones,john jones,auth_0158,John Jones,canonical_exact
+John Keats,john keats,auth_0159,John Keats,canonical_exact
+John Keble,john keble,auth_0160,John Keble,canonical_exact
+John McCrae,john mccrae,auth_0161,John McCrae,canonical_exact
+John O'Brien (Patrick Joseph Hartigan),john o brien patrick joseph hartigan,auth_0162,John O'Brien (Patrick Joseph Hartigan),canonical_exact
+John Reade,john reade,auth_0163,John Reade,canonical_exact
+John Rogers Bolles,john rogers bolles,auth_0164,John Rogers Bolles,canonical_exact
+John Stockdale Hardy,john stockdale hardy,auth_0165,John Stockdale Hardy,canonical_exact
+John Wilson,john wilson,auth_0166,John Wilson,canonical_exact
+John Wilson Croker,john wilson croker,auth_0167,John Wilson Croker,canonical_exact
+Joseph Rodman Drake,joseph rodman drake,auth_0168,Joseph Rodman Drake,canonical_exact
+Josephine Preston Peabody,josephine preston peabody,auth_0169,Josephine Preston Peabody,canonical_exact
+Josiah Gilbert Holland,josiah gilbert holland,auth_0170,Josiah Gilbert Holland,canonical_exact
+Julia C. R. Dorr,julia c r dorr,auth_0171,Julia C. R. Dorr,canonical_exact
+Kate Seymour MacLean,kate seymour maclean,auth_0172,Kate Seymour MacLean,canonical_exact
+Jane Francesca Wilde,jane francesca wilde,auth_0173,Lady Wilde (Jane Francesca Wilde),curated_alias_map
+Lady Wilde,lady wilde,auth_0173,Lady Wilde (Jane Francesca Wilde),curated_alias_map
+Lady Wilde (Jane Francesca Wilde),lady wilde jane francesca wilde,auth_0173,Lady Wilde (Jane Francesca Wilde),canonical_exact
+Speranza,speranza,auth_0173,Lady Wilde (Jane Francesca Wilde),curated_alias_map
+Langston Hughes,langston hughes,auth_0174,Langston Hughes,canonical_exact
+Leigh Hunt,leigh hunt,auth_0175,Leigh Hunt,canonical_exact
+Lewis Carroll,lewis carroll,auth_0176,Lewis Carroll,canonical_exact
+Lionel Johnson,lionel johnson,auth_0177,Lionel Johnson,canonical_exact
+Lizzie Doten,lizzie doten,auth_0178,Lizzie Doten,canonical_exact
+Lola Ridge,lola ridge,auth_0179,Lola Ridge,canonical_exact
+Byron,byron,auth_0180,Lord Byron,curated_alias_map
+George Gordon Byron,george gordon byron,auth_0180,Lord Byron,curated_alias_map
+"George Gordon, Lord Byron",george gordon lord byron,auth_0180,Lord Byron,curated_alias_map
+Lord Byron,lord byron,auth_0180,Lord Byron,canonical_exact
+Lord Byron (George Gordon),lord byron george gordon,auth_0180,Lord Byron,curated_alias_map
+Louis Untermeyer,louis untermeyer,auth_0181,Louis Untermeyer,canonical_exact
+Louise Imogen Guiney,louise imogen guiney,auth_0182,Louise Imogen Guiney,canonical_exact
+Lydia Huntley Sigourney,lydia huntley sigourney,auth_0183,Lydia Huntley Sigourney,canonical_exact
+Madison Cawein,madison cawein,auth_0184,Madison Cawein,canonical_exact
+Margaret Junkin Preston,margaret junkin preston,auth_0185,Margaret Junkin Preston,canonical_exact
+Countess of Blessington,countess of blessington,auth_0186,"Marguerite, Countess of Blessington",curated_alias_map
+"Marguerite Gardiner, Countess of Blessington",marguerite gardiner countess of blessington,auth_0186,"Marguerite, Countess of Blessington",curated_alias_map
+"Marguerite, Countess of Blessington",marguerite countess of blessington,auth_0186,"Marguerite, Countess of Blessington",canonical_exact
+Maria Arthington,maria arthington,auth_0187,Maria Arthington,canonical_exact
+Maria Gowen Brooks,maria gowen brooks,auth_0188,Maria Gowen Brooks,canonical_exact
+Marianne Moore,marianne moore,auth_0189,Marianne Moore,canonical_exact
+Mary Ann H. T. Bigelow,mary ann h t bigelow,auth_0190,Mary Ann H. T. Bigelow,canonical_exact
+Mary Dana Shindler,mary dana shindler,auth_0191,Mary Dana Shindler,canonical_exact
+Mary Gardiner Horsford,mary gardiner horsford,auth_0192,Mary Gardiner Horsford,canonical_exact
+Mary Howitt,mary howitt,auth_0193,Mary Howitt,canonical_exact
+Mary Darby Robinson,mary darby robinson,auth_0194,Mary Robinson,curated_alias_map
+Mary Robinson,mary robinson,auth_0194,Mary Robinson,canonical_exact
+Matilda Betham,matilda betham,auth_0195,Matilda Betham,canonical_exact
+Matthew Arnold,matthew arnold,auth_0196,Matthew Arnold,canonical_exact
+Mortimer Thomson (Q. K. Philander Doesticks),mortimer thomson q k philander doesticks,auth_0197,Mortimer Thomson (Q. K. Philander Doesticks),canonical_exact
+Mrs. J. C. Yule (Pamela S. Vining Yule),mrs j c yule pamela s vining yule,auth_0198,Mrs. J. C. Yule (Pamela S. Vining Yule),canonical_exact
+Nathaniel Bloomfield,nathaniel bloomfield,auth_0199,Nathaniel Bloomfield,canonical_exact
+Nathaniel Parker Willis,nathaniel parker willis,auth_0200,Nathaniel Parker Willis,canonical_exact
+Norah M. Holland,norah m holland,auth_0201,Norah M. Holland,canonical_exact
+Oliver Wendell Holmes Sr.,oliver wendell holmes sr,auth_0202,Oliver Wendell Holmes Sr.,canonical_exact
+Oscar Wilde,oscar wilde,auth_0203,Oscar Wilde,canonical_exact
+Owen Meredith (Edward Robert Bulwer-Lytton),owen meredith edward robert bulwer lytton,auth_0204,Owen Meredith (Edward Robert Bulwer-Lytton),canonical_exact
+Parley P. Pratt,parley p pratt,auth_0205,Parley P. Pratt,canonical_exact
+Patrick Brontë,patrick bronte,auth_0206,Patrick Brontë,canonical_exact
+Paul Laurence Dunbar,paul laurence dunbar,auth_0207,Paul Laurence Dunbar,canonical_exact
+Percival Leigh,percival leigh,auth_0208,Percival Leigh,canonical_exact
+Percy Bysshe Shelley,percy bysshe shelley,auth_0209,Percy Bysshe Shelley,canonical_exact
+Perry Honce McGee,perry honce mcgee,auth_0210,Perry Honce McGee,canonical_exact
+Philip Freneau,philip freneau,auth_0211,Philip Freneau,canonical_exact
+Ralph Waldo Emerson,ralph waldo emerson,auth_0212,Ralph Waldo Emerson,canonical_exact
+Reginald James Blewitt,reginald james blewitt,auth_0213,Reginald James Blewitt,canonical_exact
+Rennell Rodd,rennell rodd,auth_0214,Rennell Rodd,canonical_exact
+Richard Chenevix Trench,richard chenevix trench,auth_0215,Richard Chenevix Trench,canonical_exact
+Richard Henry Stoddard,richard henry stoddard,auth_0216,Richard Henry Stoddard,canonical_exact
+Richard Le Gallienne,richard le gallienne,auth_0217,Richard Le Gallienne,canonical_exact
+Richard Trott Fisher,richard trott fisher,auth_0218,Richard Trott Fisher,canonical_exact
+Robert Bloomfield,robert bloomfield,auth_0219,Robert Bloomfield,canonical_exact
+Robert Bridges,robert bridges,auth_0220,Robert Bridges,canonical_exact
+Robert Browning,robert browning,auth_0221,Robert Browning,canonical_exact
+Robert Frost,robert frost,auth_0222,Robert Frost,canonical_exact
+Robert J. C. Stead,robert j c stead,auth_0223,Robert J. C. Stead,canonical_exact
+Robert Louis Stevenson,robert louis stevenson,auth_0224,Robert Louis Stevenson,canonical_exact
+Robert Orde Fenwick,robert orde fenwick,auth_0225,Robert Orde Fenwick,canonical_exact
+Robert Southey,robert southey,auth_0226,Robert Southey,canonical_exact
+Robert W. Service,robert w service,auth_0227,Robert W. Service,canonical_exact
+Rose Hawthorne Lathrop,rose hawthorne lathrop,auth_0228,Rose Hawthorne Lathrop,canonical_exact
+Rudyard Kipling,rudyard kipling,auth_0229,Rudyard Kipling,canonical_exact
+Rupert Brooke,rupert brooke,auth_0230,Rupert Brooke,canonical_exact
+Samuel Griswold Goodrich,samuel griswold goodrich,auth_0231,Samuel Griswold Goodrich,canonical_exact
+Samuel Rogers,samuel rogers,auth_0232,Samuel Rogers,canonical_exact
+Samuel Taylor Coleridge,samuel taylor coleridge,auth_0233,Samuel Taylor Coleridge,canonical_exact
+Sara Teasdale,sara teasdale,auth_0234,Sara Teasdale,canonical_exact
+Sarah Catherine Martin,sarah catherine martin,auth_0235,Sarah Catherine Martin,canonical_exact
+Sarojini Naidu,sarojini naidu,auth_0236,Sarojini Naidu,canonical_exact
+Seba Smith,seba smith,auth_0237,Seba Smith,canonical_exact
+Sidney Babcock,sidney babcock,auth_0238,Sidney Babcock,canonical_exact
+Siegfried Sassoon,siegfried sassoon,auth_0239,Siegfried Sassoon,canonical_exact
+Sir John Carr,sir john carr,auth_0240,Sir John Carr,canonical_exact
+Solyman Brown,solyman brown,auth_0241,Solyman Brown,canonical_exact
+Stephen Crane,stephen crane,auth_0242,Stephen Crane,canonical_exact
+Susan Coolidge (Sarah Chauncey Woolsey),susan coolidge sarah chauncey woolsey,auth_0243,Susan Coolidge (Sarah Chauncey Woolsey),canonical_exact
+Susanna Moodie,susanna moodie,auth_0244,Susanna Moodie,canonical_exact
+T. F. Young,t f young,auth_0245,T. F. Young,canonical_exact
+Thomas Frederick Young,thomas frederick young,auth_0245,T. F. Young,curated_alias_map
+T. S. Eliot,t s eliot,auth_0246,T. S. Eliot,canonical_exact
+T.S. Eliot,t s eliot,auth_0246,T. S. Eliot,curated_alias_map
+Thomas Stearns Eliot,thomas stearns eliot,auth_0246,T. S. Eliot,curated_alias_map
+Terence McMahon Hughes,terence mcmahon hughes,auth_0247,Terence McMahon Hughes,canonical_exact
+Thomas Babington Macaulay,thomas babington macaulay,auth_0248,Thomas Babington Macaulay,canonical_exact
+Thomas Bailey,thomas bailey,auth_0249,Thomas Bailey,canonical_exact
+Thomas Campbell,thomas campbell,auth_0250,Thomas Campbell,canonical_exact
+Thomas Cooper,thomas cooper,auth_0251,Thomas Cooper,canonical_exact
+Thomas Gent,thomas gent,auth_0252,Thomas Gent,canonical_exact
+Thomas Green Fessenden,thomas green fessenden,auth_0253,Thomas Green Fessenden,canonical_exact
+Thomas Hardy,thomas hardy,auth_0254,Thomas Hardy,canonical_exact
+Thomas Hastings,thomas hastings,auth_0255,Thomas Hastings,canonical_exact
+Thomas Hood,thomas hood,auth_0256,Thomas Hood,canonical_exact
+Thomas J. Terrington,thomas j terrington,auth_0257,Thomas J. Terrington,canonical_exact
+Thomas Miller,thomas miller,auth_0258,Thomas Miller,canonical_exact
+Thomas Moore,thomas moore,auth_0259,Thomas Moore,canonical_exact
+Thomas Tod Stoddart,thomas tod stoddart,auth_0260,Thomas Tod Stoddart,canonical_exact
+Tom Hood,tom hood,auth_0261,Tom Hood,canonical_exact
+Tom Kettle,tom kettle,auth_0262,Tom Kettle,canonical_exact
+Vachel Lindsay,vachel lindsay,auth_0263,Vachel Lindsay,canonical_exact
+Virna Sheard,virna sheard,auth_0264,Virna Sheard,canonical_exact
+W. B. Yeats,w b yeats,auth_0265,W. B. Yeats,canonical_exact
+W. D. Lighthall,w d lighthall,auth_0266,W. D. Lighthall,canonical_exact
+W. H. Davies,w h davies,auth_0267,W. H. Davies,canonical_exact
+W. S. Gilbert,w s gilbert,auth_0268,W. S. Gilbert,canonical_exact
+Wallace Stevens,wallace stevens,auth_0269,Wallace Stevens,canonical_exact
+Walt Whitman,walt whitman,auth_0270,Walt Whitman,canonical_exact
+Walter Richard Cassels,walter richard cassels,auth_0271,Walter Richard Cassels,canonical_exact
+Walter Scott,walter scott,auth_0272,Walter Scott,canonical_exact
+Walter de la Mare,walter de la mare,auth_0273,Walter de la Mare,canonical_exact
+Washington Allston,washington allston,auth_0274,Washington Allston,canonical_exact
+Wilfred Campbell,wilfred campbell,auth_0275,Wilfred Campbell,canonical_exact
+Wilfred Owen,wilfred owen,auth_0276,Wilfred Owen,canonical_exact
+Wilfrid Wilson Gibson,wilfrid wilson gibson,auth_0277,Wilfrid Wilson Gibson,canonical_exact
+Will Carleton,will carleton,auth_0278,Will Carleton,canonical_exact
+William Alexander Cawthorne,william alexander cawthorne,auth_0279,William Alexander Cawthorne,canonical_exact
+William Allen,william allen,auth_0280,William Allen,canonical_exact
+William Allingham,william allingham,auth_0281,William Allingham,canonical_exact
+William Anderson,william anderson,auth_0282,William Anderson,canonical_exact
+William Barnes,william barnes,auth_0283,William Barnes,canonical_exact
+William Brighty Rands,william brighty rands,auth_0284,William Brighty Rands,canonical_exact
+William Cullen Bryant,william cullen bryant,auth_0285,William Cullen Bryant,canonical_exact
+William Edmondstoune Aytoun,william edmondstoune aytoun,auth_0286,William Edmondstoune Aytoun,canonical_exact
+William Ernest Henley,william ernest henley,auth_0287,William Ernest Henley,canonical_exact
+William Hayley,william hayley,auth_0288,William Hayley,canonical_exact
+William Hone,william hone,auth_0289,William Hone,canonical_exact
+William Lisle Bowles,william lisle bowles,auth_0290,William Lisle Bowles,canonical_exact
+William Makepeace Thackeray,william makepeace thackeray,auth_0291,William Makepeace Thackeray,canonical_exact
+William Morris,william morris,auth_0292,William Morris,canonical_exact
+William Roscoe,william roscoe,auth_0293,William Roscoe,canonical_exact
+William Sidney Walker,william sidney walker,auth_0294,William Sidney Walker,canonical_exact
+William Vaughn Moody,william vaughn moody,auth_0295,William Vaughn Moody,canonical_exact
+William Watson,william watson,auth_0296,William Watson,canonical_exact
+William Wordsworth,william wordsworth,auth_0297,William Wordsworth,canonical_exact
+William Wordsworth & Samuel Taylor Coleridge,william wordsworth samuel taylor coleridge,auth_0298,William Wordsworth & Samuel Taylor Coleridge,canonical_exact
+Winthrop Mackworth Praed,winthrop mackworth praed,auth_0299,Winthrop Mackworth Praed,canonical_exact
+Witter Bynner,witter bynner,auth_0300,Witter Bynner,canonical_exact

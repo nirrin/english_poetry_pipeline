@@ -64,3 +64,6 @@ data/corpus_b_separate/corpus_b_poems.pre_*.parquet
 data/corpus_b_separate/manifest_available.csv
 # Rebuildable line-numbered and prepared Corpus B text copies
 data/corpus_b_separate/prepared/
+
+# Reproducible WP1 intermediate work caches (rebuilt by wp1/scripts/01..09)
+wp1/work/
