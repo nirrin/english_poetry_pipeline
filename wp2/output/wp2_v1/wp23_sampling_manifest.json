@@ -1,0 +1,116 @@
+{
+  "created_at": "2026-12-31T20:35:06+00:00",
+  "git_commit": "fb53e19ae19312b70d7f182f79d73cdfa1cefd94",
+  "packet_version": "wp2_packets_v1.0",
+  "population_accounting": {
+    "a_discovery_pool": 7190,
+    "a_holdout_audit_frame": 4793,
+    "corpus_a_eligible_total": 11983,
+    "corpus_b_exposed": false,
+    "prior_pilot_exposed_excluded_from_holdout": 120
+  },
+  "private_manifest_sha256": {
+    "audit_core_private_map.csv": "31e99daa7d84b04919c9c39df00f61327701e3edb83628f471b49ff907146315",
+    "development_private_map.csv": "d4ee8dfd5fcb3c889ab4bee724ee2cb23d3e847d1245c83f70e989cf83c6a0d9",
+    "no_hit_supplement_private_map.csv": "df7d3715d12c49944ea61eac49866823882e2542817df4bf238e1fe2b7bc7011",
+    "reread_private_map.csv": "eeb20b6b8bf14b15778a95eebcbf6609b6e24c45d248a9b395f97f0ac8ea8748"
+  },
+  "samples": {
+    "audit_core_96": {
+      "by_canon": {
+        "higher": 70,
+        "lower": 26
+      },
+      "by_gender": {
+        "man": 62,
+        "woman": 34
+      },
+      "by_period": {
+        "P1": 24,
+        "P2": 24,
+        "P3": 24,
+        "P4": 24
+      },
+      "by_stratum": {
+        "ambiguous": 16,
+        "clear": 64,
+        "no_hit": 16
+      },
+      "distinct_authors": 41,
+      "max_poems_single_author": 11,
+      "max_single_author_share": 0.1146,
+      "n": 96,
+      "shortfall_total": 0,
+      "source_pool": "A_holdout (unseen)"
+    },
+    "delayed_reread_16": {
+      "by_period": {
+        "P1": 4,
+        "P2": 4,
+        "P3": 4,
+        "P4": 4
+      },
+      "by_stratum": {
+        "ambiguous": 4,
+        "clear": 8,
+        "no_hit": 4
+      },
+      "min_calendar_delay_days": 14,
+      "n": 16,
+      "source_pool": "audit_core_96 (preselected pre-outcome)"
+    },
+    "development_20": {
+      "by_period": {
+        "P1": 5,
+        "P2": 5,
+        "P3": 5,
+        "P4": 5
+      },
+      "by_stratum": {
+        "ambiguous": 4,
+        "clear": 12,
+        "no_hit": 4
+      },
+      "distinct_authors": 20,
+      "n": 20,
+      "source_pool": "A_discovery (non-prior-pilot)"
+    },
+    "no_hit_supplement_44": {
+      "by_period": {
+        "P1": 11,
+        "P2": 11,
+        "P3": 11,
+        "P4": 11
+      },
+      "distinct_authors": 27,
+      "n": 44,
+      "source_pool": "A_holdout remaining no_hit (combined 60 no_hit with core 16)",
+      "suppressed_only_included": 8
+    },
+    "revalidation_reserve": {
+      "by_period": {
+        "P1": 564,
+        "P2": 1083,
+        "P3": 1381,
+        "P4": 1625
+      },
+      "by_stratum": {
+        "ambiguous": 196,
+        "clear": 952,
+        "no_hit": 3505
+      },
+      "n": 4653,
+      "source_pool": "A_holdout untouched remainder"
+    }
+  },
+  "seeds": {
+    "core_audit_96": 17981929,
+    "delayed_reread_16": 17981931,
+    "development_20": 17981930,
+    "no_hit_supplement_44": 17981932,
+    "presentation_order_base": 17981940
+  },
+  "stage": "WP2.3_sampling",
+  "wp1_release_id": "wp1_v1",
+  "wp22_release_id": "wp22_v1"
+}

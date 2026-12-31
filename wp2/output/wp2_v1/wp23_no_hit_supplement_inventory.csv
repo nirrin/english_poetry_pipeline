@@ -1,0 +1,5 @@
+sample_id,period,scanner_stratum,N_h_holdout_remaining,N_h_holdout_total_nohit,target_n,n_h,shortfall,combined_60_inclusion_prob
+wp2_no_hit_supplement_44,P1,no_hit,365,369,11,11,0,0.04065
+wp2_no_hit_supplement_44,P2,no_hit,826,830,11,11,0,0.018072
+wp2_no_hit_supplement_44,P3,no_hit,1090,1094,11,11,0,0.013711
+wp2_no_hit_supplement_44,P4,no_hit,1268,1272,11,11,0,0.011792

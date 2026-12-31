@@ -1,0 +1,13 @@
+sample_id,period,scanner_stratum,N_h_holdout,target_n,n_h,shortfall,holdout_inclusion_probability,holdout_design_weight
+wp2_audit_core_96,P1,clear,207,16,16,0,0.077295,12.9375
+wp2_audit_core_96,P1,ambiguous,23,4,4,0,0.173913,5.75
+wp2_audit_core_96,P1,no_hit,369,4,4,0,0.01084,92.25
+wp2_audit_core_96,P2,clear,251,16,16,0,0.063745,15.6875
+wp2_audit_core_96,P2,ambiguous,37,4,4,0,0.108108,9.25
+wp2_audit_core_96,P2,no_hit,830,4,4,0,0.004819,207.5
+wp2_audit_core_96,P3,clear,249,16,16,0,0.064257,15.5625
+wp2_audit_core_96,P3,ambiguous,73,4,4,0,0.054795,18.25
+wp2_audit_core_96,P3,no_hit,1094,4,4,0,0.003656,273.5
+wp2_audit_core_96,P4,clear,309,16,16,0,0.05178,19.3125
+wp2_audit_core_96,P4,ambiguous,79,4,4,0,0.050633,19.75
+wp2_audit_core_96,P4,no_hit,1272,4,4,0,0.003145,318.0
