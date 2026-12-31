@@ -1,0 +1,49 @@
+{
+  "codebook_version": "v0.4-draft",
+  "masking_reminder": "Judge strictly from the supplied poem body. Do not look up titles, authors, dates, or external interpretations. Record honest recognition in Familiarity.",
+  "sections": [
+    {
+      "title": "Coverage & Presence",
+      "items": [
+        ["complete", "Full supplied poem body read and legible. Short complete poems are complete; interpretive difficulty is not partial coverage."],
+        ["partial / uncertain", "Incomplete excerpt or garbled/unreadable wording. Local positives permitted (scope=local); NEVER mark absent, definite global extent/centrality, or confirmed negative frames."],
+        ["present", "At least one exact verbatim body span establishing an avian creature, species/group, voice, flight, nesting, plumage, behavior, legendary bird, or recognizable bird-related expression. Unresolved species taxon does not make presence uncertain."],
+        ["absent", "Requires complete coverage and no defensible specifically avian reading. Non-avian homographs (mechanical crane, architectural wing, invoice bill, verb swallow, paper kite) and generic wings ('wings of hope') are absent."]
+      ]
+    },
+    {
+      "title": "Origin, Representation & Salience",
+      "items": [
+        ["explicit_body vs implicit_body", "explicit_body: direct bird designation or bird-related expression (even if figurative). implicit_body: combined contextual clues without a direct bird term."],
+        ["literal vs figurative vs mixed", "literal includes fictional/dream/fantastic worlds and literal metamorphosis; symbolic function, personification, or apostrophe alone does NOT make a literal bird figurative or mixed. mixed requires independent evidence of BOTH literal and figurative deployments."],
+        ["avian_imagery_salience", "Required for figurative/lexicalized expressions: active (evokes bird qualities) vs attenuated (faint/deadened imagery in context) vs unclear."]
+      ]
+    },
+    {
+      "title": "Centrality (Whole-Poem Contribution)",
+      "items": [
+        ["secondary", "Local detail, passing comparison, or atmospheric touch; omission leaves principal development substantially intact."],
+        ["significant", "Materially supports, deepens, or turns an important thematic, affective, symbolic, narrative, or formal strand."],
+        ["organizing", "Governs principal development via sustained attention, decisive retrospective turn, transformative sequence of functions, or decisive affective organization."]
+      ]
+    },
+    {
+      "title": "Four Independent Frames (F1–F4, Multi-Label, Non-Exhaustive)",
+      "items": [
+        ["F1 — Poetic voice and metapoetics", "Reflection on poetic creation, artistic identity, language, expressive limits, emulation, rivalry, translation, imaginative flight linked to composition, poetic address/reception, irony, or critical revision. Mere pleasant song, affect, or imitation without artistic reflection is insufficient."],
+        ["F2 — Freedom and confinement", "Flight, captivity, cage, bars, nets, escape, or restraint made meaningful in relation to liberty, restriction, or power. Ordinary flight or ordinary agency alone is insufficient."],
+        ["F3 — Mourning, memory and transience", "Bird presence, departure, return, song, silence, or death participating in loss, remembrance, mortality, or experienced transience. Seasonal markers or physical death alone are insufficient."],
+        ["F4 — Avian embodiment, agency and material relations", "Substantive attention to embodied existence, behavior, agency, nonhuman perception/interiority, avian social communication, vulnerability, material remains, relational care, or material interdependence (including meaningful formal relations). Naming, passing calls, or sympathy alone are insufficient."]
+      ]
+    },
+    {
+      "title": "Voice & Deferred Historical Candidates",
+      "items": [
+        ["audible_represented", "Avian sound occurring in the represented scene (including past-tense narrative or translated calls). Fictional voiced dialogue may use audible_represented without assigning subtype avian_vocalization."],
+        ["recalled_or_mentioned vs imagined", "Bare mention/report without a sounding scene vs wished-for/envisioned avian sound (human verse 'singing' is not imagined birdsong)."],
+        ["explicit_silence vs non_vocal vs not_applicable", "Explicit avian muteness/cessation vs bird depicted without sound reference vs exclusive poem-level not_applicable when all motif-positive occurrences depict no avian entity/sonic scene (e.g., attenuated human-directed idiom)."],
+        ["language_candidates", "Log notable avian idioms/proverbs/images locally with historical_status='deferred'. Never assert historical conventionality or coinage dates during blind WP2 rounds."]
+      ]
+    }
+  ]
+}

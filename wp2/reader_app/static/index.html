@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WP2 Avian Reader Workbench (Body-Only Masked)</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>WP2 Avian Reader Workbench</h1>
+      <span id="status-pill" class="pill" role="status" aria-live="polite">Loading…</span>
+    </div>
+    <div class="top-actions">
+      <label for="case-select" class="sr-only">Active case</label>
+      <select id="case-select" aria-label="Select masked case"></select>
+      <button type="button" id="btn-glossary" class="btn-secondary">Codebook Glossary</button>
+      <button type="button" id="btn-save" class="btn-secondary">Save Draft</button>
+      <a id="btn-export" class="btn-secondary" href="/api/export" hidden>Download Masked Export</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="poem-pane" aria-labelledby="poem-heading">
+      <div class="pane-header">
+        <div>
+          <h2 id="poem-heading">Poem Body (<span id="case-alias-display">—</span>)</h2>
+          <p class="hint">Focal family: <strong>birds</strong> · Input condition: <code>body_only</code> · Select exact text and click “Add Evidence Span”.</p>
+        </div>
+        <div class="poem-tools">
+          <button type="button" id="btn-add-evidence" class="btn-primary">Add Evidence Span</button>
+          <button type="button" id="btn-toggle-font" class="btn-secondary" aria-pressed="false">Larger Text</button>
+        </div>
+      </div>
+
+      <pre id="poem-body" class="poem-text" tabindex="0" aria-label="Read-only poem body"></pre>
+
+      <section class="evidence-tray" aria-labelledby="ev-tray-heading">
+        <h3 id="ev-tray-heading">Anchored Evidence Spans (<span id="ev-count">0</span>)</h3>
+        <p class="hint">All offsets are converted from DOM UTF-16 indices to exact Unicode code-point half-open intervals and verified verbatim on the server.</p>
+        <ul id="evidence-list" class="evidence-list"></ul>
+      </section>
+    </section>
+
+    <section class="form-pane" aria-labelledby="form-heading">
+      <div class="pane-header">
+        <h2 id="form-heading">Assessment Form (9 Steps · No Preselected Defaults)</h2>
+        <span id="timer-display" class="hint">Active time: 0:00</span>
+      </div>
+
+      <nav aria-label="Assessment steps">
+        <ol id="step-nav" class="step-nav"></ol>
+      </nav>
+
+      <div id="error-summary" class="error-summary" role="alert" tabindex="-1" hidden></div>
+      <div id="save-banner" class="save-banner" role="status" aria-live="polite" hidden></div>
+
+      <form id="assessment-form" action="/api/lock" method="POST" autocomplete="off" novalidate>
+        <div id="step-container"></div>
+
+        <div class="step-footer">
+          <button type="button" id="btn-prev" class="btn-secondary">Previous Step</button>
+          <button type="button" id="btn-next" class="btn-primary">Next Step</button>
+          <button type="submit" id="btn-lock" class="btn-lock" hidden>Validate &amp; Lock Assessment</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="glossary-dialog" aria-labelledby="glossary-title">
+    <div class="dialog-header">
+      <h1 id="glossary-title">Avian Codebook Reference (v0.4-draft)</h1>
+      <form method="dialog"><button type="submit" value="close" class="btn-secondary">Close</button></form>
+    </div>
+    <div id="glossary-body" class="dialog-body"></div>
+  </dialog>
+
+  <dialog id="lock-dialog" aria-labelledby="lock-title">
+    <h1 id="lock-title">Lock this assessment permanently?</h1>
+    <p>Once locked, this record becomes immutable in the database and cannot be edited in place (later corrections require a separate revisioned amendment).</p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="cancel" class="btn-secondary" autofocus>Cancel</button>
+      <button type="submit" value="confirm" class="btn-lock">Confirm Permanent Lock</button>
+    </form>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

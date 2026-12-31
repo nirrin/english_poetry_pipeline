@@ -1,0 +1,463 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wp2/protocol/annotation_schema.json",
+  "title": "Avian Literary Assessment Schema (WP2.5 — aligned with avian_codebook_draft v0.4-draft)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "coverage",
+    "coverage_reasons",
+    "presence",
+    "presence_uncertainty",
+    "evidence",
+    "occurrences",
+    "representation",
+    "extent",
+    "centrality",
+    "centrality_evidence_ids",
+    "centrality_rationale",
+    "voice",
+    "theme_state",
+    "themes",
+    "functions",
+    "frames",
+    "language_candidates"
+  ],
+  "properties": {
+    "coverage": {
+      "type": "string",
+      "enum": ["complete", "partial", "uncertain"]
+    },
+    "coverage_reasons": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "truncated_or_garbled",
+          "fragment_missing_context",
+          "obscure_or_unreadable_wording",
+          "did_not_finish",
+          "other"
+        ]
+      }
+    },
+    "coverage_note": {
+      "type": "string",
+      "maxLength": 800
+    },
+    "familiarity": {
+      "description": "Human reader only; omit or null for LLM assessments.",
+      "type": ["string", "null"],
+      "enum": [
+        "unfamiliar",
+        "familiar_lines",
+        "known_poem_or_author",
+        "suspected_author_or_period",
+        "remember_prior_round",
+        null
+      ]
+    },
+    "presence": {
+      "type": "string",
+      "enum": ["present", "absent", "uncertain"]
+    },
+    "presence_uncertainty": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "ambiguous_wording",
+          "figurative_vs_literal",
+          "implicit_context_weak",
+          "incomplete_coverage",
+          "title_blind_limitation",
+          "other"
+        ]
+      }
+    },
+    "presence_note": {
+      "type": "string",
+      "maxLength": 800
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 150,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "quote"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^E[1-9][0-9]{0,2}$"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "start": {
+            "description": "Optional verified code-point start (supplied by Reader Workbench or resolver; models omit).",
+            "type": ["integer", "null"],
+            "minimum": 0
+          },
+          "end": {
+            "description": "Optional verified code-point exclusive end (supplied by Reader Workbench or resolver; models omit).",
+            "type": ["integer", "null"],
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "occurrences": {
+      "type": "array",
+      "maxItems": 80,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "evidence_ids",
+          "entity",
+          "origin",
+          "subtypes",
+          "representation",
+          "voice",
+          "avian_imagery_salience"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^O[1-9][0-9]{0,2}$"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^E[1-9][0-9]{0,2}$" }
+          },
+          "entity": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "origin": {
+            "type": "string",
+            "enum": ["explicit_body", "implicit_body", "unresolved"]
+          },
+          "subtypes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "avian_creature",
+                "identifiable_species_group",
+                "avian_vocalization",
+                "flight",
+                "nesting",
+                "plumage_body",
+                "avian_linked_image_phrase",
+                "unresolved"
+              ]
+            }
+          },
+          "representation": {
+            "type": "string",
+            "enum": ["literal", "figurative", "mixed", "uncertain", "not_applicable"]
+          },
+          "voice": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "audible_represented",
+                "recalled_or_mentioned",
+                "imagined",
+                "explicit_silence",
+                "non_vocal",
+                "uncertain",
+                "not_applicable"
+              ]
+            }
+          },
+          "avian_imagery_salience": {
+            "type": "string",
+            "enum": ["active", "attenuated", "unclear", "not_applicable"]
+          },
+          "scope": {
+            "type": "string",
+            "enum": ["whole_poem", "local"]
+          }
+        }
+      }
+    },
+    "representation": {
+      "type": "string",
+      "enum": ["literal", "figurative", "mixed", "uncertain", "not_applicable"]
+    },
+    "extent": {
+      "type": "string",
+      "enum": ["localized", "recurring", "pervasive", "uncertain", "not_applicable"]
+    },
+    "centrality": {
+      "type": "string",
+      "enum": ["secondary", "significant", "organizing", "uncertain", "not_applicable"]
+    },
+    "centrality_evidence_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^E[1-9][0-9]{0,2}$" }
+    },
+    "centrality_rationale": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "voice": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "audible_represented",
+          "recalled_or_mentioned",
+          "imagined",
+          "explicit_silence",
+          "non_vocal",
+          "uncertain",
+          "not_applicable"
+        ]
+      }
+    },
+    "theme_state": {
+      "type": "string",
+      "enum": ["supported", "none_supported", "uncertain"]
+    },
+    "themes": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "evidence_ids",
+          "relationship",
+          "relationship_evidence_ids",
+          "relationship_rationale"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "evidence_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^E[1-9][0-9]{0,2}$" }
+          },
+          "relationship": {
+            "type": "string",
+            "enum": ["direct", "contextual", "incidental", "none", "uncertain", "not_applicable"]
+          },
+          "relationship_evidence_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^E[1-9][0-9]{0,2}$" }
+          },
+          "relationship_rationale": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "functions": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "disposition",
+          "roles",
+          "evidence_ids",
+          "rationale",
+          "alternative_kind",
+          "uncertainty_reasons"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "disposition": {
+            "type": "string",
+            "enum": ["supported", "uncertain", "rejected"]
+          },
+          "roles": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": ["descriptive", "thematic", "symbolic", "formal", "other"]
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^E[1-9][0-9]{0,2}$" }
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "mechanism": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "alternative_kind": {
+            "type": "string",
+            "enum": [
+              "none_identified",
+              "literal_descriptive",
+              "incidental_conventional",
+              "specific_competing",
+              "cannot_evaluate"
+            ]
+          },
+          "alternative_note": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "uncertainty_reasons": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "none_identified",
+                "ambiguity",
+                "incomplete_context",
+                "title_blind_limitation",
+                "historical_context_unclear",
+                "competing_readings",
+                "other"
+              ]
+            }
+          },
+          "uncertainty_note": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "scope": {
+            "type": "string",
+            "enum": ["whole_poem", "local"]
+          }
+        }
+      }
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "disposition", "evidence_ids", "rationale"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": ["F1", "F2", "F3", "F4"]
+          },
+          "disposition": {
+            "type": "string",
+            "enum": ["supported", "not_supported", "uncertain", "not_applicable"]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^E[1-9][0-9]{0,2}$" }
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "scope": {
+            "type": "string",
+            "enum": ["whole_poem", "local"]
+          }
+        }
+      }
+    },
+    "language_candidates": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_ids",
+          "candidate_form",
+          "candidate_type",
+          "local_sense_note",
+          "avian_imagery_salience",
+          "historical_status"
+        ],
+        "properties": {
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^E[1-9][0-9]{0,2}$" }
+          },
+          "candidate_form": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "candidate_type": {
+            "type": "string",
+            "enum": [
+              "possible_linguistic_expression",
+              "possible_traditional_literary_image",
+              "other_contextual_use",
+              "uncertain"
+            ]
+          },
+          "local_sense_note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "avian_imagery_salience": {
+            "type": "string",
+            "enum": ["active", "attenuated", "unclear", "not_applicable"]
+          },
+          "historical_status": {
+            "type": "string",
+            "const": "deferred"
+          }
+        }
+      }
+    },
+    "confidence": {
+      "type": ["string", "null"],
+      "enum": ["low", "moderate", "high", "uncertain", null]
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 1200
+    }
+  }
+}

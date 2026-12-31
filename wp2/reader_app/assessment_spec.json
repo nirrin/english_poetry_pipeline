@@ -1,0 +1,24 @@
+{
+  "protocol_id": "wp2-avian-v0.4-body-only",
+  "form_version": "avian-reader-v2.0",
+  "codebook_version": "v0.4-draft",
+  "codebook_file": "../protocol/avian_codebook_draft.md",
+  "annotation_schema_file": "../protocol/annotation_schema.json",
+  "input_condition": "body_only",
+  "single_reader": true,
+  "round2_min_delay_days": 14,
+  "frame_display_labels": {
+    "F1": "Poetic voice and metapoetics",
+    "F2": "Freedom and confinement",
+    "F3": "Mourning, memory and transience",
+    "F4": "Avian embodiment, agency and material relations"
+  },
+  "hashed_release_artifacts": [
+    "assessment_spec.json",
+    "app.py",
+    "static/index.html",
+    "static/app.js",
+    "static/style.css",
+    "static/glossary.json"
+  ]
+}
