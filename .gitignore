@@ -72,3 +72,7 @@ wp1/work/
 wp2/work/
 wp2/reader_app/data/
 wp2/reader_app/backups/
+
+# WP2.2 offline lexical resource bundle & reproducible local work/SQLite state
+resources/wp2.2/
+wp2/scanner/work/

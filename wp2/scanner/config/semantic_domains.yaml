@@ -1,0 +1,71 @@
+version: "wp22_ontology_v1.0"
+codebook_version: "v0.4-draft"
+
+association_classes:
+  A:
+    name: "Direct avian reference"
+    description: "A lexical sense denoting a bird, species, vernacular group, or textually established legendary bird."
+  B:
+    name: "Avian-specific or bird-linked attribute"
+    description: "Strong association in a documented sense, even if not exclusively avian (e.g., plumage, birdsong, birdlime, dovecote)."
+  C:
+    name: "Shared biological attribute"
+    description: "Used of birds and other creatures; context often essential (e.g., wing, egg, hatch, nest, brood)."
+  D:
+    name: "Contextual association"
+    description: "Tool, action, object, environment, or property associated with birds in particular settings (e.g., net, snare, cage, soar, perch)."
+  E:
+    name: "Conventional/figurative expression candidate"
+    description: "Multiword or lexicalized use drawing on avian images or avian-linked words; historical verification strictly deferred to WP3."
+
+semantic_domains:
+  TAXON_GENERIC:
+    scope: "Bird class, generic names, groups (bird, fowl, waterfowl, songbird, wildfowl)"
+  TAXON_SPECIES:
+    scope: "Species, vernacular, historical, dialectal, and poetic groups (thrush, lark, mavis, throstle, cushat)"
+  TAXON_MYTHIC:
+    scope: "Mythic/imagined birds (phoenix, roc, halcyon-myth, griffin-if-avian-warranted)"
+  AGE_SEX_STAGE:
+    scope: "Life stage, sex, or collective labels (nestling, fledgling, eyas, hen, cock, cygnet, owlet)"
+  ANATOMY_SURFACE:
+    scope: "Feathers, plumage, colour, bodily surface features (feather, plume, plumage, down, quill)"
+  ANATOMY_LIMB:
+    scope: "Flight and feeding structures (wing, pinion, beak, bill, talon, claw, spur)"
+  VOCALIZATION:
+    scope: "Calls, singing, acoustic verbs and expressions (birdsong, chirp, warble, trill, coo, caw, twitter, carol-contextual)"
+  FLIGHT_MOVE:
+    scope: "Locomotion, take-off, posture (flutter, soar, swoop, hover, perch, alight, flit)"
+  NEST_REPRO:
+    scope: "Nest construction, eggs, incubation, offspring (nest, egg, hatch, brood, clutch, aerie)"
+  HABITAT_ROOST:
+    scope: "Habitat, shelter, colony sites (rookery, roost, dovecote, eyrie, heronry, pigeon-house)"
+  FEED_BEHAVIOUR:
+    scope: "Feeding, grooming, social interaction (peck, preen, moult, flock, migration, covey, bevy)"
+  HUNT_TRAP:
+    scope: "Falconry, hunting, trapping, equipment (fowler, birdlime, net, snare, lure, falconer, hawking, jess)"
+  CAPTIVITY_CARE:
+    scope: "Domestication, enclosure, handling (cage, aviary, clipped wing, tether, coop, mew)"
+  CULTURAL_EXPRESSION:
+    scope: "Fixed phrases, proverbs, and recurring avian lexical images (tracked with WP3; historical status deferred)"
+  OTHER:
+    scope: "Defensible avian association not captured above (requires documented reason)"
+
+historical_statuses:
+  - historically_documented
+  - modern_only_evidence
+  - corpus_context_supported
+  - unverified
+  - not_applicable
+
+admission_statuses:
+  - active
+  - provisional
+  - rejected
+  - retired
+
+match_policies:
+  standalone_strong: "Retain as clear lexical candidate (low-ambiguity forms only; never final literary presence)."
+  standalone_weak: "Retain as ambiguous unless another clear rule matches in the poem."
+  context_required: "Retain as ambiguous only when approved positive context conditions pass; preserve suppressed raw matches."
+  phrase_only: "Match approved multiword token expression or specified variants; strength set by ambiguity."
+  manual_only: "No production trigger; retained in candidate register or targeted diagnostics only."

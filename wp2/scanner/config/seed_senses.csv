@@ -1,0 +1,37 @@
+seed_sense_id,lemma,pos,association_class,domains,proposed_match_policy,context_rule_id,sense_description,source_id,legacy_version
+P0_bird,bird,n,A,TAXON_GENERIC,standalone_strong,,Any feathered vertebrate of class Aves,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_songbird,songbird,n,A,TAXON_GENERIC,standalone_strong,,A bird noted for musical song,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_nightingale,nightingale,n,A,TAXON_SPECIES,standalone_strong,,Small migratory songbird famed for nocturnal song,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_skylark,skylark,n,A,TAXON_SPECIES,standalone_strong,,Lark known for soaring flight and song,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_thrush,thrush,n,A,TAXON_SPECIES,standalone_strong,,Songbird of family Turdidae,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_robin,robin,n,A,TAXON_SPECIES,standalone_strong,,Red-breasted songbird (European or American robin),P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_cuckoo,cuckoo,n,A,TAXON_SPECIES,standalone_strong,,Bird of family Cuculidae noted for its two-note call,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_raven,raven,n,A,TAXON_SPECIES,standalone_strong,,Large black corvid bird,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_swan,swan,n,A,TAXON_SPECIES,standalone_strong,,Large aquatic bird of subfamily Anserinae,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_eagle,eagle,n,A,TAXON_SPECIES,standalone_strong,,Large bird of prey of family Accipitridae,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_sparrow,sparrow,n,A,TAXON_SPECIES,standalone_strong,,Small brown-grey passerine bird,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_owl,owl,n,A,TAXON_SPECIES,standalone_strong,,Nocturnal bird of prey of order Strigiformes,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_finch,finch,n,A,TAXON_SPECIES,standalone_strong,,Seed-eating passerine bird of family Fringillidae,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_blackbird,blackbird,n,A,TAXON_SPECIES,standalone_strong,,Dark-plumaged songbird (Turdus merula or icterid),P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_wren,wren,n,A,TAXON_SPECIES,standalone_strong,,Small brown songbird with upturned tail,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_gull,gull,n,A,TAXON_SPECIES,standalone_weak,CTX_AVIAN_NEARBY_12,Seabird of family Laridae (homograph with dupe/trick),P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_pigeon,pigeon,n,A,TAXON_SPECIES,standalone_strong,,Stout-bodied bird of family Columbidae,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_falcon,falcon,n,A,TAXON_SPECIES,standalone_strong,,Fast bird of prey of genus Falco,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_hawk,hawk,n,A,TAXON_SPECIES,standalone_weak,CTX_AVIAN_NEARBY_12,Diurnal bird of prey (homograph with verb hawk/peddle),P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_heron,heron,n,A,TAXON_SPECIES,standalone_strong,,Long-legged wading bird of family Ardeidae,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_kingfisher,kingfisher,n,A,TAXON_SPECIES,standalone_strong,,Brightly plumaged diving bird of Alcedinidae,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_lark,lark,n,A,TAXON_SPECIES,standalone_weak,CTX_HOMOGRAPH_LARK,Songbird of family Alaudidae (homograph with slang prank),P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_swallow,swallow,n,A,TAXON_SPECIES,context_required,CTX_HOMOGRAPH_SWALLOW,Migratory bird of Hirundinidae (high-frequency verb homograph),P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_crow,crow,n,A,TAXON_SPECIES,standalone_weak,CTX_AVIAN_NEARBY_12,Corvid bird or cock's cry (check verb crow/crowbar),P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_dove,dove,n,A,TAXON_SPECIES,standalone_strong,,Pigeon/dove of family Columbidae (check past-tense dive),P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_birdsong,birdsong,n,B,VOCALIZATION,standalone_strong,,Musical vocalization produced by birds,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_nest,nest,n,C,NEST_REPRO,standalone_weak,CTX_AVIAN_SAME_STANZA,Structure built by birds for eggs and young (shared with insects/mammals),P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_feather,feather,n,B,ANATOMY_SURFACE,standalone_weak,CTX_AVIAN_NEARBY_12,Epidermal plumage structure characteristic of birds,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_wing,wing,n,C,ANATOMY_LIMB,context_required,CTX_HOMOGRAPH_WING_OR_PLUME,"Avian flight appendage (shared with angels, insects, architecture, army)",P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_plume,plume,n,B,ANATOMY_SURFACE,context_required,CTX_HOMOGRAPH_WING_OR_PLUME,Large/ornamental bird feather (also helmet crest or smoke),P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_chirp,chirp,v,B,VOCALIZATION,standalone_weak,CTX_VOCAL_GENERIC,Short sharp avian note (shared with crickets/insects),P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_twitter,twitter,v,B,VOCALIZATION,standalone_weak,CTX_VOCAL_GENERIC,Series of light tremulous avian notes,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_warble,warble,v,B,VOCALIZATION,context_required,CTX_VOCAL_GENERIC,Melodious trilling avian song (shared with human/brook),P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_caw,caw,v,B,VOCALIZATION,standalone_strong,,"Harsh cry characteristic of crows, rooks, or ravens",P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_coo,coo,v,B,VOCALIZATION,standalone_weak,CTX_VOCAL_GENERIC,Soft murmuring call characteristic of doves and pigeons,P0_motif_expansion_lexicon,expansion-v1.0-frozen
+P0_trill,trill,v,D,VOCALIZATION,context_required,CTX_VOCAL_GENERIC,Quavering musical note (shared with musical/human voice),P0_motif_expansion_lexicon,expansion-v1.0-frozen

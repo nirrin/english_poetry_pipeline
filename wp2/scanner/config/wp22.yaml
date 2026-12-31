@@ -1,0 +1,116 @@
+wp: WP2.2
+revision: wp22_v1_dev
+codebook_version: "v0.4-draft"
+wp0_protocol_version: "1.0"
+wp1_release_id: "wp1_v1"
+
+input:
+  corpus_index_parquet: "wp1/output/wp1_v1/corpus_index.parquet"
+  analysis_partition_csv: "wp1/output/wp1_v1/analysis_partition.csv"
+  prior_pilot_key_csv: "motif_expansion/05_contextual_pilot/pilot_key.csv"
+  prior_dev_examples_csv: "motif_expansion/05_contextual_pilot/development_examples.csv"
+  legacy_lexicon_json: "motif_expansion/01_lexicon/motif_expansion_lexicon.json"
+  discovery_partition: "A_discovery"
+  holdout_partition: "A_holdout"
+  a_discovery_fraction: 0.60
+  seed: 17981929
+  allow_b_discovery: false
+  body_only: true
+
+resources:
+  root: "resources/wp2.2"
+  manifest: "resources/wp2.2/source_manifest.csv"
+  checksums: "resources/wp2.2/SHA256SUMS"
+  gcide_extracted_dir: "wp2/scanner/work/derived_sources/gcide"
+  nltk_data_dir: "wp2/scanner/work/derived_sources/nltk_data"
+  ioc_xml: "resources/wp2.2/datasets/IOC_World_Bird_List_v15.1.xml"
+  paid_sources_required: false
+  wordnet_release: "3.0"
+  gcide_release: "0.54"
+  taxonomy_release: "IOC 15.1"
+  auto_install_or_download: false
+
+paths:
+  config_dir: "wp2/scanner/config"
+  work_dir: "wp2/scanner/work"
+  private_partitions_dir: "wp2/scanner/work/private_partitions"
+  discovery_dir: "wp2/scanner/work/discovery_only"
+  checkpoints_dir: "wp2/scanner/work/checkpoints"
+  logs_dir: "wp2/scanner/work/logs"
+  benchmarks_dir: "wp2/scanner/work/benchmarks"
+  release_dir: "wp2/scanner/release/wp22_v1"
+  review_db: "wp2/scanner/work/review_queue.sqlite"
+  inference_db: "wp2/scanner/work/inference.sqlite"
+  scan_db: "wp2/scanner/work/scan.sqlite"
+
+discovery:
+  methods: [dictionary, semantic_network, local_llm, corpus]
+  max_iterations_initial: 3
+  collocation_window_tokens: 8
+  min_window_count_priority: 3
+  min_independent_authors_priority: 2
+  concordances_per_term: 8
+  max_concordances_per_author: 2
+  embedding_neighbors_per_anchor: 25
+  spacy_model: "en_core_web_sm"
+  spacy_max_window_chars: 1200
+  keep_supported_rare_names: true
+
+llm:
+  model: "qwen2.5:14b"
+  quantization: "Q4_K_M"
+  model_id: "7cdf5a0187d5"
+  model_sha256: "2049f5674b1e92b4464e5729975c9689fcfbf0b0e4443ccf10b5339f370f9a54"
+  backend: "ollama_ssh_remote"
+  endpoint: "http://127.0.0.1:11434/api/chat"
+  gpu_vram_gb_reported: 16
+  context_tokens: 4096
+  max_input_tokens_target: 2200
+  max_output_tokens: 1800
+  parallel_requests: 1
+  generation_temperature: 0.4
+  triage_temperature: 0.0
+  connect_timeout_seconds: 10
+  request_timeout_seconds: 180
+  max_attempts: 3
+  lexical_role_only: true
+  full_corpus_inference: false
+
+scanner:
+  scanner_version: "wp22_scanner_v1.0"
+  lexicon_version: "wp22_lexicon_v1.0"
+  offset_unit: "unicode_codepoint_half_open"
+  preserve_source_text: true
+  keep_raw_and_suppressed_hits: true
+  strata: [clear, ambiguous, no_hit]
+  failed_is_no_hit: false
+  workers_initial: 4
+  benchmark_workers: [1, 2, 4, 8]
+  commit_every_poems: 100
+  mining_shard_poems: 500
+
+persistence:
+  database: "sqlite"
+  journal_mode: "WAL"
+  synchronous: "FULL"
+  busy_timeout_ms: 30000
+  lease_seconds: 600
+  heartbeat_seconds: 60
+  progress_seconds: 30
+
+audit:
+  core_n: 96
+  per_period:
+    clear: 16
+    ambiguous: 4
+    no_hit: 4
+  no_hit_supplement_target_total_proposed: 60
+  clear_precision_target_proposed: 0.90
+  use_design_weights: true
+  blind_scanner_hits: true
+
+release:
+  require_exact_span_integrity: 1.0
+  require_job_accounting: 1.0
+  require_no_b_leakage: true
+  never_overwrite_release: true

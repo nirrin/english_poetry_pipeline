@@ -1,0 +1,76 @@
+{
+  "bundle_sha256": "caff843a8d12ff2448086d1b8a0539cbf94c2d67d27260a8eb5955cc1c16d095",
+  "codebook_version": "v0.4-draft",
+  "corpus_a_eligible_works": 11983,
+  "corpus_a_manifest_sha256": "e946bc791a92baaa1118969849cd4bf99b07e61c9ea3a5d57c5724cc367931ad",
+  "corpus_b_exposed": false,
+  "corpus_b_sealed_works": 11959,
+  "created_at": "2026-12-31T19:58:19+00:00",
+  "frozen_scan_summary": {
+    "bundle_sha256": "caff843a8d12ff2448086d1b8a0539cbf94c2d67d27260a8eb5955cc1c16d095",
+    "completed_poems": 11983,
+    "completed_this_session": 11983,
+    "frozen": true,
+    "intended_poems": 11983,
+    "lexicon_version": "wp22_lexicon_v1.0",
+    "partition": "A",
+    "poems_per_sec": 6260.5,
+    "run_id": "wp22_scan_A_frozen_v1b",
+    "scanner_version": "wp22_scanner_v1.0",
+    "strata_counts": {
+      "ambiguous": 544,
+      "clear": 2552,
+      "no_hit": 8887
+    },
+    "total_overlap_groups": 21286,
+    "total_raw_hits": 22514,
+    "total_retained_hits": 12308,
+    "total_suppressed_hits": 10206,
+    "updated_at": "2026-12-31T19:58:19+00:00",
+    "wall_seconds": 1.91
+  },
+  "git_commit": "9e59e2d7454b3c605417395e013c2a3b86eca161",
+  "lexicon_summary": {
+    "active_by_class": {
+      "A": 2194,
+      "B": 319,
+      "C": 39,
+      "D": 36,
+      "E": 23
+    },
+    "active_by_historical_status": {
+      "historically_documented": 1777,
+      "modern_only_evidence": 822,
+      "unverified": 12
+    },
+    "active_by_policy": {
+      "context_required": 135,
+      "phrase_only": 1182,
+      "standalone_strong": 452,
+      "standalone_weak": 842
+    },
+    "active_in_a_discovery": 357,
+    "active_rules": 7378,
+    "active_senses": 2611,
+    "active_variants": 7378,
+    "clear_rules": 4264,
+    "created_at": "2026-12-31T19:58:05+00:00",
+    "evidence_rows": 14035,
+    "git_commit": "9e59e2d7454b3c605417395e013c2a3b86eca161",
+    "llm_context_terms_ingested": 31,
+    "llm_generate_candidates_ingested": 504,
+    "llm_triage_decisions_ingested": 240,
+    "provenance_rows": 26381,
+    "provisional_candidates": 19321,
+    "rejected_candidates": 341,
+    "stage": "06_merge_candidates",
+    "weak_rules": 3114
+  },
+  "lexicon_version": "wp22_lexicon_v1.0",
+  "qa_governance": {
+    "stratified_qa_sample_size": 80,
+    "traceability_rate": 1.0
+  },
+  "scanner_version": "wp22_scanner_v1.0",
+  "wp1_release_id": "wp1_v1"
+}

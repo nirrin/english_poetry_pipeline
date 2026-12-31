@@ -1,0 +1,342 @@
+candidate_form,methods,reason_code,a_discovery_count
+abalone,dictionary,"triage_not_supported:The gloss snippet describes 'Abalone' as a univalve mollusk, not an avian specie",1
+abdomen,dictionary,"triage_not_supported:The gloss snippet describes 'Abdomen' as a part of the body in arthropods, not a",2
+absorb,dictionary,triage_not_supported:The gloss snippet does not indicate any avian association.,10
+acorn,dictionary,generic_non_avian_or_roman_numeral,13
+adder,dictionary,triage_not_supported:The gloss snippet does not indicate any avian association.,15
+admiral,dictionary,generic_non_avian_or_roman_numeral,14
+adonis,dictionary,"triage_not_supported:The gloss snippet mentions 'pheasant's eye', which may suggest an avian associat",8
+ai,dictionary,generic_non_avian_or_roman_numeral,20
+alligator,corpus|dictionary,"triage_not_supported:The term 'Alligator' refers to a reptile, not an avian term.",4
+aloof,dictionary,"triage_not_supported:The term 'Aloof' is defined as 'Alewife', which does not indicate an avian sense",57
+alpaca,dictionary,triage_not_supported:The term 'Alpaca' does not have any avian association in the provided gloss snip,1
+alula,dictionary|semantic_network,triage_not_supported:The gloss snippet does not provide a clear avian sense for 'Alula.',1
+ambrosia,dictionary,triage_not_supported:The term 'ambrosia' does not have any avian association in the provided gloss sn,4
+amphisbaena,dictionary,triage_not_supported:The term 'Amphisbaena' does not have any avian association in the provided gloss,4
+anchor,dictionary,triage_not_supported:The term 'Anchor' does not have any avian association in the provided gloss snip,57
+anchovy,dictionary,triage_not_supported:The term 'Anchovy' does not have any avian association in the provided gloss sni,1
+anemone,dictionary,triage_not_supported:The term is clearly not related to birds.,10
+angler,dictionary,triage_not_supported:The term is clearly not related to birds.,6
+angleworm,dictionary,triage_not_supported:The term is clearly not related to birds.,1
+angular,dictionary,triage_not_supported:The term is clearly not related to birds.,5
+ant,corpus|dictionary,triage_not_supported:The term is clearly not related to birds.,10
+antelope,corpus|dictionary,"triage_not_supported:The term 'Antelope' is clearly described as a quadruped mammal, not an avian cre",15
+antic,dictionary,"triage_not_supported:The term 'Antic' is described as meaning 'old' or 'antique', with no avian assoc",11
+antler,dictionary,generic_non_avian_or_roman_numeral,0
+ape,dictionary,"triage_not_supported:The term 'Ape' is clearly described as a mammal, not an avian creature.",36
+aphrodite,corpus|dictionary,"triage_not_supported:The term 'Aphrodite' is described as a marine annelid, not an avian creature.",9
+apis,dictionary,"triage_not_supported:The term 'Apis' is described as an insect, not an avian creature.",2
+apron,dictionary,generic_non_avian_or_roman_numeral,25
+aquatic,dictionary,"triage_not_supported:The term 'Aquatic' is described as pertaining to water and aquatic life, but doe",2
+argentine,dictionary,triage_not_supported:The term 'argentine' is used to describe a fish and does not relate to any avian,3
+armadillo,dictionary,triage_not_supported:The term 'armadillo' refers to an animal that is not avian.,1
+armed,dictionary,generic_non_avian_or_roman_numeral,98
+arms,dictionary,generic_non_avian_or_roman_numeral,924
+arrow,corpus|dictionary,generic_non_avian_or_roman_numeral,109
+article,dictionary,triage_not_supported:The term 'article' refers to a segment of an appendage and does not have an avia,8
+ascending,dictionary,generic_non_avian_or_roman_numeral,46
+ask,dictionary,triage_not_supported:The term does not relate to birds but to a newt.,551
+asp,dictionary,triage_not_supported:The term does not relate to birds but to a serpent.,10
+ass,dictionary,triage_not_supported:The term does not relate to birds but to a quadruped.,60
+astarte,dictionary,triage_not_supported:The term does not relate to birds but to a genus of mollusks.,2
+atrium,dictionary,"triage_not_supported:The term 'atrium' in this context refers to a cavity in ascidians, which is unre",1
+augury,dictionary,generic_non_avian_or_roman_numeral,9
+aurelia,dictionary,"triage_not_supported:The term 'aurelia' refers to the chrysalis of an insect or a genus of jellyfish,",2
+avernian,dictionary,triage_not_supported:The gloss does not support an avian association.,1
+axis,dictionary,triage_not_supported:The gloss does not support an avian association.,9
+baboon,dictionary,triage_not_supported:The gloss does not support an avian association.,3
+bachelor,dictionary,triage_not_supported:The gloss does not support an avian association.,7
+band,dictionary,generic_non_avian_or_roman_numeral,285
+barbary,dictionary,triage_not_supported:The term 'Barbary' does not specifically refer to an avian feature.,4
+barbel,dictionary,"triage_not_supported:The term 'barbel' refers to a feature of fish, not avian.",1
+barrel,dictionary,generic_non_avian_or_roman_numeral,20
+base,dictionary,generic_non_avian_or_roman_numeral,137
+bashaw,dictionary,triage_not_supported:The term 'Bashaw' does not relate to any avian sense.,3
+basilisk,dictionary,"triage_not_supported:The term 'Basilisk' refers to a lizard, not an avian sense.",4
+bass,corpus|dictionary,"triage_not_supported:The term 'Bass' refers to a fish, not an avian sense.",30
+beam,corpus|dictionary,generic_non_avian_or_roman_numeral,210
+bear,corpus|dictionary,"triage_not_supported:The term 'Bear' is explicitly defined as a mammal, not a bird.",891
+beard,corpus|dictionary,generic_non_avian_or_roman_numeral,135
+beaver,corpus|dictionary,"triage_not_supported:The term 'Beaver' is explicitly defined as an amphibious rodent, not a bird.",35
+bee,corpus|dictionary,"triage_not_supported:The term 'Bee' is explicitly defined as an insect, not a bird.",205
+ben,dictionary,"triage_not_supported:The term 'Ben' is explicitly defined as a hoglike mammal, not a bird.",87
+bill,corpus|dictionary|local_llm|semantic_network,triage_not_supported:The term 'bill' is used in a context unrelated to avian anatomy or behavior.,85
+billow,corpus|semantic_network,generic_non_avian_or_roman_numeral,44
+billy,corpus|dictionary,generic_non_avian_or_roman_numeral,30
+bleat,local_llm,generic_non_avian_or_roman_numeral,13
+blood,dictionary,generic_non_avian_or_roman_numeral,1600
+bolt,dictionary,generic_non_avian_or_roman_numeral,61
+bone,dictionary,generic_non_avian_or_roman_numeral,148
+bough,corpus|local_llm,generic_non_avian_or_roman_numeral,160
+brain,dictionary,generic_non_avian_or_roman_numeral,461
+bramble,corpus|dictionary,generic_non_avian_or_roman_numeral,13
+buckler,corpus|dictionary,generic_non_avian_or_roman_numeral,14
+burrow,corpus|local_llm,generic_non_avian_or_roman_numeral,12
+butt,dictionary,generic_non_avian_or_roman_numeral,25
+butterfly,corpus|dictionary|semantic_network,triage_not_supported:The term 'Butterfly' is clearly not avian.,67
+by,dictionary,generic_non_avian_or_roman_numeral,10974
+call,dictionary|semantic_network,generic_non_avian_or_roman_numeral,1153
+cap,corpus|dictionary,generic_non_avian_or_roman_numeral,97
+cape,corpus|dictionary,generic_non_avian_or_roman_numeral,65
+carapace,dictionary,generic_non_avian_or_roman_numeral,0
+career,dictionary,generic_non_avian_or_roman_numeral,64
+cast,dictionary,generic_non_avian_or_roman_numeral,588
+castle,dictionary,generic_non_avian_or_roman_numeral,203
+catch,corpus|dictionary,generic_non_avian_or_roman_numeral,226
+chaplet,dictionary,generic_non_avian_or_roman_numeral,14
+cherry,dictionary,generic_non_avian_or_roman_numeral,46
+chin,dictionary,generic_non_avian_or_roman_numeral,95
+cliff,corpus|local_llm,generic_non_avian_or_roman_numeral,107
+climber,dictionary,generic_non_avian_or_roman_numeral,2
+cog,corpus|local_llm,generic_non_avian_or_roman_numeral,4
+collar,corpus|dictionary,generic_non_avian_or_roman_numeral,18
+cooing,corpus|dictionary,generic_non_avian_or_roman_numeral,8
+coop,dictionary|local_llm|semantic_network,triage_not_supported:The provided gloss snippet does not support the proposed avian association.,3
+coppice,local_llm,generic_non_avian_or_roman_numeral,5
+coral,dictionary,generic_non_avian_or_roman_numeral,51
+cot,corpus|local_llm,generic_non_avian_or_roman_numeral,36
+cove,corpus|dictionary,generic_non_avian_or_roman_numeral,21
+crag,corpus|local_llm,generic_non_avian_or_roman_numeral,63
+cranium,dictionary,generic_non_avian_or_roman_numeral,1
+creeper,corpus|dictionary|semantic_network,generic_non_avian_or_roman_numeral,6
+crew,corpus|dictionary,generic_non_avian_or_roman_numeral,148
+cries,local_llm,generic_non_avian_or_roman_numeral,271
+crown,dictionary,generic_non_avian_or_roman_numeral,480
+cry,corpus|local_llm,generic_non_avian_or_roman_numeral,834
+cuirass,dictionary,generic_non_avian_or_roman_numeral,6
+dart,dictionary|semantic_network,generic_non_avian_or_roman_numeral,75
+devil,dictionary,generic_non_avian_or_roman_numeral,206
+dipper,dictionary|semantic_network,generic_non_avian_or_roman_numeral,2
+disk,dictionary,generic_non_avian_or_roman_numeral,16
+do,dictionary,generic_non_avian_or_roman_numeral,2881
+doctor,dictionary,generic_non_avian_or_roman_numeral,62
+dress,semantic_network,generic_non_avian_or_roman_numeral,206
+drift,dictionary,generic_non_avian_or_roman_numeral,123
+drill,corpus|dictionary,generic_non_avian_or_roman_numeral,15
+drone,corpus|dictionary,generic_non_avian_or_roman_numeral,18
+drummer,corpus|dictionary,generic_non_avian_or_roman_numeral,8
+eater,dictionary,generic_non_avian_or_roman_numeral,1
+eggs,corpus|dictionary,generic_non_avian_or_roman_numeral,55
+eye,dictionary,generic_non_avian_or_roman_numeral,1609
+fang,dictionary,generic_non_avian_or_roman_numeral,4
+fiddler,dictionary,generic_non_avian_or_roman_numeral,11
+fist,corpus|dictionary,generic_non_avian_or_roman_numeral,34
+flag,corpus|dictionary,generic_non_avian_or_roman_numeral,178
+flax,dictionary,generic_non_avian_or_roman_numeral,24
+flesh,dictionary,generic_non_avian_or_roman_numeral,450
+flown,corpus|dictionary,generic_non_avian_or_roman_numeral,110
+fluff,dictionary,generic_non_avian_or_roman_numeral,2
+flush,dictionary,generic_non_avian_or_roman_numeral,102
+flutter,corpus|dictionary|local_llm|semantic_network,"triage_not_supported:The gloss snippet describes 'flutter' as a verb related to bird behavior, but it",65
+fly,corpus|dictionary,generic_non_avian_or_roman_numeral,573
+foot,dictionary,generic_non_avian_or_roman_numeral,459
+friar,dictionary,generic_non_avian_or_roman_numeral,46
+frill,corpus|dictionary,generic_non_avian_or_roman_numeral,6
+gall,corpus|dictionary,generic_non_avian_or_roman_numeral,31
+garland,dictionary,generic_non_avian_or_roman_numeral,46
+gaunt,dictionary,generic_non_avian_or_roman_numeral,78
+girdle,corpus|dictionary,generic_non_avian_or_roman_numeral,46
+girl,dictionary,generic_non_avian_or_roman_numeral,438
+gleam,dictionary,generic_non_avian_or_roman_numeral,329
+gnome,dictionary,generic_non_avian_or_roman_numeral,5
+gorge,dictionary,generic_non_avian_or_roman_numeral,26
+grunt,dictionary,generic_non_avian_or_roman_numeral,10
+guard,corpus|dictionary,generic_non_avian_or_roman_numeral,263
+guest,dictionary,generic_non_avian_or_roman_numeral,216
+gullet,dictionary,generic_non_avian_or_roman_numeral,2
+hair,dictionary,generic_non_avian_or_roman_numeral,1113
+hammer,dictionary,generic_non_avian_or_roman_numeral,68
+hand,dictionary,generic_non_avian_or_roman_numeral,2534
+hatching,semantic_network,generic_non_avian_or_roman_numeral,5
+hawthorn,corpus|local_llm,generic_non_avian_or_roman_numeral,37
+helmet,corpus|dictionary,generic_non_avian_or_roman_numeral,40
+herald,corpus|dictionary,generic_non_avian_or_roman_numeral,49
+hiss,dictionary,generic_non_avian_or_roman_numeral,47
+hoe,dictionary,generic_non_avian_or_roman_numeral,26
+hood,corpus|dictionary,generic_non_avian_or_roman_numeral,55
+horn,dictionary,generic_non_avian_or_roman_numeral,214
+hunter,corpus|dictionary,generic_non_avian_or_roman_numeral,112
+id,dictionary,generic_non_avian_or_roman_numeral,4
+iii,dictionary,generic_non_avian_or_roman_numeral,248
+imp,dictionary,generic_non_avian_or_roman_numeral,14
+iris,dictionary,generic_non_avian_or_roman_numeral,29
+jack,dictionary,generic_non_avian_or_roman_numeral,72
+jenny,dictionary,generic_non_avian_or_roman_numeral,20
+jerkin,dictionary,generic_non_avian_or_roman_numeral,3
+johnny,corpus|dictionary,generic_non_avian_or_roman_numeral,52
+jug,corpus|dictionary,generic_non_avian_or_roman_numeral,27
+jumper,dictionary,generic_non_avian_or_roman_numeral,0
+kate,dictionary,generic_non_avian_or_roman_numeral,66
+killer,dictionary,generic_non_avian_or_roman_numeral,4
+lady,dictionary,generic_non_avian_or_roman_numeral,831
+lair,corpus|local_llm,generic_non_avian_or_roman_numeral,66
+last from,dictionary,generic_non_avian_or_roman_numeral,0
+lawyer,dictionary,generic_non_avian_or_roman_numeral,48
+lever,dictionary,generic_non_avian_or_roman_numeral,7
+lime,dictionary|semantic_network,generic_non_avian_or_roman_numeral,30
+line,dictionary,generic_non_avian_or_roman_numeral,486
+ling,dictionary,generic_non_avian_or_roman_numeral,4
+lip,dictionary,generic_non_avian_or_roman_numeral,232
+maggie,dictionary,generic_non_avian_or_roman_numeral,12
+maid,dictionary,generic_non_avian_or_roman_numeral,480
+mail,corpus|dictionary,generic_non_avian_or_roman_numeral,76
+mantle,corpus|dictionary,generic_non_avian_or_roman_numeral,109
+many banded aracari,dictionary,generic_non_avian_or_roman_numeral,0
+many colored bushshrike,dictionary,generic_non_avian_or_roman_numeral,0
+many colored chaco finch,dictionary,generic_non_avian_or_roman_numeral,0
+many colored fruit dove,dictionary,generic_non_avian_or_roman_numeral,0
+many colored rush tyrant,dictionary,generic_non_avian_or_roman_numeral,0
+many spotted hummingbird,dictionary,generic_non_avian_or_roman_numeral,0
+many striped canastero,dictionary,generic_non_avian_or_roman_numeral,0
+mask,dictionary,generic_non_avian_or_roman_numeral,73
+meadow,corpus|dictionary,generic_non_avian_or_roman_numeral,175
+mill,corpus|dictionary,generic_non_avian_or_roman_numeral,109
+miller,corpus|dictionary,generic_non_avian_or_roman_numeral,5
+mirror,dictionary,generic_non_avian_or_roman_numeral,111
+mistletoe,corpus|dictionary,generic_non_avian_or_roman_numeral,21
+mole,corpus|dictionary,generic_non_avian_or_roman_numeral,17
+molly,dictionary,generic_non_avian_or_roman_numeral,3
+monk,dictionary,generic_non_avian_or_roman_numeral,64
+muff,dictionary,generic_non_avian_or_roman_numeral,1
+muscle,corpus|dictionary,generic_non_avian_or_roman_numeral,20
+music,corpus|dictionary,generic_non_avian_or_roman_numeral,1150
+mustache,dictionary,generic_non_avian_or_roman_numeral,1
+nail,dictionary,generic_non_avian_or_roman_numeral,31
+nerve,dictionary,generic_non_avian_or_roman_numeral,64
+nests,corpus|dictionary,generic_non_avian_or_roman_numeral,41
+nun,dictionary,generic_non_avian_or_roman_numeral,49
+olive,corpus|dictionary,generic_non_avian_or_roman_numeral,77
+oo,dictionary,generic_non_avian_or_roman_numeral,29
+ou,dictionary,generic_non_avian_or_roman_numeral,10
+ox,dictionary,generic_non_avian_or_roman_numeral,31
+pack,dictionary,generic_non_avian_or_roman_numeral,85
+palate,dictionary,generic_non_avian_or_roman_numeral,12
+palm,dictionary,generic_non_avian_or_roman_numeral,158
+passage,corpus|dictionary,generic_non_avian_or_roman_numeral,95
+pavan,dictionary,generic_non_avian_or_roman_numeral,0
+pearl,dictionary,generic_non_avian_or_roman_numeral,132
+peep,corpus|dictionary|local_llm|semantic_network,triage_not_supported:The term is associated with birds but the proposed domain is 'OTHER'.,66
+peggy,dictionary,generic_non_avian_or_roman_numeral,9
+pelt,dictionary,generic_non_avian_or_roman_numeral,8
+pelvis,dictionary,generic_non_avian_or_roman_numeral,1
+pen,corpus|dictionary|local_llm|semantic_network,generic_non_avian_or_roman_numeral,118
+perch,corpus|dictionary|local_llm|semantic_network,triage_not_supported:The term is not associated with birds.,35
+petal,dictionary,generic_non_avian_or_roman_numeral,27
+philip,dictionary,generic_non_avian_or_roman_numeral,59
+pike,corpus|dictionary,generic_non_avian_or_roman_numeral,33
+pile,dictionary,generic_non_avian_or_roman_numeral,110
+pillow,corpus|dictionary,generic_non_avian_or_roman_numeral,97
+pinion,corpus|dictionary|local_llm|semantic_network,"triage_not_supported:The term is used to describe a moth, not a bird.",22
+piper,dictionary,generic_non_avian_or_roman_numeral,26
+pith,dictionary,generic_non_avian_or_roman_numeral,10
+point,dictionary,generic_non_avian_or_roman_numeral,256
+poker,dictionary,generic_non_avian_or_roman_numeral,10
+polly,dictionary,generic_non_avian_or_roman_numeral,13
+pope,dictionary,generic_non_avian_or_roman_numeral,61
+post,corpus|dictionary,generic_non_avian_or_roman_numeral,98
+pot,dictionary,generic_non_avian_or_roman_numeral,40
+press,dictionary,generic_non_avian_or_roman_numeral,189
+prophet,dictionary,generic_non_avian_or_roman_numeral,134
+quarry,corpus|dictionary,generic_non_avian_or_roman_numeral,39
+quill,corpus|dictionary|local_llm|semantic_network,"triage_not_supported:The term 'quill' is associated with other animals, not birds.",14
+rampart,local_llm,generic_non_avian_or_roman_numeral,20
+ravine,dictionary,generic_non_avian_or_roman_numeral,42
+ray,dictionary,generic_non_avian_or_roman_numeral,212
+ring,corpus|dictionary,generic_non_avian_or_roman_numeral,432
+river,dictionary,generic_non_avian_or_roman_numeral,779
+roller,dictionary|semantic_network,generic_non_avian_or_roman_numeral,2
+rope,corpus|dictionary,generic_non_avian_or_roman_numeral,71
+ruby,corpus|dictionary,generic_non_avian_or_roman_numeral,72
+runner,dictionary,generic_non_avian_or_roman_numeral,17
+rye,dictionary,generic_non_avian_or_roman_numeral,17
+sally,dictionary,generic_non_avian_or_roman_numeral,32
+sapphire,dictionary,generic_non_avian_or_roman_numeral,54
+scale,dictionary,generic_non_avian_or_roman_numeral,54
+scar,dictionary,generic_non_avian_or_roman_numeral,40
+scarf,corpus|dictionary,generic_non_avian_or_roman_numeral,31
+scout,dictionary,generic_non_avian_or_roman_numeral,11
+screech,corpus|dictionary|local_llm|semantic_network,triage_not_supported:The gloss snippet mentions a screech-owl but does not clarify if 'screech' is us,11
+screw,dictionary,generic_non_avian_or_roman_numeral,12
+sedge,dictionary,generic_non_avian_or_roman_numeral,19
+sentinel,dictionary,generic_non_avian_or_roman_numeral,20
+sergeant,dictionary,generic_non_avian_or_roman_numeral,45
+shaft,dictionary|semantic_network,generic_non_avian_or_roman_numeral,77
+shed,dictionary|semantic_network,generic_non_avian_or_roman_numeral,388
+shell,corpus|dictionary,generic_non_avian_or_roman_numeral,165
+shriek,corpus|dictionary,generic_non_avian_or_roman_numeral,100
+sing,corpus|dictionary|semantic_network,generic_non_avian_or_roman_numeral,965
+sings,corpus|local_llm,generic_non_avian_or_roman_numeral,320
+siphon,dictionary,generic_non_avian_or_roman_numeral,0
+sitting,corpus|dictionary,generic_non_avian_or_roman_numeral,194
+skimmer,dictionary|semantic_network,generic_non_avian_or_roman_numeral,0
+skull,corpus|dictionary,generic_non_avian_or_roman_numeral,52
+sod,corpus|dictionary,generic_non_avian_or_roman_numeral,110
+soldier,dictionary,generic_non_avian_or_roman_numeral,181
+sole,dictionary,generic_non_avian_or_roman_numeral,115
+song,corpus|dictionary|semantic_network,generic_non_avian_or_roman_numeral,1771
+sound,dictionary,generic_non_avian_or_roman_numeral,1376
+spade,dictionary,generic_non_avian_or_roman_numeral,37
+speck,dictionary,generic_non_avian_or_roman_numeral,36
+spectre,corpus|dictionary,generic_non_avian_or_roman_numeral,45
+spine,dictionary,generic_non_avian_or_roman_numeral,16
+sport,dictionary,generic_non_avian_or_roman_numeral,127
+spring,corpus|dictionary,generic_non_avian_or_roman_numeral,1027
+sprite,dictionary,generic_non_avian_or_roman_numeral,38
+stalk,dictionary,generic_non_avian_or_roman_numeral,51
+stem,corpus|dictionary,generic_non_avian_or_roman_numeral,108
+stomach,dictionary,generic_non_avian_or_roman_numeral,19
+stoop,corpus|dictionary|semantic_network,triage_not_supported:The provided gloss snippet does not support an avian association for 'stoop'.,74
+stove,dictionary,generic_non_avian_or_roman_numeral,25
+stuff,dictionary,generic_non_avian_or_roman_numeral,91
+summit,dictionary,generic_non_avian_or_roman_numeral,55
+surge,semantic_network,generic_non_avian_or_roman_numeral,64
+swimmer,dictionary,generic_non_avian_or_roman_numeral,11
+tail,corpus|dictionary|local_llm,generic_non_avian_or_roman_numeral,134
+tailor,dictionary,generic_non_avian_or_roman_numeral,9
+tassel,dictionary,generic_non_avian_or_roman_numeral,8
+teeth,dictionary,generic_non_avian_or_roman_numeral,170
+th,dictionary,generic_non_avian_or_roman_numeral,331
+thicket,local_llm,generic_non_avian_or_roman_numeral,38
+thigh,dictionary,generic_non_avian_or_roman_numeral,21
+tinker,dictionary,generic_non_avian_or_roman_numeral,3
+together with,dictionary,generic_non_avian_or_roman_numeral,0
+tom,dictionary|semantic_network,generic_non_avian_or_roman_numeral,78
+tongue,dictionary,generic_non_avian_or_roman_numeral,438
+tooth,dictionary,generic_non_avian_or_roman_numeral,41
+topaz,dictionary,generic_non_avian_or_roman_numeral,12
+track,dictionary,generic_non_avian_or_roman_numeral,239
+trail,dictionary,generic_non_avian_or_roman_numeral,118
+tread,dictionary,generic_non_avian_or_roman_numeral,339
+trumpeter,dictionary|semantic_network,generic_non_avian_or_roman_numeral,13
+trunk,dictionary,generic_non_avian_or_roman_numeral,76
+tuft,corpus|dictionary,generic_non_avian_or_roman_numeral,30
+tun,corpus|dictionary,generic_non_avian_or_roman_numeral,4
+tunic,corpus|dictionary,generic_non_avian_or_roman_numeral,6
+turban,corpus|dictionary,generic_non_avian_or_roman_numeral,17
+tusk,dictionary,generic_non_avian_or_roman_numeral,2
+tyrant,dictionary,generic_non_avian_or_roman_numeral,113
+valve,dictionary,generic_non_avian_or_roman_numeral,3
+veil,dictionary,generic_non_avian_or_roman_numeral,278
+vein,dictionary,generic_non_avian_or_roman_numeral,64
+vertebra,dictionary,generic_non_avian_or_roman_numeral,0
+victim,dictionary,generic_non_avian_or_roman_numeral,84
+vii,dictionary,generic_non_avian_or_roman_numeral,126
+viii,dictionary,generic_non_avian_or_roman_numeral,102
+violet,dictionary,generic_non_avian_or_roman_numeral,129
+wader,dictionary|semantic_network,generic_non_avian_or_roman_numeral,0
+walker,dictionary,generic_non_avian_or_roman_numeral,5
+warren,corpus|dictionary,generic_non_avian_or_roman_numeral,15
+washer,dictionary,generic_non_avian_or_roman_numeral,0
+web,dictionary|semantic_network,triage_not_supported:The term 'web' is used in a broader anatomical context and not specifically for ,69
+wheel,local_llm,generic_non_avian_or_roman_numeral,199
+whip,dictionary,generic_non_avian_or_roman_numeral,78
+will,dictionary,generic_non_avian_or_roman_numeral,5657
+willy,dictionary,generic_non_avian_or_roman_numeral,19
+wind,corpus|dictionary,generic_non_avian_or_roman_numeral,2166
+windpipe,dictionary,generic_non_avian_or_roman_numeral,3
+wisp,corpus|semantic_network,generic_non_avian_or_roman_numeral,19
+wood,corpus|local_llm,generic_non_avian_or_roman_numeral,742
+xii,corpus|dictionary,generic_non_avian_or_roman_numeral,85
+xxv,dictionary,generic_non_avian_or_roman_numeral,45
+yard,dictionary,generic_non_avian_or_roman_numeral,112
+yawn,dictionary,generic_non_avian_or_roman_numeral,21
