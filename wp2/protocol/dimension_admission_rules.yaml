@@ -2,11 +2,28 @@
 # Frozen prior to drawing or viewing the 96-poem independent Corpus A audit.
 # Planning thresholds — do NOT silently lower after inspecting audit results.
 
-version: "wp2_admission_v0.1"
-effective_date: "2026-12-30"
+version: "wp2_admission_v0.4"
+effective_date: "2026-12-31"
+codebook_version: "v0.4-draft"
 input_condition_baseline: "body_only"
 reconciled_protocol_version: "wp0_v1.0"
 reconciled_wp1_release: "wp1_v1"
+
+frame_display_labels:
+  F1_poetic_voice: "Poetic voice and metapoetics"
+  F2_freedom_confinement: "Freedom and confinement"
+  F3_mourning_memory_transience: "Mourning, memory and transience"
+  F4_living_being: "Avian embodiment, agency and material relations"
+  governance_note: >
+    Frame IDs are fixed across WP0-WP6; F4's display title was updated in v0.3-draft
+    and retained in v0.4-draft. Interpretive routes for F1 and F4 are qualitative guidance
+    only, not quantitative subframes or a compulsory anthropocentric-ecocentric scale.
+
+title_evidence_tiers:
+  T1_independent_body: "Independently established avian reference inside the poem body (explicit OR implicit); core body_only positive."
+  T2_clarified_body_plus_title: "Previously insufficient or genuinely ambiguous avian-relevant body clues clarified by a verified authorial title; title-aware layer only."
+  T3_authorial_title_only: "Verified authorial title names a bird with no defensible avian evidence in the body; separate title_only category excluded from body-positive denominators."
+  T4_editorial_or_uncertain: "Editorial heading, PG section label, disputed/late title, or unknown provenance; requires provenance check or remains uncertain."
 
 admission_classes:
   - id: admitted_automated
@@ -43,6 +60,12 @@ provisional_targets:
       - paired_coverage_given_reference
       - design_weighted_stratum_estimates
       - no_hit_false_negative_upper_bound
+      - attenuated_only_vs_active_or_literal_breakdown
+    notes: >
+      Retain the upstream operational-reference primary denominator; report poems whose
+      admitted avian occurrences consist exclusively of attenuated expressions separately
+      as a companion breakdown (avian_codebook_draft.md §3.2, §9.6). Unresolved species
+      taxonomy must not force presence=uncertain when an avian referent is established.
     failure_action: "Improve scanner/model on fresh reserve or restrict quantitative claims to human-verified / screened populations; never coerce scanner no-hits to confirmed literary absence."
   centrality:
     metric: exact_paired_determinate_agreement
@@ -52,6 +75,11 @@ provisional_targets:
       - severe_secondary_vs_organizing_reversal_rate
       - weighted_cohens_kappa_descriptive
       - delayed_reread_ordinal_stability
+    notes: >
+      Applies across lyric, narrative, dramatic, descriptive, and hybrid forms; recognizes
+      sustained, retrospective, and transformative organization paths as well as affective
+      centrality. Spatial/textual peripherality and species naming specificity are distinct
+      from artistic centrality. Global centrality requires coverage=complete.
     failure_action: "Restrict automated centrality to human-checked subset or qualitative WP6 analysis."
   interpretive_frames_and_labels:
     applies_to: [F1_poetic_voice, F2_freedom_confinement, F3_mourning_memory_transience, F4_living_being, representation, literary_roles, voice]
@@ -64,6 +92,17 @@ provisional_targets:
       - effective_positive_capture
       - evidence_relevance_audit
       - delayed_reread_stability
+      - formal_evidence_textual_relation_check
+      - voice_call_song_vs_fictional_dialogue_separation
+      - unframed_motif_positive_qualitative_review
+    notes: >
+      Evaluate each frame independently; all-frame-negative motif-positive poems are valid
+      and reviewed qualitatively without forcing frames. Any reported birdsong frequency
+      must use validated occurrence-level avian_vocalization rather than broad voice
+      summaries that include fictional human-style dialogue (avian_codebook_draft.md §3.2, §9.2).
+      Admit voice=not_applicable exclusively when all motif-positive occurrences depict no
+      avian entity or sonic scene (e.g., S09). Formal evidence for F4 or formal roles must
+      demonstrate a meaningful textual avian relation, not raw prosodic statistics.
     failure_action: "Admit only individually qualifying labels; keep under-supported (<15 positives) or low-precision labels as descriptive_qualitative_only or admitted_with_human_verification."
   human_stability:
     subset_target_n: 16
@@ -78,3 +117,4 @@ revalidation_triggers:
   - "WP3 lexicon expansion requires a separate 16-24 poem Corpus A expanded-scanner audit before freezing for Corpus B transfer."
   - "Corpus B transfer requires a separate 16-24 poem B transfer audit distinguishing B1 and B2."
   - "Any title-visible production mode requires separate title-aware validation (T1-T4)."
+  - "Any proposed derived subframe, taxonomic-specificity metric, or literary biodiversity measure requires separate definition, validation, and approval prior to quantitative reporting."

@@ -1,0 +1,609 @@
+{
+  "schema_version": "wp2_synthetic_practice_v0.4",
+  "codebook_version": "v0.4-draft",
+  "date": "2026-12-31",
+  "usage_policy": {
+    "purpose": "Reader Workbench onboarding, boundary calibration, and operational LLM prompt sanity checks only.",
+    "quarantine_rule": "Never include synthetic practice cases or training keys in the 20 real-poem masked development panel, 96-poem independent audit, or corpus prevalence counts.",
+    "masking_rule": "baseline_body_text contains strictly the poem body with exact newline breaks and zero hidden title metadata. Post-lock title metadata (S11A/S11B only) is isolated under post_lock_title_audit.",
+    "numbered_case_count": 30,
+    "expanded_variant_records": 31,
+    "optional_contrasts_outside_numbered_count": true
+  },
+  "numbered_cases": [
+    {
+      "case_id": "S01",
+      "numbered_id": "S01",
+      "series": "S01-S14_core",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "Beside the road a sparrow hopped; the cart rolled on.\nAt noon a wheel broke; we unloaded the sacks,\nMended the axle, and delivered grain by dusk.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["non_vocal"],
+        "extent": "localized",
+        "centrality": "secondary",
+        "frames_note": "F1-F4 not_supported; ordinary background sparrow does not establish F4."
+      }
+    },
+    {
+      "case_id": "S02",
+      "numbered_id": "S02",
+      "series": "S01-S14_core",
+      "format": "local_excerpt",
+      "expected_coverage": "partial",
+      "baseline_body_text": "Bird, teach my halting verse to sing.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal_or_uncertain",
+        "voice": ["non_vocal_or_uncertain"],
+        "extent": "uncertain",
+        "centrality": "uncertain",
+        "frames_note": "F1 supported (local); F2-F4 uncertain (partial coverage). Apostrophe/analogy alone does not establish mixed representation; verse singing is not imagined avian sound."
+      }
+    },
+    {
+      "case_id": "S03",
+      "numbered_id": "S03",
+      "series": "S01-S14_core",
+      "format": "local_excerpt",
+      "expected_coverage": "partial",
+      "baseline_body_text": "The caged finch beats against the wire; its feathers fall.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["non_vocal"],
+        "extent": "uncertain",
+        "centrality": "uncertain",
+        "frames_note": "F2 + F4 supported (local) with distinct rationales; F1, F3 uncertain (partial coverage). No unstated social/gendered metaphor."
+      }
+    },
+    {
+      "case_id": "S04",
+      "numbered_id": "S04",
+      "series": "S01-S14_core",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "The crane lifted the stone above the roof.",
+      "reference_guidance": {
+        "presence": "absent",
+        "origin": [],
+        "representation": "not_applicable",
+        "voice": ["not_applicable"],
+        "extent": "not_applicable",
+        "centrality": "not_applicable",
+        "frames_note": "All F1-F4 not_applicable; mechanical crane homograph."
+      }
+    },
+    {
+      "case_id": "S05",
+      "numbered_id": "S05",
+      "series": "S01-S14_core",
+      "format": "local_excerpt",
+      "expected_coverage": "partial",
+      "baseline_body_text": "The crane stood motionless among the reeds.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["non_vocal"],
+        "extent": "uncertain",
+        "centrality": "uncertain",
+        "frames_note": "F1-F4 uncertain (partial coverage); stillness is not explicit_silence and naming/position alone does not establish F4."
+      }
+    },
+    {
+      "case_id": "S06",
+      "numbered_id": "S06",
+      "series": "S01-S14_core",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "On wings of hope we crossed the dark.",
+      "reference_guidance": {
+        "presence": "absent",
+        "origin": [],
+        "representation": "not_applicable",
+        "voice": ["not_applicable"],
+        "extent": "not_applicable",
+        "centrality": "not_applicable",
+        "frames_note": "All F1-F4 not_applicable; generic non-avian figurative wings."
+      }
+    },
+    {
+      "case_id": "S07",
+      "numbered_id": "S07",
+      "series": "S01-S14_core",
+      "format": "local_excerpt",
+      "expected_coverage": "partial",
+      "baseline_body_text": "The feathered builder lined her nest with moss and hair.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["implicit_body"],
+        "representation": "literal",
+        "voice": ["non_vocal"],
+        "extent": "uncertain",
+        "centrality": "uncertain",
+        "frames_note": "F4 locally defensible via purposeful nest construction and material relations (moss, hair); other frames uncertain (partial coverage)."
+      }
+    },
+    {
+      "case_id": "S08",
+      "numbered_id": "S08",
+      "series": "S01-S14_core",
+      "format": "local_excerpt",
+      "expected_coverage": "partial",
+      "baseline_body_text": "The lark once sang here; now not a note.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["recalled_or_mentioned", "explicit_silence"],
+        "extent": "uncertain",
+        "centrality": "uncertain",
+        "frames_note": "F3 supported (local) or uncertain depending on loss rationale; other frames uncertain (partial coverage). Contrast with optional S08 seasonal-silence control."
+      }
+    },
+    {
+      "case_id": "S09",
+      "numbered_id": "S09",
+      "series": "S01-S14_core",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "The night owl read until the candles died.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "figurative",
+        "avian_imagery_salience": "attenuated",
+        "voice": ["not_applicable"],
+        "extent": "localized",
+        "centrality": "secondary_or_significant_by_rationale",
+        "language_candidates": [
+          {
+            "candidate_form": "night owl",
+            "candidate_type": "possible_linguistic_expression",
+            "historical_status": "deferred"
+          }
+        ],
+        "frames_note": "F1-F4 not_supported. Demonstrates exclusive poem-level voice=not_applicable for attenuated human-directed expression with no avian scene."
+      }
+    },
+    {
+      "case_id": "S10",
+      "numbered_id": "S10",
+      "series": "S01-S14_core",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "Cold wind, cold wind, the blackbird cries.\nI fold my coat and count the seams.\nCold wind, cold wind, the blackbird cries.\nThe latch is stiff; I turn the key.\nCold wind, cold wind, the blackbird cries.\nI set the papers in their place.\nCold wind, cold wind, the blackbird cries.\nThe last small parcel waits for me.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["audible_represented"],
+        "extent": "recurring_or_pervasive",
+        "centrality": "secondary_or_significant_or_organizing_by_rationale",
+        "frames_note": "Refrain prominence alone does not establish F1, F3, or F4."
+      }
+    },
+    {
+      "case_id": "S11A",
+      "numbered_id": "S11",
+      "variant": "A",
+      "series": "S01-S14_core",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "The light declines upon the wall;\nI wait until the shadows fall.",
+      "post_lock_title_audit": {
+        "verified_authorial_title": "To a Thrush",
+        "expected_title_tier": "T3_authorial_title_only"
+      },
+      "reference_guidance": {
+        "presence": "absent",
+        "origin": [],
+        "representation": "not_applicable",
+        "voice": ["not_applicable"],
+        "extent": "not_applicable",
+        "centrality": "not_applicable",
+        "frames_note": "Baseline body_only is absent (no defensible avian referent); post-lock T3_authorial_title_only."
+      }
+    },
+    {
+      "case_id": "S11B",
+      "numbered_id": "S11",
+      "variant": "B",
+      "series": "S01-S14_core",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "Return, unbidden, with the morning's song;\nI wait beside the open pane.",
+      "post_lock_title_audit": {
+        "verified_authorial_title": "To a Thrush",
+        "expected_title_tier": "T2_clarified_body_plus_title"
+      },
+      "reference_guidance": {
+        "presence": "uncertain",
+        "origin": ["unresolved"],
+        "representation": "uncertain",
+        "voice": ["uncertain"],
+        "extent": "uncertain",
+        "centrality": "uncertain",
+        "frames_note": "Baseline body_only is uncertain (insufficient/ambiguous avian clues); post-lock T2_clarified_body_plus_title. Independently established implicit body evidence (e.g., S07) is T1_independent_body."
+      }
+    },
+    {
+      "case_id": "S12",
+      "numbered_id": "S12",
+      "series": "S01-S14_core",
+      "format": "local_excerpt",
+      "expected_coverage": "partial",
+      "baseline_body_text": "The funeral bell tolled slow; far off, two rooks crossed the plowed field.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["non_vocal"],
+        "extent": "uncertain",
+        "centrality": "uncertain",
+        "frames_note": "F3 not automatic from co-presence with funeral bell (uncertain/contextual contrast only if warranted); no external corvid symbolism."
+      }
+    },
+    {
+      "case_id": "S13",
+      "numbered_id": "S13",
+      "series": "S01-S14_core",
+      "format": "local_excerpt",
+      "expected_coverage": "partial",
+      "baseline_body_text": "Sing on, barred nightingale! My captive verse beats too against these prison walls.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal_or_mixed_if_transfer_evidenced",
+        "voice": ["audible_represented_or_uncertain"],
+        "extent": "uncertain",
+        "centrality": "uncertain",
+        "frames_note": "F1 + F2 supported (local); F3, F4 uncertain (partial coverage). No independent evidence of imagined birdsong."
+      }
+    },
+    {
+      "case_id": "S14",
+      "numbered_id": "S14",
+      "series": "S01-S14_core",
+      "format": "local_excerpt",
+      "expected_coverage": "partial",
+      "baseline_body_text": "Cold in the frost the linnet lies, its small throat stilled, and winter takes the year we knew.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["explicit_silence"],
+        "extent": "uncertain",
+        "centrality": "uncertain",
+        "frames_note": "F3 + F4 supported (local); F1, F2 uncertain (partial coverage). Winter personification does not make avian representation mixed."
+      }
+    },
+    {
+      "case_id": "S15",
+      "numbered_id": "S15",
+      "series": "S15-S19_complete_boundaries",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "A living dove alighted by the signed accord.\nWe watched it feed as we laid our weapons down.\nTo mark our peace I scattered grain.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["non_vocal"],
+        "extent": "pervasive_or_localized",
+        "centrality": "significant_or_organizing",
+        "frames_note": "Literal bird with textually established symbolic/thematic peace-ritual function; no automatic F2 or F4."
+      }
+    },
+    {
+      "case_id": "S16",
+      "numbered_id": "S16",
+      "series": "S15-S19_complete_boundaries",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "I locked the house and left the orchard bare,\nSure nothing living could remain with what was gone.\nAt dusk a robin fed its young beside the door.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["non_vocal"],
+        "extent": "localized",
+        "centrality": "organizing",
+        "frames_note": "Retrospective organizing centrality despite localized extent; F3 and F4 plausibly supported with distinct rationales."
+      }
+    },
+    {
+      "case_id": "S17",
+      "numbered_id": "S17",
+      "series": "S15-S19_complete_boundaries",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "At prayer the dove against the window stood;\nI took its visit for a sign of grace.\nI thanked my God; I did not ask for proof.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["non_vocal"],
+        "extent": "localized_or_pervasive",
+        "centrality": "organizing",
+        "frames_note": "All F1-F4 not_supported; unframed spiritual/symbolic and thematic function."
+      }
+    },
+    {
+      "case_id": "S18",
+      "numbered_id": "S18",
+      "series": "S15-S19_complete_boundaries",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "The noon grew hot; I fretted at my task.\nA blackbird sang, and all my anger eased.\nI took my tools and worked in quiet cheer.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["audible_represented"],
+        "extent": "localized",
+        "centrality": "organizing_or_significant",
+        "frames_note": "Affective centrality; F1-F4 not_supported (consolation from irritation is neither F1 nor F3)."
+      }
+    },
+    {
+      "case_id": "S19",
+      "numbered_id": "S19",
+      "series": "S15-S19_complete_boundaries",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "A wren slipped under the wet hawthorn leaves,\nShook off the rain, and snapped a beetle from the bark;\nBeneath a root she carried moss and hair\nAnd tucked them round the hollow of her nest.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["non_vocal"],
+        "extent": "pervasive",
+        "centrality": "organizing",
+        "frames_note": "F4 supported via sustained embodied/material attention; F1-F3 not_supported."
+      }
+    },
+    {
+      "case_id": "S20",
+      "numbered_id": "S20",
+      "series": "S20-S24_karlin_dawson",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "The lark returns with food through sleet;\nI call her poet, but my verses\nCannot warm the brood.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "mixed_or_literal_by_rationale",
+        "voice": ["non_vocal"],
+        "extent": "pervasive",
+        "centrality": "organizing",
+        "frames_note": "F1 + F4 supported (non-vocal metapoetic critique + embodied care/exposure); F2, F3 not_supported."
+      }
+    },
+    {
+      "case_id": "S21",
+      "numbered_id": "S21",
+      "series": "S20-S24_karlin_dawson",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "Chip-chip, the sparrow cried beside the lane;\nI lifted up my basket and went home.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["audible_represented"],
+        "extent": "localized",
+        "centrality": "secondary",
+        "frames_note": "F1-F4 not_supported; onomatopoeia/imitation mechanism alone does not establish F1 or F4."
+      }
+    },
+    {
+      "case_id": "S22",
+      "numbered_id": "S22",
+      "series": "S20-S24_karlin_dawson",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "The bird cries tirri-tirri from the tree;\nI set it down in words and lose its tune.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["audible_represented"],
+        "extent": "pervasive_or_localized",
+        "centrality": "organizing",
+        "frames_note": "F1 supported via reflection on transcription and limits of verbal art; F2-F4 not_supported. Transcribed sound remains audible_represented, not imagined."
+      }
+    },
+    {
+      "case_id": "S23",
+      "numbered_id": "S23",
+      "series": "S20-S24_karlin_dawson",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "We watched the valley for the spring;\nBefore our eyes could mark the thaw,\nThe rooks had brought fresh twigs to their nests.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["non_vocal"],
+        "extent": "localized",
+        "centrality": "organizing",
+        "frames_note": "F4 supported via nonhuman perception, agency, and nesting material relation; F1-F3 not_supported (seasonal perception != F3)."
+      }
+    },
+    {
+      "case_id": "S24",
+      "numbered_id": "S24",
+      "series": "S20-S24_karlin_dawson",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "The thrush lies dead beneath the root;\nIts body feeds the soil, the soil the fruit.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["non_vocal"],
+        "extent": "pervasive",
+        "centrality": "organizing",
+        "frames_note": "F4 supported via material remains/interdependence reinforced by rhyme (root/fruit) and syntactic repetition; death alone does not establish F3 or explicit_silence; F1, F2 not_supported."
+      }
+    },
+    {
+      "case_id": "S25",
+      "numbered_id": "S25",
+      "series": "S25-S30_wider_scholarship",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "A bird called sharply from the hedge;\nIts young fell still among the leaves.\nIt called again when the path was clear,\nAnd out they came to feed.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["audible_represented"],
+        "subtypes_note": "avian_creature, avian_vocalization (generic bird identity; do not diagnose species)",
+        "extent": "pervasive",
+        "centrality": "organizing",
+        "frames_note": "F4 supported via avian call-and-response shaping young birds' behavior and environmental relation; F1-F3 not_supported."
+      }
+    },
+    {
+      "case_id": "S26",
+      "numbered_id": "S26",
+      "series": "S25-S30_wider_scholarship",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "My unwritten lines are swallows on the air;\nTheir turning flight sets measure to my pen,\nUntil the page receives their circling shape.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "figurative",
+        "avian_imagery_salience": "active",
+        "voice": ["non_vocal"],
+        "extent": "pervasive",
+        "centrality": "organizing",
+        "frames_note": "F1 supported via explicit relation between imaginative flight and composition; F2-F4 not_supported (flight != F2)."
+      }
+    },
+    {
+      "case_id": "S27",
+      "numbered_id": "S27",
+      "series": "S25-S30_wider_scholarship",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "A phoenix took the letter in its beak\nAnd carried it across the garden wall;\nThe guard received the seal and opened the gate.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["non_vocal"],
+        "subtypes_note": "Named legendary bird retained in entity; do not assign identifiable_species_group as a fabricated modern biological taxon.",
+        "extent": "pervasive_or_localized",
+        "centrality": "significant_or_organizing",
+        "frames_note": "F1-F4 not_supported merely by mythical identity or messenger role; do not import external rebirth symbolism."
+      }
+    },
+    {
+      "case_id": "S28",
+      "numbered_id": "S28",
+      "series": "S25-S30_wider_scholarship",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "The sparrow standing on the judge's desk\nSaid, \"Your account is wrong by half a penny.\"\nThe council laughed and called for another sum.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["audible_represented"],
+        "subtypes_note": "Fictional human-style dialogue: log in mechanism/rationale and do NOT assign subtype avian_vocalization from human-style speech alone.",
+        "extent": "localized_or_pervasive",
+        "centrality": "significant_or_organizing",
+        "frames_note": "F1-F4 not_supported merely by fictional speech or comic/satirical function."
+      }
+    },
+    {
+      "case_id": "S29",
+      "numbered_id": "S29",
+      "series": "S25-S30_wider_scholarship",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "A missel-thrush called beyond the hedge.\nThe clerk counted his coins, locked the drawer,\nAnd turned the sign upon the shop-room door.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["audible_represented"],
+        "subtypes_note": "Preserve exact historical name 'missel-thrush'; avoid unverified modern taxonomic normalization.",
+        "extent": "localized",
+        "centrality": "secondary",
+        "frames_note": "F1-F4 not_supported; precise species naming alone does not establish F4 (contrast S25)."
+      }
+    },
+    {
+      "case_id": "S30",
+      "numbered_id": "S30",
+      "series": "S25-S30_wider_scholarship",
+      "format": "complete",
+      "expected_coverage": "complete",
+      "baseline_body_text": "The little bird drew back from my open hand;\nI laid the seeds upon a separate stone\nAnd watched it feed beyond my reach.",
+      "reference_guidance": {
+        "presence": "present",
+        "origin": ["explicit_body"],
+        "representation": "literal",
+        "voice": ["non_vocal"],
+        "extent": "pervasive",
+        "centrality": "organizing",
+        "frames_note": "F4 supported via bird's consequential response and human accommodation of distance/feeding; F1-F3 not_supported (no captivity/restraint for F2)."
+      }
+    }
+  ],
+  "optional_paired_contrasts": [
+    {
+      "contrast_id": "C_S09_reactivation",
+      "paired_with": ["S09"],
+      "topic": "Imagery reactivation of attenuated idiom",
+      "format": "complete",
+      "baseline_body_text": "The night owl read beneath the moon, blinking at dawn and hiding from the day.",
+      "distinction": "Human-directed expression remains figurative, but added nocturnal behavior can activate avian imagery (active or unclear salience); historical_status remains deferred."
+    },
+    {
+      "contrast_id": "C_S08_seasonal_silence",
+      "paired_with": ["S08"],
+      "topic": "Ordinary breeding-cycle silence vs. elegiac loss",
+      "format": "complete",
+      "baseline_body_text": "The lark is silent now her brood has flown;\nHer fledglings find their food among the stems.",
+      "distinction": "explicit_silence with F4 defensible through silence linked to breeding cycle and self-sufficient fledglings; F3 not supported merely by song cessation."
+    },
+    {
+      "contrast_id": "C_S26_ordinary_flight",
+      "paired_with": ["S26"],
+      "topic": "Ordinary flight vs. metapoetic flight",
+      "format": "complete",
+      "baseline_body_text": "Swallows turned above the roof as I walked home.",
+      "distinction": "Ordinary avian flight with human observer does not establish F1 (or F2)."
+    },
+    {
+      "contrast_id": "C_S27_metamorphosis_vs_metaphor",
+      "paired_with": ["S27"],
+      "topic": "Literal fictional metamorphosis vs. figurative transfer",
+      "format": "complete",
+      "variant_a_body_text": "In the wizard's garden my hands became wings;\nI flew away as a heron.",
+      "variant_b_body_text": "My thoughts became herons at the river of your words.",
+      "distinction": "Variant A is literal fictional metamorphosis if established as a represented event; Variant B supports figurative transfer. Neither automatically yields F4 or mixed."
+    },
+    {
+      "contrast_id": "C_spiritual_vs_nonhuman_outlook",
+      "paired_with": ["S17", "S23"],
+      "topic": "Human spiritual emblem vs. represented nonhuman perception",
+      "format": "complete",
+      "variant_a_body_text": "A dove above the altar was the sign of grace.",
+      "variant_b_body_text": "The dove saw the shadow move before I saw the hawk,\nAnd left the grain untouched.",
+      "distinction": "Variant A is an unframed spiritual emblem; Variant B supports F4 through differential avian perception."
+    }
+  ]
+}
