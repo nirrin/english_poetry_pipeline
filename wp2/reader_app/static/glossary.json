@@ -1,48 +1,227 @@
 {
   "codebook_version": "v0.4-draft",
-  "masking_reminder": "Judge strictly from the supplied poem body. Do not look up titles, authors, dates, or external interpretations. Record honest recognition in Familiarity.",
+  "masking_reminder": "Judge strictly from the poem body shown on the left. Do not look up titles, authors, publication dates, or outside interpretations. Record any honest recognition under Familiarity.",
   "sections": [
     {
-      "title": "Coverage & Presence",
+      "title": "1. Coverage & Avian Presence",
       "items": [
-        ["complete", "Full supplied poem body read and legible. Short complete poems are complete; interpretive difficulty is not partial coverage."],
-        ["partial / uncertain", "Incomplete excerpt or garbled/unreadable wording. Local positives permitted (scope=local); NEVER mark absent, definite global extent/centrality, or confirmed negative frames."],
-        ["present", "At least one exact verbatim body span establishing an avian creature, species/group, voice, flight, nesting, plumage, behavior, legendary bird, or recognizable bird-related expression. Unresolved species taxon does not make presence uncertain."],
-        ["absent", "Requires complete coverage and no defensible specifically avian reading. Non-avian homographs (mechanical crane, architectural wing, invoice bill, verb swallow, paper kite) and generic wings ('wings of hope') are absent."]
+        {
+          "term": "Complete vs. Partial / Uncertain Coverage",
+          "definition": "Choose Complete when you read the full supplied poem body and its wording is legible (even if the poem is very short or interpretively challenging). Choose Partial or Uncertain only when text is truncated, garbled, missing essential context, or unreadable.",
+          "examples": [
+            "Complete: A 4-line epigram or a difficult lyric whose full text is intact.",
+            "Partial: An excerpt cut off mid-sentence ('...and the dark wing rose—[illegible]').",
+            "Rule under Partial/Uncertain: You may still record local positives, but NEVER mark Presence as Absent, NEVER assign definite global Extent or Centrality, and NEVER mark a frame as Not supported (use Uncertain instead)."
+          ]
+        },
+        {
+          "term": "Present",
+          "definition": "At least one exact verbatim passage in the poem body clearly establishes a bird, species or bird group, birdsong/call, flight, nesting, plumage/anatomy, bird behavior, legendary bird, or recognizable bird-related figurative expression. Not knowing the exact species does NOT make presence uncertain.",
+          "examples": [
+            "Present: 'A skylark climbed the morning mist' (explicit literal bird).",
+            "Present: 'A phoenix rose from cold ash' (textually established legendary bird).",
+            "Present: 'He was a night owl by the lamp' (recognizable bird-related figurative idiom)."
+          ]
+        },
+        {
+          "term": "Absent",
+          "definition": "Requires Complete coverage and no defensible specifically avian reading anywhere in the poem body. Non-avian homographs and generic non-avian uses of 'wing' or 'flight' count as Absent.",
+          "examples": [
+            "Absent (homographs): 'The iron crane hoisted the beam'; 'east wing of the abbey'; 'settled the bill'; 'swallow the bitter draught'; 'children flew a paper kite'.",
+            "Absent (generic non-avian wings): 'On wings of hope' or 'time flies swiftly' with no other bird cue.",
+            "Note: Even when Presence is Absent, still assess Step 4 (Independent Themes) for the poem."
+          ]
+        },
+        {
+          "term": "Uncertain Presence",
+          "definition": "Use when a plausible bird reading remains genuinely unresolved from the body alone, or when incomplete coverage prevents confirming absence.",
+          "examples": [
+            "Uncertain: 'A small grey singer stirred the bough' where the context could refer to a bird or a human singer equally well.",
+            "Uncertain: A truncated fragment with no bird mention yet, where missing stanzas might contain one."
+          ]
+        }
       ]
     },
     {
-      "title": "Origin, Representation & Salience",
+      "title": "2. Origin, Representation & Imagery Salience",
       "items": [
-        ["explicit_body vs implicit_body", "explicit_body: direct bird designation or bird-related expression (even if figurative). implicit_body: combined contextual clues without a direct bird term."],
-        ["literal vs figurative vs mixed", "literal includes fictional/dream/fantastic worlds and literal metamorphosis; symbolic function, personification, or apostrophe alone does NOT make a literal bird figurative or mixed. mixed requires independent evidence of BOTH literal and figurative deployments."],
-        ["avian_imagery_salience", "Required for figurative/lexicalized expressions: active (evokes bird qualities) vs attenuated (faint/deadened imagery in context) vs unclear."]
+        {
+          "term": "Explicit in Body vs. Implicit in Body",
+          "definition": "Explicit in body means a direct bird name, anatomy/behavior term, or bird-related expression appears verbatim (even if used figuratively). Implicit in body means no direct bird word appears, but combined contextual clues clearly establish a bird.",
+          "examples": [
+            "Explicit in body: 'sparrow', 'feathered choir', 'hawk-eyed', 'swan song'.",
+            "Implicit in body: 'High in the thorn, a small brown throat poured notes above the woven twig cup at dawn' (bird established via combined clues without naming one)."
+          ]
+        },
+        {
+          "term": "Literal Representation",
+          "definition": "A bird actually exists inside the poem's represented world — including realistic scenes, fables, dreams, visions, or literal metamorphosis. Crucial rule: symbolic meaning, personification, or speaking directly to a bird (apostrophe) does NOT make a literal bird figurative.",
+          "examples": [
+            "Literal (plain scene): 'A robin perched upon the frozen spade.'",
+            "Literal (symbolic & addressed): 'O nightingale, thy sorrow breaks my heart' — still Literal because the bird is really present in the poem's scene; record its symbolic role later in Step 5.",
+            "Literal (vision/fable): 'In my dream a silver raven spoke three warnings.'"
+          ]
+        },
+        {
+          "term": "Figurative Representation",
+          "definition": "Bird imagery is used as a nonliteral comparison, metaphor, simile, or human-directed bird idiom — no real bird is physically depicted in that passage.",
+          "examples": [
+            "Figurative (metaphor/simile): 'Her thoughts were caged larks beating at the ribs' or 'He swooped like an eagle upon his rival.'",
+            "Figurative (human-directed idiom): 'He was a night owl by the lamp' or 'They feathered their nests with gold.'"
+          ]
+        },
+        {
+          "term": "Mixed Representation (and Poem-Level vs. Local Occurrence)",
+          "definition": "Each individual occurrence card asks for Local representation (whether THAT specific passage is literal, figurative, or both). Poem-level representation summarizes all occurrences across the entire poem. Choose Mixed ONLY when there is independent textual evidence of BOTH a literal bird AND a figurative bird use.",
+          "examples": [
+            "Mixed across a poem: Stanza 1 depicts a real raven perched on a gate (Occurrence O1: Literal) and Stanza 4 calls a rival 'that carrion crow of the court' (Occurrence O2: Figurative) → Poem-level: Mixed.",
+            "Not Mixed: One real lark in the sky that also symbolizes hope is Literal (NOT Mixed)."
+          ]
+        },
+        {
+          "term": "Avian Imagery Salience",
+          "definition": "Measures how vividly actual bird qualities (wings, song, prey, nesting, flight) remain alive in a figurative or idiomatic expression. Always choose Not applicable for plain literal birds.",
+          "examples": [
+            "Active bird imagery: 'She swept through the hall with a hawk's cold stoop' (predatory avian movement is vivid and felt).",
+            "Attenuated / faint bird imagery: 'He was a night owl working late' or 'a bird's-eye view' (conventional idiom where bird qualities are faint or faded in context).",
+            "Unclear: A figurative phrase where you cannot tell whether bird imagery is actively felt or merely routine.",
+            "Not applicable: 'A robin hopped along the garden wall' (plain literal bird)."
+          ]
+        }
       ]
     },
     {
-      "title": "Centrality (Whole-Poem Contribution)",
+      "title": "3. Independent Themes & Literary Functions",
       "items": [
-        ["secondary", "Local detail, passing comparison, or atmospheric touch; omission leaves principal development substantially intact."],
-        ["significant", "Materially supports, deepens, or turns an important thematic, affective, symbolic, narrative, or formal strand."],
-        ["organizing", "Governs principal development via sustained attention, decisive retrospective turn, transformative sequence of functions, or decisive affective organization."]
+        {
+          "term": "Independent Themes & Motif–Theme Relationship",
+          "definition": "A theme is a broader human, emotional, philosophical, social, or aesthetic concern developed by the poem — written as a short 2–5 word phrase in your own words (NOT simply naming a bird). Assess themes independently even when no bird is present. Then classify how the bird motif relates to each theme.",
+          "examples": [
+            "Good theme phrases: 'grief and bereavement', 'solitude in winter', 'longing for liberty', 'passing of youth' (avoid bare single objects like 'sparrow').",
+            "Direct: Theme 'grief and bereavement' when a departing swallow directly carries or voices the speaker's mourning.",
+            "Contextual: Theme 'winter hardship' when a shivering wren is part of the bleak landscape framing the hardship.",
+            "Incidental: Theme 'political satire' when a passing bird idiom ('feather his nest') touches the theme only tangentially.",
+            "None: A bird appears in another part of the poem, but plays no role in this specific theme (requires Complete coverage).",
+            "Not applicable: Always use when Avian Presence is Absent."
+          ]
+        },
+        {
+          "term": "Free-Text Literary Functions (Before Frames)",
+          "definition": "Describe what the bird imagery actually does in the poem in your own words before evaluating the four study frames (F1–F4). Separate the literary function from the rhetorical mechanism (such as apostrophe, simile, onomatopoeia, or stanza contrast) and assign one or more roles: Descriptive, Thematic, Symbolic, Formal, or Other.",
+          "examples": [
+            "Function: 'Contrasts natural joy with human grief' | Roles: Thematic, Symbolic | Mechanism: Apostrophe and stanza-end refrain.",
+            "Function: 'Establishes dawn pastoral setting' | Roles: Descriptive | Mechanism: Sensory catalogue.",
+            "Formal role: Use only with explicit evidence that the bird relates meaningfully to sound, meter, refrain, or poem structure (e.g., an echoing birdsong refrain)."
+          ]
+        }
       ]
     },
     {
-      "title": "Four Independent Frames (F1–F4, Multi-Label, Non-Exhaustive)",
+      "title": "4. Global Centrality (Whole-Poem Contribution)",
       "items": [
-        ["F1 — Poetic voice and metapoetics", "Reflection on poetic creation, artistic identity, language, expressive limits, emulation, rivalry, translation, imaginative flight linked to composition, poetic address/reception, irony, or critical revision. Mere pleasant song, affect, or imitation without artistic reflection is insufficient."],
-        ["F2 — Freedom and confinement", "Flight, captivity, cage, bars, nets, escape, or restraint made meaningful in relation to liberty, restriction, or power. Ordinary flight or ordinary agency alone is insufficient."],
-        ["F3 — Mourning, memory and transience", "Bird presence, departure, return, song, silence, or death participating in loss, remembrance, mortality, or experienced transience. Seasonal markers or physical death alone are insufficient."],
-        ["F4 — Avian embodiment, agency and material relations", "Substantive attention to embodied existence, behavior, agency, nonhuman perception/interiority, avian social communication, vulnerability, material remains, relational care, or material interdependence (including meaningful formal relations). Naming, passing calls, or sympathy alone are insufficient."]
+        {
+          "term": "Secondary",
+          "definition": "A local detail, passing comparison, or brief atmospheric/seasonal touch. Removing the bird reference would leave the poem's main argument, story, or design substantially intact.",
+          "examples": [
+            "Secondary: One line mentioning 'while sparrows chattered in the eaves' inside a 40-line love dialogue that never returns to birds."
+          ]
+        },
+        {
+          "term": "Significant",
+          "definition": "Materially supports, deepens, contrasts, or turns an important thematic, affective, symbolic, narrative, or formal strand, without governing the entire poem on its own.",
+          "examples": [
+            "Significant: A 3-stanza ballad about a sailor's homecoming where a circling gull in the middle stanza crystallizes his fear of forgetting home."
+          ]
+        },
+        {
+          "term": "Organizing",
+          "definition": "Governs the poem's principal development — through sustained focus, a decisive concluding or retrospective turn, a transformative sequence of functions, or decisive emotional organization. Centrality is about structural importance, not just word count.",
+          "examples": [
+            "Organizing: An entire lyric built around listening to a thrush's song at dusk and shifting from despair to fragile hope.",
+            "Organizing (brief but decisive turn): A poem of wintry gloom whose final stanza introduces a lone bird's note that reframes everything preceding it."
+          ]
+        }
       ]
     },
     {
-      "title": "Voice & Deferred Historical Candidates",
+      "title": "5. Four Independent Study Frames (F1–F4)",
       "items": [
-        ["audible_represented", "Avian sound occurring in the represented scene (including past-tense narrative or translated calls). Fictional voiced dialogue may use audible_represented without assigning subtype avian_vocalization."],
-        ["recalled_or_mentioned vs imagined", "Bare mention/report without a sounding scene vs wished-for/envisioned avian sound (human verse 'singing' is not imagined birdsong)."],
-        ["explicit_silence vs non_vocal vs not_applicable", "Explicit avian muteness/cessation vs bird depicted without sound reference vs exclusive poem-level not_applicable when all motif-positive occurrences depict no avian entity/sonic scene (e.g., attenuated human-directed idiom)."],
-        ["language_candidates", "Log notable avian idioms/proverbs/images locally with historical_status='deferred'. Never assert historical conventionality or coinage dates during blind WP2 rounds."]
+        {
+          "term": "Choosing a Frame Disposition: Supported vs. Not supported vs. Uncertain vs. Not applicable",
+          "definition": "Evaluate F1–F4 independently for every poem. A bird poem may legitimately support 0, 1, or multiple frames — never force a frame.",
+          "examples": [
+            "Supported: Exact poem evidence shows the bird imagery actively participates in this frame (requires evidence span(s) and a one-sentence rationale).",
+            "Not supported: Coverage is Complete and Avian Presence is Present, and the poem's bird imagery genuinely does NOT develop this frame (e.g., a passing sparrow does not invoke Poetic Voice). Never use Not supported under Partial coverage.",
+            "Uncertain: A plausible link to this frame cannot be settled from the poem body alone, OR Coverage is Partial/Uncertain (so you cannot rule the frame out), OR Avian Presence is Uncertain.",
+            "Not applicable: Use ONLY when Avian Presence is Absent (or Uncertain with no evaluable avian context). Do NOT choose Not applicable simply because a bird poem does not involve that frame — use Not supported instead."
+          ]
+        },
+        {
+          "term": "F1 — Poetic Voice and Metapoetics",
+          "definition": "The bird participates in reflection on poetry, artistic creation, language, expressive limits, poetic rivalry or emulation, translation of song into words, imaginative flight linked to composition, poetic reception, or artistic irony. A poem can support 0, 1, or multiple frames; never force a frame.",
+          "examples": [
+            "Supported: 'Teach me half the gladness / That thy brain must know, / Such harmonious madness / From my lips would flow' (links birdsong to the speaker's poetic craft).",
+            "Not supported: 'The blackbird whistled sweetly in the hedge' (pleasant song or emotion alone without reflection on art, poetry, or language)."
+          ]
+        },
+        {
+          "term": "F2 — Freedom and Confinement",
+          "definition": "Flight, captivity, cages, bars, clipped wings, nets, escape, or restraint is made meaningful in relation to liberty, restriction, oppression, or power.",
+          "examples": [
+            "Supported: 'The linnet beats its bruised breast against the gilded wire, dreaming of open moor' (captivity and longing for liberty).",
+            "Not supported: 'The swallow skimmed across the meadow toward the river' (ordinary bird flight without a freedom/confinement contrast)."
+          ]
+        },
+        {
+          "term": "F3 — Mourning, Memory and Transience",
+          "definition": "Bird presence, departure, return, song, silence, or death participates in bereavement, remembrance, mortality, irreversibility, or experienced passing of time.",
+          "examples": [
+            "Supported: 'The same lone thrush sings where we walked, though you return no more' (birdsong sharpens memory and irrecoverable loss).",
+            "Not supported: 'Wild geese flew south as October chilled the fields' (ordinary seasonal marker without mourning, memory, or felt transience)."
+          ]
+        },
+        {
+          "term": "F4 — Avian Embodiment, Agency and Material Relations",
+          "definition": "Substantive attention to the bird's physical life, behavior, nonhuman perception or interiority, bird-to-bird communication, physical vulnerability, material remains, relational care, or material interdependence with its world.",
+          "examples": [
+            "Supported: 'She tucks dry moss beneath her breast, eyes sharp for the shadow of the kestrel, feeding three blind throats' (close attention to embodied avian work, perception, and vulnerability).",
+            "Not supported: 'A dove flew over the churchyard' (mere species naming or passing presence without substantive attention to embodied bird life)."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "6. Vocal Status, Extent & Deferred Language Candidates",
+      "items": [
+        {
+          "term": "Vocal Status Categories",
+          "definition": "Distinguish how bird sound (or its explicit absence) appears in the poem. Multiple vocal statuses may apply across one poem, EXCEPT Not applicable, which stands alone.",
+          "examples": [
+            "Audible in the scene: 'The lark poured clear notes down the valley' or 'The owl cried \"Tu-whit!\"' (sounding in the represented scene, including past-tense narrative or bird dialogue).",
+            "Recalled or mentioned only: 'I remember how larks used to sing in June' (bare report without a sounding scene).",
+            "Imagined or wished-for: 'Would that some robin sang upon that bough' (envisioned bird sound; a human poet 'singing' verse does NOT count).",
+            "Explicit avian silence: 'No thrush will sing; the songbird's throat is mute' (explicit avian muteness; general quiet or death alone does not count).",
+            "Non-vocal: 'Two swans glided silently across the dark pond' (bird depicted without sound reference).",
+            "Not applicable (exclusive): 'He was a night owl by the lamp' (no avian creature or sonic scene depicted at all)."
+          ]
+        },
+        {
+          "term": "Reader-Judged Extent",
+          "definition": "How widely avian imagery is distributed across the poem's text (distinct from Centrality, which measures interpretive importance).",
+          "examples": [
+            "Localized: Appears only in one line or a single brief image.",
+            "Recurring: Returns in two or more separate passages or stanzas.",
+            "Pervasive: Runs continuously across most or all of the poem."
+          ]
+        },
+        {
+          "term": "Language & Culture Candidates (Historical Status Deferred)",
+          "definition": "Log any notable bird-related idiom, proverb, fixed phrase, or conventional-seeming image so it can be checked against historical dictionaries later in WP3. Do NOT assert coinage dates or historical conventionality during blind reading — historical status is always recorded as Deferred.",
+          "examples": [
+            "Possible idiom/proverb: 'feather his nest', 'swan song', 'night owl', 'bird in the hand'.",
+            "Possible traditional literary image: 'Philomel weeping against a thorn', 'albatross around the neck'."
+          ]
+        }
       ]
     }
   ]

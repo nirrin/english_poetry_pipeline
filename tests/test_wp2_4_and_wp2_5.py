@@ -251,14 +251,14 @@ def test_wp24_workbench_masking_immutability_delay_and_export(tmp_path):
         for forbidden in ("author", "title", "analysis_period", "scanner_stratum", "canonical_poem_id"):
             assert forbidden not in c1
 
-        # Save partial draft
+        # Save partial draft (including >5 minute reading sessions!)
         req_save = urllib.request.Request(
             f"{base}/api/save",
-            data=json.dumps({"case_alias": "AUD-001", "revision": 0, "active_seconds": 15, "step": 2, "draft": {"coverage": "complete"}}).encode(),
+            data=json.dumps({"case_alias": "AUD-001", "revision": 0, "active_seconds": 420, "step": 2, "draft": {"coverage": "complete"}}).encode(),
             headers={"Content-Type": "application/json", "X-WP2-Local": "1"},
         )
         saved = json.loads(urllib.request.urlopen(req_save).read())
-        assert saved["revision"] == 1 and saved["active_seconds"] == 15
+        assert saved["revision"] == 1 and saved["active_seconds"] == 420
 
         # Attempt invalid incomplete lock -> 422
         req_bad_lock = urllib.request.Request(

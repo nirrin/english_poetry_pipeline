@@ -379,7 +379,7 @@ def save_draft(
         raise PermissionError("Assessment is locked and immutable")
     if int(row["revision"]) != int(revision):
         raise RuntimeError("Stale draft revision; reload case before saving")
-    if not (isinstance(active_seconds_delta, int) and 0 <= active_seconds_delta <= 300):
+    if not (isinstance(active_seconds_delta, int) and 0 <= active_seconds_delta <= 86400):
         raise ValueError("Invalid active_seconds increment")
 
     validate_draft_shape(draft, row["poem_body"])
@@ -418,7 +418,7 @@ def lock_assessment(
         raise PermissionError("Assessment is already locked and immutable")
     if int(row["revision"]) != int(revision):
         raise RuntimeError("Stale draft revision; reload case before locking")
-    if not (isinstance(active_seconds_delta, int) and 0 <= active_seconds_delta <= 300):
+    if not (isinstance(active_seconds_delta, int) and 0 <= active_seconds_delta <= 86400):
         raise ValueError("Invalid active_seconds increment")
 
     # Full WP2.5 schema + semantic + verbatim offset validation
